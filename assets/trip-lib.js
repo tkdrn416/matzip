@@ -38,7 +38,8 @@
     }
     const li = /((?:\d{1,2}\/\d{1,2}\s*[·,]\s*)+\d{1,2}\/\d{1,2})\s*휴무/.exec(t);
     if (li) li[1].split(/[·,]/).forEach((d) => { const [a, b] = d.trim().split("/"); out.push([+a * 100 + +b, +a * 100 + +b]); });
-    const generic = !out.length && /연말/.test(t) && !/연말연시도 영업/.test(t);
+    // 날짜 없이 '연말연시 (휴무)'만 적힌 곳 → 12/29~ 주의. "연말 토요일은 코스 예약만", "연말연시도 영업"은 제외
+    const generic = !out.length && /연말연시|연말[^|.]{0,10}(휴무|휴업)/.test(t) && !/연말연시도 영업/.test(t);
     return { out, generic };
   }
   const inRange = (n, [s, e]) => (s <= e ? n >= s && n <= e : n >= s || n <= e);
@@ -50,10 +51,13 @@
     const hw = weekOf(r);
     if (!hw) return { s: "q", t: "확인" };
     const sp = hw[k] || [];
-    if (!sp.length) return { s: "x", t: "휴무" };
+    let sp2 = sp;
+    // "화(공휴일·공휴일 전날·12월은 영업)"처럼 12월엔 정기휴일에도 여는 가게 → 다른 요일 영업시간으로
+    if (!sp.length && x.m === 12 && /12월(은|에는|도)?\s*영업/.test(txt)) sp2 = W.map((d) => hw[d] || []).find((v) => v.length) || [];
+    if (!sp2.length) return { s: "x", t: "휴무" };
     const nth = ((r.closed_rule || {}).nth || []).some(([n, w]) => w === k && Math.floor((x.d - 1) / 7) + 1 === n);
     if (nth) return { s: "x", t: "휴무" };
-    const t = sp.map((p) => `${p[0]}~${p[1].replace(/^2([4-9])/, (m0, h) => "0" + (+h - 4))}`).join(", ");
+    const t = sp2.map((p) => `${p[0]}~${p[1].replace(/^2([4-9])/, (m0, h) => "0" + (+h - 4))}`).join(", ");
     if (cl.generic && x.m === 12 && x.d >= 29) return { s: "w", t: "연말 휴무 가능", h: t };
     if (r.extra && /확인/.test(r.closed || "")) return { s: "w", t: t, h: t };
     return { s: "o", t: t };

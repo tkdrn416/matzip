@@ -17,3 +17,4 @@
 body.hasnav .app { height: calc(100dvh - 47px - env(safe-area-inset-top)); }
 body.hasnav .leaflet-top { top: 0; }
 @media (display-mode: standalone) { body.hasnav .app { padding-top: 0; } }
+body.hasnav.listbig .head { padding-top: 12px; }

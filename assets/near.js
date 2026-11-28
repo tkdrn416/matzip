@@ -148,7 +148,9 @@
   document.addEventListener("click", (e) => {
     const fb = e.target.closest("[data-fav]");
     if (fb) {
-      const id = fb.dataset.fav, on = !FAV.has(id);
+      // 다른 탭·맛집지도에서 바뀐 찜을 덮어쓰지 않게 저장 직전에 다시 읽음
+      try { const cur = JSON.parse(localStorage.getItem(FAV_LS) || "[]"); FAV.clear(); cur.forEach((x) => FAV.add(x)); } catch (err) { /* */ }
+      const id = fb.dataset.fav, on = !fb.getAttribute("aria-pressed") || fb.getAttribute("aria-pressed") === "false";
       on ? FAV.add(id) : FAV.delete(id);
       try { localStorage.setItem(FAV_LS, JSON.stringify([...FAV])); } catch (err) { /* */ }
       fb.setAttribute("aria-pressed", String(on)); fb.textContent = on ? "♥" : "♡";
@@ -168,6 +170,6 @@
   // 첫 탭: 주소 #kyoto/#osaka → 없으면 일본 날짜로 (12/28부터 오사카)
   const jst = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
   const want = location.hash.slice(1);
-  const byDate = (HOTELS.find((h) => jst >= h.ci && jst < h.co) || {}).id;
+  const byDate = (HOTELS.find((h) => jst >= h.ci && jst < h.co) || HOTELS.find((h) => jst === h.co) || {}).id;
   render(HOTELS.some((h) => h.id === want) ? want : byDate || HOTELS[0].id);
 })();
