@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>우리 호텔 근처 맛집·카페 · 교토 다이와 로이넷 · 오사카 그레이스리 난바</title>
+<meta name="description" content="교토(다이와 로이넷 교토 에키마에)·오사카(그레이스리 난바) 숙소에서 걸어갈 수 있는 맛집과 카페 추천">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbf8f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14120f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="assets/vendor/maplibre/maplibre-gl.css">
+<link rel="stylesheet" href="assets/near.css">
+</head>
+<body>
+<header class="top">
+  <a class="back" href="./">← 맛집 지도</a>
+  <h1>🏨 우리 호텔 근처</h1>
+  <p class="sub">숙소에서 걸어서 갈 수 있는 맛집·카페 추천 · 거리와 우리 날짜 영업 여부는 자동 계산</p>
+</header>
+<nav class="ctabs" id="ctabs" role="tablist"></nav>
+<main id="main"></main>
+<footer class="foot">
+  영업시간·휴무는 자주 바뀌고, 특히 <b>연말(12/29~)</b>은 임시 휴무가 많아요. 가기 전 구글 지도·타베로그에서 다시 확인하세요.<br>
+  도보 시간은 직선거리 기준 추정이에요. · <a href="hotels.html">숙소 비교 페이지</a> · <a href="https://github.com/tkdrn416/matzip">GitHub</a>
+</footer>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="assets/vendor/leaflet/leaflet.js"></script>
+<script src="assets/vendor/maplibre/maplibre-gl.js"></script>
+<script src="assets/vendor/maplibre/leaflet-maplibre-gl.js"></script>
+<script src="data/restaurants.js"></script>
+<script src="data/our_hotels.js"></script>
+<script src="assets/near.js"></script>
+<script>
+  if ("serviceWorker" in navigator && location.protocol === "https:" && window.top === window.self) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
+</script>
+</body>
+</html>

@@ -1524,12 +1524,20 @@
     if (hotelMarker) { map.removeLayer(hotelMarker); hotelMarker = null; }
     const opt = document.querySelector('#sort option[value="hotel"]');
     if (hotel) {
-      hotelMarker = L.marker([hotel.lat, hotel.lng], { icon: L.divIcon({ className: "", html: '<div class="hotel-pin">🏨</div>', iconSize: [34, 34], iconAnchor: [17, 17] }), zIndexOffset: 1500 })
+      const dup = (window.MATZIP_OUR_HOTELS || []).some((h) => Math.abs(h.lat - hotel.lat) < 4e-4 && Math.abs(h.lng - hotel.lng) < 4e-4);
+      if (!dup) hotelMarker = L.marker([hotel.lat, hotel.lng], { icon: L.divIcon({ className: "", html: '<div class="hotel-pin">🏨</div>', iconSize: [34, 34], iconAnchor: [17, 17] }), zIndexOffset: 1500 })
         .bindPopup('<div class="ctx"><b>🏨 내 숙소</b><button data-ctx="hotelsort">숙소에서 가까운순</button><button data-ctx="hoteldel">숙소 지우기</button></div>').addTo(map);
       if (!opt) { const o = document.createElement("option"); o.value = "hotel"; o.textContent = "🏨 숙소에서 가까운순"; $("sort").appendChild(o); }
     } else if (opt) { if (state.sort === "hotel") { state.sort = "level"; $("sort").value = "level"; } opt.remove(); }
   }
   if (!NOMAP) drawHotel();
+  // 우리 여행 숙소(확정, data/our_hotels.js): 항상 🏨 핀 + 호텔 근처 추천 페이지로
+  const OURS = window.MATZIP_OUR_HOTELS || [];
+  if (!NOMAP) OURS.forEach((h) => {
+    L.marker([h.lat, h.lng], { icon: L.divIcon({ className: "", html: `<div class="our-pin">🏨</div><span class="our-lbl">${esc(h.short)}</span>`, iconSize: [34, 34], iconAnchor: [17, 17] }), zIndexOffset: 1600, title: h.name })
+      .bindPopup(`<div class="ctx"><b>🏨 ${esc(h.name)}</b><div class="ctx-sub">${esc(h.when)} · 우리 숙소</div><a class="ctx-a" href="near.html#${esc(h.id)}">📖 호텔 근처 추천 보기</a><button data-ctx="ournear" data-h="${esc(h.id)}">🍽 여기서 가까운 맛집 (목록)</button><button data-ctx="ourset" data-h="${esc(h.id)}">🧳 내 동선 숙소로 설정</button></div>`, { className: "ctxpop" })
+      .addTo(map);
+  });
   // 기준점(관광지·지도에서 고른 곳) 근처 추천
   function setRefPoint(ll, label) {
     if (watchId !== null) stopLocate();
@@ -1578,6 +1586,9 @@
       try { localStorage.setItem(HOTEL_LS, JSON.stringify(hotel)); } catch (err) { /* */ }
       map.closePopup(); drawHotel(); toast("숙소를 저장했어요 — 정렬에서 '숙소에서 가까운순'을 고르세요");
     }
+    const oh = t.dataset.h && OURS.find((h) => h.id === t.dataset.h);
+    if (t.dataset.ctx === "ournear" && oh) { map.closePopup(); setRefPoint(L.latLng(oh.lat, oh.lng), oh.short); }
+    if (t.dataset.ctx === "ourset" && oh) { hotel = { lat: oh.lat, lng: oh.lng, name: oh.short }; saveHotel(); map.closePopup(); toast(`🧳 내 동선 숙소: ${oh.short}`); if (state.tripDay) update(); }
     if (t.dataset.ctx === "hotelsort") { state.sort = "hotel"; $("sort").value = "hotel"; map.closePopup(); update(); if (curMode() === "map") setViewMode("split"); }
     if (t.dataset.ctx === "hoteldel") { hotel = null; try { localStorage.removeItem(HOTEL_LS); } catch (err) { /* */ } map.closePopup(); drawHotel(); update(); }
   });
