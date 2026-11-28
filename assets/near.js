@@ -8,6 +8,9 @@
   const CAT = Object.fromEntries((D.categories || []).map((c) => [c.name, c]));
   const $ = (id) => document.getElementById(id);
   const { esc, dist, walkTxt, mTxt, md, dLabel, dayStatus } = window.TripLib;
+  // 찜: 맛집지도와 같은 저장소 (상세계획의 '♥ 찜한 가게'에도 보임)
+  const FAV_LS = "matzip:fav";
+  const FAV = (() => { try { return new Set(JSON.parse(localStorage.getItem(FAV_LS) || "[]")); } catch (e) { return new Set(); } })();
   const NEAR_M = 1200; // '그 밖에' 목록: 직선 1.2km(걸어서 약 20분) 안
   const BOOK = { 앱예약: "📱 온라인 예약", 전화예약만: "☎️ 전화 예약", 원격줄서기: "🎫 원격 번호표", 현장방문: "🚶 예약 없이" };
   function bookBadge(r) {
@@ -40,7 +43,7 @@
     return `<li class="nc" id="c-${esc(r.id)}" data-id="${esc(r.id)}">
       <div class="nc-h"><span class="no" style="background:${color}">${no}</span>
         <div class="nc-t"><b>${esc(c.emoji)} ${esc(r.name_ko)}</b> ${stars(r.legend_level)}<small>${esc(r.name_ja || "")}</small></div>
-        <span class="walk" title="호텔에서 직선 ${mTxt(m)}">${walkTxt(m)}<small>${mTxt(m)}</small></span></div>
+        <span class="walk" title="호텔에서 직선 ${mTxt(m)}">${walkTxt(m)}<small>${mTxt(m)}</small></span>${r.extra ? "" : `<button type="button" class="fav" data-fav="${esc(r.id)}" aria-pressed="${FAV.has(r.id)}" aria-label="찜">${FAV.has(r.id) ? "♥" : "♡"}</button>`}</div>
       <div class="nc-m">${score}${g}${price}${bookBadge(r)}${award}${smoke}${r.extra ? '<span class="bd ex">맛집 DB 밖 추천</span>' : ""}</div>
       ${r.signature ? `<p class="sig">🍴 ${esc(r.signature)}</p>` : ""}
       ${it.note ? `<p class="note">${it.note}</p>` : ""}
@@ -143,6 +146,15 @@
   $("ctabs").innerHTML = HOTELS.map((h) => `<button type="button" role="tab" data-id="${esc(h.id)}"><b>${esc(h.city)}</b><span>${esc(h.when)}</span><small>${esc(h.short)}</small></button>`).join("");
   $("ctabs").addEventListener("click", (e) => { const b = e.target.closest("button[data-id]"); if (!b) return; history.replaceState(null, "", "#" + b.dataset.id); render(b.dataset.id); window.scrollTo({ top: 0 }); });
   document.addEventListener("click", (e) => {
+    const fb = e.target.closest("[data-fav]");
+    if (fb) {
+      const id = fb.dataset.fav, on = !FAV.has(id);
+      on ? FAV.add(id) : FAV.delete(id);
+      try { localStorage.setItem(FAV_LS, JSON.stringify([...FAV])); } catch (err) { /* */ }
+      fb.setAttribute("aria-pressed", String(on)); fb.textContent = on ? "♥" : "♡";
+      toast(on ? "찜했어요 — 상세계획·맛집지도에서도 보여요" : "찜을 뺐어요");
+      return;
+    }
     const c = e.target.closest("[data-copy]");
     if (c) { const t = c.dataset.copy; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast("주소를 복사했어요"), () => prompt("주소", t)); }
     const j = e.target.closest("[data-jump]");

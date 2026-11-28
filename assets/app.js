@@ -1535,7 +1535,7 @@
   const OURS = window.MATZIP_OUR_HOTELS || [];
   if (!NOMAP) OURS.forEach((h) => {
     L.marker([h.lat, h.lng], { icon: L.divIcon({ className: "", html: `<div class="our-pin">🏨</div><span class="our-lbl">${esc(h.short)}</span>`, iconSize: [34, 34], iconAnchor: [17, 17] }), zIndexOffset: 1600, title: h.name })
-      .bindPopup(`<div class="ctx"><b>🏨 ${esc(h.name)}</b><div class="ctx-sub">${esc(h.when)} · 우리 숙소</div><a class="ctx-a" href="near.html#${esc(h.id)}">📖 호텔 근처 추천 보기</a><button data-ctx="ournear" data-h="${esc(h.id)}">🍽 여기서 가까운 맛집 (목록)</button><button data-ctx="ourset" data-h="${esc(h.id)}">🧳 내 동선 숙소로 설정</button></div>`, { className: "ctxpop" })
+      .bindPopup(`<div class="ctx"><b>🏨 ${esc(h.name)}</b><div class="ctx-sub">${esc(h.when)} · 우리 숙소</div><a class="ctx-a" href="near.html#${esc(h.id)}">📖 호텔 근처 추천 보기</a><button data-ctx="ournear" data-h="${esc(h.id)}">🍽 여기서 가까운 맛집 (목록)</button><button data-ctx="ourset" data-h="${esc(h.id)}">🧳 내 동선 숙소로 설정</button></div>`, { className: "ctxpop", autoPanPaddingTopLeft: L.point(10, 70), autoPanPaddingBottomRight: L.point(10, 30) })
       .addTo(map);
   });
   // 기준점(관광지·지도에서 고른 곳) 근처 추천

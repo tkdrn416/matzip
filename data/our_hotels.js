@@ -142,7 +142,7 @@ window.MATZIP_OUR_HOTELS = [
 window.MATZIP_OUR_EXTRAS = [
   { id: "x-kurasu", hotel: "kyoto", name_ko: "Kurasu 교토 스탠드", name_ja: "Kurasu Kyoto Stand", category: "카페·킷사텐",
     signature: "핸드드립·라테 등 스페셜티 커피", lat: 34.986317, lng: 135.754562, address_ja: "京都府京都市下京区東油小路町552",
-    hours: "08:00-18:00 (L.O. 17:30~17:45)", closed: "휴무일은 공식 SNS 공지", hours_week: "all:08:00-18:00",
+    hours: "08:00-18:00 (L.O. 17:30~17:45)", closed: "공식 SNS 공지 확인", hours_week: "all:08:00-18:00",
     src: "https://kurasu.kyoto/pages/kurasu-kyoto-stand-cafe" },
   { id: "x-nakamura", hotel: "kyoto", name_ko: "나카무라 토키치 혼텐 교토역점", name_ja: "中村藤吉本店 京都駅店", category: "화과자·디저트",
     signature: "말차 파르페, 나마차 젤리(우지 말차)", lat: 34.98565, lng: 135.75775, address_ja: "京都府京都市下京区東塩小路町901 JR京都駅 西改札口前",

@@ -130,7 +130,7 @@ h2 small { font-weight: 400; color: var(--muted); font-size: 12.5px; }
 .day-n { flex: none; background: #1f1d1a; color: #fff; border-radius: 9px; font-size: 12.5px; font-weight: 800; padding: 5px 8px; }
 @media (prefers-color-scheme: dark) { .day-n { background: #f2eee6; color: #14120f; } }
 .day-h b { display: block; font-size: 17px; }
-.day-h span { font-size: 13px; color: var(--muted); }
+.day-h div span { font-size: 13px; color: var(--muted); }
 .tbadge { display: inline-block; background: var(--blue); color: #fff; font-size: 11px; border-radius: 6px; padding: 1px 6px; vertical-align: 2px; }
 .sleep { margin: 8px 0 0; font-size: 13px; }
 .tl { list-style: none; margin: 10px 0 0; padding: 0; }
@@ -159,3 +159,8 @@ h2 small { font-weight: 400; color: var(--muted); font-size: 12.5px; }
 .checks li { padding: 8px 0; font-size: 14px; line-height: 1.5; }
 .checks li + li { border-top: 1px solid var(--line); }
 .checks input { width: 18px; height: 18px; vertical-align: -3px; margin-right: 6px; }
+
+/* 찜 버튼 (맛집지도와 같은 matzip:fav) */
+.fav { flex: none; border: 1px solid var(--line); background: var(--card); border-radius: 999px; width: 34px; height: 34px; font-size: 17px; line-height: 1; color: #c5221f; display: grid; place-items: center; margin-left: 2px; }
+.fav[aria-pressed="true"] { background: #fde8ea; border-color: #f5b5bd; }
+@media (prefers-color-scheme: dark) { .fav { color: #ff9db3; } .fav[aria-pressed="true"] { background: #3a1a24; border-color: #6b2b3a; } }
