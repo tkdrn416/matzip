@@ -1603,7 +1603,14 @@
   const dm = (a, b) => { const dy = (a.lat - b.lat) * 111000, dx = (a.lng - b.lng) * 111000 * Math.cos((a.lat * Math.PI) / 180); return Math.hypot(dx, dy); };
   const dayById = (id) => trip.days.find((d) => d.id === id);
   const fmtDate = (s) => { const dt = new Date(s + "T00:00:00"); return `${dt.getMonth() + 1}/${dt.getDate()}(${"일월화수목금토"[dt.getDay()]})`; };
-  const dayLabel = (d) => `${trip.days.indexOf(d) + 1}일차${d.date ? " " + fmtDate(d.date) : ""}`;
+  // 'N일차'는 여행 날짜 기준(첫 체크인 날 = 1일차)으로 상세계획과 맞춤. 여행 밖 날짜는 날짜만, 날짜 없는 일차는 '동선 N'
+  const TRIP0 = OURS.length ? OURS.reduce((a, h) => (h.ci < a ? h.ci : a), "9") : null;
+  const TRIP1 = OURS.length ? OURS.reduce((a, h) => (h.co > a ? h.co : a), "") : null;
+  const dayLabel = (d) => {
+    if (!d.date) return `동선 ${trip.days.indexOf(d) + 1}`;
+    if (TRIP0 && d.date >= TRIP0 && d.date <= TRIP1) return `${Math.round((new Date(d.date + "T00:00:00") - new Date(TRIP0 + "T00:00:00")) / 864e5) + 1}일차 ${fmtDate(d.date)}`;
+    return TRIP0 ? fmtDate(d.date) : `${trip.days.indexOf(d) + 1}일차 ${fmtDate(d.date)}`;
+  };
   const saveHotel = () => { try { hotel ? localStorage.setItem(HOTEL_LS, JSON.stringify(hotel)) : localStorage.removeItem(HOTEL_LS); } catch (e) { /* */ } if (!NOMAP) drawHotel(); };
   // 숙소는 그날 경유지 중 하나라도 3km 안에 있을 때만 포함 (오사카 숙소 근처 가게가 교토 당일치기 목록을 채우지 않게)
   // 그날의 숙소: 직접 저장한 숙소 > 날짜에 맞는 우리 호텔(data/our_hotels.js, 체크인~체크아웃 날)

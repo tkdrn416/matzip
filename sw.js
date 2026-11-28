@@ -1,7 +1,7 @@
 // 오프라인 지원: 한 번 열어 두면 로밍이 끊겨도 목록·상세가 열리도록 앱 파일과 데이터를 저장.
 // 한국어 지도(OpenFreeMap) 타일은 본 적 있는 구역만 따로 저장(최대 TILE_MAX개) → 로밍이 끊겨도 가 본 동네 지도는 보임.
 // 구글 지도 타일은 약관상 저장하지 않음. GitHub Pages 등 https 에서만 동작.
-const CACHE = "matzip-v30";
+const CACHE = "matzip-v31";
 const TILE_CACHE = "matzip-tiles-v1";
 const TILE_MAX = 1500;
 const TILE_HOSTS = ["tiles.openfreemap.org"];
@@ -44,13 +44,16 @@ self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
   if (TILE_HOSTS.includes(url.hostname)) { e.respondWith(tileFetch(e.request)); return; }
   if (url.origin !== location.origin) return; // 그 밖의 외부 요청(구글 타일·예약 링크 등)은 그대로
-  // 네트워크 우선(최신 데이터), 실패하면 저장본
+  // 네트워크 우선(최신 데이터). 단, 로밍처럼 느리면 3초 뒤 저장본을 먼저 보여 주고 네트워크 응답은 다음을 위해 저장
+  const net = fetch(e.request).then((res) => {
+    if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); }
+    return res;
+  });
+  const cached = () => caches.match(e.request, { ignoreSearch: true });
+  const slow = new Promise((resolve) => setTimeout(() => cached().then((m) => m && resolve(m)), 3000));
   e.respondWith(
-    fetch(e.request)
-      .then((res) => {
-        if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, copy)); }
-        return res;
-      })
-      .catch(() => caches.match(e.request, { ignoreSearch: true }).then((m) => m || caches.match("./index.html")))
+    Promise.race([net, slow])
+      .catch(() => cached().then((m) => m || caches.match("./index.html")))
   );
+  e.waitUntil(net.catch(() => {}));
 });
