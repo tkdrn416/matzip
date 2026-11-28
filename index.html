@@ -21,8 +21,10 @@
   <meta name="apple-mobile-web-app-title" content="맛집">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="format-detection" content="telephone=no">
+<link rel="stylesheet" href="assets/nav.css">
 </head>
-<body>
+<body class="hasnav">
+<nav class="gnav" aria-label="페이지"><a href="./" aria-current="page">🗺 맛집지도</a><a href="near.html">🏨 호텔근처</a><a href="plan.html">📅 상세계획</a></nav>
   <div class="app">
     <aside class="panel" id="panel">
       <header class="head">
@@ -36,7 +38,6 @@
         <div class="chips" id="regionChips" role="group" aria-label="지역"></div>
         <div class="chips scroll" id="areaChips" role="group" aria-label="세부 지역" hidden></div>
         <div class="row quick">
-          <a class="chip ourhotel" href="near.html">🏨 호텔 근처</a>
           <button class="chip toggle trip" id="tripBtn" aria-pressed="false">🧳 내 동선</button>
           <button class="chip" id="locate">📍 가까운순</button>
           <button class="chip toggle" id="openNow" aria-pressed="false">🟢 지금 영업</button>

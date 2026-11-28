@@ -13,11 +13,12 @@
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="assets/vendor/maplibre/maplibre-gl.css">
-<link rel="stylesheet" href="assets/near.css">
+<link rel="stylesheet" href="assets/page.css">
+<link rel="stylesheet" href="assets/nav.css">
 </head>
 <body>
+<nav class="gnav" aria-label="페이지"><a href="./">🗺 맛집지도</a><a href="near.html" aria-current="page">🏨 호텔근처</a><a href="plan.html">📅 상세계획</a></nav>
 <header class="top">
-  <a class="back" href="./">← 맛집 지도</a>
   <h1>🏨 우리 호텔 근처</h1>
   <p class="sub">숙소에서 걸어서 갈 수 있는 맛집·카페 추천 · 거리와 우리 날짜 영업 여부는 자동 계산</p>
 </header>
@@ -33,6 +34,7 @@
 <script src="assets/vendor/maplibre/leaflet-maplibre-gl.js"></script>
 <script src="data/restaurants.js"></script>
 <script src="data/our_hotels.js"></script>
+<script src="assets/trip-lib.js"></script>
 <script src="assets/near.js"></script>
 <script>
   if ("serviceWorker" in navigator && location.protocol === "https:" && window.top === window.self) {

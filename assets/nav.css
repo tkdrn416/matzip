@@ -1,0 +1,19 @@
+/* 세 페이지 공통 상단 탭: 🗺 맛집지도 · 🏨 호텔근처 · 📅 상세계획 */
+.gnav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: calc(5px + env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) 5px max(8px, env(safe-area-inset-left));
+  background: #fbf8f3; border-bottom: 1px solid #e7e1d7; position: relative; z-index: 2500;
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif; }
+.gnav a { display: flex; align-items: center; justify-content: center; gap: 5px; height: 36px; border-radius: 10px; text-decoration: none;
+  color: #5c564c; font-size: 14.5px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; touch-action: manipulation; }
+.gnav a:hover { background: #f1ece4; }
+.gnav a[aria-current="page"] { background: #1f1d1a; color: #fff; }
+@media (prefers-color-scheme: dark) {
+  .gnav { background: #14120f; border-bottom-color: #34302a; }
+  .gnav a { color: #b3aa9c; }
+  .gnav a:hover { background: #2a2621; }
+  .gnav a[aria-current="page"] { background: #f2eee6; color: #14120f; }
+}
+@media (max-width: 360px) { .gnav a { font-size: 13px; gap: 3px; } }
+/* 지도 페이지: 화면 높이에서 탭만큼 빼기 */
+body.hasnav .app { height: calc(100dvh - 47px - env(safe-area-inset-top)); }
+body.hasnav .leaflet-top { top: 0; }
+@media (display-mode: standalone) { body.hasnav .app { padding-top: 0; } }

@@ -23,6 +23,16 @@
 카테고리: 🍶 이자카야·다치노미 55 · 🥟 중화·교자 47 · 🍲 우동·소바 43 · 🍜 라멘 39 · 🍱 일식·카이세키 37 · 🍣 스시·해산물 36 · 🍡 화과자·디저트 35 · 🍗 야키토리·닭요리 34 · ☕ 카페·킷사텐 31 · 🍤 튀김·돈카츠·규카츠 23 · 🐂 와규·스테이크 20 · 📍 기타 20 · 🍷 프렌치·이노베이티브 19 · 🥩 야키니쿠·호르몬 16 · 🥞 오코노미야키 15 · 🍳 경양식·오므라이스 12 · 🍛 카레 11 · 🐙 타코야키 8 · 🍢 쿠시카츠 8 · 🐟 장어 7 · 🥐 베이커리 6 · 🥢 두부·쇼진요리 3 · 🏮 시장·길거리음식 2
 <!-- STATS:END -->
 
+## 페이지 3개
+
+모든 페이지 맨 위 탭으로 오가요.
+
+| 탭 | 파일 | 내용 |
+|---|---|---|
+| 🗺 맛집지도 | `index.html` | 간사이 맛집 527곳 지도·목록·필터·예약·내 동선. 우리 호텔 두 곳은 🏨 핀 |
+| 🏨 호텔근처 | `near.html` | 교토 다이와 로이넷 에키마에 · 오사카 그레이스리 난바 기준 상황별 맛집·카페 추천, 우리 날짜 영업 여부 |
+| 📅 상세계획 | `plan.html` | 12/27~31 날짜별 일정·이동 방법·연말 휴무, 그날 쉬는 추천집 자동 표시, 내 동선·찜·메모·출발 전 체크 (숙소 비교 `hotels.html`은 여기서 링크) |
+
 ## 바로 쓰기
 
 | 하고 싶은 것 | 방법 |
@@ -108,6 +118,15 @@
 - 맛집 지도(`index.html`)에도 두 호텔이 🏨 핀으로 항상 보이고, 핀을 누르면 이 페이지 · 그 호텔 기준 가까운 맛집 · 내 동선 숙소로 설정.
 - 고치기: `data/our_hotels.js` — 숙소·브리핑·추천 목록(id = `restaurants.json`의 id) · 맛집 DB 밖 카페(`MATZIP_OUR_EXTRAS`: Kurasu·가이카도 카페·월든 우즈·나카무라 토키치·LiLo, 영업시간은 공식·여행 사이트 표기). 빌드 필요 없음.
 
+## 📅 상세계획 (`plan.html`)
+
+https://tkdrn416.github.io/matzip/plan.html
+
+- **날짜별 카드**(12/27 교토 도착 → 12/28 후시미 이나리·오사카 이동 → 12/29·30 오사카 → 12/31 귀국): 시간·이동 방법·식사 제안, 그날 밤 숙소, **그날 쉬는 호텔근처 추천집**(휴무 요일·연말 휴무 자동).
+- **📌 내 동선**: 맛집지도 '🧳 내 동선'에 그 날짜로 넣은 갈 곳이 그대로 보이고, "갈 곳 넣기/편집"(`index.html#plan-trip=날짜`) · "이 동선 근처 맛집"(`#plan-go=날짜`)으로 맛집지도와 오가요.
+- ♥ 찜한 가게(도시별, 우리 날짜 영업 표시) · 📝 날짜별 메모 · 🚃 이동 요약 · ✅ 출발 전 체크 — 메모·체크는 이 기기에만 저장.
+- 고치기: `data/trip_plan.js` (빌드 필요 없음).
+
 ## 🏨 숙소 고르기 (`hotels.html`)
 
 교토 12/27 1박 + 오사카 12/28~31 3박 숙소 비교 페이지. https://tkdrn416.github.io/matzip/hotels.html
@@ -177,7 +196,9 @@ exports/google-mymaps/  ← 구글 내 지도 가져오기용 CSV/KML (자동 �
 docs/LIST.md            ← 목록 문서 (자동 생성)
 scripts/build.py        ← 검증 + 지오코딩 + 위 파일들 생성
 index.html, assets/     ← 지도 웹앱 (Leaflet + OpenStreetMap)
-near.html               ← 우리 호텔 근처 추천 (assets/near.js·css, data/our_hotels.js)
+near.html               ← 우리 호텔 근처 추천 (assets/near.js, data/our_hotels.js)
+plan.html               ← 상세계획 (assets/plan.js, data/trip_plan.js)
+assets/nav.css          ← 세 페이지 공통 상단 탭 · page.css = 호텔근처·상세계획 공통 스타일, trip-lib.js = 거리·휴무 계산
 hotels.html             ← 숙소 고르기 (assets/hotels.js·css, data/hotels.js)
 data/hotels_prices.json ← 구글 호텔 조회 결과 (scripts/hotel_prices.js)
 scripts/build_hotels.py ← 숙소 페이지 데이터 생성(권역 추천·고른 기준)
