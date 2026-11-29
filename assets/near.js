@@ -168,6 +168,8 @@
     const has = (k) => H.sections.some((s) => s.k === k);
     if (slot.meal === "dinner" && has("dinner")) return "dinner";
     if (slot.meal === "lunch" && has("lunch")) return "lunch";
+    if (slot.meal === "lunch" && has("ramen")) return "ramen";
+    if (slot.meal === "lunch" && has("morning")) return "morning";
     return "all";
   }
   function mealCat(h) {
@@ -306,7 +308,7 @@
     const choose = TripLib.chooseSlots().some((s) => TripLib.slotKey(s) === TripLib.slotKey(slot));
     if (!choose) return "";
     const on = TripLib.loadPicks(localStorage)[TripLib.slotKey(slot)] === r.id;
-    const inCmp = TripLib.loadCmp(localStorage).includes(r.id);
+    const inCmp = TripLib.loadCmp(localStorage, slot).includes(r.id);
     const cmp = slot.meal === "dinner" ? `<button type="button" class="btn sec" data-cmp="${esc(r.id)}">${inCmp ? "비교에서 빼기" : "저녁 비교"}</button>` : "";
     return `<div class="cta2">${cmp}<button type="button" class="btn pri" data-pick="${esc(r.id)}">${on ? "이 끼니에서 빼기" : esc(slot.label) + "에 이걸로"}</button></div>`;
   }
@@ -331,6 +333,7 @@
         <div class="stat"><b>${r.google_rating ? "⭐ " + r.google_rating : "–"}</b><span>구글${r.google_reviews ? " " + Number(r.google_reviews).toLocaleString("ko-KR") : ""}</span></div>
       </div>
       ${r.dish ? `<p class="sh-dish">🍴 ${esc(r.dish)}</p>` : `<p class="sh-dish catfall">${esc(c.emoji)} ${esc(r.category || "")}</p>`}
+      ${mealButtons(r)}
       ${it.note ? `<p class="sh-note">${it.note}</p>` : r.why ? `<p class="sh-note">${esc(r.why)}</p>` : ""}
       ${(() => {
         const raw = r.serves || r.signature || "";
@@ -346,7 +349,6 @@
         }
         return extra ? `<p class="sh-sig">${esc(extra)}</p>` : "";
       })()}
-      ${mealButtons(r)}
       <div class="smap" id="smap" aria-label="호텔에서 가게까지"></div>
       <div class="cta2"><a class="btn pri" href="${esc(dirUrl(r))}" target="_blank" rel="noopener">🧭 길찾기</a>${second}</div>
       <div class="sh-lbl">우리 날짜</div>
@@ -368,14 +370,30 @@
     sheetOpen = true;
   }
   let smap = null;
+  function dropMap(m) {
+    if (!m) return;
+    try { m.off(); m.remove(); } catch (e) { /* 시트를 닫는 중 타일 레이어가 위치를 묻지 않게 */ }
+  }
   function drawSheetMap(it) {
-    if (smap) { smap.remove(); smap = null; }
+    dropMap(smap); smap = null;
     const el = $("smap"); if (!el || !window.L) return;
-    smap = makeMap(el, { zoomControl: false, dragging: false, touchZoom: false, scrollWheelZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false, attributionControl: false });
-    hotelMarker().addTo(smap);
-    L.polyline([[H.lat, H.lng], [it.r.lat, it.r.lng]], { color: it.color, weight: 3, opacity: .8, dashArray: "5 7" }).addTo(smap);
-    L.marker([it.r.lat, it.r.lng], { icon: L.divIcon({ className: "", html: `<div class="npin" style="background:${it.color}">${it.no || esc((CAT[it.r.category] || { emoji: "📍" }).emoji)}</div>`, iconSize: [28, 28], iconAnchor: [14, 14] }), interactive: false }).addTo(smap);
-    setTimeout(() => { smap.invalidateSize(); smap.fitBounds(L.latLngBounds([[H.lat, H.lng], [it.r.lat, it.r.lng]]).pad(0.45), { maxZoom: 17 }); }, 280);
+    const build = () => {
+      if (!sheetOpen || !el.isConnected) return;
+      if (el.clientWidth < 2 || !$("sheet").classList.contains("on")) { requestAnimationFrame(build); return; }
+      if (smap) return;
+      smap = makeMap(el, { zoomControl: false, dragging: false, touchZoom: false, scrollWheelZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false, attributionControl: false });
+      const m = smap;
+      hotelMarker().addTo(m);
+      L.polyline([[H.lat, H.lng], [it.r.lat, it.r.lng]], { color: it.color, weight: 3, opacity: .8, dashArray: "5 7" }).addTo(m);
+      L.marker([it.r.lat, it.r.lng], { icon: L.divIcon({ className: "", html: `<div class="npin" style="background:${it.color}">${it.no || esc((CAT[it.r.category] || { emoji: "📍" }).emoji)}</div>`, iconSize: [28, 28], iconAnchor: [14, 14] }), interactive: false }).addTo(m);
+      const fit = () => {
+        if (m !== smap || !m._mapPane) return;
+        try { m.invalidateSize(false); m.fitBounds(L.latLngBounds([[H.lat, H.lng], [it.r.lat, it.r.lng]]).pad(0.45), { maxZoom: 17, animate: false }); }
+        catch (e) { /* 시트가 아직 높이가 없으면 다음 프레임 */ }
+      };
+      m.whenReady(() => requestAnimationFrame(fit));
+    };
+    requestAnimationFrame(build);
   }
   function closeSheet(viaPop) {
     if (!sheetOpen) return;
@@ -430,7 +448,7 @@
     }
     const cm = t.closest("[data-cmp]");
     if (cm) {
-      const res = TripLib.commitCmp(localStorage, cm.dataset.cmp);
+      const res = TripLib.commitCmp(localStorage, cm.dataset.cmp, S.meal);
       if (!res.ok) toast("저녁 비교는 3곳까지예요");
       else { toast(res.on ? "비교에 넣었어요. 상세계획에서 나란히 봐요" : "비교에서 뺐어요"); openSheet(cm.dataset.cmp, true); }
       return;
@@ -438,14 +456,14 @@
     const dt = t.closest("[data-date]");
     if (dt) {
       if (!dt.dataset.date) { S.date = ""; render(); return; }
-      const slot = TripLib.slotOn(dt.dataset.date, S.meal && S.meal.meal);
-      if (slot && TripLib.chooseSlots().some((s) => TripLib.slotKey(s) === TripLib.slotKey(slot))) {
+      const slot = TripLib.pickSlot(dt.dataset.date, S.meal && S.meal.meal);
+      if (slot) {
         TripLib.writeMeal(localStorage, slot);
         S.meal = slot;
         if (slot.hotel !== S.hid) prepare(slot.hotel);
         S.cat = catForMeal(slot);
         S.date = slot.date;
-      } else S.date = dt.dataset.date;
+      }
       render(); return;
     }
     if (t.closest("[data-walk]")) { S.walk = !S.walk; render(); return; }

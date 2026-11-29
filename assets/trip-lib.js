@@ -285,6 +285,53 @@
     const slots = MEAL_SLOTS.filter((s) => s.date === date);
     return slots.find((s) => s.meal === meal) || slots[0] || null;
   }
+  function hotelOn(date, time) {
+    if (date < "2026-12-28" || (date === "2026-12-28" && toMin(time) < 16 * 60)) return "kyoto";
+    return "osaka";
+  }
+  // 여행 칸이 아니면 같은 시각을 그대로 남긴다. 오늘 저녁이 12/29가 아니어도 다른 페이지가 그 시를 본다.
+  function hourSlot(date, time) {
+    const known = slotByKey((date || "") + "|" + (time || ""));
+    if (known) return known;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(date || "")) || !/^\d{1,2}:\d{2}$/.test(String(time || ""))) return null;
+    const t = padHm(time);
+    const meal = toMin(t) < 16 * 60 ? "lunch" : "dinner";
+    const x = md(date);
+    return { date, time: t, meal, label: `${x.m}/${x.d} ${meal === "lunch" ? "점심" : "저녁"} ${t}`, hotel: hotelOn(date, t), hour: true };
+  }
+  function pickSlot(date, meal) {
+    const choose = chooseSlots().filter((s) => s.date === date);
+    return choose.find((s) => s.meal === meal) || choose[0] || null;
+  }
+  function slotFocus(slot) {
+    if (!slot) return null;
+    if (slot.date === "2026-12-29" && slot.meal === "lunch") return { region: "nara", lat: 34.6851, lng: 135.843, n: "나라공원", hotel: slot.hotel };
+    const home = SAVE_AREAS.find((a) => a.n.indexOf(slot.hotel === "kyoto" ? "교토" : "오사카") === 0);
+    return { region: slot.hotel === "kyoto" ? "kyoto" : "osaka", hotel: slot.hotel, lat: home && home.lat, lng: home && home.lng, n: home && home.n };
+  }
+  function bestOpen(list, slot, taken) {
+    const focus = slotFocus(slot);
+    if (!focus || focus.lat == null) return null;
+    const origin = { lat: focus.lat, lng: focus.lng };
+    const min = toMin(slot.time);
+    const pool = (list || []).filter((r) => r && r.id && r.lat != null && !taken.has(r.id) && (!focus.region || r.region === focus.region) && dayStatus(r, slot.date, min).s !== "x");
+    const near = pool.filter((r) => dist(origin, r) <= 1500);
+    const use = near.length ? near : pool;
+    use.sort((a, b) => (b.legend_level || 0) - (a.legend_level || 0) || (b.tabelog_score || 0) - (a.tabelog_score || 0) || dist(origin, a) - dist(origin, b));
+    return use[0] || null;
+  }
+  function fillSlots(list, picks) {
+    const taken = new Set(Object.values(picks || {}).filter(Boolean));
+    const chosen = [];
+    chooseSlots().forEach((slot) => {
+      if ((picks || {})[slotKey(slot)]) return;
+      const place = bestOpen(list, slot, taken);
+      if (!place) return;
+      taken.add(place.id);
+      chosen.push({ slot, place });
+    });
+    return { chosen };
+  }
   function readMeal(store) {
     if (!store || !store.getItem) return { kind: "unset" };
     const raw = store.getItem(MEAL_LS);
@@ -292,13 +339,14 @@
     let v;
     try { v = JSON.parse(raw); } catch (e) { return { kind: "unset" }; }
     if (v && v.now) return { kind: "now" };
-    const slot = v && slotByKey((v.date || "") + "|" + (v.time || ""));
-    return slot ? { kind: "slot", slot } : { kind: "unset" };
+    const slot = v && hourSlot(v.date, v.time);
+    if (!slot) return { kind: "unset" };
+    return slot.hour ? { kind: "hour", slot } : { kind: "slot", slot };
   }
   function writeMeal(store, slotOrNow) {
     if (!store || !store.setItem) return null;
     if (!slotOrNow) { store.setItem(MEAL_LS, JSON.stringify({ now: true })); return null; }
-    const slot = slotByKey(slotKey(slotOrNow));
+    const slot = hourSlot(slotOrNow.date, slotOrNow.time);
     if (!slot) return null;
     store.setItem(MEAL_LS, JSON.stringify({ date: slot.date, time: slot.time }));
     return slot;
@@ -306,13 +354,13 @@
   function activeMeal(store, now) {
     const r = readMeal(store);
     if (r.kind === "now") return null;
-    if (r.kind === "slot") return r.slot;
+    if (r.kind === "slot" || r.kind === "hour") return r.slot;
     return nextMeal(now || { date: "2026-11-30", min: 0 });
   }
   function ensureMeal(store, now) {
     const r = readMeal(store);
     if (r.kind === "now") return null;
-    if (r.kind === "slot") return r.slot;
+    if (r.kind === "slot" || r.kind === "hour") return r.slot;
     const slot = nextMeal(now || { date: "2026-11-30", min: 0 });
     writeMeal(store, slot);
     return slot;
@@ -335,15 +383,30 @@
     else next[slotKey(hit)] = id;
     return next;
   }
-  function loadCmp(store) {
-    if (!store || !store.getItem) return [];
+  function cmpMap(store) {
+    if (!store || !store.getItem) return {};
     try {
       const v = JSON.parse(store.getItem(CMP_LS) || "null");
-      return Array.isArray(v) ? v.filter((x) => typeof x === "string").slice(0, 3) : [];
-    } catch (e) { return []; }
+      if (!v || typeof v !== "object" || Array.isArray(v)) return {};
+      const out = {};
+      Object.keys(v).forEach((k) => {
+        if (Array.isArray(v[k])) out[k] = v[k].filter((x) => typeof x === "string").slice(0, 3);
+      });
+      return out;
+    } catch (e) { return {}; }
   }
-  function saveCmp(store, list) {
-    if (store && store.setItem) store.setItem(CMP_LS, JSON.stringify((list || []).slice(0, 3)));
+  function loadCmp(store, slot) {
+    return (cmpMap(store)[slotKey(slot)] || []).slice();
+  }
+  function saveCmp(store, slot, list) {
+    if (!store || !store.setItem) return;
+    const map = cmpMap(store);
+    const key = slotKey(slot);
+    if (!key) return;
+    const next = (list || []).filter((x) => typeof x === "string").slice(0, 3);
+    if (next.length) map[key] = next;
+    else delete map[key];
+    store.setItem(CMP_LS, JSON.stringify(map));
   }
   function toggleCmp(list, id) {
     const cur = (list || []).filter((x) => typeof x === "string").slice(0, 3);
@@ -355,11 +418,12 @@
     const cur = (list || []).filter((x) => typeof x === "string").slice(0, 3);
     return !cur.includes(id) && cur.length >= 3;
   }
-  function commitCmp(store, id) {
-    const cur = loadCmp(store);
-    if (cmpFull(cur, id)) return { ok: false, list: cur, on: false };
+  function commitCmp(store, id, slot) {
+    const dinner = slot && chooseSlots().some((s) => slotKey(s) === slotKey(slot) && s.meal === "dinner");
+    const cur = dinner ? loadCmp(store, slot) : [];
+    if (!dinner || cmpFull(cur, id)) return { ok: false, list: cur, on: false };
     const list = toggleCmp(cur, id);
-    saveCmp(store, list);
+    saveCmp(store, slot, list);
     return { ok: true, list, on: list.includes(id) };
   }
   const PRICE_KO = { 1: "¥", 2: "¥¥", 3: "¥¥¥", 4: "¥¥¥¥" };
@@ -380,23 +444,47 @@
   function compareRows(rs, hotel, slot) {
     return (rs || []).slice(0, 3).map((r) => slotCard(r, hotel, slot)).filter(Boolean);
   }
+  function mealMins(stop) {
+    const s = stop && stop.kind === "meal" ? slotByKey(stop.slot) : null;
+    return s ? toMin(s.time) : null;
+  }
+  // 점심은 저녁보다 앞. 그날 길에서 40분보다 먼 저녁은 첫 장소 앞에 두지 않고 하루의 끝에 붙인다.
+  function orderStops(stops) {
+    const anchors = [], meals = [];
+    (stops || []).forEach((s) => { if (s && s.kind === "meal") meals.push(s); else if (s) anchors.push(s); });
+    meals.sort((a, b) => (mealMins(a) || 0) - (mealMins(b) || 0));
+    let out = anchors.slice();
+    meals.forEach((p) => {
+      const t = mealMins(p);
+      const dinner = t != null && t >= 16 * 60;
+      const far = anchors.length > 0 && anchors.every((a) => walkMin(dist(a, p)) > 40);
+      let bestI = out.length, best = Infinity, found = false;
+      for (let i = 0; i <= out.length; i++) {
+        if (dinner && far && i !== out.length) continue;
+        if (dinner && i === 0 && out.length && out[0].kind !== "meal" && walkMin(dist(out[0], p)) > 40) continue;
+        if (t != null) {
+          const prev = out.slice(0, i).filter((s) => s.kind === "meal").pop();
+          const next = out.slice(i).find((s) => s.kind === "meal");
+          if (prev && mealMins(prev) > t) continue;
+          if (next && mealMins(next) < t) continue;
+        }
+        const a = out[i - 1], b = out[i];
+        let add = 0;
+        if (a) add += dist(a, p);
+        if (b) add += dist(p, b);
+        if (a && b) add -= dist(a, b);
+        if (!found || add < best - 0.5) { best = add; bestI = i; found = true; }
+      }
+      out.splice(bestI, 0, p);
+    });
+    return out;
+  }
   function placeMeal(stops, place, key) {
     const slot = (place && place.slot) || key || "";
     const rest = (stops || []).filter((s) => !(s && s.kind === "meal" && s.slot === slot));
-    if (!place) return rest;
+    if (!place) return orderStops(rest);
     const p = { n: place.n, lat: +place.lat, lng: +place.lng, id: place.id || "", kind: "meal", slot };
-    let bestI = 0, best = Infinity;
-    for (let i = 0; i <= rest.length; i++) {
-      const a = rest[i - 1], b = rest[i];
-      let add = 0;
-      if (a) add += dist(a, p);
-      if (b) add += dist(p, b);
-      if (a && b) add -= dist(a, b);
-      if (add < best - 0.5) { best = add; bestI = i; }
-    }
-    const out = rest.slice();
-    out.splice(bestI, 0, p);
-    return out;
+    return orderStops(rest.concat(p));
   }
   function withMealStop(trip, slot, place) {
     const key = slotKey(slot);
@@ -447,9 +535,48 @@
     }
     return out;
   }
-  const SHORTLIST = ["./", "./index.html", "./list.html", "./near.html", "./plan.html", "./sw.js", "./assets/app.js", "./assets/plan.js", "./assets/near.js", "./assets/trip-lib.js", "./assets/style.css", "./assets/page.css", "./assets/nav.css", "./assets/nomap.js", "./data/restaurants.js", "./data/our_hotels.js", "./data/trip_plan.js", "./data/landmarks.js", "./data/streets.js"];
+  const SHORTLIST = ["./", "./index.html", "./list.html", "./near.html", "./plan.html", "./sw.js", "./assets/app.js", "./assets/plan.js", "./assets/near.js", "./assets/trip-lib.js", "./assets/style.css", "./assets/page.css", "./assets/nav.css", "./assets/nomap.js", "./assets/vendor/leaflet/leaflet.css", "./assets/vendor/leaflet/leaflet.js", "./assets/vendor/maplibre/maplibre-gl.css", "./assets/vendor/maplibre/maplibre-gl.js", "./assets/vendor/maplibre/leaflet-maplibre-gl.js", "./data/restaurants.js", "./data/our_hotels.js", "./data/trip_plan.js", "./data/landmarks.js", "./data/streets.js"];
+  function missingUrls(urls, cached) {
+    const have = new Set(cached || []);
+    return (urls || []).filter((u) => !have.has(u));
+  }
+  function glyphRanges() {
+    const out = ["0-255"];
+    for (let u = 0xac00; u <= 0xd7ff; u += 256) out.push(u + "-" + (u + 255));
+    return out;
+  }
+  function fontStacks(style) {
+    const fonts = new Set();
+    const walk = (node) => {
+      if (!node) return;
+      if (Array.isArray(node)) {
+        if (node[0] === "literal" && Array.isArray(node[1])) node[1].forEach((f) => { if (typeof f === "string") fonts.add(f); });
+        else if (node.length && node.every((x) => typeof x === "string")) node.forEach((f) => fonts.add(f));
+        else node.forEach(walk);
+      }
+    };
+    (style.layers || []).forEach((ly) => walk(ly.layout && ly.layout["text-font"]));
+    return [...fonts];
+  }
+  function styleExtras(style, capLeft) {
+    if (!style || !style.glyphs || !style.sprite) return { urls: [], streets: false };
+    const sprite = String(style.sprite).replace(/\/$/, "");
+    const sprites = ["", "@2x"].reduce((a, s) => a.concat([sprite + s + ".json", sprite + s + ".png"]), []);
+    const glyphs = [];
+    fontStacks(style).forEach((f) => glyphRanges().forEach((rg) => {
+      glyphs.push(String(style.glyphs).replace("{fontstack}", encodeURIComponent(f)).replace("{range}", rg));
+    }));
+    const urls = sprites.concat(glyphs);
+    if (!urls.length || urls.length > capLeft) return { urls: [], streets: false };
+    return { urls, streets: true };
+  }
+  function saveLine(saved, missed, streets) {
+    const miss = missed ? ` · ${missed}장 실패` : "";
+    const road = streets ? "" : " 길은 온라인을 한 번 본 뒤에야 남습니다.";
+    return `저장했어요. 타일 ${saved}장${miss} · 호텔, 기온, 난바, 나라공원.${road}`;
+  }
 
-  window.TripLib = { esc, W, WK, dist, walkMin, walkTxt, mTxt, md, dLabel, weekOf, closures, dayStatus, openNow, TRIP_DATES, CLOCK, MEAL_SLOTS, tripMarks, pointLine, pointJa, localPhone, yearEndUnconfirmed, mustBook, callTargets, callWhen, callSlot, callSentence, nextMeal, walkIn, openingCue, closedLabel, factsLine, chooseSlots, slotKey, slotByKey, slotOn, readMeal, writeMeal, activeMeal, ensureMeal, loadPicks, savePicks, setPick, loadCmp, saveCmp, toggleCmp, cmpFull, commitCmp, priceBand, bookBand, slotCard, compareRows, placeMeal, withMealStop, commitPick, legMinutes, tripTiles, SAVE_AREAS, SHORTLIST, TILE_CAP, MEAL_LS, PICK_LS, CMP_LS };
+  window.TripLib = { esc, W, WK, dist, walkMin, walkTxt, mTxt, md, dLabel, weekOf, closures, dayStatus, openNow, TRIP_DATES, CLOCK, MEAL_SLOTS, tripMarks, pointLine, pointJa, localPhone, yearEndUnconfirmed, mustBook, callTargets, callWhen, callSlot, callSentence, nextMeal, walkIn, openingCue, closedLabel, factsLine, chooseSlots, slotKey, slotByKey, slotOn, pickSlot, slotFocus, bestOpen, fillSlots, readMeal, writeMeal, activeMeal, ensureMeal, loadPicks, savePicks, setPick, loadCmp, saveCmp, toggleCmp, cmpFull, commitCmp, priceBand, bookBand, slotCard, compareRows, placeMeal, withMealStop, commitPick, legMinutes, tripTiles, missingUrls, styleExtras, saveLine, SAVE_AREAS, SHORTLIST, TILE_CAP, MEAL_LS, PICK_LS, CMP_LS };
 })();
 
 /* 공통 선 아이콘 (24px, stroke). TripLib.icon("plane") → <svg> 문자열. 일정 데이터의 이모지는 iconFor 로 바꿈 */

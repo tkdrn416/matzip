@@ -16,7 +16,9 @@
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* 개인정보 보호 모드 */ } },
   };
   const MEMO = "matzip:plan-memo", CHECK = "matzip:plan-check2";
-  const jst = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+  const nowJ = new Date(Date.now() + 9 * 3600e3);
+  const jst = nowJ.toISOString().slice(0, 10);
+  const minNow = nowJ.getUTCHours() * 60 + nowJ.getUTCMinutes();
   const first = P.days[0].d, last = P.days[P.days.length - 1].d;
   const WK = "일월화수목금토";
 
@@ -27,19 +29,17 @@
   const ckSaved = ls.get(CHECK, {});
   const ckOn = (i) => (i in ckSaved ? ckSaved[i] : !!(P.checks[i] && P.checks[i].done));
   const ckText = (c) => (typeof c === "string" ? c : c.t);
-  const bootMeal = window.TripLib.ensureMeal(localStorage, { date: jst, min: 12 * 60 });
-  const S = { tab: "day", day: bootMeal ? bootMeal.date : (P.days.some((d) => d.d === jst) ? jst : first) };
-  function mealForDay(date) {
-    const prev = TripLib.readMeal(localStorage);
-    const meal = prev.kind === "slot" ? prev.slot.meal : "dinner";
-    const choose = TripLib.chooseSlots().filter((s) => s.date === date);
-    return choose.find((s) => s.meal === meal) || choose[0] || TripLib.slotOn(date, meal);
-  }
+  const bootMeal = window.TripLib.ensureMeal(localStorage, { date: jst, min: minNow });
+  const inPlan = (d) => P.days.some((x) => x.d === d);
+  const S = { tab: "day", day: bootMeal && inPlan(bootMeal.date) ? bootMeal.date : (inPlan(jst) ? jst : first) };
   function setDay(date) {
     if (!P.days.some((d) => d.d === date)) return;
     S.day = date;
-    const slot = mealForDay(date);
-    if (slot) TripLib.writeMeal(localStorage, slot);
+  }
+  function slotHref(slot) {
+    const focus = TripLib.slotFocus(slot);
+    if (focus && focus.region === "nara") return "./#slot=" + encodeURIComponent(TripLib.slotKey(slot));
+    return "near.html#" + slot.hotel;
   }
 
   // 호텔 근처 추천 가게 중 그날 쉬는 곳 / 연말 확인 필요한 곳 (체크아웃 날엔 아침·라멘·카페만)
@@ -146,18 +146,20 @@
       const id = picks[TripLib.slotKey(slot)];
       const r = id && BY.get(id);
       const h = HB[slot.hotel];
+      const focus = TripLib.slotFocus(slot);
+      const where = focus && focus.region === "nara" ? focus.n : ((h && h.short) || "호텔");
       const on = cur && TripLib.slotKey(cur) === TripLib.slotKey(slot) ? " on" : "";
-      if (!r) return `<button type="button" class="slot empty${on}" data-slot="${esc(TripLib.slotKey(slot))}"><b>${esc(slot.label)}</b><span>아직 없음 · ${esc((h && h.short) || "호텔")} 근처에서 고르기</span></button>`;
+      if (!r) return `<button type="button" class="slot empty${on}" data-slot="${esc(TripLib.slotKey(slot))}"><b>${esc(slot.label)}</b><span>아직 없음 · ${esc(where)} 근처에서 고르기</span></button>`;
       const card = TripLib.slotCard(r, h, slot);
       return `<div class="slot${on}"><button type="button" class="slot-h" data-slot="${esc(TripLib.slotKey(slot))}"><b>${esc(slot.label)}</b><span>${esc(r.name_ko)}</span></button>
         <a class="slot-b" href="near.html#${esc(slot.hotel)}/${encodeURIComponent(r.id)}">${card.dish ? `<span class="rdish">🍴 ${esc(card.dish)}</span>` : ""}<span>🚶 ${card.walk == null ? "" : card.walk + "분 · "}${esc((h && h.short) || "")}</span>${dotsHtml(card.marks)}</a>
-        <button type="button" class="linkbtn" data-clear="${esc(TripLib.slotKey(slot))}">빼기</button></div>`;
+        <button type="button" class="linkbtn slot-x" data-clear="${esc(TripLib.slotKey(slot))}">빼기</button></div>`;
     }).join("");
-    return `<div class="sec-h"><h2>이 날의 한 끼</h2><small>지도·목록·호텔 근처의 ‘이걸로’가 이 칸을 채워요</small></div><div class="slots">${cards}</div>`;
+    return `<div class="sec-h"><h2>이 날의 한 끼</h2><small>지도·목록·호텔 근처의 ‘이걸로’가 이 칸을 채워요</small></div><div class="slots">${cards}</div><button type="button" class="linkbtn slot-x" data-fillall>빈 칸 채우기</button>`;
   }
   function renderCompare(day) {
     const slot = TripLib.chooseSlots().find((s) => s.date === day.d && s.meal === "dinner");
-    const ids = TripLib.loadCmp(localStorage);
+    const ids = TripLib.loadCmp(localStorage, slot);
     if (!slot || !ids.length) return "";
     const rows = TripLib.compareRows(ids.map((id) => BY.get(id)).filter(Boolean), HB[slot.hotel], slot);
     if (!rows.length) return "";
@@ -194,6 +196,8 @@
         <h2>${esc(day.title)}</h2>
         ${sleep ? `<a class="sl" href="near.html#${sleep.id}">${icon("bed")} ${esc(sleep.short)} · 근처 맛집 ›</a>` : `<span class="sl">${icon("plane")} 귀국일</span>`}
       </section>
+      ${renderChosen(day)}
+      ${renderCompare(day)}
       <a class="minicard card" href="./#plan-go=${day.d}" aria-label="지도에서 이날 근처 맛집 보기">
         <div id="mini" class="mini"></div>
         <div class="mini-cap"><span>${icon("route")} ${stops.length ? `숙소 → ${stops.map((s) => esc(s.n)).join(" → ")}` : (day.pins || []).length ? (day.pins || []).map((s) => esc(s.n)).join(" → ") : cityOf(day) === "move" ? "교토 숙소 → 오사카 숙소" : "숙소 주변"}</span><b>지도에서 맛집 ›</b></div>
@@ -201,8 +205,6 @@
       ${day.tbd ? `<div class="tbd card pad"><div class="tbd-h">${icon("sparkle")} <b>아직 정하지 않은 날이에요</b></div>
         ${(day.ideas || []).length ? `<div class="tbd-l">후보</div><div class="ideas">${day.ideas.map((x) => x.indexOf("나라 당일치기") === 0 ? `<a href="./#plan-nara=${day.d}">${esc(x)}</a>` : `<span>${esc(x)}</span>`).join("")}</div>` : ""}
         <div class="btnrow"><a class="btn pri sm" href="./#plan-trip=${day.d}">${icon("edit")} 갈 곳 정하기</a><a class="btn sec sm" href="near.html#${esc(day.sleep || day.city)}">${icon("food")} 호텔 근처 맛집</a></div></div>` : ""}
-      ${renderChosen(day)}
-      ${renderCompare(day)}
       <div class="sec-h"><h2>${day.tbd ? "정해진 것·주의" : "타임라인"}</h2></div>
       <ol class="tl card">${day.items.map((it) => `<li><span class="ti">${iconFor(it.i)}</span><div class="tc">${it.t ? `<span class="tt">${esc(it.t)}</span>` : ""}${it.h}${it.near ? `<br><a class="go" href="near.html#${it.near}">${esc(HB[it.near] ? HB[it.near].city : "")} 호텔 근처 추천 보기 ›</a>` : ""}</div></li>`).join("")}</ol>
       ${meals.length ? `<div class="sec-h"><h2>이날 먹을 곳</h2><small>우리 추천 중 이날 여는 곳 · 종류별 2곳</small></div><div class="meals">${meals.map(mealCard).join("")}<a class="meal more" href="near.html#${esc(day.sleep || day.city)}"><span class="mt">${icon("list")}</span><span class="mb"><b>전체 보기</b><span>호텔 근처 추천 모두</span></span></a></div>` : ""}
@@ -305,12 +307,23 @@
       }
       render(true); return;
     }
+    const all = e.target.closest("[data-fillall]");
+    if (all) {
+      const result = TripLib.fillSlots(D.restaurants, TripLib.loadPicks(localStorage));
+      result.chosen.forEach(({ slot, place }) => {
+        const res = TripLib.commitPick(localStorage, trip, slot, { n: place.name_ko, lat: place.lat, lng: place.lng, id: place.id });
+        if (res.ok) trip = res.trip;
+      });
+      ls.set("matzip:trip", trip);
+      toast(result.chosen.length ? `빈 칸 ${result.chosen.length}곳을 채웠어요` : "비어 있는 칸이 없어요");
+      render(true); return;
+    }
     const sl = e.target.closest("[data-slot]");
     if (sl) {
       const slot = TripLib.slotByKey(sl.dataset.slot);
       if (slot) TripLib.writeMeal(localStorage, slot);
       const id = TripLib.loadPicks(localStorage)[sl.dataset.slot];
-      if (!id && slot) { location.href = "near.html#" + slot.hotel; return; }
+      if (!id && slot) { location.href = slotHref(slot); return; }
       render(true); return;
     }
     const dy = e.target.closest("[data-day]"); if (dy && dy.dataset.day) { setDay(dy.dataset.day); render(true); }
@@ -367,23 +380,56 @@
     const tiles = TripLib.tripTiles({ template: tpl || undefined });
     const shell = TripLib.SHORTLIST;
     const styles = ["https://tiles.openfreemap.org/styles/liberty", "https://tiles.openfreemap.org/styles/dark"];
-    const total = shell.length + styles.length + tiles.length;
-    let done = 0;
+    let extras = [], streets = false;
+    try {
+      const res = await fetch(styles[0]);
+      if (res.ok) {
+        const copy = res.clone();
+        const style = await res.json();
+        await tileCache.put(styles[0], copy);
+        const pack = TripLib.styleExtras(style, TripLib.TILE_CAP - tiles.length);
+        extras = pack.urls;
+        streets = pack.streets;
+      }
+    } catch (e) { streets = false; }
+    const tileUrls = tiles.map((t) => t.url);
+    const have = [];
+    for (const u of tileUrls.concat(styles, extras)) {
+      if (await tileCache.match(u)) have.push(u);
+    }
+    const need = new Set(TripLib.missingUrls(tileUrls.concat(styles, extras), have));
+    const total = shell.length + styles.length + tiles.length + extras.length;
+    let done = 0, tileMiss = 0, streetMiss = 0;
     const app = await caches.open("matzip-v44");
     const tick = () => { done += 1; prog.textContent = `저장 ${done}/${total} · 타일 상한 ${TripLib.TILE_CAP}`; };
-    async function put(url, cache) {
+    async function putFresh(url, cache) {
       try {
         const res = await fetch(url, { cache: "no-cache" });
         if (res && res.ok) await cache.put(url, res);
-      } catch (e) { /* 한 장이 빠져도 나머지는 저장 */ }
+      } catch (e) { /* 한 파일이 빠져도 나머지는 저장 */ }
       tick();
     }
-    for (const u of shell) await put(u, app);
-    for (const u of styles) await put(u, tileCache);
-    const queue = tiles.slice();
-    async function worker() { while (queue.length) await put(queue.shift().url, tileCache); }
+    async function putCached(url, count) {
+      if (!need.has(url)) { tick(); return; }
+      try {
+        const res = await fetch(url);
+        if (res && res.ok) await tileCache.put(url, res);
+        else count();
+      } catch (e) { count(); }
+      tick();
+    }
+    for (const u of shell) await putFresh(u, app);
+    for (const u of styles) await putCached(u, () => {});
+    const queue = tiles.map((t) => t.url).concat(extras);
+    async function worker() {
+      while (queue.length) {
+        const url = queue.shift();
+        const street = extras.indexOf(url) >= 0;
+        await putCached(url, () => { if (street) streetMiss += 1; else tileMiss += 1; });
+      }
+    }
     await Promise.all([worker(), worker(), worker(), worker()]);
-    prog.textContent = `저장했어요. 타일 ${tiles.length}장 · 호텔, 기온, 난바, 나라공원`;
+    prog.textContent = TripLib.saveLine(tiles.length - tileMiss, tileMiss, streets && streetMiss === 0);
     btn.disabled = false;
   }
 })();
