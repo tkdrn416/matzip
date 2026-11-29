@@ -24118,7 +24118,7 @@
         "area": "기타하마·요도야바시·혼마치",
         "category": "야키토리·닭요리",
         "signature": null,
-        "dish_confidence": "low",
+        "dish_confidence": "medium",
         "why": "야키토리 百名店 4년 연속(2023~2026), 타베로그 3.74. 혼마치역 출구에서 1분 거리, 7석뿐인 숯불 야키토리.",
         "reasons": [
           {
@@ -24217,6 +24217,9 @@
         ],
         "verified_open": true,
         "checked_at": "2026-11-21",
+        "dish": "야키토리 6종 코스",
+        "dish_ja": "焼鳥6種",
+        "dish_locked": true,
         "links": {
           "booking": [],
           "google_maps": "https://maps.google.com/?cid=8950576890194580900",
@@ -41503,7 +41506,7 @@
         "area": "오사카성·다니마치",
         "category": "이자카야·다치노미",
         "signature": "제철 생선을 쓴 창작 일본요리(아카시산 단풍도미 코코트 수프 등)와 엄선 사케",
-        "dish_confidence": "low",
+        "dish_confidence": "medium",
         "serves": "제철 생선을 쓴 창작 일본요리(아카시산 단풍도미 코코트 수프 등)와 엄선 사케",
         "why": "타베로그 3.76, 이자카야 百名店 5회(2021·2022·2024·2025·2026). 간판 없는 흰 단독주택에서 생선 요리와 사케를 내는 숨은 명소로, 소믈리에도 있다.",
         "reasons": [
@@ -41615,6 +41618,8 @@
         ],
         "verified_open": true,
         "checked_at": "2026-11-21",
+        "dish": "아카시산 단풍도미 코코트 수프",
+        "dish_locked": true,
         "links": {
           "booking": [
             {
@@ -58997,7 +59002,7 @@
         "area": "가와라마치·기야마치",
         "category": "기타",
         "signature": "제철 재료로 만드는 이탈리안 아라카르트 (카르초피 페페론치노, 안티파스토 모둠 등)와 와인",
-        "dish_confidence": "low",
+        "dish_confidence": "medium",
         "serves": "제철 재료로 만드는 이탈리안 아라카르트 (카르초피 페페론치노, 안티파스토 모둠 등)와 와인",
         "why": "기야마치 단구리바시 옆 12석짜리 작은 이탈리안. 미쉐린 빕구르망에 2023년판부터 4년 연속 이름을 올렸고, 와인과 곁들이는 일품요리가 강점이다.",
         "reasons": [
@@ -59117,6 +59122,8 @@
         ],
         "verified_open": true,
         "checked_at": "2026-11-21",
+        "dish": "카르초피 페페론치노 · 안티파스토 모둠",
+        "dish_locked": true,
         "links": {
           "booking": [],
           "google_maps": "https://maps.google.com/?cid=7637013832095115119",
@@ -64526,7 +64533,7 @@
         "area": "긴카쿠지·오카자키",
         "category": "기타",
         "signature": "엄선한 와인과 곁들이는 이탈리안 일품 요리(오징어 속채움 등)",
-        "dish_confidence": "low",
+        "dish_confidence": "medium",
         "serves": "엄선한 와인과 곁들이는 이탈리안 일품 요리(오징어 속채움 등)",
         "why": "미쉐린 빕구르망 2019~2026 8년 연속. 히가시야마역 근처 18석 규모의 이탈리안으로, 엄선한 와인과 함께 부담 없이 즐기기 좋다.",
         "reasons": [
@@ -64630,6 +64637,8 @@
         ],
         "verified_open": true,
         "checked_at": "2026-11-21",
+        "dish": "오징어 속채움",
+        "dish_locked": true,
         "links": {
           "booking": [],
           "google_maps": "https://maps.google.com/?cid=15943129039998270535",

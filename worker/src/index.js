@@ -21,26 +21,32 @@ function allowedOrigins(env) {
   return String(raw).split(",").map((s) => s.trim()).filter(Boolean);
 }
 
-function siteOk(value, origins) {
+function localDev(env) {
+  const v = env && env.ALLOW_LOCALHOST;
+  return v === "1" || v === "true";
+}
+
+function siteOk(value, origins, env) {
   if (!value) return false;
   let u;
   try { u = new URL(value); } catch { return false; }
-  if (u.hostname === "127.0.0.1" || u.hostname === "localhost") return true;
+  // 배포본은 localhost 를 받지 않는다. 로컬 워커만 ALLOW_LOCALHOST=1.
+  if ((u.hostname === "127.0.0.1" || u.hostname === "localhost") && localDev(env)) return true;
   return origins.includes(u.origin);
 }
 
-function fromOurSite(request, origins) {
-  return siteOk(request.headers.get("Origin"), origins) || siteOk(request.headers.get("Referer"), origins);
+function fromOurSite(request, origins, env) {
+  return siteOk(request.headers.get("Origin"), origins, env) || siteOk(request.headers.get("Referer"), origins, env);
 }
 
-function cors(request, origins) {
+function cors(request, origins, env) {
   const origin = request.headers.get("Origin") || "";
   const headers = {
     "Access-Control-Allow-Methods": "GET, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type",
     Vary: "Origin",
   };
-  if (siteOk(origin, origins)) headers["Access-Control-Allow-Origin"] = origin;
+  if (siteOk(origin, origins, env)) headers["Access-Control-Allow-Origin"] = origin;
   return headers;
 }
 
@@ -258,102 +264,123 @@ export async function pickFood(placeId, key, fetchImpl = fetch) {
   return report.best;
 }
 
-function clientHeaders(request, origins) {
-  return { ...cors(request, origins), "Cache-Control": "private, max-age=0, must-revalidate" };
+function clientHeaders(request, origins, env) {
+  return { ...cors(request, origins, env), "Cache-Control": "private, max-age=0, must-revalidate" };
 }
 
-function fromRecord(request, origins, record, wantMeta) {
+function fromRecord(request, origins, env, record, wantMeta) {
   if (!record || record.none) {
     return new Response("no food photo", {
       status: 404,
-      headers: { ...cors(request, origins), "Cache-Control": "public, max-age=120" },
+      headers: { ...cors(request, origins, env), "Cache-Control": "public, max-age=120" },
     });
   }
   if (wantMeta) {
     return Response.json(
       { attributions: record.attributions || [], googleMapsUri: record.googleMapsUri || "" },
-      { headers: clientHeaders(request, origins) },
+      { headers: clientHeaders(request, origins, env) },
     );
   }
   if (!record.uri) {
-    return new Response("no food photo", { status: 404, headers: { ...cors(request, origins), "Cache-Control": "no-store" } });
+    return new Response("no food photo", { status: 404, headers: { ...cors(request, origins, env), "Cache-Control": "no-store" } });
   }
   return new Response(null, {
     status: 302,
-    headers: { ...clientHeaders(request, origins), Location: record.uri },
+    headers: { ...clientHeaders(request, origins, env), Location: record.uri },
   });
+}
+
+// 같은 장소의 사진과 ?meta=1 이 동시에 오면 Place Details 는 한 번만. 끝난 약속은 바로 지운다.
+const inflight = new Map();
+function singleFlight(placeId, work) {
+  const cur = inflight.get(placeId);
+  if (cur) return cur;
+  const p = Promise.resolve().then(work).finally(() => {
+    if (inflight.get(placeId) === p) inflight.delete(placeId);
+  });
+  inflight.set(placeId, p);
+  return p;
 }
 
 export async function handleRequest(request, env, ctx, deps = {}) {
   const origins = allowedOrigins(env);
   const url = new URL(request.url);
   if (request.method === "OPTIONS") {
-    if (!fromOurSite(request, origins)) {
+    if (!fromOurSite(request, origins, env)) {
       return new Response("forbidden", { status: 403, headers: { "Cache-Control": "no-store" } });
     }
-    return new Response(null, { headers: cors(request, origins) });
+    return new Response(null, { headers: cors(request, origins, env) });
   }
   const m = url.pathname.match(/^\/photo\/([^/]+)$/);
   if (!m || request.method !== "GET") {
-    return new Response("not found", { status: 404, headers: cors(request, origins) });
+    return new Response("not found", { status: 404, headers: cors(request, origins, env) });
   }
-  if (!fromOurSite(request, origins)) {
-    return new Response("forbidden", { status: 403, headers: { ...cors(request, origins), "Cache-Control": "no-store" } });
+  if (!fromOurSite(request, origins, env)) {
+    return new Response("forbidden", { status: 403, headers: { ...cors(request, origins, env), "Cache-Control": "no-store" } });
   }
   const placeId = decodeURIComponent(m[1]);
   if (!/^[A-Za-z0-9_-]{8,}$/.test(placeId)) {
-    return new Response("bad id", { status: 400, headers: { ...cors(request, origins), "Cache-Control": "no-store" } });
-  }
-  const allow = deps.allow || ALLOW;
-  if (!allow.has(placeId)) {
-    return new Response("unknown", { status: 404, headers: { ...cors(request, origins), "Cache-Control": "no-store" } });
-  }
-  if (!env.GOOGLE_MAPS_API_KEY) {
-    return new Response("unconfigured", { status: 503, headers: { ...cors(request, origins), "Cache-Control": "no-store" } });
-  }
-  const wantMeta = url.searchParams.get("meta") === "1";
-  const cache = cacheStore(deps);
-  const fetchImpl = deps.fetch || fetch;
-  try {
-    const cached = await readJson(cache, recordKey(placeId));
-    if (cached) return fromRecord(request, origins, cached, wantMeta);
-  } catch { /* 캐시가 없으면 Places 로 */ }
-  const ip = request.headers.get("CF-Connecting-IP") || "0";
-  try {
-    if (!(await underRate(cache, ip))) {
-      return new Response("slow down", {
-        status: 429,
-        headers: { ...cors(request, origins), "Cache-Control": "no-store", "Retry-After": "60" },
-      });
+    return new Response("bad id", { status: 400, headers: { ...cors(request, origins, env), "Cache-Control": "no-store" } });
     }
-  } catch { /* 한도 저장이 실패해도 허용 목록 안의 요청은 진행 */ }
-  try {
-    const report = await pickReport(placeId, env.GOOGLE_MAPS_API_KEY, fetchImpl);
-    if (report.cache === "none") {
-      return new Response("no food photo", {
-        status: 404,
-        headers: { ...cors(request, origins), "Cache-Control": "no-store" },
-      });
+    const allow = deps.allow || ALLOW;
+    if (!allow.has(placeId)) {
+      return new Response("unknown", { status: 404, headers: { ...cors(request, origins, env), "Cache-Control": "no-store" } });
     }
-    const record = report.best
-      ? {
-        uri: report.best.uri,
-        attributions: report.best.attributions || [],
-        googleMapsUri: report.best.googleMapsUri || "",
-      }
-      : { none: true };
+    if (!env.GOOGLE_MAPS_API_KEY) {
+      return new Response("unconfigured", { status: 503, headers: { ...cors(request, origins, env), "Cache-Control": "no-store" } });
+    }
+    const wantMeta = url.searchParams.get("meta") === "1";
+    const cache = cacheStore(deps);
+    const fetchImpl = deps.fetch || fetch;
     try {
-      await writeJson(cache, recordKey(placeId), record, report.cache === "long" ? CACHE_SECONDS : MISS_SECONDS);
-    } catch { /* 응답은 그대로 */ }
-    return fromRecord(request, origins, record, wantMeta);
-  } catch (err) {
-    const status = err && err.status;
-    console.log(JSON.stringify({ level: "error", placeId, status: status || 0 }));
-    if (status === 401 || status === 403 || status === 429) {
-      return new Response("upstream", { status: 503, headers: { ...cors(request, origins), "Cache-Control": "no-store" } });
+      const cached = await readJson(cache, recordKey(placeId));
+      if (cached) return fromRecord(request, origins, env, cached, wantMeta);
+    } catch { /* 캐시가 없으면 Places 로 */ }
+    const ip = request.headers.get("CF-Connecting-IP") || "0";
+    try {
+      const outcome = await singleFlight(placeId, async () => {
+        try {
+          const again = await readJson(cache, recordKey(placeId));
+          if (again) return { record: again };
+        } catch { /* 아래서 새로 고른다 */ }
+        try {
+          if (!(await underRate(cache, ip))) return { limited: true };
+        } catch { /* 한도 저장이 실패해도 허용 목록 안의 요청은 진행 */ }
+        const report = await pickReport(placeId, env.GOOGLE_MAPS_API_KEY, fetchImpl);
+        if (report.cache === "none") return { uncached: true };
+        const record = report.best
+          ? {
+            uri: report.best.uri,
+            attributions: report.best.attributions || [],
+            googleMapsUri: report.best.googleMapsUri || "",
+          }
+          : { none: true };
+        try {
+          await writeJson(cache, recordKey(placeId), record, report.cache === "long" ? CACHE_SECONDS : MISS_SECONDS);
+        } catch { /* 응답은 그대로 */ }
+        return { record };
+      });
+      if (outcome.limited) {
+        return new Response("slow down", {
+          status: 429,
+          headers: { ...cors(request, origins, env), "Cache-Control": "no-store", "Retry-After": "60" },
+        });
+      }
+      if (outcome.uncached) {
+        return new Response("no food photo", {
+          status: 404,
+          headers: { ...cors(request, origins, env), "Cache-Control": "no-store" },
+        });
+      }
+      return fromRecord(request, origins, env, outcome.record, wantMeta);
+    } catch (err) {
+      const status = err && err.status;
+      console.log(JSON.stringify({ level: "error", placeId, status: status || 0 }));
+      if (status === 401 || status === 403 || status === 429) {
+        return new Response("upstream", { status: 503, headers: { ...cors(request, origins, env), "Cache-Control": "no-store" } });
+      }
+      return new Response("error", { status: 502, headers: { ...cors(request, origins, env), "Cache-Control": "no-store" } });
     }
-    return new Response("error", { status: 502, headers: { ...cors(request, origins), "Cache-Control": "no-store" } });
-  }
 }
 
 export default {

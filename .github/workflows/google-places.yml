@@ -1,8 +1,8 @@
 name: 구글 평점 채우기 (Google Places)
 
-# Actions 시크릿 GOOGLE_MAPS_API_KEY 로 scripts/google_places.py 를 실행해
-# 구글 평점·리뷰 수·구글 예약 표시·영업 상태를 data/restaurants.json 에 채우고,
-# 산출물(지도 데이터·CSV·문서)을 다시 만든 뒤 main 에 커밋합니다.
+# Actions 시크릿 GOOGLE_MAPS_API_KEY 로 scripts/google_places.py 를 실행합니다.
+# 기본값은 장소 ID만 채웁니다(평점·좌표는 유지). "장소 ID만 채우기" 를 끄면
+# 평점·리뷰·좌표까지 갱신합니다. 산출물을 다시 만든 뒤 main 에 커밋합니다.
 # Actions 탭 → "구글 평점 채우기" → Run workflow 로 수동 실행.
 
 on:
@@ -13,9 +13,9 @@ on:
         type: boolean
         default: false
       ids_only:
-        description: "장소 ID만 채우기 (평점·좌표·geo 는 유지, ID 없는 가게만)"
+        description: "장소 ID만 채우기 (기본값. 끄면 평점·좌표까지 갱신)"
         type: boolean
-        default: false
+        default: true
       dry_run:
         description: "파일을 바꾸지 않고 로그로 결과만 보기"
         type: boolean

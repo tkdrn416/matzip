@@ -171,7 +171,7 @@ CHECKS = {
     "osaka-048": ("medium", "오마카세 스시"),
     "osaka-077": ("medium", "철판"),
     "osaka-080": ("medium", "덴푸라"),
-    "osaka-152": ("low", None),
+    "osaka-152": ("medium", "야키토리 6종"),
     "osaka-156": ("medium", "코스"),
 }
 

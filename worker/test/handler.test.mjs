@@ -154,6 +154,47 @@ test("a key= photo uri is not the redirect", async () => {
   assert.equal(text.includes("secret-key"), false);
 });
 
+test("a localhost referer is refused unless local dev is turned on", async () => {
+  const fetchImpl = mockFetch(0);
+  const denied = await handleRequest(
+    new Request("https://w.test/photo/mockplace1", { headers: { Referer: "http://127.0.0.1/pwn" } }),
+    { GOOGLE_MAPS_API_KEY: "secret-key" },
+    {},
+    { allow: ALLOW, cache: null, fetch: fetchImpl },
+  );
+  assert.equal(denied.status, 403);
+  assert.equal(fetchImpl.calls.length, 0);
+  const allowed = await handleRequest(
+    new Request("https://w.test/photo/mockplace1", { headers: { Referer: "http://127.0.0.1/dev" } }),
+    { GOOGLE_MAPS_API_KEY: "secret-key", ALLOW_LOCALHOST: "1" },
+    {},
+    { allow: ALLOW, cache: new MemCache(), fetch: fetchImpl },
+  );
+  assert.equal(allowed.status, 302);
+});
+
+test("the image and meta share one Place Details call", async () => {
+  let details = 0;
+  const fetchImpl = mockFetch(0);
+  const slow = async (url) => {
+    const u = String(url);
+    if (u.includes("/places/") && !u.includes("/media")) {
+      details += 1;
+      await new Promise((r) => setTimeout(r, 30));
+    }
+    return fetchImpl(url);
+  };
+  const deps = { allow: ALLOW, cache: new MemCache(), fetch: slow };
+  const env = { GOOGLE_MAPS_API_KEY: "secret-key" };
+  const [img, meta] = await Promise.all([
+    handleRequest(new Request("https://w.test/photo/mockplace1", { headers: ORIGIN }), env, {}, deps),
+    handleRequest(new Request("https://w.test/photo/mockplace1?meta=1", { headers: ORIGIN }), env, {}, deps),
+  ]);
+  assert.equal(img.status, 302);
+  assert.equal(meta.status, 200);
+  assert.equal(details, 1);
+});
+
 test("a request with no origin is refused", async () => {
   const fetchImpl = mockFetch(0);
   const res = await handleRequest(

@@ -357,10 +357,21 @@ button, .chip, .cta, a { touch-action: manipulation; }
    ========================================================= */
 .pin-wrap { position: relative; }
 .plabel { display: none; position: absolute; top: 37px; left: 50%; transform: translateX(-50%); white-space: nowrap;
-  font-size: 12px; font-weight: 700; color: #1f1d1a; background: rgba(255,255,255,.92); padding: 1px 6px; border-radius: 6px;
-  box-shadow: 0 1px 3px #0003; pointer-events: none; }
-.plabel b { color: #b25b00; }
-.show-labels .plabel { display: block; }
+  flex-direction: column; align-items: center; gap: 0;
+  font-size: 11px; font-weight: 650; color: #1f1d1a; background: rgba(255,255,255,.94); padding: 2px 7px 3px; border-radius: 8px;
+  box-shadow: 0 1px 3px #0003; pointer-events: none; line-height: 1.25; }
+.plabel em { font-style: normal; font-weight: 800; font-size: 12px; }
+.show-labels .plabel { display: flex; }
+.foodbar { position: absolute; z-index: 500; top: 10px; left: 52px; right: 58px; display: flex; gap: 6px; overflow-x: auto;
+  scrollbar-width: none; pointer-events: auto; padding-bottom: 2px; }
+.foodbar::-webkit-scrollbar { display: none; }
+.foodbar[hidden] { display: none; }
+.foodhint, .foodbar button { flex: 0 0 auto; border: 0; border-radius: 999px; background: rgba(255,255,255,.94);
+  box-shadow: 0 1px 4px #0003; font-size: 12px; font-weight: 700; }
+.foodhint { padding: 6px 8px; color: #6b665e; }
+.foodbar button { padding: 6px 10px; color: #1f1d1a; cursor: pointer; }
+.foodbar button[aria-pressed="true"] { background: #1f1d1a; color: #fff; }
+@media (max-width: 860px) { .foodbar { left: 8px; right: 8px; top: 8px; } }
 .locbtn { width: 46px; height: 46px; border-radius: 50%; border: none; background: #fff; color: #5f6368; font-size: 26px; line-height: 1;
   box-shadow: 0 2px 8px #0004; cursor: pointer; margin-bottom: 6px !important; }
 .locbtn[data-mode="on"] { color: #1a73e8; }
@@ -374,7 +385,9 @@ button, .chip, .cta, a { touch-action: manipulation; }
 }
 @media (prefers-color-scheme: dark) {
   .plabel { background: rgba(30,27,23,.92); color: #f2eee6; }
-  .plabel b { color: #ffc77a; }
+  .plabel em { color: #fff; }
+  .foodhint, .foodbar button { background: rgba(30,27,23,.92); color: #f2eee6; }
+  .foodbar button[aria-pressed="true"] { background: #f2eee6; color: #14120f; }
   .locbtn { background: #1e1b17; color: #c9c0b2; }
 }
 /* 지도 출처 표기: 한 줄·작게 (핀을 가리지 않게) */

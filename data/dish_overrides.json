@@ -95,6 +95,10 @@
     "kobe-057": {"dish": "세 겹 오징어 스시", "dish_confidence": "high"},
     "nara-014": {"dish": "가시야의 빙수 (樫舎の氷)", "dish_ja": "樫舎の氷", "dish_confidence": "high"},
     "nara-021": {"dish": "특선 토리소바 (鶏そば)", "dish_ja": "鶏そば", "dish_confidence": "high"},
-    "nara-025": {"dish": "세이로 · 이나카 소바", "dish_confidence": "high"}
+    "nara-025": {"dish": "세이로 · 이나카 소바", "dish_confidence": "high"},
+    "osaka-152": {"dish": "야키토리 6종 코스", "dish_ja": "焼鳥6種", "dish_confidence": "medium", "note": "시그니처가 비어 있다. 미슐랭 가이드 2020(칸사이 구르망 인용): 야키토리 6종과 수프가 있는 코스가 기본. https://kansai-gourmet.com/restaurant/sumibiyakitori-morita"},
+    "osaka-259": {"dish": "아카시산 단풍도미 코코트 수프", "dish_confidence": "medium", "note": "기록된 시그니처 괄호의 예시. 그 집의 유일한 메뉴로 단정하지 않는다."},
+    "kyoto-079": {"dish": "카르초피 페페론치노 · 안티파스토 모둠", "dish_confidence": "medium", "note": "기록된 시그니처 괄호의 예시."},
+    "kyoto-112": {"dish": "오징어 속채움", "dish_confidence": "medium", "note": "기록된 시그니처 괄호의 예시."}
   }
 }

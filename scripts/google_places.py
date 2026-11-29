@@ -166,6 +166,8 @@ def main() -> int:
     ap.add_argument("--fill-hours", action="store_true")
     args = ap.parse_args()
 
+    if not args.ids_only:
+        print("⚠️  평점·리뷰·좌표를 덮어씁니다. 장소 ID만 필요하면 --ids-only 를 쓰세요. geo 가 manual 로 시작하면 좌표는 유지합니다.")
     key = os.environ.get("GOOGLE_MAPS_API_KEY")
     if not key:
         print("GOOGLE_MAPS_API_KEY 환경변수가 필요합니다.")

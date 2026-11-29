@@ -15,6 +15,7 @@
   .gnav a[aria-current="page"] { background: #fdecee; }
   body.hasnav .app { height: calc(100dvh - 51px); }
   body.hasnav .leaflet-top { top: 0; }
+  body.hasnav .mapwrap:has(#foodbar) .leaflet-top { top: 46px; }
 }
 /* 폰: 하단 탭바 (앱처럼) */
 @media (max-width: 860px) {
@@ -27,6 +28,7 @@
   /* 맛집지도: 탭바만큼 화면 높이 줄이고, 아래쪽에 떠 있는 버튼들을 탭바 위로 */
   body.hasnav { padding-bottom: 0; }
   body.hasnav .app { height: calc(100dvh - var(--tabh)); }
+  body.hasnav .mapwrap:has(#foodbar) .leaflet-top { top: 46px; }
   body.hasnav .viewseg, body.hasnav .viewtoggle { bottom: calc(var(--tabh) + 10px) !important; }
   body.hasnav .toast { bottom: calc(var(--tabh) + 64px); }
   body.hasnav .foot { padding-bottom: 80px; }

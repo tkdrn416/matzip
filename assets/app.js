@@ -224,14 +224,23 @@
   map.addLayer(cluster);
   cluster.on("animationend", () => declutter());
 
+  function dishShort(r) {
+    const raw = String(r.dish || "").split("·")[0].replace(/\s*[（(][^）)]*[）)]/g, "").trim();
+    if (!raw) return "";
+    return raw.length > 18 ? raw.slice(0, 17) + "…" : raw;
+  }
   function pinIcon(r) {
     const c = CAT[r.category] || CAT["기타"];
     const cls = "pin lv" + r.legend_level + (fav.has(r.id) ? " fav" : "") + (selId === r.id ? " sel" : "");
     let dot = "";
     if (PIN_STATUS) { const st = openStatus(r); if (st) dot = `<i class="sdot sd-${st.s === "open" || st.s === "soon" ? "open" : "closed"}"></i>`; }
+    const food = dishShort(r);
+    const line = food
+      ? `<em>${esc(food)}</em>`
+      : `<em class="pl-cat">${c.emoji} ${esc(r.category)}</em>`;
     return L.divIcon({
       className: "pin-wrap",
-      html: `<div class="${cls}" style="background:${c.color}">${c.emoji}</div>${dot}<span class="plabel" data-p="${(selId === r.id ? 1000 : 0) + r.legend_level * 10 + (Number(r.tabelog_score) || 0)}">${esc(r.name_ko)} <b>${Number(r.tabelog_score).toFixed(2)}</b></span>`,
+      html: `<div class="${cls}" style="background:${c.color}">${c.emoji}</div>${dot}<span class="plabel" data-p="${(selId === r.id ? 1000 : 0) + (food ? 20 : 0) + r.legend_level * 10 + (Number(r.tabelog_score) || 0)}">${line}<span>${esc(r.name_ko)}</span></span>`,
       iconSize: [34, 34], iconAnchor: [17, 17], popupAnchor: [0, -16],
     });
   }
@@ -766,7 +775,43 @@
     const c = CAT[r.category] || CAT["기타"];
     const src = photoSrc(r);
     const alt = esc(foodAlt(r));
-    return `<div class="thumb${src ? " has-photo" : ""}" style="background:${c.color}22">${src ? `<img class="food" alt="${alt}" width="72" height="72" loading="lazy" decoding="async" src="${esc(src)}">` : ""}<span class="em" aria-hidden="true">${c.emoji}</span></div>`;
+    return `<div class="thumb${src ? " has-photo" : ""}" style="background:${c.color}22">${src ? `<img class="food" alt="${alt}" width="72" height="72" loading="lazy" decoding="async" data-src="${esc(src)}">` : ""}<span class="em" aria-hidden="true">${c.emoji}</span></div>`;
+  }
+  // 화면에 들어온 썸네일만, 분당 20장까지. 서버 한도(24)보다 낮아서 첫 화면이 429로 비지 않는다.
+  const photoPace = { t: 0, n: 0 };
+  let thumbObserver = null;
+  function takeThumbSlot() {
+    const now = Date.now();
+    if (now - photoPace.t > 60000) { photoPace.t = now; photoPace.n = 0; }
+    if (photoPace.n >= 20) return false;
+    photoPace.n += 1;
+    return true;
+  }
+  function armThumbs(root) {
+    if (!root) return;
+    const imgs = [...root.querySelectorAll("img.food[data-src]")].filter((img) => !img.getAttribute("src"));
+    if (!imgs.length) return;
+    const give = (img) => {
+      if (img.getAttribute("src")) return true;
+      if (!takeThumbSlot()) return false;
+      img.src = img.dataset.src;
+      return true;
+    };
+    if (!("IntersectionObserver" in window)) {
+      imgs.forEach(give);
+      return;
+    }
+    if (thumbObserver) thumbObserver.disconnect();
+    thumbObserver = new IntersectionObserver((entries) => {
+      let held = false;
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        if (give(en.target)) thumbObserver.unobserve(en.target);
+        else held = true;
+      });
+      if (held) setTimeout(() => armThumbs(root), 4000);
+    }, { rootMargin: "160px" });
+    imgs.forEach((img) => thumbObserver.observe(img));
   }
   function photoBlock(r) {
     const src = photoSrc(r);
@@ -1016,6 +1061,29 @@
         update();
       }, n));
     });
+    const fb = $("foodbar");
+    if (fb) {
+      fb.hidden = false;
+      fb.innerHTML = "";
+      const hint = document.createElement("span");
+      hint.className = "foodhint";
+      hint.textContent = "종류";
+      fb.append(hint);
+      D.categories.forEach((c) => {
+        const n = base.filter((r) => r.category === c.name).length;
+        if (!n) return;
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = `${c.emoji} ${c.name.split("·")[0]}`;
+        b.setAttribute("aria-pressed", String(state.cats.has(c.name)));
+        b.title = `${c.name} ${n}`;
+        b.addEventListener("click", () => {
+          state.cats.has(c.name) ? state.cats.delete(c.name) : state.cats.add(c.name);
+          update(true);
+        });
+        fb.append(b);
+      });
+    }
 
     const bc = $("bookChips"); bc.innerHTML = "";
     bc.append(allChip(chip("예약 전체", !state.books.size, () => { state.books.clear(); update(); })));
@@ -1128,6 +1196,7 @@
       const open = R.find((x) => x.id === state.open);
       attachCredit(open, ol.querySelector(".more .pphoto"));
     }
+    armThumbs(ol);
   }
 
   const FLT_LS = "matzip:filters";
@@ -2137,6 +2206,12 @@
       if (!r) return false;
       r.google_place_id = placeId;
       openPlace(id, false);
+      return true;
+    };
+    window.MATZIP_ZOOM = (id, z) => {
+      const r = R.find((x) => x.id === id);
+      if (!r || NOMAP) return false;
+      map.setView([r.lat, r.lng], z, { animate: false });
       return true;
     };
   }
