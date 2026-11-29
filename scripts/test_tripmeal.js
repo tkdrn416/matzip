@@ -95,4 +95,96 @@ S.forEach((s) => {
   assert.ok(s.lat > 34.4 && s.lat < 35.8 && s.lng > 135.1 && s.lng < 136.0, s.n);
 });
 
-console.log("tripmeal ok", S.length, "streets");
+const choose = T.chooseSlots();
+assert.strictEqual(choose.length, 8);
+assert.strictEqual(choose[0].label, "12/27 저녁");
+assert.strictEqual(choose[choose.length - 1].label, "12/31 점심");
+assert.ok(!choose.some((s) => s.date === "2026-12-31" && s.meal === "dinner"));
+assert.strictEqual(T.CLOCK.length, T.MEAL_SLOTS.length);
+assert.ok(T.CLOCK.some((c) => c[2] === "12/28 점심"));
+
+function mem() {
+  const m = {};
+  return { getItem: (k) => (k in m ? m[k] : null), setItem: (k, v) => { m[k] = String(v); } };
+}
+const store = mem();
+assert.strictEqual(T.readMeal(store).kind, "unset");
+assert.strictEqual(T.ensureMeal(store, { date: "2026-11-30", min: 12 * 60 }).label, "12/27 저녁");
+assert.strictEqual(T.readMeal(store).kind, "slot");
+T.writeMeal(store, null);
+assert.strictEqual(T.activeMeal(store, { date: "2026-11-30", min: 0 }), null);
+const lunch = T.slotOn("2026-12-29", "lunch");
+T.writeMeal(store, lunch);
+assert.strictEqual(T.activeMeal(store).label, "12/29 점심");
+assert.strictEqual(T.slotOn("2026-12-31", "dinner").meal, "dinner");
+assert.strictEqual(T.setPick({}, T.slotOn("2026-12-31", "dinner"), "x")["2026-12-31|19:00"], undefined);
+const picks = T.setPick({}, lunch, "osaka-1");
+assert.strictEqual(picks["2026-12-29|12:30"], "osaka-1");
+assert.strictEqual(T.setPick(picks, lunch, "")["2026-12-29|12:30"], undefined);
+
+assert.deepStrictEqual(T.toggleCmp(["a", "b", "c"], "d"), ["a", "b", "c"]);
+assert.deepStrictEqual(T.toggleCmp(["a", "b"], "a"), ["b"]);
+assert.strictEqual(T.cmpFull(["a", "b", "c"], "d"), true);
+assert.strictEqual(T.cmpFull(["a", "b", "c"], "a"), false);
+const cmpStore = mem();
+assert.strictEqual(T.commitCmp(cmpStore, "a").on, true);
+assert.strictEqual(T.commitCmp(cmpStore, "b").list.length, 2);
+assert.strictEqual(T.commitCmp(cmpStore, "a").on, false);
+
+const hotel = { lat: 34.66573, lng: 135.497574 };
+const dinners = [
+  { id: "d1", name_ko: "하나", dish: "야키니쿠", dish_ja: "焼肉", price_level: 3, booking_type: "전화예약만", lat: 34.668, lng: 135.501, hours_week: tueOff.hours_week },
+  { id: "d2", name_ko: "둘", dish: "라멘", price_level: 1, booking_type: "현장방문", lat: 34.67, lng: 135.5, hours_week: tueOff.hours_week },
+  { id: "d3", name_ko: "셋", dish: "스시", signature: "스시 (寿司)", price_level: 4, booking_type: "앱예약", lat: 34.66, lng: 135.49, hours_week: tueOff.hours_week },
+  { id: "d4", name_ko: "넷", dish: "우동", lat: 34.66, lng: 135.49, hours_week: tueOff.hours_week },
+];
+const dinner = T.chooseSlots().find((s) => s.date === "2026-12-29" && s.meal === "dinner");
+const rows = T.compareRows(dinners, hotel, dinner);
+assert.strictEqual(rows.length, 3);
+assert.strictEqual(rows[0].dish, "야키니쿠 / 焼肉");
+assert.strictEqual(rows[1].dish, "라멘");
+assert.strictEqual(rows[2].dish, "스시 / 寿司");
+assert.strictEqual(rows[0].price, "¥¥¥");
+assert.strictEqual(rows[0].book, "전화");
+assert.strictEqual(rows[1].book, "현장");
+assert.ok(rows[0].walk >= 1);
+assert.strictEqual(rows[0].marks.length, 5);
+assert.strictEqual(T.slotCard({ id: "z", name_ko: "이즈우", dish: "사바 스가타즈시", signature: "사바 스가타즈시 (다시마로 감싼 고등어 봉초밥)", name_ja: "いづう", lat: 35, lng: 135.7 }, hotel, dinner).dish, "사바 스가타즈시");
+
+const park = { n: "나라공원(사슴)", lat: 34.6851, lng: 135.843 };
+const todai = { n: "도다이지 대불전", lat: 34.689, lng: 135.8398 };
+const kasuga = { n: "가스가 타이샤", lat: 34.68051, lng: 135.84607 };
+const naraLunch = { n: "점심집", lat: 34.6868, lng: 135.8415, id: "nara-1" };
+const naraSlot = T.chooseSlots().find((s) => s.date === "2026-12-29" && s.meal === "lunch");
+let walked = T.withMealStop({ days: [{ id: "n", date: "2026-12-29", stops: [park, todai, kasuga] }] }, naraSlot, naraLunch);
+assert.deepStrictEqual(walked.days[0].stops.map((s) => s.n), ["나라공원(사슴)", "점심집", "도다이지 대불전", "가스가 타이샤"]);
+const legs = T.legMinutes(walked.days[0].stops);
+assert.strictEqual(legs.length, 3);
+assert.ok(legs.every((l) => l.min >= 1));
+walked = T.withMealStop(walked, naraSlot, { n: "다른집", lat: 34.6869, lng: 135.8416, id: "nara-2" });
+assert.strictEqual(walked.days[0].stops.filter((s) => s.kind === "meal").length, 1);
+assert.strictEqual(walked.days[0].stops.find((s) => s.kind === "meal").n, "다른집");
+const cleared = T.commitPick(store, walked, naraSlot, null);
+assert.strictEqual(cleared.ok, true);
+assert.ok(!cleared.trip.days[0].stops.some((s) => s.kind === "meal"));
+assert.strictEqual(cleared.picks[T.slotKey(naraSlot)], undefined);
+const filled = T.commitPick(store, cleared.trip, naraSlot, naraLunch);
+assert.strictEqual(filled.picks[T.slotKey(naraSlot)], "nara-1");
+assert.strictEqual(T.commitPick(store, filled.trip, T.slotOn("2026-12-31", "dinner"), naraLunch).ok, false);
+
+const tiles = T.tripTiles();
+assert.ok(tiles.length > 20 && tiles.length <= T.TILE_CAP);
+assert.strictEqual(T.tripTiles({ cap: 5 }).length, 5);
+function hasPoint(lat, lng) {
+  const z = 14;
+  const x = Math.floor(((lng + 180) / 360) * 2 ** z);
+  const r = (lat * Math.PI) / 180;
+  const y = Math.floor(((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2) * 2 ** z);
+  return tiles.some((t) => t.z === z && t.x === x && t.y === y);
+}
+T.SAVE_AREAS.forEach((a) => assert.ok(hasPoint(a.lat, a.lng), a.n));
+assert.ok(tiles.every((t) => t.url.includes("/" + t.z + "/" + t.x + "/" + t.y + ".pbf")));
+const ids = new Set(tiles.map((t) => t.z + "/" + t.x + "/" + t.y));
+assert.strictEqual(ids.size, tiles.length);
+
+console.log("tripmeal ok", S.length, "streets", tiles.length, "tiles");

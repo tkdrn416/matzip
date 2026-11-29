@@ -127,16 +127,6 @@
   }
   // 12/27 저녁부터 12/31 저녁까지. 지도의 시각 메뉴와 다섯 칸이 같은 날짜를 쓴다.
   const TRIP_DATES = ["2026-12-27", "2026-12-28", "2026-12-29", "2026-12-30", "2026-12-31"];
-  const CLOCK = [
-    ["2026-12-27", "19:00", "12/27 저녁"],
-    ["2026-12-28", "19:00", "12/28 저녁"],
-    ["2026-12-29", "12:30", "12/29 점심"],
-    ["2026-12-29", "19:00", "12/29 저녁"],
-    ["2026-12-30", "12:30", "12/30 점심"],
-    ["2026-12-30", "19:00", "12/30 저녁"],
-    ["2026-12-31", "12:30", "12/31 점심"],
-    ["2026-12-31", "19:00", "12/31 저녁"],
-  ];
   const MEAL_SLOTS = [
     { date: "2026-12-27", time: "19:00", meal: "dinner", label: "12/27 저녁", hotel: "kyoto" },
     { date: "2026-12-28", time: "12:30", meal: "lunch", label: "12/28 점심", hotel: "kyoto" },
@@ -147,6 +137,18 @@
     { date: "2026-12-30", time: "19:00", meal: "dinner", label: "12/30 저녁", hotel: "osaka" },
     { date: "2026-12-31", time: "12:30", meal: "lunch", label: "12/31 점심", hotel: "osaka" },
     { date: "2026-12-31", time: "19:00", meal: "dinner", label: "12/31 저녁", hotel: "osaka" },
+  ];
+  const CLOCK = MEAL_SLOTS.map((s) => [s.date, s.time, s.label]);
+  const MEAL_LS = "matzip:meal";
+  const PICK_LS = "matzip:picks";
+  const CMP_LS = "matzip:cmp";
+  const TILE_CAP = 400;
+  const SAVE_AREAS = [
+    { n: "교토 호텔", lat: 34.988735, lng: 135.759003 },
+    { n: "오사카 호텔", lat: 34.66573, lng: 135.497574 },
+    { n: "기온", lat: 35.0037, lng: 135.7758 },
+    { n: "난바", lat: 34.66616, lng: 135.50027 },
+    { n: "나라공원", lat: 34.6851, lng: 135.8430 },
   ];
   const DAY_KO = { sun: "일", mon: "월", tue: "화", wed: "수", thu: "목", fri: "금", sat: "토" };
   const BOOK_KO = { "앱예약": "앱", "전화예약만": "전화", "원격줄서기": "번호표", "현장방문": "현장" };
@@ -273,7 +275,181 @@
     return closedLabel(r);
   }
 
-  window.TripLib = { esc, W, WK, dist, walkMin, walkTxt, mTxt, md, dLabel, weekOf, closures, dayStatus, openNow, TRIP_DATES, CLOCK, MEAL_SLOTS, tripMarks, pointLine, pointJa, localPhone, yearEndUnconfirmed, mustBook, callTargets, callWhen, callSlot, callSentence, nextMeal, walkIn, openingCue, closedLabel, factsLine };
+  // 고르는 칸은 12/27 저녁부터 12/31 점심까지. 12/31 저녁은 시계에만 있다.
+  function chooseSlots() {
+    return MEAL_SLOTS.filter((s) => s.date < "2026-12-31" || s.meal !== "dinner");
+  }
+  function slotKey(s) { return s ? s.date + "|" + s.time : ""; }
+  function slotByKey(k) { return MEAL_SLOTS.find((s) => slotKey(s) === k) || null; }
+  function slotOn(date, meal) {
+    const slots = MEAL_SLOTS.filter((s) => s.date === date);
+    return slots.find((s) => s.meal === meal) || slots[0] || null;
+  }
+  function readMeal(store) {
+    if (!store || !store.getItem) return { kind: "unset" };
+    const raw = store.getItem(MEAL_LS);
+    if (raw == null || raw === "") return { kind: "unset" };
+    let v;
+    try { v = JSON.parse(raw); } catch (e) { return { kind: "unset" }; }
+    if (v && v.now) return { kind: "now" };
+    const slot = v && slotByKey((v.date || "") + "|" + (v.time || ""));
+    return slot ? { kind: "slot", slot } : { kind: "unset" };
+  }
+  function writeMeal(store, slotOrNow) {
+    if (!store || !store.setItem) return null;
+    if (!slotOrNow) { store.setItem(MEAL_LS, JSON.stringify({ now: true })); return null; }
+    const slot = slotByKey(slotKey(slotOrNow));
+    if (!slot) return null;
+    store.setItem(MEAL_LS, JSON.stringify({ date: slot.date, time: slot.time }));
+    return slot;
+  }
+  function activeMeal(store, now) {
+    const r = readMeal(store);
+    if (r.kind === "now") return null;
+    if (r.kind === "slot") return r.slot;
+    return nextMeal(now || { date: "2026-11-30", min: 0 });
+  }
+  function ensureMeal(store, now) {
+    const r = readMeal(store);
+    if (r.kind === "now") return null;
+    if (r.kind === "slot") return r.slot;
+    const slot = nextMeal(now || { date: "2026-11-30", min: 0 });
+    writeMeal(store, slot);
+    return slot;
+  }
+  function loadPicks(store) {
+    if (!store || !store.getItem) return {};
+    try {
+      const v = JSON.parse(store.getItem(PICK_LS) || "null");
+      return v && typeof v === "object" && !Array.isArray(v) ? v : {};
+    } catch (e) { return {}; }
+  }
+  function savePicks(store, picks) {
+    if (store && store.setItem) store.setItem(PICK_LS, JSON.stringify(picks || {}));
+  }
+  function setPick(picks, slot, id) {
+    const hit = chooseSlots().find((s) => slotKey(s) === slotKey(slot));
+    if (!hit) return picks || {};
+    const next = Object.assign({}, picks || {});
+    if (!id) delete next[slotKey(hit)];
+    else next[slotKey(hit)] = id;
+    return next;
+  }
+  function loadCmp(store) {
+    if (!store || !store.getItem) return [];
+    try {
+      const v = JSON.parse(store.getItem(CMP_LS) || "null");
+      return Array.isArray(v) ? v.filter((x) => typeof x === "string").slice(0, 3) : [];
+    } catch (e) { return []; }
+  }
+  function saveCmp(store, list) {
+    if (store && store.setItem) store.setItem(CMP_LS, JSON.stringify((list || []).slice(0, 3)));
+  }
+  function toggleCmp(list, id) {
+    const cur = (list || []).filter((x) => typeof x === "string").slice(0, 3);
+    if (cur.includes(id)) return cur.filter((x) => x !== id);
+    if (cur.length >= 3) return cur.slice();
+    return cur.concat(id);
+  }
+  function cmpFull(list, id) {
+    const cur = (list || []).filter((x) => typeof x === "string").slice(0, 3);
+    return !cur.includes(id) && cur.length >= 3;
+  }
+  function commitCmp(store, id) {
+    const cur = loadCmp(store);
+    if (cmpFull(cur, id)) return { ok: false, list: cur, on: false };
+    const list = toggleCmp(cur, id);
+    saveCmp(store, list);
+    return { ok: true, list, on: list.includes(id) };
+  }
+  const PRICE_KO = { 1: "¥", 2: "¥¥", 3: "¥¥¥", 4: "¥¥¥¥" };
+  function priceBand(r) { return PRICE_KO[r && r.price_level] || ""; }
+  function bookBand(r) { return (r && (BOOK_KO[r.booking_type] || r.booking_type)) || ""; }
+  function slotCard(r, hotel, slot) {
+    if (!r || !slot) return null;
+    return {
+      id: r.id,
+      name: r.name_ko || "",
+      dish: pointLine(r),
+      marks: tripMarks(r, toMin(slot.time)),
+      walk: hotel && hotel.lat != null ? walkMin(dist(hotel, r)) : null,
+      price: priceBand(r),
+      book: bookBand(r),
+    };
+  }
+  function compareRows(rs, hotel, slot) {
+    return (rs || []).slice(0, 3).map((r) => slotCard(r, hotel, slot)).filter(Boolean);
+  }
+  function placeMeal(stops, place, key) {
+    const slot = (place && place.slot) || key || "";
+    const rest = (stops || []).filter((s) => !(s && s.kind === "meal" && s.slot === slot));
+    if (!place) return rest;
+    const p = { n: place.n, lat: +place.lat, lng: +place.lng, id: place.id || "", kind: "meal", slot };
+    let bestI = 0, best = Infinity;
+    for (let i = 0; i <= rest.length; i++) {
+      const a = rest[i - 1], b = rest[i];
+      let add = 0;
+      if (a) add += dist(a, p);
+      if (b) add += dist(p, b);
+      if (a && b) add -= dist(a, b);
+      if (add < best - 0.5) { best = add; bestI = i; }
+    }
+    const out = rest.slice();
+    out.splice(bestI, 0, p);
+    return out;
+  }
+  function withMealStop(trip, slot, place) {
+    const key = slotKey(slot);
+    const days = ((trip && trip.days) || []).map((d) => Object.assign({}, d, { stops: (d.stops || []).slice() }));
+    let day = days.find((d) => d.date === slot.date);
+    if (!day && place) { day = { id: "m" + slot.date, date: slot.date, stops: [] }; days.push(day); }
+    if (day) day.stops = placeMeal(day.stops, place ? { n: place.n, lat: place.lat, lng: place.lng, id: place.id || "", slot: key } : null, key);
+    return Object.assign({}, trip || {}, { days });
+  }
+  function commitPick(store, trip, slot, place) {
+    const allowed = chooseSlots().some((s) => slotKey(s) === slotKey(slot));
+    const picks0 = loadPicks(store);
+    if (!allowed) return { ok: false, picks: picks0, trip: trip || { days: [] } };
+    const picks = setPick(picks0, slot, place && place.id);
+    savePicks(store, picks);
+    return { ok: true, picks, trip: withMealStop(trip, slot, place && place.id ? place : null) };
+  }
+  function legMinutes(stops) {
+    const legs = [];
+    for (let i = 0; i + 1 < (stops || []).length; i++) legs.push({ from: stops[i].n, to: stops[i + 1].n, min: walkMin(dist(stops[i], stops[i + 1])) });
+    return legs;
+  }
+  function lonTile(lng, z) { return Math.floor(((+lng + 180) / 360) * 2 ** z); }
+  function latTile(lat, z) {
+    const r = (+lat * Math.PI) / 180;
+    return Math.floor(((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2) * 2 ** z);
+  }
+  function tripTiles(opt) {
+    const areas = (opt && opt.areas) || SAVE_AREAS;
+    const bands = (opt && opt.bands) || [{ z: 13, r: 1 }, { z: 14, r: 2 }];
+    const cap = opt && opt.cap != null ? opt.cap : TILE_CAP;
+    const tpl = (opt && opt.template) || "https://tiles.openfreemap.org/backup_planet/{z}/{x}/{y}.pbf";
+    const seen = new Set();
+    const out = [];
+    for (const band of bands) {
+      for (const a of areas) {
+        const x0 = lonTile(a.lng, band.z), y0 = latTile(a.lat, band.z);
+        for (let dx = -band.r; dx <= band.r; dx++) {
+          for (let dy = -band.r; dy <= band.r; dy++) {
+            const x = x0 + dx, y = y0 + dy, key = band.z + "/" + x + "/" + y;
+            if (seen.has(key)) continue;
+            seen.add(key);
+            out.push({ z: band.z, x, y, area: a.n, url: tpl.replace("{z}", band.z).replace("{x}", x).replace("{y}", y) });
+            if (out.length >= cap) return out;
+          }
+        }
+      }
+    }
+    return out;
+  }
+  const SHORTLIST = ["./", "./index.html", "./list.html", "./near.html", "./plan.html", "./sw.js", "./assets/app.js", "./assets/plan.js", "./assets/near.js", "./assets/trip-lib.js", "./assets/style.css", "./assets/page.css", "./assets/nav.css", "./assets/nomap.js", "./data/restaurants.js", "./data/our_hotels.js", "./data/trip_plan.js", "./data/landmarks.js", "./data/streets.js"];
+
+  window.TripLib = { esc, W, WK, dist, walkMin, walkTxt, mTxt, md, dLabel, weekOf, closures, dayStatus, openNow, TRIP_DATES, CLOCK, MEAL_SLOTS, tripMarks, pointLine, pointJa, localPhone, yearEndUnconfirmed, mustBook, callTargets, callWhen, callSlot, callSentence, nextMeal, walkIn, openingCue, closedLabel, factsLine, chooseSlots, slotKey, slotByKey, slotOn, readMeal, writeMeal, activeMeal, ensureMeal, loadPicks, savePicks, setPick, loadCmp, saveCmp, toggleCmp, cmpFull, commitCmp, priceBand, bookBand, slotCard, compareRows, placeMeal, withMealStop, commitPick, legMinutes, tripTiles, SAVE_AREAS, SHORTLIST, TILE_CAP, MEAL_LS, PICK_LS, CMP_LS };
 })();
 
 /* 공통 선 아이콘 (24px, stroke). TripLib.icon("plane") → <svg> 문자열. 일정 데이터의 이모지는 iconFor 로 바꿈 */

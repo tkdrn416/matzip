@@ -229,6 +229,7 @@ main { padding: 4px 14px 24px; }
 .alert b { color: inherit; }
 .stops { list-style: none; margin: 8px 0 0; padding: 0; counter-reset: s; }
 .stops li { counter-increment: s; display: flex; gap: 10px; align-items: center; padding: 7px 0; font-size: 15px; }
+.stops .leg { margin-left: auto; color: var(--muted); font-size: 12px; font-weight: 700; white-space: nowrap; }
 .stops li::before { content: counter(s); flex: none; width: 24px; height: 24px; border-radius: 999px; background: var(--blue); color: #fff; font-size: 12.5px; font-weight: 800; display: grid; place-items: center; }
 .btnrow { display: flex; gap: 8px; margin-top: 12px; }
 .btnrow .btn { flex: 1; }
@@ -352,3 +353,25 @@ textarea.memo { width: 100%; min-height: 88px; margin-top: 8px; font: 15px/1.55 
 .areabar span { flex: 1; display: flex; align-items: center; gap: 6px; }
 .areabar svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
 .areabar button { flex: none; border: none; border-radius: 999px; min-height: 34px; padding: 4px 13px; font-size: 13.5px; font-weight: 800; background: var(--bg); color: var(--ink); }
+.slots, .cmp, .stops { display: flex; flex-direction: column; gap: 8px; scroll-margin-top: 150px; }
+.stops { display: block; }
+.slot { background: var(--card); border-radius: var(--r); box-shadow: var(--shadow); padding: 12px 14px; text-align: left; color: var(--ink); }
+.slot.on { outline: 2px solid var(--accent); }
+.slot.empty, .slot-h { display: block; width: 100%; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; min-height: 44px; cursor: pointer; }
+.slot-h { padding: 0; }
+.slot b { display: block; font-size: 13px; }
+.slot-b { display: block; margin-top: 6px; text-decoration: none; color: inherit; }
+.slot .rdish, .cmpc .rdish { display: block; margin-top: 4px; font-size: 14px; }
+.cmpc .btn { margin-top: 8px; }
+.tdots { display: flex; gap: 3px; margin-top: 6px; flex-wrap: wrap; }
+.tdots i { font-style: normal; min-width: 22px; height: 22px; border-radius: 5px; display: grid; place-items: center; font-size: 11px; font-weight: 800; background: #eee; color: var(--muted); }
+.tdots i.open { background: #e3f3e8; color: #11682e; }
+.tdots i.closed { background: #eee; color: #3a342c; text-decoration: line-through; }
+.tdots i.check { background: #fff1dc; color: #8a4b00; }
+@media (prefers-color-scheme: dark) {
+  .tdots i.open { background: #15301d; color: #86d39b; }
+  .tdots i.closed { background: #2a2724; color: #f4efe6; }
+  .tdots i.check { background: #3a2a12; color: #ffd28a; }
+}
+#saveTrip { font-weight: 800; min-height: 44px; }
+#saveProg:not(:empty) { display: block; margin: 6px 0; font-weight: 800; }
