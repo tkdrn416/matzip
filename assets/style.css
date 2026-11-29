@@ -636,3 +636,20 @@ details[open].moreinfo > summary::before, details[open].legend > summary::before
 .dishlinks small { color: var(--muted); }
 .ytline { font-size: 13px; margin: 4px 0; }
 @media (prefers-color-scheme: dark) { .badge.dish { background: #3a2410; color: #ffc98f; } .dishlinks { background: #2a2017; } }
+/* ---- 우리 호텔(확정 숙소) ---- */
+a.chip.ourhotel-unused { text-decoration: none; color: #8a3b00; background: #fff1e0; border-color: #f6c58f; font-weight: 700; display: inline-block; }
+@media (prefers-color-scheme: dark) { a.chip.ourhotel-unused { color: #ffc98a; background: #3a2610; border-color: #6b4520; } }
+.our-pin { font-size: 26px; line-height: 34px; text-align: center; filter: drop-shadow(0 2px 3px #0006); }
+.our-lbl { position: absolute; top: 31px; left: 50%; transform: translateX(-50%); white-space: nowrap; background: #b95400; color: #fff; font-size: 11.5px; font-weight: 700; padding: 2px 7px; border-radius: 8px; box-shadow: 0 1px 4px #0004; pointer-events: none; }
+.ctx .ctx-sub { font-size: 12px; color: #6b665e; margin: -2px 0 4px; }
+.ctx a.ctx-a { display: block; padding: 10px 12px; border-radius: 10px; background: #b95400; color: #fff; font-size: 14px; font-weight: 700; text-decoration: none; }
+
+/* ---- 가독성·시인성 (리뷰 반영) ---- */
+body { word-break: keep-all; overflow-wrap: anywhere; }
+.t-row b { white-space: nowrap; }
+@media (prefers-color-scheme: dark) {
+  .ctx .ctx-sub { color: var(--muted); }
+  .leaflet-bar a, .leaflet-control-layers, .leaflet-control-layers-toggle { background-color: #1e1b17; color: #f2eee6; border-color: #34302a; }
+  .leaflet-control-attribution { background: #14120fcc !important; color: #b3aa9c; }
+  .leaflet-control-attribution a { color: #8ab4f8; }
+}

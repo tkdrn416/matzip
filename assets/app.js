@@ -1524,12 +1524,20 @@
     if (hotelMarker) { map.removeLayer(hotelMarker); hotelMarker = null; }
     const opt = document.querySelector('#sort option[value="hotel"]');
     if (hotel) {
-      hotelMarker = L.marker([hotel.lat, hotel.lng], { icon: L.divIcon({ className: "", html: '<div class="hotel-pin">🏨</div>', iconSize: [34, 34], iconAnchor: [17, 17] }), zIndexOffset: 1500 })
+      const dup = (window.MATZIP_OUR_HOTELS || []).some((h) => Math.abs(h.lat - hotel.lat) < 4e-4 && Math.abs(h.lng - hotel.lng) < 4e-4);
+      if (!dup) hotelMarker = L.marker([hotel.lat, hotel.lng], { icon: L.divIcon({ className: "", html: '<div class="hotel-pin">🏨</div>', iconSize: [34, 34], iconAnchor: [17, 17] }), zIndexOffset: 1500 })
         .bindPopup('<div class="ctx"><b>🏨 내 숙소</b><button data-ctx="hotelsort">숙소에서 가까운순</button><button data-ctx="hoteldel">숙소 지우기</button></div>').addTo(map);
       if (!opt) { const o = document.createElement("option"); o.value = "hotel"; o.textContent = "🏨 숙소에서 가까운순"; $("sort").appendChild(o); }
     } else if (opt) { if (state.sort === "hotel") { state.sort = "level"; $("sort").value = "level"; } opt.remove(); }
   }
   if (!NOMAP) drawHotel();
+  // 우리 여행 숙소(확정, data/our_hotels.js): 항상 🏨 핀 + 호텔 근처 추천 페이지로
+  const OURS = window.MATZIP_OUR_HOTELS || [];
+  if (!NOMAP) OURS.forEach((h) => {
+    L.marker([h.lat, h.lng], { icon: L.divIcon({ className: "", html: `<div class="our-pin">🏨</div><span class="our-lbl">${esc(h.short)}</span>`, iconSize: [34, 34], iconAnchor: [17, 17] }), zIndexOffset: 1600, title: h.name })
+      .bindPopup(`<div class="ctx"><b>🏨 ${esc(h.name)}</b><div class="ctx-sub">${esc(h.when)} · 우리 숙소</div><a class="ctx-a" href="near.html#${esc(h.id)}">📖 호텔 근처 추천 보기</a><button data-ctx="ournear" data-h="${esc(h.id)}">🍽 여기서 가까운 맛집 (목록)</button></div>`, { className: "ctxpop", autoPanPaddingTopLeft: L.point(10, 70), autoPanPaddingBottomRight: L.point(10, 30) })
+      .addTo(map);
+  });
   // 기준점(관광지·지도에서 고른 곳) 근처 추천
   function setRefPoint(ll, label) {
     if (watchId !== null) stopLocate();
@@ -1578,6 +1586,8 @@
       try { localStorage.setItem(HOTEL_LS, JSON.stringify(hotel)); } catch (err) { /* */ }
       map.closePopup(); drawHotel(); toast("숙소를 저장했어요 — 정렬에서 '숙소에서 가까운순'을 고르세요");
     }
+    const oh = t.dataset.h && OURS.find((h) => h.id === t.dataset.h);
+    if (t.dataset.ctx === "ournear" && oh) { map.closePopup(); setRefPoint(L.latLng(oh.lat, oh.lng), oh.short); }
     if (t.dataset.ctx === "hotelsort") { state.sort = "hotel"; $("sort").value = "hotel"; map.closePopup(); update(); if (curMode() === "map") setViewMode("split"); }
     if (t.dataset.ctx === "hoteldel") { hotel = null; try { localStorage.removeItem(HOTEL_LS); } catch (err) { /* */ } map.closePopup(); drawHotel(); update(); }
   });
@@ -1593,13 +1603,32 @@
   const dm = (a, b) => { const dy = (a.lat - b.lat) * 111000, dx = (a.lng - b.lng) * 111000 * Math.cos((a.lat * Math.PI) / 180); return Math.hypot(dx, dy); };
   const dayById = (id) => trip.days.find((d) => d.id === id);
   const fmtDate = (s) => { const dt = new Date(s + "T00:00:00"); return `${dt.getMonth() + 1}/${dt.getDate()}(${"일월화수목금토"[dt.getDay()]})`; };
-  const dayLabel = (d) => `${trip.days.indexOf(d) + 1}일차${d.date ? " " + fmtDate(d.date) : ""}`;
+  // 'N일차'는 여행 날짜 기준(첫 체크인 날 = 1일차)으로 상세계획과 맞춤. 여행 밖 날짜는 날짜만, 날짜 없는 일차는 '동선 N'
+  const TRIP0 = OURS.length ? OURS.reduce((a, h) => (h.ci < a ? h.ci : a), "9") : null;
+  const TRIP1 = OURS.length ? OURS.reduce((a, h) => (h.co > a ? h.co : a), "") : null;
+  const dayLabel = (d) => {
+    if (!d.date) return `동선 ${trip.days.indexOf(d) + 1}`;
+    if (TRIP0 && d.date >= TRIP0 && d.date <= TRIP1) return `${Math.round((new Date(d.date + "T00:00:00") - new Date(TRIP0 + "T00:00:00")) / 864e5) + 1}일차 ${fmtDate(d.date)}`;
+    return TRIP0 ? fmtDate(d.date) : `${trip.days.indexOf(d) + 1}일차 ${fmtDate(d.date)}`;
+  };
   const saveHotel = () => { try { hotel ? localStorage.setItem(HOTEL_LS, JSON.stringify(hotel)) : localStorage.removeItem(HOTEL_LS); } catch (e) { /* */ } if (!NOMAP) drawHotel(); };
   // 숙소는 그날 경유지 중 하나라도 3km 안에 있을 때만 포함 (오사카 숙소 근처 가게가 교토 당일치기 목록을 채우지 않게)
-  const hotelOnDay = (day) => trip.withHotel && hotel && (!day.stops.length || day.stops.some((s) => dm(s, hotel) <= 3000));
+  // 그날의 숙소: 직접 저장한 숙소 > 날짜에 맞는 우리 호텔(data/our_hotels.js, 체크인~체크아웃 날)
+  function ourHotelOn(dt) {
+    if (!dt) return null;
+    const h = OURS.find((x) => dt >= x.ci && dt < x.co) || OURS.find((x) => dt === x.co);
+    return h ? { lat: h.lat, lng: h.lng, name: h.short } : null;
+  }
+  function dayHotel(day) {
+    const our = ourHotelOn(day && day.date);
+    if (hotel && (!our || dm(hotel, our) < 20000)) return hotel;
+    return our || hotel;
+  }
+  const hotelOnDay = (day) => { const hh = dayHotel(day); return !!(trip.withHotel && hh && (!day.stops.length || day.stops.some((s) => dm(s, hh) <= 3000))); };
   function tripPoints(day) {
     const pts = day.stops.map((s, i) => ({ ...s, i }));
-    if (hotelOnDay(day)) pts.push({ n: hotel.name || "숙소", lat: hotel.lat, lng: hotel.lng, i: 999, hotel: true });
+    const hh = dayHotel(day);
+    if (hotelOnDay(day)) pts.push({ n: hh.name || "숙소", lat: hh.lat, lng: hh.lng, i: 999, hotel: true });
     return pts;
   }
   // 그날 휴무인가 (요일 휴무 + 공휴일 휴무)
@@ -1672,22 +1701,25 @@
       L.marker([s.lat, s.lng], { interactive: false, zIndexOffset: 1800,
         icon: L.divIcon({ className: "", html: `<div class="stop-pin">${i + 1}</div><span class="stop-lbl">${esc(s.n)}</span>`, iconSize: [28, 28], iconAnchor: [14, 14] }) }).addTo(tripLayer);
     });
-    if (hotelOnDay(day)) ring([hotel.lat, hotel.lng]);
+    const hh = dayHotel(day);
+    if (hotelOnDay(day)) ring([hh.lat, hh.lng]);
     const line = day.stops.map((s) => [s.lat, s.lng]);
-    if (hotel) { line.unshift([hotel.lat, hotel.lng]); line.push([hotel.lat, hotel.lng]); }
+    if (hotelOnDay(day)) { line.unshift([hh.lat, hh.lng]); line.push([hh.lat, hh.lng]); }
     if (line.length > 1) L.polyline(line, { color: "#1a73e8", weight: 3, opacity: 0.7, dashArray: "6 8", interactive: false }).addTo(tripLayer);
     tripLayer.addTo(map);
   }
   function fitTrip() {
     const day = dayById(state.tripDay);
     if (NOMAP || !day) return;
-    const pts = day.stops.length ? day.stops : hotel ? [hotel] : [];
+    const hh = dayHotel(day);
+    const pts = day.stops.length ? day.stops : hh ? [hh] : [];
     if (pts.length) map.fitBounds(L.latLngBounds(pts.map((p) => [p.lat, p.lng])).pad(0.15), { maxZoom: 15, paddingTopLeft: [20, 110], paddingBottomRight: [70, 70] });
   }
   // 구간별 길찾기 (가까우면 도보, 멀면 대중교통)
   function dayLegs(day) {
     const pts = day.stops.map((s, i) => ({ ...s, tag: String(i + 1) }));
-    if (hotelOnDay(day) && pts.length) { pts.unshift({ ...hotel, tag: "🏨" }); pts.push({ ...hotel, tag: "🏨" }); }
+    const hh = dayHotel(day);
+    if (hotelOnDay(day) && pts.length) { pts.unshift({ ...hh, tag: "🏨" }); pts.push({ ...hh, tag: "🏨" }); }
     const legs = [];
     for (let i = 0; i + 1 < pts.length; i++) {
       const a = pts[i], b = pts[i + 1], d = dm(a, b);
@@ -1698,7 +1730,8 @@
   function dayRouteUrl(day) {
     const pts = day.stops.map((s) => `${s.lat.toFixed(5)},${s.lng.toFixed(5)}`);
     if (!pts.length) return null;
-    const h = hotel ? `${hotel.lat.toFixed(5)},${hotel.lng.toFixed(5)}` : null;
+    const hh = hotelOnDay(day) ? dayHotel(day) : null;
+    const h = hh ? `${hh.lat.toFixed(5)},${hh.lng.toFixed(5)}` : null;
     const origin = h || pts[0], dest = h || pts[pts.length - 1];
     const way = h ? pts : pts.slice(1, -1);
     return "https://www.google.com/maps/dir/?api=1&origin=" + origin + "&destination=" + dest + (way.length ? "&waypoints=" + encodeURIComponent(way.slice(0, 9).join("|")) : "");
@@ -1743,11 +1776,11 @@
     tdlg.innerHTML = `
       <div class="trip-h"><h3>🧳 내 여행 동선</h3><button type="button" class="xbtn" data-t="close" aria-label="닫기">✕</button></div>
       <section class="t-sec">
-        <div class="t-row"><b>🏨 숙소</b><span class="t-hn">${hotel ? esc(hotel.name || "지도에서 고른 곳") : "아직 없음"}</span>${hotel ? '<button type="button" class="t-ic" data-t="hotel-rename" aria-label="숙소 이름 바꾸기">✏️</button>' : ""}</div>
+        <div class="t-row"><b>🏨 숙소</b><span class="t-hn">${hotel ? esc(hotel.name || "지도에서 고른 곳") : OURS.length ? `자동: 날짜별 우리 호텔 <small>(${OURS.map((h) => `${esc(h.city)} ${esc(h.short)}`).join(" · ")})</small>` : "아직 없음"}</span>${hotel ? '<button type="button" class="t-ic" data-t="hotel-rename" aria-label="숙소 이름 바꾸기">✏️</button>' : ""}</div>
         <div class="t-btns"><button type="button" data-t="hotel-search">🔎 이름으로 찾기</button><button type="button" data-t="hotel-here">📍 지금 위치로</button>${hotel ? '<button type="button" data-t="hotel-del">지우기</button>' : ""}</div>
         ${tAdd === "search" && tFor === "hotel" ? searchBox("hotel") : ""}
         ${NOMAP ? "" : '<p class="cnote">지도를 길게 눌러 "숙소로 저장"해도 돼요.</p>'}
-        <p class="cnote"><a href="hotels.html">🏨 아직 숙소를 고르는 중이면: 교토·오사카 숙소 비교 →</a></p>
+        <p class="cnote"><a href="plan.html">📅 날짜별 전체 일정은 상세계획 페이지 →</a></p>
       </section>
       <div class="t-tabs">${trip.days.map((d) => `<button type="button" data-t="day" data-id="${d.id}" aria-pressed="${d === day}">${esc(dayLabel(d))}</button>`).join("")}<button type="button" data-t="day-add">＋ 일차</button></div>
       ${day ? `<section class="t-sec">
@@ -1761,7 +1794,7 @@
         ${tAdd === "search" && tFor === "stop" ? searchBox("stop") : ""}
         <div class="t-meal"><b>식사 시간</b>${["", "12:30", "19:00"].map((v) => `<button type="button" data-t="meal" data-v="${v}" aria-pressed="${(day.meal || "") === v}" ${day.date ? "" : "disabled"}>${v ? mealLabel(v) : "상관없음"}</button>`).join("")}<label class="t-time">직접 <input type="time" data-t="mealtime" step="900" value="${esc(day.meal && !["12:30", "19:00"].includes(day.meal) ? day.meal : "")}" ${day.date ? "" : "disabled"}></label>
           <span class="cnote">${day.date ? "그날 그 시각에 영업 중(라스트오더 전)인 곳만 보여요" : "날짜를 넣으면 고를 수 있어요"}</span></div>
-        <button type="button" class="cta book t-go" data-t="go" ${day.stops.length || hotel ? "" : "disabled"}>🍽 ${esc(dayLabel(day))} 동선 근처 맛집 보기</button>
+        <button type="button" class="cta book t-go" data-t="go" ${day.stops.length || dayHotel(day) ? "" : "disabled"}>🍽 ${esc(dayLabel(day))} 동선 근처 맛집 보기</button>
         ${dayLegs(day).length ? `<div class="t-legs"><b>구간 길찾기</b>${dayLegs(day).map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${l.walk ? "🚶" : "🚃"} ${esc(l.label)}</a>`).join("")}</div>` : ""}
         <div class="t-btns"><button type="button" data-t="day-del">이 일차 삭제</button></div>
       </section>` : '<p class="cnote t-sec">＋ 일차를 눌러 첫날을 만들어 보세요. 일차마다 갈 곳(관광지)을 넣어 두면 그 근처 맛집만 골라 볼 수 있어요.</p>'}
@@ -1937,6 +1970,33 @@
     const today = trip.days.find((d) => d.date === jstNow().date && d.stops.length);
     if (today) { state.tripDay = today.id; setTimeout(() => toast(`오늘(${dayLabel(today)}) 동선 근처로 보여 드려요 — 끄려면 ✕ 해제`), 800); }
   }
+  // 상세계획 페이지에서 온 링크: #plan-trip(=날짜) → 🧳 내 동선 열기(그 날짜 일차), #plan-go=날짜 → 그날 동선 근처 맛집
+  (() => {
+    const m = location.hash.match(/^#plan-(?:trip|(go))(?:=(\d{4}-\d{2}-\d{2}))?$/);
+    if (!m) return;
+    history.replaceState(null, "", location.pathname + location.search);
+    // 여행 기간(우리 호텔 체크인~체크아웃) 밖 날짜는 무시
+    const inTrip = (dt) => !OURS.length || (dt >= OURS.reduce((a, h) => (h.ci < a ? h.ci : a), "9") && dt <= OURS.reduce((a, h) => (h.co > a ? h.co : a), ""));
+    if (m[2] && !inTrip(m[2])) return;
+    let day = m[2] ? trip.days.find((d) => d.date === m[2]) : null;
+    if (m[1]) {
+      if (activeFilters().length) clearFilters();
+      const split = () => setTimeout(() => { if (USE_CARD && curMode() === "map") setViewMode("split"); }, 700);
+      // 갈 곳을 넣은 날 → 그 동선 근처 / 아직 없으면 → 그날 묵는 호텔 근처 (빈 일차를 만들지 않음)
+      if (day && day.stops.length) {
+        state.tripDay = day.id; split();
+        setTimeout(() => toast(`${dayLabel(day)} 동선 근처 맛집이에요 — 끄려면 ✕ 해제`), 600);
+        return;
+      }
+      const hh = ourHotelOn(m[2]) || hotel;
+      if (hh) setTimeout(() => setRefPoint(L.latLng(hh.lat, hh.lng), hh.name || "숙소"), 400);
+      return;
+    }
+    // 편집: 그 날짜 일차가 없으면 끝에 하나 만듦 (기존 일차 순서·번호는 그대로)
+    if (m[2] && !day) { day = { id: "d" + Date.now(), date: m[2], stops: [] }; trip.days.push(day); }
+    if (day) { trip.sel = day.id; saveTrip(); }
+    setTimeout(openTrip, 300);
+  })();
   update(); if (state.tripDay) fitTrip();
   const hash = decodeURIComponent(location.hash.slice(1));
   if (hash && markers.has(hash)) setTimeout(() => openPlace(hash, true), 100);

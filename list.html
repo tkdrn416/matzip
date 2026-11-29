@@ -20,8 +20,10 @@
   <meta name="apple-mobile-web-app-title" content="맛집">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="format-detection" content="telephone=no">
+<link rel="stylesheet" href="assets/nav.css">
 </head>
-<body class="nomap">
+<body class="nomap hasnav">
+<nav class="gnav" aria-label="페이지"><a href="./" aria-current="page">🗺 맛집지도</a><a href="near.html">🏨 호텔근처</a><a href="plan.html">📅 상세계획</a></nav>
   <div class="app">
     <aside class="panel" id="panel">
       <header class="head">
@@ -141,6 +143,7 @@
   <script src="assets/vendor/leaflet/leaflet.markercluster.js"></script>
   <script src="data/restaurants.js"></script>
   <script src="data/landmarks.js"></script>
+  <script src="data/our_hotels.js"></script>
   <script src="assets/app.js"></script>
   <script>
     // 오프라인 지원(https 에서만). 아티팩트·로컬 파일에선 건너뜀

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>상세계획 · 교토 1박 + 오사카 3박 (12/27~12/31)</title>
+<meta name="description" content="12/27 교토 ~ 12/31 오사카 날짜별 일정, 이동 방법, 연말 휴무 주의, 내 동선·찜 목록">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbf8f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14120f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/page.css">
+<link rel="stylesheet" href="assets/nav.css">
+</head>
+<body>
+<nav class="gnav" aria-label="페이지"><a href="./">🗺 맛집지도</a><a href="near.html">🏨 호텔근처</a><a href="plan.html" aria-current="page">📅 상세계획</a></nav>
+<header class="top">
+  <h1>📅 상세계획</h1>
+  <p class="sub" id="sub"></p>
+</header>
+<nav class="strip" id="strip" aria-label="날짜"></nav>
+<main id="main"></main>
+<footer class="foot">
+  📌 내 동선·찜·메모·체크는 <b>이 기기(브라우저)에만</b> 저장돼요. 일행과 맞추려면 맛집 지도 → 🧳 내 동선 → "일행에게 동선 보내기".<br>
+  영업시간·휴무는 자주 바뀌어요(특히 연말). · <a href="https://github.com/tkdrn416/matzip">GitHub</a>
+</footer>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="data/restaurants.js"></script>
+<script src="data/our_hotels.js"></script>
+<script src="data/trip_plan.js"></script>
+<script src="assets/trip-lib.js"></script>
+<script src="assets/plan.js"></script>
+<script>
+  if ("serviceWorker" in navigator && location.protocol === "https:" && window.top === window.self) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
+</script>
+</body>
+</html>
