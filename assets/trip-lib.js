@@ -89,7 +89,100 @@
     }
     return { s: "closed", t: "오늘 영업 끝" };
   }
-  window.TripLib = { esc, W, WK, dist, walkMin, walkTxt, mTxt, md, dLabel, weekOf, closures, dayStatus, openNow };
+  // 12/27 저녁부터 12/31 저녁까지. 지도의 시각 메뉴와 다섯 칸이 같은 날짜를 쓴다.
+  const TRIP_DATES = ["2026-12-27", "2026-12-28", "2026-12-29", "2026-12-30", "2026-12-31"];
+  const CLOCK = [
+    ["2026-12-27", "19:00", "12/27 저녁"],
+    ["2026-12-28", "19:00", "12/28 저녁"],
+    ["2026-12-29", "12:30", "12/29 점심"],
+    ["2026-12-29", "19:00", "12/29 저녁"],
+    ["2026-12-30", "12:30", "12/30 점심"],
+    ["2026-12-30", "19:00", "12/30 저녁"],
+    ["2026-12-31", "12:30", "12/31 점심"],
+    ["2026-12-31", "19:00", "12/31 저녁"],
+  ];
+  const MEAL_SLOTS = [
+    { date: "2026-12-27", time: "19:00", meal: "dinner", label: "12/27 저녁", hotel: "kyoto" },
+    { date: "2026-12-28", time: "12:30", meal: "lunch", label: "12/28 점심", hotel: "kyoto" },
+    { date: "2026-12-28", time: "19:00", meal: "dinner", label: "12/28 저녁", hotel: "osaka" },
+    { date: "2026-12-29", time: "12:30", meal: "lunch", label: "12/29 점심", hotel: "osaka" },
+    { date: "2026-12-29", time: "19:00", meal: "dinner", label: "12/29 저녁", hotel: "osaka" },
+    { date: "2026-12-30", time: "12:30", meal: "lunch", label: "12/30 점심", hotel: "osaka" },
+    { date: "2026-12-30", time: "19:00", meal: "dinner", label: "12/30 저녁", hotel: "osaka" },
+    { date: "2026-12-31", time: "12:30", meal: "lunch", label: "12/31 점심", hotel: "osaka" },
+    { date: "2026-12-31", time: "19:00", meal: "dinner", label: "12/31 저녁", hotel: "osaka" },
+  ];
+  const DAY_KO = { sun: "일", mon: "월", tue: "화", wed: "수", thu: "목", fri: "금", sat: "토" };
+  const BOOK_KO = { "앱예약": "앱", "전화예약만": "전화", "원격줄서기": "번호표", "현장방문": "현장" };
+
+  function tripMarks(r) {
+    return TRIP_DATES.map((ds) => {
+      const st = dayStatus(r, ds);
+      const kind = st.s === "o" ? "open" : st.s === "x" ? "closed" : "check";
+      return { date: ds, day: md(ds).d, kind, t: st.t };
+    });
+  }
+  function pointLine(r) {
+    const ko = String((r && r.dish) || "").trim();
+    const ja = String((r && r.dish_ja) || "").trim();
+    if (!ko) return ja;
+    if (!ja || ko.includes(ja)) return ko;
+    return ko + " / " + ja;
+  }
+  function yearEndUnconfirmed(r) {
+    return TRIP_DATES.some((ds) => md(ds).d >= 29 && dayStatus(r, ds).s === "w");
+  }
+  function mustBook(r) { return r && r.reservation === "필수"; }
+  function callTargets(list) {
+    return (list || []).filter((r) => r && r.phone && (mustBook(r) || yearEndUnconfirmed(r)));
+  }
+  function callWhen(r) {
+    if (yearEndUnconfirmed(r) && !mustBook(r)) {
+      return TRIP_DATES.find((ds) => md(ds).d >= 29 && dayStatus(r, ds).s === "w") || TRIP_DATES[2];
+    }
+    return TRIP_DATES.find((ds) => dayStatus(r, ds).s !== "x") || TRIP_DATES[0];
+  }
+  function callSentence(r, party) {
+    const n = party || 2;
+    const x = md(callWhen(r));
+    if (mustBook(r)) return `${x.m}月${x.d}日 19時、${n}名で予約をお願いします。`;
+    return `${x.m}月${x.d}日、${n}名で行きたいです。営業していますか。`;
+  }
+  function nextMeal(now) {
+    const date = (now && now.date) || "2026-11-30";
+    const min = now && now.min != null ? now.min : 0;
+    const hit = MEAL_SLOTS.find((s) => s.date > date || (s.date === date && toMin(s.time) > min));
+    return hit || MEAL_SLOTS[MEAL_SLOTS.length - 1];
+  }
+  function walkIn(r) {
+    if (!r || r.reservation === "필수" || r.reservation === "권장") return false;
+    return r.booking_type === "현장방문" || r.booking_type === "전화예약만";
+  }
+  function openingCue(r, date) {
+    if (!walkIn(r)) return "";
+    const lv = r.wait && r.wait.level;
+    if (lv == null || lv < 1) return "";
+    const ds = date || TRIP_DATES[0];
+    if (dayStatus(r, ds).s === "x") return "";
+    const hw = weekOf(r);
+    const span = hw && (hw[W[md(ds).w]] || [])[0];
+    return span ? `영업 시작에 도착 · ${span[0]}` : "영업 시작에 도착";
+  }
+  function closedLabel(r) {
+    const hw = weekOf(r);
+    if (!hw) return "";
+    const off = W.filter((k) => Array.isArray(hw[k]) && !hw[k].length);
+    if (!off.length) return "연중무휴";
+    if (off.length >= 4) return "";
+    return "휴무 " + off.map((k) => DAY_KO[k]).join("·");
+  }
+  function factsLine(r) {
+    const yen = r && r.price_level ? "¥".repeat(r.price_level) : "";
+    const book = BOOK_KO[r && r.booking_type] || "";
+    return [yen, book, closedLabel(r)].filter(Boolean).join(" · ");
+  }
+
+  window.TripLib = { esc, W, WK, dist, walkMin, walkTxt, mTxt, md, dLabel, weekOf, closures, dayStatus, openNow, TRIP_DATES, CLOCK, MEAL_SLOTS, tripMarks, pointLine, yearEndUnconfirmed, mustBook, callTargets, callWhen, callSentence, nextMeal, walkIn, openingCue, closedLabel, factsLine };
 })();
 
 /* 공통 선 아이콘 (24px, stroke). TripLib.icon("plane") → <svg> 문자열. 일정 데이터의 이모지는 iconFor 로 바꿈 */

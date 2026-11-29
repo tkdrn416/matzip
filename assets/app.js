@@ -850,8 +850,11 @@
       })
       .catch(() => {});
   }
-  function dishLine(r) {
-    if (r.dish) return `<div class="dish">🍴 ${esc(r.dish)}</div>`;
+  function dishLine(r, withJa) {
+    if (r.dish) {
+      const ja = withJa && r.dish_ja && !r.dish.includes(r.dish_ja) ? `<span class="dja">${esc(r.dish_ja)}</span>` : "";
+      return `<div class="dish">🍴 ${esc(r.dish)}${ja}</div>`;
+    }
     const c = CAT[r.category] || CAT["기타"];
     return `<div class="dish catfall">${c.emoji} ${esc(r.category)}</div>`;
   }
@@ -884,9 +887,20 @@
     if (r.dish_ja && r.dish_ja.includes(g)) return "";
     return g;
   }
-  function foodText(r) {
+  function foodText(r, withJa) {
     const g = glossText(r);
-    return dishLine(r) + (g ? `<div class="serves gloss">${esc(g)}</div>` : "") + servesLine(r);
+    return dishLine(r, withJa) + (g ? `<div class="serves gloss">${esc(g)}</div>` : "") + servesLine(r);
+  }
+  function tripDots(r) {
+    if (!window.TripLib) return "";
+    return `<span class="tdots" aria-label="12/27부터 12/31까지 영업">${TripLib.tripMarks(r).map((m) => `<i class="td ${m.kind}" title="12/${m.day} ${esc(m.t)}">${m.day}</i>`).join("")}</span>`;
+  }
+  function factsHtml(r) {
+    if (!window.TripLib) return "";
+    const line = TripLib.factsLine(r);
+    const cueDate = (targetTime && targetTime() && targetTime().date) || jstNow().date;
+    const cue = TripLib.openingCue(r, cueDate);
+    return (line ? `<div class="facts">${esc(line)}</div>` : "") + tripDots(r) + (cue ? `<div class="arrive">${esc(cue)}</div>` : "");
   }
   function foodAlt(r) {
     return r.dish || r.category || r.name_ko || "대표 메뉴";
@@ -958,10 +972,10 @@
       // 모바일: 지도 위 팝업은 짧게, 자세한 내용은 아래 목록에서 펼침
       const c2 = CAT[r.category] || CAT["기타"];
       const mhead = `<div class="pphead"><h3>${c2.emoji} ${esc(r.name_ko)}</h3>${tbScore(r)}</div>`;
-      return `<div class="pp">${photoBlock(r)}${mhead}${foodText(r)}<div class="badges">${statusBadge(r)}${waitBadge(r)}</div>${onlineHtml(r)}${quickBtns(r)}
+      return `<div class="pp">${photoBlock(r)}${mhead}${foodText(r, true)}${factsHtml(r)}<div class="badges">${statusBadge(r)}${waitBadge(r)}</div>${onlineHtml(r)}${quickBtns(r)}
         <div class="hint">↓ 선정 이유·영업시간·전화·팁은 아래 목록에서</div></div>`;
     }
-    return `<div class="pp">${photoBlock(r)}${head}${dishLine(r)}${detailHtml(r)}</div>`;
+    return `<div class="pp">${photoBlock(r)}${head}${foodText(r, true)}${factsHtml(r)}${detailHtml(r)}</div>`;
   }
 
   // ------------------------------------------------------------------ filters
@@ -1162,6 +1176,15 @@
       const n = R.filter((r) => r.region === k).length;
       if (n) rc.append(chip(v.ko, state.region === k, () => { state.region = k; state.areas.clear(); update(true); }, n));
     });
+    const rend = document.createElement("span");
+    rend.className = "foodend";
+    rend.setAttribute("aria-hidden", "true");
+    rc.append(rend);
+    if (!rc.dataset.bound) {
+      rc.dataset.bound = "1";
+      rc.addEventListener("scroll", () => syncFoodEdge(rc), { passive: true });
+    }
+    requestAnimationFrame(() => syncFoodEdge(rc));
 
     const ac = $("areaChips"); ac.innerHTML = "";
     ac.hidden = state.region === "all";
@@ -1339,6 +1362,7 @@
           <div class="meta">${esc(D.regions[r.region].ko)} ${esc(r.area)} · ${esc(r.category)} · <span class="nw">${YEN[r.price_level] || ""}</span>${noSmoke(r) ? ` · <span class="nw" title="${esc(smokeLabel[r.smoking])}">🚭${r.smoking === "분연" ? " 분연" : ""}</span>` : ""}</div>
           ${state.tripDay && r._trip ? `<div class="tripd">📍 ${esc(r._trip.n)}에서 ${walk(r._trip.d)}</div>` : ""}
           ${foodText(r)}
+          ${factsHtml(r)}
           <div class="badges">${cardBadges(r)}</div>
         </div>
         <div class="side">
@@ -1470,7 +1494,8 @@
         <div class="pc-t"><b>${esc(r.name_ko)}</b> <span class="lv">${"★".repeat(r.legend_level)}</span>${r.icon ? " 🏯" : ""}
           <div class="pc-m">${esc(r.area)} · ${esc(r.category)} · ${YEN[r.price_level] || ""}${d != null ? ` · ${walk(d)}` : ""}</div></div>
         ${tbScore(r)}</div>
-      ${foodText(r)}
+      ${foodText(r, true)}
+      ${factsHtml(r)}
       <div class="badges">${badgesHtml(r, 4)}</div>
       <div class="pc-why">${esc(r.why)}</div>
       <div class="pc-btns">${act}<a class="cta nav" href="${esc(dirUrl(r))}" target="_blank" rel="noopener">🧭 길찾기</a><button class="cta more" data-pc="more">📖 자세히</button><button class="cta pc-fav ${fav.has(r.id) ? "on" : ""}" data-pc="fav" aria-label="찜">${fav.has(r.id) ? "♥ 찜함" : "♡ 찜"}</button></div>`;
@@ -1763,7 +1788,7 @@
   }
   if ($("helpBtn") && $("helpDlg")) {
     $("helpBtn").addEventListener("click", () => $("helpDlg").showModal());
-    $("helpClose").addEventListener("click", () => $("helpDlg").close());
+    $("helpClose").addEventListener("click", () => { $("helpDlg").close(); if (!localStorage.getItem(VIEW_LS)) focusNextMeal(); });
     $("helpDlg").addEventListener("click", (e) => { if (e.target === $("helpDlg")) $("helpDlg").close(); });
   }
   $("openNow").addEventListener("click", () => { state.openNow = !state.openNow; update(); });
@@ -1946,6 +1971,17 @@
     } else if (opt) { if (state.sort === "hotel") { state.sort = "level"; $("sort").value = "level"; } opt.remove(); }
   }
   if (!NOMAP) drawHotel();
+  if (!NOMAP && window.MATZIP_STREETS) {
+    window.MATZIP_STREETS.forEach((s) => {
+      L.marker([s.lat, s.lng], {
+        icon: L.divIcon({ className: "ko-street", html: `<span>${esc(s.n)}</span>`, iconSize: [1, 1], iconAnchor: [0, 8] }),
+        interactive: false, keyboard: false, zIndexOffset: -400,
+      }).addTo(map);
+    });
+    const syncStreets = () => map.getContainer().classList.toggle("show-streets", map.getZoom() >= 14);
+    map.on("zoomend", syncStreets);
+    syncStreets();
+  }
   // 우리 여행 숙소(확정, data/our_hotels.js): 항상 🏨 핀 + 호텔 근처 추천 페이지로
   const OURS = window.MATZIP_OUR_HOTELS || [];
   if (!NOMAP) OURS.forEach((h) => {
@@ -2066,14 +2102,16 @@
     "tmr-l": { off: 1, time: "12:30", label: "내일 점심" },
     "tmr-d": { off: 1, time: "19:00", label: "내일 저녁" },
   };
-  [
+  (window.TripLib ? TripLib.CLOCK : [
+    ["2026-12-27", "19:00", "12/27 저녁"],
     ["2026-12-28", "19:00", "12/28 저녁"],
     ["2026-12-29", "12:30", "12/29 점심"],
     ["2026-12-29", "19:00", "12/29 저녁"],
     ["2026-12-30", "12:30", "12/30 점심"],
     ["2026-12-30", "19:00", "12/30 저녁"],
     ["2026-12-31", "12:30", "12/31 점심"],
-  ].forEach(([date, time, label]) => { WHEN["d" + date + time] = { date, time, label }; });
+    ["2026-12-31", "19:00", "12/31 저녁"],
+  ]).forEach(([date, time, label]) => { WHEN["d" + date + time] = { date, time, label }; });
   function fillWhen() {
     const sel = $("when");
     if (!sel) return;
@@ -2103,6 +2141,11 @@
     const tt = targetTime();
     if (!tt) return null;
     const di = dayInfo(r, tt.date), md = tt.time ? tt.label : fmtDate(tt.date);
+    if (window.TripLib) {
+      const ds = TripLib.dayStatus(r, tt.date);
+      if (ds.s === "x") return { s: "off", t: `${md} ${ds.t}` };
+      if (ds.s === "w" || ds.s === "q") return { s: "warn", t: `${md} ${ds.t}` };
+    }
     if (!di || di.ivs === null || di.ivs === undefined) return { s: "warn", t: `${md} 영업시간 확인 필요` };
     if (!di.ivs.length) return { s: "off", t: `${md} 휴무${di.why ? " · " + di.why : ""}` };
     if (tt.time) { const ok = openAt(r, tt.date, toMin(tt.time)); return ok ? { s: "open", t: `${md} 영업` } : { s: "off", t: `${md}엔 영업 안 함` }; }
@@ -2385,11 +2428,19 @@
   PIN_STATUS = true;
   refreshPins();
   update(true, false);
+  // 도움말을 닫은 뒤, 저장한 위치가 없으면 다음 빈 끼니의 호텔 동네로 연다.
+  function focusNextMeal() {
+    if (NOMAP || !window.TripLib) return;
+    const slot = TripLib.nextMeal(jstNow());
+    const h = (window.MATZIP_OUR_HOTELS || []).find((x) => x.id === slot.hotel);
+    if (h) map.setView([h.lat, h.lng], 15, { animate: false });
+  }
   // 마지막으로 보던 지도 위치 기억 (앱을 다시 열면 그 자리에서 시작)
   const VIEW_LS = "matzip:view";
   try {
     const v = JSON.parse(localStorage.getItem(VIEW_LS) || "null");
     if (!NOMAP && v && Date.now() - v.t < 3 * 864e5 && !location.hash.slice(1)) map.setView([v.lat, v.lng], v.z, { animate: false });
+    else if (!NOMAP && !location.hash.slice(1)) focusNextMeal();
   } catch (e) { /* */ }
   let vT;
   map.on("moveend", () => { clearTimeout(vT); vT = setTimeout(() => { try { const c = map.getCenter(); localStorage.setItem(VIEW_LS, JSON.stringify({ lat: +c.lat.toFixed(5), lng: +c.lng.toFixed(5), z: map.getZoom(), t: Date.now() })); } catch (e) { /* */ } }, 500); });

@@ -119,7 +119,7 @@
   }
   const mealCard = (m) => `<a class="meal" href="near.html#${m.h.id}/${encodeURIComponent(m.r.id)}">
       <span class="mt" style="background:${SEC_COLOR[m.k]}1c"><span class="me">${esc((CAT[m.r.category] || {}).emoji || "📍")}</span><span class="mk" style="color:${SEC_COLOR[m.k]}">${MEAL[m.k]}</span></span>
-      <span class="mb"><b>${esc(m.r.name_ko)}</b>${m.r.dish ? `<span class="rdish">🍴 ${esc(m.r.dish)}</span>` : ""}<span>🚶 ${walkMin(dist(m.h, m.r))}분${m.r.tabelog_score ? ` · 🍽 ${m.r.tabelog_score.toFixed(2)}` : ""}</span>
+      <span class="mb"><b>${esc(m.r.name_ko)}</b>${m.r.dish ? `<span class="rdish">🍴 ${esc(m.r.dish)}${m.r.dish_ja && !m.r.dish.includes(m.r.dish_ja) ? `<span class="dja">${esc(m.r.dish_ja)}</span>` : ""}</span>` : ""}<span>🚶 ${walkMin(dist(m.h, m.r))}분${m.r.tabelog_score ? ` · 🍽 ${m.r.tabelog_score.toFixed(2)}` : ""}</span>
       <em class="${m.st.s}">${m.st.s === "o" ? esc(m.st.t.split(",")[0]) + (m.st.t.includes(",") ? " …" : "") : "⚠ " + esc(m.st.t)}</em></span></a>`;
 
   // ---------- 일정: 하루
@@ -185,11 +185,20 @@
 
   // ---------- 준비
   function renderPrep() {
+    const party = Math.min(6, Math.max(1, +ls.get("matzip:party", 2) || 2));
+    const calls = (window.TripLib ? TripLib.callTargets(D.restaurants) : []).slice().sort((a, b) => (b.reservation === "필수") - (a.reservation === "필수") || String(a.name_ko).localeCompare(b.name_ko, "ko"));
     const extraDays = (trip.days || []).filter((t) => (t.stops || []).length && (!t.date || t.date < first || t.date > last));
     $("main").innerHTML = `
       <div class="alert warn" style="margin-top:10px">⚠️ <b>연말 주의</b> — 12/29~31은 쉬거나 일찍 닫는 가게가 많아요. 일정 탭의 날짜마다 우리 추천집 중 <b>그날 쉬는 곳</b>을 자동으로 보여 줘요. 그래도 가기 전 인스타·타베로그 공지 확인!</div>
       <div class="sec-h"><h2>우리 숙소</h2></div>
       <div class="hrow">${HOTELS.map((h) => `<a class="hc ${h.id}" href="near.html#${h.id}"><span>${esc(h.city)} · ${esc(h.when)}</span><b>${esc(h.name)}</b><em>근처 맛집·카페 ›</em></a>`).join("")}</div>
+      <div class="sec-h"><h2>떠나기 전에 걸 전화</h2><small>예약 필수 · 연말 확인</small></div>
+      <div class="card pad partyline"><label>인원 <select id="party" aria-label="인원">${[1, 2, 3, 4, 5, 6].map((n) => `<option value="${n}"${n === party ? " selected" : ""}>${n}</option>`).join("")}</select>명</label><span>문장은 날짜와 인원만 넣은 일본어예요. 복사해서 전화 전에 읽으면 됩니다.</span></div>
+      ${calls.length ? `<ul class="list card calls">${calls.map((r) => {
+        const why = r.reservation === "필수" ? "예약 필수" : "연말 확인";
+        const sent = window.TripLib.callSentence(r, party);
+        return `<li><div class="call"><div><b>${esc(r.name_ko)}</b><span class="rm">${why}${r.dish ? " · 🍴 " + esc(r.dish) : ""}</span><p class="sent">${esc(sent)}</p></div><a href="tel:${esc(r.phone)}">📞 ${esc(String(r.phone).replace(/^\+81/, "0"))}</a></div></li>`;
+      }).join("")}</ul>` : `<div class="empty card">전화할 예약 필수·연말 미확인 가게가 없어요.</div>`}
       <div class="sec-h"><h2>출발 전 체크</h2><small>${P.checks.filter((c, i) => ckOn(i)).length}/${P.checks.length}</small></div>
       <ul class="list card ck">${P.checks.map((c, i) => `<li class="${ckOn(i) ? "done" : ""}"><label><input type="checkbox" data-check="${i}" ${ckOn(i) ? "checked" : ""}><span>${esc(ckText(c))}</span></label></li>`).join("")}</ul>
       <div class="sec-h"><h2>이동 요약</h2></div>
@@ -218,6 +227,7 @@
     clearTimeout(mT); mT = setTimeout(() => { ls.set(MEMO, memo); toast("메모 저장됨"); }, 600);
   });
   document.addEventListener("change", (e) => {
+    if (e.target.id === "party") { ls.set("matzip:party", +e.target.value || 2); if (S.tab === "prep") renderPrep(); return; }
     const k = e.target.dataset && e.target.dataset.check;
     if (k == null) return;
     ckSaved[k] = e.target.checked; ls.set(CHECK, ckSaved);
