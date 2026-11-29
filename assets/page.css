@@ -317,3 +317,11 @@ textarea.memo { width: 100%; min-height: 88px; margin-top: 8px; font: 15px/1.55 
 .npin.sm { width: 24px; height: 24px; font-size: 13px; background: var(--card); border: 1.5px solid #b8b0a4; box-shadow: 0 1px 3px #0004; }
 /* 시트 안 작은 지도: 호텔 → 가게 */
 .smap { height: 150px; border-radius: 14px; overflow: hidden; margin-top: 12px; background: var(--fill); pointer-events: none; }
+/* 등급·정렬 줄 */
+.frow2 { margin-top: 8px; }
+.chip.lvc { color: #8a5f00; }
+.chip.lvc[aria-pressed="true"] { background: #f2b705; color: #1d1b18; }
+.chip.soc { background: transparent; border: 1px solid var(--fill2); }
+.chip.soc[aria-pressed="true"] { background: var(--fill); color: var(--ink); border-color: var(--ink); }
+.csep { flex: none; width: 1px; align-self: stretch; background: var(--fill2); margin: 4px 2px; }
+@media (prefers-color-scheme: dark) { .chip.lvc { color: #f2c94c; } }

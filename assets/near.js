@@ -27,7 +27,17 @@
   const SEC_COLOR = { dinner: "#d1495b", ramen: "#c2410c", lunch: "#c2410c", morning: "#1a73e8", cafe: "#8a5a2b", bar: "#6a4fb0", rest: "#7a756c" };
   const ORDER = hourJ < 10 ? ["morning", "ramen", "cafe"] : hourJ < 16 ? ["lunch", "ramen", "cafe"] : ["dinner", "bar", "ramen"];
 
-  const S = { hid: null, cat: "all", date: "", walk: false, view: "list" };
+  const S = { hid: null, cat: "all", date: "", walk: false, view: "list", lv: 0, sort: "rec" };
+  // 정렬: 추천순(우리 순서) / 별점순(등급 → 타베로그) / 가까운순 / 타베로그 점수순
+  const SORTS = [["rec", "추천순"], ["lv", "별점순"], ["dist", "가까운순"], ["score", "타베로그순"]];
+  const sc = (r) => r.tabelog_score || 0;
+  function sortIts(its) {
+    const a = [...its];
+    if (S.sort === "lv") a.sort((x, y) => (y.r.legend_level || 0) - (x.r.legend_level || 0) || sc(y.r) - sc(x.r));
+    else if (S.sort === "dist") a.sort((x, y) => dist(H, x.r) - dist(H, y.r));
+    else if (S.sort === "score") a.sort((x, y) => sc(y.r) - sc(x.r));
+    return a;
+  }
   let H = null, ITEMS = [], REST = [], SECS = [];
 
   // ---------- 판단 도우미
@@ -70,7 +80,7 @@
     if (ws.length) out.push(`<span class="pill w">⚠ ${ws.map((x) => md(x.d).d).join("·")}일 확인</span>`);
     return out.join("");
   }
-  const visible = (r) => !(S.date && dayStatus(r, S.date).s === "x") && !(S.walk && bookKind(r) !== "walk");
+  const visible = (r) => !(S.date && dayStatus(r, S.date).s === "x") && !(S.walk && bookKind(r) !== "walk") && !(S.lv && (r.legend_level || 0) < S.lv);
 
   // ---------- 데이터 준비
   function prepare(hid) {
@@ -110,7 +120,12 @@
     return `<div class="chips" style="margin-top:14px" role="group" aria-label="날짜">
       <button type="button" class="chip" data-date="" aria-pressed="${!S.date}">모든 날짜</button>
       ${H.days.map((dd) => `<button type="button" class="chip${dd.d === jst ? " today" : ""}" data-date="${dd.d}" aria-pressed="${S.date === dd.d}">${dLabel(dd.d)}</button>`).join("")}
-      <button type="button" class="chip" data-walk aria-pressed="${S.walk}">🚶 예약 없이</button></div>`;
+      <button type="button" class="chip" data-walk aria-pressed="${S.walk}">🚶 예약 없이</button></div>
+      <div class="chips frow2" role="group" aria-label="등급·정렬">
+      ${[[3, "★★★만"], [2, "★★ 이상"]].map(([v, t]) => `<button type="button" class="chip lvc" data-lv="${S.lv === v ? 0 : v}" aria-pressed="${S.lv === v}">${t}</button>`).join("")}
+      <span class="csep" aria-hidden="true"></span>
+      ${SORTS.map(([k, t]) => `<button type="button" class="chip soc" data-sort="${k}" aria-pressed="${S.sort === k}">${t}</button>`).join("")}</div>
+      ${S.lv ? '<p class="note-s">★★★ 필수 레전드(타베로그 3.80+·미쉐린 별·Tabelog Award) · ★★ 강력 추천(3.60+·백명점·빕구르망) · ★ 추천. 별이 없는 DB 밖 카페는 빠져요.</p>' : ""}`;
   }
   function renderBar() {
     $("city").innerHTML = HOTELS.map((h) => `<button type="button" role="tab" data-city="${esc(h.id)}" aria-selected="${h.id === S.hid}">${esc(h.city)}<small>${esc(h.when.replace(/\s*\d박$/, ""))}</small></button>`).join("");
@@ -146,10 +161,10 @@
       const its = ITEMS.filter((x) => x.sec === s.k && visible(x.r));
       if (!its.length) return;
       shown += its.length;
-      html += `<div class="sec-h"><h2>${esc(s.t.split(" · ")[0])}</h2><small>${esc(s.sub || "")}</small></div><ul class="list card">${its.map(row).join("")}</ul>`;
+      html += `<div class="sec-h"><h2>${esc(s.t.split(" · ")[0])}</h2><small>${esc(s.sub || "")}</small></div><ul class="list card">${sortIts(its).map(row).join("")}</ul>`;
     });
     if (S.cat === "rest" || S.cat === "all") {
-      const rs = REST.filter((x) => visible(x.r));
+      const rs = sortIts(REST.filter((x) => visible(x.r)));
       if (rs.length) {
         shown += rs.length;
         const lim = S.cat === "all" ? 6 : rs.length;
@@ -314,7 +329,9 @@
     if (cat) { e.preventDefault(); S.cat = cat.dataset.cat; render(); const lt = document.querySelector(".lt"); window.scrollTo({ top: S.view === "list" && S.cat !== "all" ? lt.offsetHeight : 0 }); return; }
     const dt = t.closest("[data-date]"); if (dt) { S.date = dt.dataset.date; render(); return; }
     if (t.closest("[data-walk]")) { S.walk = !S.walk; render(); return; }
-    if (t.closest("[data-reset]")) { S.date = ""; S.walk = false; S.cat = "all"; render(); return; }
+    if (t.closest("[data-reset]")) { S.date = ""; S.walk = false; S.lv = 0; S.cat = "all"; render(); return; }
+    const lv = t.closest("[data-lv]"); if (lv) { S.lv = +lv.dataset.lv; render(); return; }
+    const so = t.closest("[data-sort]"); if (so) { S.sort = so.dataset.sort; render(); return; }
     if (t.closest("#viewBtn") || t.closest("[data-view]")) { S.view = S.view === "list" ? "map" : "list"; render(); window.scrollTo({ top: S.view === "map" ? document.querySelector(".lt").offsetHeight : 0 }); return; }
   });
   document.addEventListener("keydown", (e) => {
