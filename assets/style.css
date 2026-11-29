@@ -9,7 +9,7 @@
   --chip: #f1ece4;
   --chip-on: #1f1d1a;
   --panel-w: 410px;
-  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -652,4 +652,30 @@ body { word-break: keep-all; overflow-wrap: anywhere; }
   .leaflet-bar a, .leaflet-control-layers, .leaflet-control-layers-toggle { background-color: #1e1b17; color: #f2eee6; border-color: #34302a; }
   .leaflet-control-attribution { background: #14120fcc !important; color: #b3aa9c; }
   .leaflet-control-attribution a { color: #8ab4f8; }
+}
+
+/* =========================================================
+   앱 디자인 체계 맞추기 (호텔 근처·상세계획과 같은 톤)
+   ========================================================= */
+:root { --shadow: none; }
+@media (prefers-color-scheme: light) { :root { --bg: #f4f1ec; --line: #e8e2d8; --chip: #efeae2; --shadow: 0 1px 2px rgba(30, 20, 10, .06), 0 4px 14px rgba(30, 20, 10, .06); } }
+.head h1 { font-size: 22px; font-weight: 800; letter-spacing: -0.03em; }
+.search { border: none; background: var(--chip); border-radius: 12px; min-height: 44px; padding: 10px 14px; }
+.search:focus { outline: 2px solid #c23a4b55; background: var(--card); }
+.chip { border: none; background: var(--chip); min-height: 34px; padding: 6px 13px; font-size: 13.5px; font-weight: 600; color: #4a453e; }
+.chip[aria-pressed="true"] { background: #1d1b18; color: #fff; }
+.chip.all[aria-pressed="true"] { background: #1d1b18; color: #fff; border: none; }
+.chip.all[aria-pressed="false"] { color: #4a453e; }
+.chip.trip[aria-pressed="false"] { background: #fdecee; color: #a3283a; border: none; }
+.chip.more { border: 1px dashed #cfc7ba; background: transparent; }
+.item { border: none; box-shadow: var(--shadow); border-radius: 16px; padding: 13px 14px; }
+.sort { border: none; background: var(--chip); border-radius: 10px; min-height: 34px; padding: 4px 8px; }
+.filters { border-bottom: none; }
+.countbar { border-top: 1px solid var(--line); }
+@media (prefers-color-scheme: dark) {
+  .chip, .chip.all[aria-pressed="false"] { color: #d9d3c9; }
+  .chip[aria-pressed="true"], .chip.all[aria-pressed="true"] { background: #f2eee6; color: #14120f; }
+  .chip.trip[aria-pressed="false"] { background: #3a1a22; color: #ff9db3; }
+  .item { border: 1px solid var(--line); }
+  .search { background: #26231f; color: var(--ink); }
 }

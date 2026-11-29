@@ -8,13 +8,13 @@
   (window.MATZIP_OUR_EXTRAS || []).forEach((x) => BY.set(x.id, { ...x, extra: true }));
   const CAT = Object.fromEntries((D.categories || []).map((c) => [c.name, c]));
   const $ = (id) => document.getElementById(id);
-  const { esc, dist, walkMin, mTxt, md, dLabel, dayStatus } = window.TripLib;
+  const { esc, dist, walkMin, mTxt, md, dLabel, dayStatus, openNow, icon } = window.TripLib;
   const FAV_LS = "matzip:fav";
   const readFav = () => { try { return new Set(JSON.parse(localStorage.getItem(FAV_LS) || "[]")); } catch (e) { return new Set(); } };
   let FAV = readFav();
   const NEAR_M = 1200;
   const nowJ = new Date(Date.now() + 9 * 3600e3);
-  const jst = nowJ.toISOString().slice(0, 10), hourJ = nowJ.getUTCHours();
+  const jst = nowJ.toISOString().slice(0, 10), hourJ = nowJ.getUTCHours(), minJ = hourJ * 60 + nowJ.getUTCMinutes();
   const SVG = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
   const IC = {
     map: SVG('<path d="M9 4.5 3.5 6.6v13l5.5-2.1 6 2.1 5.5-2.1v-13L15 6.6z"/><path d="M9 4.5v13M15 6.6v13"/>'),
@@ -49,6 +49,11 @@
   // 목록 한 줄 요약: 고른 날짜 → 그날 / 아니면 쉬는 날만 따로 + '그 외 영업'
   function statusPill(r) {
     const sts = statuses(r);
+    // 여행 중 오늘을 보고 있으면 '지금' 기준 실시간
+    if (S.date && S.date === jst) {
+      const on = openNow(r, jst, minJ);
+      if (on) return `<span class="pill live ${on.s}">${on.s === "open" ? '<i class="dot"></i>' : ""}${esc(on.t)}</span>`;
+    }
     if (S.date) {
       const st = sts.find((x) => x.d === S.date) || { s: "q", t: "확인" };
       return `<span class="pill ${st.s}">${st.s === "o" ? "영업 " + esc(st.t) : st.s === "x" ? `${dLabel(S.date)} 휴무` : "⚠ " + esc(st.t)}</span>`;

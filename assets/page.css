@@ -7,7 +7,7 @@
   --kyoto: #6d3fc0; --osaka: #d9480f;
   --shadow: 0 1px 2px rgba(30, 20, 10, .06), 0 4px 14px rgba(30, 20, 10, .06);
   --r: 16px;
-  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root { --bg: #0f0e0c; --card: #1c1a17; --ink: #f3efe8; --sub: #c3bcb0; --muted: #a39e96; --line: #2e2a25; --fill: #26231f; --fill2: #312d28;
@@ -231,3 +231,68 @@ textarea.memo { width: 100%; min-height: 88px; margin-top: 8px; font: 15px/1.55 
 .ck input { flex: none; width: 24px; height: 24px; accent-color: var(--accent); margin: 0; }
 .ck li.done label { color: var(--muted); text-decoration: line-through; }
 .foot { margin: 24px 18px 8px; font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+
+/* ---------- 아이콘 ---------- */
+.ic { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; vertical-align: -0.2em; flex: none; }
+.btn .ic { width: 18px; height: 18px; }
+.hint { color: var(--muted); font-size: 14px; line-height: 1.6; }
+
+/* ---------- 여행 홈 커버 ---------- */
+.cover { position: relative; overflow: hidden; color: #fff; padding: calc(18px + env(safe-area-inset-top)) 18px 20px;
+  background: radial-gradient(120% 140% at 0% 0%, #7a4bd1 0%, #5b34a8 35%, transparent 70%), linear-gradient(120deg, #4b2a8f 0%, #a33a6c 55%, #e8710a 100%); }
+@media (min-width: 861px) { .cover { border-radius: 0 0 24px 24px; padding-top: 22px; } }
+.cover::after { content: ""; position: absolute; right: -40px; bottom: -60px; width: 220px; height: 220px; border-radius: 50%; background: rgba(255, 255, 255, .08); }
+.cv-in { position: relative; z-index: 1; }
+.cv-top { display: flex; justify-content: space-between; align-items: center; }
+.cv-k { font-size: 13px; font-weight: 700; opacity: .9; letter-spacing: .04em; }
+.cv-d { background: rgba(255, 255, 255, .2); border-radius: 999px; padding: 4px 11px; font-size: 13px; font-weight: 800; }
+.cover h1 { margin: 10px 0 2px; font-size: 27px; font-weight: 800; letter-spacing: -0.03em; }
+.cover p { margin: 0; font-size: 14px; opacity: .92; }
+.cv-route { display: flex; align-items: center; margin-top: 16px; font-size: 13px; font-weight: 700; }
+.cv-route span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.cv-route i { width: 10px; height: 10px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px rgba(255, 255, 255, .25); }
+.cv-route i.kyoto { background: #d8c6ff; }
+.cv-route i.osaka { background: #ffc79a; }
+.cv-route b { flex: 1; height: 2px; margin: 0 8px; min-width: 16px; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .7) 0 5px, transparent 5px 9px); }
+
+/* ---------- 미니 지도 ---------- */
+.minicard { display: block; margin-top: 12px; overflow: hidden; text-decoration: none; color: inherit; }
+.mini { height: 170px; background: var(--fill); pointer-events: none; }
+.mini-cap { display: flex; align-items: center; gap: 8px; padding: 11px 14px; font-size: 13.5px; }
+.mini-cap span { flex: 1; min-width: 0; color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mini-cap b { flex: none; color: var(--accent); font-size: 13.5px; }
+.mh { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; color: #fff; border: 2px solid #fff; box-shadow: 0 1px 5px #0006; }
+.mh.kyoto { background: #6d3fc0; }
+.mh.osaka { background: #d9480f; }
+.mh .ic { width: 16px; height: 16px; }
+.ms { width: 24px; height: 24px; border-radius: 50%; background: #1a5fd0; color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 800; border: 2px solid #fff; box-shadow: 0 1px 4px #0006; }
+
+/* ---------- 이날 먹을 곳 (가로 카드) ---------- */
+.meals { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; margin: 0 -14px; padding: 2px 14px 8px; }
+.meals::-webkit-scrollbar { display: none; }
+.meal { flex: none; width: 150px; scroll-snap-align: start; display: flex; flex-direction: column; background: var(--card); border-radius: var(--r); box-shadow: var(--shadow); overflow: hidden; text-decoration: none; color: var(--ink); }
+@media (prefers-color-scheme: dark) { .meal { border: 1px solid var(--line); } }
+.meal .mt { position: relative; height: 72px; display: grid; place-items: center; }
+.meal .me { font-size: 34px; }
+.meal .mk { position: absolute; left: 8px; top: 7px; font-size: 11.5px; font-weight: 800; background: var(--card); border-radius: 6px; padding: 1px 6px; }
+.meal .mb { display: flex; flex-direction: column; gap: 3px; padding: 9px 10px 11px; }
+.meal .mb b { font-size: 14px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.meal .mb span { font-size: 12px; color: var(--muted); }
+.meal .mb em { font-style: normal; font-size: 11.5px; font-weight: 700; color: var(--ok-ink); }
+.meal .mb em.w, .meal .mb em.q { color: var(--w-ink); }
+
+/* 타임라인 아이콘 */
+.tl .ti { color: var(--accent); }
+.tl .ti .ic { width: 19px; height: 19px; }
+.dayhero .sl .ic { width: 16px; height: 16px; }
+.alert .ic { color: inherit; }
+.meal.more .mt { background: var(--fill); color: var(--accent); }
+.meal.more .mt .ic { width: 30px; height: 30px; }
+/* 지금 영업 중 (여행 중 실시간) */
+.pill.live.open { background: var(--ok); color: var(--ok-ink); }
+.pill.live.soon { background: var(--w); color: var(--w-ink); }
+.pill.live.later { background: var(--blue-soft); color: var(--blue); }
+.pill.live.closed { background: var(--no); color: var(--no-ink); }
+.pill .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; margin-right: 2px; animation: pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .pill .dot { animation: none; } }

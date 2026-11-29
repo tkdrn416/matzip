@@ -1,7 +1,7 @@
 /* 세 페이지 공통 내비게이션: 폰 = 하단 탭바, PC = 상단 탭 */
 :root { --tabh: 0px; }
 .gnav { display: grid; grid-template-columns: repeat(3, 1fr); z-index: 2500;
-  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif; }
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif; }
 .gnav a { display: flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; color: #6b665e; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .gnav svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .gnav a[aria-current="page"] { color: #c23a4b; }
