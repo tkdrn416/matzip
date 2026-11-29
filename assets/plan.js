@@ -309,7 +309,7 @@
     }
     const all = e.target.closest("[data-fillall]");
     if (all) {
-      const result = TripLib.fillSlots(D.restaurants, TripLib.loadPicks(localStorage));
+      const result = TripLib.fillSlots(D.restaurants, TripLib.loadPicks(localStorage), HOTELS);
       result.chosen.forEach(({ slot, place }) => {
         const res = TripLib.commitPick(localStorage, trip, slot, { n: place.name_ko, lat: place.lat, lng: place.lng, id: place.id });
         if (res.ok) trip = res.trip;

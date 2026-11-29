@@ -134,6 +134,22 @@ const filledLunch = T.fillSlots([dinnerOnly, naraLunchPlace], {}).chosen.find((c
 assert.strictEqual(filledLunch.place.id, "L");
 const one = { id: "only", name_ko: "하나", region: "kyoto", lat: 34.9887, lng: 135.759, legend_level: 3, tabelog_score: 4, hours_week: "all:10:00-22:00" };
 assert.strictEqual(T.fillSlots([one], {}).chosen.filter((c) => c.place.id === "only").length, 1);
+const sen = { id: "sen", name_ko: "센", region: "kyoto", lat: 34.99, lng: 135.76, legend_level: 3, tabelog_score: 4.1, hours_week: "all:17:00-22:00", reservation: "필수", why: "7석 남짓한 카운터" };
+const walkin = { id: "walkin", name_ko: "야마로쿠", region: "kyoto", lat: 34.989, lng: 135.76, legend_level: 2, tabelog_score: 3.5, hours_week: "all:14:00-22:00", reservation: "불가" };
+const kaiseki = { id: "kai", name_ko: "와쿠덴", region: "kyoto", lat: 34.99, lng: 135.76, legend_level: 3, tabelog_score: 4.5, hours_week: "all:11:00-21:00", reservation: "필수" };
+const ramen = { id: "ramen1", name_ko: "라멘", region: "kyoto", lat: 34.99, lng: 135.76, legend_level: 2, tabelog_score: 3.6, hours_week: "all:06:00-23:00", reservation: "불가" };
+const hotels = [{ id: "kyoto", sections: [{ k: "dinner", items: [{ id: "sen" }, { id: "walkin" }] }, { k: "ramen", items: [{ id: "ramen1" }] }] }];
+const listed = T.fillSlots([sen, walkin, kaiseki, ramen], {}, hotels).chosen;
+assert.strictEqual(listed.find((c) => c.slot.date === "2026-12-27" && c.slot.meal === "dinner").place.id, "walkin");
+assert.strictEqual(listed.find((c) => c.slot.date === "2026-12-28" && c.slot.meal === "lunch").place.id, "ramen1");
+const mealsFirst = [
+  { n: "점심집", lat: 34.6852, lng: 135.8432, id: "nara-1", kind: "meal", slot: "2026-12-29|12:30" },
+  { n: "니쿠쇼", lat: 34.666, lng: 135.5, id: "osaka-030", kind: "meal", slot: "2026-12-29|19:00" },
+  { n: "나라공원(사슴)", lat: 34.6851, lng: 135.843 },
+  { n: "도다이지 대불전", lat: 34.689, lng: 135.8398 },
+  { n: "가스가 타이샤", lat: 34.68051, lng: 135.84607 },
+];
+assert.deepStrictEqual(Array.from(T.orderStops(mealsFirst), (s) => s.n), ["나라공원(사슴)", "도다이지 대불전", "점심집", "가스가 타이샤", "니쿠쇼"]);
 const tinyStyle = { glyphs: "https://x/{fontstack}/{range}.pbf", sprite: "https://x/s", layers: [{ layout: { "text-font": ["Noto Sans Regular"] } }] };
 assert.strictEqual(T.styleExtras(tinyStyle, 1000).streets, true);
 assert.ok(T.styleExtras(tinyStyle, 1000).urls.some((u) => u.includes("44032-44287")));

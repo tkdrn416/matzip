@@ -164,13 +164,8 @@
     if (on) on.scrollIntoView({ inline: "nearest", block: "nearest" });
   }
   function catForMeal(slot) {
-    if (!slot || !H) return "all";
-    const has = (k) => H.sections.some((s) => s.k === k);
-    if (slot.meal === "dinner" && has("dinner")) return "dinner";
-    if (slot.meal === "lunch" && has("lunch")) return "lunch";
-    if (slot.meal === "lunch" && has("ramen")) return "ramen";
-    if (slot.meal === "lunch" && has("morning")) return "morning";
-    return "all";
+    if (!slot || !H || !window.TripLib) return "all";
+    return TripLib.sectionKey(slot, H.sections);
   }
   function mealCat(h) {
     const has = (k) => h.sections.some((s) => s.k === k);

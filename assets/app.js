@@ -2401,6 +2401,7 @@
     if (!day) { day = { id: "d" + Date.now(), date: "", stops: [] }; trip.days.push(day); }
     trip.sel = day.id;
     day.stops.push({ n: p.n, lat: +(+p.lat).toFixed(6), lng: +(+p.lng).toFixed(6) });
+    if (window.TripLib) day.stops = TripLib.orderStops(day.stops);
     saveTrip();
     if (state.tripDay === day.id) update();
     return day;
@@ -2622,6 +2623,7 @@
       const lm = (window.MATZIP_LANDMARKS || []).find((x) => x.n.includes(k));
       if (lm && !day.stops.some((s) => s.n === lm.n)) day.stops.push({ n: lm.n, lat: lm.lat, lng: lm.lng });
     });
+    if (window.TripLib) day.stops = TripLib.orderStops(day.stops);
     trip.sel = day.id;
     saveTrip();
     setTimeout(openTrip, 300);

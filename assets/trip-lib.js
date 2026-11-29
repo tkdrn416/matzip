@@ -309,23 +309,60 @@
     const home = SAVE_AREAS.find((a) => a.n.indexOf(slot.hotel === "kyoto" ? "교토" : "오사카") === 0);
     return { region: slot.hotel === "kyoto" ? "kyoto" : "osaka", hotel: slot.hotel, lat: home && home.lat, lng: home && home.lng, n: home && home.n };
   }
-  function bestOpen(list, slot, taken) {
+  // 빈 칸을 열었을 때 호텔 근처가 고르는 종류. 나라 점심은 호텔 목록이 아니라 지도다.
+  function sectionKey(slot, sections) {
+    const has = (k) => (sections || []).some((s) => s.k === k);
+    if (!slot) return "all";
+    if (slot.meal === "dinner" && has("dinner")) return "dinner";
+    if (slot.meal === "lunch" && has("lunch")) return "lunch";
+    if (slot.meal === "lunch" && has("ramen")) return "ramen";
+    if (slot.meal === "lunch" && has("morning")) return "morning";
+    return "all";
+  }
+  function listedOpen(list, slot, taken, hotels) {
+    const focus = slotFocus(slot);
+    if (!focus || focus.region === "nara") return null;
+    const h = (hotels || []).find((x) => x.id === (focus.hotel || slot.hotel));
+    if (!h) return null;
+    const key = sectionKey(slot, h.sections);
+    const sec = key === "all" ? null : (h.sections || []).find((s) => s.k === key);
+    if (!sec) return null;
+    const by = new Map((list || []).filter((r) => r && r.id).map((r) => [r.id, r]));
+    const min = toMin(slot.time);
+    for (let i = 0; i < (sec.items || []).length; i++) {
+      const r = by.get(sec.items[i].id);
+      if (!r || r.lat == null || taken.has(r.id) || bookedOut(r)) continue;
+      if (dayStatus(r, slot.date, min).s === "x") continue;
+      return r;
+    }
+    return null;
+  }
+  // 아직 예약하지 않은 필수 예약, 그리고 7~10석 카운터는 빈 칸에 넣지 않는다.
+  function bookedOut(r) {
+    if (!r || r.reservation === "필수") return true;
+    const text = [r.why, r.tips, r.booking_note].filter(Boolean).join(" ");
+    return (text.match(/(\d+)\s*석/g) || []).some((s) => parseInt(s, 10) <= 10);
+  }
+  function bestOpen(list, slot, taken, hotels) {
+    const listed = listedOpen(list, slot, taken, hotels);
+    if (listed) return listed;
     const focus = slotFocus(slot);
     if (!focus || focus.lat == null) return null;
+    if (hotels && hotels.length && focus.region !== "nara") return null;
     const origin = { lat: focus.lat, lng: focus.lng };
     const min = toMin(slot.time);
-    const pool = (list || []).filter((r) => r && r.id && r.lat != null && !taken.has(r.id) && (!focus.region || r.region === focus.region) && dayStatus(r, slot.date, min).s !== "x");
+    const pool = (list || []).filter((r) => r && r.id && r.lat != null && !taken.has(r.id) && !bookedOut(r) && (!focus.region || r.region === focus.region) && dayStatus(r, slot.date, min).s !== "x");
     const near = pool.filter((r) => dist(origin, r) <= 1500);
     const use = near.length ? near : pool;
     use.sort((a, b) => (b.legend_level || 0) - (a.legend_level || 0) || (b.tabelog_score || 0) - (a.tabelog_score || 0) || dist(origin, a) - dist(origin, b));
     return use[0] || null;
   }
-  function fillSlots(list, picks) {
+  function fillSlots(list, picks, hotels) {
     const taken = new Set(Object.values(picks || {}).filter(Boolean));
     const chosen = [];
     chooseSlots().forEach((slot) => {
       if ((picks || {})[slotKey(slot)]) return;
-      const place = bestOpen(list, slot, taken);
+      const place = bestOpen(list, slot, taken, hotels);
       if (!place) return;
       taken.add(place.id);
       chosen.push({ slot, place });
@@ -576,7 +613,7 @@
     return `저장했어요. 타일 ${saved}장${miss} · 호텔, 기온, 난바, 나라공원.${road}`;
   }
 
-  window.TripLib = { esc, W, WK, dist, walkMin, walkTxt, mTxt, md, dLabel, weekOf, closures, dayStatus, openNow, TRIP_DATES, CLOCK, MEAL_SLOTS, tripMarks, pointLine, pointJa, localPhone, yearEndUnconfirmed, mustBook, callTargets, callWhen, callSlot, callSentence, nextMeal, walkIn, openingCue, closedLabel, factsLine, chooseSlots, slotKey, slotByKey, slotOn, pickSlot, slotFocus, bestOpen, fillSlots, readMeal, writeMeal, activeMeal, ensureMeal, loadPicks, savePicks, setPick, loadCmp, saveCmp, toggleCmp, cmpFull, commitCmp, priceBand, bookBand, slotCard, compareRows, placeMeal, withMealStop, commitPick, legMinutes, tripTiles, missingUrls, styleExtras, saveLine, SAVE_AREAS, SHORTLIST, TILE_CAP, MEAL_LS, PICK_LS, CMP_LS };
+  window.TripLib = { esc, W, WK, dist, walkMin, walkTxt, mTxt, md, dLabel, weekOf, closures, dayStatus, openNow, TRIP_DATES, CLOCK, MEAL_SLOTS, tripMarks, pointLine, pointJa, localPhone, yearEndUnconfirmed, mustBook, callTargets, callWhen, callSlot, callSentence, nextMeal, walkIn, openingCue, closedLabel, factsLine, chooseSlots, slotKey, slotByKey, slotOn, pickSlot, slotFocus, sectionKey, bestOpen, fillSlots, readMeal, writeMeal, activeMeal, ensureMeal, loadPicks, savePicks, setPick, loadCmp, saveCmp, toggleCmp, cmpFull, commitCmp, priceBand, bookBand, slotCard, compareRows, placeMeal, orderStops, withMealStop, commitPick, legMinutes, tripTiles, missingUrls, styleExtras, saveLine, SAVE_AREAS, SHORTLIST, TILE_CAP, MEAL_LS, PICK_LS, CMP_LS };
 })();
 
 /* 공통 선 아이콘 (24px, stroke). TripLib.icon("plane") → <svg> 문자열. 일정 데이터의 이모지는 iconFor 로 바꿈 */
