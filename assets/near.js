@@ -225,7 +225,7 @@
   function drawEmbed() {
     if (emap) { emap.remove(); emap = null; }
     const el = $("emap"); if (!el || !window.L) return;
-    emap = makeMap(el, { dragging: !TOUCH, scrollWheelZoom: false, touchZoom: true });
+    emap = makeMap(el, { dragging: true, scrollWheelZoom: false, touchZoom: true }); // 한 손가락으로 끌기(페이지 스크롤은 지도 밖에서)
     const its = mapItems().filter((x) => x.no || S.cat === "rest");
     const pts = plot(emap, mapItems());
     // 핀이 너무 퍼지지 않게: 추천(번호) 핀 기준으로 맞춤
