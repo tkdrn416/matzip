@@ -119,6 +119,7 @@ main { padding: 4px 14px 24px; }
 .pill.o { background: var(--ok); color: var(--ok-ink); }
 .pill.x { background: var(--no); color: var(--no-ink); }
 .pill.w, .pill.q { background: var(--w); color: var(--w-ink); }
+.pill.w.ye { outline: 2px solid var(--w-ink); }
 .pill.must { background: var(--bad); color: var(--bad-ink); }
 .pill.rec { background: var(--w); color: var(--w-ink); }
 .pill.walk { background: var(--fill); color: var(--sub); }

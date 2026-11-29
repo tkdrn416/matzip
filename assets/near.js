@@ -74,7 +74,8 @@
     }
     if (S.date) {
       const st = sts.find((x) => x.d === S.date) || { s: "q", t: "확인" };
-      return `<span class="pill ${st.s}">${st.s === "o" ? "영업 " + esc(st.t) : st.s === "x" ? `${dLabel(S.date)} 휴무` : "⚠ " + esc(st.t)}</span>`;
+      const ye = st.s === "w";
+      return `<span class="pill ${st.s}${ye ? " ye" : ""}">${st.s === "o" ? "영업 " + esc(st.t) : st.s === "x" ? `${dLabel(S.date)} 휴무` : "⚠ " + esc(st.t)}</span>`;
     }
     const ex = sts.filter((x) => x.s !== "o"), ok = sts.filter((x) => x.s === "o");
     const out = [];
@@ -137,7 +138,8 @@
       ${[[3, "★★★만"], [2, "★★ 이상"]].map(([v, t]) => `<button type="button" class="chip lvc" data-lv="${S.lv === v ? 0 : v}" aria-pressed="${S.lv === v}">${t}</button>`).join("")}
       <span class="csep" aria-hidden="true"></span>
       ${SORTS.map(([k, t]) => `<button type="button" class="chip soc" data-sort="${k}" aria-pressed="${S.sort === k}">${t}</button>`).join("")}</div>
-      ${S.lv ? '<p class="note-s">★★★ 필수 레전드(타베로그 3.80+·미쉐린 별·Tabelog Award) · ★★ 강력 추천(3.60+·백명점·빕구르망) · ★ 추천. 별이 없는 DB 밖 카페는 빠져요.</p>' : ""}`;
+      ${S.lv ? '<p class="note-s">★★★ 필수 레전드(타베로그 3.80+·미쉐린 별·Tabelog Award) · ★★ 강력 추천(3.60+·백명점·빕구르망) · ★ 추천. 별이 없는 DB 밖 카페는 빠져요.</p>' : ""}
+      ${S.date && ITEMS.concat(REST).some((it) => visible(it.r) && dayStatus(it.r, S.date).s === "w") ? '<p class="note-s ye-note">⚠ 연말 확인은 날짜 없이 ‘연말연시 휴무’만 적힌 곳입니다. 그날 목록에 남겨 두었으니 가기 전 전화로 확인하세요.</p>' : ""}`;
   }
   function renderBar() {
     $("city").innerHTML = HOTELS.map((h) => `<button type="button" role="tab" data-city="${esc(h.id)}" aria-selected="${h.id === S.hid}">${esc(h.city)}<small>${esc(h.when.replace(/\s*\d박$/, ""))}</small></button>`).join("");

@@ -1,7 +1,17 @@
 // 오프라인 지원: 한 번 열어 두면 로밍이 끊겨도 목록·상세가 열리도록 앱 파일과 데이터를 저장.
 // 한국어 지도(OpenFreeMap) 타일은 본 적 있는 구역만 따로 저장(최대 TILE_MAX개) → 로밍이 끊겨도 가 본 동네 지도는 보임.
 // 구글 지도 타일과 Places 음식 사진(lh3.googleusercontent.com, 짧은 주소)은 약관상 저장하지 않음. GitHub Pages 등 https 에서만 동작.
-const CACHE = "matzip-v42";
+const CACHE = "matzip-v43";
+const MAP_SHELL = [
+  "./assets/vendor/leaflet/leaflet.css",
+  "./assets/vendor/leaflet/MarkerCluster.css",
+  "./assets/vendor/leaflet/MarkerCluster.Default.css",
+  "./assets/vendor/leaflet/leaflet.js",
+  "./assets/vendor/leaflet/leaflet.markercluster.js",
+  "./assets/vendor/maplibre/maplibre-gl.css",
+  "./assets/vendor/maplibre/maplibre-gl.js",
+  "./assets/vendor/maplibre/leaflet-maplibre-gl.js",
+];
 const TILE_CACHE = "matzip-tiles-v1";
 const TILE_MAX = 1500;
 const TILE_HOSTS = ["tiles.openfreemap.org", "cdn.jsdelivr.net"]; // 지도 타일 + 웹폰트(Pretendard)
@@ -11,7 +21,21 @@ const SHELL = [
   "./assets/icons/icon-192.png",
 ];
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil((async () => {
+    const c = await caches.open(CACHE);
+    await c.addAll(SHELL);
+    // 지도 페이지에서 설치할 때만 지도 라이브러리를 미리 담는다. 목록 설치는 그대로 가볍게.
+    let onMap = false;
+    try {
+      const cs = await self.clients.matchAll({ includeUncontrolled: true, type: "window" });
+      onMap = cs.some((cl) => {
+        const p = new URL(cl.url).pathname;
+        return /\/(index\.html)?$/.test(p);
+      });
+    } catch (err) { /* */ }
+    if (onMap) await c.addAll(MAP_SHELL);
+    await self.skipWaiting();
+  })());
 });
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE && k !== TILE_CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));

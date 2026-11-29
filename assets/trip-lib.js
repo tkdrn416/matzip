@@ -24,48 +24,84 @@
     }
     return null;
   }
-  // 휴무 표기에서 날짜 구간 뽑기: "12/31~1/3", "12/26~29", "2026-12-31~2027-01-05", "2026년 12월 31일~2027년 1월 6일", "12/30·12/31 휴무"
-  // "12/1~1/8은 낮 12:00 오픈"처럼 휴무가 아닌 구간은 건너뜀. 날짜 없는 '연말연시 휴무'는 12/29~31 주의로.
-  function closures(txt) {
-    const t = txt.replace(/\d{4}-(\d{2})-(\d{2})/g, (m0, a, b) => `${+a}/${+b}`).replace(/(?:\d{4}년\s*)?(\d{1,2})월\s*(\d{1,2})일/g, "$1/$2").replace(/\d{4}\//g, "");
-    const out = [];
-    const re = /(\d{1,2})\/(\d{1,2})\s*[~〜]\s*(?:(\d{1,2})\/)?(\d{1,2})/g;
-    let m;
-    while ((m = re.exec(t))) {
-      if (/^\s*(은|는)?\s*(낮|오픈|영업)/.test(t.slice(re.lastIndex, re.lastIndex + 10))) continue;
-      const s = +m[1] * 100 + +m[2], e = (m[3] ? +m[3] : +m[1]) * 100 + +m[4];
-      out.push([s, e]);
-    }
-    const li = /((?:\d{1,2}\/\d{1,2}\s*[·,]\s*)+\d{1,2}\/\d{1,2})\s*휴무/.exec(t);
-    if (li) li[1].split(/[·,]/).forEach((d) => { const [a, b] = d.trim().split("/"); out.push([+a * 100 + +b, +a * 100 + +b]); });
-    // 날짜 없이 '연말연시 (휴무)'만 적힌 곳 → 12/29~ 주의. "연말 토요일은 코스 예약만", "연말연시도 영업"은 제외
-    const generic = !out.length && /연말연시|연말[^|.]{0,10}(휴무|휴업)/.test(t) && !/연말연시도 영업/.test(t);
-    return { out, generic };
-  }
-  const inRange = (n, [s, e]) => (s <= e ? n >= s && n <= e : n >= s || n <= e);
-  function dayStatus(r, ds) {
-    const x = md(ds), k = W[x.w];
-    const txt = [r.closed, r.hours_note, r.notice].filter(Boolean).join(" | ");
-    const cl = closures(txt);
-    if (cl.out.some((rg) => inRange(x.m * 100 + x.d, rg))) return { s: "x", t: "연말 휴무" };
-    const hw = weekOf(r);
-    if (!hw) return { s: "q", t: "확인" };
-    const sp = hw[k] || [];
-    let sp2 = sp;
-    // "화(공휴일·공휴일 전날·12월은 영업)"처럼 12월엔 정기휴일에도 여는 가게 → 다른 요일 영업시간으로
-    if (!sp.length && x.m === 12 && /12월(은|에는|도)?\s*영업/.test(txt)) sp2 = W.map((d) => hw[d] || []).find((v) => v.length) || [];
-    if (!sp2.length) return { s: "x", t: "휴무" };
-    const nth = ((r.closed_rule || {}).nth || []).some(([n, w]) => w === k && Math.floor((x.d - 1) / 7) + 1 === n);
-    if (nth) return { s: "x", t: "휴무" };
-    const t = sp2.map((p) => `${p[0]}~${p[1].replace(/^2([4-9])/, (m0, h) => "0" + (+h - 4))}`).join(", ");
-    if (cl.generic && x.m === 12 && x.d >= 29) return { s: "w", t: "연말 휴무 가능", h: t };
-    if (r.extra && /확인/.test(r.closed || "")) return { s: "w", t: t, h: t };
-    return { s: "o", t: t };
-  }
-
-  // 지금(일본 시각) 들어갈 수 있나: 오늘 영업시간 + 라스트오더. min = 0시부터 분
+  // 휴무 표기에서 날짜 구간 뽑기. 구간이 휴무인지는 '그 구절'만 본다.
+  // closed 칸의 '12/31~1/3'은 휴무. hours_note의 '12/29~31 단축 11:00-18:00'은 그 시간으로 영업.
+  // 날짜 없는 '연말연시 휴무'는 12/29~31 확인. '연말연시도 영업'은 평소대로.
   const toMin = (t) => { const [h, m] = String(t).split(":").map(Number); return h * 60 + (m || 0); };
   const hm = (n) => `${String(Math.floor(n / 60) % 24).padStart(2, "0")}:${String(n % 60).padStart(2, "0")}`;
+  const padHm = (t) => { const [h, m] = String(t).split(":"); return `${String(+h).padStart(2, "0")}:${String(+m || 0).padStart(2, "0")}`; };
+  function normDates(txt) {
+    return String(txt || "").replace(/\d{4}-(\d{2})-(\d{2})/g, (m0, a, b) => `${+a}/${+b}`).replace(/(?:\d{4}년\s*)?(\d{1,2})월\s*(\d{1,2})일/g, "$1/$2").replace(/\d{4}\//g, "");
+  }
+  function rangesIn(clause) {
+    const re = /(\d{1,2})\/(\d{1,2})\s*[~〜]\s*(?:(\d{1,2})\/)?(\d{1,2})/g;
+    const out = [];
+    let m;
+    while ((m = re.exec(clause))) out.push([+m[1] * 100 + +m[2], (m[3] ? +m[3] : +m[1]) * 100 + +m[4]]);
+    return out;
+  }
+  function singlesIn(clause) {
+    const stripped = clause.replace(/(\d{1,2})\/(\d{1,2})\s*[~〜]\s*(?:(\d{1,2})\/)?(\d{1,2})/g, " ");
+    const re = /(\d{1,2})\/(\d{1,2})/g;
+    const out = [];
+    let m;
+    while ((m = re.exec(stripped))) out.push([+m[1] * 100 + +m[2], +m[1] * 100 + +m[2]]);
+    return out;
+  }
+  function noticeParts(txt, fromClosed) {
+    const out = [], hours = [];
+    normDates(txt).split(/[,，、|｜。\n;]|\.\s+/).forEach((raw) => {
+      const clause = raw.trim();
+      if (!clause) return;
+      const ranges = rangesIn(clause), singles = singlesIn(clause);
+      const dates = ranges.concat(singles);
+      if (!dates.length) return;
+      const span = clause.match(/(\d{1,2}:\d{2})\s*[-~〜]\s*(\d{1,2}:\d{2})/);
+      const shut = /휴무|휴업/.test(clause);
+      const openWord = /단축|영업|오픈|임시/.test(clause);
+      if (span && !shut) dates.forEach((rg) => hours.push({ s: rg[0], e: rg[1], o: padHm(span[1]), c: padHm(span[2]) }));
+      else if (shut || (fromClosed && !openWord)) dates.forEach((rg) => out.push(rg));
+    });
+    return { out, hours };
+  }
+  function closures(txt, noteTxt) {
+    const note = noteTxt == null ? "" : noteTxt;
+    const closedSrc = noteTxt == null ? txt : txt;
+    const a = noticeParts(noteTxt == null ? txt : closedSrc, true);
+    const b = noteTxt == null ? { out: [], hours: [] } : noticeParts(note, false);
+    // 한 문자열만 넘기면 예전처럼 휴무 구절과, 휴무 단어 없는 구간(closed 칸)을 함께 본다.
+    const src = noteTxt == null ? a : { out: a.out.concat(b.out), hours: a.hours.concat(b.hours) };
+    const whole = normDates(noteTxt == null ? txt : `${txt || ""} | ${note || ""}`);
+    const generic = !src.out.length && !src.hours.length && /연말연시|연말[^|.]{0,10}(휴무|휴업)/.test(whole) && !/연말연시도 영업/.test(whole);
+    return { out: src.out, hours: src.hours, generic };
+  }
+  const inRange = (n, [s, e]) => (s <= e ? n >= s && n <= e : n >= s || n <= e);
+  function hourHit(hours, n) {
+    return (hours || []).find((h) => inRange(n, [h.s, h.e]));
+  }
+  function dayStatus(r, ds, min) {
+    const x = md(ds), k = W[x.w], n = x.m * 100 + x.d;
+    const note = [r.hours_note, r.notice].filter(Boolean).join(" | ");
+    const cl = closures(r.closed || "", note);
+    const hit = hourHit(cl.hours, n);
+    const hw = weekOf(r);
+    let sp = hit ? [[hit.o, hit.c]] : null;
+    if (!sp) {
+      if (cl.out.some((rg) => inRange(n, rg))) return { s: "x", t: "연말 휴무", spans: [] };
+      if (!hw) return { s: "q", t: "확인", spans: [] };
+      sp = hw[k] || [];
+      if (!sp.length && x.m === 12 && /12월(은|에는|도)?\s*영업/.test(note + (r.closed || ""))) sp = W.map((d) => hw[d] || []).find((v) => v.length) || [];
+      if (!sp.length) return { s: "x", t: "휴무", spans: [] };
+      const nth = ((r.closed_rule || {}).nth || []).some(([nn, w]) => w === k && Math.floor((x.d - 1) / 7) + 1 === nn);
+      if (nth) return { s: "x", t: "휴무", spans: [] };
+    }
+    const t = sp.map((p) => `${p[0]}~${p[1].replace(/^2([4-9])/, (m0, h) => "0" + (+h - 4))}`).join(", ");
+    const inside = min == null || sp.some((p) => min >= toMin(p[0]) && min < toMin(p[1]));
+    if (!inside) return { s: "x", t: "이 시각 휴무", spans: sp };
+    if (!hit && cl.generic && x.m === 12 && x.d >= 29) return { s: "w", t: "연말 확인", h: t, spans: sp };
+    if (r.extra && /확인/.test(r.closed || "")) return { s: "w", t: t, h: t, spans: sp };
+    return { s: "o", t: t, spans: sp };
+  }
   function openNow(r, ds, min) {
     const st = dayStatus(r, ds);
     const o = openNow0(r, ds, min, st);
@@ -115,38 +151,91 @@
   const DAY_KO = { sun: "일", mon: "월", tue: "화", wed: "수", thu: "목", fri: "금", sat: "토" };
   const BOOK_KO = { "앱예약": "앱", "전화예약만": "전화", "원격줄서기": "번호표", "현장방문": "현장" };
 
-  function tripMarks(r) {
+  function tripMarks(r, min) {
     return TRIP_DATES.map((ds) => {
-      const st = dayStatus(r, ds);
+      const st = dayStatus(r, ds, min);
       const kind = st.s === "o" ? "open" : st.s === "x" ? "closed" : "check";
-      return { date: ds, day: md(ds).d, kind, t: st.t };
+      const word = kind === "closed" ? "휴무" : kind === "check" ? "확인" : "영업";
+      return { date: ds, day: md(ds).d, kind, t: st.t, name: `12/${md(ds).d} ${word}` };
     });
+  }
+  function jaSnippet(text) {
+    const src = String(text || "");
+    const bits = src.match(/[（(][^）)]+[）)]/g) || [src];
+    for (const bit of bits) {
+      const m = bit.match(/[\u3040-\u30ff\u3400-\u9fff々]{2,}/);
+      if (m) return m[0];
+    }
+    return "";
+  }
+  function pointJa(r) {
+    if (!r) return "";
+    const dish = String(r.dish || "");
+    const ja = String(r.dish_ja || "").trim();
+    const shop = String(r.name_ja || "").trim();
+    if (ja && !dish.includes(ja) && ja !== shop) return ja;
+    if (ja && dish.includes(ja)) return "";
+    for (const src of [r.signature, r.serves]) {
+      const sn = jaSnippet(src);
+      if (sn && sn !== shop && !dish.includes(sn)) return sn;
+    }
+    return "";
   }
   function pointLine(r) {
     const ko = String((r && r.dish) || "").trim();
-    const ja = String((r && r.dish_ja) || "").trim();
+    const ja = pointJa(r);
     if (!ko) return ja;
-    if (!ja || ko.includes(ja)) return ko;
+    if (!ja) return ko;
     return ko + " / " + ja;
+  }
+  function localPhone(p) {
+    return String(p || "").trim().replace(/^\+81[\s-]?/, "0");
   }
   function yearEndUnconfirmed(r) {
     return TRIP_DATES.some((ds) => md(ds).d >= 29 && dayStatus(r, ds).s === "w");
   }
   function mustBook(r) { return r && r.reservation === "필수"; }
-  function callTargets(list) {
-    return (list || []).filter((r) => r && r.phone && (mustBook(r) || yearEndUnconfirmed(r)));
+  function callTargets(list, opt) {
+    const base = (list || []).filter((r) => r && r.phone && (mustBook(r) || yearEndUnconfirmed(r)));
+    if (!opt) return base;
+    const saved = new Set(opt.saved || []);
+    const near = new Set(opt.near || []);
+    const tier = opt.tier == null ? 3 : opt.tier;
+    return base.filter((r) => saved.has(r.id) || near.has(r.id) || (r.legend_level || 0) >= tier);
   }
-  function callWhen(r) {
-    if (yearEndUnconfirmed(r) && !mustBook(r)) {
-      return TRIP_DATES.find((ds) => md(ds).d >= 29 && dayStatus(r, ds).s === "w") || TRIP_DATES[2];
-    }
-    return TRIP_DATES.find((ds) => dayStatus(r, ds).s !== "x") || TRIP_DATES[0];
+  function bookHm(spans) {
+    if (!spans || !spans.length) return "";
+    const eve = spans.find((p) => (toMin(p[0]) <= 19 * 60 && toMin(p[1]) > 19 * 60) || toMin(p[0]) >= 16 * 60);
+    const sp = eve || spans[0];
+    const o = toMin(sp[0]), c = toMin(sp[1]);
+    if (19 * 60 >= o && 19 * 60 < c) return "19:00";
+    return sp[0];
   }
+  function jaClock(hm) {
+    const [h, m] = String(hm || "0:0").split(":").map((n) => +n || 0);
+    return m ? `${h}時${m}分` : `${h}時`;
+  }
+  function callSlot(r) {
+    const dates = yearEndUnconfirmed(r) && !mustBook(r)
+      ? TRIP_DATES.filter((ds) => md(ds).d >= 29 && dayStatus(r, ds).s === "w")
+      : TRIP_DATES.filter((ds) => dayStatus(r, ds).s !== "x");
+    const ds = (dates[0]) || TRIP_DATES.find((d) => (dayStatus(r, d).spans || []).length) || TRIP_DATES[0];
+    const spans = dayStatus(r, ds).spans || [];
+    const time = bookHm(spans);
+    const min = time ? toMin(time) : null;
+    const meal = min == null ? "시간 확인" : min < 11 * 60 ? "아침" : min < 16 * 60 ? "점심" : "저녁";
+    const x = md(ds);
+    return { date: ds, time, meal, label: `${x.m}/${x.d} ${meal}` };
+  }
+  function callWhen(r) { return callSlot(r).date; }
   function callSentence(r, party) {
     const n = party || 2;
-    const x = md(callWhen(r));
-    if (mustBook(r)) return `${x.m}月${x.d}日 19時、${n}名で予約をお願いします。`;
-    return `${x.m}月${x.d}日、${n}名で行きたいです。営業していますか。`;
+    const slot = callSlot(r);
+    const x = md(slot.date);
+    const when = slot.time ? `${x.m}月${x.d}日 ${jaClock(slot.time)}` : `${x.m}月${x.d}日`;
+    const dish = pointJa(r);
+    if (mustBook(r)) return `${when}、${n}名で${dish ? dish + "の予約" : "予約"}をお願いします。`;
+    return `${when}、${n}名で${dish ? dish + "、" : ""}行きたいです。営業していますか。`;
   }
   function nextMeal(now) {
     const date = (now && now.date) || "2026-11-30";
@@ -158,15 +247,19 @@
     if (!r || r.reservation === "필수" || r.reservation === "권장") return false;
     return r.booking_type === "현장방문" || r.booking_type === "전화예약만";
   }
-  function openingCue(r, date) {
+  function openingCue(r, date, min) {
     if (!walkIn(r)) return "";
     const lv = r.wait && r.wait.level;
     if (lv == null || lv < 1) return "";
+    if (min == null) return "";
     const ds = date || TRIP_DATES[0];
-    if (dayStatus(r, ds).s === "x") return "";
-    const hw = weekOf(r);
-    const span = hw && (hw[W[md(ds).w]] || [])[0];
-    return span ? `영업 시작에 도착 · ${span[0]}` : "영업 시작에 도착";
+    const st = dayStatus(r, ds);
+    const spans = st.spans || [];
+    if (!spans.length || st.s === "x" && !spans.some((p) => toMin(p[0]) > min)) return "";
+    if (spans.some((p) => min >= toMin(p[0]) && min < toMin(p[1]))) return "";
+    const next = spans.find((p) => toMin(p[0]) > min);
+    if (!next) return "";
+    return `영업 시작에 도착 · ${next[0]}`;
   }
   function closedLabel(r) {
     const hw = weekOf(r);
@@ -177,12 +270,10 @@
     return "휴무 " + off.map((k) => DAY_KO[k]).join("·");
   }
   function factsLine(r) {
-    const yen = r && r.price_level ? "¥".repeat(r.price_level) : "";
-    const book = BOOK_KO[r && r.booking_type] || "";
-    return [yen, book, closedLabel(r)].filter(Boolean).join(" · ");
+    return closedLabel(r);
   }
 
-  window.TripLib = { esc, W, WK, dist, walkMin, walkTxt, mTxt, md, dLabel, weekOf, closures, dayStatus, openNow, TRIP_DATES, CLOCK, MEAL_SLOTS, tripMarks, pointLine, yearEndUnconfirmed, mustBook, callTargets, callWhen, callSentence, nextMeal, walkIn, openingCue, closedLabel, factsLine };
+  window.TripLib = { esc, W, WK, dist, walkMin, walkTxt, mTxt, md, dLabel, weekOf, closures, dayStatus, openNow, TRIP_DATES, CLOCK, MEAL_SLOTS, tripMarks, pointLine, pointJa, localPhone, yearEndUnconfirmed, mustBook, callTargets, callWhen, callSlot, callSentence, nextMeal, walkIn, openingCue, closedLabel, factsLine };
 })();
 
 /* 공통 선 아이콘 (24px, stroke). TripLib.icon("plane") → <svg> 문자열. 일정 데이터의 이모지는 iconFor 로 바꿈 */

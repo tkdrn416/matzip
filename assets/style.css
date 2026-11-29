@@ -382,21 +382,24 @@ button, .chip, .cta, a { touch-action: manipulation; }
 .tdots { display: flex; gap: 3px; margin-top: 4px; }
 .tdots i { font-style: normal; min-width: 18px; height: 18px; border-radius: 5px; display: grid; place-items: center; font-size: 10px; font-weight: 800; background: var(--chip); color: var(--muted); }
 .tdots i.open { background: #e3f3e8; color: #11682e; }
-.tdots i.closed { background: #eee; color: #8a847c; text-decoration: line-through; }
+.tdots i.closed { background: #eee; color: #3a342c; text-decoration: line-through; }
+.tdkey { margin-left: 4px; align-self: center; font-size: 11px; font-weight: 700; color: #3a342c; white-space: nowrap; }
 .tdots i.check { background: #fff1dc; color: #8a4b00; }
 .arrive { margin-top: 3px; font-size: 12.5px; font-weight: 800; color: #8a4b00; }
 .dish .dja { display: block; font-size: 15px; font-weight: 800; letter-spacing: 0.01em; }
 .ko-street { background: transparent; border: none; }
-.ko-street span, .leaflet-marker-icon.ko-street { pointer-events: none; font-size: 11px; font-weight: 800; color: #5c3b00; background: rgba(255,255,255,.78); padding: 1px 6px; border-radius: 6px; white-space: nowrap; box-shadow: 0 1px 2px #0002; }
+.ko-street span { pointer-events: none; position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); font-size: 11px; font-weight: 800; color: #5c3b00; background: rgba(255,255,255,.78); padding: 1px 6px; border-radius: 6px; white-space: nowrap; box-shadow: 0 1px 2px #0002; }
 .show-streets .ko-street { display: block; }
-.leaflet-marker-icon.ko-street { display: none; width: auto !important; height: auto !important; }
+.leaflet-marker-icon.ko-street { display: none; overflow: visible; }
 .show-streets .leaflet-marker-icon.ko-street { display: block; }
+.leaflet-marker-icon.ko-street.ko-hide { display: none !important; }
 @media (prefers-color-scheme: dark) {
   .tdots i.open { background: #15301d; color: #86d39b; }
-  .tdots i.closed { background: #2a2724; color: #a39e96; }
+  .tdots i.closed { background: #2a2724; color: #f4efe6; }
+  .tdkey { color: #f4efe6; }
   .tdots i.check { background: #3a2a12; color: #ffd28a; }
   .arrive { color: #ffd28a; }
-  .leaflet-marker-icon.ko-street { color: #ffd28a; background: rgba(30,27,23,.82); }
+  .leaflet-marker-icon.ko-street span { color: #ffd28a; background: rgba(30,27,23,.82); }
 }
 @media (max-width: 860px) {
   .foodbar { left: 8px; right: 52px; top: 8px; }
@@ -762,7 +765,8 @@ body.hasnav .pcard { bottom: calc(var(--tabh, 64px) + 58px + env(safe-area-inset
   .pcard .serves { -webkit-line-clamp: 1; }
 }
 @media (max-width: 860px) {
-  body.hasnav:not(.mapbig) .app { height: calc(100dvh - var(--tabh) - 96px); }
+  body.hasnav:not(.mapbig) .app { height: calc(100dvh - var(--tabh) - 120px); }
+  body.hasnav.listbig .list { padding-bottom: 28px; }
   .chip, .row.quick .chip, .foodbar button, .foodhint, .viewseg button, .sort, .helpbtn2 { min-height: 44px; }
   .viewseg button { padding: 10px 16px; }
   .leaflet-control-zoom a { width: 44px !important; height: 44px !important; line-height: 44px !important; font-size: 18px; }
