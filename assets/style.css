@@ -356,22 +356,31 @@ button, .chip, .cta, a { touch-action: manipulation; }
    지도 품질: 핀 이름표, 내 위치 버튼·파란 점
    ========================================================= */
 .pin-wrap { position: relative; }
-.plabel { display: none; position: absolute; top: 37px; left: 50%; transform: translateX(-50%); white-space: nowrap;
-  flex-direction: column; align-items: center; gap: 0;
-  font-size: 11px; font-weight: 650; color: #1f1d1a; background: rgba(255,255,255,.94); padding: 2px 7px 3px; border-radius: 8px;
-  box-shadow: 0 1px 3px #0003; pointer-events: none; line-height: 1.25; }
-.plabel em { font-style: normal; font-weight: 800; font-size: 12px; }
-.show-labels .plabel { display: flex; }
-.foodbar { position: absolute; z-index: 500; top: 10px; left: 52px; right: 58px; display: flex; gap: 6px; overflow-x: auto;
-  scrollbar-width: none; pointer-events: auto; padding-bottom: 2px; }
+.plabel { display: none; position: absolute; white-space: nowrap;
+  font-size: 12px; font-weight: 800; color: #1f1d1a; background: rgba(255,255,255,.94); padding: 2px 6px; border-radius: 7px;
+  box-shadow: 0 1px 3px #0003; pointer-events: none; line-height: 1.2; }
+.plabel.pl-s0 { top: 38px; left: 50%; transform: translateX(-50%); }
+.plabel.pl-s1 { bottom: 38px; left: 50%; transform: translateX(-50%); }
+.plabel.pl-s2 { top: 50%; left: 38px; transform: translateY(-50%); }
+.plabel.pl-s3 { top: 50%; right: 38px; transform: translateY(-50%); }
+.plabel em { font-style: normal; font-weight: 800; }
+.show-labels .plabel { display: block; }
+.foodbar { position: absolute; z-index: 500; top: 8px; left: 8px; right: 52px; display: flex; gap: 6px; overflow-x: auto;
+  scrollbar-width: none; pointer-events: auto; align-items: center; padding: 0 2px 2px 0; }
 .foodbar::-webkit-scrollbar { display: none; }
 .foodbar[hidden] { display: none; }
+.foodbar.more { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 32px), transparent); }
 .foodhint, .foodbar button { flex: 0 0 auto; border: 0; border-radius: 999px; background: rgba(255,255,255,.94);
-  box-shadow: 0 1px 4px #0003; font-size: 12px; font-weight: 700; }
-.foodhint { padding: 6px 8px; color: #6b665e; }
-.foodbar button { padding: 6px 10px; color: #1f1d1a; cursor: pointer; }
+  box-shadow: 0 1px 4px #0003; font-size: 13px; font-weight: 700; min-height: 36px; display: inline-flex; align-items: center; }
+.foodhint { padding: 0 10px; color: #6b665e; }
+.foodbar button { padding: 0 12px; color: #1f1d1a; cursor: pointer; }
 .foodbar button[aria-pressed="true"] { background: #1f1d1a; color: #fff; }
-@media (max-width: 860px) { .foodbar { left: 8px; right: 8px; top: 8px; } }
+.foodend { flex: 0 0 12px; height: 1px; }
+@media (max-width: 860px) {
+  .foodbar { left: 8px; right: 52px; top: 8px; }
+  body:not(.mapbig) .foodbar { display: none; }
+}
+@media (min-width: 861px) { .foodbar { left: 52px; } }
 .locbtn { width: 46px; height: 46px; border-radius: 50%; border: none; background: #fff; color: #5f6368; font-size: 26px; line-height: 1;
   box-shadow: 0 2px 8px #0004; cursor: pointer; margin-bottom: 6px !important; }
 .locbtn[data-mode="on"] { color: #1a73e8; }

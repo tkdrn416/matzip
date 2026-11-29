@@ -361,6 +361,18 @@ def _course_title(name: str) -> str | None:
     return None
 
 
+def _quote_name(q: str) -> tuple[str, str | None]:
+    """'고사카 닭(高坂鶏)'처럼 따옴표 안 괄호는 일본어 풀이다. 이름만 남긴다."""
+    q = (q or "").strip()
+    # 괄호 뒤에 이름(코스)이 이어지면 풀이가 아니므로 건드리지 않는다.
+    m = re.match(r"^(.{2,20}?)[（(]([^）)]*)[）)]\s*$", q)
+    if m:
+        head = re.sub(r"\s+", " ", m.group(1)).strip()
+        if _short(head):
+            return head, ja_only(m.group(2))
+    return q, None
+
+
 def _quote_is_dish(q: str) -> bool:
     q = (q or "").strip()
     if not _short(q):
@@ -371,11 +383,11 @@ def _quote_is_dish(q: str) -> bool:
 
 
 def _split_depth(s: str, seps: str) -> list[str]:
-    """괄호·따옴표 밖만 자른다. '타르틴(연근·파)'의 가운데점으로 쪼개지 않는다."""
+    """괄호·따옴표 밖만 자른다. '타르틴(연근·파)'의 가운데점, 11,000 같은 천 단위 쉼표는 자르지 않는다."""
     parts, buf = [], []
     depth = 0
     quote = None
-    for ch in s:
+    for i, ch in enumerate(s):
         if quote:
             buf.append(ch)
             if ch == quote:
@@ -391,6 +403,9 @@ def _split_depth(s: str, seps: str) -> list[str]:
             depth -= 1
             buf.append(ch)
         elif depth == 0 and ch in seps:
+            if ch == "," and buf and buf[-1].isdigit() and i + 1 < len(s) and s[i + 1].isdigit():
+                buf.append(ch)
+                continue
             parts.append("".join(buf))
             buf = []
         else:
@@ -467,6 +482,8 @@ def _leading_named(seg: str) -> tuple[str, str | None] | None:
     if not m:
         return None
     name = re.sub(r"\s+", " ", m.group(1)).strip(" ·./")
+    if any(q in name for q in "'\"「"):
+        return None
     if not _short(name):
         return None
     ja = ja_only(m.group(2)) or glossary_ja(name)
@@ -486,14 +503,15 @@ def _names_from_seg(seg: str) -> list[tuple[str, str | None]]:
     # '현지명 다마고야키' 처럼 별칭인 따옴표는 대표 이름으로 올리지 않는다.
     quotes = []
     if "현지명" not in seg:
-        quotes = [q for m in QUOTE.finditer(seg) for q in m.groups() if q and _quote_is_dish(q)]
+        quotes = [q for m in QUOTE.finditer(seg) for q in m.groups() if q and _quote_is_dish(_quote_name(q)[0])]
     found = []
     if quotes:
         for q in quotes[:2]:
-            name, ja = _strip_parens(q)
+            name, ja_q = _quote_name(q)
+            name, ja = _strip_parens(name)
             name = re.sub(r"\s+", " ", name).strip(" ·./'\"")
             if _short(name) and not any(name == prev for prev, _ in found):
-                found.append((name, ja or glossary_ja(name)))
+                found.append((name, ja or ja_q or glossary_ja(name)))
         if found:
             return found
     name, ja = _strip_parens(seg)
@@ -575,6 +593,12 @@ def _dot_parts(seg: str) -> list[str]:
     괄호·따옴표 안의 가운데점은 나누지 않는다.
     """
     if not re.search(r"[·・]", seg):
+        return [seg]
+    # 'Menu Soir 10 Plats'처럼 라틴 코스명이 문장 끝에 있으면, 가운데점으로 재료 조각이 되지 않게 한다.
+    quoted = [g for m in QUOTE.finditer(seg) for g in m.groups() if g]
+    if any(re.search(r"[A-Za-z]{3,}\s+[A-Za-z]", q or "") for q in quoted) and re.search(
+        r"[가-힣](?:와|과|을|를)(?:\s|·|$)|기법|녹인", seg
+    ):
         return [seg]
     bits = _split_depth(seg, "·・")
     if len(bits) < 2:

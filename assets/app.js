@@ -205,7 +205,7 @@
 
   // 묶음(클러스터): 많이 확대할수록 작은 반경으로 → 의미 없는 "2"·"3" 묶음이 줄어듦. 묶음 안 최고 타베로그 점수도 표시
   const cluster = L.markerClusterGroup({
-    showCoverageOnHover: false, disableClusteringAtZoom: 16, spiderfyOnMaxZoom: true,
+    showCoverageOnHover: false, disableClusteringAtZoom: 15, spiderfyOnMaxZoom: true,
     maxClusterRadius: (z) => (z <= 13 ? 40 : 26),
     iconCreateFunction: (cl) => {
       const ms = cl.getAllChildMarkers();
@@ -224,10 +224,23 @@
   map.addLayer(cluster);
   cluster.on("animationend", () => declutter());
 
+  // 핀에는 음식 이름 한 줄. '부위'·'오마카세'처럼 무엇인지는 말 안 하는 조각은 건너뛴다.
+  const WEAK_DISH = new Set(["부위", "코스", "오마카세", "정식", "모둠", "안주", "메뉴", "아침", "점심", "저녁", "런치", "디너", "세트", "일품", "특선", "명물", "시즌", "제철", "오늘의", "인기", "추천", "요리", "코스형"]);
+  function dishBits(text) {
+    return String(text || "").split("·").map((s) => s.replace(/\s*[（(][^）)]*[）)]/g, "").trim()).filter(Boolean);
+  }
+  function weakBit(s) {
+    const bits = s.split(/[\s·・]+/).filter(Boolean);
+    return bits.length > 0 && bits.every((b) => WEAK_DISH.has(b));
+  }
   function dishShort(r) {
-    const raw = String(r.dish || "").split("·")[0].replace(/\s*[（(][^）)]*[）)]/g, "").trim();
-    if (!raw) return "";
-    return raw.length > 18 ? raw.slice(0, 17) + "…" : raw;
+    const parts = dishBits(r.dish);
+    const food = parts.find((p) => !weakBit(p));
+    const c = CAT[r.category] || CAT["기타"];
+    let pick = food || (c.name || "").split("·")[0];
+    pick = String(pick || "").trim();
+    if (pick.length > 12) pick = pick.slice(0, 11) + "…";
+    return pick;
   }
   function pinIcon(r) {
     const c = CAT[r.category] || CAT["기타"];
@@ -235,37 +248,78 @@
     let dot = "";
     if (PIN_STATUS) { const st = openStatus(r); if (st) dot = `<i class="sdot sd-${st.s === "open" || st.s === "soon" ? "open" : "closed"}"></i>`; }
     const food = dishShort(r);
-    const line = food
-      ? `<em>${esc(food)}</em>`
-      : `<em class="pl-cat">${c.emoji} ${esc(r.category)}</em>`;
+    const line = food ? esc(food) : `${c.emoji} ${esc((c.name || "").split("·")[0])}`;
+    const rank = (selId === r.id ? 10000 : 0) + (Number(r.legend_level) || 0) * 100 + (food ? 20 : 0) + (Number(r.tabelog_score) || 0);
     return L.divIcon({
       className: "pin-wrap",
-      html: `<div class="${cls}" style="background:${c.color}">${c.emoji}</div>${dot}<span class="plabel" data-p="${(selId === r.id ? 1000 : 0) + (food ? 20 : 0) + r.legend_level * 10 + (Number(r.tabelog_score) || 0)}">${line}<span>${esc(r.name_ko)}</span></span>`,
+      html: `<div class="${cls}" style="background:${c.color}">${c.emoji}</div>${dot}<span class="plabel pl-s0" data-id="${esc(r.id)}" data-p="${rank}"><em>${line}</em></span>`,
       iconSize: [34, 34], iconAnchor: [17, 17], popupAnchor: [0, -16],
     });
   }
 
   // 확대하면 핀 아래에 가게 이름·타베로그 점수
   map.attributionControl.setPrefix(false); // 출처 표기를 한 줄로
-  const syncLabels = () => map.getContainer().classList.toggle("show-labels", map.getZoom() >= 16);
+  const syncLabels = () => map.getContainer().classList.toggle("show-labels", map.getZoom() >= 15);
   map.on("zoomend", syncLabels);
-  // 이름표 겹침 정리: 점수 높은(선택한) 가게 이름표부터 놓고, 겹치는 이름표는 숨김 (더 확대하면 다시 보임)
+  // 별이 높은 메뉴 이름표부터 둔다. 칩·위치 버튼·지도/목록 알약과 겹치면 이름표를 숨긴다.
   let dcT;
+  function chromeRects() {
+    const pad = 8;
+    return [...document.querySelectorAll("#foodbar, .locbtn, .viewseg, .areabtn, .leaflet-control-zoom, .leaflet-control-layers, .gearbtn, .fitbtn, .fctl, #pcard")]
+      .filter((el) => {
+        if (!el || el.hidden) return false;
+        const s = getComputedStyle(el);
+        if (s.display === "none" || s.visibility === "hidden" || Number(s.opacity) === 0) return false;
+        const r = el.getBoundingClientRect();
+        return r.width > 2 && r.height > 2;
+      })
+      .map((el) => {
+        const r = el.getBoundingClientRect();
+        return { left: r.left - pad, right: r.right + pad, top: r.top - pad, bottom: r.bottom + pad };
+      });
+  }
+  const SLOTS = ["pl-s0", "pl-s1", "pl-s2", "pl-s3"];
+  function labelSpots(label, pin) {
+    const w = label.offsetWidth, h = label.offsetHeight, gap = 4;
+    const cx = pin.left + pin.width / 2, cy = pin.top + pin.height / 2;
+    return [
+      { left: cx - w / 2, right: cx + w / 2, top: pin.bottom + gap, bottom: pin.bottom + gap + h },
+      { left: cx - w / 2, right: cx + w / 2, top: pin.top - gap - h, bottom: pin.top - gap },
+      { left: pin.right + gap, right: pin.right + gap + w, top: cy - h / 2, bottom: cy + h / 2 },
+      { left: pin.left - gap - w, right: pin.left - gap, top: cy - h / 2, bottom: cy + h / 2 },
+    ];
+  }
   function declutter() {
     clearTimeout(dcT);
     dcT = setTimeout(() => {
       const box = map.getContainer();
       if (!box.classList.contains("show-labels")) return;
       const els = [...box.querySelectorAll(".plabel")];
-      els.forEach((e) => e.classList.remove("pl-hide"));
+      els.forEach((e) => { e.classList.remove("pl-hide"); SLOTS.forEach((s) => e.classList.remove(s)); e.classList.add("pl-s0"); });
       const br = box.getBoundingClientRect();
-      const items = els.map((e) => ({ e, r: e.getBoundingClientRect(), p: +e.dataset.p || 0 }))
-        .filter((x) => x.r.width && x.r.bottom > br.top && x.r.top < br.bottom && x.r.right > br.left && x.r.left < br.right)
+      const items = els.map((e) => {
+        const pin = e.parentElement && e.parentElement.querySelector(".pin");
+        const pr = pin ? pin.getBoundingClientRect() : null;
+        return { e, pr, p: +e.dataset.p || 0 };
+      }).filter((x) => x.pr && x.pr.width && x.pr.bottom > br.top && x.pr.top < br.bottom && x.pr.right > br.left && x.pr.left < br.right)
         .sort((a, b) => b.p - a.p);
-      const kept = [...box.querySelectorAll(".stop-lbl")].map((e) => e.getBoundingClientRect()); // 동선 경유지 이름표는 항상 보이게
+      const kept = [...box.querySelectorAll(".stop-lbl")].map((e) => e.getBoundingClientRect());
+      kept.push(...chromeRects());
+      const hit = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+      const inside = (a) => a.right > br.left + 2 && a.left < br.right - 2 && a.bottom > br.top + 2 && a.top < br.bottom - 2;
       items.forEach((x) => {
-        const hit = kept.some((k) => x.r.left < k.right + 3 && k.left < x.r.right + 3 && x.r.top < k.bottom + 1 && k.top < x.r.bottom + 1);
-        if (hit) x.e.classList.add("pl-hide"); else kept.push(x.r);
+        const spots = labelSpots(x.e, x.pr);
+        let placed = -1;
+        for (let i = 0; i < spots.length; i++) {
+          if (!inside(spots[i])) continue;
+          if (kept.some((k) => hit(spots[i], k))) continue;
+          placed = i;
+          kept.push(spots[i]);
+          break;
+        }
+        SLOTS.forEach((s) => x.e.classList.remove(s));
+        if (placed < 0) x.e.classList.add("pl-hide");
+        else x.e.classList.add(SLOTS[placed]);
       });
     }, 80);
   }
@@ -1079,10 +1133,29 @@
         b.title = `${c.name} ${n}`;
         b.addEventListener("click", () => {
           state.cats.has(c.name) ? state.cats.delete(c.name) : state.cats.add(c.name);
-          update(true);
+          update(false);
+          if (NOMAP || !current.length) return;
+          const seen = current.some((r) => map.getBounds().pad(-0.05).contains([r.lat, r.lng]));
+          if (seen) return;
+          const center = map.getCenter();
+          let best = current[0], dist = Infinity;
+          current.forEach((r) => {
+            const d = center.distanceTo(L.latLng(r.lat, r.lng));
+            if (d < dist) { dist = d; best = r; }
+          });
+          map.setView([best.lat, best.lng], Math.max(map.getZoom(), 17), { animate: true });
         });
         fb.append(b);
       });
+      const end = document.createElement("span");
+      end.className = "foodend";
+      end.setAttribute("aria-hidden", "true");
+      fb.append(end);
+      if (!fb.dataset.bound) {
+        fb.dataset.bound = "1";
+        fb.addEventListener("scroll", () => syncFoodEdge(fb), { passive: true });
+      }
+      requestAnimationFrame(() => syncFoodEdge(fb));
     }
 
     const bc = $("bookChips"); bc.innerHTML = "";
@@ -1219,6 +1292,10 @@
       if ($("sort").querySelector(`option[value="${state.sort}"]`)) $("sort").value = state.sort; else state.sort = "level";
       return true;
     } catch (e) { return false; }
+  }
+  function syncFoodEdge(fb) {
+    if (!fb) return;
+    fb.classList.toggle("more", fb.scrollWidth - fb.clientWidth - fb.scrollLeft > 12);
   }
   let current = [];
   function update(fit, animate) {
@@ -2200,6 +2277,7 @@
     setTimeout(openTrip, 300);
   })();
   update(); if (state.tripDay) fitTrip();
+  if (PHONE && !NOMAP) setViewMode("map");
   if (location.hostname === "127.0.0.1" || location.hostname === "localhost") {
     window.MATZIP_DEMO = (id, placeId) => {
       const r = R.find((x) => x.id === id);
@@ -2212,7 +2290,11 @@
       const r = R.find((x) => x.id === id);
       if (!r || NOMAP) return false;
       map.setView([r.lat, r.lng], z, { animate: false });
-      return true;
+      return map.getZoom();
+    };
+    window.MATZIP_INFO = () => {
+      const c = map.getCenter();
+      return { zoom: map.getZoom(), lat: Math.round(c.lat * 1e5) / 1e5, lng: Math.round(c.lng * 1e5) / 1e5, mode: document.body.classList.contains("mapbig") ? "map" : document.body.classList.contains("listbig") ? "list" : "split" };
     };
   }
   const hash = decodeURIComponent(location.hash.slice(1));

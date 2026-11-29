@@ -33,7 +33,10 @@ class DishNames(unittest.TestCase):
         self.assertEqual(got("osaka-048")["dish_confidence"], "medium")
         self.assertIn("야키토리 6종", got("osaka-152")["dish"])
         self.assertEqual(got("osaka-152")["dish_confidence"], "medium")
-        self.assertIn("단풍도미", got("osaka-259")["dish"])
+        self.assertIn("게미소 고로케", got("osaka-259")["dish"])
+        self.assertNotIn("단풍도미", got("osaka-259")["dish"])
+        self.assertIn("전채 모둠", got("kyoto-112")["dish"])
+        self.assertNotIn("오징어 속채움", got("kyoto-112")["dish"])
         self.assertIn("니쿠자가", got("osaka-273")["dish"])
         self.assertNotRegex(got("osaka-273")["dish"], r"니쿠자(?!가)")
         self.assertIn("계란말이", got("osaka-116")["dish"])
@@ -70,8 +73,31 @@ class DishNames(unittest.TestCase):
             d = dishes.derive(r)["dish"] or ""
             self.assertNotIn("…", d, r["id"])
             self.assertEqual(d.count("("), d.count(")"), r["id"] + " " + d)
+            self.assertEqual(d.count("'") % 2, 0, r["id"] + " " + d)
             visible = re.sub(r"\s*\([^)]*\)", "", d)
             self.assertLessEqual(len(visible), 40, r["id"] + " " + d)
+
+    def test_prices_and_quotes_are_not_chopped(self):
+        def text(sig):
+            return " · ".join(ko for ko, _ in dishes.dish_parts(sig))
+
+        price = text("오마카세 코스 11,000엔(세금 포함) — 첫 점으로 나오는 도미 스시")
+        self.assertNotRegex(price, r"(^|\s)11($|\s)")
+        self.assertIn("오마카세", price)
+        self.assertNotRegex(text("오마카세 코스 29,040엔 — 숯불 흑모와규"), r"29")
+        tender = text("고베 비프 텐더 런치 150g 4,880엔")
+        self.assertNotRegex(tender, r"\s4$")
+        soir = text("다시마·가쓰오 육수와 발효·숙성 기법을 녹인 프렌치 코스 'Menu Soir 10 Plats'")
+        self.assertIn("Menu Soir", soir)
+        self.assertNotIn("발효", soir)
+        breed = text("교토산 '고사카 닭(高坂鶏)' 오마카세 코스 하나만 낸다")
+        self.assertNotIn("'", breed)
+        self.assertIn("고사카", breed)
+        king = text("흑사쓰마 닭 '흑왕(黒王)'을 기슈 비장탄에 굽는 오마카세 13품 (13,200엔)")
+        self.assertEqual(king.count("'"), 0)
+        self.assertIn("흑왕", king)
+        course = text("베이징덕과 샥스핀이 주인공인 'AUBE 극(極) 코스'(10품, 2개월마다 메뉴 교체)")
+        self.assertIn("코스", course)
 
     def test_signature_is_not_rewritten(self):
         for r in ITEMS:
