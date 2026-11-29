@@ -131,12 +131,16 @@
           <button type="button" data-copy="${esc(H.name_ja + " " + H.address_ja)}">${IC.taxi}택시 주소</button>
           <a href="./#near=${H.lat},${H.lng},${encodeURIComponent(H.short)}">${IC.pin}근처 전체</a>
           <button type="button" data-view="map">${IC.map}지도</button>
-        </div></section>
-      <div class="sec-h"><h2>동네 팁</h2><small>옆으로 넘겨 보세요</small></div>
+        </div></section>`;
+    const tips = `<div class="sec-h"><h2>동네 팁</h2><small>옆으로 넘겨 보세요</small></div>
       <div class="tips">${H.brief.map((b, i) => `<div class="tip card"><span class="tn">TIP ${i + 1}</span><div>${b}</div></div>`).join("")}</div>`;
     const showSecs = S.cat === "all" ? SECS : SECS.filter((s) => s.k === S.cat);
     let html = S.cat === "all" ? hero : "";
     html += filterBar();
+    html += `<div class="emap card"><div id="emap" class="emapc" aria-label="호텔 근처 지도"></div>
+      <button type="button" class="emap-big" data-view="map">⤢ 크게 보기</button>
+      <div class="emap-cap">🏨 호텔 · 숫자 핀 = 아래 추천 번호${S.cat === "all" ? " · 작은 핀 = 그 밖에" : ""} · 핀을 누르면 상세</div></div>`;
+    if (S.cat === "all") html += tips;
     let shown = 0;
     if (S.cat !== "rest") showSecs.forEach((s) => {
       const its = ITEMS.filter((x) => x.sec === s.k && visible(x.r));
@@ -155,41 +159,63 @@
     }
     if (!shown) html += `<div class="empty card" style="margin-top:14px">조건에 맞는 곳이 없어요.<br><button type="button" class="chip" data-reset style="margin-top:10px">조건 풀기</button></div>`;
     $("main").innerHTML = html;
+    drawEmbed();
   }
 
-  // ---------- 지도 보기
-  let map = null, layer = null;
+  // ---------- 지도 (목록 위 지도 카드 · 꽉 찬 지도 · 시트 안 작은 지도가 같이 씀)
+  const TOUCH = window.matchMedia("(pointer: coarse)").matches;
+  function makeMap(el, opt) {
+    const m = L.map(el, Object.assign({ zoomControl: true, tap: false }, opt)).setView([H.lat, H.lng], 15); // 위치 먼저 → 벡터 레이어
+    const DARK = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const glOK = !!(window.maplibregl && L.maplibreGL && (!maplibregl.supported || maplibregl.supported()));
+    if (glOK) {
+      const gl = L.maplibreGL({ style: `https://tiles.openfreemap.org/styles/${DARK ? "dark" : "liberty"}`, interactive: false, attribution: '<a href="https://openfreemap.org" target="_blank">OpenFreeMap</a> · &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OSM</a>' }).addTo(m).getMaplibreMap();
+      gl.on("styledata", () => { try { (gl.getStyle().layers || []).forEach((ly) => { if (ly.type === "symbol" && ly.layout && ly.layout["text-field"] && JSON.stringify(ly.layout["text-field"]).includes("name")) gl.setLayoutProperty(ly.id, "text-field", ["coalesce", ["get", "name:ko"], ["get", "name:en"], ["get", "name:latin"], ["get", "name"]]); }); } catch (e) { /* */ } });
+    } else {
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a>' }).addTo(m);
+    }
+    return m;
+  }
+  const hotelMarker = () => L.marker([H.lat, H.lng], { icon: L.divIcon({ className: "", html: `<span class="hlbl">${esc(H.short)}</span><div class="hpin">🏨</div>`, iconSize: [34, 34], iconAnchor: [17, 17] }), zIndexOffset: -100, interactive: false });
+  // 지금 고른 종류·날짜에 맞는 가게 (전체면 '그 밖에'도 회색 점으로)
+  const mapItems = () => (S.cat === "all" ? [...ITEMS, ...REST] : S.cat === "rest" ? REST : ITEMS.filter((x) => x.sec === S.cat)).filter((x) => visible(x.r));
+  function plot(m, its) {
+    const g = L.layerGroup().addTo(m);
+    L.circle([H.lat, H.lng], { radius: 500, color: "#1a73e8", weight: 1, opacity: 0.5, fillOpacity: 0.04, interactive: false }).addTo(g);
+    L.circle([H.lat, H.lng], { radius: 1000, color: "#1a73e8", weight: 1, opacity: 0.35, dashArray: "4 6", fill: false, interactive: false }).addTo(g);
+    hotelMarker().addTo(g);
+    const placed = [], pts = [[H.lat, H.lng]];
+    its.forEach((it) => {
+      let ll = L.latLng(it.r.lat, it.r.lng);
+      const near = placed.filter((q) => q.distanceTo(ll) < 20).length;
+      if (near) ll = L.latLng(it.r.lat + 0.00012 * near, it.r.lng + 0.00014 * near);
+      placed.push(ll); pts.push([ll.lat, ll.lng]);
+      const html = it.no ? `<div class="npin" style="background:${it.color}">${it.no}</div>` : `<div class="npin sm">${esc((CAT[it.r.category] || { emoji: "📍" }).emoji)}</div>`;
+      L.marker(ll, { icon: L.divIcon({ className: "", html, iconSize: it.no ? [28, 28] : [24, 24], iconAnchor: it.no ? [14, 14] : [12, 12] }), zIndexOffset: it.no ? 100 : 0, title: it.r.name_ko })
+        .on("click", () => openSheet(it.r.id)).addTo(g);
+    });
+    return pts;
+  }
+  let map = null, emap = null;
   function renderMap() {
     $("main").innerHTML = filterBar() + `<div class="mapv"><div id="nmap" class="nmap" aria-label="호텔 근처 지도"></div>
       <div class="mlegend">${SECS.map((s) => `<span><i style="background:${SEC_COLOR[s.k]}"></i>${esc(s.t.split(" · ")[0].replace(/^\S+\s/, ""))}</span>`).join("")}</div></div>`;
     if (!window.L) return;
     if (map) { map.remove(); map = null; }
-    map = L.map("nmap", { zoomControl: true, tap: false }).setView([H.lat, H.lng], 15);
-    const DARK = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const glOK = !!(window.maplibregl && L.maplibreGL && (!maplibregl.supported || maplibregl.supported()));
-    if (glOK) {
-      const ko = L.maplibreGL({ style: `https://tiles.openfreemap.org/styles/${DARK ? "dark" : "liberty"}`, attribution: '<a href="https://openfreemap.org" target="_blank">OpenFreeMap</a> · &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OSM</a>' }).addTo(map);
-      const gl = ko.getMaplibreMap();
-      gl.on("styledata", () => { try { (gl.getStyle().layers || []).forEach((ly) => { if (ly.type === "symbol" && ly.layout && ly.layout["text-field"] && JSON.stringify(ly.layout["text-field"]).includes("name")) gl.setLayoutProperty(ly.id, "text-field", ["coalesce", ["get", "name:ko"], ["get", "name:en"], ["get", "name:latin"], ["get", "name"]]); }); } catch (e) { /* */ } });
-    } else {
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a>' }).addTo(map);
-    }
-    layer = L.layerGroup().addTo(map);
-    L.circle([H.lat, H.lng], { radius: 500, color: "#1a73e8", weight: 1, opacity: 0.5, fillOpacity: 0.04, interactive: false }).addTo(layer);
-    L.circle([H.lat, H.lng], { radius: 1000, color: "#1a73e8", weight: 1, opacity: 0.35, dashArray: "4 6", fill: false, interactive: false }).addTo(layer);
-    L.marker([H.lat, H.lng], { icon: L.divIcon({ className: "", html: `<span class="hlbl">${esc(H.short)}</span><div class="hpin">🏨</div>`, iconSize: [34, 34], iconAnchor: [17, 17] }), zIndexOffset: -100, interactive: false }).addTo(layer);
-    const its = (S.cat === "all" ? ITEMS : S.cat === "rest" ? REST : ITEMS.filter((x) => x.sec === S.cat)).filter((x) => visible(x.r));
-    const placed = [], pts = [[H.lat, H.lng]];
-    its.forEach((it) => {
-      let ll = L.latLng(it.r.lat, it.r.lng);
-      const near = placed.filter((p) => p.distanceTo(ll) < 20).length;
-      if (near) ll = L.latLng(it.r.lat + 0.00012 * near, it.r.lng + 0.00014 * near);
-      placed.push(ll); pts.push([ll.lat, ll.lng]);
-      const label = it.no || (CAT[it.r.category] || { emoji: "📍" }).emoji;
-      L.marker(ll, { icon: L.divIcon({ className: "", html: `<div class="npin" style="background:${it.color}">${label}</div>`, iconSize: [28, 28], iconAnchor: [14, 14] }) })
-        .on("click", () => openSheet(it.r.id)).addTo(layer);
-    });
+    map = makeMap("nmap");
+    const pts = plot(map, mapItems());
     setTimeout(() => { map.invalidateSize(); map.fitBounds(L.latLngBounds(pts).pad(0.1), { maxZoom: 16 }); }, 30);
+  }
+  // 목록 위 지도 카드: 폰에선 페이지 스크롤을 막지 않게 끌기 끔(핀 누르기·확대 버튼은 됨)
+  function drawEmbed() {
+    if (emap) { emap.remove(); emap = null; }
+    const el = $("emap"); if (!el || !window.L) return;
+    emap = makeMap(el, { dragging: !TOUCH, scrollWheelZoom: false, touchZoom: true });
+    const its = mapItems().filter((x) => x.no || S.cat === "rest");
+    const pts = plot(emap, mapItems());
+    // 핀이 너무 퍼지지 않게: 추천(번호) 핀 기준으로 맞춤
+    const fit = its.length ? [[H.lat, H.lng], ...its.map((x) => [x.r.lat, x.r.lng])] : pts;
+    setTimeout(() => { emap.invalidateSize(); emap.fitBounds(L.latLngBounds(fit).pad(0.12), { maxZoom: 16 }); }, 30);
   }
 
   function render() { renderBar(); S.view === "map" ? renderMap() : renderList(); }
@@ -216,6 +242,7 @@
       </div>
       ${it.note ? `<p class="sh-note">${it.note}</p>` : r.why ? `<p class="sh-note">${esc(r.why)}</p>` : ""}
       ${r.signature ? `<p class="sh-sig">🍴 ${esc(r.signature)}</p>` : ""}
+      <div class="smap" id="smap" aria-label="호텔에서 가게까지"></div>
       <div class="cta2"><a class="btn pri" href="${esc(dirUrl(r))}" target="_blank" rel="noopener">🧭 길찾기</a>${second}</div>
       <div class="sh-lbl">우리 날짜</div>
       <div class="dgrid">${sts.map((st) => `<div class="dbox ${st.s}${st.d === jst ? " today" : ""}"><b>${dLabel(st.d)}${st.d === jst ? " · 오늘" : ""}</b>${st.s === "x" ? "✖ " : st.s === "o" ? "" : "⚠ "}${esc(st.t)}</div>`).join("")}</div>
@@ -231,8 +258,19 @@
     $("scrim").hidden = false; $("sheet").hidden = false;
     $("sheet").querySelector(".sc").scrollTop = 0;
     requestAnimationFrame(() => { $("scrim").classList.add("on"); $("sheet").classList.add("on"); });
+    drawSheetMap(it);
     if (!sheetOpen && !fromHash) history.pushState({ sheet: id }, "", `#${S.hid}/${id}`);
     sheetOpen = true;
+  }
+  let smap = null;
+  function drawSheetMap(it) {
+    if (smap) { smap.remove(); smap = null; }
+    const el = $("smap"); if (!el || !window.L) return;
+    smap = makeMap(el, { zoomControl: false, dragging: false, touchZoom: false, scrollWheelZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false, attributionControl: false });
+    hotelMarker().addTo(smap);
+    L.polyline([[H.lat, H.lng], [it.r.lat, it.r.lng]], { color: it.color, weight: 3, opacity: .8, dashArray: "5 7" }).addTo(smap);
+    L.marker([it.r.lat, it.r.lng], { icon: L.divIcon({ className: "", html: `<div class="npin" style="background:${it.color}">${it.no || esc((CAT[it.r.category] || { emoji: "📍" }).emoji)}</div>`, iconSize: [28, 28], iconAnchor: [14, 14] }), interactive: false }).addTo(smap);
+    setTimeout(() => { smap.invalidateSize(); smap.fitBounds(L.latLngBounds([[H.lat, H.lng], [it.r.lat, it.r.lng]]).pad(0.45), { maxZoom: 17 }); }, 280);
   }
   function closeSheet(viaPop) {
     if (!sheetOpen) return;
