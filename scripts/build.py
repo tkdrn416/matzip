@@ -251,6 +251,22 @@ def nfkc(s: str) -> str:
     return unicodedata.normalize("NFKC", s or "").strip()
 
 
+def write_photo_allowlist(items: list[dict]) -> None:
+    """워커가 Places 를 부를 수 있는 장소 ID. 데이터에 없는 ID 는 거절한다."""
+    ids = sorted({
+        r["google_place_id"] for r in items
+        if isinstance(r.get("google_place_id"), str) and r["google_place_id"]
+    })
+    lines = [
+        "// scripts/build.py 가 google_place_id 로 다시 씁니다. 직접 고치지 마세요.",
+        "export const ALLOW = new Set([",
+    ]
+    lines.extend(f"  {json.dumps(i, ensure_ascii=False)}," for i in ids)
+    lines.append("]);")
+    lines.append("")
+    (ROOT / "worker" / "src" / "allowlist.js").write_text("\n".join(lines), encoding="utf-8")
+
+
 def load_photo_index() -> dict:
     """사진 주소는 커밋하지 않는다. 화면은 워커가 열릴 때 새로 받은 주소만 쓴다."""
     return {}
@@ -1098,6 +1114,7 @@ def main() -> int:
     # 데이터 기준일 = 가장 최근에 실제 확인한 날짜 (빌드 날짜가 아님)
     generated = max((r.get("checked_at") or "" for r in items), default="") or dt.date.today().isoformat()
     write_js(items, generated)
+    write_photo_allowlist(items)
     write_csv(DATA / "restaurants.csv", [row_for_csv(r) for r in items], CSV_COLS)
     write_geojson(items)
     write_mymaps(items)

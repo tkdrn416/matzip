@@ -285,8 +285,20 @@ def _batchim(ch: str) -> bool | None:
     return code % 28 != 0
 
 
+# 끝이 조사처럼 보이지만 단어의 일부인 메뉴·지명. 니쿠자가(肉じゃが), 계란말이, 가나자와.
+KEEP_WORD = {
+    "니쿠자가", "계란말이", "달걀말이", "전갱이", "카시와", "지쿠와",
+    "가나자와", "나니와", "오키나와", "오가와", "오오가", "타니가와", "토요나가",
+    "히로카와", "후쿠나가", "타가와", "히로사와", "아라카와", "아라가와",
+    "시노와", "가스가", "도요카와", "이치와", "다이가",
+}
+
+
 def _strip_particle(name: str) -> str:
     """'히레와' '탕수육이'처럼 조사만 붙은 끝은 음식 이름에서 뗀다."""
+    last = (name or "").split()[-1] if name else ""
+    if last in KEEP_WORD or name in KEEP_WORD:
+        return name
     m = re.match(r"^(.*[가-힣])(와|과|이|가|을|를|은|는|의)$", name or "")
     if not m or len(m.group(1)) < 2:
         return name

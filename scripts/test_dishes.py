@@ -33,6 +33,19 @@ class DishNames(unittest.TestCase):
         self.assertEqual(got("osaka-048")["dish_confidence"], "medium")
         self.assertIsNone(got("osaka-152")["dish"])
         self.assertEqual(got("osaka-152")["dish_confidence"], "low")
+        self.assertIn("니쿠자가", got("osaka-273")["dish"])
+        self.assertNotRegex(got("osaka-273")["dish"], r"니쿠자(?!가)")
+        self.assertIn("계란말이", got("osaka-116")["dish"])
+        self.assertNotRegex(got("osaka-116")["dish"], r"계란말(?!이)")
+
+    def test_particle_keeps_menu_words(self):
+        self.assertEqual(dishes._strip_particle("특상 히레와"), "특상 히레")
+        self.assertEqual(dishes._strip_particle("탕수육이"), "탕수육")
+        self.assertEqual(dishes._strip_particle("스시와"), "스시")
+        self.assertEqual(dishes._strip_particle("라멘과"), "라멘")
+        self.assertEqual(dishes._strip_particle("니쿠자가"), "니쿠자가")
+        self.assertEqual(dishes._strip_particle("다시마 계란말이"), "다시마 계란말이")
+        self.assertEqual(dishes._strip_particle("가나자와"), "가나자와")
 
     def test_does_not_attach_japanese_to_the_wrong_word(self):
         d = got("osaka-108")["dish"]

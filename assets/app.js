@@ -690,7 +690,12 @@
     if (location.protocol === "https:" && u.indexOf("http:") === 0) return "";
     return u.replace(/\/$/, "");
   }
+  // Places 사진은 지도가 없는 list.html 에서만. 팝업·폰 카드는 OpenFreeMap 위라 이모지만 둔다.
+  function placesPhotoHere() {
+    return /\/list\.html$/.test(location.pathname) || location.pathname.endsWith("list.html");
+  }
   function photoSrc(r) {
+    if (!placesPhotoHere()) return "";
     const base = photoProxy();
     const id = r && r.google_place_id;
     if (!base || !id) return "";
@@ -733,9 +738,25 @@
     const c = CAT[r.category] || CAT["기타"];
     return `<div class="dish catfall">${c.emoji} ${esc(r.category)}</div>`;
   }
+  function normFood(s) {
+    return String(s || "").toLowerCase().replace(/\([^)]*\)|（[^）]*）/g, "").replace(/[\s·・,，.。]/g, "");
+  }
+  function extraAfterDish(dish, text) {
+    if (!text || sameFood(text, dish)) return "";
+    const d = normFood(dish);
+    if (d && normFood(text).includes(d)) {
+      const rest = text.split(/[,，、]/).map((s) => s.trim()).filter((p) => {
+        const np = normFood(p);
+        return np && !np.includes(d) && !d.includes(np);
+      });
+      return rest.join(", ");
+    }
+    return text;
+  }
   function servesLine(r) {
-    if (!r.serves || sameFood(r.serves, r.dish)) return "";
-    return `<div class="serves">${esc(r.serves)}</div>`;
+    const extra = extraAfterDish(r.dish, r.serves);
+    if (!extra) return "";
+    return `<div class="serves">${esc(extra)}</div>`;
   }
   function foodText(r) { return dishLine(r) + servesLine(r); }
   function foodAlt(r) {
@@ -1100,9 +1121,13 @@
           <button class="iconbtn ${fav.has(r.id) ? "on" : ""}" data-act="fav" data-id="${r.id}" aria-label="찜">${fav.has(r.id) ? "♥" : "♡"}</button>
           ${(state.me || refHotelSort()) && r._d != null ? `<span class="dist"><small>${refHotelSort() ? "숙소에서" : "내 위치에서"}</small>${walk(r._d)}</span>` : ""}
         </div>
-        ${state.open === r.id ? `<div class="more pp">${detailHtml(r)}</div>` : ""}
+        ${state.open === r.id ? `<div class="more pp">${photoBlock(r)}${detailHtml(r)}</div>` : ""}
       </li>`;
     }).join("") + (grp ? headsUntil(1e9) : "");
+    if (placesPhotoHere() && state.open) {
+      const open = R.find((x) => x.id === state.open);
+      attachCredit(open, ol.querySelector(".more .pphoto"));
+    }
   }
 
   const FLT_LS = "matzip:filters";

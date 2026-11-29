@@ -70,13 +70,8 @@
     if (location.protocol === "https:" && u.indexOf("http:") === 0) return "";
     return u.replace(/\/$/, "");
   }
-  const foodSrc = (r) => {
-    const base = photoProxy();
-    const id = r && r.google_place_id;
-    if (!base || !id) return "";
-    const u = base + "/photo/" + encodeURIComponent(id);
-    return /key=/i.test(u) ? "" : u;
-  };
+  // 근처 화면은 OpenFreeMap 위에 있다. Places 사진은 지도가 없는 list.html 에만 둔다.
+  const foodSrc = () => "";
   const sameFood = (a, b) => {
     const n = (s) => String(s || "").toLowerCase().replace(/\([^)]*\)|（[^）]*）/g, "").replace(/[\s·・,，.。]/g, "");
     const x = n(a), y = n(b);
@@ -355,7 +350,20 @@
       ${foodSrc(r) ? `<div class="sh-photo" id="shPhoto"><img class="food" alt="${esc(r.dish || r.category || r.name_ko)}" loading="lazy" decoding="async" src="${esc(foodSrc(r))}"></div>` : ""}
       ${r.dish ? `<p class="sh-dish">🍴 ${esc(r.dish)}</p>` : `<p class="sh-dish catfall">${esc(c.emoji)} ${esc(r.category || "")}</p>`}
       ${it.note ? `<p class="sh-note">${it.note}</p>` : r.why ? `<p class="sh-note">${esc(r.why)}</p>` : ""}
-      ${(() => { const extra = r.serves && !sameFood(r.serves, r.dish) ? r.serves : (r.signature && !sameFood(r.signature, r.dish) ? r.signature : ""); return extra ? `<p class="sh-sig">${esc(extra)}</p>` : ""; })()}
+      ${(() => {
+        const raw = r.serves || r.signature || "";
+        if (!raw || sameFood(raw, r.dish)) return "";
+        const n = (s) => String(s || "").toLowerCase().replace(/\([^)]*\)|（[^）]*）/g, "").replace(/[\s·・,，.。]/g, "");
+        const d = n(r.dish);
+        let extra = raw;
+        if (d && n(raw).includes(d)) {
+          extra = raw.split(/[,，、]/).map((s) => s.trim()).filter((p) => {
+            const np = n(p);
+            return np && !np.includes(d) && !d.includes(np);
+          }).join(", ");
+        }
+        return extra ? `<p class="sh-sig">${esc(extra)}</p>` : "";
+      })()}
       <div class="smap" id="smap" aria-label="호텔에서 가게까지"></div>
       <div class="cta2"><a class="btn pri" href="${esc(dirUrl(r))}" target="_blank" rel="noopener">🧭 길찾기</a>${second}</div>
       <div class="sh-lbl">우리 날짜</div>

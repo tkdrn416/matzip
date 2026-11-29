@@ -10,6 +10,8 @@
 
 옵션
   --only-missing   google_rating 이 비어 있는 가게만 조회 (기본: 전체)
+  --ids-only       google_place_id 만 채운다. 평점·리뷰·좌표·geo 는 바꾸지 않는다.
+                   이미 ID 가 있는 가게는 건너뛴다. 429 이면 저장하고 멈춘다.
   --dry-run        파일을 바꾸지 않고 결과만 출력
   --fill-hours     요일별 영업시간(hours_week)이 비었거나 일부 요일이 '모름'인 가게만 구글 영업시간으로 그 요일을 채움
 
@@ -41,6 +43,8 @@ FIELDS = ",".join([
     "places.id", "places.displayName", "places.formattedAddress", "places.location",
     "places.rating", "places.userRatingCount", "places.businessStatus", "places.reservable", "places.googleMapsUri",
 ])
+# 장소 ID 만 고를 때. 평점·주소 필드는 요청하지 않는다. location 은 같은 가게인지 재는 데만 쓰고 저장하지 않는다.
+ID_FIELDS = "places.id,places.displayName,places.location"
 
 
 PAGE_FIELD = ["pageSize"]  # 구버전 API 면 maxResultCount 로 자동 전환
@@ -147,9 +151,17 @@ def save(items: list) -> None:
     MASTER.write_text(json.dumps(items, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def should_stop(code: int, ids_only: bool = False) -> bool:
+    """키·권한 오류는 항상 멈춘다. ID 만 채울 때는 429 도 멈추고, 이미 받은 ID 는 남긴다."""
+    if code in (400, 401, 403):
+        return True
+    return bool(ids_only and code == 429)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--only-missing", action="store_true")
+    ap.add_argument("--ids-only", action="store_true", help="google_place_id 만 기록. 평점·좌표·geo 는 유지")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--fill-hours", action="store_true")
     args = ap.parse_args()
@@ -163,16 +175,21 @@ def main() -> int:
     today = dt.date.today().isoformat()
     changed = 0
     for r in items:
-        if args.only_missing and r.get("google_rating") is not None:
+        if args.ids_only:
+            if r.get("google_place_id"):
+                continue
+        elif args.only_missing and r.get("google_rating") is not None:
             continue
         try:
-            p = search(key, r)
+            p = search(key, r, ID_FIELDS if args.ids_only else FIELDS)
         except ApiError as e:
             print(f"❌ {r['id']} {r['name_ko']}: {e}")
             if e.code == 403:
                 print("👉 Google Cloud 콘솔에서 확인: ① 'Places API (New)' 사용 설정 ② 결제 계정 연결 "
                       "③ API 키 제한 — 애플리케이션 제한 '없음'(GitHub Actions IP 는 매번 바뀜), API 제한에 'Places API (New)' 포함")
-            if e.code in (400, 401, 403):  # 키·권한·요청 형식 문제 → 중단
+            if should_stop(e.code, args.ids_only):
+                if e.code == 429:
+                    print("429 — 장소 ID 조회를 멈춥니다. 받은 ID 는 저장했습니다. 잠시 뒤 --ids-only 를 다시 실행하세요.")
                 if not args.dry_run and changed:
                     save(items)
                 return 1
@@ -191,6 +208,12 @@ def main() -> int:
             print(f"❔ {r['id']} {r['name_ko']}: 다른 가게로 보여 건너뜀 ({why})")
             continue
         name = (p.get("displayName") or {}).get("text", "")
+        if args.ids_only:
+            if p.get("id"):
+                r["google_place_id"] = p["id"]
+                print(f"🆔 {r['id']} {r['name_ko']} → {name} | {p['id']}")
+                changed += 1
+            continue
         rating, count = p.get("rating"), p.get("userRatingCount")
         status = p.get("businessStatus")
         print(f"⭐ {r['id']} {r['name_ko']} → {name} | {rating} ({count}) | {status} | 예약표시={p.get('reservable')}")

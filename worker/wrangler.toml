@@ -7,6 +7,9 @@ compatibility_flags = ["nodejs_compat"]
 #   npx wrangler secret put GOOGLE_MAPS_API_KEY
 # 배포는 Ron 이 직접 한다. 이 저장소의 빌드는 배포하지 않는다.
 
+[vars]
+ALLOWED_ORIGINS = "https://tkdrn416.github.io"
+
 [observability]
 enabled = true
 

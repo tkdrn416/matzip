@@ -238,9 +238,9 @@ Actions 탭 → "구글 평점 채우기 (Google Places)" → Run workflow. 결�
 지도 팝업·폰 하단 카드·목록에 **무엇을 파는지**가 보이게 했습니다. 가게는 더 넣지 않습니다.
 
 - **이름·설명** (`dish`, `dish_ja`, `serves`)은 이미 있는 `signature` 문장에서 뽑습니다. 일본어는 그 문장에 적힌 표기를 쓰고, 없을 때만 규카츠→牛カツ 같은 표준 메뉴 단어를 붙입니다. 코스·오마카세·정식으로만 끝나는 이름은 `medium` 입니다. 웹에서 확인한 수정은 `data/dish_overrides.json` 에만 있고, 출처가 약한 곳은 비워 두거나 기록된 문장을 유지합니다. 기록이 없으면 `dish` 를 비우고 화면은 카테고리를 보여 줍니다.
-- **사진은 저장소에 넣지 않습니다.** Places 의 `photoUri` 와 사진 리소스 이름은 금방 만료되고, 문서는 사진 이름을 저장하지 말라고 합니다. `worker/` 가 페이지를 열 때 장소 ID 로 Places 를 호출해 음식 사진 주소로 302 합니다. 키는 워커 시크릿입니다. `photoProxy` 가 비어 있으면 이모지만 나옵니다. 배포 순서는 [worker/README.md](worker/README.md). 이 저장소는 워커를 배포하지 않습니다.
-- 큰 사진에는 촬영자 전원(아바타·이름·프로필)과 **그 사진의** Google Maps 링크를 붙입니다. 사진이 깨지면 그 표기도 같이 지웁니다. 서비스 워커는 `/photo/` 와 `lh3.googleusercontent.com` 을 캐시하지 않습니다. 장소 ID(`google_place_id`)만 데이터에 남길 수 있습니다.
-- Places 약관은 Places 콘텐츠를 구글이 아닌 지도와 함께 쓰지 말라고 합니다. 바닥 지도는 OpenStreetMap 이고, 사진은 그 위 카드에 나옵니다. 사진 바이트는 저장하지 않습니다.
+- **사진은 저장소에 넣지 않습니다.** Places 의 `photoUri` 와 사진 리소스 이름은 금방 만료되고, 문서는 사진 이름을 저장하지 말라고 합니다. `worker/` 가 목록 페이지를 열 때, 데이터에 있는 장소 ID 만 Places 에 물어 음식 사진 주소로 302 합니다. 키는 워커 시크릿입니다. `photoProxy` 가 비어 있으면 이모지만 나옵니다. 배포 순서와 쿼터 알림은 [worker/README.md](worker/README.md). 이 저장소는 워커를 배포하지 않습니다.
+- 장소 ID 만 채울 때는 `python3 scripts/google_places.py --ids-only` 입니다. 평점·리뷰·좌표·`geo` 는 바꾸지 않고, 이미 ID 가 있는 가게는 건너뜁니다. Actions 의 **구글 평점 채우기** 에서 "장소 ID만 채우기" 를 켜도 같습니다. 빌드가 `worker/src/allowlist.js` 를 그 ID 로 다시 씁니다. 평점 워크플로(`--only-missing`)는 평점이 비어 있는 가게만 보므로 ID 를 채우지 않습니다.
+- 사진이 나오는 곳은 **지도가 없는 `list.html`** 입니다. 목록 썸네일에는 출처를 생략하고, 줄을 펼치면 큰 사진에 촬영자 전원(아바타·이름·프로필)과 **그 사진의** Google Maps 링크가 붙습니다. 사진이 깨지면 그 표기도 같이 지웁니다. 지도 팝업, 폰 하단 카드, 호텔 근처 시트는 OpenFreeMap 위라 Places 사진을 넣지 않습니다. 서비스 워커는 `/photo/` 와 `lh3.googleusercontent.com` 을 캐시하지 않습니다.
 
 ```bash
 python3 scripts/test_dishes.py
