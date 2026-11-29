@@ -124,7 +124,7 @@
     route: '<circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8 18h7.5a3.5 3.5 0 0 0 0-7h-7a3.5 3.5 0 0 1 0-7H16"/>',
   };
   const icon = (n, cls) => `<svg class="ic${cls ? " " + cls : ""}" viewBox="0 0 24 24" aria-hidden="true">${P[n] || P.sparkle}</svg>`;
-  const EMO = { "✈️": "plane", "🏨": "bed", "🚶": "walk", "📸": "camera", "🚕": "taxi", "🍽": "food", "🌅": "sunrise", "⛩️": "torii", "🧳": "luggage", "🚃": "train", "🚆": "train", "🗺️": "map", "⚠️": "warn", "🕒": "clock", "🎍": "sparkle" };
+  const EMO = { "✈️": "plane", "🏨": "bed", "🚶": "walk", "📸": "camera", "🚕": "taxi", "🍽": "food", "🌅": "sunrise", "⛩️": "torii", "🧳": "luggage", "🚃": "train", "🚆": "train", "🗺️": "map", "⚠️": "warn", "🕒": "clock", "🎍": "sparkle", "☕": "cup" };
   const iconFor = (emo) => icon(EMO[emo] || "sparkle");
   window.TripLib = Object.assign(window.TripLib || {}, { icon, iconFor });
 })();
