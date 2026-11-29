@@ -1,556 +1,556 @@
 id,name,current label,verdict,suggested label,source URL,note
-osaka-001,이자카야 토요,마구로 호호 아부리 · 오토로 (大トロ),fix,마구로 호호 아부리 (まぐろほほ肉の炙り),https://www.smartmagazine.jp/kansai/article/meal/11102/,"웹 확인. J-TRIP은 명물을 「まぐろのホホ肉のあぶり」라고 하고, 오토로는 세트 선택이다. 라벨 일본어가 大トロ뿐이라 대표 요리와 다르다."
+osaka-001,이자카야 토요,마구로 호호 아부리 (まぐろのホホ肉のあぶり),ok,,https://www.smartmagazine.jp/kansai/article/meal/11102/,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 웹 확인. J-TRIP은 명물을 「まぐろのホホ肉のあぶり」라고 하고, 오토로는 세트 선택이다. 라벨 일본어가 大トロ뿐이라 대표 요리와 다르다."
 osaka-002,쿄쇼란 본점,와규 야키니쿠·호르몬 (和牛・焼肉・ホルモン),fix,두툼한 로스트비프 (厚切りローストビーフ),https://dishnote.com/ja/restaurants/7309,"수정 제안. Dishnote says the shop's specialty is thick-cut roast beef, quoting ""厚切りローストビーフが名物""."
 osaka-003,스시 오오하타,오마카세 에도마에 스시 코스,ok,,https://tabelog.com/osaka/A2701/A270101/27057420/,"웹 확인. Tabelog says the counter serves only an omakase, quoting ""おまかせコースのみ"", in the style of ""関西風江戸前鮨""."
-osaka-004,양식 이즈미,저녁 경양식 코스·일품,fix,오므라이스·비프카츠샌드,https://ameblo.jp/lilyyakkyoku/entry-12167540070.html,"수정 제안. A diner's note on 洋食 泉 says ""こちらの名物は、オムライスとビーフカツサンドです,"" naming two plates rather than the evening course format."
+osaka-004,양식 이즈미,오므라이스 · 비프카츠샌드,ok,,https://ameblo.jp/lilyyakkyoku/entry-12167540070.html,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. A diner's note on 洋食 泉 says ""こちらの名物は、オムライスとビーフカツサンドです,"" naming two plates rather than the evening course format."
 osaka-005,제신,오마카세 일본요리 코스,ok,,https://tabelog.com/osaka/A2701/A270101/27077650/,"웹 확인. Tabelog lists the meal as ""夜のおまかせ会席料理"" and ""昼のおまかせ会席料理""."
-osaka-006,오반,하라미 (ハラミ) · 두툼한 우설 · 히레,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-007,이자카야 하마무라,명물 함박 스테이크 (ハンバーグ),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-008,고칸 기타하마 본관,쌀을 활용한 과자 시리즈·오사카 기념 양과자 (お米の菓子),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-009,제로쿠 혼마치점,아이스 모나카 · 커피,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-010,카시미르,스파이스 카레,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-011,콜롬비아 에이트 기타하마 본점,키마카레 (カレー) · 하나비 (花火),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-012,큐야무테이 나카노시마 양관,매일 바뀌는 스파이스 카레 2~3종 아이가케,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-013,하쿠긴테이 본점,톤카츠 카레 (とんかつ・カレー),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-014,미미우 본점,우동스키 (うどんすき),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-015,무기토 멘스케,쿠라다시 쇼유소바 (蔵出し醤油そば) · 아부리 차슈 · 홋카이도산 밀 자가제면,fix,쿠라다시 쇼유소바 (蔵出し醤油そば),https://www.nippon.com/ja/articles/-/3365,"수정 제안. Nippon.com captions the bowl people line up for as ""『麦と麺助』の「蔵出し醤油そば」,"" so the chashu and flour notes are extras on a label already past 36 characters."
-osaka-016,라멘 야시치,쇼유 라멘·시오 라멘·츠케멘 3종 (醤油ラーメン・塩ラーメン・つけ麺),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-017,가루루코리,창작 카키고리 (かき氷),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-018,사누키우동 이마유키,카시와 붓카케 우동 · 밤엔 우동스키 나베 코스,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-019,아이즈야 본점,원조 타코야키 (たこ焼き) · 원조 라디오야키 (ラヂオ焼),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-020,오코노미야키 치토세,오코노미야키 (お好み焼き),fix,파인애플 오코노미야키,https://nlab.itmedia.co.jp/research/articles/1718511/,"수정 제안. ねとらぼ names a specific specialty, quoting ""名物のパイナップル入りお好み焼き""."
-osaka-021,인류모두면류 (진루이 미나 멘루이) 본점,겐텐 (原点) · 마크로,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-022,교쿠세이야,오하기 (おはぎ),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-023,멘노요지,닭·가쓰오 베이스 시오 · 쇼유 라멘 (醤油ラーメン) · 닭 육수 츠케멘 (つけ麺),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-024,타코우메 본점,간토니 (関東煮) · 타코 간로니,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-025,551 호라이 본점,부타만 (豚まん) · 슈마이 (焼売) · 교자 (餃子),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-026,도톤보리 이마이 본점,키츠네우동 (きつねうどん),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-027,리쿠로 오지상 난바 본점,갓 구운 치즈케이크 (焼きたてチーズケーキ),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-028,미즈노,야마이모야키 (山芋焼),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-029,지유켄 난바 본점,명물 카레 (カレー),fix,명물 카레 (名物カレー),https://www.jiyuken.co.jp/menu/,"수정 제안. The official menu calls ""名物カレー"" the ""自由軒を代表する人気メニュー"", so the Japanese parenthesis ""カレー"" drops the dish name."
-osaka-030,니쿠쇼 나카타 본점,토로탄 · 특선 샤토브리앙,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-031,메오토젠자이,젠자이 (ぜんざい),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-032,순킷사 아메리칸,핫케이크 (ホットケーキ) · 푸딩 (プリン) · 커피,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-033,아라비야 커피,커피와 클래식 킷사텐 메뉴,fix,아라비야 샌드,https://ebisubashi-magazine.com/namba-arabiya-coffee/,"수정 제안. ぶらっとなんば names a specific item, quoting ""名物メニューの「アラビヤサンド」""."
-osaka-034,주테이,함박스테이크 (ハンバーグ),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-035,하리쥬 도톤보리 본점,흑모와규 스키야키 (和牛・すき焼き) · 샤부샤부 (しゃぶしゃぶ),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
+osaka-006,오반,하라미 (ハラミ) · 두툼한 우설 · 히레,ok,,https://anna-media.jp/archives/351832,추천 글이 「ハラミ」와 「厚切りタン」을 대번의 대표 고기로 적는다.
+osaka-007,이자카야 하마무라,명물 함박 스테이크 (ハンバーグ) · 사시미 모둠,ok,,https://tabelog.com/osaka/A2701/A270101/27016897/dtlrvwlst/B529545653/,리뷰 제목이 「名物ハンバーグと絶品刺身」라고 적는다.
+osaka-008,고칸 기타하마 본관,쌀을 활용한 과자 시리즈 (お米の菓子) · 오사카 기념 양과자,ok,,https://patisserie-gokan.co.jp/item/rice/,공식 상품 페이지 제목이 「お米の菓子」이다.
+osaka-009,제로쿠 혼마치점,아이스 모나카 · 커피,ok,,https://www.keihan.co.jp/navi/famous/famous98.html,게이한 안내가 看板メニュー를 「アイスモナカ」라고 적고 커피도 추천한다.
+osaka-010,카시미르,스파이스 카레,ok,,https://ja.wikipedia.org/wiki/%E3%82%AB%E3%82%B7%E3%83%9F%E3%83%BC%E3%83%AB_(%E3%82%AB%E3%83%AC%E3%83%BC%E5%BA%97),위키가 비프·치킨·머튼 등 여러 스파이스 카레를 메뉴로 적는다.
+osaka-011,콜롬비아 에이트 기타하마 본점,키마카레 · 하나비 (花火),ok,,http://columbia8.info/kitahama,본점 메뉴에 「キーマカレー」와 「花火 辛口キーマカレー」가 있다.
+osaka-012,큐야무테이 나카노시마 양관,섞어 먹기,fix,아이가케 카레 (あいがけ),https://www.nakanoshima-style.com/shop/yamutei/,셰프 인터뷰가 특징을 「あいがけカレー」라고 말한다.
+osaka-013,하쿠긴테이 본점,톤카츠 카레 (とんかつ・カレー),ok,,https://www.sbfoods.co.jp/uwasanomeiten/hakugintei/,에스비 소개가 「看板メニューはトンカツカレー」라고 적는다.
+osaka-014,미미우 본점,우동스키 (うどんすき),ok,,https://mimiu.co.jp/pages/udonsuki,공식 페이지 제목이 「名物うどんすき」이다.
+osaka-015,무기토 멘스케,쿠라다시 쇼유소바 (蔵出し醤油そば),ok,,https://www.nippon.com/ja/articles/-/3365,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. Nippon.com captions the bowl people line up for as ""『麦と麺助』の「蔵出し醤油そば」,"" so the chashu and flour notes are extras on a label already past 36 characters."
+osaka-016,라멘 야시치,쇼유 라멘 (醤油ラーメン) · 시오 라멘 (塩ラーメン) · 츠케멘 3종,ok,,https://ramengateway.com/ja/shops/ramen-yashichi-umeda,"안내가 「醤油らーめん」과 「塩らーめん」, 차슈 츠케멘을 중심 메뉴로 적는다."
+osaka-017,가루루코리,빙수 (かき氷),ok,,https://www.pretty-online.jp/news/1127/,기사가 「かき氷専門店」이라고 소개한다.
+osaka-018,사누키우동 이마유키,카시와 붓카케 우동 · 밤엔 우동스키 나베 코스,ok,,https://www.imayuki.jp/menu,공식 메뉴에 「かしわ天ぶっかけうどん」과 「うどんすき鍋コース」가 있다.
+osaka-019,아이즈야 본점,원조 타코야키 (たこ焼き) · 원조 라디오야키 (ラヂオ焼),ok,,https://www.aiduya.com/menu/,공식 메뉴가 「元祖たこ焼き」와 「元祖ラヂオ焼き」를 나란히 적는다.
+osaka-020,오코노미야키 치토세,파인애플 오코노미야키,ok,,https://nlab.itmedia.co.jp/research/articles/1718511/,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. ねとらぼ names a specific specialty, quoting ""名物のパイナップル入りお好み焼き""."
+osaka-021,인류모두면류 (진루이 미나 멘루이) 본점,겐텐 (原点) · 마크로,ok,,https://gaishoku.co.jp/archives/10225,외식신문이 기본 메뉴로 「らーめん 原点」과 「macro」를 적는다.
+osaka-022,교쿠세이야,오하기 (おはぎ),ok,,https://macaro-ni.jp/29993,기사가 「おはぎ専門店」의 메뉴를 팥과 콩가루라고 적는다.
+osaka-023,멘노요지,가쓰오 베이스 시오 · 쇼유 라멘 (醤油ラーメン) · 닭 육수 츠케멘,fix,닭절극염라멘 (鶏節極塩),https://menno-yoji.com/menu/,공식 추천 1위가 가쓰오가 아닌 「鶏節 極塩らーめん」이다.
+osaka-024,타코우메 본점,간토니 (関東煮) · 타코 간로니,ok,,https://takoume.jp/aboutus,공식 소개가 명물을 「関東煮」와 「たこ甘露煮」라고 적는다.
+osaka-025,551 호라이 본점,부타만 (豚まん) · 슈마이 (焼売) · 교자 (餃子),ok,,https://www.551horai.co.jp/menu/,공식 정번 상품에 「豚まん」「焼売」「焼餃子」가 있다.
+osaka-026,도톤보리 이마이 본점,키츠네우동 (きつねうどん),ok,,https://www.d-imai.com/menu/kitsune-udon/,공식 페이지가 대표 메뉴를 「きつねうどん」이라고 적는다.
+osaka-027,리쿠로 오지상 난바 본점,치즈케이크 (チーズケーキ),ok,,https://www.rikuro.co.jp/shoplist/134.html,난바 본점 안내가 「焼きたてチーズケーキ」를 앞세운다.
+osaka-028,미즈노,야마이모야키 (山芋焼),ok,,https://mizuno.gorp.jp/,공식 사이트가 「100％山芋の山芋焼」을 고집으로 적는다.
+osaka-029,지유켄 난바 본점,명물 카레 (名物カレー),ok,,https://www.jiyuken.co.jp/menu/,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. The official menu calls ""名物カレー"" the ""自由軒を代表する人気メニュー"", so the Japanese parenthesis ""カレー"" drops the dish name."
+osaka-030,니쿠쇼 나카타 본점,A5 우설 뿌리 두툼썰기 · 특선 샤토브리앙,ok,,https://nikusyo-nakata.jp/nanba_honten.html,본점 코스에 「名物トロタン」과 「特選シャトーブリアン」이 들어 있다.
+osaka-031,메오토젠자이,젠자이 (ぜんざい),ok,,https://jodo.or.jp/newspaper/shop/2011/,기사가 메뉴를 「夫婦善哉」와 「冷やし善哉」뿐이라고 적는다.
+osaka-032,순킷사 아메리칸,핫케이크 (ホットケーキ) · 푸딩 (プリン) · 커피,ok,,https://rurubu.jp/andmore/article/19063,"루루부가 看板メニュー를 「ホットケーキ」로, 특제 푸딩도 함께 소개한다."
+osaka-033,아라비야 커피,아라비야 샌드,ok,,https://ebisubashi-magazine.com/namba-arabiya-coffee/,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. ぶらっとなんば names a specific item, quoting ""名物メニューの「アラビヤサンド」""."
+osaka-034,주테이,함박스테이크 (ハンバーグ),ok,,https://www.jyutei.com/cgi-bin/jyutei/siteup.cgi?category=1,공식 메뉴가 「ハンバーグステーキ」를 「店の看板メニュー」라고 적는다.
+osaka-035,하리쥬 도톤보리 본점,흑모와규 스키야키 (黒毛和牛・すき焼き) · 샤부샤부 (しゃぶしゃぶ),ok,,https://www.harijyu.co.jp/menu/category/recommend/,공식 추천이 「黒毛和牛のすき焼き」와 「しゃぶしゃぶ」를 대표 요리로 적는다.
 osaka-036,혼코게츠,제철 가이세키 코스 (懐石),ok,,https://tabelog.com/osaka/A2701/A270202/27001286/,"웹 확인. Tabelog describes the restaurant's meal as ""ハレの日の懐石料理""."
-osaka-037,덴푸라 안도,엑스트라 버진 올리브유로 튀긴 덴푸라 오마카세,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-038,살롱 드 테 아르숑 호젠지 본점,몽블랑 (モンブラン) · 계절 파르페 (パフェ) · 딸기 쇼트케이크,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-039,야스케,오마카세 스시,ok,,https://omakaseje.com/ja/restaurants/zt231166,"웹 확인. OMAKASE lists both the lunch and dinner menus as ""おまかせコース""."
-osaka-040,칸부쿠로,쿠루미모치 (くるみ餅) · 고오리 쿠루미모치,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-041,치토세 본점 (니쿠스이),니쿠스이 (肉吸い) · 코다마 (小玉),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-042,후쿠타로 본점,네기야키 (ねぎ焼き) · 부타타마 (豚玉),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-043,멘야 조로쿠 난바점,중화소바 (中華そば),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
+osaka-037,덴푸라 안도,덴푸라 오마카세 (天ぷら),ok,,https://tenpura-ando.com/,"공식 사이트가 「店主おまかせ天ぷらコース」 22,000엔을 적는다."
+osaka-038,살롱 드 테 아르숑 호젠지 본점,몽블랑 (モンブラン) · 계절 파르페 · 딸기 쇼트케이크,ok,,https://www.anjou.co.jp/salon/f1/,부티크 페이지가 인기 1위 「モンブラン」과 「苺のショートケーキ」를 적는다.
+osaka-039,야스케,오마카세 스시 (寿司),ok,,https://omakaseje.com/ja/restaurants/zt231166,"웹 확인. OMAKASE lists both the lunch and dinner menus as ""おまかせコース""."
+osaka-040,칸부쿠로,쿠루미모치 (くるみ餅) · 빙수 (かき氷),ok,,http://www.kanbukuro.co.jp/e-menu.htm,매장 메뉴에 「くるみ餅」과 「氷くるみ餅」이 있다.
+osaka-041,치토세 본점 (니쿠스이),니쿠스이 (肉吸い) · 코다마 (小玉),ok,,https://www.chitose-nikusui.com/chitose/nikusui.html,공식 설명이 명물 「肉吸い」와 「小玉」의 조합을 인기 메뉴로 적는다.
+osaka-042,후쿠타로 본점,네기야키 (ねぎ焼き) · 부타타마 (豚玉),ok,,https://www.2951.jp/menu.html,본점 메뉴가 「豚ねぎ焼き」를 「当店の1番人気」라고 적는다.
+osaka-043,멘야 조로쿠 난바점,중화소바 (中華そば),ok,,https://magazine.vacan.com/archives/2157,안내가 간판을 히가시다계 「中華そば」라고 적는다.
 osaka-044,와나카 센니치마에 본점,타코야키 (たこ焼き),ok,,https://tabelog.com/osaka/A2701/A270202/27002320/dtlmenu/,"웹 확인. The Tabelog menu calls takoyaki ""一番人気"" and lists ""定番 わなか特製ソース"" among the seasonings."
-osaka-045,홋쿄쿠세이 신사이바시 본점,치킨 오므라이스 (オムライス),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-046,메이지켄,오므라이스 (オムライス) · 쿠시카츠 세트 (串カツ),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-047,우사미테이 마츠바야,키츠네우동 (きつねうどん) · 오지야우동 (おじやうどん),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-048,진세이,오마카세 스시,ok,,https://omakase.in/r/dc504663,"웹 확인. OMAKASE lists a single sushi menu titled ""おまかせコース""."
+osaka-045,홋쿄쿠세이 신사이바시 본점,치킨 오므라이스,ok,,https://www.timeout.jp/osaka/ja/%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3/hokkyokusei,타임아웃이 최고 인기를 「チキンオムライス」라고 적는다.
+osaka-046,메이지켄,오므라이스 (オムライス) · 쿠시카츠 세트,ok,,https://meijiken1925.tkc.best-hp.jp/,"공식 사이트가 명물을 「オムライス」로 적고, 쿠시카츠 세트도 정번으로 소개된다."
+osaka-047,우사미테이 마츠바야,키츠네우동 (きつねうどん) · 오지야우동 (おじやうどん),ok,,https://semba-lunch.com/blog/1330/,기사가 「きつねうどん」과 쌍벽을 이루는 메뉴를 「おじやうどん」이라고 적는다.
+osaka-048,진세이,오마카세 스시 (寿司),ok,,https://omakase.in/r/dc504663,"웹 확인. OMAKASE lists a single sushi menu titled ""おまかせコース""."
 osaka-049,키타무라,간사이식 소고기 스키야키,ok,,https://www.shimizu.or.jp/kitamura/Ryori.html,"웹 확인. The official menu describes the sukiyaki as ""割下を使わない昔からの関西式の味"" made with ""和牛のロース""."
 osaka-050,타이안,가이세키 코스 (懐石),ok,,https://osaka-taian.com/menu,"웹 확인. The official menu offers one seasonal meal, quoting ""おまかせコース""."
-osaka-051,돈카츠 고시로,코스형 돈카츠 (とんかつ),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-052,쿠시카츠 다루마 신세카이 총본점,원조 쿠시카츠 (串カツ),fix,원조 쿠시카츠 (元祖串かつ),https://r.gnavi.co.jp/k471500/menu1/,"수정 제안. Gurunavi lists ""元祖串かつ"" as the bestseller, quoting ""まずはこれから！！ 串かつの定番"", so the parenthesis ""串カツ"" drops 元祖."
-osaka-053,그릴 본,히레카츠 샌드 (ヘレカツサンド) · 비프카츠 (ビーフカツ),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-054,무뎃포 오사카점,초농후 돈코츠 라멘 (豚骨ラーメン),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-055,야에카츠,쿠시카츠 (串カツ) · 도테야키 (どて焼),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-056,만마사,블록 미노산도 (ミノサンド) · 시오 하라미 (ハラミ) · 시오 바라,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
+osaka-051,돈카츠 고시로,부위 · 코스형 돈카츠,ok,,https://www.tablecheck.com/ja/shops/tonkatsu-koushirou/reserve,예약 페이지가 부위와 품종을 바꿔 내는 「とんかつコース」를 적는다.
+osaka-052,쿠시카츠 다루마 신세카이 총본점,원조 쿠시카츠 (元祖串かつ),ok,,https://r.gnavi.co.jp/k471500/menu1/,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. Gurunavi lists ""元祖串かつ"" as the bestseller, quoting ""まずはこれから！！ 串かつの定番"", so the parenthesis ""串カツ"" drops 元祖."
+osaka-053,그릴 본,히레카츠 샌드 (ヘレカツサンド) · 비프카츠 (ビーフカツ),ok,,https://hoc.8984.jp/enjoy/meiten/detail/index_07.html,한큐 소개가 명물을 「ヘレカツサンド」라고 적는다.
+osaka-054,무뎃포 오사카점,초농후 돈코츠 라멘,ok,,https://magazine.vacan.com/archives/343,안내가 「超濃厚豚骨ラーメンが名物」이라고 적는다.
+osaka-055,야에카츠,쿠시카츠 (串カツ) · 도테야키 (どて焼),ok,,https://www.walkerplus.com/article/188892/,워커가 인기 규카츠와 명물 「どて焼き」를 함께 소개한다.
+osaka-056,만마사,블록 미노산도 (ミノサンド) · 시오 하라미 · 시오 바라,ok,,https://tabelog.com/osaka/A2701/A270205/27000561/,가게 소개가 블록 「ミノサンド」와 「塩ハラミ」「塩バラ」를 적는다.
 osaka-057,소라 쓰루하시 총본점,야키니쿠·호르몬 (焼肉・ホルモン),fix,하라미,https://www.walkerplus.com/article/188899/,"수정 제안. Walkerplus names a specific cut at the Tsuruhashi shop, quoting that the harami ""が一番人気"". 제안 표기는 하라미. '상하라미'는 한국어로 어색하다."
-osaka-058,오모니 본점,오코노미야키 (お好み焼き),fix,오모니야키,https://www.syokuraku-web.com/column/111019/2/,"수정 제안. 食楽web names a house okonomiyaki, quoting the ""名物「オモニ焼」""."
-osaka-059,멘야 사이사이 쇼와초 본점,가라미소 라멘 (味噌ラーメン),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-060,우나기 니시하라,간토풍 폭신한 우나동 · 우마키·키모스이,ok,,https://dishnote.com/ja/restaurants/5642,"웹 확인. Dishnote describes the shop as serving ""蒸してから焼き上げる関東風のうな丼"" and lists うまき and きも吸 on the same menu."
+osaka-058,오모니 본점,오모니야키 (オモニ焼),ok,,https://www.syokuraku-web.com/column/111019/2/,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. 食楽web names a house okonomiyaki, quoting the ""名物「オモニ焼」""."
+osaka-059,멘야 사이사이 쇼와초 본점,가라미소 라멘,ok,,https://www.menya-saisai.co.jp/menu,공식 메뉴에 「辛味噌らーめん」이 있다.
+osaka-060,우나기 니시하라,장어덮밥 · 우마키·키모스이,ok,,https://dishnote.com/ja/restaurants/5642,"웹 확인. Dishnote describes the shop as serving ""蒸してから焼き上げる関東風のうな丼"" and lists うまき and きも吸 on the same menu."
 osaka-061,우메다 믹스주스 본점,오사카 명물 믹스주스,ok,,https://ai-sakai.com/brands/juice/,"웹 확인. The company site lists ""ミックスジュース"" as the standard menu at 大阪市北区梅田3丁目大阪駅前地下街6号, the same address as the database."
-osaka-062,키지 우메다 스카이빌딩점,모던야키·부타타마 (モダン焼き・豚玉),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-063,마츠바 총본점,쿠시카츠 (串カツ),fix,소고기·와카도리 쿠시카츠,https://meisei-matsuba.com/menu/food/,"수정 제안. The official menu ranks specific skewers, marking ""人気No.1 牛肉"" and ""人気No.2 若鶏""."
-osaka-064,하나다코,네기마요 · 생문어 사용,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-065,타쿠야,쿠로 톤카츠 (とんかつ) · 히레카츠·로스카츠 (ヒレカツ・ロースカツ),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-066,큐야무테이 가라호리점,스파이스 카레 2종 아이가케,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-067,스시 하라쇼,오마카세 스시,ok,,https://sushi-harasho.jp/,"웹 확인. The official site lists the meal as ""おまかせコース"" at 22,000 yen, with appetizers and nigiri."
-osaka-068,카도야 식당 총본점,츠케소바·중화소바 (つけそば),ok,,https://www.timeout.jp/osaka/ja/%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3/kadoya-shokudo-main-branch,"웹 확인. Time Out says ""「中華そば」と肩を並べて人気なのが、麺がつやつやと輝く「つけそば」,"" matching both names in the label."
-osaka-069,하지메,요네다 하지메 셰프의 이노베이티브 프렌치 오마카세 코스,fix,치큐 (地球),https://www.elle.com/jp/gourmet/gourmet-restaurants/a54243/gre-hajime/,"수정 제안. ELLE calls ""今や看板メニューとなった「chikyu 地球」"" the plate HAJIME is known for, not a sentence about the chef's French course."
-osaka-070,잇포 본점,오마카세 덴푸라 코스,fix,홍화유 덴푸라,https://www.ippoh.com/,"수정 제안. The official site describes the tempura as fried with ""紅花油だけを使い"", and published menus use named courses such as 梅 and よこ掘 rather than an omakase."
-osaka-071,네기야키 야마모토 본점,스지네기야키 (すじねぎ焼き),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-072,키야스 총본포 본점,주문 후 굽는 사각 미타라시 당고 · 사카만주,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-073,엔도스시 (중앙시장 엔도),츠카미즈시 (つかみ寿司),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-074,하루코마 본점,큼직한 네타의 서민 니기리 스시,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-075,만료 미나미모리마치점,환상의 갈비 (幻のカルビ) · 숯불 우설·레버,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-076,치구사,치구사야키 (千草焼き),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-077,미야비테이,철판구이 코스,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
+osaka-062,키지 우메다 스카이빌딩점,모던야키 (モダン焼き),ok,,https://machihometai.jp/store/kiji-skybuilding/,소개가 명물로 「もだん焼」을 들고 면과 달걀 육수 스타일을 설명한다.
+osaka-063,마츠바 총본점,소고기 · 와카도리 쿠시카츠,ok,,https://meisei-matsuba.com/menu/food/,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. The official menu ranks specific skewers, marking ""人気No.1 牛肉"" and ""人気No.2 若鶏""."
+osaka-064,하나다코,네기마요 · 생문어 사용,fix,네기마요 (ネギマヨ),https://www.timeout.jp/osaka/ja/%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3/hana-dako,"타임아웃이 명물을 「ネギマヨ」라고 적고, 생문어는 조리 설명이다."
+osaka-065,타쿠야,쿠로 톤카츠 · 히레카츠·로스카츠 (ヒレカツ・ロースカツ),ok,,https://takuya-ohatsu.jp/,공식 사이트가 명물 「黒い豚活」의 선택으로 「ヒレ活」과 「ロース活」을 적는다.
+osaka-066,큐야무테이 가라호리점,스파이스 카레 2종 아이가케,ok,,https://xn--88jtb2b9cgc8sdee4yf22343aopua.net/2023/11/12/kyuyamutei-karaboriten/,방문기가 공석점을 「日替わりカレー」의 「２種あいがけ」로 적는다.
+osaka-067,스시 하라쇼,오마카세 스시 (寿司),ok,,https://sushi-harasho.jp/,"웹 확인. The official site lists the meal as ""おまかせコース"" at 22,000 yen, with appetizers and nigiri."
+osaka-068,카도야 식당 총본점,츠케소바 (つけそば),ok,,https://www.timeout.jp/osaka/ja/%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3/kadoya-shokudo-main-branch,"웹 확인. Time Out says ""「中華そば」と肩を並べて人気なのが、麺がつやつやと輝く「つけそば」,"" matching both names in the label."
+osaka-069,하지메,치큐 (地球),ok,,https://www.elle.com/jp/gourmet/gourmet-restaurants/a54243/gre-hajime/,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. ELLE calls ""今や看板メニューとなった「chikyu 地球」"" the plate HAJIME is known for, not a sentence about the chef's French course."
+osaka-070,잇포 본점,오마카세 덴푸라 코스 (天ぷら),fix,홍화유 덴푸라,https://www.ippoh.com/,"수정 제안. The official site describes the tempura as fried with ""紅花油だけを使い"", and published menus use named courses such as 梅 and よこ掘 rather than an omakase."
+osaka-071,네기야키 야마모토 본점,스지네기야키 (すじねぎ焼き),ok,,https://www.timeout.jp/tokyo/ja/%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3/negiyakiyamamoto-honten,타임아웃이 네기야키 중 인기를 「すじねぎ」라고 적는다.
+osaka-072,키야스 총본포 본점,사각 미타라시 당고 · 사카만주,fix,미타라시 당고 · 사카만주,http://www.kiyasu.jp/contents/syouhin/01.html,공식 설명이 당고 형태를 사각이 아닌 「円筒状」이라고 적고 술만두도 명물이다.
+osaka-073,엔도스시 (중앙시장 엔도),츠카미즈시 (つかみ寿司),ok,,https://www.endo-sushi.com/12513124911251712540.html,공식 메뉴가 특징을 「つかみ寿司」라고 적는다.
+osaka-074,하루코마 본점,큼직한 네타의 서민 니기리 스시,ok,,https://www.osaka2.jp/archives/34420939.html,"A visit report on 春駒 本店 says the draw is ""ネタが大きくてコスパ抜群"" nigiri."
+osaka-075,만료 미나미모리마치점,'환상의 갈비 (幻のカルビ) · 숯불 우설 (牛タン) · 레버,ok,,https://yakiniku-manryo.orwst.com/minamimorimachi/ja,"The shop page calls the house item ""予約必須の「幻のカルビ」"", and reviews also order 厚切り塩タン and レバ焼き."
+osaka-076,치구사,치구사야키 (千草焼き),ok,,https://kyogochi.com/chigusa/,"A local write-up names ""名物の千草焼き"" as the okonomiyaki with pork loin and poppy seed."
+osaka-077,미야비테이,철판구이 코스,ok,,https://tabelog.com/osaka/A2701/A270103/27000671/,"The shop listing describes ""その日市場から仕入れたお魚、お肉、お野菜を使った鉄板焼のコース""."
 osaka-078,우나지로,우나쥬 (うな重) · 우마키·키모스이,ok,,https://unajiro.jp/menu/,"웹 확인. The official menu lists ""うな重(上)"" as ""うな重（１尾） / う巻き / 小鉢 / 肝吸い / 香物""."
-osaka-079,후쿠류엔,초매운 사천 마파두부 정식 · 탄탄멘,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-080,덴푸라 오사카야 소테츠,오사카 덴푸라 오마카세 코스,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-081,모에요 멘스케,키슈 오리 소바·금색 조개 소바 (紀州鴨そば・金色貝そば),ok,,https://www.walkerplus.com/trend/matome/article/126737/,"웹 확인. Walker Plus calls the shop's 名物 ""金色貝そば"" and also features the popular ""紀州鴨そば""."
-osaka-082,아야무야,단바 지도리·하카타 지도리 숯불 야키토리 오마카세,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
+osaka-079,후쿠류엔,초매운 사천 마파두부 정식 · 탄탄멘,ok,,https://weekly-osakanichi2.net/archives/22534,"A newspaper piece recommends ""超級麻婆豆腐定食"" and notes the shop's distinctive noodle menu, including 担々麺."
+osaka-080,덴푸라 오사카야 소테츠,오사카 덴푸라 오마카세 코스,ok,,https://tabelog.com/osaka/A2701/A270108/27093282/,"The listing offers ""料理長お任せ 大坂天婦羅コース"" as the chef's tempura course."
+osaka-081,모에요 멘스케,키슈 오리 소바 (紀州鴨そば) · 금색 조개 소바 (金色貝そば),ok,,https://www.walkerplus.com/trend/matome/article/126737/,"웹 확인. Walker Plus calls the shop's 名物 ""金色貝そば"" and also features the popular ""紀州鴨そば""."
+osaka-082,아야무야,단바 지도리 · 숯불 야키토리 오마카세 (焼鳥),ok,,https://guide.michelin.com/jp/ja/osaka-region/osaka/restaurant/ayamuya,"Michelin says the shop grills ""二種の地鶏"" over binchotan and that ""おまかせは鶏を堪能してほしい""."
 osaka-083,데이리바시 킨츠바야,킨츠바 · 젠자이 (ぜんざい),ok,,https://www.keihan.co.jp/navi/famous/famous161.html,"웹 확인. Keihan's guide calls ""きんつば"" the 名物 and says the winter ""ぜんざい"" (600 yen) is a popular in-store dish."
-osaka-084,돈소쿠 비짱,겉은 바삭 · 속은 젤라틴처럼 쫀득한 구운 돼지족발,fix,구운 돼지족발 (豚足),https://tabelog.com/osaka/A2701/A270201/27013496/,signature 기준. 라벨이 식감 문장이다. 음식 이름은 구운 돼지족발이고 일본어 豚足이 signature에 있다. 이 타베로그 페이지는 이번에 다시 열지 않았다.
-osaka-085,히마와리,철판요리와 오코노미야키·야키소바 (お好み焼き・そば),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-086,논키야,오뎅 (おでん) · 미소에 조린 도테야키 꼬치,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-087,텐구,쿠시카츠·도테야키 (串カツ・どて焼),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-088,아지쿠라야,오사카야키 믹스·철판 야키소바 (大阪焼ミックス) · 문어·가리비·대창 토핑 오코노미야키,fix,오사카야키 믹스 (大阪焼ミックス),https://tabelog.com/osaka/A2701/A270205/27103780/,팝업 폭(최대 320px)에 비해 세 요리 나열이다. 첫 항목과 signature의 한자만 남겼다. 페이지는 다시 열지 않았다.
-osaka-089,와후 모츠료리 아라타,와후 모츠니코미·테일 수프 등 희귀 소 내장 요리,fix,와후 모츠니코미 (和風もつ煮込み),https://tabelog.com/osaka/A2701/A270301/27012977/,"수정 제안. Tabelog calls ""名物の和風もつ煮込み"" the dish, while the label trails off into a generic line about rare offal."
-osaka-090,모쟈카레 신오사카 본점,네기규 카레·빅 햄버그 카레,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-091,롯카쿠테이 (구로몬 본점),제철 재료 20꼬치 오마카세 쿠시아게 코스 · 와인,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-092,사카나테츠,깊은 육수의 오뎅·도테야키와 제철 생선 안주,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-093,슈하리 구로몬점,가게 석맷돌로 직접 제분한 수타 소바,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-094,이부키 커피 구로몬시장점,진한 '스트롱 스타일' 블렌드 커피,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-095,나니와 멘지로,조개 육수 라멘·츠케멘 (ラーメン・つけ麺),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-097,혼케 오타코 도톤보리점,오타코,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-098,아카렌가 스테이크 하우스,100년 된 붉은 벽돌 창고에서 굽는 장작불 스테이크 코스,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-099,치코 멘코보,진한 가쓰오 육수와 쫄깃한 굵은 면의 우동·튀김,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-100,스시 히데조,생선 도매업 출신 점주의 신선한 니기리·사시미 모둠,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-101,니지노호토케,향신료가 강렬한 스파이스 키마 카레,fix,다시 키마 (出汁キーマ),https://www.timeout.jp/osaka/ja/restaurant/spicecurry-osaka,"수정 제안. Time Out names ""名物の「出汁キーマ」"" and says the Sri Lankan base is ""魚介だしでマイルドに調和,"" which is a dashi keema rather than a generically fiery spice curry."
-osaka-102,센나리야 커피,원조 믹스주스 (ミックスジュース),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-103,신세카이 칸칸,갓 구운 타코야키 8개,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-104,아베노 타코야키 야마짱 본점,타코야키 (たこ焼き),fix,육수 타코야키,https://f-weeklyweb.com/takoyaki20260731/,signature는 육수 반죽이라 소스 없이도 먹는 타코야키인데 라벨은 종류명이다. 한 기사(https://f-weeklyweb.com/takoyaki20260731/)가 소스 없는 것을 店名物「ベスト」라고 불렀으나 그 페이지는 다시 열지 않아 제안은 signature 표현만 썼다.
-osaka-105,고조야,연간 300종 이상의 창작 쿠시카츠,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
+osaka-084,돈소쿠 비짱,구운 돼지족발 (豚足),ok,,https://tabelog.com/osaka/A2701/A270201/27013496/,85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. signature 기준. 라벨이 식감 문장이다. 음식 이름은 구운 돼지족발이고 일본어 豚足이 signature에 있다. 이 타베로그 페이지는 이번에 다시 열지 않았다.
+osaka-085,히마와리,철판요리와 오코노미야키 · 야키소바,ok,,https://www.hotpepper.jp/strJ001230875/food/,The menu lists お好み焼き such as 豚玉 alongside a 焼きそば section and teppan grills.
+osaka-086,논키야,오뎅 (おでん) · 도테야키 꼬치,ok,,https://1000bero.net/restaurant-2377/,"A bar report says the standing bar serves ""おでん"" and ""どて焼き"" from 8 a.m."
+osaka-087,텐구,쿠시카츠·도테야키 (串カツ・どて焼),ok,,https://gcjapan-kyoto.com/shinsekai-tengu/,"A shop write-up calls てんぐ a ""串カツ・どて焼き"" stand and names ""名物どて焼き""."
+osaka-088,아지쿠라야,오사카야키 믹스 (大阪焼ミックス),ok,,https://tabelog.com/osaka/A2701/A270205/27103780/,85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 팝업 폭(최대 320px)에 비해 세 요리 나열이다. 첫 항목과 signature의 한자만 남겼다. 페이지는 다시 열지 않았다.
+osaka-089,와후 모츠료리 아라타,와후 모츠니코미 (和風もつ煮込み),ok,,https://tabelog.com/osaka/A2701/A270301/27012977/,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. Tabelog calls ""名物の和風もつ煮込み"" the dish, while the label trails off into a generic line about rare offal."
+osaka-090,모쟈카레 신오사카 본점,네기규 카레 · 빅 햄버그 카레,ok,,https://lifeoutside.tokyo/%e6%96%b0%e5%a4%a7%e9%98%aa%e9%a7%85%e3%83%93%e3%83%ab-%e3%83%a2%e3%82%b8%e3%83%a3%e3%82%ab%e3%83%ac%e3%83%bc%ef%bc%88moja-curry%ef%bc%89/,"A visit says ""ネギビーフカレー"" is the most popular bowl, and a spice log also records ハンバーグカレー at the same address."
+osaka-091,롯카쿠테이 (구로몬 본점),오마카세 쿠시아게 코스 · 와인,ok,,https://www.rokukakutei.co.jp/home/honten,"The official honten menu is an ""おまかせコース"" of 創作串20本, and the company site pairs the skewers with wine."
+osaka-092,사카나테츠,깊은 육수의 오뎅 · 도테야키와 제철 생선 안주,ok,,https://tabelog.com/osaka/A2701/A270202/27050565/dtlmenu/,"The posted menu marks ""◎名物 どて焼き"" and a ""名物［☆おでん 各種］"" section of seasonal fish-stock items."
+osaka-093,슈하리 구로몬점,소바 (そば),ok,,https://erixeri.hatenablog.com/entry/2025/05/31/225433,"A diner orders 天盛りそば and 鴨つけ汁そば and writes that the shop serves ""手ごね・手打ちのお蕎麦""."
+osaka-094,이부키 커피 구로몬시장점,진한 블렌드 커피,ok,,https://mp-mappin.com/morning-cafe-26/,"A cafe note says the Kuromon cup is ""丸福珈琲店の流れを汲む力強い苦み"" from a very dark roast blend."
+osaka-095,나니와 멘지로,조개 육수 라멘 · 츠케멘 (つけ麺),ok,,https://ee-lunch.jp/15045.html,"The menu list includes ""黄金貝らーめん"" on clam stock and ""黄金貝つけ麺""."
+osaka-097,혼케 오타코 도톤보리점,오타코,ok,,http://www.dotonbori.or.jp/ja/shops/85,"The Dotonbori shop association says the takoyaki is known for ""中に大きく切られた新鮮でとてもおいしいタコ""."
+osaka-098,아카렌가 스테이크 하우스,장작불 스테이크 코스,ok,,https://www.akarengasteak.jp/menu.html,"The dinner courses center on ""4種の薪の熾火焼きステーキ""."
+osaka-099,치코 멘코보,차가운 메뉴 호평 · 튀김,fix,닭튀김 붓카케 우동,https://tabelog.com/osaka/A2701/A270402/27081824/dtlmenu/,"The menu calls ""築港麺工房名物の鶏天"" the specialty on both 鶏天うどん and 鶏天ぶっかけうどん, so ""차가운 메뉴 호평"" is review wording."
+osaka-100,스시 히데조,사시미 모둠,ok,,https://ameblo.jp/acchi814/entry-12884296091.html,"A diner's order starts with ""お造り盛りあわせ5種"" of tuna, seared cutlassfish, yellowtail, flounder, and surf clam."
+osaka-101,니지노호토케,다시 키마 (出汁キーマ),ok,,https://www.timeout.jp/osaka/ja/restaurant/spicecurry-osaka,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. Time Out names ""名物の「出汁キーマ」"" and says the Sri Lankan base is ""魚介だしでマイルドに調和,"" which is a dashi keema rather than a generically fiery spice curry."
+osaka-102,센나리야 커피,원조 믹스주스 (ミックスジュース),ok,,https://www.sennariya-coffee.jp/,"The official site calls the shop ""ミックスジュース発祥の店"" and keeps mixed juice as a headline drink."
+osaka-103,신세카이 칸칸,타코야키 8개,ok,,https://media.kepco.co.jp/town-and-life/17808594,"A street-food guide says the only item is ""たこやき 8個 500円""."
+osaka-104,아베노 타코야키 야마짱 본점,육수 타코야키,ok,,https://f-weeklyweb.com/takoyaki20260731/,85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. signature는 육수 반죽이라 소스 없이도 먹는 타코야키인데 라벨은 종류명이다. 한 기사(https://f-weeklyweb.com/takoyaki20260731/)가 소스 없는 것을 店名物「ベスト」라고 불렀으나 그 페이지는 다시 열지 않아 제안은 signature 표현만 썼다.
+osaka-105,고조야,쿠시카츠 (串カツ),ok,,https://94katu5jyoya.com/foods/,"The official food page sells an ""おまかせストップコース"" of ""創作串かつ"" and claims more than 300 kinds a year."
 osaka-106,라멘 츠지,라멘 (ラーメン),fix,닭백탕 라멘,https://tabelog.com/osaka/A2701/A270104/27092793/,"수정 제안. A Tabelog review titles the shop ""谷四の美味しい鶏白湯ラーメン"" and orders ""鶏白湯の塩""."
-osaka-107,시루히사 소네자키 본점,스톱,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-108,야키니쿠 호르몬 우치다,호르몬 (幻の生ハラミ),fix,환상의 생하라미 (幻の生ハラミ),https://yakiniku-horumon-uchida.owst.jp/,"수정 제안. The official site calls ""幻の生ハラミ"" a ""看板メニュー"", which the Korean label ""호르몬"" does not name."
-osaka-109,오사카 멘테츠,쇼유 라멘 (醤油ラーメン),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-110,우메다 카마타케 우동,치쿠타마텐 붓카케·카마타마 우동 (ちく玉天ぶっかけ),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-111,나카미세,토로 텟카마키 등 동네 스시집 니기리와 안주 (トロ鉄火),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-112,카페 반호프 한큐산반가이점,자가배전 스페셜티 커피 · 독일·비엔나풍 페이스트리,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-113,요시노즈시,하코즈시 (箱寿司),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-114,호테이,천연 자주복 두툼한 테사·테치리 · 유비키 · 구운 시라코,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-115,치소 우오사,아침 고젠 (朝御膳),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-116,긴샤리 엔,긴샤리,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-117,아지헤이,테치리·테사·복어 가라아게 · 시메 조스이,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-118,가니후쿠,게 코스·복어 코스 · 히레자케 · 게·복어 회,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-119,스미비 이와타,흑왕 (黒王) · 흑왕 오야코동,fix,흑왕 야키토리 코스 (黒王),https://sumibii-iwata.jp/,"수정 제안. The shop site says ""当店はコースのみのお店"" and sells a ""黒王堪能フルコース,"" with the oyakodon only as an extra at the end."
-osaka-120,기타신치 후카,교자 오마카세 코스,ok,,https://tabelog.com/osaka/A2701/A270101/27135796/,"웹 확인. Tabelog lists the dinner as ""餃子おまかせコース"" at 17,000 yen."
-osaka-121,누마타,사흘 숙성 보리멸 · 덴차·텐동·텐바라로 마무리,fix,제철 덴푸라 코스,https://gochisosan.com/interview/numata/,"수정 제안. An interview says ぬま田 serves ""おまかせコースのみで20品ほどのコース,"" so one aged whiting and the rice finish are not the dish name."
-osaka-122,료리야 이나야,제철 생선 요리에 비프카츠·크로켓 (ビーフカツ・コロッケ) · 부리다이콘 밥 같은 한 접시를 엮은 오마카세,fix,소시구레니동 (牛しぐれ煮),https://gourmet999.com/archives/2405inaya.html,"수정 제안. A course report titles the meal around ""名物・牛時雨煮TKG,"" while the current label is a 58-character sentence built on beef cutlet and croquette."
-osaka-123,야키토리 이치마츠,닭 가이세키 (懐石),ok,,https://tabelog.com/osaka/A2701/A270101/27013209/,"웹 확인. Tabelog says the course is ""四季折々の食材と共に繰り広げられる”鶏懐石”"" made with hinai-jidori."
-osaka-124,오노,아와지섬 쿠누기자 소고기와 아와지 해산물·복어를 쓴…,fix,아와지 오마카세,https://guide.michelin.com/jp/ja/osaka-region/osaka/restaurant/ono,"수정 제안. Michelin says each ""おまかせ"" dish uses ""淡路島の素材"", and the current label is a sentence cut off with an ellipsis."
-osaka-125,토모노,상어 지느러미 춘권,fix,베이징덕 (北京ダック),https://gourmet999.com/archives/2501-tomono.html,"수정 제안. A 2025 dinner report calls the apple and foie-gras duck ""特にスペシャリテの北京ダック,"" and the pages retrieved do not name a shark-fin spring roll."
-osaka-126,런던 티룸 도지마 본점,로열 밀크티 · 로열 밀크티 소프트아이스크림 · 스콘·치즈 토스트,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-127,소바도코로 토키,주와리·니하치 소바 (十割) · 소바가키 (そば) · 롤 스시 (寿司),fix,주와리 소바 (十割),https://tabelog.com/osaka/A2701/A270101/27000217/,"세 가지라 길고, 소바가키의 일본어가 そば뿐이라 そばがき가 아니다. 十割은 라벨에 있던 한자를 남겼다. 페이지는 다시 열지 않았다."
-osaka-128,쇼쿠도 아카리,모둠 회 · 양고기 멘치카츠 (メンチカツ) · 전복 산초 오일 조림,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-129,스시 무라카미 지로,생선 요리와 니기리로 이어지는 오마카세,ok,,https://kansai-gourmet.com/restaurant/sushi-murakami-jiro,"웹 확인. 라벨은 '생선 요리 다음 니기리'라는 코스 구성이라 길지 않고, 간사이 구르메가 인용한 미쉐린 문구도 에도마에 니기리 오마카세다. 한 접시로 바꿀 근거는 없다."
-osaka-130,젠도,사천 마파두부,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-131,코사이 후쿠미미,쓰촨요리,fix,침샘닭 (口水鶏),https://tabelog.com/osaka/A2701/A270102/27084462/,"signature 기준. 라벨은 '쓰촨요리'뿐이고, signature에 적힌 침샘 자극 닭(口水鶏)이 빠졌다. 마파두부·흑초 탕수육도 같이 적혀 있다. 페이지는 다시 열지 않았다."
-osaka-132,쿠신 가란도,가와치 오리 구이 · 차슈 멜론빵 · 이세에비 칠리소스,fix,마파두부 (麻婆豆腐),https://tabelog.com/osaka/A2701/A270101/27131042/,"수정 제안. The shop text on Tabelog lists melon-pan chashu and lobster chili, then ""名物の麻婆豆腐,"" which the label leaves out."
-osaka-133,탄포포 기타신치 본점,이탈리아 와인,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-134,텐푸라 히라이시,명물 상어 지느러미 튀김,ok,,https://kadh700.gorp.jp/,"웹 확인. The shop site says ""只今、フカヒレの天婦羅がお薦めです,"" which is the shark-fin tempura in the label."
-osaka-135,스이교 무라바야시,회 모둠 · 물과 간장만으로 조린 생선조림 · 도야마산 고시히카리 돌솥밥,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-136,아카토시로,붉은 식초 샤리로 쥐는 오마카세 스시,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-137,쿠시아게 제로이치제로,창작 쿠시아게 코스,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-138,겟센,재스민차 훈제 줄무늬 농어 · 샤오싱주에 절인 포아그라 · 흑초 탕수육,fix,흑초 탕수육 (黒酢の酢豚),https://www.geode.co.jp/column/kadokami/2020/12/23/%e3%80%8c%e6%9c%88%e6%b3%89%e3%80%8d%e3%80%80%e5%a4%a7%e9%98%aa%e3%83%bb%e8%a5%bf%e5%a4%a9%e6%ba%80%e3%83%bb%e4%b8%ad%e5%9b%bd%e6%96%99%e7%90%86-6/,"수정 제안. Kadokami calls ""定番にして名物献立の黒酢の酢豚"" the standing specialty, and the three-dish label runs past 36 characters."
-osaka-139,누마타 소,제철 재료 덴푸라 코스와 와인 중심 약 50종 주류,fix,제철 덴푸라 코스,https://magazine.tabelog.com/articles/357530,"수정 제안. Tabelog Magazine says the menu ""は「おまかせコース」19,800円のみ,"" a seasonal tempura course, while the label pairs that course with a wine list."
+osaka-107,시루히사 소네자키 본점,오마카세 쿠시카츠 (串カツ),ok,,https://tabelog.com/osaka/A2701/A270101/27000479/,"The listing says the house style is the ""おまかせコース"" of seasonal 串カツ, stopped when you are full."
+osaka-108,야키니쿠 호르몬 우치다,환상의 생하라미 (幻の生ハラミ),ok,,https://yakiniku-horumon-uchida.owst.jp/,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. The official site calls ""幻の生ハラミ"" a ""看板メニュー"", which the Korean label ""호르몬"" does not name."
+osaka-109,오사카 멘테츠,쇼유 라멘 (醤油ラーメン),ok,,https://mentetsu.co.jp/osaka-mentetsu/,"The official menu opens with ""醤油 1000円"" beside 肉醤油 and wonton bowls."
+osaka-110,우메다 카마타케 우동,치쿠타마텐 붓카케 (ちく玉天ぶっかけ) · 카마타마 우동,ok,,https://kamatake.com/menus/,"The official menu calls ""ちく玉天ぶっかけ"" the bowl ""全てはこの1杯から始まりました"", and reviews also name 釜たまうどん."
+osaka-111,나카미세,토로 텟카마키 (トロ鉄火),ok,,https://osaka-gourmet01.com/2022/02/28/28014,"A shop report says ""一番人気のネタは「トロ鉄火」"", a whole fatty-tuna tekka roll."
+osaka-112,카페 반호프 한큐산반가이점,자가배전 스페셜티 커피 · 독일 · 비엔나풍 페이스트리,ok,,https://tabelog.com/osaka/A2701/A270101/27011966/dtlrvwlst/B510084536/,"The shop blurb offers ""最高品質スペシャリティコーヒー"" and ""ドイツ・ウィーン菓子""."
+osaka-113,요시노즈시,하코즈시 (箱寿司),ok,,https://www.yoshino-sushi.co.jp/SHOP/H-4.html,"The shop's own product page sells ""箱寿司4枚折詰"" and calls it ""二寸六分の懐石""."
+osaka-114,호테이,토라후구 · 테치리 · 유비키,ok,,http://www.baycom.zaq.ne.jp/hotei/hoteiMenu.html,"The menu page is headed ""天然とらふぐ"" and prices both ""てっちり"" and ""ゆびき""."
+osaka-115,치소 우오사,아침 고젠 (朝御膳),ok,,https://magazine.tabelog.com/articles/494913,"A magazine profile of the 2026 breakfast shop presents ""朝定食"" of donabe rice, grilled fish, and small plates."
+osaka-116,긴샤리 엔,긴샤리 · 미소국에 생선조림 · 계란말이,ok,,https://news.yahoo.co.jp/expert/articles/d35ca7dffa7bfd8d8db8ef753dcb5e771c133646,"A breakfast note praises ""極上の銀シャリ"" plus ""甘めの出汁巻き玉子"" and 煮魚 chosen from the counter."
+osaka-117,아지헤이,복어 전골 · 시메 조스이,ok,,https://tabelog.com/matome/28033/,"A city guide says あじ平 is the place for ""てっちり鍋"" and the ""雑炊"" made from that soup."
+osaka-118,가니후쿠,게 코스·복어 코스 · 히레자케 · 게·복어 회,ok,,https://kanifuku.owst.jp/courses/17586015,"The official course page sells ""名物！かに福フルコース"" with てっちり, てっさ, and steamed crab, and banquet pages add ひれ酒."
+osaka-119,스미비 이와타,흑왕 야키토리 코스 (黒王),ok,,https://sumibii-iwata.jp/,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. The shop site says ""当店はコースのみのお店"" and sells a ""黒王堪能フルコース,"" with the oyakodon only as an extra at the end."
+osaka-120,기타신치 후카,교자 오마카세 코스 (餃子),ok,,https://tabelog.com/osaka/A2701/A270101/27135796/,"웹 확인. Tabelog lists the dinner as ""餃子おまかせコース"" at 17,000 yen."
+osaka-121,누마타,제철 덴푸라 코스 (天ぷら),ok,,https://gochisosan.com/interview/numata/,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. An interview says ぬま田 serves ""おまかせコースのみで20品ほどのコース,"" so one aged whiting and the rice finish are not the dish name."
+osaka-122,료리야 이나야,제철 생선 요리에 비프카츠 · 크로켓 (コロッケ) · 여름엔 은어 숯불구이,fix,소시구레니동 (牛しぐれ煮),https://gourmet999.com/archives/2405inaya.html,"수정 제안. A course report titles the meal around ""名物・牛時雨煮TKG,"" while the current label is a 58-character sentence built on beef cutlet and croquette."
+osaka-123,야키토리 이치마츠,닭 가이세키,ok,,https://tabelog.com/osaka/A2701/A270101/27013209/,"웹 확인. Tabelog says the course is ""四季折々の食材と共に繰り広げられる”鶏懐石”"" made with hinai-jidori."
+osaka-124,오노,아와지 오마카세,ok,,https://guide.michelin.com/jp/ja/osaka-region/osaka/restaurant/ono,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. Michelin says each ""おまかせ"" dish uses ""淡路島の素材"", and the current label is a sentence cut off with an ellipsis."
+osaka-125,토모노,베이징덕 · 상어 지느러미 춘권,ok,,https://gourmet999.com/archives/2501-tomono.html,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. A 2025 dinner report calls the apple and foie-gras duck ""特にスペシャリテの北京ダック,"" and the pages retrieved do not name a shark-fin spring roll."
+osaka-126,런던 티룸 도지마 본점,로열 밀크티 · 로열 밀크티 소프트아이스크림,ok,,https://london-tearoom.co.jp/drink-menu/,"The Dojima drink menu calls ""ロイヤルミルクティー"" the ""人気No.1"" cup, and a Keihan note also lists the honten soft cream."
+osaka-127,소바도코로 토키,주와리 소바 (十割),ok,,https://tabelog.com/osaka/A2701/A270101/27000217/,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 세 가지라 길고, 소바가키의 일본어가 そば뿐이라 そばがき가 아니다. 十割은 라벨에 있던 한자를 남겼다. 페이지는 다시 열지 않았다."
+osaka-128,쇼쿠도 아카리,모둠 회 · 양고기 멘치카츠 · 전복 산초 오일 조림,ok,,https://watobi.jp/speed/5593.html,"A chef profile lists ""ラム肉のメェンチカツ"" among the a la carte, and guest notes also order お造り盛り合わせ."
+osaka-129,스시 무라카미 지로,오마카세,ok,,https://kansai-gourmet.com/restaurant/sushi-murakami-jiro,"웹 확인. 라벨은 '생선 요리 다음 니기리'라는 코스 구성이라 길지 않고, 간사이 구르메가 인용한 미쉐린 문구도 에도마에 니기리 오마카세다. 한 접시로 바꿀 근거는 없다."
+osaka-130,젠도,사천 마파두부 · 탄탄멘,ok,,https://lunlunlunch-sweets.blog.jp/archives/14708191.html,"A diner writes that ""この麻婆と、担々麺がずっと食べたかった"" and orders 麻婆W and 担々麺."
+osaka-131,코사이 후쿠미미,침샘닭 (口水鶏),ok,,https://tabelog.com/osaka/A2701/A270102/27084462/,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. signature 기준. 라벨은 '쓰촨요리'뿐이고, signature에 적힌 침샘 자극 닭(口水鶏)이 빠졌다. 마파두부·흑초 탕수육도 같이 적혀 있다. 페이지는 다시 열지 않았다."
+osaka-132,쿠신 가란도,마파두부 (麻婆豆腐),ok,,https://tabelog.com/osaka/A2701/A270101/27131042/,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. The shop text on Tabelog lists melon-pan chashu and lobster chili, then ""名物の麻婆豆腐,"" which the label leaves out."
+osaka-133,탄포포 기타신치 본점,제철 생선 · 고기 철판구이 코스 · 야키소바,ok,,https://www.tanpopo-kitashinchi.com/food,"The official food page is headed ""鉄板焼 銅板焼"" and lists 特製細めん焼きそば with steaks and chicken."
+osaka-134,텐푸라 히라이시,명물 상어 지느러미 튀김 · 송이,ok,,https://kadh700.gorp.jp/,"웹 확인. The shop site says ""只今、フカヒレの天婦羅がお薦めです,"" which is the shark-fin tempura in the label."
+osaka-135,스이교 무라바야시,회 모둠 · 생선조림 · 도야마산 고시히카리 돌솥밥,ok,,http://www.asahi.com/food/column/manpuku/OSK201201250058.html,"An Asahi column says the opening plate is 造り, the simmered fish uses ""水としょうゆだけ"", and the rice is ""富山県産こしひかり"" in a Shigaraki pot."
+osaka-136,아카토시로,오마카세,fix,오마카세 스시,https://sushi-akatoshiro.com/menu,공식 메뉴는 니기리 12관이 들어 있는 오마카세 코스다. 라벨의 '오마카세'만으로는 스시인지 안 보인다.
+osaka-137,쿠시아게 제로이치제로,꼬치튀김,ok,,https://kushiage010.com/menu,"The official menu is courses of ""創作串揚げ"", ten or twelve skewers plus a closing dish."
+osaka-138,겟센,흑초 탕수육 (黒酢の酢豚),ok,,https://www.geode.co.jp/column/kadokami/2020/12/23/%e3%80%8c%e6%9c%88%e6%b3%89%e3%80%8d%e3%80%80%e5%a4%a7%e9%98%aa%e3%83%bb%e8%a5%bf%e5%a4%a9%e6%ba%80%e3%83%bb%e4%b8%ad%e5%9b%bd%e6%96%99%e7%90%86-6/,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. Kadokami calls ""定番にして名物献立の黒酢の酢豚"" the standing specialty, and the three-dish label runs past 36 characters."
+osaka-139,누마타 소,제철 덴푸라 코스,ok,,https://magazine.tabelog.com/articles/357530,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. Tabelog Magazine says the menu ""は「おまかせコース」19,800円のみ,"" a seasonal tempura course, while the label pairs that course with a wine list."
 osaka-140,오브,AUBE 극 코스 (極),ok,,https://tabelog.com/osaka/A2701/A270103/27106973/,"웹 확인. Tabelog lists ""AUBE極コース 10品"" and calls it an omakase of about ten dishes."
-osaka-141,오이마츠 미야모토,아이즈 토종닭 꼬치 오마카세,ok,,https://tabelog.com/osaka/A2701/A270102/27106123/,"웹 확인. Tabelog says the shop grills ""長期飼育のプレミアム会津地鶏"" and sells an ""おまかせコース."""
-osaka-142,토리쇼 이시이,한정 유통 브랜드 닭 고사카도리를 중심으로 한 닭… (高坂鶏),fix,타카사카도리 오마카세 (高坂鶏),https://tabelog.com/osaka/A2701/A270103/27117938/,수정 제안. 食べログは「ブランド地鶏・高坂鶏を中心に」した「おまかせコースのみ」と紹介している。
-osaka-143,후시미초 카코이야마,마무리는 센바지루 (船場汁),ok,,https://www.fujingaho.jp/gourmet/japanese-cuisine/g44645865/osaka-fushimimachi-kakoiyama-230810/,웹 확인. 후진가호는 코스 마무리를 코스에서 나온 생선 머리로 끓인 「船場汁」이라고 했다. 라벨의 센바지루가 그 요리다.
-osaka-144,나니와 오키나,주와리 소바 (十割そば) · 자루소바 (ざるそば) · 가모지루 소바 (鴨汁),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-145,도노스티아,바스크식 핀초스 · 하몬,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-146,라 본 타슈,붉은 피망 무스 · 소 볼살 레드와인 조림,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-147,라멘 쿠온,오미 흑계와 이리코 육수의 특선 시오소바 (近江黒鶏) · 유자 고추 차즈케 세트,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-148,비훈 아즈마 오사카점,간판 메뉴 중화 치마키 · 비훈 · 찐만두,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-149,빵듀스 본점,프렌치 토스트 · 소시지 도그,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-150,샹화,매달 바뀌는 16품 중화 코스,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-151,소바키리 아라본푸,니하치·주와리·아라비키·굵은 면 소바 비교 · 후쿠이 마루오카 재래종 메밀,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-152,스미비 야키토리 모리타,,fix,다키미·츠쿠네,https://www.news-postseven.com/archives/20180825_743323.html/3,"수정 제안. News Post Seven says the skewers people ask for are ""つくね"" and ""抱身（だきみ）"", quoting ""特に人気の高い串""."
-osaka-153,스미비야키토리 이코카 본점,닭회,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-154,시후,신록 (新緑),ok,,https://hitosara.com/0006057210/,웹 확인. ヒトサラは『新緑』を「野菜のみで構成した、北京ダックの精進料理版」と紹介している。
-osaka-155,아오조라 블루 본점,맷돌로 직접 제분한 우동 · 우동스키 코스 (うどんすき),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
+osaka-141,오이마츠 미야모토,기슈 비장탄 구이,fix,아이즈지닭 오마카세,https://tabelog.com/osaka/A2701/A270102/27106123/,타베로그는 장기 사육 아이즈지닭 오마카세라고 한다. 라벨은 굽는 숯(기슈 비장탄)만 남았다.
+osaka-142,토리쇼 이시이,고사카도리 오마카세 (高坂鶏),ok,,https://tabelog.com/osaka/A2701/A270103/27117938/,85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. 食べログは「ブランド地鶏・高坂鶏を中心に」した「おまかせコースのみ」と紹介している。
+osaka-143,후시미초 카코이야마,가이세키 코스 (懐石) · 마무리는 센바지루 (船場汁),ok,,https://www.fujingaho.jp/gourmet/japanese-cuisine/g44645865/osaka-fushimimachi-kakoiyama-230810/,웹 확인. 후진가호는 코스 마무리를 코스에서 나온 생선 머리로 끓인 「船場汁」이라고 했다. 라벨의 센바지루가 그 요리다.
+osaka-144,나니와 오키나,주와리 소바 (十割そば) · 자루소바 (ざるそば) · 가모지루 소바 (鴨汁),ok,,https://naniwa-okina.co.jp/menu/,"The menu page sells ""十割そば"", ""ざるそば"", and 鴨ざるそば eaten with ""熱々の鴨汁""."
+osaka-145,도노스티아,바스크식 핀초스 · 하몬 · 새우 플란차,ok,,https://donostia.site/,"The site menu lists ピンチョス, ""生ハム盛り合わせ"", and ""ガンバスプランチャ""."
+osaka-146,라 본 타슈,붉은 피망 무스 · 소 볼살 레드와인 조림,ok,,https://tabelog.com/osaka/A2701/A270101/27074083/,"The shop highlights ""赤ピーマンのムース"" and ""牛ホホ肉の赤ワイン煮込み"" as signature plates."
+osaka-147,라멘 쿠온,오미 흑계 (近江黒鶏) · 유자 고추 차즈케 세트,fix,특선 시오소바 (塩そば),https://ramen-kuon.com/,"The official site names the bowl ""塩そば"" built on 近江黒鶏, so the label stops at the chicken breed and the yuzu-pepper chazuke add-on."
+osaka-148,비훈 아즈마 오사카점,쭝쯔 · 비훈 · 찐만두,ok,,https://www.az-bifun.com/bifun.html,"The lunch page sells ""ビーフン"" and ""バーツアン（中華ちまき）"" as the set."
+osaka-149,빵듀스 본점,타르틴 · 프렌치 토스트 · 소시지 도그,ok,,https://s.tabelog.com/smartphone/matome/23551/,"A Honmachi roundup names ""レンコンとスモークチキンのタルティーヌ"" and rum ""パンペルデュ"", and a honten list also includes a sausage ""ドック""."
+osaka-150,샹화,매달 바뀌는 16품 중화 코스,ok,,https://tabelog.com/osaka/A2701/A270102/27133325/party/,"The course list's most booked item is ""月替わりのお任せコース 16品""."
+osaka-151,소바키리 아라본푸,니하치 · 주와리 · 아라비키,ok,,https://guide.michelin.com/jp/ja/osaka-region/osaka/restaurant/sobakiri-arabompu,미슐랭은 「そば三昧」は二八、十割、粗挽きを半盛りずつ味わえる라고 적는다.
+osaka-152,스미비 야키토리 모리타,야키토리 6종 코스,ok,,https://kansai-gourmet.com/restaurant/sumibiyakitori-morita,"미쉐린 2020 인용: 「まずは焼鳥6種にスープなどが付くコースが必須」. 라벨과 같다. 타베로그는 淡路町에서 本町4-4-6으로 이전했다고 적고, DB 주소는 그 새 주소다."
+osaka-153,스미비야키토리 이코카 본점,셰프 추천 꼬치 6종 세트 · 닭회,ok,,https://tabelog.com/osaka/A2701/A270106/27092595/dtlmenu/,메뉴에 「店主おまかせ六串セット」과 「本日のお造り」가 있다.
+osaka-154,시후,유바 (湯葉) · 신록 (新緑),ok,,https://hitosara.com/0006057210/,웹 확인. ヒトサラは『新緑』を「野菜のみで構成した、北京ダックの精進料理版」と紹介している。
+osaka-155,아오조라 블루 본점,맷돌로 직접 제분한 우동 · 우동스키 코스 (うどんすき),ok,,https://www.aozora.blue/season/20150121/,"공식 글은 「鍋すきうどんコース」를, 미슐랭은 석臼로 간 우동을 적는다."
 osaka-156,아틀리에 하나다,시그니처 코스,ok,,https://atelierhanada.jp/,"웹 확인. 公式サイトは「HANADA-Sublime Signature」を18,700円・「20品前後」のシグネチャーコースと案内している。"
 osaka-157,지분도키,제철 해산물·채소 철판 코스,fix,모야시소바·부타타마,https://guji.jp/web/reco/oishii/1547/,수정 제안. 訪問記は「名物のもやしそば」と、厚みのある「豚玉」を紹介している。
-osaka-158,카카오티에 고칸 고라이바시 본점,카카오 샌드 · 갓 구운 생초콜릿 피낭시에 · 초콜릿 케이크·파르페,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-159,돈카츠 카츠하나,늘 5~9종 갖춰 두는 국산 브랜드 돼지의 로스·히레카츠…,fix,로스·히레카츠 정식,https://katsuhana.jp/menu/,"수정 제안. The official menu sells set meals headed ""国産銘柄豚ロースカツ"" and ""国産銘柄豚ヒレカツ"", while the current label is a cut-off sentence."
-osaka-160,베니쿠라게,가가 연근·카라스미 구이 같은 제철 안주와 니혼슈,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-161,오료리 아메니모마케즈,생선 요리 중심의 일본요리 코스와 사케,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-162,우동도코로 시게미,히야카케 우동 · 고기 우동 (うどん) · 점심 세트,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-163,가미가타 추카 신타니,가미가타 중화 · 사천요리·딤섬,fix,일품해삼 (一品海参),https://www.kiwamino.com/articles/interviews/20508,수정 제안. 店主は取材で「僕のスペシャリテは「ナマコ」です。料理名は「一品海参」」と述べている。
-osaka-164,피탁 고한,매운 볶음면 팟키마오 · 얌운센 · 똠얌꿍,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-165,미쿠니테이,새우 칠리소스 · 스부타 · 교자 (餃子),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
+osaka-158,카카오티에 고칸 고라이바시 본점,카카오 샌드 · 생초콜릿 피낭시에 · 초콜릿 케이크,ok,,https://cacaotier-gokan.co.jp/chocolatganache-financier.html,공식 페이지는 고라이바시 본점에서 「生チョコフィナンシェ」와 「カカオサンド」를 판다.
+osaka-159,돈카츠 카츠하나,로스 · 히레카츠 정식,ok,,https://katsuhana.jp/menu/,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. The official menu sells set meals headed ""国産銘柄豚ロースカツ"" and ""国産銘柄豚ヒレカツ"", while the current label is a cut-off sentence."
+osaka-160,베니쿠라게,가가 연근,fix,카라스미 연근 (カラスミレンコン),https://map.yahoo.co.jp/v3/place/phBOr4j16d6,야후 메뉴는 「カラスミレンコン」이지 가가 연근이 아니다.
+osaka-161,오료리 아메니모마케즈,일본요리 코스,ok,,https://nori-net.jp/blog/?p=55290,방문기는 「料理は 4400円、6600円の2つのコースの完全予約制」라고 적는다.
+osaka-162,우동도코로 시게미,히야카케 우동 · 고기 우동 · 우동+달걀덮밥,ok,,https://kansai-gourmet.com/restaurant/udondokoro-shigemi,"미슐랭은 「店主の一押しは「冷かけ」」라고 하고, 고기 우동과 점심 세트도 소개된다."
+osaka-163,가미가타 추카 신타니,일품해삼 (一品海参),ok,,https://www.kiwamino.com/articles/interviews/20508,85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. 店主は取材で「僕のスペシャリテは「ナマコ」です。料理名は「一品海参」」と述べている。
+osaka-164,피탁 고한,매운 볶음면 팟키마오 · 얌운센 · 똠얌꿍,ok,,https://chaochao-travel.com/2026/05/27/nakazakicho-pitac-gohan-thai-dinner/,"방문기는 「センレックパッキーマオ」를, 다른 글은 「ヤムウンセン」와 「トムヤムクン」을 적는다."
+osaka-165,미쿠니테이,새우 칠리소스 · 스부타 · 교자 (餃子),ok,,https://4travel.jp/dm_shisetsu_tips/14111711,"후기는 「名物は「焼き餃子」」와 「酢豚」, 다른 글은 「小エビのチリソース」를 적는다."
 osaka-166,오퍼스 원,점심·저녁 중화 코스,ok,,https://opusone.gorp.jp/,웹 확인. The shop site says it offers 「ランチコース、ディナーコースのお任せコース」 built from seasonal seafood and shark fin.
-osaka-167,돈카츠 미나토,로스 정식·히레 정식·믹스 정식,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-168,텐신코보 쿠론,딤섬과 오마카세 코스,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-169,사카모토 스시,오마카세 코스,ok,,https://www.tablecheck.com/ja/shops/sakamoto-sushi/reserve,"웹 확인. TableCheck lists an 「おまかせコース」 at 「¥ 11,000」 of seasonal dishes, sushi, and a sweet."
-osaka-170,나마호르몬도코로 오사무짱,신선한 생 호르몬과 와규 야키니쿠 (ホルモン・和牛・焼肉) · 주인의 창작 고기 요리,fix,생탄·하라미,https://nori-net.jp/blog/?p=30953,수정 제안. 訪問記は「名物のハラミ」と「名物のタン」を、生で出してから焼く店の看板として書いている。
+osaka-167,돈카츠 미나토,로스 정식·히레 정식·믹스 정식,ok,,https://guide.michelin.com/jp/ja/osaka-region/osaka/restaurant/tonkatsu-minato,미슐랭은 「銘柄豚のロースとヒレを揃え、両方を盛るミックスも人気」라고 적는다.
+osaka-168,텐신코보 쿠론,딤섬과 오마카세 코스 · 해파리 · 빙빙지,ok,,https://www.amakaratecho.jp/shop/1344612_15194.html,기사는 수제 딤섬 런치와 「夜は月替わりコース6800円」을 적는다.
+osaka-169,사카모토 스시,오마카세 코스 11,fix,오마카세 스시,https://www.tablecheck.com/ja/shops/sakamoto-sushi/reserve,"11은 11,000엔이 잘린 것이다. 테이블체크는 11,000엔 오마카세(계절 요리와 스시)라고 한다."
+osaka-170,나마호르몬도코로 오사무짱,생탄 · 하라미,ok,,https://nori-net.jp/blog/?p=30953,85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. 訪問記は「名物のハラミ」と「名物のタン」を、生で出してから焼く店の看板として書いている。
 osaka-171,스시 오오가,오마카세 코스,ok,,https://tabelog.com/osaka/A2705/A270501/27104114/,"웹 확인. Tabelog lists 「おまかせコース（49,800円から）」 and says the counter serves top tuna from the wholesaler 「やま幸」."
-osaka-172,돈카츠 후지이,저녁 한정 돈카츠 오마카세 코스 · 점심은 당일 고르는 돈카츠 정식,fix,사사미카츠 (ささみカツ),https://dishnote.com/ja/restaurants/6875,수정 제안. dishnoteは「しっとりささみカツが名物」と記している。
-osaka-173,쿄라쿠 야키니쿠 포메,야키니쿠 (焼肉),fix,와규 야키니쿠 코스,https://www.gqjapan.jp/article/20250504-osaka-yakiniku-pome,"수정 제안. GQ Japan writes that the wagyu grill now serves only an omakase course, 「現在はおまかせコース 1本」."
-osaka-174,하시모토야,단일 메뉴 치킨 카레,fix,치킨카레 호준 (芳醇),https://www.we-love-curry.com/osaka_nagahoribashi_hashimotoya/,수정 제안. 紹介記事はメニューを「チキンカレー芳醇」のみだと書いている。
-osaka-175,료보,구마노지도리 꼬치 코스 · 돌솥 소보로밥 · 자가제 레몬사워,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
+osaka-172,돈카츠 후지이,저녁 한정 돈카츠 오마카세 코스,fix,사사미카츠 (ささみカツ),https://dishnote.com/ja/restaurants/6875,수정 제안. dishnoteは「しっとりささみカツが名物」と記している。
+osaka-173,쿄라쿠 야키니쿠 포메,와규 야키니쿠 코스,ok,,https://www.gqjapan.jp/article/20250504-osaka-yakiniku-pome,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. GQ Japan writes that the wagyu grill now serves only an omakase course, 「現在はおまかせコース 1本」."
+osaka-174,하시모토야,치킨카레 호준 (芳醇),ok,,https://www.we-love-curry.com/osaka_nagahoribashi_hashimotoya/,85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. 紹介記事はメニューを「チキンカレー芳醇」のみだと書いている。
+osaka-175,료보,구마노지도리 꼬치 코스 · 돌솥 소보로밥 · 자가제 레몬사워,ok,,https://tabelog.com/osaka/A2701/A270201/27135982/,"소개는 「熊野地鶏」 꼬치와 「薪で炊く〆の土鍋そぼろご飯」, 「自家製レモンサワー」를 적는다."
 osaka-176,스시 시즈쿠,오마카세 코스,ok,,https://sushi-shizuku.com/,웹 확인. The shop site lists 「おまかせコース 二二、〇〇〇円」 as a full course that changes with the day’s fish.
-osaka-177,추카 슌사이 모리모토,명물 요다레도리 (よだれ鶏) · 진한 탄탄멘 · 마파두부,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-178,오소레이유 쿠샹,가성비 좋은 평일 런치와 비스트로풍 프렌치,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-179,카미가타 레인보,쇼유 라멘 (醤油ラーメン),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-180,멘도코로 스베테,은연어 미소 라멘·농후 닭 소바 (銀鮭の味噌らぁめん・濃厚鶏そば),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
+osaka-177,추카 슌사이 모리모토,명물 요다레도리 (よだれ鶏) · 진한 탄탄멘 · 마파두부,ok,,https://tabelog.com/osaka/A2701/A270201/27086074/dtlmenu/,"메뉴는 「森本名物！四川式よだれ鶏」과 「濃厚担々麺」, 「四川式麻婆豆腐」를 적는다."
+osaka-178,오소레이유 쿠샹,후기 기준 안팎,fix,비스트로 프렌치,https://map.yahoo.co.jp/v3/place/Y5DaMCkdTLQ,"「후기 기준 안팎」은 음식명이 아니고, 후기는 「平日ランチはスープ、メイン、ドリンクの3点で1600円」라고 적는다."
+osaka-179,카미가타 레인보,쇼유 라멘 (醤油ラーメン),ok,,https://www.tablecheck.com/ja/shops/kamigatarainbow/reserve,예약 페이지는 「鶏豚牛の動物系スープと鰹出汁が効いた」 창업 간장 라멘을 적는다.
+osaka-180,멘도코로 스베테,은연어 미소 라멘 (銀鮭の味噌らぁめん) · 농후 닭 소바 (濃厚鶏そば),ok,,https://guide.michelin.com/jp/ja/osaka-region/osaka/restaurant/mendokoro-subete,"미슐랭은 「濃厚鶏そばは旨みを凝縮させた鶏白湯」라고 하고, 2026년 11월 한정 「銀鮭の味噌らぁめん」도 있다."
 osaka-181,마츠즈시 타니가와,안주와 스시로 이어지는 오마카세,ok,,https://tabelog.com/osaka/A2701/A270203/27015415/,"웹 확인. 食べログはコースを「つまみと握り 28,000円～」と掲載している。"
-osaka-182,텐푸라 코자키,텐푸라 오마카세 코스,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-183,돈카츠 만제,특상 히레와 TOKYO-X 로스 하프앤하프 (特上ヘレ) · 흑돼지 로스 · 초특대 새우튀김,fix,특상히레·TOKYO-X,https://r.gnavi.co.jp/48auveuj0000/menu1/,수정 제안. ぐるなびの盛り合わせに「TOKYO X＆特上ヘレとんかつ」がある。
-osaka-184,슌사이텐 츠치야,텐푸라 가이세키 코스·텐푸라 코스 · 히루노 츠치야,ok,,https://www.shunsaiten-tsuchiya.com/,"웹 확인. 公式サイトは「天ぷら会席コース」「天ぷらコース」各24,000円～と昼の「昼のつちや」10,000円を掲載している。"
-osaka-185,야키토리 산젠,교탄바 고사카도리를 기슈 비장탄과 티타늄 꼬치로 굽는…,fix,고사카도리 야키토리 코스,https://tabelog.com/osaka/A2701/A270104/27152450/party/295310125/,수정 제안. Tabelog titles the meal 「特選高坂鶏 焼鳥おまかせコース」 and lists it as 18 dishes.
-osaka-186,마카우다,생선 중심 시칠리아풍 요리,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-187,세이란,시만토 포크 흑초 탕수육이 나오는 세이란 런치 (酢豚) · 광둥식 슈마이 (焼売),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-188,소바키리 가쿠우,오리 세이로 소바 · 아부리 시메사바 스시 · 계절 오반자이와 일본주,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-189,소바키리 아야메도,굵게 간 메밀로 뽑은 자루소바·주와리 소바 (粗挽きざるそば) · 야마토이모 도로로 소바,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-190,니코미 키무라,부드러운 메자시 (やわらかいめざし) · 니쿠도후,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-191,라 베,희귀한 블루 오마르를 주인공으로 한 시그니처 코스,fix,블루 오마르 (オマールブルー),https://tabelog.com/osaka/A2701/A270101/27000702/,수정 제안. 食べログは「シニャチュール」を「希少なオマールブルーを主役に据えた」コースと説明している。
+osaka-182,텐푸라 코자키,텐푸라 오마카세 코스,ok,,https://guide.michelin.com/jp/ja/osaka-region/osaka/restaurant/tempura-kozaki,미슐랭은 「十品の天ぷらに季節を映す」 코스를 적는다.
+osaka-183,돈카츠 만제,특상 히레 · TOKYO-X,ok,,https://r.gnavi.co.jp/48auveuj0000/menu1/,85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. ぐるなびの盛り合わせに「TOKYO X＆特上ヘレとんかつ」がある。
+osaka-184,슌사이텐 츠치야,텐푸라 가이세키 코스 · 텐푸라 코스 · 히루노 츠치야,ok,,https://www.shunsaiten-tsuchiya.com/,"웹 확인. 公式サイトは「天ぷら会席コース」「天ぷらコース」各24,000円～と昼の「昼のつちや」10,000円を掲載している。"
+osaka-185,야키토리 산젠,고사카도리 야키토리 코스,ok,,https://tabelog.com/osaka/A2701/A270104/27152450/party/295310125/,85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. Tabelog titles the meal 「特選高坂鶏 焼鳥おまかせコース」 and lists it as 18 dishes.
+osaka-186,마카우다,생선 중심 시칠리아풍 요리,fix,노르마풍 카사레체,https://macauda.jp/,"범주 라벨이다. 공식 메뉴에 「ノルマ風 自家製麺カサレッチェ」가 있다. signature는 타르타르·카사레체·파케리를 나란히 들어서, 카사레체가 유일한 명물은 아니다."
+osaka-187,세이란,시만토 포크 흑초 탕수육 (酢豚) · 광둥식 슈마이,ok,,https://tabelog.com/osaka/A2701/A270204/27065032/dtlmenu/lunch/,가게 소개는 「名物黒酢 酢豚」과 「シェフ特製 広東焼売」를 적는다.
+osaka-188,소바키리 가쿠우,오리 세이로 소바 · 아부리 시메사바 스시,ok,,https://www.geode.co.jp/column/kadokami/2017/07/12/%e3%80%8c%e3%81%9d%e3%81%b0%e5%88%87%e3%82%8a-%e5%b2%b3%e7%a9%ba%e3%80%8d%e3%80%80%e5%a4%a7%e9%98%aa%e3%83%bb%e7%a9%ba%e5%a0%80%e3%83%bb%e8%95%8e%e9%ba%a6/,칼럼은 「鴨せいろ」와 「炙り鯖寿司は、寿司飯の甘味もきいている」을 적는다.
+osaka-189,소바키리 아야메도,굵게 간 메밀로 뽑은 자루소바 (粗挽きざるそば) · 주와리 소바,ok,,https://r.gnavi.co.jp/mwmb4tp40000/menu1/,"메뉴는 「粗挽き」의 「ざるそば」와, 메밀 알맹이로 뽑은 「細切り」 자루소바를 적는다."
+osaka-190,니코미 키무라,부드러운 메자시 (やわらかいめざし) · 니쿠도후 · 쓰쿠네와 봄양배추,ok,,https://tabelog.com/osaka/A2701/A270204/27110474/dtlrvwlst/B415520912/,단골 후기는 「名物といえば」 「肉豆腐」와 「やわらかいめざし」를 적는다.
+osaka-191,라 베,블루 오마르 (オマールブルー),ok,,https://tabelog.com/osaka/A2701/A270101/27000702/,85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. 食べログは「シニャチュール」を「希少なオマールブルーを主役に据えた」コースと説明している。
 osaka-192,스가타,숯불 야키토리 코스 (焼鳥),ok,,https://tabelog.com/osaka/A2701/A270101/27147971/dtlrvwlst/B530286154/,웹 확인. A Tabelog review describes the meal as 「焼鳥を中心としたコース」 eaten at the charcoal counter.
-osaka-193,고이치 (도야마초),닭 타타키 · 야키토리 오마카세 (焼鳥),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-194,샹타오,딤섬 · 전복 조림,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-195,코큐,불도장 (佛跳牆) · 활전복·이세에비 등을 쓴 계절 코스,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-196,비스트로 뇌프,발효 버터와 카라스미 파스타 · 도요오카 채소 샐러드,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
+osaka-193,고이치 (도야마초),닭 타타키 · 야키토리 오마카세 (焼鳥),ok,,https://syn-gourmet.com/goichi-doyamaten/,도야마점은 「名物」인 「鶏のたたき」와 「おまかせコースのみ」를 적는다.
+osaka-194,샹타오,딤섬 · 전복 조림 · 새우 칠리,ok,,https://xiangtao.ritzcarltonosaka.com/our-menus,"공식 알라카르트는 「点心五種盛り合わせ」를 적고, 기사에는 전복 조림도 나온다."
+osaka-195,코큐,불도장 (佛跳牆) · 활전복 · 이세에비,ok,,https://kokyu.westinosaka.com/signature-dish,공식 페이지는 특선 요리 「佛跳墻」을 요리장의 스페셜리테로 적는다.
+osaka-196,비스트로 뇌프,와규 볼살 레드와인 조림 · 발효 버터와 카라스미 파스타,ok,,https://tabelog.com/osaka/A2701/A270205/27135395/dtlmenu/,메뉴는 「和牛ホホ肉 赤ワイン煮」와 「発酵バターとカラスミ」를 적는다.
 osaka-197,교마치보리 나카무라,돈카츠 코스 (とんかつ),ok,,https://www.tablecheck.com/ja/kyomachibori-nakamura,"웹 확인. TableCheck lists 「夜のとんかつコース」 with the day’s branded-pork fillet, rare cuts, and loin."
-osaka-198,아니에루도루,Menu Soir 10 Plats,ok,,https://tabelog.com/osaka/A2701/A270105/27074473/party/,웹 확인. 食べログは人気No.1のディナーを「Menu Soir 10 Plats」10品と掲載している。
-osaka-199,아라루데,삼치 숯불구이 · 바스크식 아로스,fix,남국흑우 화덕구이,https://selection.tabelog.com/osaka/A2701/A270106/27090095/,수정 제안. 食べログは特注窯で「１kg以上の塊」の南国黒牛を焼くと紹介している。
-osaka-200,가스트로테카 비멘디,바스크식 핀초스·타파스 · 셰프 추천 코스,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-201,스미비야키토리 키치조,숯불에 구운 야키토리 꼬치와 니혼슈·쇼추,fix,네기마·타마고샌드,https://retty.me/area/PRE27/ARE91/SUB9106/100000057827/,"수정 제안. A Retty review highlights ""ねぎま"" and calls ""玉子サンド"" the ""〆の名物"", while the label is a sentence that also names sake and shochu."
-osaka-202,오스테리아 라 치체르키아,이탈리아 마르케 지방 요리,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-203,이완스이,가을~겨울 상하이 게 코스 · 마파두부 · 운백육 (雲白肉),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-204,철판구이 오리베,흑모와규 우둔 스테이크 (和牛・ステーキ) · 스페셜 믹스 오코노미야키 (お好み焼き),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-205,프레스토,제철 이탈리안 코스 · 소스에 맞춘 수제 파스타 · 와인·일본주 페어링,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-206,슈코 오사카 만푸쿠도,매달 바뀌는 오마카세 코스 와 다양한 일본주,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
+osaka-198,아니에루도루,다시마 · 가쓰오 육수와 발효,fix,저녁 10품 (Menu Soir),https://tabelog.com/osaka/A2701/A270105/27074473/party/,타베로그 인기 디너는 「Menu Soir 10 Plats」 10품이다. 지금 라벨은 signature 문장 앞쪽 '다시마·가쓰오·발효'만 남았다.
+osaka-199,아라루데,남국흑우 화덕구이,ok,,https://selection.tabelog.com/osaka/A2701/A270106/27090095/,85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. 食べログは特注窯で「１kg以上の塊」の南国黒牛を焼くと紹介している。
+osaka-200,가스트로테카 비멘디,바스크식 핀초스·타파스 · 셰프 추천 코스,ok,,https://guide.michelin.com/jp/en/osaka-region/osaka/restaurant/gastroteka-bimendi,"미슐랭은 「pinchos and tapas」를, 히토사라는 셰프 추천 코스를 적는다."
+osaka-201,스미비야키토리 키치조,야키토리 꼬치와 니혼슈 · 쇼추,fix,네기마·타마고샌드,https://retty.me/area/PRE27/ARE91/SUB9106/100000057827/,"수정 제안. A Retty review highlights ""ねぎま"" and calls ""玉子サンド"" the ""〆の名物"", while the label is a sentence that also names sake and shochu."
+osaka-202,오스테리아 라 치체르키아,이탈리아 마르케 지방 요리,ok,,https://guide.michelin.com/us/en/osaka-region/osaka/restaurant/osteria-la-cicerchia,"미슐랭은 마르케 지방 요리를 적고, 메뉴에는 고기 소 올리브 튀김과 파사텔리도 있다."
+osaka-203,이완스이,가을~겨울 상하이 게 코스 · 마파두부 · 운백육 (雲白肉),ok,,https://retty.me/area/PRE27/ARE91/SUB9102/100001708468/,"후기는 「麻婆豆腐」와 계절 「上海蟹」를, 다른 글은 계란흰자와 게의 운백육 스타일을 적는다."
+osaka-204,철판구이 오리베,흑모와규 우둔 스테이크 · 스페셜 믹스 오코노미야키,ok,,https://o-ri-be.com/home/menu/,공식 메뉴는 「黒毛和牛イチボのステーキ」와 「スペシャル お好み焼き」를 적는다.
+osaka-205,프레스토,제철 이탈리안 코스 · 소스에 맞춘 수제 파스타,ok,,https://prestau-osaka.net/menu/,공식 사이트는 10품 13200엔·7품 9350엔의 제철 코스와 수제 파스타를 적는다.
+osaka-206,슈코 오사카 만푸쿠도,오마카세 코스,ok,,https://guide.michelin.com/jp/ja/osaka-region/osaka/restaurant/shuko-osaka-manpukudou,미슐랭은 「おまかせは「酒肴」を掲げるよう少量ずつ多彩に振舞う」라고 적는다.
 osaka-207,스미쇼 미쿠리야,비장탄 꼬치 오마카세 코스,ok,,https://www.rabico63.com/entry/osaka-yakitori-mikuriya,웹 확인. 訪問記は「メニューはおまかせコースが基本」で「お料理はコースでの提供のみ」と書いている。
-osaka-208,오사카텐만구 스시 토요나가,야마코,fix,니시아나고 (煮穴子),https://tabelog.com/osaka/A2701/A270103/27105145/,"수정 제안. 食べログは37,000円のおまかせで「人気なのは煮穴子」と紹介している。"
-osaka-209,히가시차야 나카무라,가나자와 직송 생선으로 꾸린 오마카세 코스 · 겨울 한정 가노 대게 코스 (加能ガニ) · 마무리 수제 니하치 소바,fix,가나자와 생선 오마카세,https://selection.tabelog.com/osaka/A2701/A270103/27113956/,"웹 확인. 라벨이 63자라 팝업에 길다. 타베로그는 가노 대게 코스를 11월~3월 말 48,000엔으로 적는다. 게는 겨울 한정이라 상설 라벨은 생선 오마카세로 줄였다."
-osaka-210,라멘 하야토,미소 라멘 (味噌ラーメン) · 시오 라멘 (塩ラーメン) · 차슈·맛달걀 온더라이스,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-211,소바 타카마,이나카소바 · 모리소바 (そば) · 다시마 계란말이,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다. DB notice: 2026년 가을 후기 기준 덴푸라는 안 낸다. 라벨에는 덴푸라가 없다.
-osaka-212,스시도코로 카이하라,그날 가장 좋은 생선과 참치로 꾸리는 오마카세 코스,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-213,스시츠네,바테라 · 생참치 아카미·토로 · 홍게 노른자식초 무침,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-214,야마하시루,토종닭과 제철 재료로 짠 닭 오마카세 코스,ok,,https://restaurant.ikyu.com/114565/plan12135802/,웹 확인. 일휴 플랜명이 계절 오마카세이고 닭은 지닭만 쓴다고 한다. 현재 라벨이 그 범위라 한 접시로 바꾸지 않았다.
-osaka-215,야키토리 에나미,쓰쿠네·다키미 꼬치 · 단바지도리 넓적다리 타타키 · 어른의 레버 파테,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-216,오기마치 우동야 아스로,카레 우동 (カレーうどん) · 가마타마,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-217,텐보시,제철 채소와 구마모토·아마쿠사산 해산물 덴푸라 코스 · 점심 코스의 도미 차즈케,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-218,애드혹,생선 요리 중심의 프렌치 코스,ok,,https://tabelog.com/osaka/A2701/A270108/27080791/party/,웹 확인. 食べログはランチ「11品」・ディナー「13品」のフレンチを出し、料理欄に「魚料理にこだわる」と書いている。
-osaka-219,요네마스,제철 생선을 중심으로 한 오마카세 일본요리 코스,ok,,https://tabelog.com/osaka/A2701/A270108/27095726/,"웹 확인. 타베로그는 코스 하나, 생선 요리에 힘을 준다고 한다. 현재 라벨과 같다."
-osaka-220,라멘 진세이 JET,닭조림 소바·쇼유 츠케멘 (鶏煮込みそば),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-221,마키노,직접 제분한 메밀로 뽑은 소바 · 점심 새우튀김 소바,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-222,소바키리 카라니,가는 면과 굵은 면 중 골라 먹는 소바 · 오리 국물 소바 (鴨汁そば) · 다시마 계란말이,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-223,스미비야키토리 토리오,구마노지도리 암탉 꼬치 오마카세 코스 (熊野地鶏) · 닭회,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-224,야키토리 코쿠레,교토 고사카 닭 오마카세 10꼬치 · 모모 타타키 · 마무리 계란덮밥,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-225,일 루오고 디 타케우치,점심 파스타 세트,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-226,중화소바 무겐,특제 중화소바 (中華そば) · 시오소바 (そば) · 맛달걀,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-227,추고쿠사이 오일,사천 마파두부 (四川麻婆豆腐) · 점심 마파두부 세트,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-228,토리쇼 젠,스톱제,fix,히나이지도리 오마카세 (比内地鶏),https://torishozen-yakitori.com/,"웹 확인. 공식 사이트는 「おまかせストップ制」라고 해서, 스톱제는 요리 이름이 아니라 멈출 때까지 시키는 주문 방식이다. signature의 닭은 比内地鶏."
-osaka-229,후쿠시마 코토,상하이 게·샥스핀 등이 나오는 약 15품 중화 코스 · 마무리 볶음밥·마파두부,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-230,비아 델 엠메,수타 파스타,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-231,오우동 요모기,노토산 송이 우동,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-232,이자카야 토키타메,모둠 회 · 병어 사이쿄야키,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
+osaka-208,오사카텐만구 스시 토요나가,니시아나고 (煮穴子),ok,,https://tabelog.com/osaka/A2701/A270103/27105145/,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. 食べログは37,000円のおまかせで「人気なのは煮穴子」と紹介している。"
+osaka-209,히가시차야 나카무라,가나자와 생선 오마카세,ok,,https://selection.tabelog.com/osaka/A2701/A270103/27113956/,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 웹 확인. 라벨이 63자라 팝업에 길다. 타베로그는 가노 대게 코스를 11월~3월 말 48,000엔으로 적는다. 게는 겨울 한정이라 상설 라벨은 생선 오마카세로 줄였다."
+osaka-210,라멘 하야토,미소 라멘 (味噌ラーメン) · 시오 라멘 (塩ラーメン) · 차슈,ok,,https://ameblo.jp/shinya1230/entry-12959138072.html,"글은 「らーめん颯人名物。みそらーめん」을 적고, 시오 라멘과 차슈도 메뉴에 있다."
+osaka-211,소바 타카마,이나카소바 · 모리소바 (もりそば) · 다시마 계란말이,fix,모리소바 · 이나카소바,https://guide.michelin.com/jp/ja/osaka-region/osaka/restaurant/soba-takama,"미슐랭은 「丸抜きのもり蕎麦」와 「挽きぐるみの田舎」를 적고, 다시마 계란말이는 「だし巻き」와 다른 음식이다."
+osaka-212,스시도코로 카이하라,오마카세 코스,ok,,https://kansai-gourmet.com/restaurant/sushidokoro-kaihara,미슐랭은 「和食の経験を生かしたおまかせ」 한 코스만 둔다고 적는다.
+osaka-213,스시츠네,바테라 · 생참치 아카미·토로 · 홍게 노른자식초 무침,ok,,https://www.sushitsune.jp/index.html,공식 사이트는 「バッテラ発祥の店」과 「バッテーラ膳」을 적는다.
+osaka-214,야마하시루,제철 재료로 짠 닭 오마카세 코스,ok,,https://restaurant.ikyu.com/114565/plan12135802/,웹 확인. 일휴 플랜명이 계절 오마카세이고 닭은 지닭만 쓴다고 한다. 현재 라벨이 그 범위라 한 접시로 바꾸지 않았다.
+osaka-215,야키토리 에나미,쓰쿠네·다키미 꼬치 · 단바지도리 넓적다리 타타키,ok,,https://tabelog.com/osaka/A2701/A270103/27126273/dtlmenu/,"메뉴는 「だき身」, 「つくね」, 「丹波地鷄ももたたき」를 적는다."
+osaka-216,오기마치 우동야 아스로,닭튀김 · 온센타마고 붓카케 우동 · 카레 우동 (カレーうどん),ok,,https://guide.michelin.com/jp/ja/osaka-region/osaka/restaurant/ogimachi-udonya-asuro,미슐랭은 「看板は、とり天、鯛ちくわ天、温玉ぶっかけ」와 「カレーうどんも人気」라고 적는다.
+osaka-217,텐보시,제철 채소와 구마모토 · 아마쿠사산 해산물 덴푸라 코스,ok,,https://www.tenpura-tenboshi.com/,공식 소개는 「熊本・天草直送の鮮魚」와 제철 채소를 낮밤 코스로 낸다고 적는다.
+osaka-218,애드혹,프렌치 코스,ok,,https://tabelog.com/osaka/A2701/A270108/27080791/party/,웹 확인. 食べログはランチ「11品」・ディナー「13品」のフレンチを出し、料理欄に「魚料理にこだわる」と書いている。
+osaka-219,요네마스,오마카세 일본요리 코스,ok,,https://tabelog.com/osaka/A2701/A270108/27095726/,"웹 확인. 타베로그는 코스 하나, 생선 요리에 힘을 준다고 한다. 현재 라벨과 같다."
+osaka-220,라멘 진세이 JET,닭조림 소바 (鶏煮込みそば) · 쇼유 츠케멘,ok,,https://jetjpn.base.shop/,"공식 글은 「1番人気のラーメン 『鶏煮込みそば』」를 적고, 간장 츠케멘 후기도 있다."
+osaka-221,마키노,직접 제분한 메밀로 뽑은 소바 · 점심 새우튀김 소바,ok,,https://tabelog.com/osaka/A2701/A270108/27002682/,소개는 자가제분 십할 소바와 점심 「海老天ざるそば」를 적는다.
+osaka-222,소바키리 카라니,소바 (そば) · 오리 국물 소바 (鴨汁そば) · 다시마 계란말이,fix,오리국물소바 (鴨汁そば),https://r.gnavi.co.jp/dvx0xnef0000/menu1/,"구루나비는 추천 「鴨汁」을 적고, 다시마 계란말이는 방문기의 「だし巻き」와 다르다."
+osaka-223,스미비야키토리 토리오,구마노지도리 (熊野地鶏) · 닭회,ok,,https://tabelog.com/osaka/A2701/A270108/27103401/,가게 소개는 「熊野地鶏」 암탉 꼬치 코스와 「鳥刺し」를 적는다.
+osaka-224,야키토리 코쿠레,교토 고사카 닭 오마카세 10꼬치 · 모모 타타키,ok,,https://tabelog.com/osaka/A2701/A270108/27114944/,소개는 교토 「高坂鶏」의 「おまかせ10串」과 「モモのたたき」를 적는다.
+osaka-225,일 루오고 디 타케우치,이탈리안 코스 · 점심 파스타 세트,ok,,https://guide.michelin.com/jp/ja/osaka-region/osaka/restaurant/il-luogo-di-takeuchi,"미슐랭은 「昼は手軽なパスタランチ」를, 기사는 저녁 코스를 적는다."
+osaka-226,중화소바 무겐,특제 중화소바 (中華そば) · 시오소바 · 맛달걀,ok,,https://8984.jp/machi/2026/09/000635.html,"기사는 간판 「特選中華そば」를 적고, 메뉴에는 시오소바와 맛달걀도 있다."
+osaka-227,추고쿠사이 오일,사천 마파두부 (四川麻婆豆腐) · 점심 마파두부 세트,ok,,https://www.chugokusaioil.jp/,공식 글은 코스 마무리의 명물 「四川麻婆豆腐」와 점심 세트를 적는다.
+osaka-228,토리쇼 젠,히나이지도리 오마카세 (比内地鶏),ok,,https://torishozen-yakitori.com/,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 웹 확인. 공식 사이트는 「おまかせストップ制」라고 해서, 스톱제는 요리 이름이 아니라 멈출 때까지 시키는 주문 방식이다. signature의 닭은 比内地鶏."
+osaka-229,후쿠시마 코토,상하이 게 · 샥스핀 · 마무리 볶음밥·마파두부,ok,,https://www.tablecheck.com/ja/fukushima-koto,"예약 페이지에 '上海蟹の期間限定おまかせコース'와 'フカヒレの煮込み入りおまかせコース'가 있고, 칼럼에도 麻婆豆腐와 炒飯이 나온다."
+osaka-230,비아 델 엠메,수타 파스타 · 오리 가슴살 탈리아타,fix,수타 파스타 · 오리 로스트,https://www.viadelemme.com/menu,"공식 가을 메뉴는 '鴨胸肉のロースト'와 손반죽 파스타이지, 탈리아타는 없다."
+osaka-231,오우동 요모기,노토산 송이 우동 · 기츠네 우동,fix,가케우동 (かけうどん),https://watobi.jp/washokunoshinsei/3210.html,"기사는 'まずは一口、だしそのものを' 맛보는 かけうどん을 본령으로 적고, 노토 송이 우동은 나오지 않는다."
+osaka-232,이자카야 토키타메,모둠 회 · 병어 사이쿄야키 · 시라스 우메시소 튀김,ok,,https://sarah30.com/shops/1452238,메뉴 순위에 'お造り盛り合わせ'와 'しらす梅しそフライ'가 올라 있다.
 osaka-233,고이치 (에도보리),다지마산 닭 꼬치 오마카세,ok,,https://tabelog.com/osaka/A2701/A270102/27112024/,"웹 확인. 食べログは「兵庫・但馬地方の鶏を用いた焼鳥は、おまかせコース（13,000円）のみ」と書いている。"
-osaka-234,토리우마 시다레,닭과 기슈 오리를 쓰는 야키토리 오마카세 코스 (紀州鴨),fix,교테이지닭·기슈오리 오마카세,https://tabelog.com/osaka/A2701/A270101/27147023/,수정 제안. 食べログの店舗PRは「“京帝地鶏”と“紀州鴨”のおまかせコース」で、括弧の「紀州鴨」だけでは地鶏が落ちる。
-osaka-235,다카하시 겐타로,노도구로 스시,ok,,https://tabelog.com/osaka/A2701/A270101/27140862/,웹 확인. 食べログは「名物のひとつ、のどぐろの一口丼鮨」と書き、住所は移転後の西天満になっている。
-osaka-236,우에로쿠 와인,셰프의 개성이 담긴 창작 스페인 요리와 와인,fix,파에야 (パエリア),https://guide.michelin.com/jp/ja/osaka-region/osaka/restaurant/ueroku-wine,수정 제안. ミシュランは魚介中心のスペイン料理について「中でもパエリャは看板」と書いている。
-osaka-237,로마스파 정열의 나폴리탄,정열의 나폴리탄 (情熱のナポリタン) · 달걀 프라이 토핑 · 매혹의 미트소스,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-238,마즈라 킷사텐,치즈케이크 (チーズケーキ) · 커피 · 함바그 샌드,fix,치즈케이크·함바그샌드,https://www.fuku-ya.jp/madura-umeda/,"수정 제안. A menu list includes ""ハンバーグサンド"" and a monthly cheesecake set, while coffee is the drink that comes with the set."
-osaka-239,오사카 나폴리탄,철판에 담겨 나오는 오사카 나폴리탄 (大阪ナポリタン),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-240,빈비야,제철 생선 요리와 주인이 고른 사케 · 왕새우 샐러드,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-241,지소야 준페이,활 자주복 요리 · 자라 풀코스 · 제철 전골,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-242,라멘 쵸로,특제 쵸로 라멘·원조 시오 라멘 (ラーメン・塩ラーメン) · 아부리 차슈동,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
+osaka-234,토리우마 시다레,교테이지닭 · 기슈오리 오마카세,ok,,https://tabelog.com/osaka/A2701/A270101/27147023/,85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. 食べログの店舗PRは「“京帝地鶏”と“紀州鴨”のおまかせコース」で、括弧の「紀州鴨」だけでは地鶏が落ちる。
+osaka-235,다카하시 겐타로,노도구로 스시 · 시라코,ok,,https://tabelog.com/osaka/A2701/A270101/27140862/,웹 확인. 食べログは「名物のひとつ、のどぐろの一口丼鮨」と書き、住所は移転後の西天満になっている。
+osaka-236,우에로쿠 와인,파에야 (パエリア),ok,,https://guide.michelin.com/jp/ja/osaka-region/osaka/restaurant/ueroku-wine,85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. ミシュランは魚介中心のスペイン料理について「中でもパエリャは看板」と書いている。
+osaka-237,로마스파 정열의 나폴리탄,정열의 나폴리탄 (情熱のナポリタン) · 달걀 프라이 토핑 · 매혹의 미트소스,ok,,https://osakamania.jp/mania/napolitan/,"오사카 메트로 기사가 '情熱のナポリタン'과 '魅惑のミートソース', 目玉焼き 토핑을 그대로 적는다."
+osaka-238,마즈라 킷사텐,치즈케이크 · 함바그샌드,ok,,https://www.fuku-ya.jp/madura-umeda/,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. A menu list includes ""ハンバーグサンド"" and a monthly cheesecake set, while coffee is the drink that comes with the set."
+osaka-239,오사카 나폴리탄,나폴리탄 (ナポリタン),ok,,https://catalog.hankyu-hanshin-dept.co.jp/hankyu/goods/?ggcd=SnaporitanNAPORITAN04,한신 백화점이 이 상품을 'アツアツ鉄板の名物' 나폴리탄으로 소개한다.
+osaka-240,빈비야,왕새우 샐러드,ok,,https://hitosara.com/0006077242/food.html,"히토사라 메뉴에 '大海老サラダ' 1500엔이 있고, 방문기는 이를 명물로 부른다."
+osaka-241,지소야 준페이,활 자주복 요리 · 자라 풀코스 · 제철 전골,ok,,https://rurubu.jp/andmore/spot/80028155,"루루부는 'すっぽんのエキス'를 뽑은 풀코스를 적고, 리뷰에는 とらふぐ 요리도 나온다."
+osaka-242,라멘 쵸로,특제 쵸로 라멘 · 원조 시오 라멘 (塩ラーメン) · 아부리 차슈동,ok,,https://tabelog.com/osaka/A2701/A270104/27124019/dtlmenu/,"메뉴는 '特製ちょろらぁ麺'의 맛을 '元祖塩'로 고르고, 'まかない炙りチャーシュー丼'이 있다."
 osaka-243,슈시 몬,네기아나 · 고등어 샌드 · 제철 생선 회·구이,ok,,https://tabelog.com/osaka/A2701/A270102/27130325/party/,"웹 확인. Tabelog's course calls ""ねぎあな"" and ""鯖サンド"" the 名物料理 and also includes ""旬の焼魚"" and a sashimi assortment."
-osaka-244,혼마치 니쿠쿠라부 탄베,규탄 7종 모둠 · 우설 코스 (牛タン) · 점심 규탄 정식,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-245,쿠쿠 아망드,다쿠아즈 · 계절 과일 타르트·케이크 · 두바이 초콜릿 피낭시에·바스크 치즈케이크,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-246,오뎅 마루코메,오뎅 (おでん) · 붉은 새우 무침 · 쥐치 회,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-248,다치노미 텟켄,회 모둠 (刺身盛) · 데친 우설과 무 (ゆでタンと大根) · 참돔 가마구이,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-249,킷사 빅토리야,명물 함바그 나폴리탄 (名物ハンバーグナポリタン) · 두툼한 달걀 샌드위치 · 믹스 주스,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-250,하바나,공들인 오반자이 안주 6종 모둠 · 전갱이 튀김과 타르타르 · 제철 과일 사워,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-251,넥스트 시카쿠,koeru · ikasu · asobu,fix,굴백탕 코에루 (牡蠣白湯),https://tabelog.com/osaka/A2701/A270202/27124383/,signature 기준. 라벨이 라틴 메뉴명 koeru·ikasu·asobu뿐이라 한국어 지도에서 음식이 안 보인다. 첫 그릇은 굴 백탕(牡蠣白湯). 페이지는 다시 열지 않았다.
-osaka-252,다테다치,생 쓰쿠네 · 레어 가라아게 · 다타키 유케,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-253,사카나야 히데조 다치노미점,회 모둠 3종·5종 · 장어 튀김 (うなぎ天ぷら) · 그날 들어온 생선 안주,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-254,스탠드 아이다,꼬치 오마카세 5종 · 오뎅 5종 모둠 · 정성껏 구운 주먹밥,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-255,우시토라,안주 3종 모둠 · 회 모둠 1인분 · 유자 나메로 (柚子なめろう),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-256,신사이바시 미쓰야 본점,철판 스파게티 (鉄板スパゲッティ),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-257,그릴 마루요시,나폴리풍 스파게티 (ナポリ風スパゲッティ),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
+osaka-244,혼마치 니쿠쿠라부 탄베,우설 (牛タン) · 우설 코스 (牛タン) · 점심 규탄 정식,ok,,https://tonguebe.foodre.jp/,"공식 사이트가 '牛タン7種盛り'를 첫 메뉴로 올리고, 점심 규탄 정식도 기사에 있다."
+osaka-245,쿠쿠 아망드,다쿠아즈 · 계절 과일 타르트 · 케이크,ok,,https://www.amakaratecho.jp/shop/souvenir/1358354_16039.html,"기사는 이곳을 'ダックワーズ専門店'로 쓰고, 쇼케이스에 케이크도 함께 있다고 한다."
+osaka-246,오뎅 마루코메,오뎅 (おでん) · 붉은 새우 무침 · 쥐치 회,ok,,https://chaochao-travel.com/2025/06/10/oden-marukome/,"기사는 'やはり主役はおでん'이라 하고, 소 힘줄·돼지 연골 오뎅을 적는다."
+osaka-248,다치노미 텟켄,회 모둠 (刺身盛) · 데친 우설과 무 (ゆでタンと大根) · 참돔 가마구이,ok,,https://retty.me/area/PRE27/ARE94/SUB9501/100001685470/,"리뷰가 'テッケン名物'으로 '刺身盛 1人前'을 적고, 'ゆでたんと大根も薄味で美味しい'고 한다."
+osaka-249,킷사 빅토리야,명물 함바그 나폴리탄 (名物ハンバーグナポリタン) · 두툼한 달걀 샌드위치 · 믹스 주스,ok,,https://osakamania.jp/shop/napolitan_03/,오사카 메트로가 '名物ハンバーグナポリタン'과 '厚焼きたまごサンド'를 추천 메뉴로 적는다.
+osaka-250,하바나,공들인 오반자이 안주 6종 모둠 · 전갱이 튀김과 타르타르,ok,,https://tabelog.com/osaka/A2701/A270202/27133979/,"가게 소개가 '日替りのおばんざいが大皿で並ぶ'고 하고, 오반자이 모둠이 코스에도 있다."
+osaka-251,넥스트 시카쿠,굴백탕 코에루 (牡蠣白湯),ok,,https://tabelog.com/osaka/A2701/A270202/27124383/,85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. signature 기준. 라벨이 라틴 메뉴명 koeru·ikasu·asobu뿐이라 한국어 지도에서 음식이 안 보인다. 첫 그릇은 굴 백탕(牡蠣白湯). 페이지는 다시 열지 않았다.
+osaka-252,다테다치,생 쓰쿠네 · 레어 가라아게 · 다타키 유케,ok,,https://ojisan-no-gourmet.com/osaka-nipponbashi-yakitori-datedachi/,방문기가 '名物の1つとも言える「生つくね」'라고 적는다.
+osaka-253,사카나야 히데조 다치노미점,회 모둠 3종 · 장어 튀김 (うなぎ天ぷら) · 그날 들어온 생선 안주,ok,,https://ameblo.jp/3toman/entry-12970822876.html,"방문 메뉴에 'うなぎ天ぷら 580円'이 있고, 다른 글은 '造り盛り合わせ三種'를 580엔으로 적는다."
+osaka-254,스탠드 아이다,꼬치 오마카세 5종 · 오뎅 5종 모둠 · 주먹밥,ok,,https://tabelog.com/osaka/A2701/A270202/27115885/dtlrvwlst/B525003136/?type=0,"리뷰 주문이 '串おまかせ5種'이고, 아사히 기사도 꼬치 오마카세를 다룬다."
+osaka-255,우시토라,안주 3종 모둠 · 회 모둠 1인분 · 유자 나메로 (柚子なめろう),ok,,https://note.com/cooldogenjoylife/n/na0dff3f28f7b,"글이 'いの一番に名を連ねるは「柚子なめろう」'라 하고, 酒肴3種盛도 주문한다."
+osaka-256,신사이바시 미쓰야 본점,철판 스파게티 (鉄板スパゲッティ),ok,,https://osakamania.jp/shop/napolitan_01/,"공식에 가까운 소개가 명물을 '鉄板スパゲッティ'라 하고, 본사 연혁도 같은 이름을 쓴다."
+osaka-257,그릴 마루요시,나폴리풍 스파게티 (ナポリ風スパゲッティ),ok,,https://autoreserve.com/ja/restaurants/ob1p5hSVjsiEqHqosBaN,예약 메뉴에 'ナポリ風スパゲッティ'가 'ハンバーグが入ったトマト風味のスパゲッティ' 1600엔으로 있다.
 osaka-258,킷사 미칸,나폴리탄 (ナポリタン),ok,,https://abeno-belta.jp/tenant/1297/kissamikan_horumon/,"웹 확인. The Abeno Belta tenant page says the popular lunch item is ""名物のナポリタン""."
-osaka-259,나가호리,제철 생선을 쓴 창작 일본요리와 엄선 사케,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-261,야키메시토멘 텐마바시,주카소바 (中華そば) · 반 야키메시 세트 (半焼飯) · 차슈멘,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-262,스미다루마,수조에서 바로 꺼낸 활어 회 · 미카도리,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-263,스탠드 타이거릴리,철판 야키비훈 · 돈페이 꼬치 약 · 철판 교자 (餃子),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-264,유메고릴라,명물 회 3종 모둠 (名物造り種盛) · 보탄새우 · 쥐치 회,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-265,히비하레바레 루쿠아 오사카점,회·튀김 같은 술안주와 일본술,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-266,제니야 카페,나폴리탄 (ナポリタン),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-267,킷사 스이게이,옛날식 오므라이스 (オムライス) · 푸딩 (プリン) · 블랙 카레 (カレー),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-268,카페 토키오나,클래식 푸딩 · 케이크,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-269,모덴,와라지 나폴리탄 (わらじナポリタン),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-270,사케노 오쿠다,도테야키 (どて焼) · 감자샐러드 · 고래 회,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-271,쇼쿠도 구로우사기,구로우사기 특제 슈마이 · 검은 탄탄면 · 검은 볶음밥,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-272,야키토리 토리나,비장탄 숯불에 천천히 구운 꼬치 오마카세 코스,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-273,우오쇼 텐마,회 5종 모둠 (お造り五種盛り) · 흑모와규 이치보 스테이크 (和牛・ステーキ) · 니쿠자가,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-274,잭과 마틸다,안주 4종 모둠 · 로스트비프 유케 · 게살 크림 고로케,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-275,아지노야 본점,아지노야 믹스 · 네기야키 (ねぎ焼き),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-276,잇포테이 본점,나니와 명물 슈마이,fix,나니와 슈마이 (焼売),http://www.ippoutei.com/,"웹 확인. 공식 사이트는 「一芳亭のしゅうまい」를 오사카 명물, 얇은 계란피라고 한다. 한국어 슈마이는 맞는데 signature에 있는 焼売가 라벨에서 빠졌다."
-osaka-277,마루후쿠 커피점 센니치마에 본점,동판에 구운 핫케이크 · 진한 블렌드 커피 · 치즈 토스트,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-278,타헤이,하라미 (ハラミ) · 로스 · 호르몬 (ホルモン),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-279,소울 (아지노메이몬 야키니쿠 소울 본점),하라미 3종 모둠 · 소금 우설 (牛タン) · 생 천엽,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-280,텐마사,우동·소바 (うどん・そば) · 카레 우동 (カレーうどん),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-281,키다타케 우동,아부리 규톤 붓카케 · 새우튀김·오징어튀김 붓카케 · 오쿠산 굴튀김,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-282,야키토리 오렌,야키토리 코스 (焼鳥) · 모모 타타키 · 닭간 회,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-283,다시토 코무기노 카노세이,라멘 (ラーメン),fix,노산인 츠케멘 (魯山人つけ麺),https://nagoya-ramen.jp/dashi-to-komugi-no-kanousei/,"수정 제안. A shop report says the two flagship bowls are 「潮ラーメン」 and 「魯山人つけ麺」, which it calls 「看板」."
-osaka-284,가도야 오사카 본점 (오도야 직계),이에케이 라멘 · 차슈멘,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-285,매직 스파이스 나니와점,수프 카레 (カレー) · 돼지 가쿠니 토핑,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-286,아바라야,고등어 초밥 (さば寿し) · 도미 아라니 · 기즈 시장 생선 초밥,fix,사바즈시 (さば寿し),https://osakamania.jp/shop/box-sushi_11/,"수정 제안. Osaka Metro calls 「さば寿司」 the 名物; 木津卸売市場 is where the fish is bought, not a separate sushi dish."
-osaka-287,오사카 아메리카무라 고가류 본점,오도 소스마요 · 블랙페퍼 타코야키 (たこ焼き),ok,,https://genjitsutouhi.com/kougaryu-head-shop-osaka/,"웹 확인. The shop's menu lists ""創業以来人気No.1！王道のソースマヨ"" and ""ブラックペッパーソルト・マヨ""."
-osaka-288,웨스트우드 베이커스,베이컨 에그 팬케이크 · 스모크 베이컨 치즈버거 · 주말 한정 도넛,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-289,구포,젤라토·소프트아이스크림,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-290,요네야 미나미점,쿠시카츠 (串カツ) · 비프카츠 (ビーフカツ) · 하이볼,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-osaka-291,오코노미 타마짱 비바,타마짱 디럭스 야키 · 철판 호르몬구이 · 수제 찐 돼지고기,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-001,아카가키야,기즈시 · 오뎅 (おでん) · 가모 로스,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-002,교고쿠 스탠드,비프카츠 (ビーフカツ) · 오뎅 (おでん) · 생맥주,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-003,교고쿠 카네요,킨시동,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-004,로안 기쿠노이 (기야마치점),카운터 갓포 가이세키,ok,,https://kikunoi.jp/restaurant/roan.html,웹 확인. 公式サイトは「露庵は割烹スタイルです」とし、カウンターで昼懐石を出すと案内している。
-kyoto-005,멘야 이노이치,다시소바 시로 (出汁そば白) · 아부리 와규 소바 (和牛・そば),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-006,스마트 커피,핫케이크 (ホットケーキ) · 프렌치토스트 · 자가배전 커피,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-007,프랑소아 킷사시쓰,커피 · 홍차와 케이크,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-008,하후우 본점,와규 비프카츠 (和牛・ビーフカツ) · 비프카츠 샌드 (ビーフカツ) · 스테이크 (ステーキ),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-009,신푸쿠사이칸 본점,중화소바 (中華そば) · 야키메시,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-010,혼케 다이이치아사히 (본가 제일욱),라멘·특제 라멘 (ラーメン),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-011,헨코츠,니코미·오뎅·소고기 요리 · 니혼슈,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
+osaka-259,나가호리,아카시산 단풍도미 코코트 수프,fix,게미소 고로케 (カニミソコロッケ),https://www.amakaratecho.jp/shop/1334098_15194.html,2025년 아마카라는 명물을 「30年前からのうちのミリオンセラー」 カニミソコロッケ라고 한다. 코코트 수프는 타베로그 소개에 추천 요리로 남아 있으나 지금 간판은 게 요리다. 주소 上町1-3-9는 2008년 이전 후 현주소와 같다.
+osaka-261,야키메시토멘 텐마바시,주카소바 (中華そば) · 반 야키메시 세트 (半焼飯) · 차슈멘,ok,,https://wine01.jugem.jp/?eid=6015,방문기가 券売機에서 '中華そば半焼きめしセット'를 주문했다고 적는다.
+osaka-262,스미다루마,수조에서 바로 꺼낸 활어 회 · 미카도리 · 타타키,ok,,https://tabelog.com/osaka/A2701/A270101/27090826/dtlrvwlst/,"여러 리뷰가 '名物は刺身の盛り合わせ'라 하고, 수조의 도미를 회와 구이로 낸다는 글도 있다."
+osaka-263,스탠드 타이거릴리,철판 야키비훈 · 돈페이 꼬치 약 · 철판 교자,ok,,https://sarah30.com/menus/3202178,"리뷰가 '名物'으로 '焼きビーフン えび出汁'를 적고, 메뉴에 串のとんぺい焼き도 있다."
+osaka-264,유메고릴라,명물 회 3종 모둠 (名物造り種盛) · 보탄새우 · 쥐치 회,ok,,https://mach-no-osusume.com/2023/06/07/1-1755/,방문기가 '名物造り3種盛り500円'을 첫 주문으로 적는다.
+osaka-265,히비하레바레 루쿠아 오사카점,참다랑어 · 스시 (寿司) · 사케,ok,,https://www.dynacjapan.com/brands/hibiharebare/shops/lucua-osaka/menu/,"공식 메뉴에 '生本まぐろ 3貫'과 握り가 있고, 가게가 すし酒場를 표방한다."
+osaka-266,제니야 카페,나폴리탄 (ナポリタン),ok,,https://zeniyahompo.com/zeniyacafe/cafemenu/,공식 카페 메뉴가 'これが「錢屋のナポリタン」'이라며 단품 1200엔으로 올린다.
+osaka-267,킷사 스이게이,옛날식 오므라이스 · 푸딩 (プリン) · 블랙 카레,ok,,https://rurubu.jp/andmore/article/14868,루루부가 'バターライスのオムライス'와 '固焼きのクラシックなプリン'을 대표 메뉴로 적는다.
+osaka-268,카페 토키오나,클래식 푸딩 (プリン) · 핫케이크 (ホットケーキ) · 특제 굵은면 나폴리탄도 있음,fix,클래식 푸딩 · 핫케이크,https://www.amakaratecho.jp/shop/breakfast/1361204_16145.html,"기사는 '名物の「クラシカルプリン」'과 7단 핫케이크를 요리로 적고, '도 있음'은 문장 조각이다."
+osaka-269,모덴,와라지 나폴리탄 (わらじナポリタン),ok,,https://www.mbs.jp/seyanen/dokoiko/2025/05/post-353.shtml,MBS가 'わらじナポリタンセット 980円'을 이 집의 대표 메뉴로 소개한다.
+osaka-270,사케노 오쿠다,도테야키 (どて焼) · 감자샐러드 · 고래 회,ok,,https://ameblo.jp/crazy-gourmet/entry-12902238802.html,방문기가 '奥田の名物といえば、この土手焼き'라고 적는다.
+osaka-271,쇼쿠도 구로우사기,구로우사기 특제 슈마이 · 검은 탄탄면 · 검은 볶음밥,ok,,https://tabelog.com/osaka/A2701/A270103/27136227/,가게 소개가 '黒うさぎ特製シュウマイ・黒い担々麺・黒いチャーハン'을 추천한다.
+osaka-272,야키토리 토리나,꼬치 오마카세 코스,ok,,https://autoreserve.com/ja/restaurants/LMviRfQobApW9tksqYRP,"예약 페이지에 '全16品 5,000円コース'와 '全13品 4,000円コース' 꼬치 오마카세가 있다."
+osaka-273,우오쇼 텐마,회 5종 모둠 (お造り五種盛り) · 흑모와규 이치보 스테이크 · 니쿠자가,ok,,https://mutokurig.com/tachinomi-uosyo-temma-2845,기사가 'マグロ、ホタテ、カンパチ、タイ、シマアジの5種盛り'와 'いちぼのステーキ'를 주문으로 적는다.
+osaka-274,잭과 마틸다,안주 4종 모둠 · 상등 간 사시미 (上肝のお造り) · 로스트비프 유케,ok,,https://onebest2428.com/japanese-pub-491/,2026년 방문기가 '名物”上肝のお造り”'와 一人様限定 肴4種盛り를 적는다.
+osaka-275,아지노야 본점,아지노야 믹스 · 네기야키 (ねぎ焼き),ok,,https://ajinoya-okonomiyaki.com/top/menu/ranking.php,"공식 인기 순위 1위가 '味乃家ミックスお好み焼き', 3위가 'ネギ焼き'다."
+osaka-276,잇포테이 본점,나니와 슈마이 (焼売),ok,,http://www.ippoutei.com/,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 웹 확인. 공식 사이트는 「一芳亭のしゅうまい」를 오사카 명물, 얇은 계란피라고 한다. 한국어 슈마이는 맞는데 signature에 있는 焼売가 라벨에서 빠졌다."
+osaka-277,마루후쿠 커피점 센니치마에 본점,핫케이크 (ホットケーキ) · 진한 블렌드 커피 · 치즈 토스트,ok,,https://marufukucoffeeten.com/store/marufukucoffee-sennichimae/,공식 점포 페이지가 '銅板でやきあげる' 핫케이크를 천일전 본점 추천으로 적는다.
+osaka-278,타헤이,하라미 (ハラミ) · 로스 · 호르몬 (ホルモン),ok,,https://genjitsutouhi.com/tahei-osaka/,"기사가 명물로 두툼한 ハラミ를 검증하고, 上ロース와 ホルモン盛り合わせ도 메뉴에 둔다."
+osaka-279,소울 (아지노메이몬 야키니쿠 소울 본점),하라미 3종 모둠 · 소금 우설 · 생 천엽,ok,,https://hitosara.com/0006129760/food.html,히토사라가 반드시 먹을 것으로 'ハラミの三種盛り'와 '上塩タン'을 든다.
+osaka-280,텐마사,우동·소바 (うどん・そば) · 카레 우동 (カレーうどん),ok,,https://namalog.jeez.jp/namalog/tenmasa/,기사가 우동·소바 집의 단골로 'カレーうどん'을 400엔 메뉴로 적는다.
+osaka-281,키다타케 우동,아부리 규톤 붓카케 · 새우튀김 · 오징어튀김 붓카케,ok,,https://ee-lunch.jp/12251.html,메뉴 표에 '炙り牛トンぶっかけ 1000円'과 '海老天ぶっかけ'가 있다.
+osaka-282,야키토리 오렌,야키토리 코스 (焼鳥) · 모모 타타키 · 닭간 회,ok,,https://tabelog.com/osaka/A2701/A270202/27142200/dtlmenu/,"메뉴에 焼鳥 松竹梅 코스, '薩摩知覧どりもも肉のたたき', '上肝のお刺身'가 있다."
+osaka-283,다시토 코무기노 카노세이,시오 라멘 · 노산인 츠케멘 (魯山人つけ麺),ok,,https://nagoya-ramen.jp/dashi-to-komugi-no-kanousei/,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. A shop report says the two flagship bowls are 「潮ラーメン」 and 「魯山人つけ麺」, which it calls 「看板」."
+osaka-284,가도야 오사카 본점 (오도야 직계),이에케이 라멘 · 차슈멘,ok,,https://nagoya-ramen.jp/gadoya-osaka-honten/,방문기가 왕도가 직계 '我道之らあめん'과 チャーシュー멘 계열 주문을 적는다.
+osaka-285,매직 스파이스 나니와점,수프 카레 · 돼지 가쿠니 토핑,ok,,https://news.yahoo.co.jp/expert/articles/1c3221d25a9056114a4f3ee154b438c9accbcb3c,"기사가 수프 카레 주문으로 'ポーク角煮' 1670엔을 들고, 辛さ 단계를 설명한다."
+osaka-286,아바라야,사바즈시 (さば寿し),ok,,https://osakamania.jp/shop/box-sushi_11/,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. Osaka Metro calls 「さば寿司」 the 名物; 木津卸売市場 is where the fish is bought, not a separate sushi dish."
+osaka-287,오사카 아메리카무라 고가류 본점,오도 소스마요 · 블랙페퍼 타코야키,ok,,https://genjitsutouhi.com/kougaryu-head-shop-osaka/,"웹 확인. The shop's menu lists ""創業以来人気No.1！王道のソースマヨ"" and ""ブラックペッパーソルト・マヨ""."
+osaka-288,웨스트우드 베이커스,베이컨 에그 팬케이크 · 스모크 베이컨 치즈버거,ok,,https://www.gltjp.com/ja/directory/item/15338/,"소개가 인기 메뉴를 'ベーコンエッグパンケーキ'라 하고, 햄버거도 하루 종일 시킨다고 한다."
+osaka-289,구포,젤라토 (ジェラート) · 소프트아이스크림,ok,,https://osakamania.jp/shop/gelato_10/,오사카 메트로가 'ジェラートとソフトクリームの専門店'이라 하고 피스타치오를 인기 맛으로 적는다.
+osaka-290,요네야 미나미점,쿠시카츠 (串カツ) · 비프카츠 (ビーフカツ) · 정어리,ok,,https://map.yahoo.co.jp/v3/place/fSue7JUOtzE/menu,"이용자 메뉴에 '牛かつ串' 160엔이 있고, 가게는 串カツ 전문이다."
+osaka-291,오코노미 타마짱 비바,타마짱 디럭스 야키 · 철판 호르몬구이 · 수제 찐 돼지고기,ok,,https://mrs.living.jp/osaka/town_gourmet/reporter/5955181,"A visit writes up 「名物！鉄板ホルモン焼き」 and the closing 「たまちゃんデラックス焼き」, and the shop page also lists 「自家製蒸し豚」."
+kyoto-001,아카가키야,기즈시 · 오뎅 (おでん) · 가모 로스,ok,,https://www.mbs.jp/kyoto-chishin/shoku/shokuchishinblog/kaicho/84979.shtml,"The feature names 「名物のしめさばやおでん、鴨ロース」, matching kizushi, oden, and duck roast."
+kyoto-002,교고쿠 스탠드,비프카츠 (ビーフカツ) · 오뎅 (おでん) · 생맥주,ok,,https://suocca.net/kyougokustand/,"The shop menu pages list 「ビフカツ定食」 and 「おでん（４品）」, and a guide also prices 「生ビール」."
+kyoto-003,교고쿠 카네요,킨시동,ok,,https://kyogoku-kaneyo.co.jp/menu-2023/,The official menu marks 「【名物】きんし丼」 beside the eel rice bowls.
+kyoto-004,로안 기쿠노이 (기야마치점),점심 코스,fix,카운터 가이세키,https://kikunoi.jp/restaurant/roan.html,공식 사이트는 카운터 갓포에서 점심 회석을 낸다고 한다. '점심 코스'만으로는 가이세키가 빠진다.
+kyoto-005,멘야 이노이치,다시소바 시로 (出汁そば白) · 아부리 와규 소바,ok,,https://towns.hhcross.hankyu-hanshin.jp/spot/462/,The shop guide recommends 「出汁そば」 in white soy and shows 「炙り和牛そば（黒）」.
+kyoto-006,스마트 커피,핫케이크 (ホットケーキ) · 프렌치토스트 · 자가배전 커피,ok,,https://www.smartcoffee.jp/menu,"The cafe menu lists 「ホットケーキ」 and 「フレンチトースト」, and a feature calls the hotcake the unchanged house item."
+kyoto-007,프랑소아 킷사시쓰,커피 · 홍차와 케이크,ok,,https://francois1934.com/menu/,"The menu sells 「珈琲」, 「紅茶」, and a 「ケーキセット」 of coffee or tea, so the label is the category the salon serves."
+kyoto-008,하후우 본점,와규 비프카츠 (和牛・ビーフカツ) · 비프카츠 샌드 · 스테이크 (ステーキ),ok,,https://www.diners.co.jp/ja/magazine/article/kyoto/hafuu.html,"A feature centers on 「極上牛ビフカツ」 and 「極上和牛カツサンド」, and the menu also lists steak plates."
+kyoto-009,신푸쿠사이칸 본점,중화소바 (中華そば) · 야키메시,ok,,https://www.raumen.co.jp/shop/shinpukusaikan.html,The museum page calls the shop a 中華そば specialist and says the other board item is black 「ヤキメシ」.
+kyoto-010,혼케 다이이치아사히 (본가 제일욱),라멘·특제 라멘 (ラーメン),ok,,https://www.honke-daiichiasahi.com/shop.html,The honten menu lists both 「特製ラーメン」 and 「ラーメン」.
+kyoto-011,헨코츠,니코미 · 오뎅 (おでん) · 소고기 요리,ok,,https://tabelog.com/kyoto/A2601/A260101/26000797/dtlrvwlst/B524702973/,"A 2026 visit orders the simmered 「サルベージ」 and 「おでん」, and the shop genre includes beef stews."
 kyoto-012,기쿠노이 본점,점심 가이세키 코스 (懐石),ok,,https://serai.jp/gourmet/1202341,웹 확인. A Serai profile of Kikunoi Honten prices both 「昼懐石」 and 「夜懐石」.
-kyoto-013,이즈우,사바 스가타즈시,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-014,가기젠 요시후사 시조 본점,구즈키리,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-015,가네쇼,킨시동,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-016,기온 토쿠야,혼와라비모치,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-017,마츠바 본점 (니신소바),니신소바 (そば),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-018,사료 츠지리 기온 본점,츠지리 파르페 (パフェ) · 말차 빙수 (かき氷),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
+kyoto-013,이즈우,사바 스가타즈시,ok,,https://www.izuu.jp/eating/,The shop page calls 「名物・鯖姿寿司」 the item served at the counter.
+kyoto-014,가기젠 요시후사 시조 본점,구즈키리,ok,,https://www.kagizen.co.jp/pages/grace-of-japan,The maker calls 「くずきり」 one of the two sweets that define the shop.
+kyoto-015,가네쇼,킨시동,ok,,https://kansai-gourmet.com/restaurant/kanesho,The Michelin note says 四代目考案の「きんし丼」が名物.
+kyoto-016,기온 토쿠야,혼와라비모치,ok,,http://www.gion-tokuya.jp/menu/index.html,"The live menu leads with 「本わらびもち」, made from hon-warabi flour and wasanbon."
+kyoto-017,마츠바 본점 (니신소바),니신소바 (にしんそば),ok,,https://www.sobamatsuba.co.jp/menu/,The official menu opens with 「にしんそば」.
+kyoto-018,사료 츠지리 기온 본점,츠지리 파르페 · 말차 빙수,ok,,https://www.giontsujiri.co.jp/uploads/59cc68d0b7104cb8aa428b26c728800745c9d2d9.pdf,"The Gion honten grand menu lists 「特選都路里パフェ」, and a guide also notes seasonal かき氷."
 kyoto-019,오쿠탄 기요미즈 (유도후),무카시도후 히토토오리,ok,,https://tofuokutan.info/menu.html,"웹 확인. The official menu names the course ""昔どうふ一通り"" (5,500 yen), with yudofu, dengaku, sesame tofu, and shojin tempura."
-kyoto-020,요쇼쿠노미세 미시나,크로켓 등 정통 교토 양식,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-021,이즈주,하코즈시·이나리즈시,ok,,https://dancyu.jp/join/2026_00011089.html,"웹 확인. Dancyu (2026-11-15) says saba sushi is paused because 「脂ののった鯖が手に入らないため、製造を休んでいる」, while 箱寿司 and いなり寿司 remain on the lineup. 고등어 초밥은 2026년 4월 말 공지 이후 수급 문제로 빠져 있고, 라벨의 하코즈시·이나리즈시가 남아 있는 메뉴와 같다."
-kyoto-022,야마모토 멘조,쓰치고보 덴푸라 · 자루 우동 (うどん) · 닭가슴살 덴자루 우동,fix,쓰치고보텐 자루우동 (土ゴボウ天),https://haraheri.net/article/499/yamamoto_menzo,수정 제안. はらへりは「土ゴボウ天ざるうどん」を初めてなら頼む一品とし、「土ゴボウ天」を名物と呼んでいる。
-kyoto-023,효테이 본점,효테이 다마고 · 여름 아침죽 · 가이세키 (懐石),fix,효테이 다마고 (瓢亭玉子),https://hyotei.co.jp/,수정 제안. 公式サイトは名物「瓢亭玉子」をはじめ、夏の「朝がゆ」、冬の「鶉がゆ」と紹介している。
-kyoto-024,그릴 코다카라,오므라이스 (オムライス) · 하이시라이스 · 에비프라이,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-025,난젠지 준세이,유도후 코스 (湯豆腐) · 유바 요리 (湯葉),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-026,오멘 긴카쿠지 본점,오멘,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-027,히노데 우동,특제 카레 우동 (カレーうどん) · 니쿠 카레 우동 (カレーうどん),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-028,데마치 후타바,메이다이 마메모치,fix,나다이 마메모치 (名代豆餅),https://ja.kyoto.travel/times/morning/article/single.php?id=589,수정 제안. 京都朝観光は看板商品を「名代豆餅（なだいまめもち）」と表記しており、메이다이という読みにはならない。
+kyoto-020,요쇼쿠노미세 미시나,크로켓 (コロッケ),ok,,https://www.diners.co.jp/ja/magazine/article/kyoto/mishina.html,"A feature calls 「カニクリームコロッケとエビフライの盛合わせ」 the long-loved plate, so コロッケ is a fair short name."
+kyoto-021,이즈주,하코즈시 · 이나리즈시,ok,,https://dancyu.jp/join/2026_00011089.html,"웹 확인. Dancyu (2026-11-15) says saba sushi is paused because 「脂ののった鯖が手に入らないため、製造を休んでいる」, while 箱寿司 and いなり寿司 remain on the lineup. 고등어 초밥은 2026년 4월 말 공지 이후 수급 문제로 빠져 있고, 라벨의 하코즈시·이나리즈시가 남아 있는 메뉴와 같다."
+kyoto-022,야마모토 멘조,쓰치고보텐 자루우동 (土ゴボウ天),ok,,https://haraheri.net/article/499/yamamoto_menzo,85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. はらへりは「土ゴボウ天ざるうどん」を初めてなら頼む一品とし、「土ゴボウ天」を名物と呼んでいる。
+kyoto-023,효테이 본점,효테이 다마고 (瓢亭玉子),ok,,https://hyotei.co.jp/,85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. 公式サイトは名物「瓢亭玉子」をはじめ、夏の「朝がゆ」、冬の「鶉がゆ」と紹介している。
+kyoto-024,그릴 코다카라,오므라이스 (オムライス) · 하이시라이스 · 에비프라이,ok,,https://www.kyotowalk-gourmet.com/entry/grillkodakara,"A visit orders the house 「オムライス」 and 「ハイシライス」, and a magazine also lists 海老フライ among the yoshoku."
+kyoto-025,난젠지 준세이,유도후 코스 (湯豆腐) · 유바 요리,ok,,https://to-fu.co.jp/speciality/,The kitchen page says the courses center on 「名物ゆどうふやゆば」.
+kyoto-026,오멘 긴카쿠지 본점,오멘,ok,,https://omen.co.jp/pages/menus,The Ginkakuji menu is headed 「名物 おめん」.
+kyoto-027,히노데 우동,특제 카레 우동 (カレーうどん) · 니쿠 카레 우동,ok,,https://kyoto.graphic.co.jp/guide/hinodeudon/index.html,"A guide recommends 「特カレーうどん」 with fried tofu, sweet-salty beef, and green onion, and the shop started from 肉カレーうどん."
+kyoto-028,데마치 후타바,나다이 마메모치 (名代豆餅),ok,,https://ja.kyoto.travel/times/morning/article/single.php?id=589,85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. 京都朝観光は看板商品を「名代豆餅（なだいまめもち）」と表記しており、메이다이という読みにはならない。
 kyoto-029,사료 호센,와라비모치,ok,,https://housendo.com/shop/,웹 확인. 宝泉堂の店舗案内は、茶寮で「名物のわらびもち」を注文後に提供すると書いている。
-kyoto-030,시모가모 사료 본점,교 가이세키 점심 코스,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-031,다이고쿠덴 혼포 롯카쿠점 (감미처 세이엔),고하쿠나가시,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-032,마루키 세이판쇼,코페빵 샌드위치,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-033,이노다 커피 본점,아라비아의 진주 · 교토의 아침식사 세트,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-034,우나기야 히로카와,우나주 · 기모야키,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
+kyoto-030,시모가모 사료 본점,교 가이세키 점심 코스,ok,,https://www.shimogamosaryo.co.jp/cuisine/lunch.html,"The lunch page offers 「お昼の懐石 福膳」 and the weekday 「下鴨御膳」, so a Kyoto kaiseki lunch course is the meal."
+kyoto-031,다이고쿠덴 혼포 롯카쿠점 (감미처 세이엔),고하쿠나가시,ok,,https://kyotokurasu.jp/gourmet/sweets/77077,A visit calls monthly 「琥珀流し」 the sweet at 甘味処 栖園 in the Rokkaku shop.
+kyoto-032,마루키 세이판쇼,코페빵 샌드위치,ok,,https://co-trip.jp/article/624892,The article says 「名物はコッペパンサンド」 and names ham roll as the favorite filling.
+kyoto-033,이노다 커피 본점,아라비아의 진주 · 교토의 아침식사 세트,ok,,https://www.inoda-coffee.co.jp/shop/honten/honten_menu/,The honten menu lists 「アラビアの真珠」 and morning-only 「京の朝食」.
+kyoto-034,우나기야 히로카와,장어 찬합 · 장어 간 구이,ok,,https://www.unagi-hirokawa.jp/menu.html,The official menu lists 「うな重」 and 「きも焼き（1串）」.
 kyoto-035,교토 깃초 아라시야마 본점,가이세키 코스 (懐石),ok,,https://kyoto-kitcho.com/arashiyama-dishes/,웹 확인. The Arashiyama shop page says it serves 「茶懐石に基本を置いたコース料理」 chosen by budget.
-kyoto-036,나카무라 토키치 본점 (우지),마루토 파르페 (パフェ) · 생차 젤리 · 말차 소바 (そば),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-037,타마키테이,갓 구운 빵,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-038,멘야 곳케이(극계) 이치조지 본점,토리다쿠 (鶏だく) · 아카다쿠·쿠로다쿠·우오다쿠,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-039,중화소바 다카야스,중화소바 (中華そば) · 스지 라멘 (ラーメン) · 대왕 가라아게,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-040,텐카잇핀 총본점 (천하일품),콧테리 라멘,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-041,신메,제철 생선 요리 · 니혼슈,fix,제철 모둠회,https://www.amakaratecho.jp/shop/1359557_15194.html,"수정 제안. Amakara says the plate to order is ""造り盛り合わせ"", while the blended ""燗酒"" is a drink."
-kyoto-042,이치와 (이치몬지야 와스케),아부리모치,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-043,츠케멘 키라리,어패계 츠케멘 (つけ麺) · 특제 토핑 츠케멘,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-044,혼카쿠 데우치 우동 다이가,다이가 스페셜 붓카케 우동 · 다이가모리 우동 · 카레 우동·덴푸라 (カレーうどん・天ぷら),fix,다이가 붓카케 우동,https://tabelog.com/kyoto/A2601/A260601/26020260/,세 가지 우동 나열이라 팝업에 길다. signature의 첫 메뉴만 남겼다. 페이지는 다시 열지 않았다.
-kyoto-045,가이다시멘 기타다 (조개육수 라멘),가이다시멘 특제,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-046,덴푸라도코로 교린센,교야사이·해산물 덴푸라 코스 · 마무리 가키아게동,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-047,사이쿄야키 교토 야마로쿠,사이쿄야키 정식,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-048,야마모토 만보,만보야키·베타야키 (まんぼ焼き),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-049,후쿠나가 901,말차 티라미수 세트·오지기 파르페,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-050,미키케이란 (다시마키 달걀말이),다시마키 다마고,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-051,후카 니시키점 (나마후 만주),후만주 (麩まんじゅう),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-052,후미야 (니시키시장 우동),후미야 나베·앙카케 우동·가야쿠고항 세트,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
+kyoto-036,나카무라 토키치 본점 (우지),마루토 파르페 · 생차 젤리 · 말차 소바,ok,,https://www.kyoto-towerhotel.jp/sightseeing/tokichi/,"A guide names Uji-honten 「まるとパフェ」 and 「生茶ゼリイ」, and a visit also lists 茶蕎麦."
+kyoto-037,타마키테이,빵 (パン),ok,,https://tabelog.com/kyoto/A2607/A260701/26025957/,"The bakery page says more than 100 baked goods are on the counter, so 「パン」 is the category the shop sells."
+kyoto-038,멘야 곳케이(극계) 이치조지 본점,토리다쿠 (鶏だく) · 아카다쿠·쿠로다쿠·우오다쿠,ok,,https://gourmetyossy-blog.com/2026/08/01/65793/,A 2026 visit says the board is 「鶏だく」 and the menu also has 赤だく、黒だく、魚だく.
+kyoto-039,중화소바 다카야스,중화소바 (中華そば) · 스지 라멘 · 대왕 가라아게,ok,,https://www.takayasuramen.com/index.html,"The shop lists 「中華そば」, limited 「スジラーメン」, and curry-flavored 「からあげ」."
+kyoto-040,텐카잇핀 총본점 (천하일품),콧테리 라멘,ok,,https://www.tenkaippin.co.jp/commitment/,"The company page calls 「こってり」 the soup the founder created, and says the honten is where it began."
+kyoto-041,신메,제철 모둠회,ok,,https://www.amakaratecho.jp/shop/1359557_15194.html,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. Amakara says the plate to order is ""造り盛り合わせ"", while the blended ""燗酒"" is a drink."
+kyoto-042,이치와 (이치몬지야 와스케),아부리모치,ok,,https://www.kyoto-kankou.or.jp/info_search/680,The tourism page says the shop is famous for 「今宮神社のあぶり餅」 and sells that one sweet.
+kyoto-043,츠케멘 키라리,어패계 츠케멘 · 특제 토핑 츠케멘,ok,,https://totteoki.kyoto.travel/38653/,A guide says to order 「魚介豚骨つけ麺」 and the topping-loaded 「特つけ」.
+kyoto-044,혼카쿠 데우치 우동 다이가,다이가 붓카케 우동,ok,,https://tabelog.com/kyoto/A2601/A260601/26020260/,85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 세 가지 우동 나열이라 팝업에 길다. signature의 첫 메뉴만 남겼다. 페이지는 다시 열지 않았다.
+kyoto-045,가이다시멘 기타다 (조개육수 라멘),가이다시멘 특제,ok,,https://genjitsutouhi.com/kaidashi-men-kitada-kyoto/,"A review calls 「特製貝だし麺」 the board bowl, a shellfish broth with extra toppings."
+kyoto-046,덴푸라도코로 교린센,교야사이 · 해산물 덴푸라 코스 · 마무리 가키아게동,ok,,https://www.kyoyamato.com/kyorinsen/cuisine/,"The course page is tempura of shrimp, seafood, and vegetables, finished with 「かき揚げ丼」."
+kyoto-047,사이쿄야키 교토 야마로쿠,사이쿄야키 정식,ok,,https://kinabal.co.jp/gokyoto/spot/yamaroku/,A visit calls 「銀だらの西京焼き定食」 the house teishoku.
+kyoto-048,야마모토 만보,만보야키 (まんぼ焼き) · 베타야키,ok,,https://kinabal.co.jp/gokyoto/spot/yamamotomanbo/,A guide says the shop created 「まんぼ焼き」 from Kyoto 「べた焼き」.
+kyoto-049,후쿠나가 901,말차 티라미수 세트 · 오지기 파르페,ok,,https://www.fukunaga294.jp/parfait/index.html,"The dessert menu lists 「抹茶ティラミス」 at 1,400 yen and 「おじぎぱふぇ」, and a 2026 review orders the tiramisu set."
+kyoto-050,미키케이란 (다시마키 달걀말이),다시마키 다마고,ok,,https://mikikeiran.com/,The shop calls itself a 「だし巻卵専門店」 and sells 「だし巻」 in several sizes.
+kyoto-051,후카 니시키점 (나마후 만주),후만주 (麩まんじゅう),ok,,https://souda-kyoto.jp/blog/01350.html,The maker says 「麩まんじゅう」 was invented here and is sold at the Nishiki shop.
+kyoto-052,후미야 (니시키시장 우동),냄비우동 · 앙카케 우동 · 가야쿠고항 세트,fix,후미야 나베 (冨美家鍋),https://www.kyoto-nishiki.or.jp/stores/fumiya/,니시키 시장 소개는 명물을 「冨美家鍋」라고 한다. 라벨의 냄비우동은 그 이름을 종류로 바꿔 버렸다.
 kyoto-053,신린쇼쿠도 (森林食堂),스파이스 카레 2종 모둠 · 고대미 밥,ok,,https://kyoto-miler.com/2017/04/14/shinrinsyokudo/,웹 확인. 来店記はカレーを2種選ぶ「合がけ」と、「ご飯は古代米が使われていて」と書いている。
-kyoto-054,다이호 (사천요리),점심 덮밥·정식 (てりどん) · 상하이 탕수육 · 자차이 볶음밥,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-055,킷사 치로루,두툼한 달걀 샌드위치·카레·야키메시·크림소다,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-056,보루타 (야채와 스테이크),흑모와규 스테이크 (和牛・ステーキ) · 교토 채소 코스,ok,,https://boruta.jp/menu/,"웹 확인. The official menu lists ""黒毛和牛ステーキ"" and a reserved add-on ""野菜料理3種""."
-kyoto-057,신파치차야 (젤라토),젤라토,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-058,% 아라비카 교토 아라시야마,카페라테,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-059,아라시야마 다이젠,이트인 초밥,fix,사바즈시 (鯖寿司),https://kyotopi.jp/articles/i9cBH,"수정 제안. A shop report headlines 「名物！肉厚な鯖寿司」, while the label only says eat-in sushi."
-kyoto-060,아와모치도코로 사와야,아와모치,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-061,소바슈보 이치이,자가제분 맷돌 수타 소바 · 가와치 오리 요리 (鴨) · 덴푸라 (天ぷら),fix,가모세이로 (鴨せいろ),https://www.taveri.jp/store/ChIJ4-pxnowHAWAR7VxeDb8RR8E,"수정 제안. The shop text says ""当店一番の人気を誇る鴨せいろ"" and ""自慢の河内鴨せいろ"", and the current label is 41 characters."
-kyoto-062,이나리 후타바,마메다이후쿠·오하기·미타라시 당고 (おはぎ・みたらし・団子),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-063,후시미 사카구라코지 (사케 골목),후시미 17~18개 양조장 사케 기키자케 세트 · 골목 내 8개 가게 안주,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-064,데우치 소바·스시 이마후쿠,수타 소바 (そば) · 점심 초밥 세트 · 아나구마 국물 소바,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-065,사오리 몽블랑 (와구리센몬 사오리),눈앞에서 비단실처럼 짜주는 와구리 몽블랑,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-066,멘야 유코,하치쿠 라멘,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-067,메나미,오반자이 모둠 (おばんざい) · 오카라 · 나마유바 하루마키,ok,,https://www.menami.jp/,"웹 확인. The shop site tells guests to order 日替わりのおばんざい5種が彩る「おばんざい盛り合わせ」やおから、生ゆば春巻, matching the three-item label."
-kyoto-068,폰토초 마스다,교토 오반자이·도빈무시 등 계절 요리,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-069,조식 키신,도나베 밥 중심 아침 코스,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-070,쿠이신보 야마나카,와규 스테이크 (和牛・ステーキ) · 함바그,fix,오미규 스테이크·함바그 (近江牛),https://serai.jp/gourmet/1085147,수정 제안. サライは使う肉を「近江牛だけ」とし、最上特選ロースのステーキと「ハンバーグステーキ」を紹介している。
-kyoto-071,류헤이 소바,주와리 소바 (十割) · 덴푸라 (天ぷら),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
+kyoto-054,다이호 (사천요리),점심 덮밥·정식 (てりどん) · 상하이 탕수육 · 자차이 볶음밥,ok,,https://kyotopi.jp/articles/cVEVd,A feature calls 「てりどん」 the dish to order and also describes 上海式酢豚.
+kyoto-055,킷사 치로루,두툼한 달걀 샌드위치 · 카레 (カレー) · 야키메시,ok,,https://co-trip.jp/article/723616,The article calls 「特製カレー」 a house menu and also describes the thick 「玉子サンド」 and morning 「やきめし」.
+kyoto-056,보루타 (야채와 스테이크),흑모와규 (黒毛和牛) · 교토 채소 코스,ok,,https://boruta.jp/menu/,"웹 확인. The official menu lists ""黒毛和牛ステーキ"" and a reserved add-on ""野菜料理3種""."
+kyoto-057,신파치차야 (젤라토),젤라토 (ジェラート),ok,,https://shinpachichaya.com/,"The shop site is a gelateria whose menu is headed 「ジェラート」, including matcha, pistachio, and lemon flavors."
+kyoto-058,% 아라비카 교토 아라시야마,카페라테,ok,,https://kinabal.co.jp/gokyoto/spot/arabica/,A guide says the most popular drink is the espresso-and-milk 「カフェラテ」.
+kyoto-059,아라시야마 다이젠,사바즈시 (鯖寿司),ok,,https://kyotopi.jp/articles/i9cBH,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. A shop report headlines 「名物！肉厚な鯖寿司」, while the label only says eat-in sushi."
+kyoto-060,아와모치도코로 사와야,아와모치,ok,,https://ja.kyoto.travel/tourism/single01.php?category_id=4&tourism_id=2498,"The city page says the shop has sold only 「粟餅」, in kinako and koshian."
+kyoto-061,소바슈보 이치이,가모세이로 (鴨せいろ),ok,,https://www.taveri.jp/store/ChIJ4-pxnowHAWAR7VxeDb8RR8E,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. The shop text says ""当店一番の人気を誇る鴨せいろ"" and ""自慢の河内鴨せいろ"", and the current label is 41 characters."
+kyoto-062,이나리 후타바,마메다이후쿠 · 오하기 (おはぎ) · 미타라시 당고 (みたらし・団子),ok,,https://tabelog.com/kyoto/A2601/A260601/26007559/dtlrvwlst/B524674445/,"A 2026 visit buys 「豆大福」 and 「おはぎ」, and another page also names 「みたらし団子」."
+kyoto-063,후시미 사카구라코지 (사케 골목),비교 시음 · 골목 내 8개 가게 안주,ok,,https://ja.kyoto.travel/tourism/single01.php?category_id=4&tourism_id=2016,Kyoto tourism calls the specialty 「十八蔵のきき酒セット」 and says eight food shops share an order-across-the-alley menu.
+kyoto-064,데우치 소바·스시 이마후쿠,수타 소바 · 점심 초밥 세트 · 오소리,fix,아나구마 국물소바 (あなぐま汁蕎麦),https://tabelog.com/kyoto/A2601/A260601/26024211/dtlrvwlst/B402728484/,리뷰는 「あなぐま汁蕎麦」를 주문한다. 라벨의 '오소리'만으로는 국물소바가 안 보인다. signature도 아나구마 국물 소바다.
+kyoto-065,사오리 몽블랑 (와구리센몬 사오리),일본 밤,fix,킨시 몽블랑,https://wagurisenmon-saori.com/,"The shop page leads with 錦糸モンブラン「紗」, so 「일본 밤」 names the chestnut rather than the dish."
+kyoto-066,멘야 유코,하치쿠 라멘,ok,,https://yukou-kiyo.com/yukou.html,The shop menu lists 「淡竹 HACHIKU」 and reviews call that shellfish-broth bowl the most popular ramen.
+kyoto-067,메나미,오반자이 모둠 · 오카라 · 나마유바 하루마키,ok,,https://www.menami.jp/,"웹 확인. The shop site tells guests to order 日替わりのおばんざい5種が彩る「おばんざい盛り合わせ」やおから、生ゆば春巻, matching the three-item label."
+kyoto-068,폰토초 마스다,교토 오반자이 · 도빈무시,ok,,https://retty.me/area/PRE26/ARE108/SUB10803/100000226145/,"Michelin files the shop as おばんざい, and a review eats 「松茸とハモの土瓶蒸し」."
+kyoto-069,조식 키신,질냄비,fix,도나베밥,https://ja.kyoto.travel/tourism/single01.php?category_id=4&tourism_id=2467,"The city page says the meal is 「土鍋で炊く白ごはん」 in an 「一飯一汁」 menu, so 「질냄비」 is only the pot."
+kyoto-070,쿠이신보 야마나카,오미규 스테이크 · 함바그 (近江牛),ok,,https://serai.jp/gourmet/1085147,85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. サライは使う肉を「近江牛だけ」とし、最上特選ロースのステーキと「ハンバーグステーキ」を紹介している。
+kyoto-071,류헤이 소바,주와리 소바 (十割) · 잉어 · 장어 (うなぎ),ok,,https://www.mbs.jp/kyoto-chishin/shoku/shokuchishinblog/kayou/73872.shtml,"The shop site lists 「盛りそば」 and the interview recommends 「十割の盛りそば」, 「鯉の刺身」, and 「うなぎの飯蒸し」."
 kyoto-072,타카야마,Winter Special Course,ok,,https://tabelog.com/kyoto/A2601/A260201/26033554/,"웹 확인. 食べログはこの期間のコースを「Winter Special Course」35,000円のみとしている。"
-kyoto-073,벨로지에,제철 재료로 짜는 이노베이티브 중화 오마카세 코스,ok,,https://www.vel-rosier.com/course.html,웹 확인. 공식 코스 페이지는 오마카세만 하고 매달 내용이 바뀐다고 한다. 코스 라벨이 맞다.
-kyoto-074,야키토리 교토 타치바나,고사카 닭 (高坂鶏),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-075,엘리펀트 팩토리 커피,핸드드립 커피 · 카페오레 · 수제 미니 치즈케이크 (チーズケーキ),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-076,킷사 아시지마,오리지널 블렌드 커피 · 아사미야 센차 치즈케이크 (朝宮煎茶チーズケーキ) · 카레 (カレー),fix,아사미야 치즈케이크 (朝宮煎茶チーズケーキ),https://tabelog.com/kyoto/A2601/A260201/26015997/,커피·케이크·카레 세 줄이라 길다. 고유명이 있는 朝宮煎茶チーズケーキ만 남겼다. 페이지는 다시 열지 않았다.
-kyoto-077,토리야 히토미,숯불에 굽는 닭꼬치와 곁들이는 절임,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-078,료리야 오타야,아지 나메로 · 장어 튀김 (うなぎ),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-079,보카 델 비노,제철 재료로 만드는 이탈리안 아라카르트 와 와인,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-080,비건 라멘 우즈 교토,100% 비건 라멘과 비건 오시즈시 등 채소 요리 코스,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-081,비스트로 야나기하라,푸아그라 콩피 · 소 볼살 레드와인 조림 · 신슈 연어 훈제와 제철 채소 마리네,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-082,고코마치 타가와,오마카세 코스,ok,,https://tabelog.com/kyoto/A2601/A260202/26028604/,"웹 확인. Tabelog lists a single 「おまかせコース」 at 「29,040円」 of seasonal ingredients."
-kyoto-083,키야마,백탕,ok,,https://restaurant.ikyu.com/110411,웹 확인. 일휴는 응대가 한 잔의 백탕에서 시작한다고 한다. 짧은 라벨 '백탕'이 그 대표 격이다.
-kyoto-084,산본기 쇼텐,참다랑어 짚불구이 타타키 · 은어 춘권 · 오키나와 아구 돼지 숯불구이,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-085,소바 로지나,저녁 소바 코스,ok,,https://tabelog.com/kyoto/A2601/A260202/26023992/,웹 확인. Tabelog lists a bookable 「夜のろうじなコース」 that includes 粗挽き蕎麦 and 盛り蕎麦.
-kyoto-086,치쿠유안 타로노 아츠모리,따뜻한 면을 찍어 먹는 아츠모리 소바,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-087,사이카,사천요리의 매운맛을 살린 중국요리 오마카세 코스,fix,전복간 아에소바 (鮑の肝の和えそば),https://vokka.jp/7409/,수정 제안. VOKKAは名物メニューとして「鮑と肝の和えそば」を挙げている。
-kyoto-088,기온 오와타리,가쓰오부시 대신 참치포로 낸 국물,fix,교호쿠 순무 후로후키 (京北かぶらのふろふき),https://hitosara.com/0006052080/,"수정 제안. Hitosara names 『京北のかぶらのふろふき』, cooked only in water from Shimogoryo Shrine, as a dish to order, and describes the stock as まぐろ節 rather than katsuobushi."
-kyoto-089,니시부치 한텐,상어지느러미 요리,fix,상어지느러미 백탕조림 (フカヒレ白湯),https://www.amakaratecho.jp/shop/one-dish/1349901_15882.html,수정 제안. A December 2025 feature calls 「フカヒレの白湯（パイタン）スープ煮込み」 the centerpiece brought out in a clay pot.
-kyoto-090,신몬젠 요네무라,프렌치를 바탕으로 한 창작 오마카세 코스 · 요네무라 카레,fix,요네무라 카레 (米村カレー),https://r-yonemura.jp/menu/,수정 제안. The official menu says lunch and dinner are 「おまかせコース」 only and sells the course ending as 「米村の和牛ビーフシチューカレー」.
-kyoto-091,잇키,해산물에 공들인 중화 코스,fix,후카히레 스가니 (フカヒレ姿煮),https://tabelog.com/kyoto/A2601/A260301/26023422/party/,수정 제안. Tabelog lists a named 「フカヒレ姿煮コース」 and marks the cooking as 「魚料理にこだわる」.
+kyoto-073,벨로지에,이노베이티브 중화 오마카세 코스,ok,,https://www.vel-rosier.com/course.html,웹 확인. 공식 코스 페이지는 오마카세만 하고 매달 내용이 바뀐다고 한다. 코스 라벨이 맞다.
+kyoto-074,야키토리 교토 타치바나,교토산 '고사카 닭 (高坂鶏),fix,고사카닭 오마카세,https://www.kyototachibana.com/course.html,"The shop says it serves only 「京都高坂鶏 おまかせフルコース」, so the label stops at the breed name."
+kyoto-075,엘리펀트 팩토리 커피,핸드드립 커피 · 카페오레 · 수제 미니 치즈케이크,ok,,https://kyoto.tips/elephant-factory-coffee,"A menu write-up lists drip coffees including 「EFブレンド」, 「カフェオレ」, and 「自家製ミニチーズケーキ」."
+kyoto-076,킷사 아시지마,아사미야 치즈케이크 (朝宮煎茶チーズケーキ),ok,,https://tabelog.com/kyoto/A2601/A260201/26015997/,85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 커피·케이크·카레 세 줄이라 길다. 고유명이 있는 朝宮煎茶チーズケーキ만 남겼다. 페이지는 다시 열지 않았다.
+kyoto-077,토리야 히토미,츠케모노,fix,야키토리,https://tabelog.com/kyoto/A2601/A260301/26005610/dtlrvwlst/B530377149/,"Reviews describe a charcoal yakitori counter of 「高坂鶏」 skewers, while 「츠케모노」 is only a side."
+kyoto-078,료리야 오타야,아지 나메로 · 장어 튀김 · 깨두부,unverified,,,"Published menus name 「すっぽんの蒸しスープ」 and a vegetable salad, and do not name aji namero, eel fry, or sesame tofu."
+kyoto-079,보카 델 비노,카르초피 페페론치노 · 안티파스토 모둠,ok,,https://map.yahoo.co.jp/v3/place/ebJKprJeO9U/review,A 2026 review orders 「カルチョーフィのペペロンチーノ」 and 「前菜盛り合わせ」. 옛 점(室町)은 2015년에 닫혔고 지금 주소는 木屋町団栗 斎藤町138-9이며 DB와 같다.
+kyoto-080,비건 라멘 우즈 교토,라멘 (ラーメン),ok,,https://vegan-uzu.com/pages/uzu-kyoto,The shop page builds the course around a choice of vegan 「ラーメン」.
+kyoto-081,비스트로 야나기하라,푸아그라 콩피 · 소 볼살 레드와인 조림,ok,,https://kansai-gourmet.com/restaurant/bistro-yanagihara,Michelin lists 「フォワグラのコンフィ」 among the starters and 「牛肉の赤ワイン煮込み」 among the mains.
+kyoto-082,고코마치 타가와,오마카세 코스 29,fix,오마카세 코스,https://tabelog.com/kyoto/A2601/A260202/26028604/,"29는 29,040엔이 잘린 것이다. 타베로그는 29,040엔 오마카세 코스 하나다."
+kyoto-083,키야마,백탕 · 가이세키 코스 (懐石),ok,,https://restaurant.ikyu.com/110411,웹 확인. 일휴는 응대가 한 잔의 백탕에서 시작한다고 한다. 짧은 라벨 '백탕'이 그 대표 격이다.
+kyoto-084,산본기 쇼텐,참다랑어 짚불구이 타타키 · 은어 춘권,ok,,https://lunlunlunch-sweets.blog.jp/archives/27394731.html,Diners order 「本マグロの藁焼きタタキ」 and a photo caption names 「鮎の春巻」.
+kyoto-085,소바 로지나,소바 (そば) · 저녁 소바 코스 (そば),ok,,https://tabelog.com/kyoto/A2601/A260202/26023992/,웹 확인. Tabelog lists a bookable 「夜のろうじなコース」 that includes 粗挽き蕎麦 and 盛り蕎麦.
+kyoto-086,치쿠유안 타로노 아츠모리,모리소바 (もりそば),fix,아츠모리소바,https://kansai-gourmet.com/restaurant/chikuyuan-taro-no-atsumori,"Michelin says the specialty is 「あつもりそば」, which is hot soba rather than 「もりそば」."
+kyoto-087,사이카,전복간 아에소바 (鮑の肝の和えそば),ok,,https://vokka.jp/7409/,85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. VOKKAは名物メニューとして「鮑と肝の和えそば」を挙げている。
+kyoto-088,기온 오와타리,교호쿠 순무 후로후키 (京北かぶらのふろふき),ok,,https://hitosara.com/0006052080/,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. Hitosara names 『京北のかぶらのふろふき』, cooked only in water from Shimogoryo Shrine, as a dish to order, and describes the stock as まぐろ節 rather than katsuobushi."
+kyoto-089,니시부치 한텐,상어지느러미 백탕조림 (フカヒレ白湯),ok,,https://www.amakaratecho.jp/shop/one-dish/1349901_15882.html,85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. A December 2025 feature calls 「フカヒレの白湯（パイタン）スープ煮込み」 the centerpiece brought out in a clay pot.
+kyoto-090,신몬젠 요네무라,오마카세 코스 · 요네무라 카레,fix,요네무라 카레 (米村カレー),https://r-yonemura.jp/menu/,수정 제안. The official menu says lunch and dinner are 「おまかせコース」 only and sells the course ending as 「米村の和牛ビーフシチューカレー」.
+kyoto-091,잇키,후카히레 스가니 (フカヒレ姿煮),ok,,https://tabelog.com/kyoto/A2601/A260301/26023422/party/,85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. Tabelog lists a named 「フカヒレ姿煮コース」 and marks the cooking as 「魚料理にこだわる」.
 kyoto-092,핫슨,오마카세 가이세키 (懐石),ok,,https://tabelog.com/kyoto/A2601/A260301/26002259/,"웹 확인. Tabelog lists 「おまかせ会席（ランチ）」 at 「13,200円」 and describes 「季節の訪れを映す懐石」."
-kyoto-093,히가시야마 츠카사,형식에 얽매이지 않는 오마카세 코스,fix,샤리죽 (シャリ粥),https://www.kiwamino.com/articles/interviews/15962,"수정 제안. The chef says he always serves 「シャリ粥」, vinegared rice loosened with kelp stock, and fresh spring rolls."
-kyoto-094,덴푸라 쿄보시,직접 만든 소금과 레몬즙에 적신 무즙,fix,덴푸라 오마카세,https://magazine.hitosara.com/article/2426/,"수정 제안. Hitosara says the menu is 「おまかせのコースのみ」, with homemade salt, citrus, and grated daikon used only as the dipping condiments."
-kyoto-095,무게산보 살롱 드 무게,진한 말차 파르페 · 몽블랑 파르페 (モンブラン・パフェ) · 갓 만든 혼와라비모치,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-096,스미요시,사천 마파두부 · 상하이 게 미소 샥스핀 수프 · XO 볶음밥,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-097,스시 마츠모토,적초와 소금을 블렌드한 샤리로 쥐는 에도마에 스시 오마카세,fix,적초 샤리 스시,https://www.amakaratecho.jp/shop/1334761_15194.html,"웹 확인. 아마카라 데초는 적초 두 종류를 섞은 샤리의 에도마에 오마카세라고 한다. 현재 문장이 팝업에 길고, '에도마에 스시'만 남기면 적초가 빠진다."
-kyoto-098,젠 카페,주문 후 만드는 구즈모치 · 제철 화과자 센차 세트 · 계절 과일 산도,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
+kyoto-093,히가시야마 츠카사,샤리죽 (シャリ粥),ok,,https://www.kiwamino.com/articles/interviews/15962,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. The chef says he always serves 「シャリ粥」, vinegared rice loosened with kelp stock, and fresh spring rolls."
+kyoto-094,덴푸라 쿄보시,덴푸라 오마카세,ok,,https://magazine.hitosara.com/article/2426/,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. Hitosara says the menu is 「おまかせのコースのみ」, with homemade salt, citrus, and grated daikon used only as the dipping condiments."
+kyoto-095,무게산보 살롱 드 무게,진한 말차 파르페 · 몽블랑 파르페 (モンブラン・パフェ) · 갓 만든 혼와라비모치,ok,,https://kikunoi.jp/restaurant/muge.html,"The Kikunoi page lists 「無碍山房濃い抹茶パフェ」 and 「できたて本わらび餅」, and a visit note also calls the montblanc parfait popular."
+kyoto-096,스미요시,사천 마파두부 · 상하이 게 미소 샥스핀 수프 · XO 볶음밥,ok,,https://sumiyoshi.storeinfo.jp/pages/1664245/menu,"The dinner menu lists 「四川麻婆豆腐」 and 「上海蟹味噌入りフカヒレスープ」, and a guide lists 「ＸＯ炒飯」."
+kyoto-097,스시 마츠모토,적초 샤리 스시,ok,,https://www.amakaratecho.jp/shop/1334761_15194.html,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 웹 확인. 아마카라 데초는 적초 두 종류를 섞은 샤리의 에도마에 오마카세라고 한다. 현재 문장이 팝업에 길고, '에도마에 스시'만 남기면 적초가 빠진다."
+kyoto-098,젠 카페,주문 후 만드는 구즈모치 · 제철 화과자 센차 세트,ok,,https://www.walkerplus.com/article/1164789/,Walker calls 「特製くずもち」 the board item and also shows a seasonal 「上生菓子とドリンクのセット」.
 kyoto-099,코리스,명물 클럽하우스 샌드위치 · 소 혀 스튜 · 함바그,ok,,https://retty.me/area/PRE26/ARE112/SUB11201/100000060745/menu/,"웹 확인. Retty's menu lists 「クラブハウスサンド」 and 「ハンバーグ」, and a separate menu page prices 「タンシチュー」 at 4000 yen."
-kyoto-100,곤베에,오야코동 · 게이란 우동 · 닭 난반,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-101,기온 요로즈야,오야코동,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-102,탄,자연농법 채소로 차리는 이치주산사이 밥상 · 제철 채소 구이,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-103,광둥찬칸 호히,가라시도리 · 가라시소바 · 슈마이 (焼売),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-104,오가와,자루 소바 (ざるそば) · 오리 소금구이 가모 시오야키 · 야키미소,fix,자루 소바·가모시오야키,https://tabelog.com/kyoto/A2601/A260503/26000389/dtlrvwlst/B527925491/,"수정 제안. A Tabelog review orders ""ざる 1300円"" and ""鴨塩焼 1500円"", and the current label is 37 characters."
-kyoto-105,이쓰쓰,소바 세트 (そば) · 와쿠덴 명물 사바즈시 · 모리 소바 (そば),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-106,테우치 소바 카네이,자루 소바 (ざるそば) · 오리 소바·가모난반 · 매운 무즙 소바,ok,,https://osumituki.com/udon/137767.html,"웹 확인. A menu note says the basics are 「ざる・辛味大根・荒挽き・山かけ・鴨ざる・かけ・梅おろし」, covering zarusoba, spicy-radish soba, and duck soba."
-kyoto-107,잇콘 우에하라,장어찜 등 제철 재료로 꾸린 가이세키 코스,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-108,코카게,사바즈시 (鯖寿司) · 자루 소바 (ざるそば) · 오리 소바 (そば),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
+kyoto-100,곤베에,오야코동 · 게이란 우동 · 닭 난반,ok,,https://soba-gion.jp/index.php/soba_udon/,"The shop menu lists 「けいらん」 and 「鳥なんば」, and the shop calls 「親子丼」 its most-ordered bowl."
+kyoto-101,기온 요로즈야,네기 우동 · 오야코동,ok,,https://guide.michelin.com/jp/ja/kyoto-region/kyoto/restaurant/gion-yorozuya,"Michelin says 「葱で覆い尽くされたうどんが看板」, and a review also orders 親子丼."
+kyoto-102,탄,제철 채소 구이,ok,,https://selection.tabelog.com/kyoto/A2601/A260301/26027731/,The shop text calls grilled seasonal vegetables 「旬のお野菜を使用した焼野菜」 and 「自慢の一品」.
+kyoto-103,광둥찬칸 호히,가라시도리 · 가라시소바 · 슈마이 (焼売),ok,,https://kyotot5.jp/interview/soup-41/,The interview treats 「からし鶏」 and 「からしそば」 as the popular plates and also describes 「焼売」.
+kyoto-104,오가와,자루 소바 · 가모시오야키,ok,,https://tabelog.com/kyoto/A2601/A260503/26000389/dtlrvwlst/B527925491/,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. A Tabelog review orders ""ざる 1300円"" and ""鴨塩焼 1500円"", and the current label is 37 characters."
+kyoto-105,이쓰쓰,소바 세트 · 와쿠덴 명물 사바즈시 · 모리 소바 (もりそば),ok,,https://www.wakuden.jp/ryotei/itsutsu/,"The Wakuden page lists 「蕎麦のセット」, 「もり蕎麦」, and single plates including 「鯖寿司」."
+kyoto-106,테우치 소바 카네이,자루 소바 (ざるそば) · 오리 소바 · 가모난반,ok,,https://osumituki.com/udon/137767.html,"웹 확인. A menu note says the basics are 「ざる・辛味大根・荒挽き・山かけ・鴨ざる・かけ・梅おろし」, covering zarusoba, spicy-radish soba, and duck soba."
+kyoto-107,잇콘 우에하라,장어찜,unverified,,,"A menu example puts 「国産うなぎ」 under grilled items and names suppon nabe and donabe rice, without steamed eel."
+kyoto-108,코카게,사바즈시 (鯖寿司) · 자루 소바 (ざるそば) · 오리 소바,ok,,https://www.asahi.com/and/travel/article/16193357,"Asahi calls winter 「鴨汁そば」 a specialty and says lunch can add 「鯖寿司」 to the soba, which reviews order as 「ざる蕎麦」."
 kyoto-109,첸치,이노베이티브 이탈리안 코스,fix,페르슈우 (ペルシュウ),https://ebisu-gourmet.blog.jp/archives/52027782.html,수정 제안. A course report says 「ペルシュウ。cenciに来たらこれを食べずには帰れません」.
-kyoto-110,쿄 세이카,중국 고전 문헌의 레시피를 재현한 코스 · 질냄비 상어지느러미 (砂鍋魚翅),fix,후카히레 스가니 (フカヒレ姿煮),http://kyoseika.com/?p=604,수정 제안. The reopening notice lists 「フカヒレ姿煮」 under special dishes and says formal service resumed in October 2026.
+kyoto-110,쿄 세이카,질냄비 상어지느러미 (砂鍋魚翅),fix,후카히레 스가니 (フカヒレ姿煮),http://kyoseika.com/?p=604,수정 제안. The reopening notice lists 「フカヒレ姿煮」 under special dishes and says formal service resumed in October 2026.
 kyoto-111,히가시야마 오가타,저녁 일본요리 코스,ok,,https://tabelog.com/kyoto/A2601/A260301/26036476/,웹 확인. Tabelog lists the evening offering as 「季節のおまかせ」 and shows dinner hours from 16:00.
-kyoto-112,라핀타이카,엄선한 와인과 곁들이는 이탈리안 일품 요리,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-113,이판차이 다나카,중국요리 코스,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-114,비스트로 스리지에,아침·점심 메뉴와 저녁 알라카르트 비스트로 요리,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-115,무기노 요아케,수량 한정 도나베 숯불 고기밥,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-116,미스터 교자,교자 1인분 6개 · 오이 절임 · 가라아게,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
+kyoto-112,라핀타이카,오징어 속채움,fix,전채 모둠 (前菜盛り合わせ),https://kansai-gourmet.com/restaurant/lapintaika,미쉐린 2026은 「前菜の盛り合わせは各地の料理が集約する」라고 한다. 오징어 속채움(カラマリリピエニ)은 한 식사회가 전채 접시 안의 한 칸으로 적은 것이라 대표 이름으로는 좁다.
+kyoto-113,이판차이 다나카,중국요리 코스,ok,,https://www.diners.co.jp/ja/magazine/article/kyoto/yi_pan_cai_tanaka.html,Diners says the restaurant serves a seated course of Cantonese dishes at set start times.
+kyoto-114,비스트로 스리지에,아침,fix,알자스 슈크루트,https://www.mbs.jp/kyoto-chishin/shoku/shokuchishinblog/kayou/79789.shtml,"「아침」 is a meal time, while the write-up recommends 「アルザス風シュークルート」 as the plate to order."
+kyoto-115,무기노 요아케,중화소바 (中華そば) · 게 중화소바 · 소고기 간장 중화소바,ok,,https://guide.michelin.com/jp/ja/kyoto-region/kyoto/restaurant/muginoyoake,"Michelin names 「帆立と山椒」 and 「牛醤油と山椒」 chuka soba, and diners also record a limited 「蟹味噌中華そば」."
+kyoto-116,미스터 교자,교자 1인분 6개 · 오이 절임 · 가라아게,ok,,https://mr-gyo-za.com/about,"The shop lists 「ギョーザ 一人前」 at 357 yen, 「キュウリの丸漬け」 at 204 yen, and 「唐揚」."
 kyoto-117,우오즈야,저녁 오마카세 일본요리 코스,ok,,https://dishnote.com/ja/restaurants/156648,"웹 확인. Dishnote lists one night menu, 「おまかせコース」, at 「¥35,000」."
-kyoto-118,마시로,우미 · 와인 페어링,fix,우미 (雲丹),https://www.amakaratecho.jp/shop/one-dish/1349661_15882.html,"수정 제안. Amakara says the course opens with 「『雲丹』と書いて『うみ』と読ませる定番のアミューズ」, while the listed pairing prices are drinks."
+kyoto-118,마시로,우미 (雲丹),ok,,https://www.amakaratecho.jp/shop/one-dish/1349661_15882.html,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. Amakara says the course opens with 「『雲丹』と書いて『うみ』と読ませる定番のアミューズ」, while the listed pairing prices are drinks."
 kyoto-119,무로마치 와쿠덴,제철 가이세키 코스 (懐石) · 겨울 게 코스 · 탄바 소고기 샤부샤부,fix,가라스미 모치 (からすみもち),https://yotti284.blog.fc2.com/blog-entry-2211.html,수정 제안. A meal report calls 「名物のからすみもち」 the grilled rice cake wrapped in house-cured bottarga.
-kyoto-120,센,구운 고등어초밥 · 교토 오리 전골,fix,아부리 사바즈시 (あぶり鯖寿司),https://intojapanwaraku.com/travel/253579/,"수정 제안. Waraku lists 「あぶり鯖寿司」 among the popular closings, while duck is only one meat choice in that month's pot."
-kyoto-121,시로,시마네·교토 식재료로 짓는 약 13품 오마카세 코스 · 와인·티 페어링,fix,대아나고 프리트 (大アナゴのフリット),https://magazine.hitosara.com/article/4658/,수정 제안. Hitosara calls 「大アナゴのフリット、プロシュート乗せ」 a standard plate on the Shimane-Kyoto course.
+kyoto-120,센,아부리 사바즈시 (あぶり鯖寿司),ok,,https://intojapanwaraku.com/travel/253579/,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. Waraku lists 「あぶり鯖寿司」 among the popular closings, while duck is only one meat choice in that month's pot."
+kyoto-121,시로,시마네 · 두 달마다 조금씩 바뀜 · 와인·티 페어링,fix,대아나고 프리트 (大アナゴのフリット),https://magazine.hitosara.com/article/4658/,수정 제안. Hitosara calls 「大アナゴのフリット、プロシュート乗せ」 a standard plate on the Shimane-Kyoto course.
 kyoto-122,토리사키,야키토리와 마무리 오야코동,ok,,https://tabelog.com/kyoto/A2601/A260202/26033122/dtlrvwlst/B533288120/,웹 확인. An August 2026 review lists the yakitori skewers and then 「親子丼とそぼろ丼のミニサイズ」 for the rice.
-kyoto-123,히로사와,셰프 시그니처인 숯불 차슈 · 상어지느러미 통찜 · 탄탄면,fix,가마구이 차슈 (叉焼),https://gochisosan.com/interview/hirosawa/,"수정 제안. The shop interview titles the specialty 「廣澤」の名物 釜焼き 叉焼, grilled in the kiln visible from the counter."
-kyoto-124,무로마치 카지,전채 모둠 · 어른의 감자샐러드 · 재료마다 썰기를 달리한 제철 회,fix,어른의 감자샐러드 (大人のポテトサラダ),https://hitosara.com/0006065077/person.html,"수정 제안. The chef's own pick is 『大人のポテトサラダ』, mashed potato bound with egg-and-oil mayonnaise."
-kyoto-125,아야노코지 카라츠,제철 가이세키 코스 (懐石),fix,제철 회석 코스 (会席),http://www.karatu.jp/,"수정 제안. The restaurant site titles itself 「京都の会席」 and sells a seasonal course, not a plate named 懐石."
-kyoto-126,와쇼쿠 하루,고등어초밥 · 옥돔 비늘튀김 · 노도구로 소금구이,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
+kyoto-123,히로사와,가마구이 차슈 (叉焼),ok,,https://gochisosan.com/interview/hirosawa/,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. The shop interview titles the specialty 「廣澤」の名物 釜焼き 叉焼, grilled in the kiln visible from the counter."
+kyoto-124,무로마치 카지,어른의 감자샐러드 (大人のポテトサラダ),ok,,https://hitosara.com/0006065077/person.html,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. The chef's own pick is 『大人のポテトサラダ』, mashed potato bound with egg-and-oil mayonnaise."
+kyoto-125,아야노코지 카라츠,제철 회석 코스 (会席),ok,,http://www.karatu.jp/,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. The restaurant site titles itself 「京都の会席」 and sells a seasonal course, not a plate named 懐石."
+kyoto-126,와쇼쿠 하루,사바즈시 (鯖寿司) · 옥돔 비늘튀김 · 노도구로 소금구이,ok,,http://erisekiya.cocolog-nifty.com/kyototokyo/2015/08/post-6e54.html,"A visit eats 「甘鯛のうろこ揚げ」 and 「晴ル風」 maki, and a later article calls 「晴ル風鯖寿し」 the house saba sushi."
 kyoto-127,쿄추카 마키사다,오마카세 디너 코스,ok,,https://tabelog.com/kyoto/A2601/A260202/26038357/,"웹 확인. Tabelog calls 「ディナーおまかせコース」 the house push and prices 「おまかせディナーコース」 at 19,800円."
-kyoto-128,토리노코지 야마기시,흑왕 (黒王),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-129,토리카고,도호쿠산 다테 닭으로 굽는 꼬치 11종 코스,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-130,두 피유,가메오카산 토마토 타르틀렛,fix,30종 채소 샐러드,https://guide.michelin.com/jp/ja/kyoto-region/kyoto/restaurant/deux-filles,"수정 제안. Michelin says 「30種の野菜サラダが定番」, and no retrieved page names a Kameoka tomato tartlet."
-kyoto-131,사료 텟신,다이고 소바 · 하루 10그릇 한정 교토 오리 난반·오리 세이로,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-132,사케토 사카나 DNA,후쿠이현 오바마에서 매일 아침 직송되는 생선 회·생선꼬치…,fix,오바마 회·생선꼬치,https://www.saketosakanadna.com/,수정 제안. The official site says the fish is 「小浜から直送」 and lists 造り together with 「魚串炭火焼き」.
-kyoto-133,소노바,직접 치는 100% 메밀 소바 · 청어 소바 (そば) · 오니오로시 소바,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-134,스시젠,시가현산 고시히카리로 만든 치라시즈시 · 아나고 초밥 · 오시즈시,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-135,아스페르주 블랑슈,기슈 비장탄 숯불로 굽는 프렌치 오마카세 코스,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-136,에이타로야,명물 모둠회와 생선 요리 · 니혼슈·소주,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-137,이즈겐,초밥 (寿司),fix,교즈시 (京寿司),https://guide.michelin.com/jp/ja/kyoto-region/kyoto/restaurant/izugen,수정 제안. Michelin says a 「京寿司の盛り合わせ」 gives the three Kyoto styles 鯖、箱、巻.
-kyoto-138,코메도코로 이나모토,쌀에 어울리는 일품요리,fix,솥밥·튀김,https://tabelog.com/kyoto/A2601/A260101/26040610/,"signature 기준. 라벨 '쌀에 어울리는 일품요리'는 종류 설명이고, signature는 마무리 솥밥과 튀김이다. DB notice에 2026년 10월 후기의 이전 언급이 있으나 가게 공지는 없고 이번에도 확인하지 못했다."
+kyoto-128,토리노코지 야마기시,흑사쓰마 닭 '흑왕 (黒王),fix,흑왕 오마카세,https://torinokoji-yamagishi.com/menu,"The menu is 「黒王おまかせコース」 of grilled 黒さつま鶏, so the label stops at the breed name."
+kyoto-129,토리카고,꼬치 11종 코스,ok,,https://torikago-kyoto.com/,The shop page offers only 「おまかせコース 11種」.
+kyoto-130,두 피유,30종 채소 샐러드,ok,,https://guide.michelin.com/jp/ja/kyoto-region/kyoto/restaurant/deux-filles,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. Michelin says 「30種の野菜サラダが定番」, and no retrieved page names a Kameoka tomato tartlet."
+kyoto-131,사료 텟신,다이고 소바 · 오리 세이로,ok,,https://tabelog.com/kyoto/A2601/A260202/26041180/dtlmenu/,The menu lists 「醍醐そば」 and 「至福の鴨せいろセット」.
+kyoto-132,사케토 사카나 DNA,오바마 회 · 생선꼬치,ok,,https://www.saketosakanadna.com/,85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. The official site says the fish is 「小浜から直送」 and lists 造り together with 「魚串炭火焼き」.
+kyoto-133,소노바,주와리 · 니신소바 (にしんそば) · 오니오로시 소바,ok,,https://kyo-soku.com/2023/08/08/sonoba-kyoto/,"The opening menu lists 「もりそば」, 「辛味おろしそば」, and 「ニシンと大和芋のそば」, and Michelin calls the noodles 手打ち十割."
+kyoto-134,스시젠,아나고 초밥 · 오시즈시,ok,,https://guide.michelin.com/jp/ja/kyoto-region/kyoto/restaurant/sushizen,"Michelin says 「穴子ちらし」 sells out, and a shop note also lists 押し寿司."
+kyoto-135,아스페르주 블랑슈,프렌치 오마카세 코스,ok,,https://www.tablecheck.com/ja/aspergeblanche,"TableCheck lists dinner as 「お任せコース」 at 9,500 yen and 11,500 yen."
+kyoto-136,에이타로야,명물 모둠회와 생선 요리 · 니혼슈·소주,ok,,https://tabelog.com/kyoto/A2601/A260202/26000459/,A review starts with 「名物のお造り盛り合わせ」 of seasonal fish.
+kyoto-137,이즈겐,교즈시 (京寿司),ok,,https://guide.michelin.com/jp/ja/kyoto-region/kyoto/restaurant/izugen,85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. Michelin says a 「京寿司の盛り合わせ」 gives the three Kyoto styles 鯖、箱、巻.
+kyoto-138,코메도코로 이나모토,솥밥 · 튀김,ok,,https://tabelog.com/kyoto/A2601/A260101/26040610/,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. signature 기준. 라벨 '쌀에 어울리는 일품요리'는 종류 설명이고, signature는 마무리 솥밥과 튀김이다. DB notice에 2026년 10월 후기의 이전 언급이 있으나 가게 공지는 없고 이번에도 확인하지 못했다."
 kyoto-139,텐류지 시게츠,유키 (雪) · 쓰키 (月) · 하나 (花),ok,,https://www.tenryuji.com/shigetsu/,"웹 확인. Tenryuji lists the three courses as 雪（一汁五菜）3,800円, 月（一汁六菜）6,500円, and 花（一汁七菜）9,000円."
-kyoto-140,숙성돈 카와무라,숙성 돼지·희소 브랜드 돼지 돈카츠 정식 · 게살 크림 크로켓 · 점보 새우튀김,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-141,라멘야 후지토라,쇼유 라멘 (醤油ラーメン) · 아지타마 쇼유 라멘 (醤油ラーメン) · 계절 한정 라멘,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
+kyoto-140,숙성돈 카와무라,숙성 돼지 · 희소 브랜드 돼지 돈카츠 정식,ok,,https://guide.michelin.com/jp/ja/kyoto-region/kyoto/restaurant/jukuseibuta-kawamura,Michelin says the shop hangs its sign on 熟成豚 and lines up many 銘柄豚 tonkatsu sets.
+kyoto-141,라멘야 후지토라,쇼유 라멘 (醤油ラーメン) · 아지타마 쇼유 라멘 · 완탕,ok,,https://noodlers.jp/fdtr01/,"A menu photo lists 「醤油らぁ麺」, 「味玉醤油らぁ麺」, and 「わんたん醤油らぁ麺」."
 kyoto-142,라멘 토히치,특제 닭 간장 라멘 · 니보시 라멘 · 기간 한정 라멘,ok,,https://www.leafkyoto.net/store/241114-kyoto-hitouchi/,"웹 확인. Leaf Kyoto says 生揚げ醤油で作る清湯ラーメンが名物 and names the bowl 鶏醤油らぁ麺, matching the chicken-soy ramen in the label."
-kyoto-143,텐와카,일본술·와인 페어링,fix,두부 덴푸라 (豆腐の天ぷら),https://otonami.jp/experiences/tenjaku/,"수정 제안. Otonami says the main tempura is 「豆腐の天ぷら」, devised by the previous owner as the house specialty."
-kyoto-144,콘부토멘 키이치,다시마 라멘 (昆布らぁめん),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-145,킷사 마드라그,코로나의 달걀 샌드위치 (コロナの玉子サンド) · 모닝 A세트 · 철판 나폴리탄 (ナポリタン),fix,코로나 달걀샌드 (コロナの玉子サンド),http://madrague.info/,"수정 제안. The official menu lists コロナの玉子サンドイッチ at 1,180 yen, and the current label is far over 36 characters."
-kyoto-146,노미노코지 야마기시,두툼한 고등어 초밥 · 교토 아카도리 가라아게 · 야키교자 (餃子),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-147,니쿠료리 아라카와,생고기 사시미·육회 모둠 · 주인장 추천 코스,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-148,사케도코로 테라야마,제철 재료로 만든 술안주와 튀김 · 사케,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-149,오텔 드 오가와,가라아게·구지 가라아게 (からあげ),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-150,교라쿠 야키니쿠 야부,원조 두툼한 대파 말이 양념 소고기 · A5 센다이규 샤토브리앙 · 와규 아부리 타타키,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-151,요코초,모둠 회,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-152,교토에키마에 사카바 주라쿠다이,유바 피자 (湯葉) · 교유바 술지게미 나베 (京湯葉聚楽第酒粕鍋) · 교가모 꼬치,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-153,오코노미야키 요시노,오징어 구이 · 오뎅 (おでん),fix,부타타마 (豚玉),https://serai.jp/tour/1133089,"웹 확인. 사라이는 이 집에서 먹은 대표로 「豚玉」을 적고, signature도 부타타마(豚玉)로 시작한다. 라벨은 오징어 구이와 오뎅만 남겼다."
-kyoto-154,기온 로한,명물 사바 샌드 (鯖サンド),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
+kyoto-143,텐와카,두부 덴푸라 (豆腐の天ぷら),ok,,https://otonami.jp/experiences/tenjaku/,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. Otonami says the main tempura is 「豆腐の天ぷら」, devised by the previous owner as the house specialty."
+kyoto-144,콘부토멘 키이치,다시마 라멘 (昆布らぁめん),ok,,https://itutuji.com/kiichi,The shop page centers the visit on 「昆布らぁめん」 with a kombu tasting.
+kyoto-145,킷사 마드라그,코로나 달걀샌드 (コロナの玉子サンド),ok,,http://madrague.info/,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. The official menu lists コロナの玉子サンドイッチ at 1,180 yen, and the current label is far over 36 characters."
+kyoto-146,노미노코지 야마기시,사바즈시 (鯖寿司) · 교토 아카도리 가라아게 · 야키교자,ok,,https://tabelog.com/kyoto/A2601/A260202/26037932/,The shop text says to order 「肉厚でジューシーな鯖寿司」 to close the meal.
+kyoto-147,니쿠료리 아라카와,생고기 사시미 · 육회 모둠 · 주인장 추천 코스,ok,,https://tabelog.com/matome/8320/,A roundup says the omakase includes liver and tongue sashimi and a 「肉刺身」 assortment.
+kyoto-148,사케도코로 테라야마,제철 재료로 만든 술안주와 튀김 · 사케,fix,와규 숯불 샌드위치,https://www.mbs.jp/kyoto-chishin/shoku/shokuchishinblog/kayou/79235.shtml,"The label is a sentence about snacks and sake, while the article calls 「和牛炭焼サンドイッチ」 a longtime 名物."
+kyoto-149,오텔 드 오가와,가라아게 (からあげ) · 송이버섯 튀김,ok,,https://www.tjapan.jp/food/17728607,The article features 「とりのからあげ」 of air-dried wings as the plate to order.
+kyoto-150,교라쿠 야키니쿠 야부,A5 센다이규 샤토브리앙 · 와규 아부리 타타키,ok,,https://kyoraku-yabu.com/menu,The menu lists 「和牛シャトーブリアン」 and 「やぶ秘伝の味 和牛炙りタタキ」.
+kyoto-151,요코초,모둠 회 · 흰살 생선,ok,,https://tabelog.com/kyoto/A2601/A260202/26006085/dtlrvwlst/B524264318/,A review calls 「刺身盛り合わせ」 the house sashimi of that day's fish.
+kyoto-152,교토에키마에 사카바 주라쿠다이,유바 피자 · 교유바 술지게미 나베 (京湯葉聚楽第酒粕鍋) · 교가모 꼬치,ok,,https://jurakudai-kyoto.com/course/,"공식 코스에 「京湯葉聚楽第酒粕鍋」와 京鴨串, 京湯葉ピザ가 함께 적혀 있다."
+kyoto-153,오코노미야키 요시노,부타타마 (豚玉),ok,,https://serai.jp/tour/1133089,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 웹 확인. 사라이는 이 집에서 먹은 대표로 「豚玉」을 적고, signature도 부타타마(豚玉)로 시작한다. 라벨은 오징어 구이와 오뎅만 남겼다."
+kyoto-154,기온 로한,명물 사바 샌드 (鯖サンド),ok,,https://discoverjapan-web.com/article/73966,디스커버 재팬은 「名物 鯖サンド」라고 이 집의 고등어 샌드를 적는다.
 kyoto-155,기온 스시 타쿠,대장 오마카세 코스,ok,,https://tabelog.com/kyoto/A2601/A260301/26040681/dtlmenu/,"웹 확인. Tabelog lists 「鮨天コース」 at 12,000円 and 「鮨天神戸牛コース」 at 15,000円, calling the latter the chef’s 「上おまかせコース」."
-kyoto-156,모쿠,가다랑어 타타키 등 창작 안주,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-157,사쿠라 바,우동 (うどん),fix,해산물 안주·우동,https://teitarakuen.hatenablog.com/entry/2025/03/17/%E4%BA%AC%E9%83%BD_%E6%B8%85%E6%B0%B4%E4%BA%94%E6%9D%A1_%E5%91%B3%E3%81%AE%E5%B1%85%E9%85%92%E5%B1%8B%E3%80%8C%E6%AB%BB%E3%83%90%E3%83%BC%E3%80%8D_%E8%8F%9C%E3%81%AE%E8%8A%B1%E3%81%8B%E3%82%89,"수정 제안. A 2025 visit orders sashimi and small plates, then finishes with 「〆は餡かけ料理のけいらんうどん」."
-kyoto-158,히이라기테이,교토 오반자이 (おばんざい),fix,오우미 지도리 (淡海地鶏),https://tabelog.com/kyoto/A2601/A260201/26031016/,signature 기준. 문장은 시가 토종닭 淡海地鶏 타타키·야키토리로 시작하고 오반자이는 뒤에 있다. 라벨은 오반자이만 남겼다. 어느 쪽이 더 팔리는지는 웹으로 확인하지 않았다.
-kyoto-159,카라세미테이,숙성 돈카츠 (とんかつ) · 교토 채소 바냐카우다 · 특제 진저에일,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-160,나카에,점심 일일 정식,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-161,라쿠안,제철 생선 요리 · 청어·가지 같은 교토식 안주,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-162,야키니쿠 키노에,명물 와규 육회 (ユッケ) · A5 와규 야키니쿠 코스 (和牛・焼肉) · 점심 바라네기 세트,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-163,이자카야 니에후,방어 소금 타타키 · 빙어 튀김,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-164,카네구라,고기 전골 등 와규 요리,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-165,이쿠스카페 아라시야마 본점,자리에서 직접 구워 먹는 당고·떡 세트 · 텐류지 파르페 (天竜寺パフェ) · 말차 와라비모치 세트,fix,텐류지 파르페 (天竜寺パフェ),https://tabelog.com/kyoto/A2601/A260403/26005251/,세 가지 디저트라 길다. signature에 한자가 있는 天竜寺パフェ만 남겼다. 페이지는 다시 열지 않았다.
-kyoto-166,오가와 커피 교토역점,모닝 세트 · 교토 식재료 샌드위치 · 핸드드립 커피,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-167,츠쿠모 우동 시오코지 본점,치킨 에그 카레 우동 (カレーうどん) · 맥주 세트,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-168,스미즈미도,이로리 숯불구이 · 오미 흑계·제철 채소 숯불구이 · 멧돼지 숯불구이,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-169,모리타야 JR교토이세탄점,와규 스키야키 (和牛・すき焼き) · 샤부샤부 (しゃぶしゃぶ) · 서로인 스테이크 (ステーキ),fix,와규 스키야키,http://aquadina.com/kyoto/spot/2509/,"수정 제안. Aquadina calls ""すき焼き"" the 名物, and the current label is 51 characters."
-kyoto-170,긴조 라멘 쿠보타,긴조 츠케멘 미소 · 멘야 테이가쿠 특주면,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-171,교토 와쿠덴,도미 흑초밥 (鯛の黒寿司) · 교토 카이세키 코스 (懐石),fix,도미 흑초밥 (鯛の黒寿司),https://tabelog.com/kyoto/A2601/A260101/26000863/,표기 기준. 같은 DB의 가이세키 14곳은 '가이세키'인데 여기만 '카이세키'다. 일본어 懐石은 같다. 도미 흑초밥의 한자는 signature와 같다. 페이지는 다시 열지 않았다.
-kyoto-172,카메야 무츠,마츠카제: 된장 풍미에 흑깨를 뿌린 카스텔라풍 구운 과자 (松風),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kyoto-173,호센 JR신칸센 교토역점,단바 다이나곤 팥 단팥죽·화과자 · 밤 킨톤,fix,단바 다이나곤 젠자이,http://aquadina.com/kyoto/spot/2601/,"수정 제안. Aquadina names the popular cafe bowl ""丹波大納言ぜんざい"", which is zenzai rather than 단팥죽."
-kyoto-174,시즈야판 교토역점,단팥빵 전문,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
+kyoto-156,모쿠,가다랑어 타타키,fix,와규꼬치 도테니,https://news.livedoor.com/article/detail/26282735/,"기사는 「名物・和牛串のどて煮」를 내세우고, 가다랑어 타타키는 명물로 나오지 않는다."
+kyoto-157,사쿠라 바,해산물 안주 · 우동,ok,,https://teitarakuen.hatenablog.com/entry/2025/03/17/%E4%BA%AC%E9%83%BD_%E6%B8%85%E6%B0%B4%E4%BA%94%E6%9D%A1_%E5%91%B3%E3%81%AE%E5%B1%85%E9%85%92%E5%B1%8B%E3%80%8C%E6%AB%BB%E3%83%90%E3%83%BC%E3%80%8D_%E8%8F%9C%E3%81%AE%E8%8A%B1%E3%81%8B%E3%82%89,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. A 2025 visit orders sashimi and small plates, then finishes with 「〆は餡かけ料理のけいらんうどん」."
+kyoto-158,히이라기테이,오우미 지도리 (淡海地鶏),ok,,https://tabelog.com/kyoto/A2601/A260201/26031016/,85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. signature 기준. 문장은 시가 토종닭 淡海地鶏 타타키·야키토리로 시작하고 오반자이는 뒤에 있다. 라벨은 오반자이만 남겼다. 어느 쪽이 더 팔리는지는 웹으로 확인하지 않았다.
+kyoto-159,카라세미테이,숙성 돈카츠 · 교토 채소 바냐카우다 · 특제 진저에일,ok,,https://kinabal.co.jp/gokyoto/spot/karasemitei/,소개문은 숙성 로스와 「前菜のバーニャカウダ」를 이 집의 구성으로 적는다.
+kyoto-160,나카에,제철 해산물 · 오뎅 (おでん) · 점심 일일 정식,ok,,https://kyotopi.jp/articles/xtmkO,기사는 「おでんからラーメン」과 「日替わり定食」을 이 집 메뉴로 적는다.
+kyoto-161,라쿠안,제철 생선 요리 · 청어 · 가지 같은 교토식 안주,unverified,,,검색 조각은 「新鮮で美味しいお魚」과 가지 요리를 흩어 적을 뿐 청어는 나오지 않는다.
+kyoto-162,야키니쿠 키노에,명물 와규 육회 (ユッケ) · A5 와규 야키니쿠 코스,ok,,https://kyoto-hannarism.com/yakinikukinoe-yukkelunch/,글은 「和牛ユッケが名物」인 야키니쿠 가게라고 적는다.
+kyoto-163,이자카야 니에후,방어 소금 타타키 · 빙어 튀김,fix,닭모모 소금튀김,https://brutus.jp/post-330370/,"브루타스는 「鶏もも塩唐揚げ900円は必食」이라 하고, 방어 타타키와 빙어 튀김은 확인되지 않는다."
+kyoto-164,카네구라,고기 전골,ok,,https://magazine.tabelog.com/articles/206884,타베로그 매거진은 간판을 「伖（かねぐら）肉鍋」라고 적는다.
+kyoto-165,이쿠스카페 아라시야마 본점,당고 · 텐류지 파르페 (天竜寺パフェ),ok,,https://tabelog.com/kyoto/A2601/A260403/26005251/,85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 세 가지 디저트라 길다. signature에 한자가 있는 天竜寺パフェ만 남겼다. 페이지는 다시 열지 않았다.
+kyoto-166,오가와 커피 교토역점,모닝 세트 · 교토 식재료 샌드위치 · 핸드드립 커피,ok,,https://www.oc-ogawa.co.jp/data/KYOTOSTATION/MorningMenu/MorningMenu240902.pdf,역점 모닝 메뉴에 「スペシャルモーニング」과 오리지널 블렌드가 있다.
+kyoto-167,츠쿠모 우동 시오코지 본점,치킨 에그 카레 우동 · 맥주 세트,ok,,https://tabelog.com/kyoto/A2601/A260101/26031063/,가게 소개는 「人気No.1は『鶏卵カレーうどん』」과 ビールセット를 적는다.
+kyoto-168,스미즈미도,화로 · 오미 흑계 · 제철 채소 숯불구이,ok,,https://isozumi.jp/sumizumido/,공식 메뉴에 「近江黒鶏の炭焼き」와 「季節の炭火野菜」가 있다.
+kyoto-169,모리타야 JR교토이세탄점,와규 스키야키 (すき焼き),ok,,http://aquadina.com/kyoto/spot/2509/,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. Aquadina calls ""すき焼き"" the 名物, and the current label is 51 characters."
+kyoto-170,긴조 라멘 쿠보타,긴조 츠케멘 미소 · 멘야 테이가쿠 특주면,ok,,https://www.tv-asahi.co.jp/tsukemen/detail.php?id=1,방송 데이터베이스는 메뉴명을 「吟醸つけ麺 味噌」라고 적는다.
+kyoto-171,교토 와쿠덴,도미 흑초밥 (鯛の黒寿司),ok,,https://tabelog.com/kyoto/A2601/A260101/26000863/,85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 표기 기준. 같은 DB의 가이세키 14곳은 '가이세키'인데 여기만 '카이세키'다. 일본어 懐石은 같다. 도미 흑초밥의 한자는 signature와 같다. 페이지는 다시 열지 않았다.
+kyoto-172,카메야 무츠,마츠카제 (松風),ok,,https://www.kameyamutsu.jp/products/matsukaze/,공식 상품 페이지는 대표 과자를 「松風」라고 부른다.
+kyoto-173,호센 JR신칸센 교토역점,단바 다이나곤 젠자이,ok,,http://aquadina.com/kyoto/spot/2601/,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. Aquadina names the popular cafe bowl ""丹波大納言ぜんざい"", which is zenzai rather than 단팥죽."
+kyoto-174,시즈야판 교토역점,단팥빵 전문,ok,,https://www.sizuya.co.jp/shop/kyotost.html,시즈야 공식은 역점을 「あんパン専門店「SIZUYAPAN」」이라고 소개한다.
 kyoto-175,도다이 교토점,도쿠시마 라멘,ok,,http://www.kyoto-station-building.co.jp/ramen_koji/,"웹 확인. Kyoto Ramen Koji lists 徳島ラーメン at 880 yen, a pork-bone soy soup with sweet-salty pork belly and a raw egg."
-kyoto-176,교노 야키니쿠도코로 히로 교토역전점,오늘의 모둠 (今宵の盛り合わせ) · 오늘의 추천 고기 · 꼬리 수프,fix,오늘의 모둠 (今宵限りの盛り合わせ),https://yakiniku-hiro.com/shop/ekimae.php,"수정 제안. The shop page calls 「今宵限りの盛り合わせ」 the 看板メニュー at 6,980 yen, and the current label is over 36 characters."
-kobe-001,프로인드리브 이쿠타점(본점),독일빵,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kobe-002,도텐카쿠 고베 본점,중국요리 코스,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
+kyoto-176,교노 야키니쿠도코로 히로 교토역전점,오늘의 모둠 (今宵限りの盛り合わせ),ok,,https://yakiniku-hiro.com/shop/ekimae.php,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. The shop page calls 「今宵限りの盛り合わせ」 the 看板メニュー at 6,980 yen, and the current label is over 36 characters."
+kobe-001,프로인드리브 이쿠타점(본점),독일빵,ok,,https://spekutoramu.com/h-freundlieb/,글은 이 가게로 「ドイツパンが周囲に知られるようになっていきました」라고 적는다.
+kobe-002,도텐카쿠 고베 본점,중국요리 코스,ok,,https://kobecco.hpg.co.jp/67224/,고베코는 「基本はコースで、昼5500円～、夜11000円～」라고 적는다.
 kobe-003,스시 조스케,오마카세 에도마에 스시,ok,,https://tabelog.com/hyogo/A2801/A280103/28006575/dtlrvwlst/B528400735/,"웹 확인. A 2026 Tabelog review of the omakase describes 「江戸前の手仕事」 on the nigiri. 2026년 나카야마테도리 1-6-7로 이전했다는 타베로그 비고가 DB에 있고, 지도는 새 주소다."
-kobe-004,와코쿠 기타노자카 본점,고베규·다지마규 아부리 철판 스테이크,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kobe-005,사카바야시(고베 슈신칸),양조장 한정 원주와 제철 채소·수제 두부·소바 요리 (原酒),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kobe-006,로쇼키,원조 부타만 (元祖豚饅頭),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다. DB notice: 2026-11-11 리뉴얼 후 매장 식사가 안 되고 포장만이라는 후기가 있다. 메뉴명 원조 부타만은 signature의 元祖豚饅頭와 같다. 영업 형태는 이번에 다시 열지 않았다.
-kobe-007,민세이(광둥요리),이카노텐푸라 · 공심채 볶음,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kobe-008,원조 교자엔,야키교자 (餃子) · 미소다레 · 고베규 교자 (神戸牛・餃子),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kobe-009,몽프류 본점,프랑스 생과자·케이크,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
+kobe-004,와코쿠 기타노자카 본점,고베규 (神戸牛) · 불향,fix,고베규 아부리 스테이크,https://www.wakkoqu.com/menu,"공식 메뉴는 고베규를 「鉄板の上であぶるようにじっくりと焼き上げます」라고 하고, 라벨의 불향은 그 조리법만 남긴 조각이다."
+kobe-005,사카바야시(고베 슈신칸),양조장 한정 원주 (原酒) · 수제 두부 · 소바 요리,ok,,https://sakabayashi.owst.jp/,공식 글은 「自家製豆富や蕎麦とともに蔵でしか味わえない原酒」라고 적는다.
+kobe-006,로쇼키,원조 부타만 (元祖豚饅頭),ok,,https://prtimes.jp/main/html/rd/p/000000011.000088216.html,보도자료는 상품을 「元祖豚饅頭」라 하고 2026년 11월 11일 재오픈을 알린다.
+kobe-007,민세이(광둥요리),이카노텐푸라 · 공심채 볶음,ok,,https://rurubu.jp/andmore/article/17943,르르부는 「看板メニュー「イカの天ぷら」」와 空芯菜를 먼저 먹으라고 적는다.
+kobe-008,원조 교자엔,야키교자 · 미소다레 · 고베규 교자 (神戸牛・餃子),ok,,https://ganso-gyozaen.jp/,공식 사이트는 「名物 神戸牛餃子」와 秘伝の味噌だれ를 내세운다.
+kobe-009,몽프류 본점,프랑스 생과자·케이크,ok,,https://montplus.com/maison/,공식 소개는 「20種類以上の出来たての生菓子」가 쇼케이스에 선다고 적는다.
 kobe-010,미야스,고베규 스테이크 코스 (神戸牛・ステーキ),ok,,https://eclat.hpplus.jp/lifestyle/trip-foods/3033/,웹 확인. Eclat describes charcoal-grilled 「神戸牛」 and prices a course 「ヘレステーキの場合」.
-kobe-011,이토 그릴,고베규 비프스튜 · 숯불 스테이크 (ステーキ),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
+kobe-011,이토 그릴,고베규 비프스튜 · 숯불 스테이크 (ステーキ),ok,,https://www.itogrill.com/-/menu.html,"공식 메뉴는 「ビーフシチュー」를 얼굴로, 「炭火焼ステーキ」를 또 하나의 기둥으로 적는다."
 kobe-012,마마노에란다 모토마치 케이크,자쿠로 · 생롤케이크,ok,,https://kobefinder.com/motomachicake/,"웹 확인. Kobe Finder lists the standard cake ""ざくろ"" (270 yen) and ""生ロールカット"" (260 yen)."
-kobe-013,아카만 모토마치점,야키교자 (餃子) · 미소다레,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kobe-014,에비앙 커피,블렌드 커피 · 모닝 세트,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kobe-015,모리야 본점,고베규 철판 스테이크 코스 (神戸牛・ステーキ),ok,,https://kobebeef-org.jp/p-206/,"웹 확인. The Kobe Beef official restaurant guide lists the recommended menu as ""神戸牛ステーキコース""."
-kobe-016,아라가와,고베규 스테이크 셰프 추천 코스 (神戸牛・ステーキ),ok,,https://tabelog.com/hyogo/A2801/A280101/28000962/dtlmenu/,"웹 확인. Tabelog lists a single 「シェフのオススメコース」 (45,980円) whose main is 「本日のステーキ」."
-kobe-017,오우후료리 몬,비프카츠 (ビーフカツ) · 비프카츠 샌드 (ビーフカツ),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kobe-018,고베규 스테이크 이시다 본점,고베규 철판 스테이크 코스 (神戸牛・ステーキ),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kobe-019,마루타카 주카소바 니노미야점,중화소바 (中華そば),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kobe-020,미마사카 고베 기타노점,스지야키 · 소바메시 (そば),fix,스지야키 · 소바메시 (そばめし),https://tabelog.com/hyogo/A2801/A280101/28000977/,일본어가 틀린 쪽에 가깝다. 소바메시는 메밀국수(そば)가 아니라 볶음밥류 そばめし다. そばめし 간기는 일반 표기이고 가게 메뉴 페이지는 다시 열지 않았다.
-kobe-021,비프테키노 카와무라 산노미야 본점,고베규 철판 스테이크 코스 (神戸牛・ステーキ),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kobe-022,콤 시노와,폼 드 테르 · 크루아상 · 캄파뉴,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kobe-023,사바노우에니모산넨,사바소바 (そば),fix,고등어 육수 라멘,https://tabelog.com/hyogo/A2801/A280101/28060647/,signature가 사바소바를 '고등어 육수 라멘'으로 풀었는데 라벨 일본어는 そば다. 교토식 중화소바일 가능성은 있으나 기록된 풀이와 괄호가 다르다. 페이지는 다시 열지 않았다.
-kobe-024,아카네야 커피,핸드드립 커피,fix,특제 블렌드 (特製ブレンド),https://www.hyogo-mitsubishi.com/news/gourmet20181105090000.html,"수정 제안. A shop feature says to order 茜屋特製ブレンド, a named blend rather than generic hand-drip coffee."
+kobe-013,아카만 모토마치점,야키교자 · 미소다레,ok,,https://akaman-gyoza.jimdofree.com/,공식 메뉴는 店内の「餃子」와 「特製配合の味噌ダレ」를 적는다.
+kobe-014,에비앙 커피,블렌드 커피 · 모닝 세트,ok,,https://kobe-journal.com/archives/2283386733.html,기사는 11시까지 「アサビアン」 모닝과 사이폰 커피를 적는다.
+kobe-015,모리야 본점,고베규 철판 스테이크 코스,ok,,https://kobebeef-org.jp/p-206/,"웹 확인. The Kobe Beef official restaurant guide lists the recommended menu as ""神戸牛ステーキコース""."
+kobe-016,아라가와,고베규 스테이크 셰프 추천 코스,ok,,https://tabelog.com/hyogo/A2801/A280101/28000962/dtlmenu/,"웹 확인. Tabelog lists a single 「シェフのオススメコース」 (45,980円) whose main is 「本日のステーキ」."
+kobe-017,오우후료리 몬,비프카츠 (ビーフカツ) · 비프카츠 샌드,ok,,https://genjitsutouhi.com/european-cuisine-mon-hyogo/,기사는 간판으로 「ビーフカツレツ」와 인기 「ビーフカツ」 샌드를 적는다.
+kobe-018,고베규 스테이크 이시다 본점,고베규 철판 스테이크 코스,ok,,https://kobe-ishidaya.com/access/steak-ishida-main/,공식 글은 「目の前で焼き上げる、本物の神戸牛ステーキ」라고 적는다.
+kobe-019,마루타카 주카소바 니노미야점,중화소바 (中華そば),ok,,https://tabelog.com/hyogo/A2801/A280101/28002413/dtlrvwlst/B530984376/,리뷰 제목은 「パンチのある昔ながらの中華そば」라고 이 집의 한 그릇을 부른다.
+kobe-020,미마사카 고베 기타노점,스지야키 · 소바메시 (すじ焼 · そばめし),ok,,https://tabelog.com/hyogo/A2801/A280101/28000977/,85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 일본어가 틀린 쪽에 가깝다. 소바메시는 메밀국수(そば)가 아니라 볶음밥류 そばめし다. そばめし 간기는 일반 표기이고 가게 메뉴 페이지는 다시 열지 않았다.
+kobe-021,비프테키노 카와무라 산노미야 본점,고베규 철판 스테이크 코스,ok,,https://www.bifteck.co.jp/menu/sannomiya/,공식 코스는 「特選神戸ビーフステーキコース」로 눈앞 철판 구이를 적는다.
+kobe-022,콤 시노와,감자빵 · 크루아상 · 캄파뉴,ok,,https://www.comme-chinois.com/honten/boulangerie/,공식 페이지는 「ポム・ド・テール（ポテトパン）」과 クロワッサン을 인기 빵으로 적는다.
+kobe-023,사바노우에니모산넨,고등어 육수 라멘,ok,,https://tabelog.com/hyogo/A2801/A280101/28060647/,85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. signature가 사바소바를 '고등어 육수 라멘'으로 풀었는데 라벨 일본어는 そば다. 교토식 중화소바일 가능성은 있으나 기록된 풀이와 괄호가 다르다. 페이지는 다시 열지 않았다.
+kobe-024,아카네야 커피,특제 블렌드 (特製ブレンド),ok,,https://www.hyogo-mitsubishi.com/news/gourmet20181105090000.html,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. A shop feature says to order 茜屋特製ブレンド, a named blend rather than generic hand-drip coffee."
 kobe-025,츠마가리 고요엔 본점,케이크 · 쿠키·구움과자,fix,가부토야마 (かぶとやま),https://odekake.blog/tsumagari-kouyouen/,"수정 제안. A 2025 visit calls 「かぶとやま」 a 名物, a cookie-topped cream puff, while the label is only the cake and cookie categories."
-kobe-026,혼케 기무라야,다마고야키 (玉子焼) · 다시 국물,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kobe-027,기쿠스이즈시 니시점,숙성 아카시 도미 니기리 · 아나고 니기리,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kobe-028,후나마치,다마고야키 (玉子焼),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kobe-029,프로인도,벽돌 가마에서 구운 식빵,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kobe-030,토리이치즈,오미 지도리 비장탄 꼬치 · 닭회,ok,,https://tabelog.com/hyogo/A2801/A280106/28008517/,"웹 확인. Tabelog says the shop uses 「淡海地鶏」 grilled over 「備長炭」 and recommends 「おまかせ」, with courses that include 「地鶏刺身の盛り合わせ」."
-kobe-031,마쓰야 사케텐,니혼슈와 생선 요리,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kobe-032,만게쓰,생 우설·갈비 · 상로스·상하라미 · 벌집양,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kobe-033,고베 프레지르 본점,런치 고베 비프 철판구이 코스,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
+kobe-026,혼케 기무라야,아카시야키 (明石焼き) · 다시 국물,ok,,https://www.honke-kimuraya.com/,공식 사이트는 「明石名物 玉子焼き」와 다시에 찍어 먹는 방식을 적는다.
+kobe-027,기쿠스이즈시 니시점,숙성 아카시 도미 니기리 · 아나고 니기리,ok,,https://hitosara.com/0006077657/food.html,히토사라는 먹고 싶은 세 가지로 「明石鯛の握り」와 「穴子握り」를 적는다.
+kobe-028,후나마치,다마고야키 (玉子焼),ok,,https://funamachi.jp/,공식 홈은 가게를 「明石焼・玉子焼 ふなまち」라고 부른다.
+kobe-029,프로인도,식빵,ok,,https://kobe-okamoto.org/shop/furoin/,상점가 소개는 「１番人気は山型食パン」이라고 적는다.
+kobe-030,토리이치즈,오마카세 · 닭회,fix,오미 지도리 오마카세 (淡海地鶏),https://tabelog.com/hyogo/A2801/A280106/28008517/,타베로그는 비장탄에 굽는 淡海地鶏 오마카세와 닭회라고 한다. 라벨에서 닭 이름이 빠졌다.
+kobe-031,마쓰야 사케텐,사케,ok,,https://www.sun-tv.co.jp/column/kakuuchi/?p=199661,선텔레비 기사는 「酒屋だから酒は売るほどにあり」라고 이 각打ち를 적는다.
+kobe-032,만게쓰,생 우설 · 갈비 · 상로스,ok,,https://ameblo.jp/enomotosafe/entry-12656932268.html,방문기는 塩焼으로 「塩タン」「カルビ」「特選上ロース」를 메뉴에 적는다.
+kobe-033,고베 프레지르 본점,라운드,fix,고베비프 철판구이,https://tabihime.com/restaurant/kobe-plaisir-honten/,"소개는 「看板は神戸ビーフの鉄板焼き」라고 하고, 라벨의 라운드는 부위 조각이다."
 kobe-034,고베규동 히로시게,고베 비프 규동,ok,,https://tabelog.com/hyogo/A2801/A280101/28033392/,"웹 확인. 메뉴는 고베규동 하나라 라벨이 맞다. DB의 구글 상태는 CLOSED_TEMPORARILY인데, 타베로그는 영업시간을 올리고 2026년 11월 방문기가 있다. 수요일 휴무, 매진 시 마감. 주소 中山手通1-22-21은 타베로그와 같다. signature의 1,700엔은 2025–26년 안내(並 약 2,860엔)와 다르다."
-kobe-035,스미야키 시오호르몬 '아' 고베사카바,숯불 소금 호르몬 · 특선 다지마겐 소고기 (但馬玄) · 소금 츠쿠네,fix,숯불 소금 호르몬(但馬玄),https://japanbestwagyu.com/ranking/24/,"수정 제안. Japan’s Best Wagyu calls the shop a 「炭焼塩ホルモン」 counter built around 「但馬玄」, and the 38-character label also adds an unverified 소금 츠쿠네."
-kobe-036,스테이크랜드 고베점,고베 비프 스테이크 런치 150g · 고베 비프 텐더 런치 150g,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kobe-037,기세쓰잇핀료리 후지와라,제철 생선·일품요리,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kobe-038,미츠모리 혼포,탄산 센베이 (炭酸せんべい),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kobe-039,아리마 젤라테리아 스타지오네,매일 10종 이상 바뀌는 제철 젤라토,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kobe-040,쿠츠로기야,잇푸쿠 코스 · 도미·연어·산나물·문어 가마메시,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kobe-041,스테이크하우스 오리엔탈,고베항 전망 철판 스테이크 런치,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kobe-042,철판구이 고코로,효고 식재 철판구이 런치 코스 · 고베규 프리미엄 런치·고베규 디너 코스,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kobe-043,오코노미야키 아오모리,스지 소바메시 · 스지야키,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kobe-044,유키,소바메시 (そば) · 스지 듬뿍 오코노미야키 (お好み焼き) · 오무소바·네기야키 (そば・ねぎ焼き),fix,소바메시 (そばめし),https://tabelog.com/hyogo/A2801/A280110/28002109/,"라벨이 세 가지라 팝업에 길고, 소바메시·오무소바의 일본어가 そば로 붙어 메밀국수처럼 보인다. 소바메시의 일반 표기는 そばめし. 가게 페이지는 다시 열지 않았다."
-kobe-045,프로인드리브 본점,샌드위치 · 케이크,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kobe-046,라오후차이 본점,라오후차이 코스 · 중화 4단 찬합,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kobe-047,야키토리 다카시마,닭 가이세키 코스 (懐石),fix,시만토지닭 오마카세 (四万十地鶏),https://coima-ieshima.com/yakitori-takashima/%e3%81%8a%e5%93%81%e6%9b%b8%e3%81%8d/,"수정 제안. The menu is headed 大将おまかせコース and the shop grills 四万十地鶏, so the parenthesis 懐石 is not the dish name."
+kobe-035,스미야키 시오호르몬 '아' 고베사카바,숯불 소금 호르몬 (但馬玄),ok,,https://japanbestwagyu.com/ranking/24/,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. Japan’s Best Wagyu calls the shop a 「炭焼塩ホルモン」 counter built around 「但馬玄」, and the 38-character label also adds an unverified 소금 츠쿠네."
+kobe-036,스테이크랜드 고베점,스테이크 (ステーキ) · 고베 비프 텐더 런치 150g 4,fix,고베비프 텐더 스테이크,https://steakland-kobe.jp/pages/22/,"공식 런치는 「神戸牛テンダーステーキランチ 150ｇ ￥4,880」라서 끝의 4는 가격이 잘린 것이다."
+kobe-037,기세쓰잇핀료리 후지와라,제철 생선 · 일품요리,ok,,https://jocr.jp/giants/20220621183348/,라디오 간사이는 「季節の一品料理が安価に美味しく味わえる」 생선 안주 집으로 적는다.
+kobe-038,미츠모리 혼포,탄산 센베이 (炭酸せんべい),ok,,https://tansan.co.jp/concept/,공식 글은 유래를 「有馬名産 元祖 炭酸せんべい」라고 적는다.
+kobe-039,아리마 젤라테리아 스타지오네,젤라토 (ジェラート),ok,,https://arima-stagione.jp/gelato.html,공식 페이지는 계절마다 바뀌는 「ジェラート」를 가게의 상품으로 적는다.
+kobe-040,쿠츠로기야,잇푸쿠 코스 · 도미·연어·산나물·문어 가마메시,ok,,https://anna-media.jp/archives/572162,"방송 정리는 명물을 「くつろぎ釜飯」로, 연어·문어·도미·산나물이 들어간다고 적는다."
+kobe-041,스테이크하우스 오리엔탈,고베항 전망 철판 스테이크 런치,ok,,https://www.kobe-orientalhotel.co.jp/restaurant/oriental/menu/,"공식 런치는 「シェフが目の前の鉄板で焼き上げる」 스테이크 런치이고 고베비프는 19,800엔이다."
+kobe-042,철판구이 고코로,효고 식재 철판구이 런치 코스 · 고베규 프리미엄 런치,ok,,https://www.ozmall.co.jp/restaurant/3737/,오즈몰은 「兵庫五国 季節の味覚」 런치와 「贅沢プレミアムランチ」의 고베규를 적는다.
+kobe-043,오코노미야키 아오모리,스지 소바메시 · 스지야키 (すじ焼),ok,,https://www.feel-kobe.jp/column/nagata-gourmet/,고베 공식 관광 글은 이 집의 「すじ焼き」와 そば메시를 함께 소개한다.
+kobe-044,유키,소바메시 (そばめし),ok,,https://tabelog.com/hyogo/A2801/A280110/28002109/,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 라벨이 세 가지라 팝업에 길고, 소바메시·오무소바의 일본어가 そば로 붙어 메밀국수처럼 보인다. 소바메시의 일반 표기는 そばめし. 가게 페이지는 다시 열지 않았다."
+kobe-045,프로인드리브 본점,샌드위치 · 케이크 · 빵 (パン),ok,,https://h-freundlieb.com/pages/cafe,"카페 메뉴는 샌드위치와 「生ケーキ」를 적고, 같은 가게 1층은 빵집이다."
+kobe-046,라오후차이 본점,라오후차이 코스 · 중화 4단 찬합,ok,,https://www.lao-fuu-tsaii.co.jp/shop,"공식 안내는 런치 「４段お重」 2,500엔과 디너 코스를 적는다."
+kobe-047,야키토리 다카시마,시만토지닭 오마카세 (四万十地鶏),ok,,https://coima-ieshima.com/yakitori-takashima/%e3%81%8a%e5%93%81%e6%9b%b8%e3%81%8d/,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. The menu is headed 大将おまかせコース and the shop grills 四万十地鶏, so the parenthesis 懐石 is not the dish name."
 kobe-048,스시 우에다,효고 바다의 제철 해산물 오마카세,ok,,https://tabelog.com/hyogo/A2801/A280102/28053397/,"웹 확인. Tabelog describes the omakase as 「兵庫県南北の海の幸」, naming 明石 and 「浜坂の松葉蟹や鮑」."
-kobe-049,락칸키,주문 후 빚는 수제 샤오롱바오 · 홍콩 출신 셰프의 전채·루수이 요리 (滷水) · 홍콩식 볶음면,fix,수제 샤오롱바오,https://tabelog.com/hyogo/A2801/A280102/28049146/,샤오롱바오·루수이·볶음면 세 줄이라 길다. signature의 첫 메뉴만 남겼다. 페이지는 다시 열지 않았다.
-kobe-050,윤키,수제 딤섬,fix,새우교자 (海老餃子),https://yunkee-kobe.com/menu/,"수정 제안. The menu calls 海老餃子 「当店でもっとも人気のメニューの1つ」, a specific dumpling rather than generic handmade dim sum."
-kobe-051,후신,셰프 추천 코스와 와인 페어링 · 계절 메뉴,fix,계절 중식 오마카세,https://tabelog.com/hyogo/A2801/A280102/28048384/,"수정 제안. Tabelog sells an 「おまかせコース」 (24,000円) and a review says the summer specialty changes 「木耳から春雨に」, while the label treats wine pairing as the dish."
-kobe-052,기타노자카 고바야시,수타 주와리 소바,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kobe-053,류카추보,송화게 게살 달걀볶음밥 · 수정 교자 (餃子),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
+kobe-049,락칸키,수제 샤오롱바오,ok,,https://tabelog.com/hyogo/A2801/A280102/28049146/,85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 샤오롱바오·루수이·볶음면 세 줄이라 길다. signature의 첫 메뉴만 남겼다. 페이지는 다시 열지 않았다.
+kobe-050,윤키,새우교자 (海老餃子),ok,,https://yunkee-kobe.com/menu/,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. The menu calls 海老餃子 「当店でもっとも人気のメニューの1つ」, a specific dumpling rather than generic handmade dim sum."
+kobe-051,후신,계절 중식 오마카세,ok,,https://tabelog.com/hyogo/A2801/A280102/28048384/,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. Tabelog sells an 「おまかせコース」 (24,000円) and a review says the summer specialty changes 「木耳から春雨に」, while the label treats wine pairing as the dish."
+kobe-052,기타노자카 고바야시,수타 주와리 소바,ok,,https://kobe-lunch.com/kobayasi/,"Kobe Lunch says the shop’s 手打ち十割蕎麦 is what people come for, and that ざるそばや鴨南蛮が人気です."
+kobe-053,류카추보,전복 · 대하 · 송화게 게살 달걀볶음밥,ok,,https://www.itonoko.jp/staff_blog.cgi?category=12,A visit orders アワビ、大海老、ホタテのニンニク炒め and finishes with とびこと蟹のあんかけチャーハン.
 kobe-054,야키토리 본산,오마카세 코스 · 숯불 꼬치,ok,,https://www.townguide-keis.com/detail_333.html,웹 확인. A Kobe guide calls it 「コース料理のみの焼鳥屋さん」 and says there is a full course and a skewers-only course.
-kobe-055,덴푸라 사쿠라비토,독자적으로 숙성한 보리새우 튀김 (車海老) · 구마모토 붉은 가지,fix,숙성 보리새우 튀김(車海老),https://serai.jp/gourmet/1268517,수정 제안. Serai says the course opens with 「車海老は３〜４日間熟成させ」 and the shrimp is fried in 太白胡麻油.
+kobe-055,덴푸라 사쿠라비토,숙성 보리새우 튀김 (車海老),ok,,https://serai.jp/gourmet/1268517,85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. Serai says the course opens with 「車海老は３〜４日間熟成させ」 and the shrimp is fried in 太白胡麻油.
 kobe-056,에라곤,야키토리 오마카세 (焼鳥) · 다키미 · 쓰쿠네,ok,,https://gochisosan.com/interview/eragon/,웹 확인. The shop interview gives the course as 「おまかせコース(先付け・焼きもの7種・お口直し2種・鶏スープ)」 and names 「皮でムネ肉を巻いた抱き身」 and 「つくね」.
-kobe-057,스시 마츠모토,오징어를 세 겹으로 얇게 저며 쥐는 스시 · 은어 리예트와 바게트 · 쿠민을 쓴 전복 요리,fix,세 겹 오징어 스시,https://tabelog.com/hyogo/A2803/A280301/28006932/,"수정 제안. Tabelog highlights 「厚さ１㎝のイカを、3㎜ごと三層に切り分けて出す」, while the current label is a 50-character list of preparations."
-kobe-058,야키토리 류,비장탄에 구운 흑사쓰마 닭 꼬치 (黒さつま鶏) · 닭 뼈 육수로 끓인 마무리 라멘,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kobe-059,오카모토,라멘집 출신 주인이 끓이는 마무리 라멘,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kobe-060,바 앤 비스트로 64,64 명물 나폴리탄 (名物ナポリタン),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kobe-061,반슈 지자케 히노,효고현 지자케 150종 이상 · 회 5종 모둠 · 반슈 오뎅 (おでん),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-kobe-062,쇼쿠도 기후네,가라아게·닭다리 튀김 · 양파 슈마이 (焼売) · 포테이토 샐러드,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-nara-001,야키토리 모치즈키,가까운 불·센 불,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
+kobe-057,스시 마츠모토,세 겹 오징어 스시,ok,,https://tabelog.com/hyogo/A2803/A280301/28006932/,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. Tabelog highlights 「厚さ１㎝のイカを、3㎜ごと三層に切り分けて出す」, while the current label is a 50-character list of preparations."
+kobe-058,야키토리 류,흑사쓰마 닭 꼬치 · 마무리 라멘,ok,,https://tabelog.com/hyogo/A2803/A280301/28064963/,The shop text says it grills 旨味溢れる【黒さつま鶏】 and also offers 骨をスープに活かした黒さつま鶏の〆のラーメン.
+kobe-059,오카모토,숯불 꼬치 · 라멘 (ラーメン),ok,,https://ameblo.jp/odamari2424/entry-12950623201.html,A 2025 visit says the skewers are 高知県産の四万十鶏 and the course ends with 中華そば 塩ラーメン.
+kobe-060,바 앤 비스트로 64,나폴리탄 (ナポリタン),fix,64 명물 나폴리탄 (名物ナポリタン),https://r.gnavi.co.jp/bd8067nd0000/,구루나비 메뉴 이름이 「64名物 ナポリタン」이다. 지금 라벨은 나폴리탄만 남아 64가 빠졌다.
+kobe-061,반슈 지자케 히노,효고현 지자케 150종 이상 · 회 5종 모둠 · 반슈 오뎅,ok,,https://tabelog.com/hyogo/A2801/A280101/28023316/,"The shop text says 兵庫の地酒を常時150種以上, and recommends 刺身5種盛り合わせ and 播州おでん."
+kobe-062,쇼쿠도 기후네,닭튀김 · 양파 슈마이 · 포테이토 샐러드,ok,,https://tabelog.com/hyogo/A2803/A280302/28058371/dtlrvwlst/B467075763/,"A review orders ポテトサラダ, きふねの唐揚げ, and 淡路島玉ねぎ焼売 at the same meal."
+nara-001,야키토리 모치즈키,야키토리 오마카세 코스 (焼鳥),ok,,https://nara-gourmet.com/mochizuki/,Nara Gourmet writes that メニューはおまかせコースのみでストップまで順番に供される.
 nara-002,토리 야마구치,쓰쓰미 네기마 · 토리파이탄 야키오니기리 차즈케,ok,,https://serai.jp/gourmet/1249440,"웹 확인. Serai says the most popular skewer is ""つつみねぎみ"" and the closing dish is ""鶏白湯（パイタン）スープの焼きおにぎり茶漬け""."
-nara-003,나카타니도,요모기모치 (よもぎ餅),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-nara-004,시즈카 공원점 (가마메시),가마메시 (釜めし),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-nara-005,아코르두,나라 식재료로 구성한 이노베이티브 코스,ok,,https://tabelog.com/nara/A2901/A290101/29010346/party/,"웹 확인. Tabelog’s only format is a course such as 「奈良の季節とローカリズムを感じるスペシャルコース」, made from 「旬の地素材」."
-nara-006,가스가 니나이자야,만요가유 (万葉粥),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-nara-007,나라호텔 메인다이닝 미카사,차가유 조식 정식 (茶がゆ),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
+nara-003,나카타니도,요모기모치 (よもぎ餅),ok,,https://nakatanidou.jp/,The shop site says it sells 高速餅つきのできたてよもぎ餅.
+nara-004,시즈카 공원점 (가마메시),가마메시 (釜めし),ok,,https://www.gltjp.com/ja/directory/item/13162/,A guide says the park shop still cooks 注文を受けてから一釜ずつ丁寧に直火で炊き上げる 釜めし.
+nara-005,아코르두,이노베이티브 코스,ok,,https://tabelog.com/nara/A2901/A290101/29010346/party/,"웹 확인. Tabelog’s only format is a course such as 「奈良の季節とローカリズムを感じるスペシャルコース」, made from 「旬の地素材」."
+nara-006,가스가 니나이자야,만요가유 (万葉粥),ok,,https://www.kasugataisha.or.jp/ninaijyaya/menu/,"The Kasuga menu calls 万葉粥 the 看板メニュー, kombu stock finished with white miso."
+nara-007,나라호텔 메인다이닝 미카사,차가유 (茶がゆ),ok,,https://jrwest-hotels.jp/narahotel/restaurant/mikasa/,The Mikasa breakfast menu lists 奈良ホテル伝統の緑茶仕立て 茶粥.
 nara-008,모모시키 나라본점,야마토규 스키야키 (大和牛の上すき焼き) · 규마부시,ok,,https://www.fujin-nara.com/brands/momoshiki/shops/nara/,웹 확인. The shop calls 「大和牛の上すき焼き」 its 看板商品 and also serves 大和牛まぶし.
 nara-009,오차노코,레이차 빙수 (擂茶氷) · 호지차 라테 빙수,ok,,https://rurubu.jp/andmore/article/8247,"웹 확인. Rurubu lists the year-round kakigori ""擂茶氷"" and ""ほうじ茶ラテ氷""."
-nara-011,우나키쿠 나라본점,에도풍 장어 가바야키,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
+nara-011,우나키쿠 나라본점,에도풍 장어 가바야키,ok,,https://tabelog.com/nara/A2901/A290101/29010047/,Tabelog says the shop serves 活鰻を柔らかく蒸し上げ、炭火で焼く関東風のうなぎ.
 nara-012,멘토안,킨차쿠 키츠네 우동 (巾着きつね),ok,,https://mainichi.jp/articles/20220121/ddl/k29/100/348000c,"웹 확인. Mainichi says the 名物 is 「巾着きつね」, a bowl where the udon is packed inside a large fried-tofu pouch."
-nara-014,가시야,가시야의 빙수 (樫舎の氷) · 와라비모치 · 조나마가시 (上生菓子),fix,가시야의 빙수(樫舎の氷),https://nara.jr-central.co.jp/kankou/article/0164/,"수정 제안. JR Central describes the summer bowl as shaved ice with 「自家製の抹茶蜜」, 「丹波大納言」, and 「本わらび粉で作ったわらび餅」, and the current label is 37 characters."
-nara-015,호세키바코,고토하나 · 에스푸마 빙수,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-nara-016,유키테이,후와토로 오므라이스 (オムライス),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-nara-017,츠쿠모,나라 식재료 일본요리 오마카세 코스,ok,,https://tsukumo.tastetrip.cc/?locale=ja,"웹 확인. The booking page lists one menu, 「おまかせ懐石」, described as 「料理長特製の懐石料理コース」, under the line 「奈良の旬が澄みわたる」."
-nara-018,히라소 나라점,가키노하즈시 · 뉴멘 세트,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-nara-019,카나카나,카나카나 고항,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-nara-020,덴리 스태미나 라멘 본점,스태미나 라멘,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-nara-021,멘야 노로마 본점,토리소바 (そば) · 특선 토리소바 · 스태미나 마제소바,fix,특선 토리소바 (鶏そば),https://ramendb.supleks.jp/s/160822.html,"수정 제안. The menu lists 特選鶏そば, 鶏そば, and スタミナまぜそば, so the parenthesis (そば) drops 鶏 and names a different noodle."
-nara-022,구즈야 나카이 슌푸도,요시노 혼쿠즈키리 (吉野本葛切り),unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-nara-023,얏코,가키노하즈시 · 국 세트,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-nara-024,토이 인쇼쿠텐,남인도식 밀스 · 스파이스 카레,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-nara-025,겐(玄),세이로 소바·이나카 소바 · 소바가키 (そば) · 소바 유젠 (そば),fix,세이로·이나카 소바,https://naragen.buyshop.jp/p/00001,"수정 제안. The official menu lists 「せいろ蕎麦 ¥1,400」 and 「いなか蕎麦 ¥1,400」, while the Japanese in the label is only 「そば」."
-nara-026,이즈모소바 단단,주와리 와리코 소바 · 튀김 · 점심·저녁 오마카세,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-nara-027,중국요리 시진,사천 마파두부 · 사천 탄탄멘 · 새우칠리·마요,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
+nara-014,가시야,가시야의 빙수 (樫舎の氷),ok,,https://nara.jr-central.co.jp/kankou/article/0164/,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. JR Central describes the summer bowl as shaved ice with 「自家製の抹茶蜜」, 「丹波大納言」, and 「本わらび粉で作ったわらび餅」, and the current label is 37 characters."
+nara-015,호세키바코,고토하나 · 에스푸마 빙수,ok,,https://www.travel.co.jp/guide/article/44272/,A guide calls エスプーマかき氷 the house style and lists 奈良いちご古都華 among the ices.
+nara-016,유키테이,후와토로 오므라이스,ok,,https://www.asahi.com/articles/ASV8X0D2SV8XOXIE00YM.html,"Asahi says 約8割の客が選ぶオムライス, and cutting it lets 半熟卵があふれ出る."
+nara-017,츠쿠모,일본요리 오마카세 코스,ok,,https://tsukumo.tastetrip.cc/?locale=ja,"웹 확인. The booking page lists one menu, 「おまかせ懐石」, described as 「料理長特製の懐石料理コース」, under the line 「奈良の旬が澄みわたる」."
+nara-018,히라소 나라점,가키노하즈시 (柿の葉寿司) · 뉴멘 세트,ok,,https://hiraso.jp/shop/shop-nara/nara-menu/,The Nara menu offers 柿の葉ずし and a 煮麵（にゅうめん）膳 that includes the sushi.
+nara-019,카나카나,카나카나 고항,ok,,https://kanakana.info/mk,"The shop menu describes カナカナごはん as Japanese side dishes with rice, miso soup, and tea or coffee."
+nara-020,덴리 스태미나 라멘 본점,스태미나 라멘,ok,,https://www.tensuta.jp/%E3%83%A1%E3%83%8B%E3%83%A5%E3%83%BC,"The menu leads with スタミナラーメン, pork-bone soup with fried napa, garlic, and chives."
+nara-021,멘야 노로마 본점,특선 토리소바 (鶏そば),ok,,https://ramendb.supleks.jp/s/160822.html,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. The menu lists 特選鶏そば, 鶏そば, and スタミナまぜそば, so the parenthesis (そば) drops 鶏 and names a different noodle."
+nara-022,구즈야 나카이 슌푸도,요시노 혼쿠즈키리 (吉野本葛切り),ok,,https://nakasyun.com/,The shop site sells 吉野本葛切り made to order from 吉野本葛と水だけ.
+nara-023,얏코,가키노하즈시 (柿の葉寿司) · 국 세트,ok,,http://www.yakko-yoshinoyama.com/shop/shop.html,The shop menu lists 柿の葉寿司 （吸物付） as the house plate.
+nara-024,토이 인쇼쿠텐,남인도식 밀스 · 스파이스 카레,ok,,https://nara.jr-central.co.jp/kankou/article/0266/,JR Central says the curries are served ミールスという南インド料理の定食スタイル.
+nara-025,겐(玄),세이로 · 이나카 소바,ok,,https://naragen.buyshop.jp/p/00001,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. The official menu lists 「せいろ蕎麦 ¥1,400」 and 「いなか蕎麦 ¥1,400」, while the Japanese in the label is only 「そば」."
+nara-026,이즈모소바 단단,주와리 와리코 소바 · 튀김 · 점심,fix,주와리 와리코 소바·튀김,https://dandannara.com/%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B/,"The shop lists 天ぷら付き割子そば as the lunch plate, so 점심 is a meal time rather than a dish."
+nara-027,중국요리 시진,사천 마파두부 · 사천 탄탄멘 · 새우칠리·마요,ok,,https://nara-gourmet.com/shijin/,Nara Gourmet says 麻婆豆腐と担々麺が人気 and also lists 海老のマヨネーズソース.
 nara-028,센,코스 SÉN,ok,,https://tabelog.com/nara/A2905/A290503/29014703/,"웹 확인. Tabelog lists a single course named 「Couse SÉN」 at 27,500円, matching the official 10-dish course at the same price."
-nara-029,우나기노 도요카와,우나주 · 특상 우나주와 간 맑은국 · 장어 우스즈쿠리,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-nara-030,르 콩탕,야마토규 안심 로시니 · 오리·푸아그라 파테 드 캉파뉴 · 소 볼살 레드와인 조림,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
-nara-031,차미,차미 라떼 · 포니 쿠키 같은 구움과자 · 아침 모닝 세트,unverified,,,기록된 signature와 짧은 라벨이 같은 음식을 가리킨다. 타베로그·공식 메뉴로 대표 메뉴를 다시 대조하지는 않았다.
+nara-029,우나기노 도요카와,장어 덮밥 · 장어 1마리 반 · 장어 우스즈쿠리,ok,,https://tabelog.com/nara/A2901/A290102/29000217/dtlphotolst/smp2/,"The shop’s photo list includes うな重, 特上うな重, and 鰻のうす造り."
+nara-030,르 콩탕,야마토규 안심 로시니 · 오리 · 푸아그라 파테 드 캉파뉴,ok,,https://tabelog.com/nara/A2901/A290102/29014001/,Tabelog recommends 大和牛フィレ肉のロッシーニ風 and フランス産鴨肉とフォアグラのパテドカンパーニュ.
+nara-031,차미,차미 라떼 · 시부스트 · 호지차 디저트,ok,,https://nara.home-ncj.co.jp/gourmet/cafe/nara-chami-20250716/,A cafe visit orders チャミラテ and quotes the staff that シブーストやシトラスのタルトが人気.
