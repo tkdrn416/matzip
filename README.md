@@ -22,7 +22,7 @@
 
 카테고리: 🍶 이자카야·다치노미 56 · 🥟 중화·교자 48 · 🍲 우동·소바 46 · 🍜 라멘 43 · 🍱 일식·카이세키 38 · 🍡 화과자·디저트 38 · 🍣 스시·해산물 37 · 🍗 야키토리·닭요리 35 · ☕ 카페·킷사텐 33 · 🍤 튀김·돈카츠·규카츠 23 · 🐂 와규·스테이크 21 · 📍 기타 20 · 🥩 야키니쿠·호르몬 19 · 🍷 프렌치·이노베이티브 19 · 🥞 오코노미야키 17 · 🍳 경양식·오므라이스 12 · 🍛 카레 12 · 🐙 타코야키 9 · 🍢 쿠시카츠 9 · 🥐 베이커리 8 · 🐟 장어 7 · 🥢 두부·쇼진요리 3 · 🏮 시장·길거리음식 2
 
-대표 메뉴: 구체 504곳 · 종류 수준 50곳 · 이름 없음 1곳 · 음식 사진 0곳
+대표 메뉴: 구체 402곳 · 종류 수준 149곳 · 이름 없음 4곳 · 음식 사진은 워커가 열 때 받음(저장 0곳)
 <!-- STATS:END -->
 
 ## 페이지 3개
@@ -237,24 +237,18 @@ Actions 탭 → "구글 평점 채우기 (Google Places)" → Run workflow. 결�
 
 지도 팝업·폰 하단 카드·목록에 **무엇을 파는지**가 보이게 했습니다. 가게는 더 넣지 않습니다.
 
-- **이름·설명** (`dish`, `dish_ja`, `serves`)은 이미 있는 `signature` 문장에서만 뽑습니다. 일본어는 그 문장에 적힌 표기를 쓰고, 없을 때만 규카츠→牛カツ 같은 표준 메뉴 단어를 붙입니다. 기록이 없으면 `dish` 를 비우고(`dish_confidence: low`) 화면은 카테고리를 보여 줍니다. 추측으로 메뉴를 만들지 않습니다. `python3 scripts/build.py` 가 다시 계산합니다.
-- **사진**은 Google Places API (New) Place Photos 입니다. `scripts/google_photos.py` 가 후보를 몇 장 받아 음식처럼 보이는 것만 고르고, 짧은 주소와 촬영자 이름만 `data/photos.json` 에 넣습니다. **이미지 파일은 저장하지 않고**, API 키도 페이지에 넣지 않습니다.
-- 구글 약관은 사진 이름·사진 주소를 저장해 두지 말라고 합니다. 정적 사이트라 페이지를 열 때마다 키 없이 사진을 다시 받을 수 없어서, 워크플로를 돌릴 때 받은 주소를 그때그때 쓰는 방식입니다. 주소는 금방 만료될 수 있으니 **여행 전에 워크플로를 한 번 더** 실행하세요. 사진 옆에는 촬영자 이름과 Google Maps 링크를 붙입니다. 장소 ID 만 `restaurants.json` 에 계속 둡니다(약관에서 허용된 항목).
-- 서비스 워커는 이 사진 주소를 캐시하지 않습니다(외부 주소이고 수명이 짧음).
+- **이름·설명** (`dish`, `dish_ja`, `serves`)은 이미 있는 `signature` 문장에서 뽑습니다. 일본어는 그 문장에 적힌 표기를 쓰고, 없을 때만 규카츠→牛カツ 같은 표준 메뉴 단어를 붙입니다. 코스·오마카세·정식으로만 끝나는 이름은 `medium` 입니다. 웹에서 확인한 수정은 `data/dish_overrides.json` 에만 있고, 출처가 약한 곳은 비워 두거나 기록된 문장을 유지합니다. 기록이 없으면 `dish` 를 비우고 화면은 카테고리를 보여 줍니다.
+- **사진은 저장소에 넣지 않습니다.** Places 의 `photoUri` 와 사진 리소스 이름은 금방 만료되고, 문서는 사진 이름을 저장하지 말라고 합니다. `worker/` 가 페이지를 열 때 장소 ID 로 Places 를 호출해 음식 사진 주소로 302 합니다. 키는 워커 시크릿입니다. `photoProxy` 가 비어 있으면 이모지만 나옵니다. 배포 순서는 [worker/README.md](worker/README.md). 이 저장소는 워커를 배포하지 않습니다.
+- 큰 사진에는 촬영자 전원(아바타·이름·프로필)과 **그 사진의** Google Maps 링크를 붙입니다. 사진이 깨지면 그 표기도 같이 지웁니다. 서비스 워커는 `/photo/` 와 `lh3.googleusercontent.com` 을 캐시하지 않습니다. 장소 ID(`google_place_id`)만 데이터에 남길 수 있습니다.
+- Places 약관은 Places 콘텐츠를 구글이 아닌 지도와 함께 쓰지 말라고 합니다. 바닥 지도는 OpenStreetMap 이고, 사진은 그 위 카드에 나옵니다. 사진 바이트는 저장하지 않습니다.
 
 ```bash
-export GOOGLE_MAPS_API_KEY=...          # Places API (New). 평점 워크플로와 같은 키
-python3 scripts/google_photos.py        # data/photos.json + google_place_id
-python3 scripts/build.py
+python3 scripts/test_dishes.py
+python3 scripts/test_google_photos.py
+python3 scripts/google_photos.py --self-test
+cd worker && npm install && npm test
+python3 scripts/build.py --offline
 ```
-
-**GitHub Actions (권장)**: Actions → **대표 메뉴 사진 (Google Places)** → Run workflow.
-가게당 장소 조회 1회(장소 ID 가 있으면 Place Details, 없으면 Text Search)와 사진 조회 최대 4회가 나갑니다. 요금은 [Google Maps Platform 가격표](https://developers.google.com/maps/billing-and-pricing/pricing)를 확인하세요. 간판·외관으로만 보이면 그 가게는 사진을 비워 둡니다.
-
-403 `PERMISSION_DENIED` 가 나오면 Google Cloud 콘솔에서:
-1. **API 및 서비스 → 라이브러리 → "Places API (New)"** 사용 설정 (예전 "Places API" 와 다른 항목)
-2. 프로젝트에 **결제 계정** 연결
-3. **사용자 인증 정보 → API 키 → 제한사항**: 애플리케이션 제한은 "없음"(Actions 서버 IP 가 매번 바뀜), API 제한에 "Places API (New)" 포함
 
 ### 데이터 스키마
 

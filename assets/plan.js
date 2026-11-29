@@ -119,7 +119,7 @@
   }
   const mealCard = (m) => `<a class="meal" href="near.html#${m.h.id}/${encodeURIComponent(m.r.id)}">
       <span class="mt" style="background:${SEC_COLOR[m.k]}1c"><span class="me">${esc((CAT[m.r.category] || {}).emoji || "📍")}</span><span class="mk" style="color:${SEC_COLOR[m.k]}">${MEAL[m.k]}</span></span>
-      <span class="mb"><b>${esc(m.r.name_ko)}</b><span>🚶 ${walkMin(dist(m.h, m.r))}분${m.r.tabelog_score ? ` · 🍽 ${m.r.tabelog_score.toFixed(2)}` : ""}</span>
+      <span class="mb"><b>${esc(m.r.name_ko)}</b>${m.r.dish ? `<span class="rdish">🍴 ${esc(m.r.dish)}</span>` : ""}<span>🚶 ${walkMin(dist(m.h, m.r))}분${m.r.tabelog_score ? ` · 🍽 ${m.r.tabelog_score.toFixed(2)}` : ""}</span>
       <em class="${m.st.s}">${m.st.s === "o" ? esc(m.st.t.split(",")[0]) + (m.st.t.includes(",") ? " …" : "") : "⚠ " + esc(m.st.t)}</em></span></a>`;
 
   // ---------- 일정: 하루
@@ -177,7 +177,7 @@
         const oh = ourHotel(r);
         const href = oh ? `near.html#${oh.id}/${encodeURIComponent(r.id)}` : `./#${encodeURIComponent(r.id)}`;
         return `<li><a class="row compact" href="${href}"><span class="av">${esc((CAT[r.category] || {}).emoji || "📍")}</span>
-          <span class="rb"><span class="rt"><b>${esc(r.name_ko)}</b></span><span class="rm">${esc(r.area || "")} · ${esc(r.category)}${r.tabelog_score ? " · 🍽 " + r.tabelog_score.toFixed(2) : ""}</span></span>
+          <span class="rb"><span class="rt"><b>${esc(r.name_ko)}</b></span><span class="rm">${r.dish ? "🍴 " + esc(r.dish) : esc(r.category)}${r.area ? " · " + esc(r.area) : ""}${r.tabelog_score ? " · 🍽 " + r.tabelog_score.toFixed(2) : ""}</span></span>
           <span class="dds">${days.map((d) => { const st = dayStatus(r, d.d); return `<i class="dd ${st.s}" title="${dLabel(d.d)} ${esc(st.t)}">${md(d.d).d}</i>`; }).join("")}</span></a></li>`;
       }).join("")}</ul>`;
     }).join("") + '<p class="note-s">초록 = 영업 · 회색 줄 = 휴무 · 노랑 = 확인 필요. 누르면 호텔 근처(우리 추천 가게) 또는 맛집 지도에서 열려요.</p>';

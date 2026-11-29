@@ -39,7 +39,7 @@ MASTER = DATA / "restaurants.json"
 CACHE = DATA / "geocode_cache.json"
 PHOTOS = DATA / "photos.json"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from dishes import apply_dishes  # noqa: E402
+from dishes import apply_dishes, check as check_dishes  # noqa: E402
 
 REGIONS = OrderedDict(
     osaka={"ko": "오사카", "pref": "大阪府", "tabelog": "osaka", "bbox": (34.25, 135.05, 35.10, 135.75), "color": "#e4572e"},
@@ -108,7 +108,7 @@ BOOKING_APPS = {
 
 FIELD_ORDER = [
     "id", "name_ko", "name_ja", "name_en", "region", "area", "category", "signature",
-    "dish", "dish_ja", "dish_confidence", "serves", "why", "reasons", "tips",
+    "dish", "dish_ja", "dish_confidence", "dish_locked", "serves", "why", "reasons", "tips",
     "address_ja", "address_building", "station", "phone", "lat", "lng", "geo",
     "price_level", "price_note", "hours", "closed", "hours_week", "hours_note", "notice", "reservation",
     "booking_type", "booking_apps", "booking_note", "booking_checked", "phone_booking", "lo_week", "closed_rule", "wait", "smoking", "smoking_note",
@@ -252,30 +252,8 @@ def nfkc(s: str) -> str:
 
 
 def load_photo_index() -> dict:
-    """data/photos.json 의 음식 사진. 주소가 없거나 키가 섞인 항목은 버린다."""
-    raw = load_json(PHOTOS, {})
-    places = raw.get("places") if isinstance(raw, dict) else None
-    if not isinstance(places, dict):
-        return {}
-    out = {}
-    for rid, ph in places.items():
-        if not isinstance(ph, dict):
-            continue
-        uri = ph.get("uri") or ""
-        if not isinstance(uri, str) or not uri.startswith("https://") or "AIza" in uri or "key=" in uri.lower():
-            continue
-        attrs = []
-        for a in ph.get("attributions") or []:
-            if isinstance(a, dict) and (a.get("name") or "").strip():
-                attrs.append({"name": a["name"].strip(), "uri": a.get("uri") or ""})
-        out[rid] = {
-            "uri": uri,
-            "attributions": attrs[:3],
-            "maps_uri": ph.get("maps_uri") or "",
-            "fetched_at": ph.get("fetched_at") or "",
-            "kind": "food",
-        }
-    return out
+    """사진 주소는 커밋하지 않는다. 화면은 워커가 열릴 때 새로 받은 주소만 쓴다."""
+    return {}
 
 
 def load_json(path: Path, default):
@@ -1024,7 +1002,7 @@ def write_readme_stats(items: list[dict], generated: str) -> None:
     lines += ["", "카테고리: " + " · ".join(f"{CATEGORIES[c][0]} {c} {n}" for c, n in cats.most_common())]
     dc = Counter(r.get("dish_confidence") or "low" for r in items)
     ph = sum(1 for r in items if (r.get("photo") or {}).get("uri"))
-    lines += ["", f"대표 메뉴: 구체 {dc['high']}곳 · 종류 수준 {dc['medium']}곳 · 이름 없음 {dc['low']}곳 · 음식 사진 {ph}곳", end]
+    lines += ["", f"대표 메뉴: 구체 {dc['high']}곳 · 종류 수준 {dc['medium']}곳 · 이름 없음 {dc['low']}곳 · 음식 사진은 워커가 열 때 받음(저장 {ph}곳)", end]
     head, rest = text.split(start, 1)
     _, tail = rest.split(end, 1)
     readme.write_text(head + "\n".join(lines) + tail, encoding="utf-8")
@@ -1039,6 +1017,12 @@ def main() -> int:
     items = load_json(MASTER, [])
     n_before = len(items)
     apply_dishes(items)
+    bad_dishes = check_dishes(items)
+    if bad_dishes:
+        print("❌ 대표 메뉴 체크 실패:")
+        for b in bad_dishes:
+            print("  -", b)
+        return 1
     if len(items) != n_before:
         print("❌ 대표 메뉴 처리 중에 가게 수가 바뀌었습니다.")
         return 1

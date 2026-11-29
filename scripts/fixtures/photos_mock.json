@@ -1,0 +1,64 @@
+{
+  "places": [
+    {
+      "id": "food-wins",
+      "expect": "places/p1/photos/food",
+      "photos": [
+        {
+          "name": "places/p1/photos/sign",
+          "widthPx": 800,
+          "heightPx": 600,
+          "authorAttributions": [{"displayName": "Sign Person", "uri": "https://maps.google.com/contrib/1"}],
+          "googleMapsUri": "https://www.google.com/maps/place/p1/photos/sign"
+        },
+        {
+          "name": "places/p1/photos/food",
+          "widthPx": 800,
+          "heightPx": 800,
+          "authorAttributions": [{"displayName": "Food Person", "uri": "https://maps.google.com/contrib/2"}],
+          "googleMapsUri": "https://www.google.com/maps/place/p1/photos/food"
+        }
+      ]
+    },
+    {
+      "id": "noren-then-katsu",
+      "expect": "places/p3/photos/katsu",
+      "photos": [
+        {
+          "name": "places/p3/photos/noren",
+          "widthPx": 800,
+          "heightPx": 800,
+          "authorAttributions": [{"displayName": "Noren", "uri": "https://maps.google.com/contrib/3", "photoUri": "https://lh3.googleusercontent.com/avatar"}],
+          "googleMapsUri": "https://www.google.com/maps/place/p3/photos/noren"
+        },
+        {
+          "name": "places/p3/photos/katsu",
+          "widthPx": 800,
+          "heightPx": 800,
+          "authorAttributions": [{"displayName": "Cook", "uri": "https://maps.google.com/contrib/4"}],
+          "googleMapsUri": "https://www.google.com/maps/place/p3/photos/katsu"
+        }
+      ]
+    },
+    {
+      "id": "only-sign",
+      "expect": null,
+      "photos": [
+        {
+          "name": "places/p2/photos/sky",
+          "widthPx": 1200,
+          "heightPx": 800,
+          "authorAttributions": [],
+          "googleMapsUri": "https://www.google.com/maps/place/p2/photos/sky"
+        }
+      ]
+    }
+  ],
+  "media": {
+    "places/p1/photos/sign": {"kind": "sign", "photoUri": "https://lh3.googleusercontent.com/sign"},
+    "places/p1/photos/food": {"kind": "warm", "photoUri": "https://lh3.googleusercontent.com/food"},
+    "places/p2/photos/sky": {"kind": "sky", "photoUri": "https://lh3.googleusercontent.com/sky"},
+    "places/p3/photos/noren": {"kind": "noren", "photoUri": "https://lh3.googleusercontent.com/noren"},
+    "places/p3/photos/katsu": {"kind": "katsu", "photoUri": "https://lh3.googleusercontent.com/katsu"}
+  }
+}

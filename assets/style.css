@@ -57,8 +57,9 @@ a { color: #1d70b8; }
 .list { list-style: none; margin: 0; padding: 0 10px 10px; overflow-y: auto; flex: 1; min-height: 0; }
 .item {
   background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px;
-  display: grid; grid-template-columns: 72px 1fr auto; gap: 10px; cursor: pointer;
+  display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 10px; cursor: pointer;
 }
+.item > div { min-width: 0; }
 .thumb { width: 72px; height: 72px; border-radius: 12px; position: relative; overflow: hidden; }
 .thumb .em { width: 100%; height: 100%; border-radius: 12px; display: grid; place-items: center; font-size: 28px; }
 .thumb img.food { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -70,7 +71,7 @@ a { color: #1d70b8; }
 .pattr a { color: inherit; text-decoration: underline dotted; }
 .pphoto { margin: 0 0 8px; }
 .pphoto img.food { display: block; width: 100%; height: 148px; object-fit: cover; border-radius: 10px; background: #eee; }
-.pp .dish { font-weight: 800; font-size: 14.5px; margin-top: 4px; line-height: 1.35; }
+.pp .dish, .pcard .dish { font-weight: 800; font-size: 14.5px; margin-top: 4px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
 .item:hover, .item.active { border-color: #1f1d1a55; box-shadow: 0 2px 10px #0000000d; }
 .item.visited { opacity: .55; }
 .item .em { display: grid; place-items: center; }
@@ -237,7 +238,7 @@ body.nomap .modenote2 { display: none; }
   .count { font-size: 14px; }
   .sort { font-size: 14px; padding: 7px 8px; max-width: 48%; }
   .list { padding: 0 10px 90px; }
-  .item { grid-template-columns: 76px 1fr auto; gap: 12px; padding: 14px 14px; border-radius: 14px; margin-bottom: 10px; }
+  .item { grid-template-columns: 76px minmax(0, 1fr) auto; gap: 12px; padding: 14px 14px; border-radius: 14px; margin-bottom: 10px; }
   .thumb, .thumb .em { width: 76px; height: 76px; }
   .item .dish { font-size: 15px; }
   .item .t { font-size: 17px; line-height: 1.3; }
@@ -399,7 +400,10 @@ button, .chip, .cta, a { touch-action: manipulation; }
 .pcard .pc-x { position: absolute; right: 8px; top: 6px; z-index: 2; border: none; background: color-mix(in srgb, var(--card) 88%, transparent); border-radius: 50%; font-size: 18px; color: var(--muted); width: 36px; height: 36px; cursor: pointer; }
 .pc-photo { margin: -4px -6px 8px; }
 .pc-photo img.food { display: block; width: 100%; height: 132px; object-fit: cover; border-radius: 12px; background: #eee; }
-.pcard .dish { font-weight: 800; font-size: 15.5px; line-height: 1.35; margin-top: 8px; }
+.pcard .dish { font-weight: 800; font-size: 15.5px; line-height: 1.35; margin-top: 8px; -webkit-line-clamp: 2; }
+.pavatar { width: 16px; height: 16px; border-radius: 50%; vertical-align: -3px; margin-right: 3px; object-fit: cover; }
+.pauthor { white-space: nowrap; }
+.pattr { display: flex; flex-wrap: wrap; gap: 3px 6px; align-items: center; }
 .pc-h { display: grid; grid-template-columns: 40px 1fr auto; gap: 10px; align-items: center; padding-right: 28px; }
 .pc-em { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: 21px; }
 .pc-t b { font-size: 17px; }
@@ -694,4 +698,22 @@ body { word-break: keep-all; overflow-wrap: anywhere; }
   .chip.trip[aria-pressed="false"] { background: #3a1a22; color: #ff9db3; }
   .item { border: 1px solid var(--line); }
   .search { background: #26231f; color: var(--ink); }
+  .pphoto img.food, .pc-photo img.food, .thumb img.food { background: #2a2621; }
+  .pattr { color: var(--muted); }
+}
+@media (max-width: 380px) {
+  .item { grid-template-columns: 52px minmax(0, 1fr) auto; gap: 8px; padding: 10px; }
+  .thumb, .thumb .em { width: 52px; height: 52px; }
+  .item .t { font-size: 15px; }
+  .item .dish { font-size: 14px; }
+  .tbs { min-width: 44px; }
+  .tbs b { font-size: 15px; }
+  .pc-btns { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
+  .pcard { max-height: 58%; }
+  .pc-t b { font-size: 15px; }
+}
+body.hasnav .pcard { bottom: calc(var(--tabh, 64px) + 58px + env(safe-area-inset-bottom)); }
+@media (max-height: 700px) {
+  .pcard .pc-why { display: none; }
+  .pcard .serves { -webkit-line-clamp: 1; }
 }

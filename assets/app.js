@@ -675,25 +675,58 @@
     return `<div class="btns two quick">${first || ""}${nav}</div>`;
   }
 
+  function photoProxy() {
+    const c = window.MATZIP_CONFIG || {};
+    let u = c.photoProxy || "";
+    try {
+      const q = new URLSearchParams(location.search).get("photoProxy");
+      if (q && (location.hostname === "127.0.0.1" || location.hostname === "localhost")) {
+        const o = new URL(q);
+        if (o.hostname === "127.0.0.1" || o.hostname === "localhost") u = o.origin;
+      }
+    } catch (e) { /* */ }
+    if (typeof u !== "string" || !/^https?:\/\//.test(u)) return "";
+    if (/key=/i.test(u) || u.indexOf("AIza") >= 0) return "";
+    if (location.protocol === "https:" && u.indexOf("http:") === 0) return "";
+    return u.replace(/\/$/, "");
+  }
   function photoSrc(r) {
-    const u = r.photo && r.photo.uri;
-    return typeof u === "string" && u.indexOf("https://") === 0 && u.indexOf("key=") < 0 ? u : "";
+    const base = photoProxy();
+    const id = r && r.google_place_id;
+    if (!base || !id) return "";
+    return base + "/photo/" + encodeURIComponent(id);
   }
   function sameFood(a, b) {
-    const n = (s) => String(s || "").replace(/\([^)]*\)|（[^）]*）/g, "").replace(/\s/g, "");
-    return !!(n(a) && n(a) === n(b));
+    const n = (s) => String(s || "").toLowerCase().replace(/\([^)]*\)|（[^）]*）/g, "").replace(/[\s·・,，.。]/g, "");
+    const x = n(a), y = n(b);
+    if (!x || !y) return false;
+    if (x === y) return true;
+    const short = x.length < y.length ? x : y, long = x.length < y.length ? y : x;
+    return long.includes(short) && short.length >= long.length * 0.55;
   }
-  // 사진이 있는 곳에는 촬영자와 Google Maps 링크를 같이 보여 준다 (Places 사진 표시 조건)
-  function photoAttr(r) {
-    const p = r.photo;
-    if (!p || !photoSrc(r)) return "";
-    const attrs = (p.attributions || []).filter((a) => a && a.name).slice(0, 2);
-    const authors = attrs.map((a) => a.uri
-      ? `<a href="${esc(a.uri)}" target="_blank" rel="noopener">${esc(a.name)}</a>`
-      : esc(a.name)).join(", ");
-    const g = p.maps_uri || (r.links && r.links.google_maps) || "";
-    const gmaps = g ? `<a href="${esc(g)}" target="_blank" rel="noopener">Google Maps</a>` : "Google Maps";
-    return `<div class="pattr">사진 ${authors ? authors + " · " : ""}${gmaps}</div>`;
+  function creditHtml(meta) {
+    if (!meta || typeof meta.googleMapsUri !== "string" || meta.googleMapsUri.indexOf("https://") !== 0) return "";
+    const authors = (meta.attributions || []).filter((a) => a && a.name).map((a) => {
+      const av = a.photoUri && /^(https:\/\/|http:\/\/(127\.0\.0\.1|localhost))/.test(a.photoUri) && !/key=/i.test(a.photoUri)
+        ? `<img class="pavatar" alt="" width="16" height="16" src="${esc(a.photoUri)}">` : "";
+      const name = a.uri && /^https?:\/\//.test(a.uri)
+        ? `<a href="${esc(a.uri)}" target="_blank" rel="noopener">${esc(a.name)}</a>`
+        : esc(a.name);
+      return `<span class="pauthor">${av}${name}</span>`;
+    }).join("");
+    return `<div class="pattr">사진 ${authors}${authors ? " · " : ""}<a href="${esc(meta.googleMapsUri)}" target="_blank" rel="noopener">Google Maps에서 사진</a></div>`;
+  }
+  function attachCredit(r, box) {
+    const base = photoProxy();
+    if (!base || !r || !r.google_place_id || !box) return;
+    fetch(base + "/photo/" + encodeURIComponent(r.google_place_id) + "?meta=1", { credentials: "omit" })
+      .then((res) => res.ok ? res.json() : null)
+      .then((meta) => {
+        if (!meta || !box.isConnected || !box.querySelector("img.food")) return;
+        const html = creditHtml(meta);
+        if (html) box.insertAdjacentHTML("beforeend", html);
+      })
+      .catch(() => {});
   }
   function dishLine(r) {
     if (r.dish) return `<div class="dish">🍴 ${esc(r.dish)}</div>`;
@@ -705,22 +738,29 @@
     return `<div class="serves">${esc(r.serves)}</div>`;
   }
   function foodText(r) { return dishLine(r) + servesLine(r); }
+  function foodAlt(r) {
+    return r.dish || r.category || r.name_ko || "대표 메뉴";
+  }
   function thumbHtml(r) {
     const c = CAT[r.category] || CAT["기타"];
     const src = photoSrc(r);
-    return `<div class="thumb${src ? " has-photo" : ""}" style="background:${c.color}22">${src ? `<img class="food" alt="" width="72" height="72" loading="lazy" decoding="async" src="${esc(src)}">` : ""}<span class="em">${c.emoji}</span></div>`;
+    const alt = esc(foodAlt(r));
+    return `<div class="thumb${src ? " has-photo" : ""}" style="background:${c.color}22">${src ? `<img class="food" alt="${alt}" width="72" height="72" loading="lazy" decoding="async" src="${esc(src)}">` : ""}<span class="em" aria-hidden="true">${c.emoji}</span></div>`;
   }
   function photoBlock(r) {
     const src = photoSrc(r);
     if (!src) return "";
-    return `<div class="pphoto"><img class="food" alt="" loading="lazy" decoding="async" src="${esc(src)}">${photoAttr(r)}</div>`;
+    return `<div class="pphoto" data-credit="${esc(r.id)}"><img class="food" alt="${esc(foodAlt(r))}" loading="lazy" decoding="async" src="${esc(src)}"></div>`;
   }
   document.addEventListener("error", (e) => {
     const img = e.target;
     if (!img || img.tagName !== "IMG" || !img.classList || !img.classList.contains("food")) return;
     const box = img.parentElement;
     img.remove();
-    if (box) box.classList.remove("has-photo");
+    if (box) {
+      box.classList.remove("has-photo");
+      box.querySelectorAll(".pattr").forEach((n) => n.remove());
+    }
   }, true);
 
   function popupHtml(r) {
@@ -742,7 +782,7 @@
   // 검색 표기 흔들림 보정: 타코야끼/타코야키, 쿠시카쯔/쿠시카츠, 돈까스/돈카츠, 라면/라멘 …
   const ALIAS = [[/나포리탄|나폴리타|napolitan|ナポリタン|케[첩찹]\s*스파게티/gi, "나폴리탄"], [/선술집|술집|대중주점|居酒屋|大衆酒場|izakaya/gi, "이자카야"], [/立ち飲み|立呑み|스탠딩\s*바|서서\s*마시는/g, "다치노미"], [/오무라이스|오무라이수|オムライス/g, "오므라이스"],
     [/함바그|햄버그|함바구|햄버거\s*스테이크|ハンバーグ/g, "함박"], [/푸린|プリン/g, "푸딩"], [/타마고\s*산도|계란\s*샌드|에그\s*샌드|玉子サンド|たまごサンド/g, "타마고산도"],
-    [/규카츠|규까츠|牛カツ/g, "규카츠"], [/텐동|天丼/g, "덴동"], [/가이세키|카이세끼/g, "카이세키"], [/오꼬노미|오꼬노미/g, "오코노미"], [/돈가스|돈까스/g, "돈카츠"], [/라면/g, "라멘"], [/초밥/g, "스시"], [/우나기|장어덮밥/g, "장어"], [/고베규|소고기|쇠고기/g, "와규"]];
+    [/규카츠|규까츠|牛カツ|ビーフカツ|비프카츠|비후카츠/g, "비프카츠"], [/텐동|天丼/g, "덴동"], [/가이세키|카이세끼/g, "카이세키"], [/오꼬노미|오꼬노미/g, "오코노미"], [/돈가스|돈까스/g, "돈카츠"], [/라면/g, "라멘"], [/초밥/g, "스시"], [/우나기|장어덮밥/g, "장어"], [/고베규|소고기|쇠고기/g, "와규"]];
   const norm = (x) => {
     let t = String(x || "").toLowerCase();
     ALIAS.forEach(([re, to]) => { t = t.replace(re, to); });
@@ -752,8 +792,15 @@
   const DRINKY = /오뎅|おでん|도테야키|다치노미|立ち飲み|사케|일본주|니혼슈|술안주|안주|酒|하이볼|생맥주/;
   const izakayaLike = (r) => r.category === "이자카야·다치노미" || r.category === "쿠시카츠"
     || (r.category === "야키토리·닭요리" && (r.price_level || 9) <= 3) || DRINKY.test([r.signature, r.why, r.tips].join(" "));
+  // '튀김·돈카츠·규카츠'처럼 여러 종류를 한 칸에 넣은 분류는, 그 가게 글에 실제로 있는 단어만 검색에 넣는다.
+  function categoryBits(r) {
+    const parts = String(r.category || "").split(/[·・/]/).map((s) => s.trim()).filter(Boolean);
+    if (parts.length <= 1) return r.category || "";
+    const own = norm([r.dish, r.dish_ja, r.serves, r.signature, r.name_ko, r.name_ja].filter(Boolean).join(" "));
+    return parts.filter((p) => own.includes(norm(p))).join(" ");
+  }
   function textOf(r) {
-    return [izakayaLike(r) ? "이자카야 술집" : "", (r.dishes || []).map((d) => d.name + " " + (d.ja || "")).join(" "), r.name_ko, r.name_ja, r.name_en, r.area, r.category, r.dish, r.dish_ja, r.serves, r.signature, r.why, r.station, (r.tags || []).join(" "), (r.awards || []).join(" "), r.booking_type, (r.booking_apps || []).map((b) => b.app).join(" "), (r.reasons || []).map((x) => x.type + " " + x.detail).join(" "), r.smoking ? (noSmoke(r) ? "금연" : "흡연") : ""]
+    return [izakayaLike(r) ? "이자카야 술집" : "", (r.dishes || []).map((d) => d.name + " " + (d.ja || "")).join(" "), r.name_ko, r.name_ja, r.name_en, r.area, categoryBits(r), r.dish, r.dish_ja, r.serves, r.signature, r.why, r.station, (r.tags || []).join(" "), (r.awards || []).join(" "), r.booking_type, (r.booking_apps || []).map((b) => b.app).join(" "), (r.reasons || []).map((x) => x.type + " " + x.detail).join(" "), r.smoking ? (noSmoke(r) ? "금연" : "흡연") : ""]
       .join(" ");
   }
   const TEXT = new Map(R.map((r) => [r.id, norm(textOf(r))]));
@@ -780,7 +827,7 @@
     return (r.dishes || []).find((d) => terms.some((t) => norm(d.name).includes(t) || t.includes(norm(d.name))));
   }
   function matchRank(r, terms) {
-    const nm = norm(r.name_ko + " " + r.name_ja), sg = norm(r.signature || "");
+    const nm = norm(r.name_ko + " " + r.name_ja), sg = norm([r.dish, r.dish_ja, r.serves, r.signature].filter(Boolean).join(" "));
     const dish = dishFor(r, terms);
     return (terms.every((t) => nm.includes(t)) ? 10 : 0) + (dish ? 4 + DISH_GRADE[dish.grade] : 0) + (terms.every((t) => sg.includes(t)) ? 3 : 0);
   }
@@ -1046,7 +1093,6 @@
           <div class="meta">${esc(D.regions[r.region].ko)} ${esc(r.area)} · ${esc(r.category)} · <span class="nw">${YEN[r.price_level] || ""}</span>${noSmoke(r) ? ` · <span class="nw" title="${esc(smokeLabel[r.smoking])}">🚭${r.smoking === "분연" ? " 분연" : ""}</span>` : ""}</div>
           ${state.tripDay && r._trip ? `<div class="tripd">📍 ${esc(r._trip.n)}에서 ${walk(r._trip.d)}</div>` : ""}
           ${foodText(r)}
-          ${photoAttr(r)}
           <div class="badges">${cardBadges(r)}</div>
         </div>
         <div class="side">
@@ -1134,7 +1180,13 @@
       return;
     }
     map.setView([r.lat, r.lng], Math.max(map.getZoom(), 16), { animate: false });
-    cluster.zoomToShowLayer(m, () => (USE_CARD ? showCard(r) : m.openPopup()));
+    cluster.zoomToShowLayer(m, () => {
+      if (USE_CARD) showCard(r);
+      else {
+        m.openPopup();
+        attachCredit(r, document.querySelector(".leaflet-popup .pphoto"));
+      }
+    });
     if (scrollList && !USE_CARD) {
       const el = document.querySelector(`.item[data-id="${id}"]`);
       if (el) el.scrollIntoView({ block: "nearest" });
@@ -1158,7 +1210,7 @@
     const card = $("pcard");
     const src = photoSrc(r);
     card.innerHTML = `<button class="pc-x" data-pc="close" aria-label="닫기">✕</button>
-      ${src ? `<div class="pc-photo"><img class="food" alt="" loading="lazy" decoding="async" src="${esc(src)}">${photoAttr(r)}</div>` : ""}
+      ${src ? `<div class="pc-photo"><img class="food" alt="${esc(foodAlt(r))}" loading="lazy" decoding="async" src="${esc(src)}"></div>` : ""}
       <div class="pc-h"><span class="pc-em" style="background:${c.color}22">${c.emoji}</span>
         <div class="pc-t"><b>${esc(r.name_ko)}</b> <span class="lv">${"★".repeat(r.legend_level)}</span>${r.icon ? " 🏯" : ""}
           <div class="pc-m">${esc(r.area)} · ${esc(r.category)} · ${YEN[r.price_level] || ""}${d != null ? ` · ${walk(d)}` : ""}</div></div>
@@ -1177,6 +1229,7 @@
     setSel(r.id);
     history.replaceState(null, "", "#" + r.id);
     state.open = r.id; renderList(current); highlight(r.id);
+    attachCredit(r, card.querySelector(".pc-photo"));
   }
   function hideCard() { const card = $("pcard"); if (card) card.hidden = true; setSel(null); }
   if ($("pcard")) $("pcard").addEventListener("click", (e) => {
@@ -1983,6 +2036,10 @@
     return true;
   }
   // ------------------------------------------------------------------ init
+  try {
+    const q0 = new URLSearchParams(location.search).get("q");
+    if (q0) { state.q = q0.trim(); if ($("q")) $("q").value = state.q; }
+  } catch (e) { /* */ }
   $("sub").textContent = Object.entries(D.regions).map(([k, v]) => `${v.ko} ${R.filter((r) => r.region === k).length}`).join(" · ") + ` · 총 ${R.length}곳`;
   $("gen").textContent = `데이터 기준일 ${D.generated}`;
   PIN_STATUS = true;
@@ -2049,6 +2106,15 @@
     setTimeout(openTrip, 300);
   })();
   update(); if (state.tripDay) fitTrip();
+  if (location.hostname === "127.0.0.1" || location.hostname === "localhost") {
+    window.MATZIP_DEMO = (id, placeId) => {
+      const r = R.find((x) => x.id === id);
+      if (!r) return false;
+      r.google_place_id = placeId;
+      openPlace(id, false);
+      return true;
+    };
+  }
   const hash = decodeURIComponent(location.hash.slice(1));
   if (hash && markers.has(hash)) setTimeout(() => openPlace(hash, true), 100);
   window.addEventListener("hashchange", () => {

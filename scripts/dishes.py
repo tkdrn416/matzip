@@ -113,9 +113,34 @@ GLOSSARY = {
     "우설": "牛タン",
     "마구로": "マグロ",
     "코다마": "小玉",
+    "가모지루 소바": "鴨汁そば",
+    "니신소바": "にしんそば",
+    "소바메시": "そばめし",
+    "소바가키": "そばがき",
+    "가키노하즈시": "柿の葉寿司",
+    "모리소바": "もりそば",
+    "하리소바": "はりそば",
+    "스지야키": "すじ焼",
+    "만보야키": "まんぼ焼き",
+    "흑모와규": "黒毛和牛",
+    "붓카케 우동": "ぶっかけうどん",
+    "가모지루": "鴨汁",
+    "젤라토": "ジェラート",
+    "빵": "パン",
 }
 
-# 이 패턴에 정확히 들어가면 '종류 수준'(medium). 고유 메뉴명이 있으면 high.
+# 한눈에 보는 이름. 이보다 길면 뒤 항목을 버리고, 원문은 serves 에 남긴다.
+MAX_KO = 34
+MODIFIERS = {
+    "명물", "원조", "특제", "특상", "제철", "오늘의", "점심", "저녁", "디너", "런치",
+    "아침", "숯불", "정통", "간사이식", "클래식", "오마카세", "코스", "정식", "메뉴",
+}
+# 이 단어만 있으면 '종류 수준'. 더 구체적인 이름이 있으면 high.
+GENERIC = {
+    "라멘", "우동", "소바", "스시", "초밥", "카레", "교자", "야키니쿠", "호르몬", "야키토리",
+    "돈카츠", "톤카츠", "규카츠", "타코야키", "오코노미야키", "덴푸라", "튀김", "스테이크",
+    "커피", "빵", "케이크", "장어", "오뎅", "와규", "푸딩", "우나기", "쿠시카츠",
+}
 BROAD = re.compile(
     r"^(?:(?:오마카세|제철|점심|저녁|디너|런치|아침|원조|명물|코스|간사이식|간사이|교|정통)\s+)*"
     r"(?:에도마에|소고기|와규|고베규|흑모와규|숯불|철판|주문 후 굽는)?\s*"
@@ -125,8 +150,10 @@ BROAD = re.compile(
     r"(?:\s*[·・]\s*(?:야키니쿠|호르몬|우동|소바|라멘|스시|교자|케이크|디저트|빵|커피))*"
     r"(?:\s*(?:코스|정식|메뉴|오마카세))?$"
 )
-VAGUE = re.compile(r"오마카세|킷사텐 메뉴|클래식 킷사텐|커피와|코스$")
-DESC_CHUNK = re.compile(r"(내는|하는|넣은|올린|담은|곁들인|중심의|스타일|위주|리필|포함|등\s|리뷰|언급)")
+VAGUE = re.compile(r"오마카세|킷사텐 메뉴|클래식 킷사텐|커피와|코스$|정식$")
+DESC_CHUNK = re.compile(r"(내는|하는|넣은|올린|담은|곁들인|중심의|스타일|위주|리필|포함|굽는|끓인|직송|재현한|조린|절인|훈제|구운)")
+SKIP_PAREN = re.compile(r"등|계열|리뷰|언급|현지명|밑간|스타일|한정|리필")
+TECHNIQUE = re.compile(r"불|직화|화로")
 WEAK_SEG = re.compile(r"^(일품|등|메뉴|코스|정식|세트|리뷰.*|언급.*|\d+.*)$")
 PRICE = re.compile(r"\s*\d{1,3}(?:,\d{3})*\s*엔")
 PAREN = re.compile(r"[（(]([^）)]*)[）)]")
@@ -138,11 +165,14 @@ _GLOSSARY_KEYS = sorted(GLOSSARY, key=len, reverse=True)
 # 대표 메뉴가 이렇게 나와야 한다 (회귀 방지). 값은 dish 안에 포함되면 통과.
 CHECKS = {
     "osaka-001": ("high", "마구로 호호 아부리"),
-    "osaka-020": ("medium", "오코노미야키"),
+    "osaka-020": ("high", "파인애플"),
     "osaka-026": ("high", "키츠네우동"),
     "osaka-028": ("high", "야마이모야키"),
     "osaka-048": ("medium", "오마카세 스시"),
+    "osaka-077": ("medium", "철판"),
+    "osaka-080": ("medium", "덴푸라"),
     "osaka-152": ("low", None),
+    "osaka-156": ("medium", "코스"),
 }
 
 
@@ -162,14 +192,32 @@ def ja_only(inner: str) -> str | None:
     return "・".join(kept) if kept else None
 
 
+def _flat(s: str) -> str:
+    return re.sub(r"[\s·・]", "", s or "")
+
+
 def glossary_ja(part: str) -> str | None:
-    """표준 메뉴 단어가 이름의 반 이상을 차지할 때만 일본어를 붙인다."""
-    s = re.sub(r"[\s·・]", "", part or "")
-    if not s:
+    """이름 전체가 표준 메뉴 단어일 때만 일본어를 붙인다.
+
+    '니신소바'처럼 앞이 사전에 없는데 '소바'만 붙어 (そば)가 되는 일은 없다.
+    명물·원조·코스 같은 수식어는 빼고 남은 부분이 전부 맞을 때만 붙인다.
+    """
+    raw = (part or "").strip()
+    if not raw:
         return None
-    if part in GLOSSARY:
-        return GLOSSARY[part]
-    i, hits, covered = 0, [], 0
+    if raw in GLOSSARY:
+        return GLOSSARY[raw]
+    flat = _flat(raw)
+    if flat in GLOSSARY:
+        return GLOSSARY[flat]
+    tokens = [t for t in re.split(r"[\s·・]+", raw) if t]
+    core = [t for t in tokens if t not in MODIFIERS]
+    if not core:
+        return None
+    s = _flat("".join(core))
+    if s in GLOSSARY:
+        return GLOSSARY[s]
+    i, hits = 0, []
     while i < len(s):
         hit = None
         for key in _GLOSSARY_KEYS:
@@ -177,16 +225,17 @@ def glossary_ja(part: str) -> str | None:
             if s.startswith(kk, i):
                 hit = (kk, GLOSSARY[key])
                 break
-        if hit:
-            if hit[1] not in hits:
-                hits.append(hit[1])
-            covered += len(hit[0])
-            i += len(hit[0])
-        else:
-            i += 1
-    if hits and covered >= 0.5 * len(s):
-        return "・".join(hits)
-    return None
+        if not hit:
+            return None
+        if hit[1] not in hits:
+            hits.append(hit[1])
+        i += len(hit[0])
+    return "・".join(hits) if hits else None
+
+
+def _has_glossary(s: str) -> bool:
+    flat = _flat(s)
+    return any(k.replace(" ", "") in flat for k in _GLOSSARY_KEYS)
 
 
 def _strip_parens(s: str) -> tuple[str, str | None]:
@@ -227,32 +276,245 @@ def _strip_parens(s: str) -> tuple[str, str | None]:
     return name, ("・".join(jas) if jas else None)
 
 
-def _names_from_seg(seg: str) -> list[tuple[str, str | None]]:
-    seg = PRICE.sub("", seg).strip()
-    quotes = [q for m in QUOTE.finditer(seg) for q in m.groups() if q]
-    found = []
-    sources = quotes or [seg]
-    for src in sources:
-        name, ja = _strip_parens(src if quotes else seg)
-        name = re.sub(r"\s+", " ", name).strip(" ·./'\"")
-        if not _usable(name) or WEAK_SEG.match(name):
-            continue
-        if any(name == prev for prev, _ in found):
-            continue
-        found.append((name, ja or glossary_ja(name)))
-        if quotes and len(found) >= 3:
-            break
-    return found
+def _batchim(ch: str) -> bool | None:
+    if not ch:
+        return None
+    code = ord(ch) - 0xAC00
+    if code < 0 or code > 11171:
+        return None
+    return code % 28 != 0
 
 
-def _usable(seg: str) -> bool:
-    if not seg or len(seg) < 2 or len(seg) > 28:
+def _strip_particle(name: str) -> str:
+    """'히레와' '탕수육이'처럼 조사만 붙은 끝은 음식 이름에서 뗀다."""
+    m = re.match(r"^(.*[가-힣])(와|과|이|가|을|를|은|는|의)$", name or "")
+    if not m or len(m.group(1)) < 2:
+        return name
+    stem, part = m.group(1), m.group(2)
+    has = _batchim(stem[-1])
+    if has is None:
+        return name
+    no_batchim = part in ("와", "가", "를", "는")
+    with_batchim = part in ("과", "이", "을", "은")
+    if no_batchim and has:
+        return name
+    if with_batchim and not has:
+        return name
+    return stem
+
+
+def _short(name: str) -> bool:
+    if not name or len(name) < 2 or len(name) > 18:
         return False
-    if DESC_CHUNK.search(seg):
+    if DESC_CHUNK.search(name) or WEAK_SEG.match(name):
         return False
-    if not HANGUL.search(seg) and not re.search(r"[A-Za-z]", seg):
+    if re.search(r"약\s*\d|품[,，]?$|^\d|엔$", name):
+        return False
+    # '화덕에서 장작'처럼 불·도구로 끝나는 조각은 메뉴가 아니다.
+    tail = re.search(r"에서\s+(\S+)$", name)
+    if tail and len(tail.group(1)) <= 4 and not glossary_ja(tail.group(1)) and not _has_glossary(name):
+        return False
+    if not HANGUL.search(name) and not re.search(r"[A-Za-z]", name):
         return False
     return True
+
+
+def _course_title(name: str) -> str | None:
+    """문장 끝의 '덴푸라 오마카세'·'일본요리 코스'처럼 짧은 코스 이름만."""
+    for end in ("코스", "오마카세"):
+        idx = name.rfind(end)
+        if idx < 0:
+            continue
+        window = name[max(0, idx - 24):idx + len(end)]
+        words = window.split()
+        cands = []
+        for i in range(len(words)):
+            cand = " ".join(words[i:]).strip()
+            if not cand.endswith(end) or not (4 <= len(cand) <= 22):
+                continue
+            if DESC_CHUNK.search(cand) or "셰프" in cand:
+                continue
+            cands.append(cand)
+        if not cands:
+            continue
+        tight = [c for c in cands if not re.search(r"(으로|에서|는 |과 |를 |을 |맛)", c)]
+        def _starts_ok(c: str) -> bool:
+            first = c.split()[0]
+            if glossary_ja(first) or first in MODIFIERS:
+                return True
+            return bool(re.match(r"^(?:이노베이티브|프렌치|일본|중화|중국|에도마에|제철|닭|스시|\d+품)", c))
+        started = [c for c in (tight or cands) if _starts_ok(c)]
+        pool = started or tight or cands
+        return max(pool, key=len)
+    return None
+
+
+def _quote_is_dish(q: str) -> bool:
+    q = (q or "").strip()
+    if not _short(q):
+        return False
+    if TECHNIQUE.search(q) and not _has_glossary(q):
+        return False
+    return True
+
+
+def _split_depth(s: str, seps: str) -> list[str]:
+    """괄호·따옴표 밖만 자른다. '타르틴(연근·파)'의 가운데점으로 쪼개지 않는다."""
+    parts, buf = [], []
+    depth = 0
+    quote = None
+    for ch in s:
+        if quote:
+            buf.append(ch)
+            if ch == quote:
+                quote = None
+            continue
+        if ch in "'\"「":
+            quote = "」" if ch == "「" else ch
+            buf.append(ch)
+        elif ch in "(（":
+            depth += 1
+            buf.append(ch)
+        elif ch in ")）" and depth:
+            depth -= 1
+            buf.append(ch)
+        elif depth == 0 and ch in seps:
+            parts.append("".join(buf))
+            buf = []
+        else:
+            buf.append(ch)
+    parts.append("".join(buf))
+    return [p.strip() for p in parts if p.strip()]
+
+
+def _cut_etc(s: str) -> str:
+    """괄호 밖의 '등' 뒤에서 자른다."""
+    depth = 0
+    quote = None
+    i = 0
+    while i < len(s):
+        ch = s[i]
+        if quote:
+            if ch == quote:
+                quote = None
+            i += 1
+            continue
+        if ch in "'\"「":
+            quote = "」" if ch == "「" else ch
+        elif ch in "(（":
+            depth += 1
+        elif ch in ")）" and depth:
+            depth -= 1
+        elif depth == 0 and s.startswith(" 등", i):
+            return s[:i].strip()
+        i += 1
+    return s
+
+
+def _paren_dish(seg: str) -> str | None:
+    """괄호 안 한국어가 더 구체적인 메뉴명이면 그걸 쓴다. '등·현지명·밑간' 설명은 버린다."""
+    inner = []
+    depth = 0
+    buf = []
+    for ch in seg:
+        if ch in "(（":
+            if depth == 0:
+                buf = []
+            depth += 1
+        elif ch in ")）" and depth:
+            depth -= 1
+            if depth == 0:
+                text = re.sub(r"\s+", " ", "".join(buf)).strip()
+                if text and HANGUL.search(text) and not JA_RUN.search(text) and not SKIP_PAREN.search(text):
+                    inner.append(text)
+            else:
+                buf.append(ch)
+        elif depth:
+            buf.append(ch)
+    for text in inner:
+        if _short(text):
+            return text
+    return None
+
+
+def _longest_key(name: str) -> str | None:
+    flat = _flat(name)
+    for key in _GLOSSARY_KEYS:
+        if key.replace(" ", "") in flat:
+            return key
+    return None
+
+
+# 괄호가 앞 단어의 뜻풀이인 경우 (다시(육수)). 메뉴명으로 올리지 않는다.
+DEF_WORDS = {"육수", "안심", "국물", "쌀", "술", "고기", "등록상표", "초밥", "라면", "우동"}
+
+
+def _leading_named(seg: str) -> tuple[str, str | None] | None:
+    """'특상 히레(特上ヘレ)와 긴 설명'처럼 앞의 짧은 이름만 취한다."""
+    m = re.match(r"^\s*(.{2,16}?)[（(]([^）)]{1,24})[）)]", seg)
+    if not m:
+        return None
+    name = re.sub(r"\s+", " ", m.group(1)).strip(" ·./")
+    if not _short(name):
+        return None
+    ja = ja_only(m.group(2)) or glossary_ja(name)
+    if not ja and not _has_glossary(name):
+        return None
+    return name, ja
+
+
+def _names_from_seg(seg: str) -> list[tuple[str, str | None]]:
+    seg = PRICE.sub("", seg).strip()
+    seg = _cut_etc(seg)
+    if not seg:
+        return []
+    lead = _leading_named(seg)
+    if lead and len(seg) > len(lead[0]) + 8:
+        return [lead]
+    # '현지명 다마고야키' 처럼 별칭인 따옴표는 대표 이름으로 올리지 않는다.
+    quotes = []
+    if "현지명" not in seg:
+        quotes = [q for m in QUOTE.finditer(seg) for q in m.groups() if q and _quote_is_dish(q)]
+    found = []
+    if quotes:
+        for q in quotes[:2]:
+            name, ja = _strip_parens(q)
+            name = re.sub(r"\s+", " ", name).strip(" ·./'\"")
+            if _short(name) and not any(name == prev for prev, _ in found):
+                found.append((name, ja or glossary_ja(name)))
+        if found:
+            return found
+    name, ja = _strip_parens(seg)
+    name = QUOTE.sub(" ", name)
+    name = re.sub(r"\s+", " ", name).strip(" ·./'\"")
+    if DESC_CHUNK.search(name):
+        tail = re.search(r"(?:내는|하는|넣은|올린|담은|뺀|굽는|끓인|구운|조린|절인|훈제)\s+(.+)$", name)
+        if tail and _short(tail.group(1).strip()):
+            name = tail.group(1).strip()
+            ja = glossary_ja(name)
+    inner = _paren_dish(seg)
+    time_only = bool(inner) and set(re.findall(r"[가-힣]+", inner)) <= {"저녁", "점심", "디너", "런치", "아침"}
+    outer_token = re.match(r"^([가-힣A-Za-z0-9]{2,12})", name)
+    outer_is_dish = bool(outer_token and glossary_ja(outer_token.group(1)))
+    if (
+        inner
+        and not time_only
+        and "·" not in inner and "/" not in inner
+        and inner not in DEF_WORDS
+        and not outer_is_dish
+        and (len(name) > len(inner) + 4 or (_has_glossary(inner) and inner not in name))
+    ):
+        name, ja = inner, glossary_ja(inner)
+    name = _strip_particle(name)
+    if _short(name) and not WEAK_SEG.match(name):
+        return [(name, ja or glossary_ja(name))]
+    course = _course_title(name)
+    key = _longest_key(name)
+    if course and (not key or len(course) >= len(key)):
+        return [(course, glossary_ja(course))]
+    if key:
+        return [(key, glossary_ja(key))]
+    return []
 
 
 def _split_outside(s: str) -> list[str]:
@@ -294,37 +556,97 @@ def _head_only(s: str) -> str:
     return s
 
 
+def _dot_parts(seg: str) -> list[str]:
+    """가운데점은 보통 한 이름(야키니쿠·호르몬, 독일·비엔나풍)이다.
+
+    한 조각이 길거나 '등'이 있으면 여러 메뉴 나열로 보고 나눈다.
+    괄호·따옴표 안의 가운데점은 나누지 않는다.
+    """
+    if not re.search(r"[·・]", seg):
+        return [seg]
+    bits = _split_depth(seg, "·・")
+    if len(bits) < 2:
+        return [seg]
+    if any("등" in b or len(_strip_parens(b)[0]) > 10 for b in bits):
+        return bits
+    if all(glossary_ja(_strip_parens(b)[0]) for b in bits):
+        return [seg]
+    if all(len(_strip_parens(b)[0]) <= 8 for b in bits) and not any(_has_glossary(b) for b in bits):
+        return [seg]
+    return bits
+
+
+def _sentence_bits(name: str) -> list[tuple[str, str | None]]:
+    """문장에서 메뉴로 볼 수 있는 표준 단어만. 없으면 비운다(말줄임으로 문장을 자르지 않는다)."""
+    m = re.search(r"(해산물|고기|채소|생선).{0,12}?안주.*?마무리\s*([가-힣A-Za-z]{1,8})", name)
+    if m:
+        food = m.group(2)
+        return [(f"{m.group(1)} 안주 · 마무리 {food}", glossary_ja(food))]
+    words = [w for w in re.split(r"\s+", name) if w]
+    best = None
+    for i in range(len(words)):
+        for j in range(i + 1, min(i + 4, len(words) + 1)):
+            span = " ".join(words[i:j]).strip(" ·./")
+            if re.search(r"[을를은는의]", span):
+                continue
+            if glossary_ja(span) and (best is None or len(_flat(span)) > len(_flat(best))):
+                best = span
+    if best and len(_flat(best)) >= 2:
+        return [(best, glossary_ja(best))]
+    found = []
+    flat_seen = set()
+    for key in _GLOSSARY_KEYS:
+        kk = key.replace(" ", "")
+        if kk in _flat(name) and kk not in flat_seen:
+            # 더 긴 키가 이미 있으면 그 조각(라멘 ⊂ 쇼유 라멘)은 건너뛴다
+            if any(kk in prev for prev in flat_seen):
+                continue
+            flat_seen.add(kk)
+            found.append((key, glossary_ja(key)))
+        if len(found) >= 2:
+            break
+    return found
+
+
+def _ko_len(parts: list[tuple[str, str | None]]) -> int:
+    text = " · ".join(ko for ko, _ in parts)
+    text = re.sub(r"\s*[（(][^）)]*[）)]", "", text)
+    return len(text)
+
+
 def dish_parts(signature: str) -> list[tuple[str, str | None]]:
     sig = _nfkc(signature)
     head = _head_only(sig)
     out: list[tuple[str, str | None]] = []
-    for seg in _split_outside(head):
-        for name, ja in _names_from_seg(seg):
-            if any(name == prev for prev, _ in out):
-                continue
-            out.append((name, ja))
+    for seg in _split_depth(head, ",，、/+"):
+        for bit in _dot_parts(seg):
+            for name, ja in _names_from_seg(bit):
+                if any(name == prev for prev, _ in out):
+                    continue
+                out.append((name, ja))
+                if len(out) >= 3:
+                    break
             if len(out) >= 3:
-                return out
-    if out:
-        return out
-    # 문장형 대표 메뉴는 짧게 줄이되, 기록된 말 안에서만 자른다.
-    name, ja = _strip_parens(head)
-    name = re.sub(r"\s+", " ", name).strip(" ·./")
-    tail = re.search(r"(?:내는|하는|넣은|올린|담은|뺀)\s+(.+)$", name)
-    if tail:
-        name = tail.group(1).strip()
-    sflat = re.sub(r"[\s·・]", "", name)
-    for key in _GLOSSARY_KEYS:
-        if key in name and sflat.endswith(key.replace(" ", "")) and len(name) > len(key) + 6:
-            name = name[name.rfind(key):].strip()
+                break
+        if len(out) >= 3:
             break
-    if len(name) > 32:
-        cut = name[:32]
-        sp = max(cut.rfind(" "), cut.rfind("·"), cut.rfind(","))
-        name = (cut[:sp] if sp >= 10 else cut).rstrip(" ,·") + "…"
-    if name:
-        out.append((name, ja or glossary_ja(name)))
-    return out
+    if not out:
+        name, _ja = _strip_parens(head)
+        name = re.sub(r"\s+", " ", name).strip(" ·./")
+        out = _sentence_bits(name)
+        if not out:
+            if "오마카세" in name and "니기리" in name:
+                out = [("니기리 오마카세", glossary_ja("니기리 오마카세"))]
+            else:
+                title = _course_title(name)
+                if not title:
+                    em = re.search(r"\b([A-Z][A-Za-z]+(?:\s+[A-Z][A-Za-z]+){0,4}\s+Course)\b", name)
+                    title = em.group(1) if em else None
+                if title:
+                    out = [(title, glossary_ja(title))]
+    while len(out) > 1 and _ko_len(out) > MAX_KO:
+        out.pop()
+    return out[:3]
 
 
 def _format(parts: list[tuple[str, str | None]]) -> tuple[str, str | None]:
@@ -338,14 +660,31 @@ def _format(parts: list[tuple[str, str | None]]) -> tuple[str, str | None]:
     return " · ".join(bits), (" · ".join(jas) if jas else None)
 
 
-def _confidence(parts: list[tuple[str, str | None]], category: str) -> str:
+def _confidence(parts: list[tuple[str, str | None]], category: str, signature: str) -> str:
     blob = " ".join(ko for ko, _ in parts)
     norm = lambda s: re.sub(r"[\s·・]", "", s or "")
-    cat_norms = {norm(category)} | {norm(b) for b in re.split(r"[·・/]", category or "")}
-    if norm(blob) in cat_norms or BROAD.fullmatch(blob) or (VAGUE.search(blob) and BROAD.search(blob)):
+    cat_norms = {norm(category)} | {norm(b) for b in re.split(r"[·・/]", category or "") if b}
+    if norm(blob) in cat_norms or BROAD.fullmatch(re.sub(r"\s*[（(][^）)]*[）)]", "", blob).strip()):
         return "medium"
-    # '오마카세 스시', '가이세키 코스' 처럼 종류+코스만 있는 경우
-    if VAGUE.search(blob) and not re.search(r"[가-힣]{3,}", re.sub(r"오마카세|코스|정식|메뉴|킷사텐|클래식|커피와|커피|일본요리|경양식|일품", "", blob)):
+    bare = re.sub(r"\s*[（(][^）)]*[）)]", "", blob).strip()
+    if VAGUE.search(bare) or re.search(r"오마카세|코스|정식", bare):
+        specific = False
+        for key in _GLOSSARY_KEYS:
+            if key in MODIFIERS or key in GENERIC:
+                continue
+            if key.replace(" ", "") in norm(bare) and key not in (category or ""):
+                specific = True
+                break
+        if not specific:
+            return "medium"
+    # 긴 문장에서 종류 단어 하나만 건진 경우는 그 집이 그것만 판다는 뜻이 아니다
+    plain = norm(bare)
+    if plain in {norm(g) for g in GENERIC} and len(_nfkc(signature)) > len(bare) + 12:
+        return "medium"
+    if "안주" in bare:
+        return "medium"
+    # '시그니처 코스'·'덴푸라 오마카세 코스'·'철판구이 코스'는 구체 메뉴가 아니다.
+    if re.search(r"코스|오마카세|정식", bare):
         return "medium"
     return "high"
 
@@ -361,24 +700,41 @@ def _clip(s: str, n: int = 110) -> str:
     return cut.rstrip(" ,·—-/") + "…"
 
 
+def _overrides() -> dict:
+    path = ROOT / "data" / "dish_overrides.json"
+    if not path.exists():
+        return {}
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    return raw.get("places") if isinstance(raw, dict) else {}
+
+
 def derive(r: dict) -> dict:
     """한 가게의 dish / dish_ja / dish_confidence / serves. signature 는 그대로."""
-    if r.get("dish_locked"):
+    locked = _overrides().get(r["id"])
+    if locked or r.get("dish_locked"):
+        src = locked or r
+        sig = _nfkc(r.get("signature") or "")
+        dish = src.get("dish")
+        if locked and "serves" in locked:
+            serves = locked.get("serves")
+        elif sig and sig != (dish or ""):
+            serves = _clip(sig)
+        else:
+            serves = None
         return {
-            "dish": r.get("dish"),
-            "dish_ja": r.get("dish_ja"),
-            "dish_confidence": r.get("dish_confidence") or "high",
-            "serves": r.get("serves"),
+            "dish": dish,
+            "dish_ja": src.get("dish_ja"),
+            "dish_confidence": src.get("dish_confidence") or "high",
+            "serves": serves,
         }
     sig = _nfkc(r.get("signature") or "")
     if not sig:
         return {"dish": None, "dish_ja": None, "dish_confidence": "low", "serves": None}
     parts = dish_parts(sig)
-    if not parts:
+    if not parts or any(not ko or ko.endswith("…") for ko, _ in parts):
         return {"dish": None, "dish_ja": None, "dish_confidence": "low", "serves": _clip(sig)}
     dish, dish_ja = _format(parts)
-    # 문장에서 억지로 줄인 경우(말줄임)는 종류·설명 수준으로 둔다
-    conf = "medium" if dish.endswith("…") else _confidence(parts, r.get("category") or "")
+    conf = _confidence(parts, r.get("category") or "", sig)
     plain = " ".join(ko for ko, _ in parts)
     serves = None if _nfkc(sig) == plain or _nfkc(sig) == dish else _clip(sig)
     if serves and serves.rstrip("…") == plain:
@@ -396,6 +752,8 @@ def apply_dishes(items: list[dict]) -> Counter:
                 r.pop(k, None)
             else:
                 r[k] = v
+        if _overrides().get(r["id"]):
+            r["dish_locked"] = True
         counts[got["dish_confidence"]] += 1
     return counts
 

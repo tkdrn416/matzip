@@ -1,0 +1,15 @@
+name = "matzip-photos"
+main = "src/index.js"
+compatibility_date = "2026-11-29"
+compatibility_flags = ["nodejs_compat"]
+
+# 키는 파일에 넣지 않는다.
+#   npx wrangler secret put GOOGLE_MAPS_API_KEY
+# 배포는 Ron 이 직접 한다. 이 저장소의 빌드는 배포하지 않는다.
+
+[observability]
+enabled = true
+
+[observability.traces]
+enabled = true
+head_sampling_rate = 1
