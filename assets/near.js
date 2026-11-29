@@ -383,5 +383,6 @@
     const [w, id] = decodeURIComponent(location.hash.slice(1)).split("/");
     if (HOTELS.some((h) => h.id === w) && w !== S.hid) { prepare(w); render(); window.scrollTo({ top: 0 }); }
     if (!id && sheetOpen) closeSheet(true);
+    if (id && findItem(id) && !sheetOpen) { history.replaceState(null, "", "#" + S.hid); openSheet(id); }
   });
 })();
