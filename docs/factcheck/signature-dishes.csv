@@ -153,7 +153,7 @@ osaka-152,스미비 야키토리 모리타,야키토리 6종 코스,ok,,https://
 osaka-153,스미비야키토리 이코카 본점,셰프 추천 꼬치 6종 세트 · 닭회,ok,,https://tabelog.com/osaka/A2701/A270106/27092595/dtlmenu/,메뉴에 「店主おまかせ六串セット」과 「本日のお造り」가 있다.
 osaka-154,시후,유바 (湯葉) · 신록 (新緑),ok,,https://hitosara.com/0006057210/,웹 확인. ヒトサラは『新緑』を「野菜のみで構成した、北京ダックの精進料理版」と紹介している。
 osaka-155,아오조라 블루 본점,맷돌로 직접 제분한 우동 · 우동스키 코스 (うどんすき),ok,,https://www.aozora.blue/season/20150121/,"공식 글은 「鍋すきうどんコース」를, 미슐랭은 석臼로 간 우동을 적는다."
-osaka-156,아틀리에 하나다,시그니처 코스,fix,칠흑초규 (漆黒酢牛),https://atelierhanada.jp/,공식 사이트가 시그니처 접시를 「漆黒酢牛」라고 한다. 점심 코스에는 같은 소스의 漆黒酢豚이 들어간다.
+osaka-156,아틀리에 하나다,시그니처 코스,fix,숙성진피 칠흑초규 (熟成陳皮 漆黒酢牛),https://atelierhanada.jp/,공식 사이트가 시그니처 접시를 「熟成陳皮 漆黒酢牛」라고 한다. 점심 코스에는 같은 소스의 漆黒酢豚이 들어간다.
 osaka-157,지분도키,모야시소바 · 부타타마,ok,,https://guji.jp/web/reco/oishii/1547/,8142b41에 제안 라벨이 그대로 들어갔다. 이번 라운드에서 그 페이지를 다시 열지는 않았다.
 osaka-158,카카오티에 고칸 고라이바시 본점,카카오 샌드 · 생초콜릿 피낭시에 · 초콜릿 케이크,ok,,https://cacaotier-gokan.co.jp/chocolatganache-financier.html,공식 페이지는 고라이바시 본점에서 「生チョコフィナンシェ」와 「カカオサンド」를 판다.
 osaka-159,돈카츠 카츠하나,로스 · 히레카츠 정식,ok,,https://katsuhana.jp/menu/,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. The official menu sells set meals headed ""国産銘柄豚ロースカツ"" and ""国産銘柄豚ヒレカツ"", while the current label is a cut-off sentence."
@@ -168,7 +168,7 @@ osaka-167,돈카츠 미나토,로스 정식·히레 정식·믹스 정식,ok,,ht
 osaka-168,텐신코보 쿠론,딤섬과 오마카세 코스 · 해파리 · 빙빙지,ok,,https://www.amakaratecho.jp/shop/1344612_15194.html,기사는 수제 딤섬 런치와 「夜は月替わりコース6800円」을 적는다.
 osaka-169,사카모토 스시,오마카세 스시,ok,,https://www.tablecheck.com/ja/shops/sakamoto-sushi/reserve,8142b41에 제안 라벨이 그대로 들어갔다. 이번 라운드에서 그 페이지를 다시 열지는 않았다.
 osaka-170,나마호르몬도코로 오사무짱,생탄 · 하라미,ok,,https://nori-net.jp/blog/?p=30953,85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. 訪問記は「名物のハラミ」と「名物のタン」を、生で出してから焼く店の看板として書いている。
-osaka-171,스시 오오가,오마카세 코스,ok,,https://tabelog.com/osaka/A2705/A270501/27104114/,"웹 확인. Tabelog lists 「おまかせコース（49,800円から）」 and says the counter serves top tuna from the wholesaler 「やま幸」."
+osaka-171,스시 오오가,오마카세 코스,fix,전부마키 (全部巻き),https://kansaipress.com/osaka-ohga/,2020년 간사이프레스가 야마코 참치의 여러 부위를 말아 내는 「全部巻き」를 오오가의 명물이라고 한다. 코스 밖 별주문이다.
 osaka-172,돈카츠 후지이,사사미카츠 (ささみカツ),ok,,https://dishnote.com/ja/restaurants/6875,8142b41에 제안 라벨이 그대로 들어갔다. 이번 라운드에서 그 페이지를 다시 열지는 않았다.
 osaka-173,쿄라쿠 야키니쿠 포메,와규 야키니쿠 코스,ok,,https://www.gqjapan.jp/article/20250504-osaka-yakiniku-pome,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. GQ Japan writes that the wagyu grill now serves only an omakase course, 「現在はおまかせコース 1本」."
 osaka-174,하시모토야,치킨카레 호준 (芳醇),ok,,https://www.we-love-curry.com/osaka_nagahoribashi_hashimotoya/,85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. 紹介記事はメニューを「チキンカレー芳醇」のみだと書いている。
@@ -203,7 +203,7 @@ osaka-202,오스테리아 라 치체르키아,이탈리아 마르케 지방 요�
 osaka-203,이완스이,가을~겨울 상하이 게 코스 · 마파두부 · 운백육 (雲白肉),ok,,https://retty.me/area/PRE27/ARE91/SUB9102/100001708468/,"후기는 「麻婆豆腐」와 계절 「上海蟹」를, 다른 글은 계란흰자와 게의 운백육 스타일을 적는다."
 osaka-204,철판구이 오리베,흑모와규 우둔 스테이크 · 스페셜 믹스 오코노미야키,ok,,https://o-ri-be.com/home/menu/,공식 메뉴는 「黒毛和牛イチボのステーキ」와 「スペシャル お好み焼き」를 적는다.
 osaka-205,프레스토,제철 이탈리안 코스 · 소스에 맞춘 수제 파스타,ok,,https://prestau-osaka.net/menu/,공식 사이트는 10품 13200엔·7품 9350엔의 제철 코스와 수제 파스타를 적는다.
-osaka-206,슈코 오사카 만푸쿠도,오마카세 코스,ok,,https://guide.michelin.com/jp/ja/osaka-region/osaka/restaurant/shuko-osaka-manpukudou,미슐랭은 「おまかせは「酒肴」を掲げるよう少量ずつ多彩に振舞う」라고 적는다.
+osaka-206,슈코 오사카 만푸쿠도,오마카세 코스,fix,보즈시 (棒寿司),https://magazine.hitosara.com/article/3518/,"2023년 히토사라가 제철 생선 「棒寿司」를 이 집의 대표 명물이라고 한다. 생선은 고등어·전갱이·은어로 바뀌고, 껍질 운니는 초여름 별도 메뉴다."
 osaka-207,스미쇼 미쿠리야,비장탄 꼬치 오마카세 코스,fix,테바네기 · 츠쿠네 (手羽葱・つくね),https://tabelog.com/osaka/A2701/A270103/27106249/,소개가 手羽葱과 つくね를 코스에 반드시 넣는 아이콘이라고 적는다.
 osaka-208,오사카텐만구 스시 토요나가,니시아나고 (煮穴子),ok,,https://tabelog.com/osaka/A2701/A270103/27105145/,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. 食べログは37,000円のおまかせで「人気なのは煮穴子」と紹介している。"
 osaka-209,히가시차야 나카무라,가나자와 생선 오마카세,ok,,https://selection.tabelog.com/osaka/A2701/A270103/27113956/,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 웹 확인. 라벨이 63자라 팝업에 길다. 타베로그는 가노 대게 코스를 11월~3월 말 48,000엔으로 적는다. 게는 겨울 한정이라 상설 라벨은 생선 오마카세로 줄였다."
@@ -277,7 +277,7 @@ osaka-278,타헤이,하라미 (ハラミ) · 로스 · 호르몬 (ホルモン),
 osaka-279,소울 (아지노메이몬 야키니쿠 소울 본점),하라미 3종 모둠 · 소금 우설 · 생 천엽,ok,,https://hitosara.com/0006129760/food.html,히토사라가 반드시 먹을 것으로 'ハラミの三種盛り'와 '上塩タン'을 든다.
 osaka-280,텐마사,우동·소바 (うどん・そば) · 카레 우동 (カレーうどん),ok,,https://namalog.jeez.jp/namalog/tenmasa/,기사가 우동·소바 집의 단골로 'カレーうどん'을 400엔 메뉴로 적는다.
 osaka-281,키다타케 우동,아부리 규톤 붓카케 · 새우튀김 · 오징어튀김 붓카케,ok,,https://ee-lunch.jp/12251.html,메뉴 표에 '炙り牛トンぶっかけ 1000円'과 '海老天ぶっかけ'가 있다.
-osaka-282,야키토리 오렌,야키토리 코스 (焼鳥) · 모모 타타키 · 닭간 회,ok,,https://tabelog.com/osaka/A2701/A270202/27142200/dtlmenu/,"메뉴에 焼鳥 松竹梅 코스, '薩摩知覧どりもも肉のたたき', '上肝のお刺身'가 있다."
+osaka-282,야키토리 오렌,야키토리 코스 (焼鳥) · 모모 타타키 · 닭간 회,fix,지란도리 모모 타타키 (薩摩知覧どり),https://tabelog.com/osaka/A2701/A270202/27142200/dtlmenu/,2025년 7월 메뉴의 「必食」란에는 「薩摩知覧どりもも肉のたたき」만 있다. 미니 코스와 간 회는 다른 칸이다.
 osaka-283,다시토 코무기노 카노세이,시오 라멘 · 노산인 츠케멘 (魯山人つけ麺),ok,,https://nagoya-ramen.jp/dashi-to-komugi-no-kanousei/,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. A shop report says the two flagship bowls are 「潮ラーメン」 and 「魯山人つけ麺」, which it calls 「看板」."
 osaka-284,가도야 오사카 본점 (오도야 직계),이에케이 라멘 · 차슈멘,ok,,https://nagoya-ramen.jp/gadoya-osaka-honten/,방문기가 왕도가 직계 '我道之らあめん'과 チャーシュー멘 계열 주문을 적는다.
 osaka-285,매직 스파이스 나니와점,수프 카레 · 돼지 가쿠니 토핑,ok,,https://news.yahoo.co.jp/expert/articles/1c3221d25a9056114a4f3ee154b438c9accbcb3c,"기사가 수프 카레 주문으로 'ポーク角煮' 1670엔을 들고, 辛さ 단계를 설명한다."
@@ -333,14 +333,14 @@ kyoto-043,츠케멘 키라리,어패계 츠케멘 · 특제 토핑 츠케멘,ok,
 kyoto-044,혼카쿠 데우치 우동 다이가,다이가 붓카케 우동,ok,,https://tabelog.com/kyoto/A2601/A260601/26020260/,85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 세 가지 우동 나열이라 팝업에 길다. signature의 첫 메뉴만 남겼다. 페이지는 다시 열지 않았다.
 kyoto-045,가이다시멘 기타다 (조개육수 라멘),가이다시멘 특제,ok,,https://genjitsutouhi.com/kaidashi-men-kitada-kyoto/,"A review calls 「特製貝だし麺」 the board bowl, a shellfish broth with extra toppings."
 kyoto-046,덴푸라도코로 교린센,교야사이 · 해산물 덴푸라 코스 · 마무리 가키아게동,ok,,https://www.kyoyamato.com/kyorinsen/cuisine/,"The course page is tempura of shrimp, seafood, and vegetables, finished with 「かき揚げ丼」."
-kyoto-047,사이쿄야키 교토 야마로쿠,사이쿄야키 정식,ok,,https://kinabal.co.jp/gokyoto/spot/yamaroku/,A visit calls 「銀だらの西京焼き定食」 the house teishoku.
+kyoto-047,사이쿄야키 교토 야마로쿠,사이쿄야키 정식,fix,은대구 사이쿄야키 정식 (銀だら),https://kinabal.co.jp/gokyoto/spot/yamaroku/,GO KYOTO가 간판을 「銀だらの西京焼き定食」이라고 한다. 주소는 제이알 교토 이세탄 지하 1층으로 DB와 같다.
 kyoto-048,야마모토 만보,만보야키 (まんぼ焼き) · 베타야키,ok,,https://kinabal.co.jp/gokyoto/spot/yamamotomanbo/,A guide says the shop created 「まんぼ焼き」 from Kyoto 「べた焼き」.
 kyoto-049,후쿠나가 901,말차 티라미수 세트 · 오지기 파르페,ok,,https://www.fukunaga294.jp/parfait/index.html,"The dessert menu lists 「抹茶ティラミス」 at 1,400 yen and 「おじぎぱふぇ」, and a 2026 review orders the tiramisu set."
 kyoto-050,미키케이란 (다시마키 달걀말이),다시마키 다마고,ok,,https://mikikeiran.com/,The shop calls itself a 「だし巻卵専門店」 and sells 「だし巻」 in several sizes.
 kyoto-051,후카 니시키점 (나마후 만주),후만주 (麩まんじゅう),ok,,https://souda-kyoto.jp/blog/01350.html,The maker says 「麩まんじゅう」 was invented here and is sold at the Nishiki shop.
 kyoto-052,후미야 (니시키시장 우동),후미야 나베 (冨美家鍋),ok,,https://www.kyoto-nishiki.or.jp/stores/fumiya/,8142b41에 제안 라벨이 그대로 들어갔다. 이번 라운드에서 그 페이지를 다시 열지는 않았다.
 kyoto-053,신린쇼쿠도 (森林食堂),스파이스 카레 2종 모둠 · 고대미 밥,ok,,https://kyoto-miler.com/2017/04/14/shinrinsyokudo/,웹 확인. 来店記はカレーを2種選ぶ「合がけ」と、「ご飯は古代米が使われていて」と書いている。
-kyoto-054,다이호 (사천요리),점심 덮밥·정식 (てりどん) · 상하이 탕수육 · 자차이 볶음밥,ok,,https://kyotopi.jp/articles/cVEVd,A feature calls 「てりどん」 the dish to order and also describes 上海式酢豚.
+kyoto-054,다이호 (사천요리),점심 덮밥·정식 (てりどん) · 상하이 탕수육 · 자차이 볶음밥,fix,테리돈킨시 (てりどんきんし),https://kansai-gourmet.com/restaurant/taiho,2024년 미쉐린 안내가 개업 이래의 명물을 「てりどんきんし」라고 한다. 같은 글의 추천은 「よだれ鶏」다.
 kyoto-055,킷사 치로루,두툼한 달걀 샌드위치 · 카레 (カレー) · 야키메시,ok,,https://co-trip.jp/article/723616,The article calls 「特製カレー」 a house menu and also describes the thick 「玉子サンド」 and morning 「やきめし」.
 kyoto-056,보루타 (야채와 스테이크),흑모와규 (黒毛和牛) · 교토 채소 코스,ok,,https://boruta.jp/menu/,"웹 확인. The official menu lists ""黒毛和牛ステーキ"" and a reserved add-on ""野菜料理3種""."
 kyoto-057,신파치차야 (젤라토),젤라토 (ジェラート),ok,,https://shinpachichaya.com/,"The shop site is a gelateria whose menu is headed 「ジェラート」, including matcha, pistachio, and lemon flavors."
@@ -399,7 +399,7 @@ kyoto-109,첸치,페르슈우 (ペルシュウ),ok,,https://ebisu-gourmet.blog.j
 kyoto-110,쿄 세이카,후카히레 스가니 (フカヒレ姿煮),ok,,http://kyoseika.com/?p=604,8142b41에 제안 라벨이 그대로 들어갔다. 이번 라운드에서 그 페이지를 다시 열지는 않았다.
 kyoto-111,히가시야마 오가타,저녁 일본요리 코스,ok,,https://tabelog.com/kyoto/A2601/A260301/26036476/,웹 확인. Tabelog lists the evening offering as 「季節のおまかせ」 and shows dinner hours from 16:00.
 kyoto-112,라핀타이카,전채 모둠 (前菜盛り合わせ),ok,,https://kansai-gourmet.com/restaurant/lapintaika,8142b41에 제안 라벨이 그대로 들어갔다. 이번 라운드에서 그 페이지를 다시 열지는 않았다.
-kyoto-113,이판차이 다나카,중국요리 코스,ok,,https://www.diners.co.jp/ja/magazine/article/kyoto/yi_pan_cai_tanaka.html,Diners says the restaurant serves a seated course of Cantonese dishes at set start times.
+kyoto-113,이판차이 다나카,중국요리 코스,fix,카다이프 (カダイフ),https://www.asahi.com/and/travel/article/15819097,2024년 2월 아사히가 명물을 「カダイフ（龍髭巻）」라고 한다. 새우와 하모 살을 말아 튀긴 한 접시다.
 kyoto-114,비스트로 스리지에,알자스 슈크루트,ok,,https://www.mbs.jp/kyoto-chishin/shoku/shokuchishinblog/kayou/79789.shtml,8142b41에 제안 라벨이 그대로 들어갔다. 이번 라운드에서 그 페이지를 다시 열지는 않았다.
 kyoto-115,무기노 요아케,중화소바 (中華そば) · 게 중화소바 · 소고기 간장 중화소바,ok,,https://guide.michelin.com/jp/ja/kyoto-region/kyoto/restaurant/muginoyoake,"Michelin names 「帆立と山椒」 and 「牛醤油と山椒」 chuka soba, and diners also record a limited 「蟹味噌中華そば」."
 kyoto-116,미스터 교자,교자 1인분 6개 · 오이 절임 · 가라아게,ok,,https://mr-gyo-za.com/about,"The shop lists 「ギョーザ 一人前」 at 357 yen, 「キュウリの丸漬け」 at 204 yen, and 「唐揚」."
@@ -465,7 +465,7 @@ kyoto-175,도다이 교토점,도쿠시마 라멘,ok,,http://www.kyoto-station-b
 kyoto-176,교노 야키니쿠도코로 히로 교토역전점,오늘의 모둠 (今宵限りの盛り合わせ),ok,,https://yakiniku-hiro.com/shop/ekimae.php,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. The shop page calls 「今宵限りの盛り合わせ」 the 看板メニュー at 6,980 yen, and the current label is over 36 characters."
 kobe-001,프로인드리브 이쿠타점(본점),독일빵,ok,,https://spekutoramu.com/h-freundlieb/,글은 이 가게로 「ドイツパンが周囲に知られるようになっていきました」라고 적는다.
 kobe-002,도텐카쿠 고베 본점,중국요리 코스,fix,후카히레 스가니 (ふかひれの姿煮),https://kobecco.hpg.co.jp/30338/,2018년 고베코가 気仙沼産ふかひれの姿煮込み를 전통 간판이라고 한다. 2025년 80주년 메뉴와 알라카르트에도 그대로 있다. 디저트 명물로 鳴門金時の芋の飴炊き도 있다.
-kobe-003,스시 조스케,오마카세 에도마에 스시,ok,,https://tabelog.com/hyogo/A2801/A280103/28006575/dtlrvwlst/B528400735/,"웹 확인. A 2026 Tabelog review of the omakase describes 「江戸前の手仕事」 on the nigiri. 2026년 나카야마테도리 1-6-7로 이전했다는 타베로그 비고가 DB에 있고, 지도는 새 주소다."
+kobe-003,스시 조스케,오마카세 에도마에 스시,ok,,https://tabelog.com/hyogo/A2801/A280103/28006575/,"라벨 오마카세 에도마에 스시는 그대로 둔다. 타베로그는 中山手通1-6-7에서 北野町2-1-10 黄能ハウス로 옮겼다고 적고, DB는 옛 주소다."
 kobe-004,와코쿠 기타노자카 본점,고베규 아부리 스테이크,ok,,https://www.wakkoqu.com/menu,8142b41에 제안 라벨이 그대로 들어갔다. 이번 라운드에서 그 페이지를 다시 열지는 않았다.
 kobe-005,사카바야시(고베 슈신칸),양조장 한정 원주 (原酒) · 수제 두부 · 소바 요리,ok,,https://sakabayashi.owst.jp/,공식 글은 「自家製豆富や蕎麦とともに蔵でしか味わえない原酒」라고 적는다.
 kobe-006,로쇼키,원조 부타만 (元祖豚饅頭),ok,,https://prtimes.jp/main/html/rd/p/000000011.000088216.html,보도자료는 상품을 「元祖豚饅頭」라 하고 2026년 11월 11일 재오픈을 알린다.
@@ -508,7 +508,7 @@ kobe-042,철판구이 고코로,효고 식재 철판구이 런치 코스 · 고�
 kobe-043,오코노미야키 아오모리,스지 소바메시 · 스지야키 (すじ焼),ok,,https://www.feel-kobe.jp/column/nagata-gourmet/,고베 공식 관광 글은 이 집의 「すじ焼き」와 そば메시를 함께 소개한다.
 kobe-044,유키,소바메시 (そばめし),ok,,https://tabelog.com/hyogo/A2801/A280110/28002109/,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 라벨이 세 가지라 팝업에 길고, 소바메시·오무소바의 일본어가 そば로 붙어 메밀국수처럼 보인다. 소바메시의 일반 표기는 そばめし. 가게 페이지는 다시 열지 않았다."
 kobe-045,프로인드리브 본점,샌드위치 · 케이크 · 빵 (パン),ok,,https://h-freundlieb.com/pages/cafe,"카페 메뉴는 샌드위치와 「生ケーキ」를 적고, 같은 가게 1층은 빵집이다."
-kobe-046,라오후차이 본점,라오후차이 코스 · 중화 4단 찬합,ok,,https://www.lao-fuu-tsaii.co.jp/shop,"공식 안내는 런치 「４段お重」 2,500엔과 디너 코스를 적는다."
+kobe-046,라오후차이 본점,라오후차이 코스 · 중화 4단 찬합,fix,새끼양 캐레 (仔羊のキャレ),https://kax0900.gorp.jp/,예약 페이지의 스페셜리테는 「仔羊のキャレ 十三香粉炒め」다. 전복 조림과 후카히레 스가니도 같이 소개한다.
 kobe-047,야키토리 다카시마,시만토지닭 오마카세 (四万十地鶏),ok,,https://coima-ieshima.com/yakitori-takashima/%e3%81%8a%e5%93%81%e6%9b%b8%e3%81%8d/,"85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 수정 제안. The menu is headed 大将おまかせコース and the shop grills 四万十地鶏, so the parenthesis 懐石 is not the dish name."
 kobe-048,스시 우에다,효고 바다의 제철 해산물 오마카세,ok,,https://tabelog.com/hyogo/A2801/A280102/28053397/,"웹 확인. Tabelog describes the omakase as 「兵庫県南北の海の幸」, naming 明石 and 「浜坂の松葉蟹や鮑」."
 kobe-049,락칸키,수제 샤오롱바오,ok,,https://tabelog.com/hyogo/A2801/A280102/28049146/,85b497d dish_overrides에 반영된 라벨이다. 이번 라운드에서 다시 열지 않았다. 샤오롱바오·루수이·볶음면 세 줄이라 길다. signature의 첫 메뉴만 남겼다. 페이지는 다시 열지 않았다.
