@@ -2466,7 +2466,8 @@
   $("sub").textContent = Object.entries(D.regions).map(([k, v]) => `${v.ko} ${R.filter((r) => r.region === k).length}`).join(" · ") + ` · 총 ${R.length}곳`;
   $("gen").textContent = `데이터 기준일 ${D.generated}`;
   function armNextMeal() {
-    if (NOMAP || !window.TripLib || location.hash.slice(1)) return false;
+    // 목록 페이지도 지도와 같은 끼니로 연다. 지도를 옮기는 일은 focusNextMeal 쪽에 둔다.
+    if (!window.TripLib || location.hash.slice(1)) return false;
     try {
       const v = JSON.parse(localStorage.getItem("matzip:view") || "null");
       if (v && Date.now() - v.t < 3 * 864e5) return false;
