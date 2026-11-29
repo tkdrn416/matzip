@@ -1,0 +1,6 @@
+{
+  "source": "google_places",
+  "note": "음식 사진의 짧은 주소(photoUri)와 촬영자 표기만 둡니다. 이미지 파일은 저장하지 않습니다. scripts/google_photos.py 또는 Actions '대표 메뉴 사진'으로 갱신하세요. 주소는 금방 만료될 수 있습니다.",
+  "fetched_at": null,
+  "places": {}
+}

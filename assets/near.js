@@ -55,6 +55,26 @@
   const dirUrl = (r) => `https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=${dest(r)}`;
   const dirFromHotel = (r) => `https://www.google.com/maps/dir/?api=1&travelmode=walking&origin=${H.lat},${H.lng}&destination=${dest(r)}`;
   const gmapsUrl = (r) => (r.links && r.links.google_maps) || r.google_maps_uri || `https://www.google.com/maps/search/?api=1&query=${dest(r)}`;
+  const foodSrc = (r) => (r.photo && typeof r.photo.uri === "string" && r.photo.uri.indexOf("https://") === 0 ? r.photo.uri : "");
+  const sameFood = (a, b) => {
+    const n = (s) => String(s || "").replace(/\([^)]*\)|（[^）]*）/g, "").replace(/\s/g, "");
+    return !!(n(a) && n(a) === n(b));
+  };
+  function photoAttr(r) {
+    const p = r.photo;
+    if (!p || !foodSrc(r)) return "";
+    const a = ((p.attributions || []).find((x) => x && x.name)) || null;
+    const author = a ? (a.uri ? `<a href="${esc(a.uri)}" target="_blank" rel="noopener">${esc(a.name)}</a>` : esc(a.name)) : "";
+    const g = p.maps_uri || gmapsUrl(r);
+    return `<div class="pattr">사진 ${author ? author + " · " : ""}<a href="${esc(g)}" target="_blank" rel="noopener">Google Maps</a></div>`;
+  }
+  document.addEventListener("error", (e) => {
+    const img = e.target;
+    if (!img || img.tagName !== "IMG" || !img.classList || !img.classList.contains("food")) return;
+    const box = img.parentElement;
+    img.remove();
+    if (box) box.classList.remove("has-photo");
+  }, true);
   const statuses = (r) => H.days.map((dd) => ({ d: dd.d, ...dayStatus(r, dd.d) }));
   // 목록 한 줄 요약: 고른 날짜 → 그날 / 아니면 쉬는 날만 따로 + '그 외 영업'
   function statusPill(r) {
@@ -110,9 +130,11 @@
     const r = it.r, c = CAT[r.category] || { emoji: "📍" }, m = dist(H, r);
     const meta = [`<span class="w">🚶 ${walkMin(m)}분</span>`, r.tabelog_score ? `🍽 ${r.tabelog_score.toFixed(2)}` : "", r.google_rating ? `⭐ ${r.google_rating}` : "", r.price_level ? "¥".repeat(r.price_level) : "", esc(r.category)].filter(Boolean).join("<span aria-hidden=\"true\">·</span>");
     const note = it.note ? plain(it.note) : "";
+    const src = foodSrc(r);
     return `<li><div class="row" role="button" tabindex="0" data-open="${esc(r.id)}">
-      <span class="av" style="background:${it.color}1f">${esc(c.emoji)}${it.no ? `<i style="background:${it.color}">${it.no}</i>` : ""}</span>
+      <span class="av${src ? " has-photo" : ""}" style="background:${it.color}1f">${src ? `<img class="food" alt="" width="48" height="48" loading="lazy" decoding="async" src="${esc(src)}">` : esc(c.emoji)}${it.no ? `<i style="background:${it.color}">${it.no}</i>` : ""}</span>
       <div class="rb"><div class="rt"><b>${esc(r.name_ko)}</b>${stars(r.legend_level)}</div>
+        ${r.dish ? `<div class="rdish">🍴 ${esc(r.dish)}</div>` : ""}
         <div class="rm">${meta}</div>
         <div class="pills">${statusPill(r)}${bookPill(r)}${r.extra ? '<span class="pill ex">DB 밖 카페</span>' : ""}${r.smoking === "흡연가능" ? '<span class="pill smoke">🚬 흡연</span>' : ""}</div>
         ${note ? `<div class="rn">${esc(note)}</div>` : ""}</div>
@@ -286,8 +308,10 @@
         <div class="stat"><b>${r.tabelog_score ? r.tabelog_score.toFixed(2) : "–"}</b><span>타베로그</span></div>
         <div class="stat"><b>${r.google_rating ? "⭐ " + r.google_rating : "–"}</b><span>구글${r.google_reviews ? " " + Number(r.google_reviews).toLocaleString("ko-KR") : ""}</span></div>
       </div>
+      ${foodSrc(r) ? `<div class="sh-photo"><img class="food" alt="" loading="lazy" decoding="async" src="${esc(foodSrc(r))}">${photoAttr(r)}</div>` : ""}
+      ${r.dish ? `<p class="sh-dish">🍴 ${esc(r.dish)}</p>` : ""}
       ${it.note ? `<p class="sh-note">${it.note}</p>` : r.why ? `<p class="sh-note">${esc(r.why)}</p>` : ""}
-      ${r.signature ? `<p class="sh-sig">🍴 ${esc(r.signature)}</p>` : ""}
+      ${r.signature && !sameFood(r.signature, r.dish) ? `<p class="sh-sig">${esc(r.serves && !sameFood(r.serves, r.signature) ? r.serves : r.signature)}</p>` : ""}
       <div class="smap" id="smap" aria-label="호텔에서 가게까지"></div>
       <div class="cta2"><a class="btn pri" href="${esc(dirUrl(r))}" target="_blank" rel="noopener">🧭 길찾기</a>${second}</div>
       <div class="sh-lbl">우리 날짜</div>

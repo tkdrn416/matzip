@@ -14,7 +14,7 @@
   --fill-hours     요일별 영업시간(hours_week)이 비었거나 일부 요일이 '모름'인 가게만 구글 영업시간으로 그 요일을 채움
 
 채우는 필드
-  google_rating, google_reviews, google_maps_uri, google_reservable, google_checked_at
+  google_place_id (약관상 계속 저장 가능), google_rating, google_reviews, google_maps_uri, google_reservable, google_checked_at
   + 평점 4.2 이상 & 리뷰 300개 이상이면 reasons 에 "구글" 근거를 자동으로 추가/갱신
   + 구글에 '폐업'으로 나오면 경고 출력 (자동 삭제는 하지 않음)
 
@@ -196,6 +196,8 @@ def main() -> int:
         print(f"⭐ {r['id']} {r['name_ko']} → {name} | {rating} ({count}) | {status} | 예약표시={p.get('reservable')}")
         if status and status != "OPERATIONAL":
             print(f"   ⚠️  구글 영업 상태: {status} — 확인 필요")
+        if p.get("id"):
+            r["google_place_id"] = p["id"]
         r["google_rating"] = rating
         r["google_reviews"] = count
         manual_geo = str(r.get("geo") or "").startswith("manual")  # 사람이 고정한 좌표(예: 이전한 가게)는 유지

@@ -287,7 +287,7 @@
   R.forEach((r) => {
     const m = L.marker(POS.get(r.id) || [r.lat, r.lng], { icon: pinIcon(r), title: r.name_ko, riseOnHover: true, zIndexOffset: r.legend_level * 100, score: Number(r.tabelog_score) || 0, region: r.region });
     if (USE_CARD) m.on("click", () => showCard(r));
-    else m.bindPopup(() => popupHtml(r), { maxWidth: 300, minWidth: 260, maxHeight: Math.max(280, Math.round(map.getSize().y * 0.85)), autoPanPadding: [20, 20] });
+    else m.bindPopup(() => popupHtml(r), { maxWidth: 320, minWidth: 260, maxHeight: Math.max(280, Math.round(map.getSize().y * 0.85)), autoPanPadding: [20, 20] });
     m.on("popupopen", () => {
       history.replaceState(null, "", "#" + r.id);
       if (state.open !== r.id) {
@@ -675,6 +675,54 @@
     return `<div class="btns two quick">${first || ""}${nav}</div>`;
   }
 
+  function photoSrc(r) {
+    const u = r.photo && r.photo.uri;
+    return typeof u === "string" && u.indexOf("https://") === 0 && u.indexOf("key=") < 0 ? u : "";
+  }
+  function sameFood(a, b) {
+    const n = (s) => String(s || "").replace(/\([^)]*\)|（[^）]*）/g, "").replace(/\s/g, "");
+    return !!(n(a) && n(a) === n(b));
+  }
+  // 사진이 있는 곳에는 촬영자와 Google Maps 링크를 같이 보여 준다 (Places 사진 표시 조건)
+  function photoAttr(r) {
+    const p = r.photo;
+    if (!p || !photoSrc(r)) return "";
+    const attrs = (p.attributions || []).filter((a) => a && a.name).slice(0, 2);
+    const authors = attrs.map((a) => a.uri
+      ? `<a href="${esc(a.uri)}" target="_blank" rel="noopener">${esc(a.name)}</a>`
+      : esc(a.name)).join(", ");
+    const g = p.maps_uri || (r.links && r.links.google_maps) || "";
+    const gmaps = g ? `<a href="${esc(g)}" target="_blank" rel="noopener">Google Maps</a>` : "Google Maps";
+    return `<div class="pattr">사진 ${authors ? authors + " · " : ""}${gmaps}</div>`;
+  }
+  function dishLine(r) {
+    if (r.dish) return `<div class="dish">🍴 ${esc(r.dish)}</div>`;
+    const c = CAT[r.category] || CAT["기타"];
+    return `<div class="dish catfall">${c.emoji} ${esc(r.category)}</div>`;
+  }
+  function servesLine(r) {
+    if (!r.serves || sameFood(r.serves, r.dish)) return "";
+    return `<div class="serves">${esc(r.serves)}</div>`;
+  }
+  function foodText(r) { return dishLine(r) + servesLine(r); }
+  function thumbHtml(r) {
+    const c = CAT[r.category] || CAT["기타"];
+    const src = photoSrc(r);
+    return `<div class="thumb${src ? " has-photo" : ""}" style="background:${c.color}22">${src ? `<img class="food" alt="" width="72" height="72" loading="lazy" decoding="async" src="${esc(src)}">` : ""}<span class="em">${c.emoji}</span></div>`;
+  }
+  function photoBlock(r) {
+    const src = photoSrc(r);
+    if (!src) return "";
+    return `<div class="pphoto"><img class="food" alt="" loading="lazy" decoding="async" src="${esc(src)}">${photoAttr(r)}</div>`;
+  }
+  document.addEventListener("error", (e) => {
+    const img = e.target;
+    if (!img || img.tagName !== "IMG" || !img.classList || !img.classList.contains("food")) return;
+    const box = img.parentElement;
+    img.remove();
+    if (box) box.classList.remove("has-photo");
+  }, true);
+
   function popupHtml(r) {
     const c = CAT[r.category] || CAT["기타"];
     const head = `<div class="pphead"><h3>${c.emoji} ${esc(r.name_ko)}</h3>${tbScore(r)}</div>
@@ -684,10 +732,10 @@
       // 모바일: 지도 위 팝업은 짧게, 자세한 내용은 아래 목록에서 펼침
       const c2 = CAT[r.category] || CAT["기타"];
       const mhead = `<div class="pphead"><h3>${c2.emoji} ${esc(r.name_ko)}</h3>${tbScore(r)}</div>`;
-      return `<div class="pp">${mhead}<div class="badges">${statusBadge(r)}${waitBadge(r)}</div>${onlineHtml(r)}${quickBtns(r)}
+      return `<div class="pp">${photoBlock(r)}${mhead}${foodText(r)}<div class="badges">${statusBadge(r)}${waitBadge(r)}</div>${onlineHtml(r)}${quickBtns(r)}
         <div class="hint">↓ 선정 이유·영업시간·전화·팁은 아래 목록에서</div></div>`;
     }
-    return `<div class="pp">${head}${detailHtml(r)}</div>`;
+    return `<div class="pp">${photoBlock(r)}${head}${dishLine(r)}${detailHtml(r)}</div>`;
   }
 
   // ------------------------------------------------------------------ filters
@@ -705,7 +753,7 @@
   const izakayaLike = (r) => r.category === "이자카야·다치노미" || r.category === "쿠시카츠"
     || (r.category === "야키토리·닭요리" && (r.price_level || 9) <= 3) || DRINKY.test([r.signature, r.why, r.tips].join(" "));
   function textOf(r) {
-    return [izakayaLike(r) ? "이자카야 술집" : "", (r.dishes || []).map((d) => d.name + " " + (d.ja || "")).join(" "), r.name_ko, r.name_ja, r.name_en, r.area, r.category, r.signature, r.why, r.station, (r.tags || []).join(" "), (r.awards || []).join(" "), r.booking_type, (r.booking_apps || []).map((b) => b.app).join(" "), (r.reasons || []).map((x) => x.type + " " + x.detail).join(" "), r.smoking ? (noSmoke(r) ? "금연" : "흡연") : ""]
+    return [izakayaLike(r) ? "이자카야 술집" : "", (r.dishes || []).map((d) => d.name + " " + (d.ja || "")).join(" "), r.name_ko, r.name_ja, r.name_en, r.area, r.category, r.dish, r.dish_ja, r.serves, r.signature, r.why, r.station, (r.tags || []).join(" "), (r.awards || []).join(" "), r.booking_type, (r.booking_apps || []).map((b) => b.app).join(" "), (r.reasons || []).map((x) => x.type + " " + x.detail).join(" "), r.smoking ? (noSmoke(r) ? "금연" : "흡연") : ""]
       .join(" ");
   }
   const TEXT = new Map(R.map((r) => [r.id, norm(textOf(r))]));
@@ -990,15 +1038,15 @@
     // 아직 안 나온 경유지(맛집 0곳 포함) 머리글을 순서대로
     const headsUntil = (i) => { let h = ""; while (gNext < gpts.length && gpts[gNext].i <= i) { h += gHead(gpts[gNext]); gNext++; } return h; };
     ol.innerHTML = favHead + rs.map((r) => {
-      const c = CAT[r.category] || CAT["기타"];
       const head = grp ? headsUntil(r._trip.i) : "";
       return head + `<li class="item${vis.has(r.id) ? " visited" : ""}${state.open === r.id ? " open" : ""}" data-id="${r.id}">
-        <div class="em" style="background:${c.color}22">${c.emoji}</div>
+        ${thumbHtml(r)}
         <div>
           <div class="t">${esc(r.name_ko)}<span class="lv" title="${esc((D.levelRule || {})[r.legend_level] || "")}">${"★".repeat(r.legend_level)}</span>${r.icon ? `<span class="icn" title="점수 기준 밖이지만 꼭 가볼 만한 원조·명물">🏯</span>` : ""}<span class="evc" title="독립 근거 ${(r.evidence || []).length}개: ${esc((r.evidence || []).join(", "))}">근거 ${(r.evidence || []).length}</span></div>
           <div class="meta">${esc(D.regions[r.region].ko)} ${esc(r.area)} · ${esc(r.category)} · <span class="nw">${YEN[r.price_level] || ""}</span>${noSmoke(r) ? ` · <span class="nw" title="${esc(smokeLabel[r.smoking])}">🚭${r.smoking === "분연" ? " 분연" : ""}</span>` : ""}</div>
           ${state.tripDay && r._trip ? `<div class="tripd">📍 ${esc(r._trip.n)}에서 ${walk(r._trip.d)}</div>` : ""}
-          ${r.signature ? `<div class="sig">${esc(r.signature)}</div>` : ""}
+          ${foodText(r)}
+          ${photoAttr(r)}
           <div class="badges">${cardBadges(r)}</div>
         </div>
         <div class="side">
@@ -1108,11 +1156,14 @@
     else if (r.phone && r.phone_booking !== false && r.booking_type === "전화예약만") act = `<a class="cta tel" href="${telHref(r.phone)}">📞 전화</a>`;
     const d = state.me ? map.distance(state.me, [r.lat, r.lng]) : null;
     const card = $("pcard");
+    const src = photoSrc(r);
     card.innerHTML = `<button class="pc-x" data-pc="close" aria-label="닫기">✕</button>
+      ${src ? `<div class="pc-photo"><img class="food" alt="" loading="lazy" decoding="async" src="${esc(src)}">${photoAttr(r)}</div>` : ""}
       <div class="pc-h"><span class="pc-em" style="background:${c.color}22">${c.emoji}</span>
         <div class="pc-t"><b>${esc(r.name_ko)}</b> <span class="lv">${"★".repeat(r.legend_level)}</span>${r.icon ? " 🏯" : ""}
           <div class="pc-m">${esc(r.area)} · ${esc(r.category)} · ${YEN[r.price_level] || ""}${d != null ? ` · ${walk(d)}` : ""}</div></div>
         ${tbScore(r)}</div>
+      ${foodText(r)}
       <div class="badges">${badgesHtml(r, 4)}</div>
       <div class="pc-why">${esc(r.why)}</div>
       <div class="pc-btns">${act}<a class="cta nav" href="${esc(dirUrl(r))}" target="_blank" rel="noopener">🧭 길찾기</a><button class="cta more" data-pc="more">📖 자세히</button><button class="cta pc-fav ${fav.has(r.id) ? "on" : ""}" data-pc="fav" aria-label="찜">${fav.has(r.id) ? "♥ 찜함" : "♡ 찜"}</button></div>`;
@@ -1152,7 +1203,7 @@
 
   // ---- 공유 · 컨시어지 문구 · 찜 경로
   function shareText(r) {
-    return `${r.name_ko} (${r.name_ja})\n${r.category} · ${D.regions[r.region].ko} ${r.area} · 타베로그 ${r.tabelog_score || "-"}\n` +
+    return `${r.name_ko} (${r.name_ja})\n${r.dish ? "🍴 " + r.dish + "\n" : ""}${r.category} · ${D.regions[r.region].ko} ${r.area} · 타베로그 ${r.tabelog_score || "-"}\n` +
       `${r.why}\n📍 ${r.links.google_maps}\n🍽 ${r.links.tabelog}` + (r.links.booking[0] && r.booking_type === "앱예약" ? `\n📱 예약 ${r.links.booking[0].url}` : "");
   }
   async function shareOrCopy(title, text) {
