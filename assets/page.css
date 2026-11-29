@@ -296,3 +296,14 @@ textarea.memo { width: 100%; min-height: 88px; margin-top: 8px; font: 15px/1.55 
 .pill .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; margin-right: 2px; animation: pulse 1.6s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: .35; } }
 @media (prefers-reduced-motion: reduce) { .pill .dot { animation: none; } }
+/* 미니 지도의 일정 장소 */
+.mp { width: 14px; height: 14px; border-radius: 50%; background: #c23a4b; border: 2px solid #fff; box-shadow: 0 1px 4px #0006; }
+.mpl { position: absolute; left: 16px; top: -3px; white-space: nowrap; font-size: 11.5px; font-weight: 800; color: #1d1b18; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff; }
+@media (prefers-color-scheme: dark) { .mpl { color: #f3efe8; text-shadow: 0 0 3px #000, 0 0 3px #000; } }
+/* 아직 미정인 날 */
+.tbd { margin-top: 12px; border: 1.5px dashed var(--fill2); box-shadow: none; }
+.tbd-h { display: flex; align-items: center; gap: 6px; font-size: 15.5px; color: var(--accent); }
+.tbd-h b { color: var(--ink); }
+.tbd-l { margin: 12px 0 6px; font-size: 12.5px; font-weight: 800; color: var(--muted); }
+.ideas { display: flex; flex-wrap: wrap; gap: 6px; }
+.ideas span { background: var(--fill); border-radius: 10px; padding: 6px 10px; font-size: 13.5px; line-height: 1.4; color: var(--sub); }
