@@ -15,7 +15,7 @@
     get(k, d) { try { const v = JSON.parse(localStorage.getItem(k) || "null"); return v == null ? d : v; } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* 개인정보 보호 모드 */ } },
   };
-  const MEMO = "matzip:plan-memo", CHECK = "matzip:plan-check";
+  const MEMO = "matzip:plan-memo", CHECK = "matzip:plan-check2";
   const jst = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
   const first = P.days[0].d, last = P.days[P.days.length - 1].d;
   const WK = "일월화수목금토";
@@ -23,7 +23,10 @@
   const trip = ls.get("matzip:trip", { days: [] });
   let fav = new Set(ls.get("matzip:fav", []));
   const memo = ls.get(MEMO, {});
-  const checks = new Set(ls.get(CHECK, []));
+  // 체크 상태: 사용자가 바꾼 것만 저장, 나머지는 데이터의 done 값
+  const ckSaved = ls.get(CHECK, {});
+  const ckOn = (i) => (i in ckSaved ? ckSaved[i] : !!(P.checks[i] && P.checks[i].done));
+  const ckText = (c) => (typeof c === "string" ? c : c.t);
   const S = { tab: "day", day: P.days.some((d) => d.d === jst) ? jst : first };
 
   // 호텔 근처 추천 가게 중 그날 쉬는 곳 / 연말 확인 필요한 곳 (체크아웃 날엔 아침·라멘·카페만)
@@ -73,7 +76,8 @@
     if (mini) { mini.remove(); mini = null; }
     const el = $("mini"); if (!el || !window.L) return;
     const hs = [...new Set([day.city, day.sleep].filter(Boolean))].map((k) => HB[k]).filter(Boolean);
-    const pts = [...hs.map((h) => ({ lat: h.lat, lng: h.lng, h })), ...stops];
+    const pins = stops.length ? [] : day.pins || [];
+    const pts = [...hs.map((h) => ({ lat: h.lat, lng: h.lng, h })), ...stops, ...pins];
     if (!pts.length) return;
     mini = L.map(el, { zoomControl: false, dragging: false, touchZoom: false, scrollWheelZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false, tap: false, attributionControl: false });
     // 지도 위치를 먼저 정해야 벡터 지도 레이어가 붙음
@@ -86,10 +90,12 @@
       gl.on("styledata", () => { try { (gl.getStyle().layers || []).forEach((ly) => { if (ly.type === "symbol" && ly.layout && ly.layout["text-field"] && JSON.stringify(ly.layout["text-field"]).includes("name")) gl.setLayoutProperty(ly.id, "text-field", ["coalesce", ["get", "name:ko"], ["get", "name:en"], ["get", "name"]]); }); } catch (e) { /* */ } });
     } else L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(mini);
     hs.forEach((h) => L.marker([h.lat, h.lng], { icon: L.divIcon({ className: "", html: `<div class="mh ${h.id}">${icon("bed")}</div>`, iconSize: [30, 30], iconAnchor: [15, 15] }), interactive: false }).addTo(mini));
+    pins.forEach((s) => L.marker([s.lat, s.lng], { icon: L.divIcon({ className: "", html: `<div class="mp"></div><span class="mpl">${esc(s.n)}</span>`, iconSize: [14, 14], iconAnchor: [7, 7] }), interactive: false }).addTo(mini));
+    if (pins.length > 1) L.polyline(pins.map((s) => [s.lat, s.lng]), { color: "#c23a4b", weight: 3, opacity: .6, dashArray: "2 6" }).addTo(mini);
     stops.forEach((s, i) => L.marker([s.lat, s.lng], { icon: L.divIcon({ className: "", html: `<div class="ms">${i + 1}</div>`, iconSize: [24, 24], iconAnchor: [12, 12] }), interactive: false }).addTo(mini));
     const home = hs[hs.length - 1];
     if (stops.length) L.polyline([...(home ? [[home.lat, home.lng]] : []), ...stops.map((s) => [s.lat, s.lng]), ...(home ? [[home.lat, home.lng]] : [])], { color: "#1a5fd0", weight: 3, opacity: .75, dashArray: "6 7" }).addTo(mini);
-    if (hs.length === 2 && !stops.length) L.polyline(hs.map((h) => [h.lat, h.lng]), { color: "#c23a4b", weight: 3, opacity: .7, dashArray: "6 7" }).addTo(mini);
+    if (hs.length === 2 && !stops.length && !pins.length) L.polyline(hs.map((h) => [h.lat, h.lng]), { color: "#c23a4b", weight: 3, opacity: .7, dashArray: "6 7" }).addTo(mini);
   }
 
   // ---------- 이날 먹을 곳: 그날 묵는/머무는 호텔 근처 추천 중 그날 여는 곳
@@ -134,9 +140,12 @@
       </section>
       <a class="minicard card" href="./#plan-go=${day.d}" aria-label="지도에서 이날 근처 맛집 보기">
         <div id="mini" class="mini"></div>
-        <div class="mini-cap"><span>${icon("route")} ${stops.length ? `숙소 → ${stops.map((s) => esc(s.n)).join(" → ")}` : cityOf(day) === "move" ? "교토 숙소 → 오사카 숙소" : "숙소 주변"}</span><b>지도에서 맛집 ›</b></div>
+        <div class="mini-cap"><span>${icon("route")} ${stops.length ? `숙소 → ${stops.map((s) => esc(s.n)).join(" → ")}` : (day.pins || []).length ? (day.pins || []).map((s) => esc(s.n)).join(" → ") : cityOf(day) === "move" ? "교토 숙소 → 오사카 숙소" : "숙소 주변"}</span><b>지도에서 맛집 ›</b></div>
       </a>
-      <div class="sec-h"><h2>타임라인</h2></div>
+      ${day.tbd ? `<div class="tbd card pad"><div class="tbd-h">${icon("sparkle")} <b>아직 정하지 않은 날이에요</b></div>
+        ${(day.ideas || []).length ? `<div class="tbd-l">후보</div><div class="ideas">${day.ideas.map((x) => `<span>${esc(x)}</span>`).join("")}</div>` : ""}
+        <div class="btnrow"><a class="btn pri sm" href="./#plan-trip=${day.d}">${icon("edit")} 갈 곳 정하기</a><a class="btn sec sm" href="near.html#${esc(day.sleep || day.city)}">${icon("food")} 호텔 근처 맛집</a></div></div>` : ""}
+      <div class="sec-h"><h2>${day.tbd ? "정해진 것·주의" : "타임라인"}</h2></div>
       <ol class="tl card">${day.items.map((it) => `<li><span class="ti">${iconFor(it.i)}</span><div class="tc">${it.t ? `<span class="tt">${esc(it.t)}</span>` : ""}${it.h}${it.near ? `<br><a class="go" href="near.html#${it.near}">${esc(HB[it.near] ? HB[it.near].city : "")} 호텔 근처 추천 보기 ›</a>` : ""}</div></li>`).join("")}</ol>
       ${meals.length ? `<div class="sec-h"><h2>이날 먹을 곳</h2><small>우리 추천 중 이날 여는 곳 · 종류별 2곳</small></div><div class="meals">${meals.map(mealCard).join("")}<a class="meal more" href="near.html#${esc(day.sleep || day.city)}"><span class="mt">${icon("list")}</span><span class="mb"><b>전체 보기</b><span>호텔 근처 추천 모두</span></span></a></div>` : ""}
       ${cl.length ? `<div class="sec-h"><h2>이날 쉬는 추천집</h2></div>` + cl.map((c) => `<div class="alert ${c.x.length ? "closed" : "warn"}" style="margin-bottom:8px">${c.x.length ? `${icon("warn")} <b>${esc(HB[c.hid].city)} 휴무</b> ${c.x.map((r) => pickLink(c.hid, r)).join(" · ")}` : ""}${c.x.length && c.w.length ? "<br>" : ""}${c.w.length ? `${c.x.length ? "" : icon("warn") + " "}<b>연말 휴무 가능</b> ${c.w.map((r) => pickLink(c.hid, r)).join(" · ")}` : ""}</div>`).join("") : ""}
@@ -181,8 +190,8 @@
       <div class="alert warn" style="margin-top:10px">⚠️ <b>연말 주의</b> — 12/29~31은 쉬거나 일찍 닫는 가게가 많아요. 일정 탭의 날짜마다 우리 추천집 중 <b>그날 쉬는 곳</b>을 자동으로 보여 줘요. 그래도 가기 전 인스타·타베로그 공지 확인!</div>
       <div class="sec-h"><h2>우리 숙소</h2></div>
       <div class="hrow">${HOTELS.map((h) => `<a class="hc ${h.id}" href="near.html#${h.id}"><span>${esc(h.city)} · ${esc(h.when)}</span><b>${esc(h.name)}</b><em>근처 맛집·카페 ›</em></a>`).join("")}</div>
-      <div class="sec-h"><h2>출발 전 체크</h2><small>${checks.size}/${P.checks.length}</small></div>
-      <ul class="list card ck">${P.checks.map((c, i) => `<li class="${checks.has(i) ? "done" : ""}"><label><input type="checkbox" data-check="${i}" ${checks.has(i) ? "checked" : ""}><span>${esc(c)}</span></label></li>`).join("")}</ul>
+      <div class="sec-h"><h2>출발 전 체크</h2><small>${P.checks.filter((c, i) => ckOn(i)).length}/${P.checks.length}</small></div>
+      <ul class="list card ck">${P.checks.map((c, i) => `<li class="${ckOn(i) ? "done" : ""}"><label><input type="checkbox" data-check="${i}" ${ckOn(i) ? "checked" : ""}><span>${esc(ckText(c))}</span></label></li>`).join("")}</ul>
       <div class="sec-h"><h2>이동 요약</h2></div>
       <ul class="list card mv">${P.moves.map(([a, b]) => `<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join("")}</ul>
       ${extraDays.length ? `<div class="sec-h"><h2>날짜 안 정한 내 동선</h2></div><div class="card pad">${extraDays.map((t) => `<div style="font-size:14px;line-height:1.6">${esc((t.stops || []).map((s) => s.n).join(" → "))}</div>`).join("")}<div class="btnrow"><a class="btn sec sm" href="./#plan-trip">✏️ 맛집 지도에서 날짜 정하기</a></div></div>` : ""}
@@ -211,7 +220,7 @@
   document.addEventListener("change", (e) => {
     const k = e.target.dataset && e.target.dataset.check;
     if (k == null) return;
-    e.target.checked ? checks.add(+k) : checks.delete(+k); ls.set(CHECK, [...checks]);
+    ckSaved[k] = e.target.checked; ls.set(CHECK, ckSaved);
     e.target.closest("li").classList.toggle("done", e.target.checked);
     if (S.tab === "prep") renderPrep();
   });
