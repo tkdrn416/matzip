@@ -80,6 +80,8 @@
     if (ws.length) out.push(`<span class="pill w">⚠ ${ws.map((x) => md(x.d).d).join("·")}일 확인</span>`);
     return out.join("");
   }
+  // 지도 영역: 사용자가 지도를 움직이면 그 안에 보이는 곳만 목록에 (S.bounds), 지도 위치는 S.mapView 로 유지
+  const inView = (r) => !S.bounds || S.bounds.contains([r.lat, r.lng]);
   const visible = (r) => !(S.date && dayStatus(r, S.date).s === "x") && !(S.walk && bookKind(r) !== "walk") && !(S.lv && (r.legend_level || 0) < S.lv);
 
   // ---------- 데이터 준비
@@ -99,6 +101,7 @@
       .sort((a, b) => (b.legend_level || 0) - (a.legend_level || 0) || (b.tabelog_score || 0) - (a.tabelog_score || 0))
       .map((r) => ({ r, note: "", sec: "rest", no: null, color: SEC_COLOR.rest }));
     S.date = during ? jst : "";
+    S.bounds = null; S.mapView = null;
   }
   const findItem = (id) => ITEMS.find((x) => x.r.id === id) || REST.find((x) => x.r.id === id);
 
@@ -129,12 +132,17 @@
   }
   function renderBar() {
     $("city").innerHTML = HOTELS.map((h) => `<button type="button" role="tab" data-city="${esc(h.id)}" aria-selected="${h.id === S.hid}">${esc(h.city)}<small>${esc(h.when.replace(/\s*\d박$/, ""))}</small></button>`).join("");
-    const n = (k) => (k === "all" ? ITEMS : k === "rest" ? REST : ITEMS.filter((x) => x.sec === k)).filter((x) => visible(x.r)).length;
-    const cats = [["all", "추천 전체"], ...SECS.map((s) => [s.k, s.t.split(" · ")[0]]), ["rest", "📋 그 밖에"]];
-    $("cats").innerHTML = cats.map(([k, t]) => `<button type="button" class="chip" data-cat="${k}" aria-pressed="${S.cat === k}">${esc(t)}<span class="n">${n(k)}</span></button>`).join("");
+    renderCats();
     $("viewBtn").innerHTML = S.view === "list" ? IC.map : IC.list;
     $("viewBtn").setAttribute("aria-label", S.view === "list" ? "지도로 보기" : "목록으로 보기");
     document.documentElement.style.setProperty("--barh", $("bar").offsetHeight + "px");
+  }
+  function renderCats() {
+    const n = (k) => (k === "all" ? ITEMS : k === "rest" ? REST : ITEMS.filter((x) => x.sec === k)).filter((x) => visible(x.r) && inView(x.r)).length;
+    const cats = [["all", "추천 전체"], ...SECS.map((s) => [s.k, s.t.split(" · ")[0]]), ["rest", "📋 그 밖에"]];
+    const sl = $("cats").scrollLeft;
+    $("cats").innerHTML = cats.map(([k, t]) => `<button type="button" class="chip" data-cat="${k}" aria-pressed="${S.cat === k}">${esc(t)}<span class="n">${n(k)}</span></button>`).join("");
+    $("cats").scrollLeft = sl;
   }
   function renderList() {
     const hero = `<section class="hero ${H.id}">
@@ -149,22 +157,33 @@
         </div></section>`;
     const tips = `<div class="sec-h"><h2>동네 팁</h2><small>옆으로 넘겨 보세요</small></div>
       <div class="tips">${H.brief.map((b, i) => `<div class="tip card"><span class="tn">TIP ${i + 1}</span><div>${b}</div></div>`).join("")}</div>`;
-    const showSecs = S.cat === "all" ? SECS : SECS.filter((s) => s.k === S.cat);
     let html = S.cat === "all" ? hero : "";
     html += filterBar();
     html += `<div class="emap card"><div id="emap" class="emapc" aria-label="호텔 근처 지도"></div>
       <button type="button" class="emap-big" data-view="map">⤢ 크게 보기</button>
       <div class="emap-cap">🏨 호텔 · 숫자 핀 = 아래 추천 번호${S.cat === "all" ? " · 작은 핀 = 그 밖에" : ""} · 핀을 누르면 상세</div></div>`;
     if (S.cat === "all") html += tips;
+    html += `<div id="lists">${listsHtml()}</div>`;
+    $("main").innerHTML = html;
+    drawEmbed();
+  }
+  function listsHtml() {
+    const showSecs = S.cat === "all" ? SECS : SECS.filter((s) => s.k === S.cat);
+    const ok = (r) => visible(r) && inView(r);
+    let html = "";
+    if (S.bounds) {
+      const n = (S.cat === "all" ? [...ITEMS, ...REST] : S.cat === "rest" ? REST : ITEMS.filter((x) => x.sec === S.cat)).filter((x) => ok(x.r)).length;
+      html += `<div class="areabar"><span>${IC.pin} 지도에 보이는 <b>${n}곳</b>만 보는 중</span><button type="button" data-allarea>전체 보기</button></div>`;
+    }
     let shown = 0;
     if (S.cat !== "rest") showSecs.forEach((s) => {
-      const its = ITEMS.filter((x) => x.sec === s.k && visible(x.r));
+      const its = ITEMS.filter((x) => x.sec === s.k && ok(x.r));
       if (!its.length) return;
       shown += its.length;
       html += `<div class="sec-h"><h2>${esc(s.t.split(" · ")[0])}</h2><small>${esc(s.sub || "")}</small></div><ul class="list card">${sortIts(its).map(row).join("")}</ul>`;
     });
     if (S.cat === "rest" || S.cat === "all") {
-      const rs = sortIts(REST.filter((x) => visible(x.r)));
+      const rs = sortIts(REST.filter((x) => ok(x.r)));
       if (rs.length) {
         shown += rs.length;
         const lim = S.cat === "all" ? 6 : rs.length;
@@ -172,9 +191,9 @@
           <ul class="list card">${rs.slice(0, lim).map(row).join("")}</ul>`;
       }
     }
-    if (!shown) html += `<div class="empty card" style="margin-top:14px">조건에 맞는 곳이 없어요.<br><button type="button" class="chip" data-reset style="margin-top:10px">조건 풀기</button></div>`;
-    $("main").innerHTML = html;
-    drawEmbed();
+    if (!shown) html += S.bounds ? `<div class="empty card" style="margin-top:14px">지도에 보이는 곳에는 조건에 맞는 가게가 없어요.<br>지도를 옮기거나 <button type="button" class="chip" data-allarea style="margin-top:10px">전체 보기</button></div>`
+      : `<div class="empty card" style="margin-top:14px">조건에 맞는 곳이 없어요.<br><button type="button" class="chip" data-reset style="margin-top:10px">조건 풀기</button></div>`;
+    return html;
   }
 
   // ---------- 지도 (목록 위 지도 카드 · 꽉 찬 지도 · 시트 안 작은 지도가 같이 씀)
@@ -230,7 +249,19 @@
     const pts = plot(emap, mapItems());
     // 핀이 너무 퍼지지 않게: 추천(번호) 핀 기준으로 맞춤
     const fit = its.length ? [[H.lat, H.lng], ...its.map((x) => [x.r.lat, x.r.lng])] : pts;
-    setTimeout(() => { emap.invalidateSize(); emap.fitBounds(L.latLngBounds(fit).pad(0.12), { maxZoom: 16 }); }, 30);
+    const m = emap;
+    setTimeout(() => {
+      m.invalidateSize();
+      if (S.mapView) m.setView(S.mapView.c, S.mapView.z, { animate: false });
+      else m.fitBounds(L.latLngBounds(fit).pad(0.12), { maxZoom: 16, animate: false });
+      // 이 뒤로 생기는 이동·확대는 사람이 한 것 → 목록을 지도 영역에 맞춤
+      setTimeout(() => m.on("moveend", () => {
+        if (m !== emap) return;
+        S.mapView = { c: m.getCenter(), z: m.getZoom() };
+        S.bounds = m.getBounds();
+        $("lists").innerHTML = listsHtml(); renderCats();
+      }), 50);
+    }, 30);
   }
 
   function render() { renderBar(); S.view === "map" ? renderMap() : renderList(); }
@@ -330,6 +361,7 @@
     const dt = t.closest("[data-date]"); if (dt) { S.date = dt.dataset.date; render(); return; }
     if (t.closest("[data-walk]")) { S.walk = !S.walk; render(); return; }
     if (t.closest("[data-reset]")) { S.date = ""; S.walk = false; S.lv = 0; S.cat = "all"; render(); return; }
+    if (t.closest("[data-allarea]")) { S.bounds = null; S.mapView = null; render(); return; }
     const lv = t.closest("[data-lv]"); if (lv) { S.lv = +lv.dataset.lv; render(); return; }
     const so = t.closest("[data-sort]"); if (so) { S.sort = so.dataset.sort; render(); return; }
     if (t.closest("#viewBtn") || t.closest("[data-view]")) { S.view = S.view === "list" ? "map" : "list"; render(); window.scrollTo({ top: S.view === "map" ? document.querySelector(".lt").offsetHeight : 0 }); return; }
