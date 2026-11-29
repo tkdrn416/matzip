@@ -38165,6 +38165,11 @@
         "type": "노포·원조",
         "detail": "1965년 창업",
         "url": "https://tabelog.com/matome/12842/"
+      },
+      {
+        "type": "구글",
+        "detail": "구글 지도 4.2 / 리뷰 4,047개 (2026-11-29 기준)",
+        "url": "https://maps.google.com/?cid=13558371125293422542"
       }
     ],
     "tips": "TableCheck로 예약할 수 있고, 예약하면 줄을 서지 않고 들어간다. 주말에는 줄이 길다. 연말 영업시간이 바뀌니 공식 공지를 확인할 것.",
@@ -38172,9 +38177,9 @@
     "address_building": "2F",
     "station": "지하철 난바역 14번 출구 도보 3분 / 호텔에서 도보 약 6분",
     "phone": "+81-50-1809-4021",
-    "lat": 34.668125,
-    "lng": 135.500946,
-    "geo": "gsi:大阪府大阪市中央区難波一丁目７番１６号",
+    "lat": 34.668065,
+    "lng": 135.500976,
+    "geo": "google:味乃家 本店",
     "price_level": 1,
     "price_note": "공식 안내 예산 1,000엔~",
     "hours": "화~일·공휴일 11:00-22:00",
@@ -38230,8 +38235,12 @@
     "smoking": "금연",
     "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27001439/",
     "tabelog_score": 3.58,
-    "google_rating": null,
-    "google_reviews": null,
+    "google_rating": 4.2,
+    "google_reviews": 4047,
+    "google_maps_uri": "https://maps.google.com/?cid=13558371125293422542",
+    "google_reservable": true,
+    "google_status": "OPERATIONAL",
+    "google_checked_at": "2026-11-29",
     "awards": [
       "타베로그 백명점 오코노미야키 2025",
       "미쉐린 빕 구르망 2017"
@@ -38250,6 +38259,7 @@
     "evidence": [
       "백명점",
       "미쉐린",
+      "구글 4.2",
       "노포·원조"
     ],
     "sources": [
@@ -38285,6 +38295,11 @@
         "type": "현지평판",
         "detail": "iTownPage: 浪速の名物しゅうまい, 난카이 난바역 남쪽 출구 도보 1분",
         "url": "https://itp.ne.jp/info/270960762300000899/about"
+      },
+      {
+        "type": "구글",
+        "detail": "구글 지도 4.3 / 리뷰 2,278개 (2026-11-29 기준)",
+        "url": "https://maps.google.com/?cid=15347484006709935033"
       }
     ],
     "tips": "예약 불가. 카드·전자머니·QR이 모두 안 돼 사실상 현금만. 포장·지방 배송 가능. 48석.",
@@ -38292,9 +38307,9 @@
     "address_building": null,
     "station": "난카이 난바역 남쪽 출구 도보 1분 / 호텔에서 도보 약 9분",
     "phone": "+81-6-6641-8381",
-    "lat": 34.662422,
-    "lng": 135.503799,
-    "geo": "gsi:大阪府大阪市浪速区難波中二丁目６番２２号",
+    "lat": 34.662384,
+    "lng": 135.503724,
+    "geo": "google:華風料理 一芳亭 本店",
     "price_level": 1,
     "price_note": "리뷰 기준 1,000~1,999엔",
     "hours": "월~토 11:30-20:00",
@@ -38348,8 +38363,12 @@
     "smoking": "금연",
     "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27001213/",
     "tabelog_score": 3.67,
-    "google_rating": null,
-    "google_reviews": null,
+    "google_rating": 4.3,
+    "google_reviews": 2278,
+    "google_maps_uri": "https://maps.google.com/?cid=15347484006709935033",
+    "google_reservable": false,
+    "google_status": "OPERATIONAL",
+    "google_checked_at": "2026-11-29",
     "awards": [
       "타베로그 백명점 중화 WEST 2026",
       "타베로그 백명점 중화 WEST 2024"
@@ -38366,7 +38385,8 @@
     "icon": false,
     "evidence": [
       "타베로그 3.67",
-      "백명점"
+      "백명점",
+      "구글 4.3"
     ],
     "sources": [
       "https://tabelog.com/en/osaka/A2701/A270202/27001213/",
@@ -38402,9 +38422,9 @@
     "address_building": null,
     "station": "지하철 닛폰바시역 도보 3분 / 호텔에서 도보 약 8분",
     "phone": "+81-6-6211-3474",
-    "lat": 34.667599,
-    "lng": 135.504211,
-    "geo": "gsi:大阪府大阪市中央区千日前一丁目９番１号",
+    "lat": 34.667624,
+    "lng": 135.504198,
+    "geo": "google:丸福珈琲店千日前本店",
     "price_level": 1,
     "price_note": "1,000~1,999엔",
     "hours": "매일 08:00-23:00 (L.O. 22:30)",
@@ -38483,8 +38503,12 @@
     "smoking": "금연",
     "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27001450/",
     "tabelog_score": 3.42,
-    "google_rating": null,
-    "google_reviews": null,
+    "google_rating": 4.1,
+    "google_reviews": 3215,
+    "google_maps_uri": "https://maps.google.com/?cid=7073002099706595345",
+    "google_reservable": null,
+    "google_status": "OPERATIONAL",
+    "google_checked_at": "2026-11-29",
     "awards": [],
     "tags": [
       "노포",
@@ -38531,9 +38555,9 @@
     "address_building": null,
     "station": "지하철 난바역 5번 출구 도보 2분 / 호텔에서 도보 약 4분",
     "phone": "+81-6-6632-6375",
-    "lat": 34.664154,
-    "lng": 135.499985,
-    "geo": "gsi:大阪府大阪市浪速区難波中一丁目１５番３号",
+    "lat": 34.664137,
+    "lng": 135.499977,
+    "geo": "google:焼肉 多平",
     "price_level": 3,
     "price_note": "타베로그 4,000~4,999엔, 리뷰 기준 6,000~7,999엔",
     "hours": "11:30-15:00 / 16:00-21:00",
@@ -38608,8 +38632,12 @@
     "smoking": "금연",
     "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27005087/",
     "tabelog_score": 3.67,
-    "google_rating": null,
-    "google_reviews": null,
+    "google_rating": 4,
+    "google_reviews": 692,
+    "google_maps_uri": "https://maps.google.com/?cid=14163482718389581439",
+    "google_reservable": true,
+    "google_status": "OPERATIONAL",
+    "google_checked_at": "2026-11-29",
     "awards": [
       "타베로그 백명점 야키니쿠 WEST 2026",
       "타베로그 백명점 야키니쿠 WEST 2025"
@@ -38659,6 +38687,11 @@
         "type": "현지평판",
         "detail": "간판 메뉴 하라미 3종 모둠(구루나비·핫페퍼 등)",
         "url": "https://savorjapan.com/0006129760/map"
+      },
+      {
+        "type": "구글",
+        "detail": "구글 지도 4.2 / 리뷰 516개 (2026-11-29 기준)",
+        "url": "https://maps.google.com/?cid=8370353797441410682"
       }
     ],
     "tips": "전화로 예약하는 게 좋다. 카드(VISA·Master) 가능. 82석에 다다미석·개별실이 있다.",
@@ -38666,9 +38699,9 @@
     "address_building": null,
     "station": "난바역 도보 5분 / 호텔에서 도보 약 5분",
     "phone": "+81-6-6643-3644",
-    "lat": 34.662136,
-    "lng": 135.49649,
-    "geo": "gsi:大阪府大阪市浪速区元町二丁目７番２４号",
+    "lat": 34.662065,
+    "lng": 135.496378,
+    "geo": "google:味の名門 ソウル本店",
     "price_level": 3,
     "price_note": "타베로그 4,000~4,999엔, 리뷰 기준 6,000~7,999엔",
     "hours": "17:00-24:00 (L.O. 23:30)",
@@ -38743,8 +38776,12 @@
     "smoking": "금연",
     "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27003344/",
     "tabelog_score": 3.7,
-    "google_rating": null,
-    "google_reviews": null,
+    "google_rating": 4.2,
+    "google_reviews": 516,
+    "google_maps_uri": "https://maps.google.com/?cid=8370353797441410682",
+    "google_reservable": true,
+    "google_status": "OPERATIONAL",
+    "google_checked_at": "2026-11-29",
     "awards": [
       "타베로그 백명점 야키니쿠 WEST 2026",
       "타베로그 백명점 야키니쿠 WEST 2025"
@@ -38759,7 +38796,8 @@
     "icon": false,
     "evidence": [
       "타베로그 3.70",
-      "백명점"
+      "백명점",
+      "구글 4.2"
     ],
     "sources": [
       "https://tabelog.com/en/osaka/A2701/A270202/27003344/",
@@ -38788,6 +38826,11 @@
         "type": "수상·백명점",
         "detail": "우동 WEST 백명점 2024",
         "url": "https://tabelog.com/en/osaka/A2701/A270202/27024361/"
+      },
+      {
+        "type": "구글",
+        "detail": "구글 지도 4.2 / 리뷰 1,670개 (2026-11-29 기준)",
+        "url": "https://maps.google.com/?cid=13019687578154674157"
       }
     ],
     "tips": "현금만, 예약 불가. 1,000엔 이하로 빨리 먹고 나오는 곳.",
@@ -38795,9 +38838,9 @@
     "address_building": null,
     "station": "지하철 난바역 도보 3분 / 호텔에서 도보 약 6분",
     "phone": "+81-6-6641-1846",
-    "lat": 34.666431,
-    "lng": 135.501984,
-    "geo": "gsi:大阪府大阪市中央区難波三丁目３番３号",
+    "lat": 34.666442,
+    "lng": 135.502008,
+    "geo": "google:うどん そば 天政",
     "price_level": 1,
     "price_note": "1,000엔 이하",
     "hours": "08:45-19:00",
@@ -38848,8 +38891,12 @@
     "smoking": "금연",
     "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27024361/",
     "tabelog_score": 3.68,
-    "google_rating": null,
-    "google_reviews": null,
+    "google_rating": 4.2,
+    "google_reviews": 1670,
+    "google_maps_uri": "https://maps.google.com/?cid=13019687578154674157",
+    "google_reservable": false,
+    "google_status": "OPERATIONAL",
+    "google_checked_at": "2026-11-29",
     "awards": [
       "타베로그 백명점 우동 WEST 2024"
     ],
@@ -38866,7 +38913,8 @@
     "icon": false,
     "evidence": [
       "타베로그 3.68",
-      "백명점"
+      "백명점",
+      "구글 4.2"
     ],
     "sources": [
       "https://tabelog.com/en/osaka/A2701/A270202/27024361/",
@@ -38902,9 +38950,9 @@
     "address_building": null,
     "station": "지하철 난바역 도보 4분 / 호텔에서 도보 약 9분",
     "phone": "+81-6-7509-4392",
-    "lat": 34.662788,
-    "lng": 135.504318,
-    "geo": "gsi:大阪府大阪市浪速区難波中二丁目４番１７号",
+    "lat": 34.66274,
+    "lng": 135.504338,
+    "geo": "google:き田たけうどん",
     "price_level": 1,
     "price_note": "리뷰 기준 1,000~1,999엔",
     "hours": "화·수·금·토·일·공휴일 11:00-15:00 (재료 소진 시 마감)",
@@ -38950,8 +38998,12 @@
     "smoking": "금연",
     "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27103359/",
     "tabelog_score": 3.7,
-    "google_rating": null,
-    "google_reviews": null,
+    "google_rating": 4,
+    "google_reviews": 1136,
+    "google_maps_uri": "https://maps.google.com/?cid=7801987783903762835",
+    "google_reservable": false,
+    "google_status": "OPERATIONAL",
+    "google_checked_at": "2026-11-29",
     "awards": [
       "타베로그 백명점 우동 WEST 2024"
     ],
@@ -38995,9 +39047,9 @@
     "address_building": null,
     "station": "지하철 난바역 도보 3분 / 호텔에서 도보 약 6분",
     "phone": "+81-80-3781-3173",
-    "lat": 34.667469,
-    "lng": 135.502335,
-    "geo": "gsi:大阪府大阪市中央区難波一丁目３番１３号",
+    "lat": 34.667418,
+    "lng": 135.502497,
+    "geo": "google:焼鳥 御廉",
     "price_level": 3,
     "price_note": "타베로그 5,000~5,999엔, 리뷰 기준 6,000~7,999엔 (자릿세 500엔)",
     "hours": "매일 18:00-23:00 (L.O. 22:30)",
@@ -39076,8 +39128,12 @@
     "smoking": "금연",
     "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27142200/",
     "tabelog_score": 3.63,
-    "google_rating": null,
-    "google_reviews": null,
+    "google_rating": 4.4,
+    "google_reviews": 49,
+    "google_maps_uri": "https://maps.google.com/?cid=16201276275812983418",
+    "google_reservable": true,
+    "google_status": "OPERATIONAL",
+    "google_checked_at": "2026-11-29",
     "awards": [],
     "tags": [
       "현지인맛집"
@@ -39109,6 +39165,11 @@
         "type": "타베로그",
         "detail": "타베로그 3.65 (리뷰 759건)",
         "url": "https://tabelog.com/en/osaka/A2701/A270202/27125763/"
+      },
+      {
+        "type": "구글",
+        "detail": "구글 지도 4.4 / 리뷰 773개 (2026-11-29 기준)",
+        "url": "https://maps.google.com/?cid=5668145193318759487"
       }
     ],
     "tips": "예약 불가, 10석. 카드·전자머니·QR이 모두 안 돼 현금만.",
@@ -39116,9 +39177,9 @@
     "address_building": null,
     "station": "긴테츠 닛폰바시역 도보 3분 / 호텔에서 도보 약 10분",
     "phone": null,
-    "lat": 34.664684,
-    "lng": 135.505844,
-    "geo": "gsi:大阪府大阪市中央区日本橋二丁目５番８号",
+    "lat": 34.664705,
+    "lng": 135.505758,
+    "geo": "google:だしかの/だしと小麦の可能性",
     "price_level": 1,
     "price_note": "1,000~1,999엔",
     "hours": "월·수·목·금·토·공휴일 11:00-14:30 / 17:00-22:00, 일 11:00-14:30 / 17:00-21:00",
@@ -39193,8 +39254,12 @@
     "smoking": "금연",
     "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27125763/",
     "tabelog_score": 3.65,
-    "google_rating": null,
-    "google_reviews": null,
+    "google_rating": 4.4,
+    "google_reviews": 773,
+    "google_maps_uri": "https://maps.google.com/?cid=5668145193318759487",
+    "google_reservable": false,
+    "google_status": "OPERATIONAL",
+    "google_checked_at": "2026-11-29",
     "awards": [],
     "tags": [
       "현금만",
@@ -39204,7 +39269,8 @@
     "editor_level": 2,
     "icon": false,
     "evidence": [
-      "타베로그 3.65"
+      "타베로그 3.65",
+      "구글 4.4"
     ],
     "sources": [
       "https://tabelog.com/en/osaka/A2701/A270202/27125763/"
@@ -39234,9 +39300,9 @@
     "address_building": "リバープレイス B1F",
     "station": "JR 난바역 도보 3분 / 호텔에서 도보 약 4분",
     "phone": null,
-    "lat": 34.668625,
-    "lng": 135.496506,
-    "geo": "gsi:大阪府大阪市浪速区湊町一丁目３番１号",
+    "lat": 34.667933,
+    "lng": 135.49629,
+    "geo": "google:王道家直系 我道家 OSAKA本店",
     "price_level": 1,
     "price_note": "1,000~1,999엔",
     "hours": "화~일 07:00-27:00(익일 03:00)",
@@ -39290,8 +39356,12 @@
     "smoking": "금연",
     "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27146560/",
     "tabelog_score": 3.62,
-    "google_rating": null,
-    "google_reviews": null,
+    "google_rating": 3.9,
+    "google_reviews": 1781,
+    "google_maps_uri": "https://maps.google.com/?cid=707644661065397303",
+    "google_reservable": false,
+    "google_status": "OPERATIONAL",
+    "google_checked_at": "2026-11-29",
     "awards": [],
     "tags": [
       "아침식사",
@@ -39331,6 +39401,11 @@
         "type": "수상·백명점",
         "detail": "카레 WEST 백명점 2023, 2024, 2026",
         "url": "https://tabelog.com/en/osaka/A2701/A270206/27004092/"
+      },
+      {
+        "type": "구글",
+        "detail": "구글 지도 4.2 / 리뷰 900개 (2026-11-29 기준)",
+        "url": "https://maps.google.com/?cid=17165550188040759848"
       }
     ],
     "tips": "예약 가능, 130석. 카드(VISA·Master·JCB) 가능. 평일 점심 세트는 밥 리필과 드링크바가 포함된다. 매운맛이 약하면 \"마일드\"를 고를 것.",
@@ -39338,9 +39413,9 @@
     "address_building": null,
     "station": "JR 난바역 도보 6분 / 호텔에서 도보 약 8분",
     "phone": "+81-6-4392-8877",
-    "lat": 34.664692,
-    "lng": 135.490997,
-    "geo": "gsi:大阪府大阪市浪速区稲荷一丁目１０番２０号",
+    "lat": 34.664702,
+    "lng": 135.49108,
+    "geo": "google:マジックスパイス なにわ店",
     "price_level": 1,
     "price_note": "1,000~1,999엔",
     "hours": "월·화·금 11:30-15:00 / 17:30-23:00, 토·일·공휴일 11:30-23:00 (L.O. 22:30)",
@@ -39420,8 +39495,12 @@
     "smoking": "분연",
     "tabelog_url": "https://tabelog.com/osaka/A2701/A270206/27004092/",
     "tabelog_score": 3.62,
-    "google_rating": null,
-    "google_reviews": null,
+    "google_rating": 4.2,
+    "google_reviews": 900,
+    "google_maps_uri": "https://maps.google.com/?cid=17165550188040759848",
+    "google_reservable": true,
+    "google_status": "OPERATIONAL",
+    "google_checked_at": "2026-11-29",
     "awards": [
       "타베로그 백명점 카레 WEST 2026",
       "타베로그 백명점 카레 WEST 2024"
@@ -39434,7 +39513,8 @@
     "icon": false,
     "evidence": [
       "타베로그 3.62",
-      "백명점"
+      "백명점",
+      "구글 4.2"
     ],
     "sources": [
       "https://tabelog.com/en/osaka/A2701/A270206/27004092/"
@@ -39464,9 +39544,9 @@
     "address_building": null,
     "station": "긴테츠 닛폰바시역 도보 4분 / 호텔에서 도보 약 8분",
     "phone": "+81-6-6631-0223",
-    "lat": 34.664871,
-    "lng": 135.504486,
-    "geo": "gsi:大阪府大阪市中央区難波千日前２番１４号",
+    "lat": 34.664875,
+    "lng": 135.504482,
+    "geo": "google:あばらや",
     "price_level": 2,
     "price_note": "평균 4,000~4,999엔 (리뷰 2,000~2,999엔도 있음)",
     "hours": "월~토 16:00-23:00 (L.O. 22:30)",
@@ -39541,8 +39621,12 @@
     "smoking": "금연",
     "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27001206/",
     "tabelog_score": 3.59,
-    "google_rating": null,
-    "google_reviews": null,
+    "google_rating": 4.5,
+    "google_reviews": 196,
+    "google_maps_uri": "https://maps.google.com/?cid=8659718385434343369",
+    "google_reservable": true,
+    "google_status": "OPERATIONAL",
+    "google_checked_at": "2026-11-29",
     "awards": [],
     "tags": [
       "현지인맛집",
@@ -39585,9 +39669,9 @@
     "address_building": "甲賀流ビル 1F",
     "station": "지하철 요츠바시역 도보 2분 / 호텔에서 도보 약 9분",
     "phone": "+81-6-6211-0519",
-    "lat": 34.672264,
-    "lng": 135.497757,
-    "geo": "gsi:大阪府大阪市中央区西心斎橋二丁目１８番４号",
+    "lat": 34.672245,
+    "lng": 135.497756,
+    "geo": "google:甲賀流 アメリカ村本店",
     "price_level": 1,
     "price_note": "1,000엔 이하",
     "hours": "10:30-20:30 (토·공휴일 전날 21:30)",
@@ -39643,8 +39727,12 @@
     "smoking": "금연",
     "tabelog_url": "https://tabelog.com/osaka/A2701/A270201/27001436/",
     "tabelog_score": 3.48,
-    "google_rating": null,
-    "google_reviews": null,
+    "google_rating": 4.1,
+    "google_reviews": 2133,
+    "google_maps_uri": "https://maps.google.com/?cid=11315996375660975209",
+    "google_reservable": false,
+    "google_status": "OPERATIONAL",
+    "google_checked_at": "2026-11-29",
     "awards": [],
     "tags": [
       "노포",
@@ -39680,6 +39768,11 @@
         "type": "타베로그",
         "detail": "타베로그 3.57 (리뷰 489건)",
         "url": "https://tabelog.com/en/osaka/A2701/A270201/27072989/"
+      },
+      {
+        "type": "구글",
+        "detail": "구글 지도 4.3 / 리뷰 944개 (2026-11-29 기준)",
+        "url": "https://maps.google.com/?cid=13512893280402813564"
       }
     ],
     "tips": "예약 불가, 18석이라 주말 브런치 시간에는 기다릴 수 있다. 카드·전자머니·QR 가능. 도넛은 주말·공휴일에만 판다.",
@@ -39687,9 +39780,9 @@
     "address_building": null,
     "station": "JR 난바역 도보 6분 / 호텔에서 도보 약 7분",
     "phone": "+81-6-6538-0022",
-    "lat": 34.670521,
-    "lng": 135.495148,
-    "geo": "gsi:大阪府大阪市西区南堀江一丁目１６番９号",
+    "lat": 34.670518,
+    "lng": 135.495294,
+    "geo": "google:WEST WOOD BAKERS",
     "price_level": 1,
     "price_note": "1,000~1,999엔",
     "hours": "매일 09:00-16:00",
@@ -39745,8 +39838,12 @@
     "smoking": "금연",
     "tabelog_url": "https://tabelog.com/osaka/A2701/A270201/27072989/",
     "tabelog_score": 3.57,
-    "google_rating": null,
-    "google_reviews": null,
+    "google_rating": 4.3,
+    "google_reviews": 944,
+    "google_maps_uri": "https://maps.google.com/?cid=13512893280402813564",
+    "google_reservable": true,
+    "google_status": "OPERATIONAL",
+    "google_checked_at": "2026-11-29",
     "awards": [],
     "tags": [
       "아침식사"
@@ -39754,7 +39851,9 @@
     "legend_level": 1,
     "editor_level": 1,
     "icon": false,
-    "evidence": [],
+    "evidence": [
+      "구글 4.3"
+    ],
     "sources": [
       "https://tabelog.com/en/osaka/A2701/A270201/27072989/"
     ],
@@ -39781,6 +39880,11 @@
         "type": "수상·백명점",
         "detail": "아이스크림·젤라토 백명점 2023, 2026",
         "url": "https://tabelog.com/en/osaka/A2701/A270201/27092229/"
+      },
+      {
+        "type": "구글",
+        "detail": "구글 지도 4.2 / 리뷰 320개 (2026-11-29 기준)",
+        "url": "https://maps.google.com/?cid=10532353747821568099"
       }
     ],
     "tips": "카운터 6석, 예약 불가. 카드·전자머니·PayPay 가능.",
@@ -39788,9 +39892,9 @@
     "address_building": "U+ビル 1F",
     "station": "지하철 요츠바시역 도보 2분 / 호텔에서 도보 약 11분",
     "phone": "+81-6-6534-7171",
-    "lat": 34.673599,
-    "lng": 135.495468,
-    "geo": "gsi:大阪府大阪市西区北堀江一丁目１１番９号",
+    "lat": 34.67357,
+    "lng": 135.495472,
+    "geo": "google:Groovy Ice Cream GUFO",
     "price_level": 1,
     "price_note": "1,000엔 이하",
     "hours": "12:00-18:00",
@@ -39841,8 +39945,12 @@
     "smoking": "금연",
     "tabelog_url": "https://tabelog.com/osaka/A2701/A270201/27092229/",
     "tabelog_score": 3.63,
-    "google_rating": null,
-    "google_reviews": null,
+    "google_rating": 4.2,
+    "google_reviews": 320,
+    "google_maps_uri": "https://maps.google.com/?cid=10532353747821568099",
+    "google_reservable": null,
+    "google_status": "OPERATIONAL",
+    "google_checked_at": "2026-11-29",
     "awards": [
       "타베로그 백명점 아이스크림·젤라토 2026",
       "타베로그 백명점 아이스크림·젤라토 2023"
@@ -39856,7 +39964,8 @@
     "icon": false,
     "evidence": [
       "타베로그 3.63",
-      "백명점"
+      "백명점",
+      "구글 4.2"
     ],
     "sources": [
       "https://tabelog.com/en/osaka/A2701/A270201/27092229/"
@@ -39886,8 +39995,9 @@
     "address_building": "なんばウォーク(地下街)",
     "station": "오사카난바역 도보 2분 / 호텔에서 도보 약 5분",
     "phone": "+81-6-6213-0938",
-    "lat": 34.66655,
-    "lng": 135.49975,
+    "lat": 34.667159,
+    "lng": 135.498274,
+    "geo": "google:ヨネヤ 難波ミナミ店",
     "price_level": 1,
     "price_note": "1,000~1,999엔",
     "hours": "매일 11:00-21:30 (L.O. 21:00)",
@@ -39974,8 +40084,12 @@
     "smoking": "금연",
     "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27050511/",
     "tabelog_score": 3.49,
-    "google_rating": null,
-    "google_reviews": null,
+    "google_rating": 3.7,
+    "google_reviews": 441,
+    "google_maps_uri": "https://maps.google.com/?cid=4814360859733060155",
+    "google_reservable": null,
+    "google_status": "OPERATIONAL",
+    "google_checked_at": "2026-11-29",
     "awards": [],
     "tags": [
       "현금만",
@@ -40019,9 +40133,9 @@
     "address_building": "TSUJIビルディング 1F",
     "station": "지하철 니시오하시역 도보 3분 / 호텔에서 도보 약 13분",
     "phone": "+81-6-6543-0503",
-    "lat": 34.673534,
-    "lng": 135.492676,
-    "geo": "gsi:大阪府大阪市西区北堀江二丁目３番１０号",
+    "lat": 34.673584,
+    "lng": 135.492649,
+    "geo": "google:お好み たまちゃんviva",
     "price_level": 2,
     "price_note": "평균 4,000~4,999엔 (리뷰 3,000~3,999엔)",
     "hours": "매일 17:00-24:00 (L.O. 23:30)",
@@ -40100,8 +40214,12 @@
     "smoking": "분연",
     "tabelog_url": "https://tabelog.com/osaka/A2701/A270201/27069514/",
     "tabelog_score": 3.65,
-    "google_rating": null,
-    "google_reviews": null,
+    "google_rating": 4,
+    "google_reviews": 180,
+    "google_maps_uri": "https://maps.google.com/?cid=5966870132683913848",
+    "google_reservable": true,
+    "google_status": "OPERATIONAL",
+    "google_checked_at": "2026-11-29",
     "awards": [
       "타베로그 백명점 오코노미야키 2025",
       "타베로그 백명점 오코노미야키 2024"
@@ -63192,8 +63310,9 @@
     "address_building": "コトチカ京都",
     "station": "지하철 교토역 직결 (호텔에서 도보 약 2분)",
     "phone": "+81-75-352-0808",
-    "lat": 34.98608,
-    "lng": 135.75887,
+    "lat": 34.98637,
+    "lng": 135.760005,
+    "geo": "google:OGAWA COFFEE京都駅店",
     "price_level": 1,
     "price_note": "타베로그 리뷰 기준 1,000~1,999엔",
     "hours": "매일 07:00-21:00 (L.O. 20:30)",
@@ -63272,8 +63391,12 @@
     "smoking": "금연",
     "tabelog_url": "https://tabelog.com/kyoto/A2601/A260101/26021764/",
     "tabelog_score": 3.62,
-    "google_rating": null,
-    "google_reviews": null,
+    "google_rating": 4,
+    "google_reviews": 478,
+    "google_maps_uri": "https://maps.google.com/?cid=987370766366522503",
+    "google_reservable": false,
+    "google_status": "OPERATIONAL",
+    "google_checked_at": "2026-11-29",
     "awards": [
       "타베로그 백명점 카페 WEST 2025"
     ],
@@ -63322,9 +63445,9 @@
     "address_building": "JR京都駅構内 地下2F 東口",
     "station": "JR·지하철 교토역 구내 (호텔에서 도보 약 3분)",
     "phone": "+81-75-343-5505",
-    "lat": 34.986393,
-    "lng": 135.75824,
-    "geo": "gsi:京都府京都市下京区東塩小路町９０１番地",
+    "lat": 34.985893,
+    "lng": 135.760221,
+    "geo": "google:つくもうどん 塩小路本店",
     "price_level": 1,
     "price_note": "1,000엔 이하",
     "hours": "매일 07:00-22:00 (L.O. 21:30)",
@@ -63403,8 +63526,12 @@
     "smoking": "금연",
     "tabelog_url": "https://tabelog.com/kyoto/A2601/A260101/26031063/",
     "tabelog_score": 3.6,
-    "google_rating": null,
-    "google_reviews": null,
+    "google_rating": 4.1,
+    "google_reviews": 1689,
+    "google_maps_uri": "https://maps.google.com/?cid=14487329995985695804",
+    "google_reservable": false,
+    "google_status": "OPERATIONAL",
+    "google_checked_at": "2026-11-29",
     "awards": [],
     "tags": [
       "아침식사",
@@ -63451,9 +63578,9 @@
     "address_building": null,
     "station": "교토역 하치조구치 도보 4분",
     "phone": "+81-75-681-5010",
-    "lat": 34.982944,
-    "lng": 135.760818,
-    "geo": "gsi:京都府京都市南区東九条西山王町１２番地",
+    "lat": 34.982773,
+    "lng": 135.760558,
+    "geo": "google:炭棲堂",
     "price_level": 2,
     "price_note": "리뷰 기준 저녁 4,000~4,999엔 / 낮 2,000~2,999엔",
     "hours": "월·목·금·토·일 08:00-12:00 / 17:00-23:00, 화·수 17:00-23:00",
@@ -63529,8 +63656,12 @@
     "smoking": "금연",
     "tabelog_url": "https://tabelog.com/kyoto/A2601/A260101/26042786/",
     "tabelog_score": 3.64,
-    "google_rating": null,
-    "google_reviews": null,
+    "google_rating": 4.7,
+    "google_reviews": 196,
+    "google_maps_uri": "https://maps.google.com/?cid=13839592833107371619",
+    "google_reservable": true,
+    "google_status": "OPERATIONAL",
+    "google_checked_at": "2026-11-29",
     "awards": [],
     "tags": [
       "현지인맛집",
@@ -63577,9 +63708,9 @@
     "address_building": "ジェイアール京都伊勢丹 11F",
     "station": "JR 교토역 직결 (호텔에서 도보 약 4분)",
     "phone": "+81-75-365-7788",
-    "lat": 34.986453,
-    "lng": 135.7583,
-    "geo": "gsi:京都府京都市下京区東塩小路町９０１番地",
+    "lat": 34.986195,
+    "lng": 135.757924,
+    "geo": "google:モリタ屋 伊勢丹 JR京都店 11F",
     "price_level": 4,
     "price_note": "타베로그 표기 5,000~5,999엔, 리뷰 기준 저녁 10,000~14,999엔 / 낮 2,000~2,999엔",
     "hours": "매일 11:00-22:00 (L.O. 21:00)",
@@ -63663,8 +63794,12 @@
     "smoking": "금연",
     "tabelog_url": "https://tabelog.com/kyoto/A2601/A260101/26000411/",
     "tabelog_score": 3.58,
-    "google_rating": null,
-    "google_reviews": null,
+    "google_rating": 3.5,
+    "google_reviews": 576,
+    "google_maps_uri": "https://maps.google.com/?cid=9480725183503435132",
+    "google_reservable": true,
+    "google_status": "OPERATIONAL",
+    "google_checked_at": "2026-11-29",
     "awards": [
       "타베로그 백명점 냄비 2026",
       "타베로그 백명점 냄비 2024"
@@ -63705,6 +63840,11 @@
         "type": "수상·백명점",
         "detail": "타베로그 라멘 WEST 백명점 2019·2020·2021·2022·2023·2024·2025",
         "url": "https://tabelog.com/en/kyoto/A2601/A260101/26004660/"
+      },
+      {
+        "type": "구글",
+        "detail": "구글 지도 4.4 / 리뷰 3,382개 (2026-11-29 기준)",
+        "url": "https://maps.google.com/?cid=3178078462438394485"
       }
     ],
     "tips": "예약 불가, 카운터 10석이라 줄을 각오해야 한다. 카드·전자머니·QR 모두 안 돼 현금만. 저녁 영업은 18시부터.",
@@ -63712,9 +63852,9 @@
     "address_building": "フジ萬ビル 1F",
     "station": "지하철 고조역 도보 7분 / 호텔에서 도보 약 7분",
     "phone": "+81-75-351-3805",
-    "lat": 34.992844,
-    "lng": 135.755585,
-    "geo": "gsi:京都府京都市下京区西松屋町５６３番地",
+    "lat": 34.992937,
+    "lng": 135.755246,
+    "geo": "google:吟醸らーめん久保田 本店",
     "price_level": 1,
     "price_note": "1,000~1,999엔",
     "hours": "11:00-15:00 (L.O. 14:30) / 18:00-22:00 (월 22:30, L.O. 21:30)",
@@ -63828,8 +63968,12 @@
     "smoking": "금연",
     "tabelog_url": "https://tabelog.com/kyoto/A2601/A260101/26004660/",
     "tabelog_score": 3.73,
-    "google_rating": null,
-    "google_reviews": null,
+    "google_rating": 4.4,
+    "google_reviews": 3382,
+    "google_maps_uri": "https://maps.google.com/?cid=3178078462438394485",
+    "google_reservable": false,
+    "google_status": "OPERATIONAL",
+    "google_checked_at": "2026-11-29",
     "awards": [
       "타베로그 백명점 라멘 WEST 2025",
       "타베로그 백명점 라멘 WEST 2024"
@@ -63845,7 +63989,8 @@
     "icon": false,
     "evidence": [
       "타베로그 3.73",
-      "백명점"
+      "백명점",
+      "구글 4.4"
     ],
     "sources": [
       "https://tabelog.com/en/kyoto/A2601/A260101/26004660/"
@@ -63868,6 +64013,11 @@
         "type": "타베로그",
         "detail": "타베로그 3.77 (리뷰 901건), 교토역 지역 평점 상위",
         "url": "https://tabelog.com/en/kyoto/A2601/A260101/26000863/"
+      },
+      {
+        "type": "구글",
+        "detail": "구글 지도 4.3 / 리뷰 439개 (2026-11-29 기준)",
+        "url": "https://maps.google.com/?cid=12389851723279342774"
       }
     ],
     "tips": "예약 권장(한정 메뉴는 예약 불가). 카드 가능, 전자머니·QR 불가. 저녁 L.O.가 20:00으로 이르다.",
@@ -63875,9 +64025,9 @@
     "address_building": "ジェイアール京都伊勢丹 11F",
     "station": "JR 교토역 직결 (호텔에서 도보 약 4분)",
     "phone": "+81-75-365-1000",
-    "lat": 34.986513,
-    "lng": 135.75836,
-    "geo": "gsi:京都府京都市下京区東塩小路町９０１番地",
+    "lat": 34.985704,
+    "lng": 135.756966,
+    "geo": "google:京都 和久傳",
     "price_level": 4,
     "price_note": "점심 코스 4,400~20,000엔, 저녁 코스 7,000~20,000엔 (리뷰 평균 10,000~14,999엔)",
     "hours": "점심 11:00-15:00 (L.O. 14:00) / 저녁 17:00-22:00 (L.O. 20:00)",
@@ -63991,8 +64141,12 @@
     "smoking": "금연",
     "tabelog_url": "https://tabelog.com/kyoto/A2601/A260101/26000863/",
     "tabelog_score": 3.77,
-    "google_rating": null,
-    "google_reviews": null,
+    "google_rating": 4.3,
+    "google_reviews": 439,
+    "google_maps_uri": "https://maps.google.com/?cid=12389851723279342774",
+    "google_reservable": true,
+    "google_status": "OPERATIONAL",
+    "google_checked_at": "2026-11-29",
     "awards": [],
     "tags": [
       "고급"
@@ -64001,7 +64155,8 @@
     "editor_level": 2,
     "icon": false,
     "evidence": [
-      "타베로그 3.77"
+      "타베로그 3.77",
+      "구글 4.3"
     ],
     "sources": [
       "https://tabelog.com/en/kyoto/A2601/A260101/26000863/"
@@ -64041,9 +64196,9 @@
     "address_building": null,
     "station": "JR 교토역 도보 약 9분 (니시혼간지 동쪽)",
     "phone": "+81-75-371-1447",
-    "lat": 34.989777,
-    "lng": 135.753296,
-    "geo": "gsi:京都府京都市下京区菱屋町１５３番地",
+    "lat": 34.989494,
+    "lng": 135.753313,
+    "geo": "google:亀屋陸奥",
     "price_level": 1,
     "price_note": "1,000엔 이하 (선물 상자는 별도)",
     "hours": "08:30-17:00",
@@ -64094,8 +64249,12 @@
     "smoking": "금연",
     "tabelog_url": "https://tabelog.com/kyoto/A2601/A260101/26002071/",
     "tabelog_score": 3.65,
-    "google_rating": null,
-    "google_reviews": null,
+    "google_rating": 4.3,
+    "google_reviews": 162,
+    "google_maps_uri": "https://maps.google.com/?cid=9421000421467604764",
+    "google_reservable": null,
+    "google_status": "OPERATIONAL",
+    "google_checked_at": "2026-11-29",
     "awards": [
       "타베로그 백명점 화과자 WEST 2026",
       "타베로그 백명점 화과자 WEST 2023"
@@ -64233,8 +64392,11 @@
     "smoking": "금연",
     "tabelog_url": "https://tabelog.com/kyoto/A2601/A260101/26006790/",
     "tabelog_score": 3.77,
-    "google_rating": null,
-    "google_reviews": null,
+    "google_rating": 4.4,
+    "google_reviews": 209,
+    "google_reservable": null,
+    "google_status": "OPERATIONAL",
+    "google_checked_at": "2026-11-29",
     "awards": [
       "타베로그 백명점 화과자 WEST 2026",
       "타베로그 백명점 스위츠 WEST 2022"
@@ -64343,8 +64505,11 @@
     "smoking": "금연",
     "tabelog_url": "https://tabelog.com/kyoto/A2601/A260101/26022799/",
     "tabelog_score": 3.56,
-    "google_rating": null,
-    "google_reviews": null,
+    "google_rating": 4.1,
+    "google_reviews": 938,
+    "google_reservable": null,
+    "google_status": "OPERATIONAL",
+    "google_checked_at": "2026-11-29",
     "awards": [],
     "tags": [
       "테이크아웃",
@@ -64384,9 +64549,9 @@
     "address_building": "京都駅ビル 10F 京都拉麺小路内",
     "station": "JR 교토역 직결 (호텔에서 도보 약 5분)",
     "phone": "+81-75-344-3802",
-    "lat": 34.986573,
-    "lng": 135.75842,
-    "geo": "gsi:京都府京都市下京区東塩小路町９０１番地",
+    "lat": 34.985674,
+    "lng": 135.757751,
+    "geo": "google:ラーメン東大 京都店",
     "price_level": 1,
     "price_note": "1,000~1,999엔",
     "hours": "매일 11:00-22:00 (L.O. 21:30)",
@@ -64465,8 +64630,12 @@
     "smoking": "금연",
     "tabelog_url": "https://tabelog.com/kyoto/A2601/A260101/26014547/",
     "tabelog_score": 3.58,
-    "google_rating": null,
-    "google_reviews": null,
+    "google_rating": 3.8,
+    "google_reviews": 832,
+    "google_maps_uri": "https://maps.google.com/?cid=9382419129639652167",
+    "google_reservable": false,
+    "google_status": "OPERATIONAL",
+    "google_checked_at": "2026-11-29",
     "awards": [],
     "tags": [
       "혼밥가능",
@@ -64497,6 +64666,11 @@
         "type": "타베로그",
         "detail": "타베로그 3.47 (리뷰 276건)",
         "url": "https://tabelog.com/en/kyoto/A2601/A260101/26022699/"
+      },
+      {
+        "type": "구글",
+        "detail": "구글 지도 4.2 / 리뷰 1,613개 (2026-11-29 기준)",
+        "url": "https://maps.google.com/?cid=8201296986190483087"
       }
     ],
     "tips": "예약 가능. 카드·PayPay 가능, 전자머니 불가. 실내 금연이며 흡연 공간이 따로 있다.",
@@ -64504,9 +64678,9 @@
     "address_building": null,
     "station": "JR 교토역 도보 5분 / 호텔에서 도보 약 2분",
     "phone": "+81-75-343-4129",
-    "lat": 34.988365,
-    "lng": 135.76091,
-    "geo": "gsi:京都府京都市下京区塩小路町５１０番地",
+    "lat": 34.988736,
+    "lng": 135.760904,
+    "geo": "google:京の焼肉処 弘 京都駅前店",
     "price_level": 2,
     "price_note": "타베로그 4,000~4,999엔, 리뷰 기준 5,000~5,999엔",
     "hours": "매일 17:00-23:00 (요리 L.O. 22:00)",
@@ -64585,8 +64759,12 @@
     "smoking": "분연",
     "tabelog_url": "https://tabelog.com/kyoto/A2601/A260101/26022699/",
     "tabelog_score": 3.47,
-    "google_rating": null,
-    "google_reviews": null,
+    "google_rating": 4.2,
+    "google_reviews": 1613,
+    "google_maps_uri": "https://maps.google.com/?cid=8201296986190483087",
+    "google_reservable": true,
+    "google_status": "OPERATIONAL",
+    "google_checked_at": "2026-11-29",
     "awards": [],
     "tags": [
       "관광객인기"
@@ -64594,7 +64772,9 @@
     "legend_level": 1,
     "editor_level": 1,
     "icon": false,
-    "evidence": [],
+    "evidence": [
+      "구글 4.2"
+    ],
     "sources": [
       "https://tabelog.com/en/kyoto/A2601/A260101/26022699/"
     ],
@@ -70775,7 +70955,9 @@
     "google_rating": null,
     "google_reviews": null,
     "google_maps_uri": "https://maps.google.com/?cid=160485502234496222",
-    "google_checked_at": "2026-11-22",
+    "google_reservable": null,
+    "google_status": null,
+    "google_checked_at": "2026-11-29",
     "awards": [
       "타베로그 백명점 오코노미야키 2018·2019·2022·2023·2024"
     ],

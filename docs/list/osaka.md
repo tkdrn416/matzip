@@ -126,8 +126,8 @@
 - ★★ **3.70** [야키토리 에나미](#osaka-215) · 🍗 야키토리·닭요리 · 텐마·텐진바시스지 · ✅ 가능 · 구글 4.2 (158)
 - ★★ **3.70** [토리쇼 젠](#osaka-228) · 🍗 야키토리·닭요리 · 후쿠시마 · ✅ 가능 · 구글 4.7 (128)
 - ★★ **3.70** [빈비야](#osaka-240) · 🍶 이자카야·다치노미 · 기타신치 · 🚫 ☎️ 전화예약만 · 구글 4.3 (157)
-- ★★ **3.70** [소울 (아지노메이몬 야키니쿠 소울 본점)](#osaka-279) · 🥩 야키니쿠·호르몬 · 모토마치·난바 · 🚫 ☎️ 전화예약만
-- ★★ **3.70** [키다타케 우동](#osaka-281) · 🍲 우동·소바 · 난바 · 🚫 🚶 현장방문
+- ★★ **3.70** [소울 (아지노메이몬 야키니쿠 소울 본점)](#osaka-279) · 🥩 야키니쿠·호르몬 · 모토마치·난바 · 🚫 ☎️ 전화예약만 · 구글 4.2 (516)
+- ★★ **3.70** [키다타케 우동](#osaka-281) · 🍲 우동·소바 · 난바 · 🚫 🚶 현장방문 · 구글 4 (1,136)
 - ★★ **3.69** [멘노요지](#osaka-023) · 🍜 라멘 · 닛폰바시·구로몬 · 🚫 🚶 현장방문 · 구글 4.4 (1,293)
 - ★★ **3.69** [소라 쓰루하시 총본점](#osaka-057) · 🥩 야키니쿠·호르몬 · 쓰루하시 · 🚫 🚶 현장방문 · 구글 4.1 (2,818)
 - ★★ **3.69** [멘야 사이사이 쇼와초 본점](#osaka-059) · 🍜 라멘 · 아베노 · 🚫 🚶 현장방문 · 구글 4.2 (731)
@@ -145,7 +145,7 @@
 - ★★ **3.68** [마카우다](#osaka-186) · 📍 기타 · 오사카성·다니마치 · ✅ 가능 · 구글 4.1 (289)
 - ★★ **3.68** [슈코 오사카 만푸쿠도](#osaka-206) · 🍱 일식·카이세키 · 이마자토 · ✅ 가능 · 구글 4.7 (88)
 - ★★ **3.68** [쇼쿠도 구로우사기](#osaka-271) · 🍶 이자카야·다치노미 · 텐마·텐진바시스지 · ✅ 가능 · 구글 4.4 (167)
-- ★★ **3.68** [텐마사](#osaka-280) · 🍲 우동·소바 · 난바 · 🚫 🚶 현장방문
+- ★★ **3.68** [텐마사](#osaka-280) · 🍲 우동·소바 · 난바 · 🚫 🚶 현장방문 · 구글 4.2 (1,670)
 - ★★ **3.67** [니쿠쇼 나카타 본점](#osaka-030) · 🥩 야키니쿠·호르몬 · 도톤보리·난바 · ✅ 가능 · 구글 4.9 (1,628)
 - ★★ **3.67** [키타무라](#osaka-049) · 🐂 와규·스테이크 · 신사이바시·아메무라 · 🚫 ☎️ 전화예약만 · 구글 4.4 (306)
 - ★★ **3.67** [오모니 본점](#osaka-058) · 🥞 오코노미야키 · 쓰루하시 · 🚫 🚶 현장방문 · 구글 4.3 (742)
@@ -156,8 +156,8 @@
 - ★★ **3.67** [비훈 아즈마 오사카점](#osaka-148) · 🥟 중화·교자 · 기타하마·요도야바시·혼마치 · ✅ 가능 · 구글 4.2 (186)
 - ★★ **3.67** [소바키리 가쿠우](#osaka-188) · 🍲 우동·소바 · 오사카성·다니마치 · 🚫 ☎️ 전화예약만 · 구글 4.5 (104)
 - ★★ **3.67** [오기마치 우동야 아스로](#osaka-216) · 🍲 우동·소바 · 텐마·텐진바시스지 · 🚫 🚶 현장방문 · 구글 4.3 (629)
-- ★★ **3.67** [잇포테이 본점](#osaka-276) · 🥟 중화·교자 · 난바 · 🚫 🚶 현장방문
-- ★★ **3.67** [타헤이](#osaka-278) · 🥩 야키니쿠·호르몬 · 난바 · 🚫 ☎️ 전화예약만
+- ★★ **3.67** [잇포테이 본점](#osaka-276) · 🥟 중화·교자 · 난바 · 🚫 🚶 현장방문 · 구글 4.3 (2,278)
+- ★★ **3.67** [타헤이](#osaka-278) · 🥩 야키니쿠·호르몬 · 난바 · 🚫 ☎️ 전화예약만 · 구글 4 (692)
 - ★★ **3.66** [오반](#osaka-006) · 🥩 야키니쿠·호르몬 · 기타신치 · 🚫 ☎️ 전화예약만 · 구글 4.2 (98)
 - ★★ **3.66** [우사미테이 마츠바야](#osaka-047) · 🍲 우동·소바 · 신사이바시·아메무라 · 🚫 🚶 현장방문 · 구글 4.2 (866)
 - ★★ **3.66** [타쿠야](#osaka-065) · 🍤 튀김·돈카츠·규카츠 · 우메다·오사카역 · ✅ 가능 · 구글 4.3 (114)
@@ -170,8 +170,8 @@
 - ★★ **3.65** [가스트로테카 비멘디](#osaka-200) · 📍 기타 · 우츠보·니시구 · ✅ 가능 · 구글 3.9 (276)
 - ★★ **3.65** [일 루오고 디 타케우치](#osaka-225) · 📍 기타 · 후쿠시마 · ✅ 가능 · 구글 4.4 (356)
 - ★★ **3.65** [슈시 몬](#osaka-243) · 🍶 이자카야·다치노미 · 기타하마·요도야바시·혼마치 · ✅ 가능 · 구글 4.4 (113)
-- ★★ **3.65** [다시토 코무기노 카노세이](#osaka-283) · 🍜 라멘 · 닛폰바시·구로몬 · 🚫 🚶 현장방문
-- ★★ **3.65** [오코노미 타마짱 비바](#osaka-291) · 🥞 오코노미야키 · 기타호리에 · 🚫 ☎️ 전화예약만
+- ★★ **3.65** [다시토 코무기노 카노세이](#osaka-283) · 🍜 라멘 · 닛폰바시·구로몬 · 🚫 🚶 현장방문 · 구글 4.4 (773)
+- ★★ **3.65** [오코노미 타마짱 비바](#osaka-291) · 🥞 오코노미야키 · 기타호리에 · 🚫 ☎️ 전화예약만 · 구글 4 (180)
 - ★★ **3.64** [순킷사 아메리칸](#osaka-032) · ☕ 카페·킷사텐 · 도톤보리·난바 · 🚫 🚶 현장방문 · 구글 3.8 (1,717)
 - ★★ **3.64** [큐야무테이 가라호리점](#osaka-066) · 🍛 카레 · 우에혼마치·다니마치9 · 🚫 ☎️ 전화예약만 · 구글 4.2 (1,048)
 - ★★ **3.64** [이자카야 토키타메](#osaka-232) · 🍶 이자카야·다치노미 · 후쿠시마 · 🚫 ☎️ 전화예약만 · 구글 4.6 (106)
@@ -185,8 +185,8 @@
 - ★★ **3.63** [아오조라 블루 본점](#osaka-155) · 🍲 우동·소바 · 기타하마·요도야바시·혼마치 · ✅ 가능 · 구글 4 (526)
 - ★★ **3.63** [우동도코로 시게미](#osaka-162) · 🍲 우동·소바 · 기타하마·요도야바시·혼마치 · 🚫 🚶 현장방문 · 구글 4.5 (557)
 - ★★ **3.63** [하바나](#osaka-250) · 🍶 이자카야·다치노미 · 도톤보리·난바 · 🚫 ☎️ 전화예약만 · 구글 4.5 (247)
-- ★★ **3.63** [야키토리 오렌](#osaka-282) · 🍗 야키토리·닭요리 · 도톤보리·난바 · 🚫 ☎️ 전화예약만
-- ★★ **3.63** [구포](#osaka-289) · 🍡 화과자·디저트 · 미나미호리에·기타호리에 · 🚫 🚶 현장방문
+- ★★ **3.63** [야키토리 오렌](#osaka-282) · 🍗 야키토리·닭요리 · 도톤보리·난바 · 🚫 ☎️ 전화예약만 · 구글 4.4 (49)
+- ★★ **3.63** [구포](#osaka-289) · 🍡 화과자·디저트 · 미나미호리에·기타호리에 · 🚫 🚶 현장방문 · 구글 4.2 (320)
 - ★★ **3.62** [잇포 본점](#osaka-070) · 🍤 튀김·돈카츠·규카츠 · 우츠보·니시구 · 🚫 ☎️ 전화예약만 · 구글 4.3 (108)
 - ★★ **3.62** [나카미세](#osaka-111) · 🍣 스시·해산물 · 우메다·오사카역 · 🚫 ☎️ 전화예약만 · 구글 4.6 (233)
 - ★★ **3.62** [돈카츠 카츠하나](#osaka-159) · 🍤 튀김·돈카츠·규카츠 · 기타하마·요도야바시·혼마치 · ✅ 가능 · 구글 4.7 (638)
@@ -196,8 +196,8 @@
 - ★★ **3.62** [지소야 준페이](#osaka-241) · 🍶 이자카야·다치노미 · 기타신치 · 🚫 ☎️ 전화예약만 · 구글 4.4 (106)
 - ★★ **3.62** [다테다치](#osaka-252) · 🍶 이자카야·다치노미 · 센니치마에·우라난바 · 🚫 🚶 현장방문 · 구글 4.2 (547)
 - ★★ **3.62** [카페 토키오나](#osaka-268) · ☕ 카페·킷사텐 · 텐마·텐진바시스지 · 🚫 🚶 현장방문 · 구글 4.2 (765)
-- ★★ **3.62** [가도야 오사카 본점 (오도야 직계)](#osaka-284) · 🍜 라멘 · 미나토마치·JR난바 · 🚫 🚶 현장방문
-- ★★ **3.62** [매직 스파이스 나니와점](#osaka-285) · 🍛 카레 · 사쿠라가와·이나리 · 🚫 ☎️ 전화예약만
+- ★★ **3.62** [가도야 오사카 본점 (오도야 직계)](#osaka-284) · 🍜 라멘 · 미나토마치·JR난바 · 🚫 🚶 현장방문 · 구글 3.9 (1,781)
+- ★★ **3.62** [매직 스파이스 나니와점](#osaka-285) · 🍛 카레 · 사쿠라가와·이나리 · 🚫 ☎️ 전화예약만 · 구글 4.2 (900)
 - ★★ **3.61** [시루히사 소네자키 본점](#osaka-107) · 🍢 쿠시카츠 · 우메다·오사카역 · ✅ 가능 · 구글 4.5 (99)
 - ★★ **3.61** [호테이](#osaka-114) · 🍣 스시·해산물 · 도톤보리·난바 · ✅ 가능 · 구글 4.6 (151)
 - ★★ **3.61** [긴샤리 엔](#osaka-116) · 📍 기타 · 사카이 · 🚫 🚶 현장방문 · 구글 4.4 (467)
@@ -227,7 +227,7 @@
 - ★★ **3.58** [다치노미 텟켄](#osaka-248) · 🍶 이자카야·다치노미 · 도톤보리·난바 · 🚫 🚶 현장방문 · 구글 4.4 (117)
 - ★★ **3.58** [스탠드 아이다](#osaka-254) · 🍶 이자카야·다치노미 · 센니치마에·우라난바 · 🚫 🚶 현장방문 · 구글 4.5 (158)
 - ★★ **3.58** [스탠드 타이거릴리](#osaka-263) · 🍶 이자카야·다치노미 · 우메다·오사카역 · 🚫 🚶 현장방문 · 구글 4.3 (227)
-- ★★ **3.58** [아지노야 본점](#osaka-275) · 🥞 오코노미야키 · 도톤보리·난바 · ✅ 가능
+- ★★ **3.58** [아지노야 본점](#osaka-275) · 🥞 오코노미야키 · 도톤보리·난바 · ✅ 가능 · 구글 4.2 (4,047)
 - ★★ **3.57** [하루코마 본점](#osaka-074) · 🍣 스시·해산물 · 텐마·텐진바시스지 · 🚫 🚶 현장방문 · 구글 4.2 (3,904)
 - ★★ **3.57** [아카렌가 스테이크 하우스](#osaka-098) · 🐂 와규·스테이크 · 베이에어리어·USJ · ✅ 가능 · 구글 4.5 (564)
 - ★★ **3.57** [도노스티아](#osaka-145) · 📍 기타 · 기타하마·요도야바시·혼마치 · 🚫 🚶 현장방문 · 구글 4.3 (161)
@@ -252,12 +252,12 @@
 - ★★ **3.33** [오소레이유 쿠샹](#osaka-178) · 🍷 프렌치·이노베이티브 · 신세카이·덴노지 · 🚫 ☎️ 전화예약만 · 구글 4.4 (78)
 - ★ **3.59** [슈하리 구로몬점](#osaka-093) · 🍲 우동·소바 · 닛폰바시·구로몬 · 🚫 ☎️ 전화예약만 · 구글 4.4 (644)
 - ★ **3.59** [마즈라 킷사텐](#osaka-238) · ☕ 카페·킷사텐 · 우메다·오사카역 · 🚫 ☎️ 전화예약만 · 구글 4.1 (1,456)
-- ★ **3.59** [아바라야](#osaka-286) · 🍣 스시·해산물 · 센니치마에·우라난바 · 🚫 ☎️ 전화예약만
+- ★ **3.59** [아바라야](#osaka-286) · 🍣 스시·해산물 · 센니치마에·우라난바 · 🚫 ☎️ 전화예약만 · 구글 4.5 (196)
 - ★ **3.58** [메오토젠자이](#osaka-031) · 🍡 화과자·디저트 · 도톤보리·난바 · 🚫 🚶 현장방문 · 구글 4.3 (1,134)
 - ★ **3.58** [치소 우오사](#osaka-115) · 🍱 일식·카이세키 · 도톤보리·난바 · ✅ 가능 · 구글 5 (689)
 - ★ **3.58** [가니후쿠](#osaka-118) · 🍣 스시·해산물 · 주소 · ✅ 가능 · 구글 4.1 (506)
 - ★ **3.58** [라멘 쵸로](#osaka-242) · 🍜 라멘 · 기타하마·요도야바시·혼마치 · 🚫 ☎️ 전화예약만 · 구글 4.8 (3,145)
-- ★ **3.57** [웨스트우드 베이커스](#osaka-288) · 🥐 베이커리 · 미나미호리에 · 🚫 🚶 현장방문
+- ★ **3.57** [웨스트우드 베이커스](#osaka-288) · 🥐 베이커리 · 미나미호리에 · 🚫 🚶 현장방문 · 구글 4.3 (944)
 - ★ **3.56** [돈소쿠 비짱](#osaka-084) · 🍶 이자카야·다치노미 · 신사이바시·아메무라 · 🚫 ☎️ 전화예약만 · 구글 4.5 (60)
 - ★ **3.56** [킷사 스이게이](#osaka-267) · ☕ 카페·킷사텐 · 우츠보·니시구 · 🚫 🚶 현장방문 · 구글 4.7 (312)
 - ★ **3.53** [타코우메 본점](#osaka-024) · 🍶 이자카야·다치노미 · 닛폰바시·구로몬 · 🚫 ☎️ 전화예약만 · 구글 3.7 (610)
@@ -277,19 +277,19 @@
 - ★ **3.49** [로마스파 정열의 나폴리탄](#osaka-237) · 📍 기타 · 기타하마·요도야바시·혼마치 · 🚫 🚶 현장방문 · 구글 4.3 (255)
 - ★ **3.49** [킷사 빅토리야](#osaka-249) · ☕ 카페·킷사텐 · 도톤보리·난바 · 🚫 ☎️ 전화예약만 · 구글 3.6 (419)
 - ★ **3.49** [사케노 오쿠다](#osaka-270) · 🍶 이자카야·다치노미 · 텐마·텐진바시스지 · 🚫 ☎️ 전화예약만 · 구글 4.2 (876)
-- ★ **3.49** [요네야 미나미점](#osaka-290) · 🍢 쿠시카츠 · 도톤보리·난바 · 🚫 🚶 현장방문
+- ★ **3.49** [요네야 미나미점](#osaka-290) · 🍢 쿠시카츠 · 도톤보리·난바 · 🚫 🚶 현장방문 · 구글 3.7 (441)
 - ★ **3.48** [551 호라이 본점](#osaka-025) · 🥟 중화·교자 · 도톤보리·난바 · 🚫 ☎️ 전화예약만 · 구글 4.2 (4,639)
 - ★ **3.48** [쿠시카츠 다루마 신세카이 총본점](#osaka-052) · 🍢 쿠시카츠 · 신세카이·덴노지 · 🚫 🚶 현장방문 · 구글 4.1 (2,196)
 - ★ **3.48** [신사이바시 미쓰야 본점](#osaka-256) · ☕ 카페·킷사텐 · 신사이바시·아메무라 · 🚫 🚶 현장방문 · 구글 3.8 (783)
 - ★ **3.48** [야키메시토멘 텐마바시](#osaka-261) · 🍜 라멘 · 오사카성·다니마치 · 🚫 🚶 현장방문 · 구글 4.8 (3,132)
 - ★ **3.48** [제니야 카페](#osaka-266) · ☕ 카페·킷사텐 · 우에혼마치·다니마치9 · 🚫 ☎️ 전화예약만 · 구글 4.1 (199)
-- ★ **3.48** [오사카 아메리카무라 고가류 본점](#osaka-287) · 🐙 타코야키 · 신사이바시·아메무라 · 🚫 🚶 현장방문
+- ★ **3.48** [오사카 아메리카무라 고가류 본점](#osaka-287) · 🐙 타코야키 · 신사이바시·아메무라 · 🚫 🚶 현장방문 · 구글 4.1 (2,133)
 - ★ **3.47** [혼마치 니쿠쿠라부 탄베](#osaka-244) · 🥩 야키니쿠·호르몬 · 기타하마·요도야바시·혼마치 · ✅ 가능 · 구글 4.8 (1,589)
 - ★ **3.46** [홋쿄쿠세이 신사이바시 본점](#osaka-045) · 🍳 경양식·오므라이스 · 신사이바시·아메무라 · 🚫 🚶 현장방문 · 구글 4.2 (5,880)
 - ★ **3.45** [히마와리](#osaka-085) · 🥞 오코노미야키 · 신사이바시·아메무라 · 🚫 ☎️ 전화예약만 · 구글 4 (193)
 - ★ **3.45** [쿠쿠 아망드](#osaka-245) · 🍡 화과자·디저트 · 나카자키초 · 🚫 🚶 현장방문 · 구글 4.7 (1,192)
 - ★ **3.45** [히비하레바레 루쿠아 오사카점](#osaka-265) · 🍣 스시·해산물 · 우메다·오사카역 · 🚫 🚶 현장방문 · 구글 4.7 (2,762)
-- ★ **3.42** [마루후쿠 커피점 센니치마에 본점](#osaka-277) · ☕ 카페·킷사텐 · 센니치마에·우라난바 · 🚫 ☎️ 전화예약만
+- ★ **3.42** [마루후쿠 커피점 센니치마에 본점](#osaka-277) · ☕ 카페·킷사텐 · 센니치마에·우라난바 · 🚫 ☎️ 전화예약만 · 구글 4.1 (3,215)
 - ★ **3.41** [오사카 나폴리탄](#osaka-239) · 📍 기타 · 우메다·오사카역 · 🚫 🚶 현장방문
 - ★ **3.40** [킷사 미칸](#osaka-258) · ☕ 카페·킷사텐 · 아베노 · 🚫 ☎️ 전화예약만 · 구글 4.4 (44)
 - ★ **3.40** [모덴](#osaka-269) · ☕ 카페·킷사텐 · 텐마·텐진바시스지 · 🚫 🚶 현장방문 · 구글 3.9 (164)
@@ -1705,7 +1705,7 @@ Tabelog Award Silver 5년 연속(2022~2026), 타베로그 4.46. 비장탄으로 
 - 영업 매일 17:00-24:00 (L.O. 23:30) / 휴무 무휴 (임시휴업 있음)
 - 💡 예약 가능. 카드(VISA·Master·AMEX)·PayPay 가능. 실내 금연, 테라스는 흡연 가능. 호텔에서 약 1km라 걸어서 13분 정도.
 - 🚃 지하철 니시오하시역 도보 3분 / 호텔에서 도보 약 13분
-- [구글 지도](https://www.google.com/maps/search/?api=1&query=%E3%81%8A%E5%A5%BD%E3%81%BF%20%E3%81%9F%E3%81%BE%E3%81%A1%E3%82%83%E3%82%93%20viva%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E8%A5%BF%E5%8C%BA%E5%8C%97%E5%A0%80%E6%B1%9F2-3-10) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%81%8A%E5%A5%BD%E3%81%BF%20%E3%81%9F%E3%81%BE%E3%81%A1%E3%82%83%E3%82%93%20viva%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E8%A5%BF%E5%8C%BA%E5%8C%97%E5%A0%80%E6%B1%9F2-3-10) · [타베로그](https://tabelog.com/kr/osaka/A2701/A270201/27069514/) · [유튜브](https://www.youtube.com/results?search_query=%EC%98%A4%EC%BD%94%EB%85%B8%EB%AF%B8%20%ED%83%80%EB%A7%88%EC%A7%B1%20%EB%B9%84%EB%B0%94%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91)
+- [구글 지도](https://maps.google.com/?cid=5966870132683913848) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%81%8A%E5%A5%BD%E3%81%BF%20%E3%81%9F%E3%81%BE%E3%81%A1%E3%82%83%E3%82%93%20viva%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E8%A5%BF%E5%8C%BA%E5%8C%97%E5%A0%80%E6%B1%9F2-3-10) · [타베로그](https://tabelog.com/kr/osaka/A2701/A270201/27069514/) · [유튜브](https://www.youtube.com/results?search_query=%EC%98%A4%EC%BD%94%EB%85%B8%EB%AF%B8%20%ED%83%80%EB%A7%88%EC%A7%B1%20%EB%B9%84%EB%B0%94%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91)
 
 ### 나카자키초
 
@@ -1874,6 +1874,7 @@ Tabelog Award Silver 5년 연속(2022~2026), 타베로그 4.46. 비장탄으로 
 - 🍽️ **타베로그** [타베로그 3.67 (리뷰 2,577건)](https://tabelog.com/en/osaka/A2701/A270202/27001213/)
 - 🏆 **수상·백명점** [중화 WEST 백명점 2021, 2024, 2026](https://tabelog.com/en/osaka/A2701/A270202/27001213/)
 - 👥 **현지평판** [iTownPage: 浪速の名物しゅうまい, 난카이 난바역 남쪽 출구 도보 1분](https://itp.ne.jp/info/270960762300000899/about)
+- ⭐ **구글** [구글 지도 4.3 / 리뷰 2,278개 (2026-11-29 기준)](https://maps.google.com/?cid=15347484006709935033)
 
 - **온라인 예약: 🚫 불가** · 🚶 현장방문
 - 🚭 흡연: **금연**
@@ -1883,7 +1884,7 @@ Tabelog Award Silver 5년 연속(2022~2026), 타베로그 4.46. 비장탄으로 
 - 영업 월~토 11:30-20:00 / 휴무 일요일·공휴일 (연말연시 약 1주, 오봉 약 1주 휴무)
 - 💡 예약 불가. 카드·전자머니·QR이 모두 안 돼 사실상 현금만. 포장·지방 배송 가능. 48석.
 - 🚃 난카이 난바역 남쪽 출구 도보 1분 / 호텔에서 도보 약 9분
-- [구글 지도](https://www.google.com/maps/search/?api=1&query=%E4%B8%80%E8%8A%B3%E4%BA%AD%20%E6%9C%AC%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E9%9B%A3%E6%B3%A2%E4%B8%AD2-6-22) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E4%B8%80%E8%8A%B3%E4%BA%AD%20%E6%9C%AC%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E9%9B%A3%E6%B3%A2%E4%B8%AD2-6-22) · [타베로그](https://tabelog.com/kr/osaka/A2701/A270202/27001213/) · [유튜브](https://www.youtube.com/results?search_query=%EC%9E%87%ED%8F%AC%ED%85%8C%EC%9D%B4%20%EB%B3%B8%EC%A0%90%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91)
+- [구글 지도](https://maps.google.com/?cid=15347484006709935033) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E4%B8%80%E8%8A%B3%E4%BA%AD%20%E6%9C%AC%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E9%9B%A3%E6%B3%A2%E4%B8%AD2-6-22) · [타베로그](https://tabelog.com/kr/osaka/A2701/A270202/27001213/) · [유튜브](https://www.youtube.com/results?search_query=%EC%9E%87%ED%8F%AC%ED%85%8C%EC%9D%B4%20%EB%B3%B8%EC%A0%90%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91)
 
 <a id="osaka-281"></a>
 #### ★★ 키다타케 우동 (き田たけうどん) — 🍲 우동·소바 · 타베로그 3.70
@@ -1902,7 +1903,7 @@ Tabelog Award Silver 5년 연속(2022~2026), 타베로그 4.46. 비장탄으로 
 - 영업 화·수·금·토·일·공휴일 11:00-15:00 (재료 소진 시 마감) / 휴무 월요일, 목요일
 - 💡 11~15시, 면이 떨어지면 끝난다. 예약 불가, 20석. AMEX·PayPay 가능.
 - 🚃 지하철 난바역 도보 4분 / 호텔에서 도보 약 9분
-- [구글 지도](https://www.google.com/maps/search/?api=1&query=%E3%81%8D%E7%94%B0%E3%81%9F%E3%81%91%E3%81%86%E3%81%A9%E3%82%93%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E9%9B%A3%E6%B3%A2%E4%B8%AD2-4-17) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%81%8D%E7%94%B0%E3%81%9F%E3%81%91%E3%81%86%E3%81%A9%E3%82%93%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E9%9B%A3%E6%B3%A2%E4%B8%AD2-4-17) · [타베로그](https://tabelog.com/kr/osaka/A2701/A270202/27103359/) · [유튜브](https://www.youtube.com/results?search_query=%ED%82%A4%EB%8B%A4%ED%83%80%EC%BC%80%20%EC%9A%B0%EB%8F%99%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91)
+- [구글 지도](https://maps.google.com/?cid=7801987783903762835) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%81%8D%E7%94%B0%E3%81%9F%E3%81%91%E3%81%86%E3%81%A9%E3%82%93%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E9%9B%A3%E6%B3%A2%E4%B8%AD2-4-17) · [타베로그](https://tabelog.com/kr/osaka/A2701/A270202/27103359/) · [유튜브](https://www.youtube.com/results?search_query=%ED%82%A4%EB%8B%A4%ED%83%80%EC%BC%80%20%EC%9A%B0%EB%8F%99%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91)
 
 <a id="osaka-278"></a>
 #### ★★ 타헤이 (多平) — 🥩 야키니쿠·호르몬 · 타베로그 3.67
@@ -1921,7 +1922,7 @@ Tabelog Award Silver 5년 연속(2022~2026), 타베로그 4.46. 비장탄으로 
 - 영업 11:30-15:00 / 16:00-21:00 / 휴무 수요일
 - 💡 현금만. 평일에만 3인 이상 예약 가능(토·일·공휴일 예약 불가). 23석으로 작고 연기·냄새가 많다. 점심도 연다.
 - 🚃 지하철 난바역 5번 출구 도보 2분 / 호텔에서 도보 약 4분
-- [구글 지도](https://www.google.com/maps/search/?api=1&query=%E5%A4%9A%E5%B9%B3%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E9%9B%A3%E6%B3%A2%E4%B8%AD1-15-3) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E5%A4%9A%E5%B9%B3%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E9%9B%A3%E6%B3%A2%E4%B8%AD1-15-3) · [타베로그](https://tabelog.com/kr/osaka/A2701/A270202/27005087/) · [유튜브](https://www.youtube.com/results?search_query=%ED%83%80%ED%97%A4%EC%9D%B4%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91)
+- [구글 지도](https://maps.google.com/?cid=14163482718389581439) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E5%A4%9A%E5%B9%B3%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E9%9B%A3%E6%B3%A2%E4%B8%AD1-15-3) · [타베로그](https://tabelog.com/kr/osaka/A2701/A270202/27005087/) · [유튜브](https://www.youtube.com/results?search_query=%ED%83%80%ED%97%A4%EC%9D%B4%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91)
 
 <a id="osaka-280"></a>
 #### ★★ 텐마사 (天政) — 🍲 우동·소바 · 타베로그 3.68
@@ -1931,6 +1932,7 @@ Tabelog Award Silver 5년 연속(2022~2026), 타베로그 4.46. 비장탄으로 
 **선정 이유**
 - 🍽️ **타베로그** [타베로그 3.68 (리뷰 1,664건)](https://tabelog.com/en/osaka/A2701/A270202/27024361/)
 - 🏆 **수상·백명점** [우동 WEST 백명점 2024](https://tabelog.com/en/osaka/A2701/A270202/27024361/)
+- ⭐ **구글** [구글 지도 4.2 / 리뷰 1,670개 (2026-11-29 기준)](https://maps.google.com/?cid=13019687578154674157)
 
 - **온라인 예약: 🚫 불가** · 🚶 현장방문
 - 🚭 흡연: **금연**
@@ -1940,7 +1942,7 @@ Tabelog Award Silver 5년 연속(2022~2026), 타베로그 4.46. 비장탄으로 
 - 영업 08:45-19:00 / 휴무 화요일
 - 💡 현금만, 예약 불가. 1,000엔 이하로 빨리 먹고 나오는 곳.
 - 🚃 지하철 난바역 도보 3분 / 호텔에서 도보 약 6분
-- [구글 지도](https://www.google.com/maps/search/?api=1&query=%E5%A4%A9%E6%94%BF%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A23-3-3) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E5%A4%A9%E6%94%BF%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A23-3-3) · [타베로그](https://tabelog.com/kr/osaka/A2701/A270202/27024361/) · [유튜브](https://www.youtube.com/results?search_query=%ED%85%90%EB%A7%88%EC%82%AC%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91)
+- [구글 지도](https://maps.google.com/?cid=13019687578154674157) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E5%A4%A9%E6%94%BF%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A23-3-3) · [타베로그](https://tabelog.com/kr/osaka/A2701/A270202/27024361/) · [유튜브](https://www.youtube.com/results?search_query=%ED%85%90%EB%A7%88%EC%82%AC%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91)
 
 ### 니시나리
 
@@ -2113,6 +2115,7 @@ Tabelog Award Silver 5년 연속(2022~2026), 타베로그 4.46. 비장탄으로 
 
 **선정 이유**
 - 🍽️ **타베로그** [타베로그 3.65 (리뷰 759건)](https://tabelog.com/en/osaka/A2701/A270202/27125763/)
+- ⭐ **구글** [구글 지도 4.4 / 리뷰 773개 (2026-11-29 기준)](https://maps.google.com/?cid=5668145193318759487)
 
 - **온라인 예약: 🚫 불가** · 🚶 현장방문
 - 🚭 흡연: **금연**
@@ -2121,7 +2124,7 @@ Tabelog Award Silver 5년 연속(2022~2026), 타베로그 4.46. 비장탄으로 
 - 영업 월·수·목·금·토·공휴일 11:00-14:30 / 17:00-22:00, 일 11:00-14:30 / 17:00-21:00 / 휴무 화요일
 - 💡 예약 불가, 10석. 카드·전자머니·QR이 모두 안 돼 현금만.
 - 🚃 긴테츠 닛폰바시역 도보 3분 / 호텔에서 도보 약 10분
-- [구글 지도](https://www.google.com/maps/search/?api=1&query=%E3%81%A0%E3%81%97%E3%81%A8%E5%B0%8F%E9%BA%A6%E3%81%AE%E5%8F%AF%E8%83%BD%E6%80%A7%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E6%97%A5%E6%9C%AC%E6%A9%8B2-5-8) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%81%A0%E3%81%97%E3%81%A8%E5%B0%8F%E9%BA%A6%E3%81%AE%E5%8F%AF%E8%83%BD%E6%80%A7%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E6%97%A5%E6%9C%AC%E6%A9%8B2-5-8) · [타베로그](https://tabelog.com/kr/osaka/A2701/A270202/27125763/) · [유튜브](https://www.youtube.com/results?search_query=%EB%8B%A4%EC%8B%9C%ED%86%A0%20%EC%BD%94%EB%AC%B4%EA%B8%B0%EB%85%B8%20%EC%B9%B4%EB%85%B8%EC%84%B8%EC%9D%B4%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91)
+- [구글 지도](https://maps.google.com/?cid=5668145193318759487) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%81%A0%E3%81%97%E3%81%A8%E5%B0%8F%E9%BA%A6%E3%81%AE%E5%8F%AF%E8%83%BD%E6%80%A7%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E6%97%A5%E6%9C%AC%E6%A9%8B2-5-8) · [타베로그](https://tabelog.com/kr/osaka/A2701/A270202/27125763/) · [유튜브](https://www.youtube.com/results?search_query=%EB%8B%A4%EC%8B%9C%ED%86%A0%20%EC%BD%94%EB%AC%B4%EA%B8%B0%EB%85%B8%20%EC%B9%B4%EB%85%B8%EC%84%B8%EC%9D%B4%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91)
 
 <a id="osaka-167"></a>
 #### ★★ 돈카츠 미나토 (とんかつ みな斗) — 🍤 튀김·돈카츠·규카츠 · 타베로그 3.60
@@ -2555,6 +2558,7 @@ Tabelog Award Silver 5년 연속(2022~2026), 타베로그 4.46. 비장탄으로 
 - 🏆 **수상·백명점** [오코노미야키 백명점 2018·2019·2022·2023·2024·2025](https://tabelog.com/en/osaka/A2701/A270202/27001439/)
 - 🎖️ **미쉐린** [미쉐린 가이드 교토·오사카 2016·2017 빕 구르망 (공식 사이트 공지)](https://www.ajinoya-okonomiyaki.com/)
 - 🏯 **노포·원조** [1965년 창업](https://tabelog.com/matome/12842/)
+- ⭐ **구글** [구글 지도 4.2 / 리뷰 4,047개 (2026-11-29 기준)](https://maps.google.com/?cid=13558371125293422542)
 
 - **온라인 예약: ✅ 가능** · [TableCheck](https://www.tablecheck.com/ko/shops/ajinoya-okonomiyaki/reserve)
 - 🚭 흡연: **금연**
@@ -2564,7 +2568,7 @@ Tabelog Award Silver 5년 연속(2022~2026), 타베로그 4.46. 비장탄으로 
 - 영업 화~일·공휴일 11:00-22:00 / 휴무 월요일, 1/1
 - 💡 TableCheck로 예약할 수 있고, 예약하면 줄을 서지 않고 들어간다. 주말에는 줄이 길다. 연말 영업시간이 바뀌니 공식 공지를 확인할 것.
 - 🚃 지하철 난바역 14번 출구 도보 3분 / 호텔에서 도보 약 6분
-- [구글 지도](https://www.google.com/maps/search/?api=1&query=%E5%91%B3%E4%B9%83%E5%AE%B6%20%E6%9C%AC%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A21-7-16) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E5%91%B3%E4%B9%83%E5%AE%B6%20%E6%9C%AC%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A21-7-16) · [타베로그](https://tabelog.com/kr/osaka/A2701/A270202/27001439/) · [유튜브](https://www.youtube.com/results?search_query=%EC%95%84%EC%A7%80%EB%85%B8%EC%95%BC%20%EB%B3%B8%EC%A0%90%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91)
+- [구글 지도](https://maps.google.com/?cid=13558371125293422542) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E5%91%B3%E4%B9%83%E5%AE%B6%20%E6%9C%AC%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A21-7-16) · [타베로그](https://tabelog.com/kr/osaka/A2701/A270202/27001439/) · [유튜브](https://www.youtube.com/results?search_query=%EC%95%84%EC%A7%80%EB%85%B8%EC%95%BC%20%EB%B3%B8%EC%A0%90%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91)
 
 <a id="osaka-282"></a>
 #### ★★ 야키토리 오렌 (焼鳥 御廉) — 🍗 야키토리·닭요리 · 타베로그 3.63
@@ -2582,7 +2586,7 @@ Tabelog Award Silver 5년 연속(2022~2026), 타베로그 4.46. 비장탄으로 
 - 영업 매일 18:00-23:00 (L.O. 22:30) / 휴무 부정기 (공식 인스타그램 공지)
 - 💡 예약 가능, 14석이라 예약하는 게 좋다. 카드·전자머니·QR 가능. 자릿세 500엔.
 - 🚃 지하철 난바역 도보 3분 / 호텔에서 도보 약 6분
-- [구글 지도](https://www.google.com/maps/search/?api=1&query=%E7%84%BC%E9%B3%A5%20%E5%BE%A1%E5%BB%89%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A21-3-13) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E7%84%BC%E9%B3%A5%20%E5%BE%A1%E5%BB%89%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A21-3-13) · [타베로그](https://tabelog.com/kr/osaka/A2701/A270202/27142200/) · [유튜브](https://www.youtube.com/results?search_query=%EC%95%BC%ED%82%A4%ED%86%A0%EB%A6%AC%20%EC%98%A4%EB%A0%8C%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91)
+- [구글 지도](https://maps.google.com/?cid=16201276275812983418) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E7%84%BC%E9%B3%A5%20%E5%BE%A1%E5%BB%89%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A21-3-13) · [타베로그](https://tabelog.com/kr/osaka/A2701/A270202/27142200/) · [유튜브](https://www.youtube.com/results?search_query=%EC%95%BC%ED%82%A4%ED%86%A0%EB%A6%AC%20%EC%98%A4%EB%A0%8C%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91)
 
 <a id="osaka-034"></a>
 #### ★★ 주테이 (重亭) — 🍳 경양식·오므라이스 · 타베로그 3.68
@@ -2758,7 +2762,7 @@ Tabelog Award Silver 5년 연속(2022~2026), 타베로그 4.46. 비장탄으로 
 - 영업 매일 11:00-21:30 (L.O. 21:00) / 휴무 홀수 달 셋째 수요일
 - 💡 예약 불가, 카운터 32석. 카드·전자머니·QR 모두 안 돼 현금만. 지하상가라 비 오는 날에도 편하다.
 - 🚃 오사카난바역 도보 2분 / 호텔에서 도보 약 5분
-- [구글 지도](https://www.google.com/maps/search/?api=1&query=%E3%83%A8%E3%83%8D%E3%83%A4%20%E5%8D%97%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A22%20%E3%81%AA%E3%82%93%E3%81%B0%E3%82%A6%E3%82%A9%E3%83%BC%E3%82%AF%201-4) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%83%A8%E3%83%8D%E3%83%A4%20%E5%8D%97%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A22%20%E3%81%AA%E3%82%93%E3%81%B0%E3%82%A6%E3%82%A9%E3%83%BC%E3%82%AF%201-4) · [타베로그](https://tabelog.com/kr/osaka/A2701/A270202/27050511/) · [유튜브](https://www.youtube.com/results?search_query=%EC%9A%94%EB%84%A4%EC%95%BC%20%EB%AF%B8%EB%82%98%EB%AF%B8%EC%A0%90%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91)
+- [구글 지도](https://maps.google.com/?cid=4814360859733060155) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%83%A8%E3%83%8D%E3%83%A4%20%E5%8D%97%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A22%20%E3%81%AA%E3%82%93%E3%81%B0%E3%82%A6%E3%82%A9%E3%83%BC%E3%82%AF%201-4) · [타베로그](https://tabelog.com/kr/osaka/A2701/A270202/27050511/) · [유튜브](https://www.youtube.com/results?search_query=%EC%9A%94%EB%84%A4%EC%95%BC%20%EB%AF%B8%EB%82%98%EB%AF%B8%EC%A0%90%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91)
 
 <a id="osaka-029"></a>
 #### ★ 🏯 지유켄 난바 본점 (自由軒 難波本店) — 🍛 카레 · 타베로그 3.49
@@ -2866,6 +2870,7 @@ Tabelog Award Silver 5년 연속(2022~2026), 타베로그 4.46. 비장탄으로 
 - 🍽️ **타베로그** [타베로그 3.70 (리뷰 720건)](https://tabelog.com/en/osaka/A2701/A270202/27003344/)
 - 🏆 **수상·백명점** [야키니쿠 WEST 백명점 2020·2021·2024·2025·2026](https://tabelog.com/en/osaka/A2701/A270202/27003344/)
 - 👥 **현지평판** [간판 메뉴 하라미 3종 모둠(구루나비·핫페퍼 등)](https://savorjapan.com/0006129760/map)
+- ⭐ **구글** [구글 지도 4.2 / 리뷰 516개 (2026-11-29 기준)](https://maps.google.com/?cid=8370353797441410682)
 
 - **온라인 예약: 🚫 불가** · ☎️ 전화예약만
 - 🚭 흡연: **금연**
@@ -2875,7 +2880,7 @@ Tabelog Award Silver 5년 연속(2022~2026), 타베로그 4.46. 비장탄으로 
 - 영업 17:00-24:00 (L.O. 23:30) / 휴무 목요일 (공휴일은 영업)
 - 💡 전화로 예약하는 게 좋다. 카드(VISA·Master) 가능. 82석에 다다미석·개별실이 있다.
 - 🚃 난바역 도보 5분 / 호텔에서 도보 약 5분
-- [구글 지도](https://www.google.com/maps/search/?api=1&query=%E3%82%BD%E3%82%A6%E3%83%AB%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E5%85%83%E7%94%BA2-7-24) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%82%BD%E3%82%A6%E3%83%AB%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E5%85%83%E7%94%BA2-7-24) · [타베로그](https://tabelog.com/kr/osaka/A2701/A270202/27003344/) · [유튜브](https://www.youtube.com/results?search_query=%EC%86%8C%EC%9A%B8%20%28%EC%95%84%EC%A7%80%EB%85%B8%EB%A9%94%EC%9D%B4%EB%AA%AC%20%EC%95%BC%ED%82%A4%EB%8B%88%EC%BF%A0%20%EC%86%8C%EC%9A%B8%20%EB%B3%B8%EC%A0%90%29%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91)
+- [구글 지도](https://maps.google.com/?cid=8370353797441410682) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%82%BD%E3%82%A6%E3%83%AB%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E5%85%83%E7%94%BA2-7-24) · [타베로그](https://tabelog.com/kr/osaka/A2701/A270202/27003344/) · [유튜브](https://www.youtube.com/results?search_query=%EC%86%8C%EC%9A%B8%20%28%EC%95%84%EC%A7%80%EB%85%B8%EB%A9%94%EC%9D%B4%EB%AA%AC%20%EC%95%BC%ED%82%A4%EB%8B%88%EC%BF%A0%20%EC%86%8C%EC%9A%B8%20%EB%B3%B8%EC%A0%90%29%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91)
 
 ### 미나미호리에
 
@@ -2886,6 +2891,7 @@ Tabelog Award Silver 5년 연속(2022~2026), 타베로그 4.46. 비장탄으로 
 
 **선정 이유**
 - 🍽️ **타베로그** [타베로그 3.57 (리뷰 489건)](https://tabelog.com/en/osaka/A2701/A270201/27072989/)
+- ⭐ **구글** [구글 지도 4.3 / 리뷰 944개 (2026-11-29 기준)](https://maps.google.com/?cid=13512893280402813564)
 
 - **온라인 예약: 🚫 불가** · 🚶 현장방문
 - 🚭 흡연: **금연**
@@ -2895,7 +2901,7 @@ Tabelog Award Silver 5년 연속(2022~2026), 타베로그 4.46. 비장탄으로 
 - 영업 매일 09:00-16:00 / 휴무 연중무휴
 - 💡 예약 불가, 18석이라 주말 브런치 시간에는 기다릴 수 있다. 카드·전자머니·QR 가능. 도넛은 주말·공휴일에만 판다.
 - 🚃 JR 난바역 도보 6분 / 호텔에서 도보 약 7분
-- [구글 지도](https://www.google.com/maps/search/?api=1&query=%E3%82%A6%E3%82%A8%E3%82%B9%E3%83%88%E3%82%A6%E3%83%83%E3%83%89%E3%83%99%E3%83%BC%E3%82%AB%E3%83%BC%E3%82%BA%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E8%A5%BF%E5%8C%BA%E5%8D%97%E5%A0%80%E6%B1%9F1-16-9) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%82%A6%E3%82%A8%E3%82%B9%E3%83%88%E3%82%A6%E3%83%83%E3%83%89%E3%83%99%E3%83%BC%E3%82%AB%E3%83%BC%E3%82%BA%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E8%A5%BF%E5%8C%BA%E5%8D%97%E5%A0%80%E6%B1%9F1-16-9) · [타베로그](https://tabelog.com/kr/osaka/A2701/A270201/27072989/) · [유튜브](https://www.youtube.com/results?search_query=%EC%9B%A8%EC%8A%A4%ED%8A%B8%EC%9A%B0%EB%93%9C%20%EB%B2%A0%EC%9D%B4%EC%BB%A4%EC%8A%A4%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91)
+- [구글 지도](https://maps.google.com/?cid=13512893280402813564) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%82%A6%E3%82%A8%E3%82%B9%E3%83%88%E3%82%A6%E3%83%83%E3%83%89%E3%83%99%E3%83%BC%E3%82%AB%E3%83%BC%E3%82%BA%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E8%A5%BF%E5%8C%BA%E5%8D%97%E5%A0%80%E6%B1%9F1-16-9) · [타베로그](https://tabelog.com/kr/osaka/A2701/A270201/27072989/) · [유튜브](https://www.youtube.com/results?search_query=%EC%9B%A8%EC%8A%A4%ED%8A%B8%EC%9A%B0%EB%93%9C%20%EB%B2%A0%EC%9D%B4%EC%BB%A4%EC%8A%A4%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91)
 
 ### 미나미호리에·기타호리에
 
@@ -2907,6 +2913,7 @@ Tabelog Award Silver 5년 연속(2022~2026), 타베로그 4.46. 비장탄으로 
 **선정 이유**
 - 🍽️ **타베로그** [타베로그 3.63 (리뷰 570건)](https://tabelog.com/en/osaka/A2701/A270201/27092229/)
 - 🏆 **수상·백명점** [아이스크림·젤라토 백명점 2023, 2026](https://tabelog.com/en/osaka/A2701/A270201/27092229/)
+- ⭐ **구글** [구글 지도 4.2 / 리뷰 320개 (2026-11-29 기준)](https://maps.google.com/?cid=10532353747821568099)
 
 - **온라인 예약: 🚫 불가** · 🚶 현장방문
 - 🚭 흡연: **금연**
@@ -2916,7 +2923,7 @@ Tabelog Award Silver 5년 연속(2022~2026), 타베로그 4.46. 비장탄으로 
 - 영업 12:00-18:00 / 휴무 수요일
 - 💡 카운터 6석, 예약 불가. 카드·전자머니·PayPay 가능.
 - 🚃 지하철 요츠바시역 도보 2분 / 호텔에서 도보 약 11분
-- [구글 지도](https://www.google.com/maps/search/?api=1&query=GUFO%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E8%A5%BF%E5%8C%BA%E5%8C%97%E5%A0%80%E6%B1%9F1-11-9) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=GUFO%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E8%A5%BF%E5%8C%BA%E5%8C%97%E5%A0%80%E6%B1%9F1-11-9) · [타베로그](https://tabelog.com/kr/osaka/A2701/A270201/27092229/) · [유튜브](https://www.youtube.com/results?search_query=%EA%B5%AC%ED%8F%AC%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91)
+- [구글 지도](https://maps.google.com/?cid=10532353747821568099) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=GUFO%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E8%A5%BF%E5%8C%BA%E5%8C%97%E5%A0%80%E6%B1%9F1-11-9) · [타베로그](https://tabelog.com/kr/osaka/A2701/A270201/27092229/) · [유튜브](https://www.youtube.com/results?search_query=%EA%B5%AC%ED%8F%AC%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91)
 
 ### 미나토마치·JR난바
 
@@ -2935,7 +2942,7 @@ Tabelog Award Silver 5년 연속(2022~2026), 타베로그 4.46. 비장탄으로 
 - 영업 화~일 07:00-27:00(익일 03:00) / 휴무 월요일, 공휴일 다음 날 (월요일이 공휴일이면 영업하고 다음 날 휴무)
 - 💡 예약 불가, 카운터석만. 카드·전자머니·QR이 모두 안 돼 현금만.
 - 🚃 JR 난바역 도보 3분 / 호텔에서 도보 약 4분
-- [구글 지도](https://www.google.com/maps/search/?api=1&query=%E7%8E%8B%E9%81%93%E5%AE%B6%E7%9B%B4%E7%B3%BB%20%E6%88%91%E9%81%93%E5%AE%B6%20OSAKA%E6%9C%AC%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E6%B9%8A%E7%94%BA1-3-1) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E7%8E%8B%E9%81%93%E5%AE%B6%E7%9B%B4%E7%B3%BB%20%E6%88%91%E9%81%93%E5%AE%B6%20OSAKA%E6%9C%AC%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E6%B9%8A%E7%94%BA1-3-1) · [타베로그](https://tabelog.com/kr/osaka/A2701/A270202/27146560/) · [유튜브](https://www.youtube.com/results?search_query=%EA%B0%80%EB%8F%84%EC%95%BC%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%B3%B8%EC%A0%90%20%28%EC%98%A4%EB%8F%84%EC%95%BC%20%EC%A7%81%EA%B3%84%29%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91)
+- [구글 지도](https://maps.google.com/?cid=707644661065397303) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E7%8E%8B%E9%81%93%E5%AE%B6%E7%9B%B4%E7%B3%BB%20%E6%88%91%E9%81%93%E5%AE%B6%20OSAKA%E6%9C%AC%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E6%B9%8A%E7%94%BA1-3-1) · [타베로그](https://tabelog.com/kr/osaka/A2701/A270202/27146560/) · [유튜브](https://www.youtube.com/results?search_query=%EA%B0%80%EB%8F%84%EC%95%BC%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%B3%B8%EC%A0%90%20%28%EC%98%A4%EB%8F%84%EC%95%BC%20%EC%A7%81%EA%B3%84%29%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91)
 
 ### 베이에어리어·USJ
 
@@ -3126,6 +3133,7 @@ Tabelog Award Silver 4회(2019~2022)·Bronze 4회(2023~2026), 스시 百名店 3
 **선정 이유**
 - 🍽️ **타베로그** [타베로그 3.62 (리뷰 706건)](https://tabelog.com/en/osaka/A2701/A270206/27004092/)
 - 🏆 **수상·백명점** [카레 WEST 백명점 2023, 2024, 2026](https://tabelog.com/en/osaka/A2701/A270206/27004092/)
+- ⭐ **구글** [구글 지도 4.2 / 리뷰 900개 (2026-11-29 기준)](https://maps.google.com/?cid=17165550188040759848)
 
 - **온라인 예약: 🚫 불가** · ☎️ 전화예약만
 - 🚪 흡연: **분연**
@@ -3135,7 +3143,7 @@ Tabelog Award Silver 4회(2019~2022)·Bronze 4회(2023~2026), 스시 百名店 3
 - 영업 월·화·금 11:30-15:00 / 17:30-23:00, 토·일·공휴일 11:30-23:00 (L.O. 22:30) / 휴무 수요일, 목요일
 - 💡 예약 가능, 130석. 카드(VISA·Master·JCB) 가능. 평일 점심 세트는 밥 리필과 드링크바가 포함된다. 매운맛이 약하면 "마일드"를 고를 것.
 - 🚃 JR 난바역 도보 6분 / 호텔에서 도보 약 8분
-- [구글 지도](https://www.google.com/maps/search/?api=1&query=%E3%83%9E%E3%82%B8%E3%83%83%E3%82%AF%E3%82%B9%E3%83%91%E3%82%A4%E3%82%B9%20%E3%81%AA%E3%81%AB%E3%82%8F%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E7%A8%B2%E8%8D%B71-10-20) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%83%9E%E3%82%B8%E3%83%83%E3%82%AF%E3%82%B9%E3%83%91%E3%82%A4%E3%82%B9%20%E3%81%AA%E3%81%AB%E3%82%8F%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E7%A8%B2%E8%8D%B71-10-20) · [타베로그](https://tabelog.com/kr/osaka/A2701/A270206/27004092/) · [유튜브](https://www.youtube.com/results?search_query=%EB%A7%A4%EC%A7%81%20%EC%8A%A4%ED%8C%8C%EC%9D%B4%EC%8A%A4%20%EB%82%98%EB%8B%88%EC%99%80%EC%A0%90%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91)
+- [구글 지도](https://maps.google.com/?cid=17165550188040759848) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%83%9E%E3%82%B8%E3%83%83%E3%82%AF%E3%82%B9%E3%83%91%E3%82%A4%E3%82%B9%20%E3%81%AA%E3%81%AB%E3%82%8F%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E7%A8%B2%E8%8D%B71-10-20) · [타베로그](https://tabelog.com/kr/osaka/A2701/A270206/27004092/) · [유튜브](https://www.youtube.com/results?search_query=%EB%A7%A4%EC%A7%81%20%EC%8A%A4%ED%8C%8C%EC%9D%B4%EC%8A%A4%20%EB%82%98%EB%8B%88%EC%99%80%EC%A0%90%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91)
 
 ### 센니치마에·우라난바
 
@@ -3387,7 +3395,7 @@ Tabelog Award Silver 4회(2019~2022)·Bronze 4회(2023~2026), 스시 百名店 3
 - 영업 매일 08:00-23:00 (L.O. 22:30) / 휴무 1/1만 휴무
 - 💡 117석이라 오래 기다리지 않는 편. 카드 가능, 전자머니·QR 불가. 주말·연말연시에는 예약을 받지 않는다.
 - 🚃 지하철 닛폰바시역 도보 3분 / 호텔에서 도보 약 8분
-- [구글 지도](https://www.google.com/maps/search/?api=1&query=%E4%B8%B8%E7%A6%8F%E7%8F%88%E7%90%B2%E5%BA%97%20%E5%8D%83%E6%97%A5%E5%89%8D%E6%9C%AC%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%8D%83%E6%97%A5%E5%89%8D1-9-1) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E4%B8%B8%E7%A6%8F%E7%8F%88%E7%90%B2%E5%BA%97%20%E5%8D%83%E6%97%A5%E5%89%8D%E6%9C%AC%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%8D%83%E6%97%A5%E5%89%8D1-9-1) · [타베로그](https://tabelog.com/kr/osaka/A2701/A270202/27001450/) · [유튜브](https://www.youtube.com/results?search_query=%EB%A7%88%EB%A3%A8%ED%9B%84%EC%BF%A0%20%EC%BB%A4%ED%94%BC%EC%A0%90%20%EC%84%BC%EB%8B%88%EC%B9%98%EB%A7%88%EC%97%90%20%EB%B3%B8%EC%A0%90%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91)
+- [구글 지도](https://maps.google.com/?cid=7073002099706595345) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E4%B8%B8%E7%A6%8F%E7%8F%88%E7%90%B2%E5%BA%97%20%E5%8D%83%E6%97%A5%E5%89%8D%E6%9C%AC%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%8D%83%E6%97%A5%E5%89%8D1-9-1) · [타베로그](https://tabelog.com/kr/osaka/A2701/A270202/27001450/) · [유튜브](https://www.youtube.com/results?search_query=%EB%A7%88%EB%A3%A8%ED%9B%84%EC%BF%A0%20%EC%BB%A4%ED%94%BC%EC%A0%90%20%EC%84%BC%EB%8B%88%EC%B9%98%EB%A7%88%EC%97%90%20%EB%B3%B8%EC%A0%90%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91)
 
 <a id="osaka-286"></a>
 #### ★ 아바라야 (あばらや) — 🍣 스시·해산물 · 타베로그 3.59
@@ -3405,7 +3413,7 @@ Tabelog Award Silver 4회(2019~2022)·Bronze 4회(2023~2026), 스시 百名店 3
 - 영업 월~토 16:00-23:00 (L.O. 22:30) / 휴무 일요일·공휴일
 - 💡 예약 가능(4인 이상은 예약 필수). 카드 가능, 전자머니·QR 불가. 40석에 8·12·20인 개별실이 있다.
 - 🚃 긴테츠 닛폰바시역 도보 4분 / 호텔에서 도보 약 8분
-- [구글 지도](https://www.google.com/maps/search/?api=1&query=%E3%81%82%E3%81%B0%E3%82%89%E3%82%84%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A2%E5%8D%83%E6%97%A5%E5%89%8D2-14) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%81%82%E3%81%B0%E3%82%89%E3%82%84%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A2%E5%8D%83%E6%97%A5%E5%89%8D2-14) · [타베로그](https://tabelog.com/kr/osaka/A2701/A270202/27001206/) · [유튜브](https://www.youtube.com/results?search_query=%EC%95%84%EB%B0%94%EB%9D%BC%EC%95%BC%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91)
+- [구글 지도](https://maps.google.com/?cid=8659718385434343369) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%81%82%E3%81%B0%E3%82%89%E3%82%84%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A2%E5%8D%83%E6%97%A5%E5%89%8D2-14) · [타베로그](https://tabelog.com/kr/osaka/A2701/A270202/27001206/) · [유튜브](https://www.youtube.com/results?search_query=%EC%95%84%EB%B0%94%EB%9D%BC%EC%95%BC%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91)
 
 ### 센바야시
 
@@ -3724,7 +3732,7 @@ Tabelog Award 2025·2026 연속 Bronze에 스시 百名店 3회. 그날 들어�
 - 영업 10:30-20:30 (토·공휴일 전날 21:30) / 휴무 무휴
 - 💡 예약 불가. 카드·전자머니 불가, PayPay 가능. 사서 앞 공원에서 먹는 것이 정석이고, 2층 등 20석에서도 먹을 수 있다.
 - 🚃 지하철 요츠바시역 도보 2분 / 호텔에서 도보 약 9분
-- [구글 지도](https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E3%82%A2%E3%83%A1%E3%83%AA%E3%82%AB%E6%9D%91%20%E7%94%B2%E8%B3%80%E6%B5%81%20%E6%9C%AC%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B2-18-4) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E5%A4%A7%E9%98%AA%E3%82%A2%E3%83%A1%E3%83%AA%E3%82%AB%E6%9D%91%20%E7%94%B2%E8%B3%80%E6%B5%81%20%E6%9C%AC%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B2-18-4) · [타베로그](https://tabelog.com/kr/osaka/A2701/A270201/27001436/) · [유튜브](https://www.youtube.com/results?search_query=%EC%98%A4%EC%82%AC%EC%B9%B4%20%EC%95%84%EB%A9%94%EB%A6%AC%EC%B9%B4%EB%AC%B4%EB%9D%BC%20%EA%B3%A0%EA%B0%80%EB%A5%98%20%EB%B3%B8%EC%A0%90%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91)
+- [구글 지도](https://maps.google.com/?cid=11315996375660975209) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E5%A4%A7%E9%98%AA%E3%82%A2%E3%83%A1%E3%83%AA%E3%82%AB%E6%9D%91%20%E7%94%B2%E8%B3%80%E6%B5%81%20%E6%9C%AC%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B2-18-4) · [타베로그](https://tabelog.com/kr/osaka/A2701/A270201/27001436/) · [유튜브](https://www.youtube.com/results?search_query=%EC%98%A4%EC%82%AC%EC%B9%B4%20%EC%95%84%EB%A9%94%EB%A6%AC%EC%B9%B4%EB%AC%B4%EB%9D%BC%20%EA%B3%A0%EA%B0%80%EB%A5%98%20%EB%B3%B8%EC%A0%90%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91)
 
 <a id="osaka-045"></a>
 #### ★ 🏯 홋쿄쿠세이 신사이바시 본점 (北極星 心斎橋本店) — 🍳 경양식·오므라이스 · 타베로그 3.46
