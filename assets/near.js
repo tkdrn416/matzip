@@ -55,23 +55,6 @@
   const dirUrl = (r) => `https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=${dest(r)}`;
   const dirFromHotel = (r) => `https://www.google.com/maps/dir/?api=1&travelmode=walking&origin=${H.lat},${H.lng}&destination=${dest(r)}`;
   const gmapsUrl = (r) => (r.links && r.links.google_maps) || r.google_maps_uri || `https://www.google.com/maps/search/?api=1&query=${dest(r)}`;
-  function photoProxy() {
-    const c = window.MATZIP_CONFIG || {};
-    let u = c.photoProxy || "";
-    try {
-      const q = new URLSearchParams(location.search).get("photoProxy");
-      if (q && (location.hostname === "127.0.0.1" || location.hostname === "localhost")) {
-        const o = new URL(q);
-        if (o.hostname === "127.0.0.1" || o.hostname === "localhost") u = o.origin;
-      }
-    } catch (e) { /* */ }
-    if (typeof u !== "string" || !/^https?:\/\//.test(u)) return "";
-    if (/key=/i.test(u) || u.indexOf("AIza") >= 0) return "";
-    if (location.protocol === "https:" && u.indexOf("http:") === 0) return "";
-    return u.replace(/\/$/, "");
-  }
-  // 근처 화면은 OpenFreeMap 위에 있다. Places 사진은 지도가 없는 list.html 에만 둔다.
-  const foodSrc = () => "";
   const sameFood = (a, b) => {
     const n = (s) => String(s || "").toLowerCase().replace(/\([^)]*\)|（[^）]*）/g, "").replace(/[\s·・,，.。]/g, "");
     const x = n(a), y = n(b);
@@ -80,40 +63,6 @@
     const short = x.length < y.length ? x : y, long = x.length < y.length ? y : x;
     return long.includes(short) && short.length >= long.length * 0.55;
   };
-  function creditHtml(meta) {
-    if (!meta || typeof meta.googleMapsUri !== "string" || meta.googleMapsUri.indexOf("https://") !== 0) return "";
-    const authors = (meta.attributions || []).filter((a) => a && a.name).map((a) => {
-      const av = a.photoUri && /^(https:\/\/|http:\/\/(127\.0\.0\.1|localhost))/.test(a.photoUri) && !/key=/i.test(a.photoUri)
-        ? `<img class="pavatar" alt="" width="16" height="16" src="${esc(a.photoUri)}">` : "";
-      const name = a.uri && /^https?:\/\//.test(a.uri)
-        ? `<a href="${esc(a.uri)}" target="_blank" rel="noopener">${esc(a.name)}</a>`
-        : esc(a.name);
-      return `<span class="pauthor">${av}${name}</span>`;
-    }).join("");
-    return `<div class="pattr">사진 ${authors}${authors ? " · " : ""}<a href="${esc(meta.googleMapsUri)}" target="_blank" rel="noopener">Google Maps에서 사진</a></div>`;
-  }
-  function attachCredit(r, box) {
-    const base = photoProxy();
-    if (!base || !r || !r.google_place_id || !box) return;
-    fetch(base + "/photo/" + encodeURIComponent(r.google_place_id) + "?meta=1", { credentials: "omit" })
-      .then((res) => res.ok ? res.json() : null)
-      .then((meta) => {
-        if (!meta || !box.isConnected || !box.querySelector("img.food")) return;
-        const html = creditHtml(meta);
-        if (html) box.insertAdjacentHTML("beforeend", html);
-      })
-      .catch(() => {});
-  }
-  document.addEventListener("error", (e) => {
-    const img = e.target;
-    if (!img || img.tagName !== "IMG" || !img.classList || !img.classList.contains("food")) return;
-    const box = img.parentElement;
-    img.remove();
-    if (box) {
-      box.classList.remove("has-photo");
-      box.querySelectorAll(".pattr").forEach((n) => n.remove());
-    }
-  }, true);
   const statuses = (r) => H.days.map((dd) => ({ d: dd.d, ...dayStatus(r, dd.d) }));
   // 목록 한 줄 요약: 고른 날짜 → 그날 / 아니면 쉬는 날만 따로 + '그 외 영업'
   function statusPill(r) {
@@ -169,9 +118,8 @@
     const r = it.r, c = CAT[r.category] || { emoji: "📍" }, m = dist(H, r);
     const meta = [`<span class="w">🚶 ${walkMin(m)}분</span>`, r.tabelog_score ? `🍽 ${r.tabelog_score.toFixed(2)}` : "", r.google_rating ? `⭐ ${r.google_rating}` : "", r.price_level ? "¥".repeat(r.price_level) : "", esc(r.category)].filter(Boolean).join("<span aria-hidden=\"true\">·</span>");
     const note = it.note ? plain(it.note) : "";
-    const src = foodSrc(r);
     return `<li><div class="row" role="button" tabindex="0" data-open="${esc(r.id)}">
-      <span class="av${src ? " has-photo" : ""}" style="background:${it.color}1f">${src ? `<img class="food" alt="${esc(r.dish || r.category || r.name_ko)}" width="48" height="48" loading="lazy" decoding="async" src="${esc(src)}">` : esc(c.emoji)}${it.no ? `<i style="background:${it.color}">${it.no}</i>` : ""}</span>
+      <span class="av" style="background:${it.color}1f">${esc(c.emoji)}${it.no ? `<i style="background:${it.color}">${it.no}</i>` : ""}</span>
       <div class="rb"><div class="rt"><b>${esc(r.name_ko)}</b>${stars(r.legend_level)}</div>
         ${r.dish ? `<div class="rdish">🍴 ${esc(r.dish)}</div>` : `<div class="rdish catfall">${esc(c.emoji)} ${esc(r.category || "")}</div>`}
         <div class="rm">${meta}</div>
@@ -204,6 +152,16 @@
     const sl = $("cats").scrollLeft;
     $("cats").innerHTML = cats.map(([k, t]) => `<button type="button" class="chip" data-cat="${k}" aria-pressed="${S.cat === k}">${esc(t)}<span class="n">${n(k)}</span></button>`).join("");
     $("cats").scrollLeft = sl;
+    const row = $("cats");
+    row.classList.toggle("more", row.scrollWidth - row.clientWidth > 12);
+    const on = row.querySelector('[aria-pressed="true"]');
+    if (on) on.scrollIntoView({ inline: "nearest", block: "nearest" });
+  }
+  function mealCat(h) {
+    const has = (k) => h.sections.some((s) => s.k === k);
+    if ((hourJ >= 16 || (jst < h.ci && /저녁/.test((h.days[0] || {}).t || ""))) && has("dinner")) return "dinner";
+    if (hourJ < 10 && has("morning")) return "morning";
+    return "all";
   }
   function renderList() {
     const hero = `<section class="hero ${H.id}">
@@ -347,7 +305,6 @@
         <div class="stat"><b>${r.tabelog_score ? r.tabelog_score.toFixed(2) : "–"}</b><span>타베로그</span></div>
         <div class="stat"><b>${r.google_rating ? "⭐ " + r.google_rating : "–"}</b><span>구글${r.google_reviews ? " " + Number(r.google_reviews).toLocaleString("ko-KR") : ""}</span></div>
       </div>
-      ${foodSrc(r) ? `<div class="sh-photo" id="shPhoto"><img class="food" alt="${esc(r.dish || r.category || r.name_ko)}" loading="lazy" decoding="async" src="${esc(foodSrc(r))}"></div>` : ""}
       ${r.dish ? `<p class="sh-dish">🍴 ${esc(r.dish)}</p>` : `<p class="sh-dish catfall">${esc(c.emoji)} ${esc(r.category || "")}</p>`}
       ${it.note ? `<p class="sh-note">${it.note}</p>` : r.why ? `<p class="sh-note">${esc(r.why)}</p>` : ""}
       ${(() => {
@@ -377,7 +334,6 @@
         ${r.tabelog_url ? `<a href="${esc(r.tabelog_url.replace("tabelog.com/", "tabelog.com/kr/"))}" target="_blank" rel="noopener">타베로그 (한국어)</a>` : ""}
         ${r.src ? `<a href="${esc(r.src)}" target="_blank" rel="noopener">정보 출처</a>` : ""}
       </div>`;
-    attachCredit(r, document.getElementById("shPhoto"));
     $("scrim").hidden = false; $("sheet").hidden = false;
     $("sheet").querySelector(".sc").scrollTop = 0;
     requestAnimationFrame(() => { $("scrim").classList.add("on"); $("sheet").classList.add("on"); });
@@ -432,7 +388,7 @@
     if (cp) { const s = cp.dataset.copy; (navigator.clipboard ? navigator.clipboard.writeText(s) : Promise.reject()).then(() => toast("주소를 복사했어요 — 택시 기사님께 보여 주세요"), () => prompt("주소", s)); return; }
     const op = t.closest("[data-open]"); if (op) { openSheet(op.dataset.open); return; }
     const city = t.closest("[data-city]");
-    if (city) { prepare(city.dataset.city); S.cat = "all"; history.replaceState(null, "", "#" + S.hid); render(); window.scrollTo({ top: 0 }); return; }
+    if (city) { prepare(city.dataset.city); S.cat = mealCat(H); history.replaceState(null, "", "#" + S.hid); render(); window.scrollTo({ top: 0 }); return; }
     const cat = t.closest("[data-cat]");
     if (cat) { e.preventDefault(); S.cat = cat.dataset.cat; render(); const lt = document.querySelector(".lt"); window.scrollTo({ top: S.view === "list" && S.cat !== "all" ? lt.offsetHeight : 0 }); return; }
     const dt = t.closest("[data-date]"); if (dt) { S.date = dt.dataset.date; render(); return; }
@@ -452,8 +408,9 @@
 
   // ---------- 시작: #osaka, #osaka/osaka-030 → 없으면 일본 날짜로 (12/28~ 오사카, 12/31 체크아웃 날도 오사카)
   const [want, wantId] = decodeURIComponent(location.hash.slice(1)).split("/");
-  const byDate = (HOTELS.find((h) => jst >= h.ci && jst < h.co) || HOTELS.find((h) => jst === h.co) || {}).id;
-  prepare(HOTELS.some((h) => h.id === want) ? want : byDate || HOTELS[0].id);
+  const byDate = (HOTELS.find((h) => jst >= h.ci && jst < h.co) || HOTELS.filter((h) => h.ci > jst).sort((a, b) => a.ci < b.ci ? -1 : 1)[0] || HOTELS.find((h) => jst === h.co) || HOTELS[0]).id;
+  prepare(HOTELS.some((h) => h.id === want) ? want : byDate);
+  if (!wantId) S.cat = mealCat(H);
   render();
   if (wantId && findItem(wantId)) { history.replaceState(null, "", "#" + S.hid); openSheet(wantId); }
   window.addEventListener("hashchange", () => {

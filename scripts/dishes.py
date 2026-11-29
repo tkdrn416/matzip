@@ -169,10 +169,10 @@ CHECKS = {
     "osaka-026": ("high", "키츠네우동"),
     "osaka-028": ("high", "야마이모야키"),
     "osaka-048": ("medium", "오마카세 스시"),
-    "osaka-077": ("medium", "철판"),
-    "osaka-080": ("medium", "덴푸라"),
+    "osaka-077": ("high", "후와토로 부타타마"),
+    "osaka-080": ("high", "필레 운니"),
     "osaka-152": ("medium", "야키토리 6종"),
-    "osaka-156": ("medium", "코스"),
+    "osaka-156": ("high", "칠흑초규"),
 }
 
 

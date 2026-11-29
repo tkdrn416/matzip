@@ -117,6 +117,7 @@ a { color: #1d70b8; }
 .pin.lv3 { border: 3px solid var(--gold); box-shadow: 0 0 0 2px #fff, 0 1px 6px #0007; }
 .pin.fav::after { content: "♥"; position: absolute; top: -6px; right: -6px; font-size: 12px; color: var(--accent); background: #fff; border-radius: 50%; width: 16px; height: 16px; display: grid; place-items: center; box-shadow: 0 1px 2px #0005; }
 .pin-wrap { position: relative; }
+.leaflet-marker-icon.pin-wrap { position: absolute; }
 .me-dot { width: 16px; height: 16px; border-radius: 50%; background: #1d70b8; border: 3px solid #fff; box-shadow: 0 0 0 6px #1d70b833; }
 
 /* popup */
@@ -356,9 +357,10 @@ button, .chip, .cta, a { touch-action: manipulation; }
    지도 품질: 핀 이름표, 내 위치 버튼·파란 점
    ========================================================= */
 .pin-wrap { position: relative; }
-.plabel { display: none; position: absolute; white-space: nowrap;
+.leaflet-marker-icon.pin-wrap { position: absolute; }
+.plabel { display: none; position: absolute; white-space: nowrap; width: max-content; text-align: center;
   font-size: 12px; font-weight: 800; color: #1f1d1a; background: rgba(255,255,255,.94); padding: 2px 6px; border-radius: 7px;
-  box-shadow: 0 1px 3px #0003; pointer-events: none; line-height: 1.2; }
+  box-shadow: 0 1px 3px #0003; pointer-events: none; line-height: 1.25; }
 .plabel.pl-s0 { top: 38px; left: 50%; transform: translateX(-50%); }
 .plabel.pl-s1 { bottom: 38px; left: 50%; transform: translateX(-50%); }
 .plabel.pl-s2 { top: 50%; left: 38px; transform: translateY(-50%); }
@@ -375,7 +377,7 @@ button, .chip, .cta, a { touch-action: manipulation; }
 .foodhint { padding: 0 10px; color: #6b665e; }
 .foodbar button { padding: 0 12px; color: #1f1d1a; cursor: pointer; }
 .foodbar button[aria-pressed="true"] { background: #1f1d1a; color: #fff; }
-.foodend { flex: 0 0 12px; height: 1px; }
+.foodend { flex: 0 0 32px; height: 1px; }
 @media (max-width: 860px) {
   .foodbar { left: 8px; right: 52px; top: 8px; }
   body:not(.mapbig) .foodbar { display: none; }
@@ -481,7 +483,7 @@ button, .chip, .cta, a { touch-action: manipulation; }
 .mc-b { border-radius: 50%; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center;
   border: 2.5px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.35); line-height: 1; font-family: inherit; }
 .mc-b b { font-size: 14px; font-weight: 800; }
-.mc-b i { font-style: normal; font-size: 9.5px; font-weight: 700; margin-top: 2px; background: #fff3d6; color: #8a4b00; border-radius: 5px; padding: 1px 3px; }
+.mc-b i { font-style: normal; font-size: 10px; font-weight: 800; margin-top: 2px; background: #fff3d6; color: #5c3b00; border-radius: 5px; padding: 1px 3px; }
 @media (prefers-color-scheme: dark) { .mc-b { border-color: #1e1b17; } }
 /* 보는 법 */
 .help dl { margin: 0; max-height: 64vh; overflow: auto; font-size: 14px; line-height: 1.55; }
@@ -643,7 +645,7 @@ dialog.trip { width: min(96vw, 520px); max-height: 88vh; overflow-y: auto; paddi
   body.fopen .secondary { position: fixed; left: 0; right: 0; bottom: 0; z-index: 3000; max-height: 80vh; background: var(--card); border-radius: 18px 18px 0 0; box-shadow: 0 -8px 30px #0005; padding: 0; gap: 0; display: flex; flex-direction: column; }
   body.fopen .fs-back:not([hidden]) { display: block; position: fixed; inset: 0; background: #0007; z-index: 2999; }
   .fs-h { display: flex; align-items: center; justify-content: space-between; padding: 10px 10px 2px 18px; font-size: 17px; }
-  .fs-body { overflow-y: auto; padding: 6px 16px 12px; gap: 14px; }
+  .fs-body { overflow-y: auto; padding: 6px 16px 28px; gap: 14px; }
   .fs-body .chips, .fs-body .row { flex-wrap: wrap; overflow: visible; }
   .fs-f { display: flex; gap: 8px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
   .fs-f .cta { flex: 1; border: none; font-size: 16px; padding: 12px; border-radius: 12px; }
@@ -736,6 +738,23 @@ body { word-break: keep-all; overflow-wrap: anywhere; }
 }
 body.hasnav .pcard { bottom: calc(var(--tabh, 64px) + 58px + env(safe-area-inset-bottom)); }
 @media (max-height: 700px) {
-  .pcard .pc-why { display: none; }
+  .pcard .pc-why { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
   .pcard .serves { -webkit-line-clamp: 1; }
 }
+@media (max-width: 860px) {
+  body.hasnav:not(.mapbig) .app { height: calc(100dvh - var(--tabh) - 62px); }
+  .chip, .row.quick .chip, .foodbar button, .foodhint, .viewseg button, .sort, .helpbtn2 { min-height: 44px; }
+  .viewseg button { padding: 10px 16px; }
+  .leaflet-control-zoom a { width: 44px !important; height: 44px !important; line-height: 44px !important; font-size: 18px; }
+  .leaflet-control-layers-toggle, .gearbtn, .sbtn { width: 44px; height: 44px; }
+  .fctl-x { min-width: 44px; min-height: 44px; }
+  #regionChips {
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent);
+  }
+}
+@media (prefers-color-scheme: dark) {
+  .pp .lvl { color: #f2b705; }
+  .ytline a, .dishlinks a, .pp .alt a, .pp .rs a { color: #9ec1ff; }
+}
+.sbtn { font-size: 18px; }

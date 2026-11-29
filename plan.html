@@ -38,6 +38,8 @@
 <script src="assets/plan.js"></script>
 <script>
   if ("serviceWorker" in navigator && location.protocol === "https:" && window.top === window.self) {
+    let swOnce = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => { if (swOnce) return; swOnce = true; location.reload(); });
     navigator.serviceWorker.register("sw.js").catch(() => {});
   }
 </script>
