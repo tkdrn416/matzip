@@ -1,20 +1,42 @@
-/* 세 페이지 공통 상단 탭: 🗺 맛집지도 · 🏨 호텔근처 · 📅 상세계획 */
-.gnav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: calc(5px + env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) 5px max(8px, env(safe-area-inset-left));
-  background: #fbf8f3; border-bottom: 1px solid #e7e1d7; position: relative; z-index: 2500;
+/* 세 페이지 공통 내비게이션: 폰 = 하단 탭바, PC = 상단 탭 */
+:root { --tabh: 0px; }
+.gnav { display: grid; grid-template-columns: repeat(3, 1fr); z-index: 2500;
   font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif; }
-.gnav a { display: flex; align-items: center; justify-content: center; gap: 5px; height: 36px; border-radius: 10px; text-decoration: none;
-  color: #5c564c; font-size: 14.5px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; touch-action: manipulation; }
-.gnav a:hover { background: #f1ece4; }
-.gnav a[aria-current="page"] { background: #1f1d1a; color: #fff; }
-@media (prefers-color-scheme: dark) {
-  .gnav { background: #14120f; border-bottom-color: #34302a; }
-  .gnav a { color: #b3aa9c; }
-  .gnav a:hover { background: #2a2621; }
-  .gnav a[aria-current="page"] { background: #f2eee6; color: #14120f; }
+.gnav a { display: flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; color: #6b665e; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.gnav svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.gnav a[aria-current="page"] { color: #c23a4b; }
+.gnav a[aria-current="page"] svg { stroke-width: 2.3; }
+
+/* PC·태블릿: 위쪽 */
+@media (min-width: 861px) {
+  .gnav { position: relative; gap: 4px; padding: 6px 8px; background: #fbf8f3; border-bottom: 1px solid #e7e1d7; }
+  .gnav a { height: 38px; border-radius: 10px; font-size: 14.5px; }
+  .gnav a:hover { background: #f1ece4; }
+  .gnav a[aria-current="page"] { background: #fdecee; }
+  body.hasnav .app { height: calc(100dvh - 51px); }
+  body.hasnav .leaflet-top { top: 0; }
 }
-@media (max-width: 360px) { .gnav a { font-size: 13px; gap: 3px; } }
-/* 지도 페이지: 화면 높이에서 탭만큼 빼기 */
-body.hasnav .app { height: calc(100dvh - 47px - env(safe-area-inset-top)); }
-body.hasnav .leaflet-top { top: 0; }
-@media (display-mode: standalone) { body.hasnav .app { padding-top: 0; } }
-body.hasnav.listbig .head { padding-top: 12px; }
+/* 폰: 하단 탭바 (앱처럼) */
+@media (max-width: 860px) {
+  :root { --tabh: calc(56px + env(safe-area-inset-bottom)); }
+  .gnav { position: fixed; left: 0; right: 0; bottom: 0; height: var(--tabh); padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    background: rgba(251, 248, 243, .92); -webkit-backdrop-filter: saturate(180%) blur(18px); backdrop-filter: saturate(180%) blur(18px); border-top: 1px solid rgba(0, 0, 0, .08); }
+  .gnav a { flex-direction: column; gap: 3px; font-size: 11px; font-weight: 600; height: 56px; }
+  .gnav svg { width: 25px; height: 25px; }
+  body { padding-bottom: var(--tabh); }
+  /* 맛집지도: 탭바만큼 화면 높이 줄이고, 아래쪽에 떠 있는 버튼들을 탭바 위로 */
+  body.hasnav { padding-bottom: 0; }
+  body.hasnav .app { height: calc(100dvh - var(--tabh)); }
+  body.hasnav .viewseg, body.hasnav .viewtoggle { bottom: calc(var(--tabh) + 10px) !important; }
+  body.hasnav .toast { bottom: calc(var(--tabh) + 64px); }
+  body.hasnav .foot { padding-bottom: 80px; }
+  body.hasnav.listbig .head { padding-top: calc(12px + env(safe-area-inset-top)); }
+}
+@media (max-width: 860px) and (display-mode: standalone) { body.hasnav .app { padding-top: env(safe-area-inset-top); } }
+@media (min-width: 861px) and (display-mode: standalone) { body.hasnav .app { padding-top: 0; } }
+@media (prefers-color-scheme: dark) {
+  .gnav a { color: #a39e96; }
+  .gnav a[aria-current="page"] { color: #ff8a9a; }
+}
+@media (prefers-color-scheme: dark) and (min-width: 861px) { .gnav { background: #14120f; border-bottom-color: #34302a; } .gnav a:hover { background: #2a2621; } .gnav a[aria-current="page"] { background: #3a1a24; } }
+@media (prefers-color-scheme: dark) and (max-width: 860px) { .gnav { background: rgba(20, 18, 15, .9); border-top-color: rgba(255, 255, 255, .08); } }
