@@ -17,17 +17,16 @@
 <link rel="stylesheet" href="assets/nav.css">
 </head>
 <body>
-<nav class="gnav" aria-label="페이지"><a href="./">🗺 맛집지도</a><a href="near.html" aria-current="page">🏨 호텔근처</a><a href="plan.html">📅 상세계획</a></nav>
-<header class="top">
-  <h1>🏨 우리 호텔 근처</h1>
-  <p class="sub">걸어서 갈 수 있는 맛집·카페 · 걷는 시간과 우리 날짜 영업 여부는 자동 계산</p>
-</header>
-<div class="stick"><nav class="ctabs" id="ctabs" role="tablist"></nav><nav class="snav" id="snav" aria-label="섹션"></nav></div>
+<nav class="gnav" aria-label="페이지"><a href="./" class="gn-map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 3.5 6.6v13l5.5-2.1 6 2.1 5.5-2.1v-13L15 6.6z"/><path d="M9 4.5v13M15 6.6v13"/></svg><span>맛집지도</span></a><a href="near.html" class="gn-near" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><path d="M9.5 12.5V8.2h5v4.3M9.5 10h5"/></svg><span>호텔 근처</span></a><a href="plan.html" class="gn-plan"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M7.5 14h3M7.5 17h6"/></svg><span>상세계획</span></a></nav>
+<header class="lt"><h1>호텔 근처</h1><p>걸어서 갈 수 있는 맛집·카페 · 우리 날짜 영업 여부 자동 계산</p></header>
+<div class="bar" id="bar">
+  <div class="bar-row"><div class="seg" id="city" role="tablist" aria-label="도시"></div><button type="button" class="icbtn" id="viewBtn" aria-label="지도로 보기"></button></div>
+  <div class="bar-row"><div class="chips" id="cats" role="group" aria-label="종류"></div></div>
+</div>
 <main id="main"></main>
-<footer class="foot">
-  영업시간·휴무는 자주 바뀌고, 특히 <b>연말(12/29~)</b>은 임시 휴무가 많아요. 가기 전 구글 지도·타베로그에서 다시 확인하세요.<br>
-  도보 시간은 직선거리 기준 추정이에요. · <a href="hotels.html">숙소 비교 페이지</a> · <a href="https://github.com/tkdrn416/matzip">GitHub</a>
-</footer>
+<p class="foot">영업시간·휴무는 자주 바뀌고, 특히 연말(12/29~)은 임시 휴무가 많아요. 가기 전 구글 지도·타베로그에서 확인하세요. 걷는 시간은 직선거리로 어림한 값이에요.</p>
+<div class="scrim" id="scrim" hidden></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="가게 정보" hidden><div class="grab" id="grab"></div><div class="sc" id="sheetBody"></div></div>
 <div class="toast" id="toast" role="status" hidden></div>
 <script src="assets/vendor/leaflet/leaflet.js"></script>
 <script src="assets/vendor/maplibre/maplibre-gl.js"></script>
