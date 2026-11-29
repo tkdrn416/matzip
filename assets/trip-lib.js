@@ -63,5 +63,68 @@
     return { s: "o", t: t };
   }
 
-  window.TripLib = { esc, W, WK, dist, walkMin, walkTxt, mTxt, md, dLabel, weekOf, closures, dayStatus };
+  // 지금(일본 시각) 들어갈 수 있나: 오늘 영업시간 + 라스트오더. min = 0시부터 분
+  const toMin = (t) => { const [h, m] = String(t).split(":").map(Number); return h * 60 + (m || 0); };
+  const hm = (n) => `${String(Math.floor(n / 60) % 24).padStart(2, "0")}:${String(n % 60).padStart(2, "0")}`;
+  function openNow(r, ds, min) {
+    const st = dayStatus(r, ds);
+    const o = openNow0(r, ds, min, st);
+    if (o && st.s === "w" && o.s !== "closed") o.t += " · ⚠ 연말 확인";
+    return o;
+  }
+  function openNow0(r, ds, min, st) {
+    if (st.s === "x") return { s: "closed", t: "오늘 휴무" };
+    const hw = weekOf(r); if (!hw) return null;
+    const k = W[md(ds).w];
+    // 전날 밤 자정 넘어 이어지는 영업(예: 18:00-26:00)도 확인
+    const pk = W[(md(ds).w + 6) % 7];
+    const prevLate = (hw[pk] || []).find((p) => toMin(p[1]) > 1440 && min < toMin(p[1]) - 1440);
+    if (prevLate) return { s: "open", t: `영업 중 · ${hm(toMin(prevLate[1]))}까지` };
+    const spans = (hw[k] || []).map((p, i) => ({ o: toMin(p[0]), c: toMin(p[1]), lo: ((r.lo_week || {})[k] || [])[i] }));
+    if (!spans.length) return { s: "closed", t: "오늘 휴무" };
+    for (const sp of spans) {
+      const end = sp.lo ? toMin(sp.lo) : sp.c;
+      if (min < sp.o) return { s: "later", t: `${hm(sp.o)} 오픈` };
+      if (min < end) return end - min <= 60 ? { s: "soon", t: `곧 마감 · ${sp.lo ? "L.O. " : ""}${hm(end)}` } : { s: "open", t: `영업 중 · ${sp.lo ? "L.O. " : ""}${hm(end)}까지` };
+    }
+    return { s: "closed", t: "오늘 영업 끝" };
+  }
+  window.TripLib = { esc, W, WK, dist, walkMin, walkTxt, mTxt, md, dLabel, weekOf, closures, dayStatus, openNow };
+})();
+
+/* 공통 선 아이콘 (24px, stroke). TripLib.icon("plane") → <svg> 문자열. 일정 데이터의 이모지는 iconFor 로 바꿈 */
+(function () {
+  const P = {
+    plane: '<path d="M10.5 13.5 3 11l1.2-1.6 7.3 1.3 4.6-5a1.9 1.9 0 0 1 2.8 2.6l-5 4.6 1.3 7.3-1.6 1.2-2.5-7.5-3.6 3.3.4 2.3-1.2 1-1.7-3.1L1 15.7l1-1.2 2.3.4z"/>',
+    bed: '<path d="M3 19V6M3 15h18v4M21 15v-3.5A2.5 2.5 0 0 0 18.5 9H11v6"/><circle cx="7" cy="11.5" r="1.8"/>',
+    walk: '<circle cx="13" cy="4.5" r="1.8"/><path d="m9.5 21 2.2-6.5M11.7 14.5 10 9.5l3.5-1.5 2 4 3 1.5M10 9.5 7 11l-1 3.5M13.7 14l2.3 7"/>',
+    camera: '<path d="M4 8h3l1.6-2.5h6.8L17 8h3a1 1 0 0 1 1 1v9.5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.3" r="3.6"/>',
+    taxi: '<rect x="3.5" y="10" width="17" height="7.5" rx="2"/><path d="M6 10l1.5-4h9L18 10M9.5 6V4h5v2M6.5 17.5v2M17.5 17.5v2"/><circle cx="7.5" cy="13.8" r=".9"/><circle cx="16.5" cy="13.8" r=".9"/>',
+    food: '<path d="M7 3v7a2 2 0 0 0 2 2v9M11 3v7a2 2 0 0 1-2 2M9 3v6M17 21V3c-2 1.5-3 4-3 7v3h3"/>',
+    sunrise: '<path d="M3 18h18M5.5 18a6.5 6.5 0 0 1 13 0M12 4v4M4.9 9.4l1.8 1.8M19.1 9.4l-1.8 1.8M2 14h2M20 14h2"/>',
+    torii: '<path d="M3 5.5c3 .8 6 1.2 9 1.2s6-.4 9-1.2M4.5 10h15M7 6.6V21M17 6.6V21M12 6.7V10"/>',
+    luggage: '<rect x="5.5" y="7" width="13" height="12" rx="2"/><path d="M9.5 7V4.5h5V7M9 11v4M15 11v4M8 19v1.5M16 19v1.5"/>',
+    train: '<rect x="5" y="3.5" width="14" height="14" rx="3"/><path d="M5 11h14M8.5 21l2-3.5M15.5 21l-2-3.5"/><circle cx="8.5" cy="14.3" r=".9"/><circle cx="15.5" cy="14.3" r=".9"/>',
+    map: '<path d="M9 4.5 3.5 6.6v13l5.5-2.1 6 2.1 5.5-2.1v-13L15 6.6z"/><path d="M9 4.5v13M15 6.6v13"/>',
+    warn: '<path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.2M12 17.2v.1"/>',
+    clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+    sparkle: '<path d="M12 3.5c.6 4 2.5 6.4 6.5 7-4 .6-5.9 3-6.5 7-.6-4-2.5-6.4-6.5-7 4-.6 5.9-3 6.5-7zM19 3v3M17.5 4.5h3"/>',
+    pin: '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
+    nav: '<path d="M12 3 4.5 20.5 12 16l7.5 4.5z"/>',
+    cal: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+    moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
+    cup: '<path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 10.5h1.5a2.5 2.5 0 0 1 0 5H16M8 3.5c-.8 1 .8 2 0 3M12 3.5c-.8 1 .8 2 0 3"/>',
+    bowl: '<path d="M3.5 11h17a8.5 8.5 0 0 1-17 0zM8 19.5h8M9 7.5c0-1.5 1.2-1.5 1.2-3M13 7.5c0-1.5 1.2-1.5 1.2-3"/>',
+    glass: '<path d="M7 3.5h10l-1 10a4 4 0 0 1-8 0zM7.4 8h9.2M12 17.5V21M9 21h6"/>',
+    check: '<path d="M4.5 12.5 9.5 17.5 19.5 6.5"/>',
+    heart: '<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.3 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',
+    copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/>',
+    list: '<path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r=".9"/><circle cx="4" cy="12" r=".9"/><circle cx="4" cy="18" r=".9"/>',
+    edit: '<path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/>',
+    route: '<circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8 18h7.5a3.5 3.5 0 0 0 0-7h-7a3.5 3.5 0 0 1 0-7H16"/>',
+  };
+  const icon = (n, cls) => `<svg class="ic${cls ? " " + cls : ""}" viewBox="0 0 24 24" aria-hidden="true">${P[n] || P.sparkle}</svg>`;
+  const EMO = { "✈️": "plane", "🏨": "bed", "🚶": "walk", "📸": "camera", "🚕": "taxi", "🍽": "food", "🌅": "sunrise", "⛩️": "torii", "🧳": "luggage", "🚃": "train", "🚆": "train", "🗺️": "map", "⚠️": "warn", "🕒": "clock", "🎍": "sparkle" };
+  const iconFor = (emo) => icon(EMO[emo] || "sparkle");
+  window.TripLib = Object.assign(window.TripLib || {}, { icon, iconFor });
 })();

@@ -2,7 +2,7 @@
   color-scheme: light dark;
   --bg: #fbf8f3; --card: #fff; --ink: #1f1d1a; --muted: #6b665e; --line: #e7e1d7; --chip: #f1ece4; --blue: #1a73e8;
   --paper: #f6f1e7; --street: #e6dfd2; --river: #bcd8ec; --st: #ffffff;
-  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root { --bg: #14120f; --card: #1e1b17; --ink: #f2eee6; --muted: #b3aa9c; --line: #34302a; --chip: #2a2621; --paper: #1b1915; --street: #2c2822; --river: #24415a; --st: #1e1b17; }
