@@ -325,3 +325,8 @@ textarea.memo { width: 100%; min-height: 88px; margin-top: 8px; font: 15px/1.55 
 .chip.soc[aria-pressed="true"] { background: var(--fill); color: var(--ink); border-color: var(--ink); }
 .csep { flex: none; width: 1px; align-self: stretch; background: var(--fill2); margin: 4px 2px; }
 @media (prefers-color-scheme: dark) { .chip.lvc { color: #f2c94c; } }
+/* 지도 영역에 맞춘 목록 안내 */
+.areabar { position: sticky; top: calc(var(--barh, 110px) + 6px); z-index: 50; display: flex; align-items: center; gap: 8px; margin: 14px 0 0; padding: 8px 8px 8px 14px; border-radius: 14px; background: var(--ink); color: var(--bg); font-size: 14px; box-shadow: 0 4px 14px rgba(0, 0, 0, .18); }
+.areabar span { flex: 1; display: flex; align-items: center; gap: 6px; }
+.areabar svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
+.areabar button { flex: none; border: none; border-radius: 999px; min-height: 34px; padding: 4px 13px; font-size: 13.5px; font-weight: 800; background: var(--bg); color: var(--ink); }
