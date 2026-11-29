@@ -279,16 +279,6 @@
       });
   }
   const SLOTS = ["pl-s0", "pl-s1", "pl-s2", "pl-s3"];
-  function labelSpots(label, pin) {
-    const w = label.offsetWidth, h = label.offsetHeight, gap = 4;
-    const cx = pin.left + pin.width / 2, cy = pin.top + pin.height / 2;
-    return [
-      { left: cx - w / 2, right: cx + w / 2, top: pin.bottom + gap, bottom: pin.bottom + gap + h },
-      { left: cx - w / 2, right: cx + w / 2, top: pin.top - gap - h, bottom: pin.top - gap },
-      { left: pin.right + gap, right: pin.right + gap + w, top: cy - h / 2, bottom: cy + h / 2 },
-      { left: pin.left - gap - w, right: pin.left - gap, top: cy - h / 2, bottom: cy + h / 2 },
-    ];
-  }
   function declutter() {
     clearTimeout(dcT);
     dcT = setTimeout(() => {
@@ -306,20 +296,24 @@
       const kept = [...box.querySelectorAll(".stop-lbl")].map((e) => e.getBoundingClientRect());
       kept.push(...chromeRects());
       const hit = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
-      const inside = (a) => a.right > br.left + 2 && a.left < br.right - 2 && a.bottom > br.top + 2 && a.top < br.bottom - 2;
+      // 자리를 정한 뒤 실제 사각형을 잰다. 지도 밖으로 나가거나 알약·위치 버튼과 겹치면 다른 면을 보고, 그것도 안 되면 숨긴다.
+      const fits = (r) => r.width > 2 && r.left >= br.left && r.right <= br.right && r.top >= br.top && r.bottom <= br.bottom && !kept.some((k) => hit(r, k));
       items.forEach((x) => {
-        const spots = labelSpots(x.e, x.pr);
         let placed = -1;
-        for (let i = 0; i < spots.length; i++) {
-          if (!inside(spots[i])) continue;
-          if (kept.some((k) => hit(spots[i], k))) continue;
+        let spot = null;
+        for (let i = 0; i < SLOTS.length; i++) {
+          SLOTS.forEach((s) => x.e.classList.remove(s));
+          x.e.classList.remove("pl-hide");
+          x.e.classList.add(SLOTS[i]);
+          const r = x.e.getBoundingClientRect();
+          if (!fits(r)) continue;
           placed = i;
-          kept.push(spots[i]);
+          spot = { left: r.left, right: r.right, top: r.top, bottom: r.bottom };
           break;
         }
         SLOTS.forEach((s) => x.e.classList.remove(s));
         if (placed < 0) x.e.classList.add("pl-hide");
-        else x.e.classList.add(SLOTS[placed]);
+        else { x.e.classList.add(SLOTS[placed]); kept.push(spot); }
       });
     }, 80);
   }
