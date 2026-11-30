@@ -25,7 +25,7 @@
   const fav = store.get(LS.fav);
   const vis = store.get(LS.vis);
 
-  const state = { q: "", region: "all", cats: new Set(), level: 0, prices: new Set(), books: new Set(), areas: new Set(), favOnly: false, hideVisited: false, openNow: false, easyWait: false, noSmoke: false, strong: false, me: null, sort: "level", tripDay: null, when: "" };
+  const state = { q: "", region: "all", cats: new Set(), level: 0, prices: new Set(), books: new Set(), areas: new Set(), favOnly: false, hideVisited: false, openNow: false, easyWait: false, noSmoke: false, strong: false, me: null, sort: "level", tripDay: null, when: "", onlyIds: null, savory: false, walkM: 0, anchor: null };
   const BOOK = Object.fromEntries((D.bookingTypes || []).map((b) => [b.name, b]));
   const BOOK_SHORT = { "앱예약": "온라인 예약", "전화예약만": "전화 예약만", "원격줄서기": "원격 번호표", "현장방문": "예약 없이 방문" };
   const resLabel = (r) => (r.reservation === "필수" ? " · 예약 필수" : "");
@@ -643,6 +643,8 @@
   const waitBadge = (r) => {
     const lv = waitLv(r);
     if (lv === null) return "";
+    const st = planStatus(r) || openStatus(r);
+    if (st && (st.s === "off" || st.s === "closed" || st.s === "lo")) return "";
     return `<span class="badge wt wt${lv}" title="최근 후기 기반 예상(피크 시간)">⏳ ${WAIT_SHORT[lv]}</span>`;
   };
   // 웨이팅 짧은 곳: 예상 15분 이하이거나 온라인 예약 가능
@@ -1087,6 +1089,9 @@
       (!state.prices.size || state.prices.has(r.price_level)) &&
       (!state.books.size || state.books.has(r.booking_type || "미확인")) &&
       (!state.favOnly || fav.has(r.id)) &&
+      (!state.onlyIds || state.onlyIds.has(r.id)) &&
+      (!state.savory || !(window.TripLib && TripLib.sweetShop(r))) &&
+      (!state.walkM || metersFrom(r) <= state.walkM) &&
       (!state.openNow || openOk(r)) &&
       (!state.easyWait || easyWait(r)) &&
       (!state.noSmoke || noSmoke(r)) &&
@@ -1101,6 +1106,11 @@
       grating: (a, b) => (b.google_rating || 0) - (a.google_rating || 0) || (b.google_reviews || 0) - (a.google_reviews || 0),
       quiet: (a, b) => qOf(b).s - qOf(a).s || (b.tabelog_score || 0) - (a.tabelog_score || 0),
     };
+    if (state.walkM || state.onlyIds) {
+      out.forEach((r) => { r._d = metersFrom(r); });
+      out.sort((a, b) => (walkInOk(a) ? 0 : 1) - (walkInOk(b) ? 0 : 1) || a._d - b._d);
+      return out;
+    }
     const hotel = refHotelSort();
     if (hotel) { out.forEach((r) => { r._d = map.distance(hotel, [r.lat, r.lng]); }); out.sort((a, b) => a._d - b._d); return out; }
     if (state.me) out.forEach((r) => { r._d = map.distance(state.me, [r.lat, r.lng]); });
@@ -1187,7 +1197,7 @@
     update();
   }
   function clearFilters() {
-    Object.assign(state, { q: "", region: "all", level: 0, favOnly: false, hideVisited: false, openNow: false, easyWait: false, noSmoke: false, strong: false, tripDay: null });
+    Object.assign(state, { q: "", region: "all", level: 0, favOnly: false, hideVisited: false, openNow: false, easyWait: false, noSmoke: false, strong: false, tripDay: null, onlyIds: null, savory: false, walkM: 0, anchor: null });
     state.cats.clear(); state.prices.clear(); state.books.clear(); state.areas.clear(); $("q").value = "";
     update(true);
   }
@@ -1346,9 +1356,28 @@
   // 직선거리 × 1.25(길 돌아가는 몫) ÷ 분당 80m → '약 N분'
   const walk = (m) => (m <= 2500 ? `🚶 약 ${Math.max(1, Math.round((m * 1.25) / 80))}분 · ${fmtDist(m)}` : `🚃 ${fmtDist(m)}`);
 
+  function anchorLL() {
+    if (state.me) return { lat: state.me.lat, lng: state.me.lng };
+    if (state.anchor) return state.anchor;
+    return null;
+  }
+  function metersFrom(r) {
+    const o = anchorLL();
+    if (!o || r.lat == null || !window.TripLib) return Infinity;
+    return TripLib.dist(o, r);
+  }
   function renderList(rs) {
     const ol = $("list");
-    if (state.inView && !listOnly()) { const b = map.getBounds(); rs = rs.filter((r) => b.contains([r.lat, r.lng])); }
+    if (state.inView && !listOnly()) {
+      const b = map.getBounds();
+      const inside = rs.filter((r) => b.contains([r.lat, r.lng]));
+      if (inside.some((r) => openOk(r))) rs = inside;
+      else {
+        const c = map.getCenter();
+        const extra = rs.filter((r) => openOk(r) && map.distance(c, [r.lat, r.lng]) <= 1200);
+        rs = extra.length ? extra : inside;
+      }
+    }
     const nearN = state.me && !state.inView ? rs.filter((r) => r._d != null && r._d <= 1200).length : null;
     const qNorm = norm(state.q || "");
     const gyuNote = qNorm.includes("규카츠") && !rs.some((r) => lineHas(r, "규카츠"));
@@ -1476,7 +1505,7 @@
     if (!m) return;
     const hidden = listOnly() ? !current.some((x) => x.id === id) : !cluster.hasLayer(m);
     if (hidden) { // 필터에 걸려 숨겨진 경우 필터 해제
-      Object.assign(state, { q: "", region: "all", level: 0, favOnly: false, hideVisited: false, openNow: false, easyWait: false, noSmoke: false, strong: false, tripDay: null });
+      Object.assign(state, { q: "", region: "all", level: 0, favOnly: false, hideVisited: false, openNow: false, easyWait: false, noSmoke: false, strong: false, tripDay: null, onlyIds: null, savory: false, walkM: 0, anchor: null });
       state.cats.clear(); state.prices.clear(); state.books.clear(); state.areas.clear(); $("q").value = "";
       update();
       toast("필터에 가려진 가게라 필터를 해제하고 보여드려요");
@@ -1889,7 +1918,7 @@
   setInterval(() => { if (state.openNow) update(); else renderList(current); refreshPins(); }, 5 * 60 * 1000); // 영업 상태 5분마다 갱신
   $("hideVisited").addEventListener("click", () => { state.hideVisited = !state.hideVisited; update(); });
   $("reset").addEventListener("click", () => {
-    Object.assign(state, { q: "", region: "all", level: 0, favOnly: false, hideVisited: false, openNow: false, easyWait: false, noSmoke: false, strong: false, me: null, sort: "level", tripDay: null });
+    Object.assign(state, { q: "", region: "all", level: 0, favOnly: false, hideVisited: false, openNow: false, easyWait: false, noSmoke: false, strong: false, me: null, sort: "level", tripDay: null, onlyIds: null, savory: false, walkM: 0, anchor: null });
     $("sort").value = "level";
     state.cats.clear(); state.prices.clear(); state.books.clear(); state.areas.clear(); $("q").value = "";
     if (watchId !== null) stopLocate();
@@ -2478,7 +2507,8 @@
   const b64d = (s) => decodeURIComponent(escape(atob(s.replace(/-/g, "+").replace(/_/g, "/"))));
   function shareTrip() {
     const data = { h: hotel ? [hotel.name || "숙소", +hotel.lat.toFixed(5), +hotel.lng.toFixed(5)] : null,
-      d: trip.days.map((d) => ({ t: d.date || "", m: d.meal || "", s: d.stops.map((s) => [s.n, +(+s.lat).toFixed(5), +(+s.lng).toFixed(5)]) })), r: trip.radius };
+      d: trip.days.map((d) => ({ t: d.date || "", m: d.meal || "", s: d.stops.map((s) => [s.n, +(+s.lat).toFixed(5), +(+s.lng).toFixed(5)]) })), r: trip.radius,
+      p: window.TripLib ? TripLib.sharePicks(TripLib.loadPicks(localStorage)) : {} };
     const url = "https://tkdrn416.github.io/matzip/#trip=" + b64e(JSON.stringify(data));
     const lines = trip.days.map((d) => `${dayLabel(d)}: ${d.stops.map((s) => s.n).join(" → ") || "-"}`).join("\n");
     shareOrCopy("우리 여행 동선", `🧳 우리 여행 동선${hotel ? `\n🏨 ${hotel.name || "숙소"}` : ""}\n${lines}\n\n이 링크를 열면 맛집 지도에 동선이 그대로 들어가요:\n${url}`);
@@ -2493,6 +2523,7 @@
       if ((trip.days.some((d) => d.stops.length) || hotel) && !confirm("일행이 보낸 동선을 불러올까요? (지금 저장된 동선은 바뀌어요)")) return true;
       trip.days = days; trip.sel = days[0] ? days[0].id : null; if (data.r) trip.radius = +data.r;
       if (data.h) { hotel = { name: data.h[0], lat: +data.h[1], lng: +data.h[2] }; saveHotel(); }
+      if (window.TripLib && data.p) TripLib.applySharePicks(localStorage, data);
       saveTrip(); setTimeout(openTrip, 300); toast("동선을 불러왔어요");
     } catch (e) { toast("동선 링크를 읽지 못했어요"); }
     return true;
@@ -2524,6 +2555,17 @@
   } catch (e) { /* */ }
   $("sub").textContent = Object.entries(D.regions).map(([k, v]) => `${v.ko} ${R.filter((r) => r.region === k).length}`).join(" · ") + ` · 총 ${R.length}곳`;
   $("gen").textContent = `데이터 기준일 ${D.generated}`;
+  function applyHere(slot) {
+    state.onlyIds = null; state.savory = false; state.walkM = 0; state.anchor = null;
+    if (!slot || !window.TripLib || !TripLib.hereFilter) return;
+    const rule = TripLib.hereFilter(slot, jstNow());
+    if (!rule) return;
+    state.openNow = !!rule.open;
+    if (rule.ids && rule.ids.length) state.onlyIds = new Set(rule.ids);
+    state.savory = !!rule.savory;
+    if (rule.lat != null) state.anchor = { lat: rule.lat, lng: rule.lng };
+    if (rule.meters) state.walkM = rule.meters;
+  }
   function applySlot(slot) {
     if (!slot) { state.when = ""; if ($("when")) $("when").value = ""; return false; }
     let key = "d" + slot.date + slot.time;
@@ -2594,7 +2636,7 @@
     const today = trip.days.find((d) => d.date === jstNow().date && d.stops.length);
     if (today) { state.tripDay = today.id; setTimeout(() => toast(`오늘(${dayLabel(today)}) 동선 근처로 보여 드려요 — 끄려면 ✕ 해제`), 800); }
   }
-  if (window.TripLib) applySlot(TripLib.ensureMeal(localStorage, jstNow()));
+  if (window.TripLib) { const meal = TripLib.ensureMeal(localStorage, jstNow()); applySlot(meal); applyHere(meal); }
   // 빈 칸에서 온 링크: 그 끼니와 그날의 동네(12/29 점심은 나라)만 보여 준다
   (() => {
     const raw = decodeURIComponent(location.hash.replace(/^#/, ""));
@@ -2605,6 +2647,7 @@
     history.replaceState(null, "", location.pathname + location.search);
     TripLib.writeMeal(localStorage, slot);
     applySlot(slot);
+    applyHere(slot);
     const focus = TripLib.slotFocus(slot);
     if (focus && focus.region) { state.region = focus.region; state.areas.clear(); }
     state.openNow = true;

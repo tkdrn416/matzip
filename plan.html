@@ -14,7 +14,6 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
-<link rel="stylesheet" href="assets/vendor/maplibre/maplibre-gl.css">
 <link rel="stylesheet" href="assets/page.css">
 <link rel="stylesheet" href="assets/nav.css">
 </head>
@@ -28,14 +27,30 @@
 <main id="main"></main>
 <p class="foot">📌 내 동선·찜·메모·체크·고른 끼니는 이 기기에만 저장돼요. <button type="button" class="linkbtn" id="saveTrip">여행용으로 저장</button> <span id="saveProg" aria-live="polite"></span> 일행과 맞추려면 맛집 지도 → 🧳 내 동선 → "일행에게 동선 보내기". 영업시간·휴무는 자주 바뀌어요(특히 연말).</p>
 <div class="toast" id="toast" role="status" hidden></div>
-<script src="assets/vendor/leaflet/leaflet.js"></script>
-<script src="assets/vendor/maplibre/maplibre-gl.js"></script>
-<script src="assets/vendor/maplibre/leaflet-maplibre-gl.js"></script>
-<script src="data/restaurants.js"></script>
 <script src="data/our_hotels.js"></script>
 <script src="data/trip_plan.js"></script>
 <script src="assets/trip-lib.js"></script>
 <script src="assets/plan.js"></script>
+<script>
+  function loadScript(src) {
+    return new Promise(function (ok, no) {
+      var s = document.createElement("script");
+      s.src = src; s.onload = ok; s.onerror = no;
+      document.body.appendChild(s);
+    });
+  }
+  (async function () {
+    var css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "assets/vendor/maplibre/maplibre-gl.css";
+    document.head.appendChild(css);
+    await loadScript("assets/vendor/leaflet/leaflet.js");
+    await loadScript("assets/vendor/maplibre/maplibre-gl.js");
+    await loadScript("assets/vendor/maplibre/leaflet-maplibre-gl.js");
+    await loadScript("data/restaurants.js");
+    if (window.planDataReady) window.planDataReady();
+  })();
+</script>
 <script>
   if ("serviceWorker" in navigator && location.protocol === "https:" && window.top === window.self) {
     let swOnce = false;

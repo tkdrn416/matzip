@@ -5,10 +5,18 @@
   const P = window.MATZIP_TRIP_PLAN;
   const HOTELS = window.MATZIP_OUR_HOTELS || [];
   const HB = Object.fromEntries(HOTELS.map((h) => [h.id, h]));
-  const D = window.MATZIP || { restaurants: [], categories: [], regions: {} };
-  const BY = new Map(D.restaurants.map((r) => [r.id, r]));
-  (window.MATZIP_OUR_EXTRAS || []).forEach((x) => BY.set(x.id, { ...x, extra: true }));
-  const CAT = Object.fromEntries((D.categories || []).map((c) => [c.name, c]));
+  let D = window.MATZIP || { restaurants: [], categories: [], regions: {} };
+  let BY = new Map();
+  let CAT = {};
+  let dataReady = false;
+  function indexPlaces() {
+    D = window.MATZIP || { restaurants: [], categories: [], regions: {} };
+    BY = new Map((D.restaurants || []).map((r) => [r.id, r]));
+    (window.MATZIP_OUR_EXTRAS || []).forEach((x) => BY.set(x.id, { ...x, extra: true }));
+    CAT = Object.fromEntries((D.categories || []).map((c) => [c.name, c]));
+    dataReady = (D.restaurants || []).length > 0;
+  }
+  indexPlaces();
   const { esc, md, dLabel, dayStatus, dist, walkMin, icon, iconFor } = window.TripLib;
   const $ = (id) => document.getElementById(id);
   const ls = {
@@ -38,7 +46,7 @@
   }
   function slotHref(slot) {
     const focus = TripLib.slotFocus(slot);
-    if (focus && focus.region === "nara") return "./#slot=" + encodeURIComponent(TripLib.slotKey(slot));
+    if (TripLib.namedSlot(slot) || (focus && focus.region === "nara")) return "./#slot=" + encodeURIComponent(TripLib.slotKey(slot));
     return "near.html#" + slot.hotel;
   }
 
@@ -147,7 +155,7 @@
       const r = id && BY.get(id);
       const h = HB[slot.hotel];
       const focus = TripLib.slotFocus(slot);
-      const where = focus && focus.region === "nara" ? focus.n : ((h && h.short) || "호텔");
+      const where = TripLib.namedSlot(slot) || (focus && focus.region === "nara") ? focus.n : ((h && h.short) || "호텔");
       const on = cur && TripLib.slotKey(cur) === TripLib.slotKey(slot) ? " on" : "";
       if (!r) return `<button type="button" class="slot empty${on}" data-slot="${esc(TripLib.slotKey(slot))}"><b>${esc(slot.label)}</b><span>아직 없음 · ${esc(where)} 근처에서 고르기</span></button>`;
       const card = TripLib.slotCard(r, h, slot);
@@ -246,9 +254,8 @@
   // ---------- 준비
   function renderPrep() {
     const party = Math.min(6, Math.max(1, +ls.get("matzip:party", 2) || 2));
-    const nearIds = [];
-    HOTELS.forEach((h) => (h.sections || []).forEach((s) => (s.items || []).forEach((it) => nearIds.push(it.id))));
-    const calls = (window.TripLib ? TripLib.callTargets(D.restaurants, { saved: [...fav], near: nearIds, tier: 3 }) : []).slice().sort((a, b) => TripLib.callSlot(a).date.localeCompare(TripLib.callSlot(b).date) || TripLib.callSlot(a).time.localeCompare(TripLib.callSlot(b).time) || String(a.name_ko).localeCompare(b.name_ko, "ko"));
+    const pickIds = Object.values(TripLib.loadPicks(localStorage));
+    const calls = (window.TripLib ? TripLib.callTargets(D.restaurants, { chosen: true, saved: pickIds }) : []).slice().sort((a, b) => TripLib.callSlot(a).date.localeCompare(TripLib.callSlot(b).date) || TripLib.callSlot(a).time.localeCompare(TripLib.callSlot(b).time) || String(a.name_ko).localeCompare(b.name_ko, "ko"));
     const callGroups = [];
     calls.forEach((r) => {
       const slot = TripLib.callSlot(r);
@@ -262,16 +269,16 @@
       <div class="alert warn" style="margin-top:10px">⚠️ <b>연말 주의</b> — 12/29~31은 쉬거나 일찍 닫는 가게가 많아요. 일정 탭의 날짜마다 우리 추천집 중 <b>그날 쉬는 곳</b>을 자동으로 보여 줘요. 그래도 가기 전 인스타·타베로그 공지 확인!</div>
       <div class="sec-h"><h2>우리 숙소</h2></div>
       <div class="hrow">${HOTELS.map((h) => `<a class="hc ${h.id}" href="near.html#${h.id}"><span>${esc(h.city)} · ${esc(h.when)}</span><b>${esc(h.name)}</b><em>근처 맛집·카페 ›</em></a>`).join("")}</div>
-      <div class="sec-h"><h2>떠나기 전에 걸 전화</h2><small>예약 필수 · 연말 확인</small></div>
+      <div class="sec-h"><h2>출발 전 체크</h2><small>${P.checks.filter((c, i) => ckOn(i)).length}/${P.checks.length}</small></div>
+      <ul class="list card ck">${P.checks.map((c, i) => `<li class="${ckOn(i) ? "done" : ""}"><label><input type="checkbox" data-check="${i}" ${ckOn(i) ? "checked" : ""}><span>${esc(ckText(c))}</span></label></li>`).join("")}</ul>
+      <div class="sec-h"><h2>고른 칸에 걸 전화</h2><small>예약 필수 · 연말 확인</small></div>
       <div class="card pad partyline"><label>인원 <select id="party" aria-label="인원">${[1, 2, 3, 4, 5, 6].map((n) => `<option value="${n}"${n === party ? " selected" : ""}>${n}</option>`).join("")}</select>명</label><span>문장은 그 집 영업 안의 시각과 인원을 넣은 일본어예요. 복사해서 전화 전에 읽으면 됩니다.</span></div>
       ${callGroups.length ? callGroups.map((g) => `<div class="sec-h"><h2>${esc(g.slot.label)}</h2><small>${g.rows.length}곳</small></div><ul class="list card calls">${g.rows.map((r) => {
         const why = r.reservation === "필수" ? "예약 필수" : "연말 확인";
         const sent = window.TripLib.callSentence(r, party);
         const ja = window.TripLib.pointJa(r);
         return `<li><div class="call"><div><b>${esc(r.name_ko)}</b><span class="rm">${why}${r.dish ? " · 🍴 " + esc(r.dish) : ""}${ja ? " · " + esc(ja) : ""}</span><p class="sent">${esc(sent)}</p></div><a href="tel:${esc(String(r.phone).replace(/[^\d+]/g, ""))}">📞 ${esc(window.TripLib.localPhone(r.phone))}</a></div></li>`;
-      }).join("")}</ul>`).join("") : `<div class="empty card">찜·호텔 근처·최고 등급 중에 전화할 곳이 없어요.</div>`}
-      <div class="sec-h"><h2>출발 전 체크</h2><small>${P.checks.filter((c, i) => ckOn(i)).length}/${P.checks.length}</small></div>
-      <ul class="list card ck">${P.checks.map((c, i) => `<li class="${ckOn(i) ? "done" : ""}"><label><input type="checkbox" data-check="${i}" ${ckOn(i) ? "checked" : ""}><span>${esc(ckText(c))}</span></label></li>`).join("")}</ul>
+      }).join("")}</ul>`).join("") : `<div class="empty card">고른 칸 중에 전화할 곳이 없어요.</div>`}
       <div class="sec-h"><h2>이동 요약</h2></div>
       <ul class="list card mv">${P.moves.map(([a, b]) => `<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join("")}</ul>
       ${extraDays.length ? `<div class="sec-h"><h2>날짜 안 정한 내 동선</h2></div><div class="card pad">${extraDays.map((t) => `<div style="font-size:14px;line-height:1.6">${esc((t.stops || []).map((s) => s.n).join(" → "))}</div>`).join("")}<div class="btnrow"><a class="btn sec sm" href="./#plan-trip">✏️ 맛집 지도에서 날짜 정하기</a></div></div>` : ""}
@@ -309,6 +316,7 @@
     }
     const all = e.target.closest("[data-fillall]");
     if (all) {
+      if (!dataReady) { toast("가게 목록을 아직 받는 중이에요"); return; }
       const result = TripLib.fillSlots(D.restaurants, TripLib.loadPicks(localStorage), HOTELS);
       result.chosen.forEach(({ slot, place }) => {
         const res = TripLib.commitPick(localStorage, trip, slot, { n: place.name_ko, lat: place.lat, lng: place.lng, id: place.id });
@@ -363,6 +371,7 @@
   else if (h === "fav" || h === "prep") S.tab = h;
   if ($("saveTrip")) $("saveTrip").addEventListener("click", saveForTrip);
   render();
+  window.planDataReady = function () { indexPlaces(); render(); };
   async function saveForTrip() {
     const prog = $("saveProg"), btn = $("saveTrip");
     if (!window.caches) { prog.textContent = "https로 열어야 이 기기에 저장됩니다."; return; }
