@@ -141,6 +141,15 @@
   function dotsHtml(marks) {
     return `<span class="tdots">${(marks || []).map((m) => `<i class="td ${m.kind}" role="img" aria-label="${esc(m.name)}">${m.day}</i>`).join("")}</span>`;
   }
+  function savedMealName(slot) {
+    const key = TripLib.slotKey(slot);
+    const days = (trip && trip.days) || [];
+    for (let i = 0; i < days.length; i++) {
+      const hit = (days[i].stops || []).find((s) => s && s.kind === "meal" && s.slot === key && s.n);
+      if (hit) return hit.n;
+    }
+    return "";
+  }
   function currentSlot() {
     const r = TripLib.readMeal(localStorage);
     return r.kind === "slot" ? r.slot : null;
@@ -157,10 +166,14 @@
       const focus = TripLib.slotFocus(slot);
       const where = TripLib.namedSlot(slot) || (focus && focus.region === "nara") ? focus.n : ((h && h.short) || "호텔");
       const on = cur && TripLib.slotKey(cur) === TripLib.slotKey(slot) ? " on" : "";
+      if (!r && id && !dataReady) {
+        const saved = savedMealName(slot) || "고른 곳";
+        return `<div class="slot${on}"><div class="slot-h"><b>${esc(slot.label)}</b><span>${esc(saved)}</span></div><span class="slot-b">가게 목록을 받는 중</span></div>`;
+      }
       if (!r) return `<button type="button" class="slot empty${on}" data-slot="${esc(TripLib.slotKey(slot))}"><b>${esc(slot.label)}</b><span>아직 없음 · ${esc(where)} 근처에서 고르기</span></button>`;
       const card = TripLib.slotCard(r, h, slot);
       return `<div class="slot${on}"><button type="button" class="slot-h" data-slot="${esc(TripLib.slotKey(slot))}"><b>${esc(slot.label)}</b><span>${esc(r.name_ko)}</span></button>
-        <a class="slot-b" href="near.html#${esc(slot.hotel)}/${encodeURIComponent(r.id)}">${card.dish ? `<span class="rdish">🍴 ${esc(card.dish)}</span>` : ""}<span>🚶 ${card.walk == null ? "" : card.walk + "분 · "}${esc((h && h.short) || "")}</span>${dotsHtml(card.marks)}</a>
+        <a class="slot-b" href="near.html#${esc(slot.hotel)}/${encodeURIComponent(r.id)}">${card.dish ? `<span class="rdish">🍴 ${esc(card.dish)}</span>` : ""}<span>🚶 ${card.walk == null ? "" : card.walk + "분 · "}${esc(card.where || (h && h.short) || "")}</span>${dotsHtml(card.marks)}</a>
         <button type="button" class="linkbtn slot-x" data-clear="${esc(TripLib.slotKey(slot))}">빼기</button></div>`;
     }).join("");
     return `<div class="sec-h"><h2>이 날의 한 끼</h2><small>지도·목록·호텔 근처의 ‘이걸로’가 이 칸을 채워요</small></div><div class="slots">${cards}</div><button type="button" class="linkbtn slot-x" data-fillall>빈 칸 채우기</button>`;

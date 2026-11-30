@@ -435,7 +435,7 @@
   function mealPast(slot, now) {
     if (!slot || !now || !now.date) return false;
     if (slot.date < now.date) return true;
-    return slot.date === now.date && now.min != null && toMin(slot.time) <= now.min;
+    return slot.date === now.date && now.min != null && toMin(slot.time) < now.min;
   }
   function activeMeal(store, now) {
     const r = readMeal(store);
@@ -530,14 +530,22 @@
   const PRICE_KO = { 1: "¥", 2: "¥¥", 3: "¥¥¥", 4: "¥¥¥¥" };
   function priceBand(r) { return PRICE_KO[r && r.price_level] || ""; }
   function bookBand(r) { return (r && (BOOK_KO[r.booking_type] || r.booking_type)) || ""; }
+  function cardOrigin(hotel, slot) {
+    const focus = slotFocus(slot);
+    if (focus && focus.lat != null && (namedSlot(slot) || focus.region === "nara")) return focus;
+    return hotel || null;
+  }
   function slotCard(r, hotel, slot) {
     if (!r || !slot) return null;
+    const origin = cardOrigin(hotel, slot);
+    const focused = origin && origin !== hotel;
     return {
       id: r.id,
       name: r.name_ko || "",
       dish: pointLine(r),
       marks: tripMarks(r, toMin(slot.time)),
-      walk: hotel && hotel.lat != null ? walkMin(dist(hotel, r)) : null,
+      walk: origin && origin.lat != null ? walkMin(dist(origin, r)) : null,
+      where: focused ? (origin.n || "") : "",
       price: priceBand(r),
       book: bookBand(r),
     };

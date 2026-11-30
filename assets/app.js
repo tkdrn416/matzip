@@ -1165,6 +1165,7 @@
     if (state.easyWait) f.push("웨이팅 없이");
     if (state.favOnly) f.push("찜만");
     if (state.hideVisited) f.push("방문 숨김");
+    if (pinLabel()) f.push(pinLabel());
     if (state.q) f.push(`"${state.q}"`);
     if (state.tripDay) { const d = dayById(state.tripDay); if (d) f.unshift(`🧳 ${dayLabel(d)} 동선${d.date && d.meal ? " · " + mealLabel(d.meal) : ""}`); }
     return f;
@@ -1185,7 +1186,19 @@
     if (state.q) add("q", `"${state.q}"`);
     if (state.favOnly) add("favOnly", "찜만");
     if (state.strong) add("strong", "근거 3개+");
+    if (pinLabel()) add("pin", pinLabel());
     return B.join("") + '<button type="button" class="chip" data-unblock="all">모두 해제</button>';
+  }
+  function pinLabel() {
+    if (state.onlyIds && state.onlyIds.size) return "아라시야마 " + state.onlyIds.size + "곳";
+    if (state.savory && state.walkM) return "나라공원 1.2km";
+    return "";
+  }
+  function clearPin() {
+    state.onlyIds = null;
+    state.savory = false;
+    state.walkM = 0;
+    state.anchor = null;
   }
   function unblock(k) {
     if (k === "all") return clearFilters();
@@ -1193,6 +1206,7 @@
     else if (k === "region") { state.region = "all"; state.areas.clear(); }
     else if (k === "q") { state.q = ""; $("q").value = ""; }
     else if (k === "tripDay") state.tripDay = null;
+    else if (k === "pin") clearPin();
     else state[k] = false;
     update();
   }
@@ -1212,6 +1226,7 @@
   let renderChips = function () {
     const rc = $("regionChips"); rc.innerHTML = "";
     rc.append(allChip(chip("전체", state.region === "all", () => { state.region = "all"; state.areas.clear(); update(true); }, R.length)));
+    if (pinLabel()) rc.append(chip(pinLabel(), true, () => { clearPin(); update(true); }));
     Object.entries(D.regions).forEach(([k, v]) => {
       const n = R.filter((r) => r.region === k).length;
       if (n) rc.append(chip(v.ko, state.region === k, () => { state.region = k; state.areas.clear(); update(true); }, n));
@@ -1847,8 +1862,8 @@
     state.when = e.target.value;
     const w = WHEN[state.when];
     if (window.TripLib) {
-      if (w) TripLib.writeMeal(localStorage, resolveWhen(w));
-      else if (!state.when) TripLib.writeMeal(localStorage, null);
+      const written = w ? TripLib.writeMeal(localStorage, resolveWhen(w)) : (!state.when ? TripLib.writeMeal(localStorage, null) : null);
+      applyHere(written);
     }
     update();
     if (state.when) toast(`${(WHEN[state.when] && WHEN[state.when].label) || ""} 기준으로 영업 여부를 보여 드려요 (🟢를 켜면 그때 여는 곳만)`);
@@ -2556,15 +2571,25 @@
   $("sub").textContent = Object.entries(D.regions).map(([k, v]) => `${v.ko} ${R.filter((r) => r.region === k).length}`).join(" · ") + ` · 총 ${R.length}곳`;
   $("gen").textContent = `데이터 기준일 ${D.generated}`;
   function applyHere(slot) {
+    const hadPin = !!(state.onlyIds || state.savory || state.walkM);
     state.onlyIds = null; state.savory = false; state.walkM = 0; state.anchor = null;
-    if (!slot || !window.TripLib || !TripLib.hereFilter) return;
+    if (!slot || !window.TripLib || !TripLib.hereFilter) {
+      if (hadPin) { state.region = "all"; state.areas.clear(); }
+      return;
+    }
     const rule = TripLib.hereFilter(slot, jstNow());
-    if (!rule) return;
+    if (!rule) {
+      if (hadPin) { state.region = "all"; state.areas.clear(); }
+      return;
+    }
     state.openNow = !!rule.open;
     if (rule.ids && rule.ids.length) state.onlyIds = new Set(rule.ids);
     state.savory = !!rule.savory;
     if (rule.lat != null) state.anchor = { lat: rule.lat, lng: rule.lng };
     if (rule.meters) state.walkM = rule.meters;
+    const focus = TripLib.slotFocus(slot);
+    if (focus && focus.region) { state.region = focus.region; state.areas.clear(); }
+    if (!NOMAP && rule.lat != null) map.setView([rule.lat, rule.lng], 15, { animate: false });
   }
   function applySlot(slot) {
     if (!slot) { state.when = ""; if ($("when")) $("when").value = ""; return false; }
@@ -2587,7 +2612,9 @@
   function armNextMeal() {
     // 목록 페이지도 지도와 같은 끼니로 연다. 지도를 옮기는 일은 focusNextMeal 쪽에 둔다.
     if (!window.TripLib) return false;
-    return applySlot(TripLib.ensureMeal(localStorage, jstNow()));
+    const slot = TripLib.ensureMeal(localStorage, jstNow());
+    applyHere(slot);
+    return applySlot(slot);
   }
   armNextMeal();
   PIN_STATUS = true;
