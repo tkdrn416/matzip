@@ -1402,7 +1402,8 @@
     if (!rs.length) {
       const q = state.q ? state.q + (state.region !== "all" ? " " + D.regions[state.region].ko : "") : "";
       const gyuEmpty = qNorm.includes("규카츠") ? "규카츠 전문점은 없고, 비프카츠가 있는 곳만 있어요.<br>" : "";
-      ol.innerHTML = '<li class="empty">' + gyuEmpty + '조건에 맞는 곳이 없어요.' + (state.q
+      const mealNote = (window.TripLib && TripLib.dayNote(mealNow())) || "";
+      ol.innerHTML = (mealNote ? `<li class="empty note">${esc(mealNote)}</li>` : "") + '<li class="empty">' + gyuEmpty + '조건에 맞는 곳이 없어요.' + (state.q
         ? `<br>이 DB에 없는 가게일 수 있어요 (타베로그 기준 미달·폐점·소개제 등은 뺐어요).<br><a class="cta nav" style="display:inline-block;margin-top:10px" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}" target="_blank" rel="noopener">🔎 구글맵에서 "${esc(state.q)}" 찾기</a>`
         : "") + (activeFilters().length ? `<div class="unblock"><span>이 조건을 빼 보세요:</span>${unblockBtns()}</div>` : "") + "</li>";
       return;
@@ -1427,7 +1428,9 @@
     // 아직 안 나온 경유지(맛집 0곳 포함) 머리글을 순서대로
     const headsUntil = (i) => { let h = ""; while (gNext < gpts.length && gpts[gNext].i <= i) { h += gHead(gpts[gNext]); gNext++; } return h; };
     const gyuHead = gyuNote ? `<li class="empty note">규카츠 전문점은 없고, 비프카츠가 있는 곳만 있어요.</li>` : "";
-    ol.innerHTML = favHead + gyuHead + rs.map((r) => {
+    const mealNote = (window.TripLib && TripLib.dayNote(mealNow())) || "";
+    const noteHead = mealNote ? `<li class="empty note">${esc(mealNote)}</li>` : "";
+    ol.innerHTML = favHead + noteHead + gyuHead + rs.map((r) => {
       const head = grp ? headsUntil(r._trip.i) : "";
       return head + `<li class="item${vis.has(r.id) ? " visited" : ""}${state.open === r.id ? " open" : ""}" data-id="${r.id}">
         ${thumbHtml(r)}
@@ -1518,14 +1521,17 @@
   function openPlace(id, scrollList) {
     const m = markers.get(id);
     if (!m) return;
-    const hidden = listOnly() ? !current.some((x) => x.id === id) : !cluster.hasLayer(m);
-    if (hidden) { // 필터에 걸려 숨겨진 경우 필터 해제
-      Object.assign(state, { q: "", region: "all", level: 0, favOnly: false, hideVisited: false, openNow: false, easyWait: false, noSmoke: false, strong: false, tripDay: null, onlyIds: null, savory: false, walkM: 0, anchor: null });
-      state.cats.clear(); state.prices.clear(); state.books.clear(); state.areas.clear(); $("q").value = "";
-      update();
-      toast("필터에 가려진 가게라 필터를 해제하고 보여드려요");
-    }
     const r = R.find((x) => x.id === id);
+    if (!r) return;
+    const hidden = listOnly() ? !current.some((x) => x.id === id) : !cluster.hasLayer(m);
+    if (hidden) {
+      pushPlace(id);
+      if (listOnly()) { state.open = id; renderList(current); return; }
+      map.setView([r.lat, r.lng], Math.max(map.getZoom(), 16), { animate: false });
+      if (USE_CARD) showCard(r);
+      else m.openPopup();
+      return;
+    }
     if (listOnly()) {
       if (state.open !== id) { state.open = id; renderList(current); }
       pushPlace(id);
@@ -1578,6 +1584,8 @@
     if (curMode() === "split") setViewMode("map"); // 작은 지도에선 카드가 잘림 → 지도 크게
     card.hidden = false;
     card.dataset.id = r.id;
+    const early = $("shopEarly");
+    if (early) early.hidden = true;
     setTimeout(() => { // 핀이 카드에 가리지 않게
       const pt = map.latLngToContainerPoint(markers.get(r.id).getLatLng()), h = map.getSize().y, top = h - card.offsetHeight - 24;
       if (pt.y > top || pt.y < 70) map.panBy([0, pt.y - Math.max(90, top / 2)]);
@@ -1762,6 +1770,7 @@
     const slot = mealNow();
     if (!slot || !r || !window.TripLib) { toast("끼니를 먼저 고르세요"); return; }
     const on = TripLib.loadPicks(localStorage)[TripLib.slotKey(slot)] === r.id;
+    if (!on && TripLib.slotClosed(r, slot)) { toast(`${slot.label}에는 쉬어요`); return; }
     const res = TripLib.commitPick(localStorage, trip, slot, on ? null : { n: r.name_ko, lat: r.lat, lng: r.lng, id: r.id });
     if (!res.ok) { toast("이 시각은 고르는 칸이 없어요"); return; }
     trip.days = res.trip.days;
@@ -1783,8 +1792,9 @@
     if (!slot) return "";
     const choose = TripLib.chooseSlots().some((s) => TripLib.slotKey(s) === TripLib.slotKey(slot));
     const on = TripLib.loadPicks(localStorage)[TripLib.slotKey(slot)] === r.id;
+    const shut = !on && TripLib.slotClosed(r, slot);
     const cmp = TripLib.loadCmp(localStorage, slot);
-    const pick = choose ? `<button type="button" class="cta pick" data-act="pick" data-id="${r.id}">${on ? "이 끼니에서 빼기" : esc(slot.label) + "에 이걸로"}</button>` : "";
+    const pick = choose ? `<button type="button" class="cta pick" data-act="pick" data-id="${r.id}"${shut ? " disabled" : ""}>${on ? "이 끼니에서 빼기" : shut ? esc(slot.label) + " 휴무" : esc(slot.label) + "에 이걸로"}</button>` : "";
     const cmpBtn = slot.meal === "dinner" ? `<button type="button" class="cta conc" data-act="cmp" data-id="${r.id}">${cmp.includes(r.id) ? "비교에서 빼기" : "저녁 비교"}</button>` : "";
     if (!pick && !cmpBtn) return "";
     return `<div class="btns two pickrow">${pick}${cmpBtn}</div>`;

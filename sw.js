@@ -17,7 +17,7 @@ const TILE_MAX = 1500;
 const TILE_HOSTS = ["tiles.openfreemap.org", "cdn.jsdelivr.net"]; // 지도 타일 + 웹폰트(Pretendard)
 const SHELL = [
   "./", "./index.html", "./list.html", "./manifest.webmanifest",
-  "./assets/style.css", "./assets/app.js", "./assets/nomap.js", "./hotels.html", "./assets/hotels.js", "./assets/hotels.css", "./data/hotels.js", "./near.html", "./assets/near.js", "./plan.html", "./assets/plan.js", "./assets/page.css", "./assets/nav.css", "./assets/trip-lib.js", "./data/our_hotels.js", "./data/trip_plan.js", "./data/streets.js", "./assets/config.js", "./data/restaurants.js", "./data/landmarks.js",
+  "./assets/style.css", "./assets/app.js", "./assets/nomap.js", "./assets/early-card.js", "./assets/early-paint.js", "./hotels.html", "./assets/hotels.js", "./assets/hotels.css", "./data/hotels.js", "./near.html", "./assets/near.js", "./plan.html", "./assets/plan.js", "./assets/page.css", "./assets/nav.css", "./assets/trip-lib.js", "./data/our_hotels.js", "./data/trip_plan.js", "./data/streets.js", "./assets/config.js", "./data/restaurants.js", "./data/landmarks.js",
   "./assets/icons/icon-192.png",
 ];
 self.addEventListener("install", (e) => {

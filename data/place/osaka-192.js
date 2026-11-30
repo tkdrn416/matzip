@@ -1,0 +1,1 @@
+window.MATZIP_CARD={"id":"osaka-192","name_ko":"스가타","name_ja":"象 SUGATA","category":"야키토리·닭요리","area":"우메다·오사카역","region":"osaka","dish":"숯불 야키토리 코스 (焼鳥)","dish_ja":"焼鳥","hours_note":"타베로그에 영업시간·휴무일 미기재","reservation":"가능","booking_type":"앱예약","lat":34.702088,"lng":135.491461,"price_level":4};

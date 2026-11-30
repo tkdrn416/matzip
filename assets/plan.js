@@ -73,7 +73,14 @@
     $("dayRow").hidden = S.tab !== "day";
     $("dpills").innerHTML = P.days.map((d, i) => { const x = md(d.d); return `<button type="button" class="dpill${d.d === jst ? " today" : ""}" role="tab" data-day="${d.d}" aria-selected="${S.day === d.d}"><span>${i + 1}일차</span><b>${x.m}/${x.d}</b><span>${WK[x.w]} · ${esc(cityKo(d))}</span></button>`; }).join("");
     const on = $("dpills").querySelector('[aria-selected="true"]');
-    if (on) on.scrollIntoView({ inline: "center", block: "nearest" });
+    const row = $("dpills");
+    if (on && row && row.clientWidth) {
+      const pad = 12;
+      const left = on.offsetLeft - pad;
+      const right = on.offsetLeft + on.offsetWidth + pad;
+      if (left < row.scrollLeft) row.scrollLeft = Math.max(0, left);
+      else if (right > row.scrollLeft + row.clientWidth) row.scrollLeft = right - row.clientWidth;
+    }
   }
 
   // ---------- 일정: 하루
@@ -166,14 +173,19 @@
       const focus = TripLib.slotFocus(slot);
       const where = TripLib.namedSlot(slot) || (focus && focus.region === "nara") ? focus.n : ((h && h.short) || "호텔");
       const on = cur && TripLib.slotKey(cur) === TripLib.slotKey(slot) ? " on" : "";
+      const named = TripLib.namedSlot(slot);
+      const hint = named && named.names && named.names.length ? named.names.join(" · ") : `${where} 근처에서 고르기`;
+      const note = TripLib.dayNote(slot);
+      const noteHtml = note ? `<span class="rdish">${esc(note)}</span>` : "";
       if (!r && id && !dataReady) {
         const saved = savedMealName(slot) || "고른 곳";
-        return `<div class="slot${on}"><div class="slot-h"><b>${esc(slot.label)}</b><span>${esc(saved)}</span></div><span class="slot-b">가게 목록을 받는 중</span></div>`;
+        return `<div class="slot${on}"><div class="slot-h"><b>${esc(slot.label)}</b><span>${esc(saved)}</span></div><span class="slot-b">가게 목록을 받는 중</span>${noteHtml}</div>`;
       }
-      if (!r) return `<button type="button" class="slot empty${on}" data-slot="${esc(TripLib.slotKey(slot))}"><b>${esc(slot.label)}</b><span>아직 없음 · ${esc(where)} 근처에서 고르기</span></button>`;
+      if (!r) return `<button type="button" class="slot empty${on}" data-slot="${esc(TripLib.slotKey(slot))}"><b>${esc(slot.label)}</b><span>아직 없음 · ${esc(hint)}</span>${noteHtml}</button>`;
       const card = TripLib.slotCard(r, h, slot);
-      return `<div class="slot${on}"><button type="button" class="slot-h" data-slot="${esc(TripLib.slotKey(slot))}"><b>${esc(slot.label)}</b><span>${esc(r.name_ko)}</span></button>
-        <a class="slot-b" href="near.html#${esc(slot.hotel)}/${encodeURIComponent(r.id)}">${card.dish ? `<span class="rdish">🍴 ${esc(card.dish)}</span>` : ""}<span>🚶 ${card.walk == null ? "" : card.walk + "분 · "}${esc(card.where || (h && h.short) || "")}</span>${dotsHtml(card.marks)}</a>
+      const reserve = r.reservation === "권장" ? `<span class="rdish">예약 권장</span>` : "";
+      return `<div class="slot${on}"><button type="button" class="slot-h" data-slot="${esc(TripLib.slotKey(slot))}"><b>${esc(slot.label)}${r.reservation === "권장" ? " · 예약 권장" : ""}</b><span>${esc(r.name_ko)}</span></button>
+        <a class="slot-b" href="near.html#${esc(slot.hotel)}/${encodeURIComponent(r.id)}">${card.dish ? `<span class="rdish">🍴 ${esc(card.dish)}</span>` : ""}${reserve}<span>🚶 ${card.walk == null ? "" : card.walk + "분 · "}${esc(card.where || (h && h.short) || "")}</span>${noteHtml}${dotsHtml(card.marks)}</a>
         <button type="button" class="linkbtn slot-x" data-clear="${esc(TripLib.slotKey(slot))}">빼기</button></div>`;
     }).join("");
     return `<div class="sec-h"><h2>이 날의 한 끼</h2><small>지도·목록·호텔 근처의 ‘이걸로’가 이 칸을 채워요</small></div><div class="slots">${cards}</div><button type="button" class="linkbtn slot-x" data-fillall>빈 칸 채우기</button>`;
@@ -267,16 +279,19 @@
   // ---------- 준비
   function renderPrep() {
     const party = Math.min(6, Math.max(1, +ls.get("matzip:party", 2) || 2));
-    const pickIds = Object.values(TripLib.loadPicks(localStorage));
-    const calls = (window.TripLib ? TripLib.callTargets(D.restaurants, { chosen: true, saved: pickIds }) : []).slice().sort((a, b) => TripLib.callSlot(a).date.localeCompare(TripLib.callSlot(b).date) || TripLib.callSlot(a).time.localeCompare(TripLib.callSlot(b).time) || String(a.name_ko).localeCompare(b.name_ko, "ko"));
+    const picks = TripLib.loadPicks(localStorage);
+    const pickIds = Object.values(picks);
+    const calls = (window.TripLib ? TripLib.callTargets(D.restaurants, { chosen: true, saved: pickIds }) : []).slice().sort((a, b) => String(a.name_ko).localeCompare(b.name_ko, "ko"));
     const callGroups = [];
     calls.forEach((r) => {
-      const slot = TripLib.callSlot(r);
+      const pickedKey = Object.keys(picks).find((k) => picks[k] === r.id);
+      const slot = (pickedKey && TripLib.slotByKey(pickedKey)) || TripLib.callSlot(r);
       const key = slot.date + slot.meal;
       let g = callGroups.find((x) => x.key === key);
       if (!g) { g = { key, slot, rows: [] }; callGroups.push(g); }
       g.rows.push(r);
     });
+    callGroups.sort((a, b) => a.slot.date.localeCompare(b.slot.date) || String(a.slot.time).localeCompare(String(b.slot.time)));
     const extraDays = (trip.days || []).filter((t) => (t.stops || []).length && (!t.date || t.date < first || t.date > last));
     $("main").innerHTML = `
       <div class="alert warn" style="margin-top:10px">⚠️ <b>연말 주의</b> — 12/29~31은 쉬거나 일찍 닫는 가게가 많아요. 일정 탭의 날짜마다 우리 추천집 중 <b>그날 쉬는 곳</b>을 자동으로 보여 줘요. 그래도 가기 전 인스타·타베로그 공지 확인!</div>
@@ -284,11 +299,12 @@
       <div class="hrow">${HOTELS.map((h) => `<a class="hc ${h.id}" href="near.html#${h.id}"><span>${esc(h.city)} · ${esc(h.when)}</span><b>${esc(h.name)}</b><em>근처 맛집·카페 ›</em></a>`).join("")}</div>
       <div class="sec-h"><h2>출발 전 체크</h2><small>${P.checks.filter((c, i) => ckOn(i)).length}/${P.checks.length}</small></div>
       <ul class="list card ck">${P.checks.map((c, i) => `<li class="${ckOn(i) ? "done" : ""}"><label><input type="checkbox" data-check="${i}" ${ckOn(i) ? "checked" : ""}><span>${esc(ckText(c))}</span></label></li>`).join("")}</ul>
-      <div class="sec-h"><h2>고른 칸에 걸 전화</h2><small>예약 필수 · 연말 확인</small></div>
+      <div class="sec-h"><h2>고른 칸에 걸 전화</h2><small>예약 필수 · 예약 권장 · 연말 확인</small></div>
       <div class="card pad partyline"><label>인원 <select id="party" aria-label="인원">${[1, 2, 3, 4, 5, 6].map((n) => `<option value="${n}"${n === party ? " selected" : ""}>${n}</option>`).join("")}</select>명</label><span>문장은 그 집 영업 안의 시각과 인원을 넣은 일본어예요. 복사해서 전화 전에 읽으면 됩니다.</span></div>
       ${callGroups.length ? callGroups.map((g) => `<div class="sec-h"><h2>${esc(g.slot.label)}</h2><small>${g.rows.length}곳</small></div><ul class="list card calls">${g.rows.map((r) => {
-        const why = r.reservation === "필수" ? "예약 필수" : "연말 확인";
-        const sent = window.TripLib.callSentence(r, party);
+        const why = r.reservation === "필수" ? "예약 필수" : r.reservation === "권장" ? "예약 권장" : "연말 확인";
+        const pickedKey = Object.keys(picks).find((k) => picks[k] === r.id);
+        const sent = window.TripLib.callSentence(r, party, pickedKey ? TripLib.slotByKey(pickedKey) : null);
         const ja = window.TripLib.pointJa(r);
         return `<li><div class="call"><div><b>${esc(r.name_ko)}</b><span class="rm">${why}${r.dish ? " · 🍴 " + esc(r.dish) : ""}${ja ? " · " + esc(ja) : ""}</span><p class="sent">${esc(sent)}</p></div><a href="tel:${esc(String(r.phone).replace(/[^\d+]/g, ""))}">📞 ${esc(window.TripLib.localPhone(r.phone))}</a></div></li>`;
       }).join("")}</ul>`).join("") : `<div class="empty card">고른 칸 중에 전화할 곳이 없어요.</div>`}

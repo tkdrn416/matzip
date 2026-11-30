@@ -198,7 +198,8 @@
   }
   function mustBook(r) { return r && r.reservation === "필수"; }
   function callTargets(list, opt) {
-    const base = (list || []).filter((r) => r && r.phone && (mustBook(r) || yearEndUnconfirmed(r)));
+    const chosen = !!(opt && opt.chosen);
+    const base = (list || []).filter((r) => r && r.phone && (mustBook(r) || yearEndUnconfirmed(r) || (chosen && r.reservation === "권장")));
     if (!opt) return base;
     const saved = new Set(opt.saved || []);
     if (opt.chosen) return base.filter((r) => saved.has(r.id));
@@ -231,13 +232,13 @@
     return { date: ds, time, meal, label: `${x.m}/${x.d} ${meal}` };
   }
   function callWhen(r) { return callSlot(r).date; }
-  function callSentence(r, party) {
+  function callSentence(r, party, slot) {
     const n = party || 2;
-    const slot = callSlot(r);
-    const x = md(slot.date);
-    const when = slot.time ? `${x.m}月${x.d}日 ${jaClock(slot.time)}` : `${x.m}月${x.d}日`;
+    const use = slot && slot.date && dayStatus(r, slot.date, slot.time ? toMin(slot.time) : null).s !== "x" ? slot : callSlot(r);
+    const x = md(use.date);
+    const when = use.time ? `${x.m}月${x.d}日 ${jaClock(use.time)}` : `${x.m}月${x.d}日`;
     const dish = pointJa(r);
-    if (mustBook(r)) return `${when}、${n}名で${dish ? dish + "の予約" : "予約"}をお願いします。`;
+    if (mustBook(r) || (r && r.reservation === "권장")) return `${when}、${n}名で${dish ? dish + "の予約" : "予約"}をお願いします。`;
     return `${when}、${n}名で${dish ? dish + "、" : ""}行きたいです。営業していますか。`;
   }
   function nextMeal(now) {
@@ -307,7 +308,7 @@
   // 시간표가 이미 이름을 적은 점심. 12/28은 13:02 토롯코 전 아라시야마(다이젠·시게츠·보루타).
   function namedSlot(slot) {
     if (!slot || slot.date !== "2026-12-28" || slot.meal !== "lunch") return null;
-    return { ids: ["kyoto-059", "kyoto-139", "kyoto-056"], region: "kyoto", lat: 35.01287, lng: 135.67776, n: "아라시야마" };
+    return { ids: ["kyoto-059", "kyoto-139", "kyoto-056"], names: ["아라시야마 다이젠", "텐류지 시게츠", "보루타"], region: "kyoto", lat: 35.01287, lng: 135.67776, n: "아라시야마" };
   }
   function sweetShop(r) {
     return /화과자|디저트|카페|젤라또|빙수/.test(String((r && r.category) || ""));
@@ -431,6 +432,19 @@
     if (!slot) return null;
     store.setItem(MEAL_LS, JSON.stringify({ date: slot.date, time: slot.time }));
     return slot;
+  }
+  function slotClosed(r, slot) {
+    if (!r || !slot || !slot.date) return false;
+    return dayStatus(r, slot.date, toMin(slot.time)).s === "x";
+  }
+  function dayNote(slot) {
+    if (!slot || slot.date !== "2026-12-31") return "";
+    return "12/31(오미소카)은 일찍 닫는 가게가 많아요. 점심은 여는 걸 확인한 곳이나 역·공항 안에서";
+  }
+  function earlyCard(r, slot) {
+    if (!r || !r.name_ko) return null;
+    const st = slot && slot.date ? dayStatus(r, slot.date, toMin(slot.time)) : null;
+    return { name: r.name_ko, dish: pointLine(r), book: r.reservation || "", when: st && slot ? `${slot.label} ${st.t}` : "", closed: !!(st && st.s === "x") };
   }
   function mealPast(slot, now) {
     if (!slot || !now || !now.date) return false;
@@ -644,7 +658,7 @@
     }
     return out;
   }
-  const SHORTLIST = ["./", "./index.html", "./list.html", "./near.html", "./plan.html", "./sw.js", "./assets/app.js", "./assets/plan.js", "./assets/near.js", "./assets/trip-lib.js", "./assets/style.css", "./assets/page.css", "./assets/nav.css", "./assets/nomap.js", "./assets/vendor/leaflet/leaflet.css", "./assets/vendor/leaflet/leaflet.js", "./assets/vendor/maplibre/maplibre-gl.css", "./assets/vendor/maplibre/maplibre-gl.js", "./assets/vendor/maplibre/leaflet-maplibre-gl.js", "./data/restaurants.js", "./data/our_hotels.js", "./data/trip_plan.js", "./data/landmarks.js", "./data/streets.js"];
+  const SHORTLIST = ["./", "./index.html", "./list.html", "./near.html", "./plan.html", "./sw.js", "./assets/app.js", "./assets/plan.js", "./assets/near.js", "./assets/trip-lib.js", "./assets/early-card.js", "./assets/early-paint.js", "./assets/style.css", "./assets/page.css", "./assets/nav.css", "./assets/nomap.js", "./assets/vendor/leaflet/leaflet.css", "./assets/vendor/leaflet/leaflet.js", "./assets/vendor/maplibre/maplibre-gl.css", "./assets/vendor/maplibre/maplibre-gl.js", "./assets/vendor/maplibre/leaflet-maplibre-gl.js", "./data/restaurants.js", "./data/our_hotels.js", "./data/trip_plan.js", "./data/landmarks.js", "./data/streets.js"];
   function missingUrls(urls, cached) {
     const have = new Set(cached || []);
     return (urls || []).filter((u) => !have.has(u));
@@ -685,7 +699,7 @@
     return `저장했어요. 타일 ${saved}장${miss} · 호텔, 기온, 난바, 나라공원.${road}`;
   }
 
-  window.TripLib = { esc, W, WK, dist, walkMin, walkTxt, mTxt, md, dLabel, weekOf, closures, dayStatus, openNow, TRIP_DATES, CLOCK, MEAL_SLOTS, tripMarks, pointLine, pointJa, localPhone, yearEndUnconfirmed, mustBook, callTargets, callWhen, callSlot, callSentence, nextMeal, walkIn, openingCue, closedLabel, factsLine, chooseSlots, slotKey, slotByKey, slotOn, pickSlot, namedSlot, sweetShop, slotFocus, hereFilter, sectionKey, bestOpen, fillSlots, readMeal, writeMeal, activeMeal, ensureMeal, loadPicks, savePicks, sharePicks, applySharePicks, setPick, loadCmp, saveCmp, toggleCmp, cmpFull, commitCmp, priceBand, bookBand, slotCard, compareRows, placeMeal, orderStops, withMealStop, commitPick, legMinutes, tripTiles, missingUrls, styleExtras, saveLine, SAVE_AREAS, SHORTLIST, TILE_CAP, MEAL_LS, PICK_LS, CMP_LS };
+  window.TripLib = { esc, W, WK, dist, walkMin, walkTxt, mTxt, md, dLabel, weekOf, closures, dayStatus, openNow, TRIP_DATES, CLOCK, MEAL_SLOTS, tripMarks, pointLine, pointJa, localPhone, yearEndUnconfirmed, mustBook, callTargets, callWhen, callSlot, callSentence, nextMeal, walkIn, openingCue, closedLabel, factsLine, chooseSlots, slotKey, slotByKey, slotOn, pickSlot, namedSlot, sweetShop, slotFocus, hereFilter, sectionKey, bestOpen, fillSlots, readMeal, writeMeal, activeMeal, ensureMeal, loadPicks, savePicks, sharePicks, applySharePicks, setPick, loadCmp, saveCmp, toggleCmp, cmpFull, commitCmp, priceBand, bookBand, slotCard, compareRows, placeMeal, orderStops, withMealStop, commitPick, legMinutes, tripTiles, missingUrls, styleExtras, saveLine, SAVE_AREAS, SHORTLIST, TILE_CAP, MEAL_LS, PICK_LS, CMP_LS, slotClosed, dayNote, earlyCard };
 })();
 
 /* 공통 선 아이콘 (24px, stroke). TripLib.icon("plane") → <svg> 문자열. 일정 데이터의 이모지는 iconFor 로 바꿈 */

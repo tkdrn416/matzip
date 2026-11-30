@@ -309,4 +309,37 @@ assert.ok(tiles.every((t) => t.url.includes("/" + t.z + "/" + t.x + "/" + t.y + 
 const ids = new Set(tiles.map((t) => t.z + "/" + t.x + "/" + t.y));
 assert.strictEqual(ids.size, tiles.length);
 
+const clock28 = T.hereFilter(T.slotOn("2026-12-28", "lunch"), { date: "2026-12-28", min: 12 * 60 + 30 });
+const clock29 = T.hereFilter(T.slotOn("2026-12-29", "lunch"), { date: "2026-12-29", min: 12 * 60 + 30 });
+assert.ok(clock28.ids.indexOf("kyoto-059") >= 0);
+assert.strictEqual(clock29.ids, null);
+assert.strictEqual(clock29.savory, true);
+assert.strictEqual(T.namedSlot(T.slotOn("2026-12-28", "lunch")).names.join(" · "), "아라시야마 다이젠 · 텐류지 시게츠 · 보루타");
+assert.ok(T.dayNote(T.slotOn("2026-12-31", "lunch")).includes("오미소카"));
+assert.strictEqual(T.dayNote(T.slotOn("2026-12-28", "lunch")), "");
+const hintCall = { id: "kyoto-152", phone: "075-746-5556", reservation: "권장", name_ko: "주라쿠다이" };
+assert.strictEqual(Array.from(T.callTargets([kobeCall, hintCall], { chosen: true, saved: ["kyoto-152"] }), (r) => r.id).join(","), "kyoto-152");
+assert.strictEqual(T.callTargets([hintCall]).length, 0);
+assert.ok(T.callSentence(hintCall, 2, T.slotOn("2026-12-27", "dinner")).includes("予約"));
+
+function loadPlace(id) {
+  const box = {};
+  vm.runInNewContext(fs.readFileSync("data/place/" + id + ".js", "utf8"), { window: box });
+  return box.MATZIP_CARD;
+}
+const slimDaizen = loadPlace("kyoto-059");
+const fullBox = {};
+fullBox.window = fullBox;
+vm.runInNewContext(fs.readFileSync("data/restaurants.js", "utf8"), fullBox);
+const fullDaizen = fullBox.MATZIP.restaurants.find((r) => r.id === "kyoto-059");
+assert.strictEqual(slimDaizen.name_ko, fullDaizen.name_ko);
+assert.strictEqual(slimDaizen.dish, fullDaizen.dish);
+assert.strictEqual(T.dayStatus(slimDaizen, "2026-12-28", 12 * 60 + 30).t, T.dayStatus(fullDaizen, "2026-12-28", 12 * 60 + 30).t);
+assert.strictEqual(T.earlyCard(slimDaizen, T.slotOn("2026-12-28", "lunch")).name, "아라시야마 다이젠");
+assert.ok(T.earlyCard(slimDaizen, T.slotOn("2026-12-28", "lunch")).when.includes("10:00~19:00"));
+assert.strictEqual(T.slotClosed(loadPlace("nara-004"), T.slotOn("2026-12-29", "lunch")), true);
+assert.strictEqual(T.slotClosed(loadPlace("nara-006"), T.slotOn("2026-12-29", "lunch")), false);
+assert.ok(T.SHORTLIST.some((u) => u.endsWith("early-card.js")));
+assert.ok(T.SHORTLIST.some((u) => u.endsWith("restaurants.js")));
+
 console.log("tripmeal ok", S.length, "streets", tiles.length, "tiles");

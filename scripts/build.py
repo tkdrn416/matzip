@@ -25,6 +25,7 @@ import datetime as dt
 import html
 import json
 import re
+import subprocess
 import sys
 import time
 import unicodedata
@@ -667,6 +668,7 @@ def write_js(items: list[dict], generated: str) -> None:
         f.write("window.MATZIP = ")
         json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
         f.write(";\n")
+    subprocess.check_call(["node", "scripts/split_places.js"], cwd=ROOT)
 
 
 CSV_COLS = [
