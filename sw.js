@@ -1,7 +1,7 @@
 // 오프라인 지원: 한 번 열어 두면 로밍이 끊겨도 목록·상세가 열리도록 앱 파일과 데이터를 저장.
 // 한국어 지도(OpenFreeMap) 타일은 본 적 있는 구역만 따로 저장(최대 TILE_MAX개) → 로밍이 끊겨도 가 본 동네 지도는 보임.
 // 구글 지도 타일과 Places 음식 사진(lh3.googleusercontent.com, 짧은 주소)은 약관상 저장하지 않음. GitHub Pages 등 https 에서만 동작.
-const CACHE = "matzip-v48";
+const CACHE = "matzip-v49";
 const MAP_SHELL = [
   "./assets/vendor/leaflet/leaflet.css",
   "./assets/vendor/leaflet/MarkerCluster.css",

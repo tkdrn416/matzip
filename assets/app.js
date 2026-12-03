@@ -765,7 +765,9 @@
 
   function detailHtml(r) {
     const rows = [];
-    if (r.signature && String(r.signature).trim() !== String(r.serves || "").trim()) rows.push(["대표메뉴", r.signature]);
+    const glanceNow = window.TripLib ? TripLib.glance(r) : { gloss: "", yen: "" };
+    const sigNow = String(r.signature || "").trim();
+    if (sigNow && sigNow !== String(r.serves || "").trim() && sigNow !== String(r.dish || "").trim() && sigNow !== String(glanceNow.gloss || "").trim()) rows.push(["대표메뉴", r.signature]);
     const shownYen = window.TripLib ? String(TripLib.glance(r).yen || "") : "";
     if (!shownYen) {
       const label = D.priceLabel[r.price_level];
@@ -931,6 +933,30 @@
       + (g.gloss ? `<div class="serves">${esc(g.gloss)}</div>` : "")
       + (g.yen ? `<div class="yen">${esc(g.yen)}</div>` : "");
   }
+  // 핀 카드: 가게 이름 바로 아래 메뉴와 금액이 먼저 보이게. 문장에 이미 있는 말은 다시 쓰지 않는다.
+  function cardMenu(r) {
+    const g = window.TripLib ? TripLib.glance(r) : { gloss: "", yen: "" };
+    const dish = String(r.dish || "").trim();
+    let gloss = String(g.gloss || "");
+    if (dish && gloss.startsWith(dish)) gloss = gloss.slice(dish.length);
+    else {
+      const lead = dish.split(/[(\/（]/)[0].trim();
+      if (lead && gloss.startsWith(lead)) gloss = gloss.slice(lead.length);
+    }
+    gloss = gloss.replace(/^[（(]([^）)]+)[）)]/, "$1").replace(/^[\s·,，、.\-—:：]+/, "").trim();
+    const yen = g.yen ? `<span class="menuyen">${esc(g.yen)}</span>` : "";
+    let name = "";
+    if (dish) {
+      const ja = window.TripLib ? TripLib.pointJa(r) : "";
+      name = `<span class="menuname">${esc(dish)}${ja ? `<span class="dja">${esc(ja)}</span>` : ""}</span>`;
+    } else if (gloss) name = `<span class="menuname">${esc(gloss)}</span>`;
+    else {
+      const c = CAT[r.category] || CAT["기타"];
+      name = `<span class="menuname catfall">${c.emoji} ${esc(r.category)}</span>`;
+    }
+    const glossHtml = dish && gloss ? `<div class="menugloss">${esc(gloss)}</div>` : "";
+    return `<div class="menuline">${name}${yen}</div>${glossHtml}`;
+  }
   function tripDots(r) {
     if (!window.TripLib) return "";
     const tt = targetTime();
@@ -1009,17 +1035,18 @@
 
   function popupHtml(r) {
     const c = CAT[r.category] || CAT["기타"];
+    const menu = cardMenu(r);
     const head = `<div class="pphead"><h3>${c.emoji} ${esc(r.name_ko)}</h3>${tbScore(r)}</div>
+      ${menu}
       <div class="ja">${esc(r.name_ja)}${r.name_en ? " · " + esc(r.name_en) : ""}</div>
       <div class="lvl" title="${esc((D.levelRule || {})[r.legend_level] || "")}">${"★".repeat(r.legend_level)} ${esc(D.levelLabel[r.legend_level])}${r.icon ? " · 🏯 지역 상징" : ""} · ${esc(r.category)} · ${esc(r.area)}</div>`;
     if (isMobile()) {
-      // 모바일: 지도 위 팝업은 짧게, 자세한 내용은 아래 목록에서 펼침
       const c2 = CAT[r.category] || CAT["기타"];
       const mhead = `<div class="pphead"><h3>${c2.emoji} ${esc(r.name_ko)}</h3>${tbScore(r)}</div>`;
-      return `<div class="pp">${photoBlock(r)}${mhead}${foodText(r, true)}${factsHtml(r)}<div class="badges">${statusBadge(r)}${waitBadge(r)}</div>${pickBtns(r)}${onlineHtml(r)}${quickBtns(r)}
+      return `<div class="pp">${photoBlock(r)}${mhead}${menu}${factsHtml(r)}<div class="badges">${statusBadge(r)}${waitBadge(r)}</div>${pickBtns(r)}${onlineHtml(r)}${quickBtns(r)}
         <div class="hint">↓ 선정 이유·영업시간·전화·팁은 아래 목록에서</div></div>`;
     }
-    return `<div class="pp">${photoBlock(r)}${head}${foodText(r, true)}${factsHtml(r)}${detailHtml(r)}</div>`;
+    return `<div class="pp">${photoBlock(r)}${head}${factsHtml(r)}${detailHtml(r)}</div>`;
   }
 
   // ------------------------------------------------------------------ filters
@@ -1591,13 +1618,15 @@
     if (r.hours) reachBits.push(`<span>${esc(r.hours)}</span>`);
     if (r.phone) reachBits.push(`<a href="${telHref(r.phone)}">📞 ${esc(telLocal(r.phone))}</a>`);
     const reach = reachBits.length ? `<div class="pc-reach">${reachBits.join("")}</div>` : "";
+    const yenShown = window.TripLib && TripLib.glance(r).yen;
+    const band = yenShown ? "" : (YEN[r.price_level] ? ` · ${YEN[r.price_level]}` : "");
     card.innerHTML = `<button class="pc-x" data-pc="close" aria-label="닫기">✕</button>
       ${src ? `<div class="pc-photo"><img class="food" alt="${esc(foodAlt(r))}" loading="lazy" decoding="async" src="${esc(src)}">${commonsCredit(r)}</div>` : ""}
       <div class="pc-h"><span class="pc-em" style="background:${c.color}22">${c.emoji}</span>
         <div class="pc-t"><b>${esc(r.name_ko)}</b> <span class="lv">${"★".repeat(r.legend_level)}</span>${r.icon ? " 🏯" : ""}
-          <div class="pc-m">${esc(r.area)} · ${esc(r.category)} · ${YEN[r.price_level] || ""}${d != null ? ` · ${walk(d)}` : ""}</div></div>
+          ${cardMenu(r)}
+          <div class="pc-m">${esc(r.area)} · ${esc(r.category)}${band}${d != null ? ` · ${walk(d)}` : ""}</div></div>
         ${tbScore(r)}</div>
-      ${foodText(r, true)}
       ${reach}
       ${factsHtml(r)}
       ${pickBtns(r)}
