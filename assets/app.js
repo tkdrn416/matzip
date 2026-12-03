@@ -429,8 +429,9 @@
   R.forEach((r) => {
     const m = L.marker(POS.get(r.id) || [r.lat, r.lng], { icon: pinIcon(r), title: r.name_ko, keyboard: false, riseOnHover: true, zIndexOffset: r.legend_level * 100, score: Number(r.tabelog_score) || 0, region: r.region });
     if (USE_CARD) m.on("click", () => showCard(r));
-    else m.bindPopup(() => popupHtml(r), { maxWidth: 320, minWidth: 260, maxHeight: Math.max(280, Math.round(map.getSize().y * 0.85)), autoPanPadding: [20, 20] });
+    else m.bindPopup(() => popupHtml(r), { maxWidth: 320, minWidth: 260, maxHeight: Math.max(240, map.getSize().y - 72), autoPanPaddingTopLeft: [24, 48], autoPanPaddingBottomRight: [24, 28], keepInView: true });
     m.on("popupopen", () => {
+      requestAnimationFrame(() => fitPopup(m));
       pushPlace(r.id);
       if (state.open !== r.id) {
         state.open = r.id;
@@ -442,6 +443,31 @@
     });
     markers.set(r.id, m);
   });
+
+  // 팝업은 핀 위로 열린다. 핀이 화면 가운데면 가게 이름과 금액이 창 밖으로 나가므로, 그 줄이 지도 안에 보이게 지도를 민다.
+  function fitPopup(m) {
+    const el = m.getPopup() && m.getPopup().getElement();
+    if (!el) return;
+    const mapBox = map.getContainer().getBoundingClientRect();
+    const padT = 12, padB = 16, padX = 12;
+    let box = el.getBoundingClientRect();
+    const room = mapBox.height - padT - padB;
+    if (box.height > room) {
+      const content = el.querySelector(".leaflet-popup-content");
+      if (content) {
+        const extra = box.height - content.getBoundingClientRect().height;
+        content.style.maxHeight = Math.max(180, Math.floor(room - extra)) + "px";
+        content.scrollTop = 0;
+        box = el.getBoundingClientRect();
+      }
+    }
+    let dx = 0, dy = 0;
+    if (box.top < mapBox.top + padT) dy = box.top - mapBox.top - padT;
+    else if (box.bottom > mapBox.bottom - padB) dy = box.bottom - (mapBox.bottom - padB);
+    if (box.left < mapBox.left + padX) dx = box.left - mapBox.left - padX;
+    else if (box.right > mapBox.right - padX) dx = box.right - (mapBox.right - padX);
+    if (Math.abs(dx) > 1 || Math.abs(dy) > 1) map.panBy([dx, dy], { animate: false });
+  }
 
   // ------------------------------------------------------------------ popup
   function badgesHtml(r, limit) {
@@ -1615,7 +1641,9 @@
     const card = $("pcard");
     const src = photoSrc(r);
     const reachBits = [];
-    if (r.hours) reachBits.push(`<span>${esc(r.hours)}</span>`);
+    const slotNow = planStatus(r);
+    const slotHours = slotNow && /\d{1,2}:\d{2}\s*[~〜–-]\s*\d{1,2}:\d{2}/.test(slotNow.t);
+    if (r.hours && !slotHours) reachBits.push(`<span>${esc(r.hours)}</span>`);
     if (r.phone) reachBits.push(`<a href="${telHref(r.phone)}">📞 ${esc(telLocal(r.phone))}</a>`);
     const reach = reachBits.length ? `<div class="pc-reach">${reachBits.join("")}</div>` : "";
     const yenShown = window.TripLib && TripLib.glance(r).yen;

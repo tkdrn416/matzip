@@ -814,6 +814,8 @@ body.hasnav .pcard { bottom: calc(var(--tabh, 64px) + 58px + env(safe-area-inset
 @media (max-height: 700px) {
   .pcard .pc-why { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
   .pcard .serves { -webkit-line-clamp: 1; }
+  .pcard { max-height: 74%; }
+  .pc-photo img.food { height: 88px; }
 }
 @media (max-width: 860px) {
   body.hasnav:not(.mapbig) .app { height: calc(100dvh - var(--tabh) - 120px); }
