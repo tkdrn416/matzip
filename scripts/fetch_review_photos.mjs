@@ -83,15 +83,18 @@ const JP_PREFIX = [
   "自家焙煎珈琲工房", "生ホルモン処", "ホルモン処", "炭火焼鳥", "お好み焼き", "お好み焼",
   "本格手打ち", "本格手打", "手打ち蕎麦", "手打ちそば", "手打ち", "手打",
   "メインダイニングルーム", "ダイニングルーム", "ステーキハウス", "玉子焼き", "玉子焼",
-  "オステリア", "つけ麺", "ツケ麺", "居酒屋", "焼鳥", "喫茶", "料亭", "食堂", "甘味処",
-  "ホルモン", "焼肉", "野菜", "ホテル", "名物", "本家",
+  "オステリア", "つけ麺", "ツケ麺", "居酒屋", "焼鳥", "焼き鳥", "喫茶", "料亭", "割烹", "食堂", "甘味処", "甘味",
+  "ホルモン", "焼肉", "すき焼き", "しゃぶしゃぶ", "懐石", "串カツ", "串かつ", "串揚げ", "串揚",
+  "とんかつ", "トンカツ", "たこ焼き", "たこ焼", "野菜", "ホテル", "名物", "本家", "パン",
   "黒門市場", "天満宮", "新幹線", "たかばし", "タカバシ",
   "嵐山", "京都", "大阪", "梅田", "難波", "なんば", "祇園", "ぎおん", "四条", "明石", "奈良", "神戸", "黒門",
 ];
 const JP_SUFFIX = [
   "お好み焼き", "お好み焼", "ホルモン", "ラーメン", "らーめん", "コーヒー", "コーヒ", "珈琲",
   "天ぷら", "てんぷら", "天麩羅", "天婦羅", "うどん", "そば", "ソバ", "カフェ", "寿司", "すし", "鮨",
-  "焼肉", "ステーキ", "市場", "駅",
+  "焼肉", "焼鳥", "焼き鳥", "ステーキ", "すき焼き", "しゃぶしゃぶ", "懐石", "割烹", "料亭", "甘味",
+  "串カツ", "串かつ", "串揚げ", "串揚", "とんかつ", "トンカツ", "たこ焼き", "たこ焼", "パン",
+  "市場", "駅",
   "嵐山", "京都", "大阪", "梅田", "難波", "なんば", "祇園", "ぎおん",
 ];
 
@@ -323,7 +326,8 @@ const GENERIC_LATIN = new Set(`
   coffee cafe cafes kissaten tea matcha bar restaurant dining shop store
   tempura tenpura sushi ramen udon soba sakura
   izakaya yakiniku yakitori wagyu unagi tofu yuba
-  okonomiyaki takoyaki katsu tonkatsu kushikatsu kaiseki
+  okonomiyaki takoyaki katsu tonkatsu kushikatsu kushiage kaiseki
+  sukiyaki shabushabu kappo
   curry gyoza steak bakery noodle noodles wagashi dessert sweets
   kyoto osaka kobe nara gion namba nanba umeda arashiyama
   kitahama sennichimae shinsaibashi dotonbori doutonbori kuromon ichiba
@@ -366,6 +370,18 @@ function metersBetween(a, b) {
 
 const COORD_M = 60;
 
+// 60m(지번이 아닌) 길에서는 제목이 가게의 고유 이름 전체를 포함해야 한다.
+// 보통 말과 지명을 뺀 뒤에 남은 이름이 제목에 없으면, 제목은 가게 이름의 일부일 뿐이다.
+function titleHoldsShop(name, title, extras) {
+  const titleKey = squeeze(title || "");
+  const covered = (parts) => parts.length > 0 && parts.every((p) => titleKey.includes(p));
+  if (covered(distinctiveParts(name))) return true;
+  for (const extra of extras || []) {
+    if (covered(distinctiveParts(extra))) return true;
+  }
+  return false;
+}
+
 function decide(name, shopAddr, title, googleAddr, shopLL, googleLL, extras) {
   const named = nearName(name, title || "", extras) || aliasMatch(title || "", extras, name);
   const base = baseName(name, title || "") || named;
@@ -374,15 +390,16 @@ function decide(name, shopAddr, title, googleAddr, shopLL, googleLL, extras) {
   const googleHasNums = nums(googleAddr || "").length > 0;
   const close = metersBetween(shopLL, googleLL) <= COORD_M;
   const branchOk = branchClass(name) === branchClass(title || "");
+  const holds = titleHoldsShop(name, title || "", extras);
   // 제목에 고유한 이름이 없으면 지번이 같을 때만 받는다. 60m는 쓰지 않는다.
   if (!hasDistinctive(distinctiveParts(title || ""))) return street ? "photos" : "address";
   if (street && (named || base)) return "photos";
   if (!shopHasNums || !googleHasNums) {
-    if (branchOk && (named || base) && close) return "photos";
+    if (branchOk && (named || base) && close && holds) return "photos";
     if (!(named || base)) return "name";
     return "address";
   }
-  if (branchOk && base && close) return "photos";
+  if (branchOk && base && close && holds) return "photos";
   if (!street) return "address";
   if (!(named || base)) return "name";
   return "address";
@@ -436,6 +453,14 @@ function selfTest() {
     ["日の出うどん", "京都府京都市下京区五条通1-5-21", "うどん - Google マップ", "住所: 日本、〒600-0000 京都府京都市下京区五条通２−１", "address", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }],
     ["ゼンカフェ", "京都府京都市東山区大和大路1-5-21", "カフェ - Google マップ", "住所: 日本、〒605-0000 京都府京都市東山区大和大路２−１", "address", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }],
     ["ELEPHANT FACTORY COFFEE", "京都府京都市中京区堀川通1-2-3", "Coffee - Google マップ", "住所: 日本、〒604-0000 京都府京都市中京区堀川通１−２−３", "photos"],
+    ["大阪たこ焼き", "大阪府大阪市中央区道頓堀1-5-21", "たこ焼き - Google マップ", "住所: 日本、〒542-0071 大阪府大阪市中央区道頓堀２−１", "address", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }],
+    ["難波たこ焼き", "大阪府大阪市中央区難波1-5-21", "たこ焼き - Google マップ", "住所: 日本、〒542-0076 大阪府大阪市中央区難波２−１", "address", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }],
+    ["くくるたこ焼き", "大阪府大阪市中央区難波1-5-21", "たこ焼き - Google マップ", "住所: 日本、〒542-0076 大阪府大阪市中央区難波２−１", "address", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }],
+    ["とんかつ 康四郎", "大阪府大阪市中央区西心斎橋1-5-21", "とんかつ - Google マップ", "住所: 日本、〒542-0086 大阪府大阪市中央区西心斎橋２−１", "address", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }],
+    ["とんかつ KATSU華", "大阪府大阪市中央区北浜1-5-21", "とんかつ - Google マップ", "住所: 日本、〒541-0041 大阪府大阪市中央区北浜２−１", "address", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }],
+    ["とんかつ みな斗", "大阪府大阪市浪速区日本橋1-5-21", "とんかつ - Google マップ", "住所: 日本、〒556-0005 大阪府大阪市浪速区日本橋２−１", "address", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }],
+    ["とんかつ ふじ井", "大阪府大阪市旭区千林1-5-21", "とんかつ - Google マップ", "住所: 日本、〒535-0012 大阪府大阪市旭区千林２−１", "address", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }],
+    ["とんかつ マンジェ", "大阪府八尾市1-5-21", "とんかつ - Google マップ", "住所: 日本、〒581-0000 大阪府八尾市２−１", "address", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }],
   ];
   let bad = 0;
   for (const [name, addr, title, gaddr, want, shopLL, googleLL, extras] of cases) {
