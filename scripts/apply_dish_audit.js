@@ -23,7 +23,12 @@ const CATS = new Set([
   "카페·킷사텐", "베이커리", "시장·길거리음식", "기타",
 ]);
 const SET_KEYS = new Set(["category", "signature", "dish", "dish_ja", "dish_confidence", "price_level", "price_note", "why", "serves"]);
-const STATUS = { correct: "correct", fix: "fix", unverified: "unverified", "can't verify": "unverified", cant_verify: "unverified" };
+const STATUS = {
+  correct: "correct", fix: "fix",
+  unverified: "unverified", "can't verify": "unverified", cant_verify: "unverified",
+  // 장르만 맞거나 메뉴에서 음식이 확인되지 않은 행. 마스터는 고치지 않는다.
+  genre_only: "genre_only", unconfirmed: "unconfirmed",
+};
 
 function fail(msg) {
   console.error(msg);
@@ -73,9 +78,11 @@ function checkRow(id, row, known) {
   if (!known.has(id)) fail("알 수 없는 id " + id);
   if (!row || typeof row !== "object") fail(id + ": 항목이 객체가 아님");
   const status = STATUS[row.status];
-  if (!status) fail(id + ": status 는 correct / fix / unverified");
+  if (!status) fail(id + ": status 는 correct / fix / unverified / genre_only / unconfirmed");
   const note = String(row.note || "");
-  if (status === "unverified" && !note.includes("확인 필요")) fail(id + ": 확인 필요 표시가 없음");
+  if ((status === "unverified" || status === "genre_only" || status === "unconfirmed") && !note.includes("확인 필요")) {
+    fail(id + ": 확인 필요 표시가 없음");
+  }
   if (status === "fix") {
     if (!/^https:\/\//.test(String(row.source || ""))) fail(id + ": fix 에는 https 출처가 필요");
     const set = row.set;
@@ -101,14 +108,14 @@ function main() {
   const items = JSON.parse(fs.readFileSync(MASTER, "utf8"));
   const known = new Set(items.map((r) => r.id));
   const seen = new Set();
-  const counts = { correct: 0, fix: 0, unverified: 0 };
+  const counts = { correct: 0, fix: 0, unverified: 0, genre_only: 0, unconfirmed: 0 };
   for (const [id, row] of Object.entries(audit.places)) {
     if (seen.has(id)) fail("중복 id " + id);
     seen.add(id);
     counts[checkRow(id, row, known)]++;
   }
   const missing = [...known].filter((id) => !seen.has(id));
-  console.log(`audit ${seen.size}/${known.size} · correct ${counts.correct} · fix ${counts.fix} · unverified ${counts.unverified}`);
+  console.log(`audit ${seen.size}/${known.size} · correct ${counts.correct} · fix ${counts.fix} · genre_only ${counts.genre_only} · unconfirmed ${counts.unconfirmed} · unverified ${counts.unverified}`);
   if (missing.length) console.log("마스터에만 있고 패치에 없음 " + missing.length + "곳 (예: " + missing.slice(0, 8).join(", ") + ")");
   if (checkOnly) return;
 

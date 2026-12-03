@@ -300,13 +300,15 @@
       if (st) dot = `<i class="sdot sd-${st.s === "open" || st.s === "soon" || st.s === "warn" ? "open" : "closed"}"></i>`;
     }
     const text = mapLabelText(r);
+    const nameOnly = clipChars(shortShopName(r.name_ko), 10);
     const lab = labelMetrics(text);
+    const shortLab = labelMetrics(nameOnly);
     const lv = Number(r.legend_level) || 0;
     const star = lv >= 3 ? 5000 : lv === 2 ? 2200 : 600;
     const rank = (selId === r.id ? 30000 : 0) + (PLAN_IDS.has(r.id) ? 9000 : 0) + star + (Number(r.tabelog_score) || 0);
     return L.divIcon({
       className: "pin-wrap",
-      html: `<div class="${cls}" style="background:${c.color}">${c.emoji}</div>${dot}<span class="plabel pl-s0 pl-hide" data-id="${esc(r.id)}" data-p="${rank}" data-w="${lab.w}" data-h="${lab.h}" aria-hidden="true"><em>${esc(text)}</em></span>`,
+      html: `<div class="${cls}" style="background:${c.color}">${c.emoji}</div>${dot}<span class="plabel pl-s0 pl-hide" data-id="${esc(r.id)}" data-p="${rank}" data-w="${lab.w}" data-h="${lab.h}" data-wn="${shortLab.w}" data-name="${esc(nameOnly)}" data-full="${esc(text)}" aria-hidden="true"><em>${esc(text)}</em></span>`,
       iconSize: [34, 34], iconAnchor: [17, 17], popupAnchor: [0, -16],
     });
   }
@@ -332,7 +334,7 @@
         return { left: r.left - pad, right: r.right + pad, top: r.top - pad, bottom: r.bottom + pad };
       });
   }
-  const SLOTS = ["pl-s0", "pl-s1", "pl-s2", "pl-s3"];
+  const SLOTS = ["pl-s0", "pl-s1", "pl-s2", "pl-s3", "pl-s4", "pl-s5", "pl-s6", "pl-s7"];
   let tabMarker = null;
   function paintMarkers() {
     const box = map.getContainer();
@@ -372,27 +374,39 @@
         if (!pin) return null;
         const r = pin.getBoundingClientRect();
         if (r.width < 2) return null;
-        return { el, left: r.left - 3, right: r.right + 3, top: r.top - 3, bottom: r.bottom + 3 };
+        return { el, left: r.left - 2, right: r.right + 2, top: r.top - 2, bottom: r.bottom + 2 };
       }).filter(Boolean);
       const hit = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
+      // 자리 계산과 실제 글자 너비가 어긋나면 이름표가 옆 핀을 덮는다. 붙인 뒤의 상자로 판단한다.
       items.forEach((x) => {
-        const cx = (x.pr.left + x.pr.right) / 2, cy = (x.pr.top + x.pr.bottom) / 2, w = x.w, h = x.h;
-        const spots = [
-          { left: cx - w / 2, top: x.pr.bottom + 4, right: cx + w / 2, bottom: x.pr.bottom + 4 + h },
-          { left: cx - w / 2, top: x.pr.top - 4 - h, right: cx + w / 2, bottom: x.pr.top - 4 },
-          { left: x.pr.right + 6, top: cy - h / 2, right: x.pr.right + 6 + w, bottom: cy + h / 2 },
-          { left: x.pr.left - 6 - w, top: cy - h / 2, right: x.pr.left - 6, bottom: cy + h / 2 },
-        ];
+        const em = x.e.querySelector("em");
+        const full = x.e.dataset.full || (em ? em.textContent : "");
+        const name = x.e.dataset.name || "";
         const own = x.e.closest(".leaflet-marker-icon");
-        for (let i = 0; i < spots.length; i++) {
-          const r = spots[i];
-          if (r.left < br.left + 2 || r.right > br.right - 2 || r.top < br.top + 2 || r.bottom > br.bottom - 2) continue;
-          if (kept.some((k) => hit(r, k))) continue;
-          if (pins.some((p) => p.el !== own && hit(r, p))) continue;
-          x.e.classList.remove("pl-hide");
-          x.e.classList.add(SLOTS[i]);
-          kept.push(r);
-          break;
+        const candidates = [full];
+        if (name && name !== full) candidates.push(name);
+        let placed = false;
+        for (let c = 0; c < candidates.length && !placed; c++) {
+          if (em) em.textContent = candidates[c];
+          for (let i = 0; i < SLOTS.length; i++) {
+            SLOTS.forEach((s) => x.e.classList.remove(s));
+            x.e.classList.add(SLOTS[i]);
+            x.e.classList.remove("pl-hide");
+            const r0 = x.e.getBoundingClientRect();
+            if (r0.width < 2) continue;
+            const r = { left: r0.left - 1, right: r0.right + 1, top: r0.top - 1, bottom: r0.bottom + 1 };
+            if (r.left < br.left + 2 || r.right > br.right - 2 || r.top < br.top + 2 || r.bottom > br.bottom - 2) continue;
+            if (kept.some((k) => hit(r, k))) continue;
+            if (pins.some((p) => p.el !== own && hit(r, p))) continue;
+            kept.push(r0);
+            placed = true;
+            break;
+          }
+        }
+        if (!placed) {
+          x.e.classList.add("pl-hide");
+          SLOTS.forEach((s) => x.e.classList.remove(s));
+          if (em) em.textContent = full;
         }
       });
       if (box.classList.contains("show-streets")) {

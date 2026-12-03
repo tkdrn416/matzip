@@ -414,6 +414,10 @@ button, .chip, .cta, a { touch-action: manipulation; }
 .plabel.pl-s1 { bottom: 38px; left: 50%; transform: translateX(-50%); }
 .plabel.pl-s2 { top: 50%; left: 38px; transform: translateY(-50%); }
 .plabel.pl-s3 { top: 50%; right: 38px; transform: translateY(-50%); }
+.plabel.pl-s4 { top: 36px; left: 36px; }
+.plabel.pl-s5 { top: 36px; right: 36px; }
+.plabel.pl-s6 { bottom: 36px; left: 36px; }
+.plabel.pl-s7 { bottom: 36px; right: 36px; }
 .plabel em { font-style: normal; font-weight: 800; }
 .show-labels .plabel { display: block; }
 .foodbar { position: absolute; z-index: 500; top: 8px; left: 8px; right: 52px; display: flex; gap: 6px; overflow-x: auto;

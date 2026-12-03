@@ -976,8 +976,8 @@
 - 예약 팁: 완전 예약제. 신규 예약은 TableCheck 웹 예약으로 받는다.
 - 🚭 흡연: **금연**
 - 📞 [+81-75-201-3239](tel:+81752013239)
-- 🍴 전복간 아에소바 (鮑の肝の和えそば)
-- 사천요리의 매운맛을 살린 중국요리 오마카세 코스(30,250엔)
+- 🍴 사천 오마카세
+- 사천 오마카세 (코스 30,250엔)
 - 가격: 저녁 40,000~49,999엔 (타베로그 후기 기준) / 오마카세 코스 30,250엔 (TableCheck)
 - 영업 18:00-22:00 (입장 20시까지) / 휴무 부정기 휴무
 - 💡 카드 결제 가능(VISA·JCB·AMEX·Diners). 입장은 20시까지이고, 교토역에서 택시로 약 10분 걸린다.
@@ -3723,7 +3723,7 @@ Tabelog Award Bronze 5회(2021~2023·2025·2026)와 일본요리 백명점 3회�
 - 📞 [075-861-1888](tel:0758611888)
 - 🍴 크로켓 (コロッケ)
 - 대표 메뉴: 아라시야마 정육점 튀김 명물 크로켓. 기사에서 인기로 먹은 것은 민치카츠다.
-- 가격: 크로켓 250엔, 민치카츠 500엔
+- 가격: ~1,500엔
 - 영업 9:00–19:00 / 휴무 수요일
 - [구글 지도](https://www.google.com/maps/search/?api=1&query=%E4%B8%AD%E6%9D%91%E5%B1%8B%E7%B7%8F%E6%9C%AC%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E9%BE%8D%E9%96%80%E7%94%BA20) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E4%B8%AD%E6%9D%91%E5%B1%8B%E7%B7%8F%E6%9C%AC%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E9%BE%8D%E9%96%80%E7%94%BA20) · [타베로그](https://tabelog.com/kyoto/rstLst/?vs=1&sk=%E4%B8%AD%E6%9D%91%E5%B1%8B%E7%B7%8F%E6%9C%AC%E5%BA%97) · [유튜브](https://www.youtube.com/results?search_query=%EB%82%98%EC%B9%B4%EB%AC%B4%EB%9D%BC%EC%95%BC%20%EC%86%8C%ED%98%BC%ED%85%90%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
