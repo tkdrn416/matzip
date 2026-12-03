@@ -55,6 +55,14 @@
   const dirUrl = (r) => `https://www.google.com/maps/dir/?api=1&travelmode=walking&destination=${dest(r)}`;
   const dirFromHotel = (r) => `https://www.google.com/maps/dir/?api=1&travelmode=walking&origin=${H.lat},${H.lng}&destination=${dest(r)}`;
   const gmapsUrl = (r) => (r.links && r.links.google_maps) || r.google_maps_uri || `https://www.google.com/maps/search/?api=1&query=${dest(r)}`;
+  const sameFood = (a, b) => {
+    const n = (s) => String(s || "").toLowerCase().replace(/\([^)]*\)|（[^）]*）/g, "").replace(/[\s·・,，.。]/g, "");
+    const x = n(a), y = n(b);
+    if (!x || !y) return false;
+    if (x === y) return true;
+    const short = x.length < y.length ? x : y, long = x.length < y.length ? y : x;
+    return long.includes(short) && short.length >= long.length * 0.55;
+  };
   const statuses = (r) => H.days.map((dd) => ({ d: dd.d, ...dayStatus(r, dd.d) }));
   // 목록 한 줄 요약: 고른 날짜 → 그날 / 아니면 쉬는 날만 따로 + '그 외 영업'
   function statusPill(r) {
@@ -113,6 +121,7 @@
     return `<li><div class="row" role="button" tabindex="0" data-open="${esc(r.id)}">
       <span class="av" style="background:${it.color}1f">${esc(c.emoji)}${it.no ? `<i style="background:${it.color}">${it.no}</i>` : ""}</span>
       <div class="rb"><div class="rt"><b>${esc(r.name_ko)}</b>${stars(r.legend_level)}</div>
+        ${r.dish ? `<div class="rdish">🍴 ${esc(r.dish)}</div>` : `<div class="rdish catfall">${esc(c.emoji)} ${esc(r.category || "")}</div>`}
         <div class="rm">${meta}</div>
         <div class="pills">${statusPill(r)}${bookPill(r)}${r.extra ? '<span class="pill ex">DB 밖 카페</span>' : ""}${r.smoking === "흡연가능" ? '<span class="pill smoke">🚬 흡연</span>' : ""}</div>
         ${note ? `<div class="rn">${esc(note)}</div>` : ""}</div>
@@ -143,6 +152,16 @@
     const sl = $("cats").scrollLeft;
     $("cats").innerHTML = cats.map(([k, t]) => `<button type="button" class="chip" data-cat="${k}" aria-pressed="${S.cat === k}">${esc(t)}<span class="n">${n(k)}</span></button>`).join("");
     $("cats").scrollLeft = sl;
+    const row = $("cats");
+    row.classList.toggle("more", row.scrollWidth - row.clientWidth > 12);
+    const on = row.querySelector('[aria-pressed="true"]');
+    if (on) on.scrollIntoView({ inline: "nearest", block: "nearest" });
+  }
+  function mealCat(h) {
+    const has = (k) => h.sections.some((s) => s.k === k);
+    if ((hourJ >= 16 || (jst < h.ci && /저녁/.test((h.days[0] || {}).t || ""))) && has("dinner")) return "dinner";
+    if (hourJ < 10 && has("morning")) return "morning";
+    return "all";
   }
   function renderList() {
     const hero = `<section class="hero ${H.id}">
@@ -286,8 +305,22 @@
         <div class="stat"><b>${r.tabelog_score ? r.tabelog_score.toFixed(2) : "–"}</b><span>타베로그</span></div>
         <div class="stat"><b>${r.google_rating ? "⭐ " + r.google_rating : "–"}</b><span>구글${r.google_reviews ? " " + Number(r.google_reviews).toLocaleString("ko-KR") : ""}</span></div>
       </div>
+      ${r.dish ? `<p class="sh-dish">🍴 ${esc(r.dish)}</p>` : `<p class="sh-dish catfall">${esc(c.emoji)} ${esc(r.category || "")}</p>`}
       ${it.note ? `<p class="sh-note">${it.note}</p>` : r.why ? `<p class="sh-note">${esc(r.why)}</p>` : ""}
-      ${r.signature ? `<p class="sh-sig">🍴 ${esc(r.signature)}</p>` : ""}
+      ${(() => {
+        const raw = r.serves || r.signature || "";
+        if (!raw || sameFood(raw, r.dish)) return "";
+        const n = (s) => String(s || "").toLowerCase().replace(/\([^)]*\)|（[^）]*）/g, "").replace(/[\s·・,，.。]/g, "");
+        const d = n(r.dish);
+        let extra = raw;
+        if (d && n(raw).includes(d)) {
+          extra = raw.split(/[,，、]/).map((s) => s.trim()).filter((p) => {
+            const np = n(p);
+            return np && !np.includes(d) && !d.includes(np);
+          }).join(", ");
+        }
+        return extra ? `<p class="sh-sig">${esc(extra)}</p>` : "";
+      })()}
       <div class="smap" id="smap" aria-label="호텔에서 가게까지"></div>
       <div class="cta2"><a class="btn pri" href="${esc(dirUrl(r))}" target="_blank" rel="noopener">🧭 길찾기</a>${second}</div>
       <div class="sh-lbl">우리 날짜</div>
@@ -355,7 +388,7 @@
     if (cp) { const s = cp.dataset.copy; (navigator.clipboard ? navigator.clipboard.writeText(s) : Promise.reject()).then(() => toast("주소를 복사했어요 — 택시 기사님께 보여 주세요"), () => prompt("주소", s)); return; }
     const op = t.closest("[data-open]"); if (op) { openSheet(op.dataset.open); return; }
     const city = t.closest("[data-city]");
-    if (city) { prepare(city.dataset.city); S.cat = "all"; history.replaceState(null, "", "#" + S.hid); render(); window.scrollTo({ top: 0 }); return; }
+    if (city) { prepare(city.dataset.city); S.cat = mealCat(H); history.replaceState(null, "", "#" + S.hid); render(); window.scrollTo({ top: 0 }); return; }
     const cat = t.closest("[data-cat]");
     if (cat) { e.preventDefault(); S.cat = cat.dataset.cat; render(); const lt = document.querySelector(".lt"); window.scrollTo({ top: S.view === "list" && S.cat !== "all" ? lt.offsetHeight : 0 }); return; }
     const dt = t.closest("[data-date]"); if (dt) { S.date = dt.dataset.date; render(); return; }
@@ -375,8 +408,9 @@
 
   // ---------- 시작: #osaka, #osaka/osaka-030 → 없으면 일본 날짜로 (12/28~ 오사카, 12/31 체크아웃 날도 오사카)
   const [want, wantId] = decodeURIComponent(location.hash.slice(1)).split("/");
-  const byDate = (HOTELS.find((h) => jst >= h.ci && jst < h.co) || HOTELS.find((h) => jst === h.co) || {}).id;
-  prepare(HOTELS.some((h) => h.id === want) ? want : byDate || HOTELS[0].id);
+  const byDate = (HOTELS.find((h) => jst >= h.ci && jst < h.co) || HOTELS.filter((h) => h.ci > jst).sort((a, b) => a.ci < b.ci ? -1 : 1)[0] || HOTELS.find((h) => jst === h.co) || HOTELS[0]).id;
+  prepare(HOTELS.some((h) => h.id === want) ? want : byDate);
+  if (!wantId) S.cat = mealCat(H);
   render();
   if (wantId && findItem(wantId)) { history.replaceState(null, "", "#" + S.hid); openSheet(wantId); }
   window.addEventListener("hashchange", () => {

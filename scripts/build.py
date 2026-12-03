@@ -37,6 +37,9 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 MASTER = DATA / "restaurants.json"
 CACHE = DATA / "geocode_cache.json"
+PHOTOS = DATA / "photos.json"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from dishes import apply_dishes, check as check_dishes  # noqa: E402
 
 REGIONS = OrderedDict(
     osaka={"ko": "오사카", "pref": "大阪府", "tabelog": "osaka", "bbox": (34.25, 135.05, 35.10, 135.75), "color": "#e4572e"},
@@ -104,11 +107,12 @@ BOOKING_APPS = {
 }
 
 FIELD_ORDER = [
-    "id", "name_ko", "name_ja", "name_en", "region", "area", "category", "signature", "why", "reasons", "tips",
+    "id", "name_ko", "name_ja", "name_en", "region", "area", "category", "signature",
+    "dish", "dish_ja", "dish_confidence", "dish_locked", "serves", "why", "reasons", "tips",
     "address_ja", "address_building", "station", "phone", "lat", "lng", "geo",
     "price_level", "price_note", "hours", "closed", "hours_week", "hours_note", "notice", "reservation",
     "booking_type", "booking_apps", "booking_note", "booking_checked", "phone_booking", "lo_week", "closed_rule", "wait", "smoking", "smoking_note",
-    "tabelog_url", "tabelog_score", "google_rating", "google_reviews", "google_maps_uri", "google_reservable",
+    "tabelog_url", "tabelog_score", "google_place_id", "google_rating", "google_reviews", "google_maps_uri", "google_reservable",
     "google_status", "google_checked_at", "awards", "youtube", "tags", "legend_level", "editor_level", "icon", "evidence",
     "sources", "verified_open", "checked_at",
 ]
@@ -247,6 +251,27 @@ def nfkc(s: str) -> str:
     return unicodedata.normalize("NFKC", s or "").strip()
 
 
+def write_photo_allowlist(items: list[dict]) -> None:
+    """워커가 Places 를 부를 수 있는 장소 ID. 데이터에 없는 ID 는 거절한다."""
+    ids = sorted({
+        r["google_place_id"] for r in items
+        if isinstance(r.get("google_place_id"), str) and r["google_place_id"]
+    })
+    lines = [
+        "// scripts/build.py 가 google_place_id 로 다시 씁니다. 직접 고치지 마세요.",
+        "export const ALLOW = new Set([",
+    ]
+    lines.extend(f"  {json.dumps(i, ensure_ascii=False)}," for i in ids)
+    lines.append("]);")
+    lines.append("")
+    (ROOT / "worker" / "src" / "allowlist.js").write_text("\n".join(lines), encoding="utf-8")
+
+
+def load_photo_index() -> dict:
+    """사진 주소는 커밋하지 않는다. 화면은 워커가 열릴 때 새로 받은 주소만 쓴다."""
+    return {}
+
+
 def load_json(path: Path, default):
     if path.exists():
         with path.open(encoding="utf-8") as f:
@@ -312,6 +337,10 @@ def validate(items: list[dict]) -> list[str]:
             errors.append(f"{tag}: tabelog_score 범위 이상 → {score}")
         if r.get("smoking") not in (*SMOKING, None):
             errors.append(f"{tag}: smoking '{r.get('smoking')}' 은 {list(SMOKING)} 또는 null")
+        if r.get("dish_confidence") not in ("high", "medium", "low", None):
+            errors.append(f"{tag}: dish_confidence '{r.get('dish_confidence')}' 은 high/medium/low")
+        if r.get("dish") is not None and not isinstance(r.get("dish"), str):
+            errors.append(f"{tag}: dish 는 문자열")
         wt = r.get("wait")
         if wt is not None and (not isinstance(wt, dict) or wt.get("level") not in (0, 1, 2, 3, None)):
             errors.append(f"{tag}: wait 형식 이상 → {wt}")
@@ -641,7 +670,8 @@ def write_js(items: list[dict], generated: str) -> None:
 
 
 CSV_COLS = [
-    "id", "region", "area", "name_ko", "name_ja", "name_en", "category", "signature", "legend_level",
+    "id", "region", "area", "name_ko", "name_ja", "name_en", "category", "signature",
+    "dish", "dish_ja", "dish_confidence", "serves", "photo", "legend_level",
     "online_booking", "booking_type", "booking_apps", "booking_urls", "booking_note", "smoking", "smoking_note", "wait", "wait_estimate", "wait_best_time", "reasons",
     "tabelog_score", "google_rating", "google_reviews",
     "price_level", "price_note", "hours", "closed", "reservation", "awards", "youtube",
@@ -655,7 +685,11 @@ def row_for_csv(r: dict) -> dict:
     return {
         "id": r["id"], "region": REGIONS[r["region"]]["ko"], "area": r["area"],
         "name_ko": r["name_ko"], "name_ja": r["name_ja"], "name_en": r.get("name_en") or "",
-        "category": r["category"], "signature": r.get("signature") or "", "legend_level": r["legend_level"],
+        "category": r["category"], "signature": r.get("signature") or "",
+        "dish": r.get("dish") or "", "dish_ja": r.get("dish_ja") or "",
+        "dish_confidence": r.get("dish_confidence") or "", "serves": r.get("serves") or "",
+        "photo": (r.get("photo") or {}).get("uri") or "",
+        "legend_level": r["legend_level"],
         "price_level": r.get("price_level") or "", "price_note": r.get("price_note") or "",
         "hours": r.get("hours") or "", "closed": r.get("closed") or "", "reservation": r.get("reservation") or "",
         "online_booking": online_label(r), "reasons": reasons_text(r),
@@ -704,7 +738,7 @@ def description_html(r: dict) -> str:
     e = html.escape
     parts = [
         f"<b>{e(r['category'])}</b> · {e(r['area'])} · {'★' * r['legend_level']} {e(LEVEL_LABEL[r['legend_level']])}",
-        f"<b>대표 메뉴</b> {e(r.get('signature') or '-')}",
+        f"<b>대표 메뉴</b> {e(r.get('dish') or r.get('signature') or '-')}",
         e(r["why"]),
     ]
     if r.get("reasons"):
@@ -782,7 +816,7 @@ def write_mymaps(items: list[dict]) -> None:
                 "카테고리": r["category"], "등급": "★" * r["legend_level"], "지역": r["area"],
                 "온라인예약": online_label(r), "흡연": r.get("smoking") or "미확인", "선정이유": reasons_text(r),
                 "예상웨이팅": " ".join(x for x in [WAIT_LABEL.get((r.get("wait") or {}).get("level"), ""), (r.get("wait") or {}).get("estimate") or ""] if x),
-                "대표메뉴": r.get("signature") or "", "설명": r["why"], "팁": r.get("tips") or "",
+                "대표메뉴": r.get("dish") or r.get("signature") or "", "설명": r["why"], "팁": r.get("tips") or "",
                 "가격": r.get("price_note") or PRICE_LABEL.get(r.get("price_level"), ""),
                 "영업시간": r.get("hours") or "", "휴무": r.get("closed") or "",
                 "예약방식": r.get("booking_type") or "미확인",
@@ -879,7 +913,11 @@ def write_list_md(items: list[dict], generated: str) -> None:
                     lines.append(f"- 📞 [{r['phone']}](tel:{r['phone'].replace('-', '')})")
                 if r.get("notice"):
                     lines.append(f"- ⚠️ 공지: {r['notice']}")
-                if r.get("signature"):
+                if r.get("dish"):
+                    lines.append(f"- 🍴 {r['dish']}")
+                if r.get("serves"):
+                    lines.append(f"- {r['serves']}")
+                if r.get("signature") and r.get("signature") not in (r.get("dish"), r.get("serves")):
                     lines.append(f"- 대표 메뉴: {r['signature']}")
                 price = r.get("price_note") or PRICE_LABEL.get(r.get("price_level"), "")
                 if price:
@@ -933,9 +971,9 @@ def write_cheatsheet(items: list[dict], generated: str) -> None:
             for r in sorted(ars, key=lambda x: (-(x.get("tabelog_score") or 0), -x["legend_level"])):
                 bt = r.get("booking_type")
                 book = "✅ 온라인" if bt == "앱예약" else (f"{BOOKING_TYPES[bt]} {bt.replace('예약만', '만')}" if bt else "❔")
-                one = re.split(r"[(（,，、/]", (r.get("signature") or ""))[0].strip().replace("|", "/")
-                if len(one) > 30:
-                    one = one[:30].rsplit(" ", 1)[0] + "…"
+                one = (r.get("dish") or r.get("signature") or "").replace("|", "/")
+                if len(one) > 36:
+                    one = one[:36].rsplit(" ", 1)[0] + "…"
                 wt = wait_short(r)
                 body.append(
                     f"- **{(format(r['tabelog_score'], '.2f') if r.get('tabelog_score') else '-')}** "
@@ -977,7 +1015,10 @@ def write_readme_stats(items: list[dict], generated: str) -> None:
     lines += ["", "흡연: " + " · ".join(f"{SMOKING.get(k, '❔')} {k} {sm[k]}" for k in [*SMOKING, "미확인"] if sm[k])]
     bts = Counter(r.get("booking_type") or "미확인" for r in items)
     lines += ["", "예약: " + " · ".join(f"{BOOKING_TYPES.get(k, '❔')} {k} {bts[k]}" for k in [*BOOKING_TYPES, "미확인"] if bts[k])]
-    lines += ["", "카테고리: " + " · ".join(f"{CATEGORIES[c][0]} {c} {n}" for c, n in cats.most_common()), end]
+    lines += ["", "카테고리: " + " · ".join(f"{CATEGORIES[c][0]} {c} {n}" for c, n in cats.most_common())]
+    dc = Counter(r.get("dish_confidence") or "low" for r in items)
+    ph = sum(1 for r in items if (r.get("photo") or {}).get("uri"))
+    lines += ["", f"대표 메뉴: 구체 {dc['high']}곳 · 종류 수준 {dc['medium']}곳 · 이름 없음 {dc['low']}곳 · 음식 사진은 워커가 열 때 받음(저장 {ph}곳)", end]
     head, rest = text.split(start, 1)
     _, tail = rest.split(end, 1)
     readme.write_text(head + "\n".join(lines) + tail, encoding="utf-8")
@@ -990,6 +1031,17 @@ def main() -> int:
     args = ap.parse_args()
 
     items = load_json(MASTER, [])
+    n_before = len(items)
+    apply_dishes(items)
+    bad_dishes = check_dishes(items)
+    if bad_dishes:
+        print("❌ 대표 메뉴 체크 실패:")
+        for b in bad_dishes:
+            print("  -", b)
+        return 1
+    if len(items) != n_before:
+        print("❌ 대표 메뉴 처리 중에 가게 수가 바뀌었습니다.")
+        return 1
     errors = validate(items)
     if errors:
         print("❌ 검증 실패:")
@@ -1049,11 +1101,20 @@ def main() -> int:
 
     region_rank = {k: i for i, k in enumerate(REGIONS)}
     items.sort(key=lambda r: (region_rank[r["region"]], int(r["id"].split("-")[1])))
+    # 사진 주소는 수명이 짧아 마스터(restaurants.json)에 넣지 않고 data/photos.json 만 본다
+    for r in items:
+        r.pop("photo", None)
     dump_json(MASTER, [ordered(r) for r in items])
+    photos = load_photo_index()
+    for r in items:
+        ph = photos.get(r["id"])
+        if ph:
+            r["photo"] = ph
 
     # 데이터 기준일 = 가장 최근에 실제 확인한 날짜 (빌드 날짜가 아님)
     generated = max((r.get("checked_at") or "" for r in items), default="") or dt.date.today().isoformat()
     write_js(items, generated)
+    write_photo_allowlist(items)
     write_csv(DATA / "restaurants.csv", [row_for_csv(r) for r in items], CSV_COLS)
     write_geojson(items)
     write_mymaps(items)
@@ -1065,6 +1126,9 @@ def main() -> int:
     by_cat = Counter(r["category"] for r in items)
     print(f"✅ {len(items)}곳 빌드 완료: " + ", ".join(f"{k} {v}" for k, v in by_reg.items()))
     print("   카테고리: " + ", ".join(f"{k} {v}" for k, v in by_cat.most_common()))
+    dc = Counter(r.get("dish_confidence") or "low" for r in items)
+    ph = sum(1 for r in items if (r.get("photo") or {}).get("uri"))
+    print(f"   대표 메뉴: 구체 {dc['high']} · 종류 수준 {dc['medium']} · 없음 {dc['low']} · 음식 사진 {ph}")
     print("   예약: " + ", ".join(f"{k} {v}" for k, v in Counter(r.get("booking_type") or "미확인" for r in items).most_common()))
     if warnings:
         print(f"⚠️  경고 {len(warnings)}건:")

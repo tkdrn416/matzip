@@ -1,0 +1,11 @@
+{
+  "name": "matzip-photos",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.mjs"
+  },
+  "dependencies": {
+    "jpeg-js": "^0.4.4"
+  }
+}

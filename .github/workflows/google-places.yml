@@ -1,8 +1,8 @@
 name: 구글 평점 채우기 (Google Places)
 
-# Actions 시크릿 GOOGLE_MAPS_API_KEY 로 scripts/google_places.py 를 실행해
-# 구글 평점·리뷰 수·구글 예약 표시·영업 상태를 data/restaurants.json 에 채우고,
-# 산출물(지도 데이터·CSV·문서)을 다시 만든 뒤 main 에 커밋합니다.
+# Actions 시크릿 GOOGLE_MAPS_API_KEY 로 scripts/google_places.py 를 실행합니다.
+# 기본값은 장소 ID만 채웁니다(평점·좌표는 유지). "장소 ID만 채우기" 를 끄면
+# 평점·리뷰·좌표까지 갱신합니다. 산출물을 다시 만든 뒤 main 에 커밋합니다.
 # Actions 탭 → "구글 평점 채우기" → Run workflow 로 수동 실행.
 
 on:
@@ -12,6 +12,10 @@ on:
         description: "구글 평점이 비어 있는 가게만 조회"
         type: boolean
         default: false
+      ids_only:
+        description: "장소 ID만 채우기 (기본값. 끄면 평점·좌표까지 갱신)"
+        type: boolean
+        default: true
       dry_run:
         description: "파일을 바꾸지 않고 로그로 결과만 보기"
         type: boolean
@@ -43,11 +47,13 @@ jobs:
         env:
           GOOGLE_MAPS_API_KEY: ${{ secrets.GOOGLE_MAPS_API_KEY }}
           ONLY_MISSING: ${{ inputs.only_missing }}
+          IDS_ONLY: ${{ inputs.ids_only }}
           DRY_RUN: ${{ inputs.dry_run }}
           FILL_HOURS: ${{ inputs.fill_hours }}
         run: |
           set -o pipefail
           args=()
+          [ "$IDS_ONLY" = "true" ] && args+=(--ids-only)
           [ "$ONLY_MISSING" = "true" ] && args+=(--only-missing)
           [ "$DRY_RUN" = "true" ] && args+=(--dry-run)
           [ "$FILL_HOURS" = "true" ] && args+=(--fill-hours)
@@ -59,15 +65,21 @@ jobs:
 
       - name: 변경 커밋
         if: ${{ !inputs.dry_run }}
+        env:
+          IDS_ONLY: ${{ inputs.ids_only }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data docs exports README.md
+          git add data docs exports README.md worker/src/allowlist.js
           if git diff --cached --quiet; then
             echo "변경 없음"
             exit 0
           fi
-          git commit -m "구글 평점·리뷰 수 갱신 (Google Places API)"
+          if [ "$IDS_ONLY" = "true" ]; then
+            git commit -m "장소 ID만 채움 (Google Places API)"
+          else
+            git commit -m "구글 평점·리뷰 수 갱신 (Google Places API)"
+          fi
           git push
 
       - name: 로그 보관

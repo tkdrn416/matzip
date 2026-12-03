@@ -87,7 +87,7 @@
     const glOK = !!(window.maplibregl && L.maplibreGL && (!maplibregl.supported || maplibregl.supported()));
     if (glOK) {
       const gl = L.maplibreGL({ style: `https://tiles.openfreemap.org/styles/${DARK ? "dark" : "liberty"}`, interactive: false }).addTo(mini).getMaplibreMap();
-      gl.on("styledata", () => { try { (gl.getStyle().layers || []).forEach((ly) => { if (ly.type === "symbol" && ly.layout && ly.layout["text-field"] && JSON.stringify(ly.layout["text-field"]).includes("name")) gl.setLayoutProperty(ly.id, "text-field", ["coalesce", ["get", "name:ko"], ["get", "name:en"], ["get", "name"]]); }); } catch (e) { /* */ } });
+      gl.on("styledata", () => { try { (gl.getStyle().layers || []).forEach((ly) => { if (ly.type === "symbol" && ly.layout && ly.layout["text-field"] && JSON.stringify(ly.layout["text-field"]).includes("name")) gl.setLayoutProperty(ly.id, "text-field", ["coalesce", ["get", "name:ko"], ["get", "name:ja"], ["get", "name"], ["get", "name:en"]]); }); } catch (e) { /* */ } });
     } else L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(mini);
     hs.forEach((h) => L.marker([h.lat, h.lng], { icon: L.divIcon({ className: "", html: `<div class="mh ${h.id}">${icon("bed")}</div>`, iconSize: [30, 30], iconAnchor: [15, 15] }), interactive: false }).addTo(mini));
     pins.forEach((s) => L.marker([s.lat, s.lng], { icon: L.divIcon({ className: "", html: `<div class="mp"></div><span class="mpl">${esc(s.n)}</span>`, iconSize: [14, 14], iconAnchor: [7, 7] }), interactive: false }).addTo(mini));
@@ -119,7 +119,7 @@
   }
   const mealCard = (m) => `<a class="meal" href="near.html#${m.h.id}/${encodeURIComponent(m.r.id)}">
       <span class="mt" style="background:${SEC_COLOR[m.k]}1c"><span class="me">${esc((CAT[m.r.category] || {}).emoji || "📍")}</span><span class="mk" style="color:${SEC_COLOR[m.k]}">${MEAL[m.k]}</span></span>
-      <span class="mb"><b>${esc(m.r.name_ko)}</b><span>🚶 ${walkMin(dist(m.h, m.r))}분${m.r.tabelog_score ? ` · 🍽 ${m.r.tabelog_score.toFixed(2)}` : ""}</span>
+      <span class="mb"><b>${esc(m.r.name_ko)}</b>${m.r.dish ? `<span class="rdish">🍴 ${esc(m.r.dish)}</span>` : ""}<span>🚶 ${walkMin(dist(m.h, m.r))}분${m.r.tabelog_score ? ` · 🍽 ${m.r.tabelog_score.toFixed(2)}` : ""}</span>
       <em class="${m.st.s}">${m.st.s === "o" ? esc(m.st.t.split(",")[0]) + (m.st.t.includes(",") ? " …" : "") : "⚠ " + esc(m.st.t)}</em></span></a>`;
 
   // ---------- 일정: 하루
@@ -143,7 +143,7 @@
         <div class="mini-cap"><span>${icon("route")} ${stops.length ? `숙소 → ${stops.map((s) => esc(s.n)).join(" → ")}` : (day.pins || []).length ? (day.pins || []).map((s) => esc(s.n)).join(" → ") : cityOf(day) === "move" ? "교토 숙소 → 오사카 숙소" : "숙소 주변"}</span><b>지도에서 맛집 ›</b></div>
       </a>
       ${day.tbd ? `<div class="tbd card pad"><div class="tbd-h">${icon("sparkle")} <b>아직 정하지 않은 날이에요</b></div>
-        ${(day.ideas || []).length ? `<div class="tbd-l">후보</div><div class="ideas">${day.ideas.map((x) => `<span>${esc(x)}</span>`).join("")}</div>` : ""}
+        ${(day.ideas || []).length ? `<div class="tbd-l">후보</div><div class="ideas">${day.ideas.map((x) => x.indexOf("나라 당일치기") === 0 ? `<a href="./#plan-nara=${day.d}">${esc(x)}</a>` : `<span>${esc(x)}</span>`).join("")}</div>` : ""}
         <div class="btnrow"><a class="btn pri sm" href="./#plan-trip=${day.d}">${icon("edit")} 갈 곳 정하기</a><a class="btn sec sm" href="near.html#${esc(day.sleep || day.city)}">${icon("food")} 호텔 근처 맛집</a></div></div>` : ""}
       <div class="sec-h"><h2>${day.tbd ? "정해진 것·주의" : "타임라인"}</h2></div>
       <ol class="tl card">${day.items.map((it) => `<li><span class="ti">${iconFor(it.i)}</span><div class="tc">${it.t ? `<span class="tt">${esc(it.t)}</span>` : ""}${it.h}${it.near ? `<br><a class="go" href="near.html#${it.near}">${esc(HB[it.near] ? HB[it.near].city : "")} 호텔 근처 추천 보기 ›</a>` : ""}</div></li>`).join("")}</ol>
@@ -177,7 +177,7 @@
         const oh = ourHotel(r);
         const href = oh ? `near.html#${oh.id}/${encodeURIComponent(r.id)}` : `./#${encodeURIComponent(r.id)}`;
         return `<li><a class="row compact" href="${href}"><span class="av">${esc((CAT[r.category] || {}).emoji || "📍")}</span>
-          <span class="rb"><span class="rt"><b>${esc(r.name_ko)}</b></span><span class="rm">${esc(r.area || "")} · ${esc(r.category)}${r.tabelog_score ? " · 🍽 " + r.tabelog_score.toFixed(2) : ""}</span></span>
+          <span class="rb"><span class="rt"><b>${esc(r.name_ko)}</b></span><span class="rm">${r.dish ? "🍴 " + esc(r.dish) : esc(r.category)}${r.area ? " · " + esc(r.area) : ""}${r.tabelog_score ? " · 🍽 " + r.tabelog_score.toFixed(2) : ""}</span></span>
           <span class="dds">${days.map((d) => { const st = dayStatus(r, d.d); return `<i class="dd ${st.s}" title="${dLabel(d.d)} ${esc(st.t)}">${md(d.d).d}</i>`; }).join("")}</span></a></li>`;
       }).join("")}</ul>`;
     }).join("") + '<p class="note-s">초록 = 영업 · 회색 줄 = 휴무 · 노랑 = 확인 필요. 누르면 호텔 근처(우리 추천 가게) 또는 맛집 지도에서 열려요.</p>';

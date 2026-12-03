@@ -1,0 +1,44 @@
+name: 대표 메뉴 검사
+
+# 사진 주소는 여기서 받지 않는다. Places 사진 이름·주소는 저장하지 않는다.
+# 음식 사진은 worker/ 가 페이지를 열 때 새로 받는다. 이 잡은 키 없이 채점·이름 검사만 한다.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: matzip-checks
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Pillow
+        run: pip install "pillow>=10,<12"
+      - name: 파이썬 검사
+        run: |
+          python3 scripts/test_dishes.py
+          python3 scripts/test_google_photos.py
+          python3 scripts/test_place_ids.py
+          python3 scripts/google_photos.py --self-test
+          python3 scripts/google_photos.py --mock scripts/fixtures/photos_mock.json
+          python3 scripts/build.py --offline
+      - name: 워커 채점 검사
+        working-directory: worker
+        run: |
+          npm install
+          npm test

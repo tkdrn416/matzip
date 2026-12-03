@@ -21,6 +21,8 @@
 예약: 📱 앱예약 166 · ☎️ 전화예약만 175 · 🎫 원격줄서기 1 · 🚶 현장방문 213
 
 카테고리: 🍶 이자카야·다치노미 56 · 🥟 중화·교자 48 · 🍲 우동·소바 46 · 🍜 라멘 43 · 🍱 일식·카이세키 38 · 🍡 화과자·디저트 38 · 🍣 스시·해산물 37 · 🍗 야키토리·닭요리 35 · ☕ 카페·킷사텐 33 · 🍤 튀김·돈카츠·규카츠 23 · 🐂 와규·스테이크 21 · 📍 기타 20 · 🥩 야키니쿠·호르몬 19 · 🍷 프렌치·이노베이티브 19 · 🥞 오코노미야키 17 · 🍳 경양식·오므라이스 12 · 🍛 카레 12 · 🐙 타코야키 9 · 🍢 쿠시카츠 9 · 🥐 베이커리 8 · 🐟 장어 7 · 🥢 두부·쇼진요리 3 · 🏮 시장·길거리음식 2
+
+대표 메뉴: 구체 428곳 · 종류 수준 127곳 · 이름 없음 0곳 · 음식 사진은 워커가 열 때 받음(저장 0곳)
 <!-- STATS:END -->
 
 ## 페이지 3개
@@ -67,6 +69,7 @@
 | 🧭 이동 | **구글맵 길찾기**(대중교통) · 구글맵에서 보기 — 폰에서는 구글맵 앱으로 바로 열림 |
 | ♥ 동선 짜기 | 목록·지도 카드의 **♡ 찜** → 목록 위 **♥ 찜 N** 을 누르면 찜한 곳만 + **🗺 경로 · 📤 일행에게 보내기**(링크를 열면 상대 앱에 찜 목록이 들어감) → **🗺 찜한 곳 구글맵 경로**(가까운 순으로 이어서 다구간 경로) · **📤 찜 목록 공유** |
 | 🔗 일행과 공유 | 가게별 **일행에게 공유**(카톡 등으로 이름·타베로그·구글맵·예약 링크 전송) |
+| 🍴 뭐 파나 | 목록·지도 팝업·폰 하단 카드에 **대표 메뉴**(🍴)와 한 줄 설명, 음식 사진 썸네일. 사진은 있으면 늦게 불러오고, 주소가 죽으면 이모지로 돌아감. 촬영자·Google Maps 표기 |
 | 📖 자세히 | 목록에서 가게를 누르면 선정 이유·영업시간·전화·팁·**근처 다른 맛집**이 펼쳐짐 |
 
 찜·방문 기록은 브라우저에 저장됩니다. 가게 id 로 바로 열기: `index.html#osaka-001`
@@ -187,14 +190,16 @@ https://tkdrn416.github.io/matzip/plan.html
 
 ```
 data/
-  restaurants.json      ← 마스터 DB (수정은 여기서만)
+  restaurants.json      ← 마스터 DB (수정은 여기서만). dish/serves 는 build.py 가 signature 에서 채움
+  photos.json           ← 음식 사진 주소·촬영자 (google_photos.py, 짧은 수명. 이미지 파일 아님)
   restaurants.csv       ← 엑셀/시트용 (자동 생성)
   restaurants.geojson   ← GIS용 (자동 생성)
   restaurants.js        ← 지도 앱용 (자동 생성)
   geocode_cache.json    ← 지오코딩 캐시
 exports/google-mymaps/  ← 구글 내 지도 가져오기용 CSV/KML (자동 생성)
 docs/LIST.md            ← 목록 문서 (자동 생성)
-scripts/build.py        ← 검증 + 지오코딩 + 위 파일들 생성
+scripts/build.py        ← 검증 + 대표 메뉴 이름 + 지오코딩 + 위 파일들 생성
+scripts/google_photos.py ← Places 사진 중 음식 사진 주소를 photos.json 에 기록 (키 필요)
 index.html, assets/     ← 지도 웹앱 (Leaflet + OpenStreetMap)
 near.html               ← 우리 호텔 근처 추천 (assets/near.js, data/our_hotels.js)
 plan.html               ← 상세계획 (assets/plan.js, data/trip_plan.js)
@@ -228,10 +233,23 @@ python3 scripts/build.py
 **GitHub Actions 로 실행 (권장)**: 레포 Settings → Secrets and variables → Actions 에 `GOOGLE_MAPS_API_KEY` 를 등록하고,
 Actions 탭 → "구글 평점 채우기 (Google Places)" → Run workflow. 결과는 자동으로 main 에 커밋됩니다.
 
-403 `PERMISSION_DENIED` 가 나오면 Google Cloud 콘솔에서:
-1. **API 및 서비스 → 라이브러리 → "Places API (New)"** 사용 설정 (예전 "Places API" 와 다른 항목)
-2. 프로젝트에 **결제 계정** 연결
-3. **사용자 인증 정보 → API 키 → 제한사항**: 애플리케이션 제한은 "없음"(Actions 서버 IP 가 매번 바뀜), API 제한에 "Places API (New)" 포함
+### 대표 메뉴 이름 · 음식 사진
+
+지도 팝업·폰 하단 카드·목록에 **무엇을 파는지**가 보이게 했습니다. 가게는 더 넣지 않습니다.
+
+- **이름·설명** (`dish`, `dish_ja`, `serves`)은 이미 있는 `signature` 문장에서 뽑습니다. 일본어는 그 문장에 적힌 표기를 쓰고, 없을 때만 규카츠→牛カツ 같은 표준 메뉴 단어를 붙입니다. 코스·오마카세·정식으로만 끝나는 이름은 `medium` 입니다. 웹에서 확인한 수정은 `data/dish_overrides.json` 에만 있고, 출처가 약한 곳은 비워 두거나 기록된 문장을 유지합니다. 기록이 없으면 `dish` 를 비우고 화면은 카테고리를 보여 줍니다.
+- **사진은 저장소에 넣지 않습니다.** Places 의 `photoUri` 와 사진 리소스 이름은 금방 만료되고, 문서는 사진 이름을 저장하지 말라고 합니다. `worker/` 가 목록 페이지를 열 때, 데이터에 있는 장소 ID 만 Places 에 물어 음식 사진 주소로 302 합니다. 키는 워커 시크릿입니다. `photoProxy` 가 비어 있으면 이모지만 나옵니다. 배포 순서와 쿼터 알림은 [worker/README.md](worker/README.md). 이 저장소는 워커를 배포하지 않습니다.
+- 장소 ID 를 채우는 기본 경로는 `python3 scripts/google_places.py --ids-only` 입니다. 평점·리뷰·좌표·`geo` 는 바꾸지 않고, 이미 ID 가 있는 가게는 건너뜁니다. Actions **구글 평점 채우기** 도 이 칸이 기본으로 켜져 있습니다. 끄면 예전의 평점 갱신이고, `manual` 로 시작하지 않는 좌표를 덮어씁니다. 빌드가 `worker/src/allowlist.js` 를 그 ID 로 다시 씁니다.
+- 지도 핀은 음식 종류 이모지입니다. 지도 위 알약으로 종류를 고르고, 많이 확대하면 가게 이름 대신 메뉴 이름이 붙습니다. Places 사진은 그 지도 위에 올리지 않습니다.
+- 사진이 나오는 곳은 **지도가 없는 `list.html`** 입니다. 목록 썸네일에는 출처를 생략하고, 줄을 펼치면 큰 사진에 촬영자 전원(아바타·이름·프로필)과 **그 사진의** Google Maps 링크가 붙습니다. 사진이 깨지면 그 표기도 같이 지웁니다. 지도 팝업, 폰 하단 카드, 호텔 근처 시트는 OpenFreeMap 위라 Places 사진을 넣지 않습니다. 서비스 워커는 `/photo/` 와 `lh3.googleusercontent.com` 을 캐시하지 않습니다.
+
+```bash
+python3 scripts/test_dishes.py
+python3 scripts/test_google_photos.py
+python3 scripts/google_photos.py --self-test
+cd worker && npm install && npm test
+python3 scripts/build.py --offline
+```
 
 ### 데이터 스키마
 
@@ -242,7 +260,7 @@ Actions 탭 → "구글 평점 채우기 (Google Places)" → Run workflow. 결�
 | `region` | `osaka` · `kyoto` · `kobe` · `nara` | `osaka` |
 | `area` | 세부 지역 (한국어) | 도톤보리·난바 |
 | `category` | 카테고리 (아래 목록) | 오코노미야키 |
-| `signature` | 대표 메뉴 | 야마이모야키 |
+| `signature` | 대표 메뉴 (조사한 원문. 화면의 짧은 이름은 여기서 만듦) | 야마이모야키 |
 | `why` | 왜 레전드인가 (요약) | 1945년 창업… |
 | `reasons` | **선정 근거** `[{"type", "detail", "url"}]` — type: 타베로그 · 유튜브 · 구글 · 미쉐린 · 수상·백명점 · 노포·원조 · 현지평판 · 언론·가이드 | `{"type": "구글", "detail": "구글 4.5 / 리뷰 9,800+"}` |
 | `tips` | 웨이팅·주문·결제 팁 | 오픈 30분 전 줄서기 |
@@ -261,7 +279,9 @@ Actions 탭 → "구글 평점 채우기 (Google Places)" → Run workflow. 결�
 | `wait` | 후기 기반 예상 웨이팅 `{"level": 0~3, "estimate", "best_time", "queue_system", "sellout", "basis", "source"}` — level 0 거의 없음 · 1 ~15분 · 2 15~45분 · 3 45분+ (피크 기준) | |
 | `tabelog_url` / `tabelog_score` | 확인된 경우만 (점수는 조사 시점 값) | |
 | `google_rating` / `google_reviews` | 구글 지도 평점 / 리뷰 수 (확인된 경우만, 조사 시점 값) | 4.5 / 9800 |
+| `google_place_id` | Places 장소 ID. 약관상 계속 저장 가능. 사진 조회에 씀 | |
 | `google_maps_uri`, `google_reservable`, `google_checked_at` | `scripts/google_places.py` 가 채우는 값 (구글 지도 링크, 구글 예약 표시, 조회일) | |
+| `dish`, `dish_ja`, `dish_confidence`, `serves` | 대표 메뉴 짧은 이름(한국어·일본어), 확신(`high` 구체 / `medium` 종류 수준 / `low` 기록 없음), 한 줄 설명. `build.py` 가 `signature` 에서만 채움. 모르면 비움 | 야마이모야키 (山芋焼) |
 | `awards` | 백명점, 미쉐린, Tabelog Award 등 | |
 | `youtube` | 소개한 유튜브 채널/영상 (확인된 것만) | |
 | `tags` | 노포, 원조, 현지인맛집, 줄서는집, 한국인인기, 미쉐린, 백명점, 현금만, 혼밥가능, 가성비 … | |
