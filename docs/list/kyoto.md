@@ -3721,6 +3721,8 @@ Tabelog Award Bronze 5회(2021~2023·2025·2026)와 일본요리 백명점 3회�
 
 - **온라인 예약: ❔ 미확인**
 - 📞 [075-861-1888](tel:0758611888)
+- 🍴 크로켓 (コロッケ)
+- 가격: 크로켓 250엔, 멘치카츠 500엔(세금 포함). 2026-03 쟈란과 교토피가 같은 주소의 본점 가격으로 적음. 공식 사이트는 열리지 않음.
 - 영업 9:00–19:00 / 휴무 수요일
 - [구글 지도](https://www.google.com/maps/search/?api=1&query=%E4%B8%AD%E6%9D%91%E5%B1%8B%E7%B7%8F%E6%9C%AC%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E9%BE%8D%E9%96%80%E7%94%BA20) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E4%B8%AD%E6%9D%91%E5%B1%8B%E7%B7%8F%E6%9C%AC%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E9%BE%8D%E9%96%80%E7%94%BA20) · [타베로그](https://tabelog.com/kyoto/rstLst/?vs=1&sk=%E4%B8%AD%E6%9D%91%E5%B1%8B%E7%B7%8F%E6%9C%AC%E5%BA%97) · [유튜브](https://www.youtube.com/results?search_query=%EB%82%98%EC%B9%B4%EB%AC%B4%EB%9D%BC%EC%95%BC%20%EC%86%8C%ED%98%BC%ED%85%90%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
@@ -3735,6 +3737,7 @@ Tabelog Award Bronze 5회(2021~2023·2025·2026)와 일본요리 백명점 3회�
 - ⚠️ 공지: 점수 3.46은 2026-12-01 일본요리 랭킹.
 - 🍴 마메사라 (豆皿料理)
 - 대표 메뉴: 오쿠도산에서 지은 밥과 제철 마메사라
+- 가격: 공식: 아침 2,000엔, 점심 4,000엔(세금 포함). 1/1–1/3만 5,000엔. 12/28 영업 안내는 없음.
 - 영업 7:00–11:00 (아침 최종 안내 9:30). 11:30–14:30 (점심 최종 안내 13:00)
 - 🚃 阪急嵐山駅 徒歩約5分
 - [구글 지도](https://www.google.com/maps/search/?api=1&query=%E5%87%BA%E6%B1%81%E3%81%A8%E7%B1%B3%20MUKU%20ARASHIYAMA%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E8%A5%BF%E4%BA%AC%E5%8C%BA%E5%B5%90%E5%B1%B1%E4%B8%AD%E5%B0%BE%E4%B8%8B%E7%94%BA45%20YADO%20Arashiyama%201%E9%9A%8E) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E5%87%BA%E6%B1%81%E3%81%A8%E7%B1%B3%20MUKU%20ARASHIYAMA%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E8%A5%BF%E4%BA%AC%E5%8C%BA%E5%B5%90%E5%B1%B1%E4%B8%AD%E5%B0%BE%E4%B8%8B%E7%94%BA45%20YADO%20Arashiyama%201%E9%9A%8E) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260403/26038156/) · [유튜브](https://www.youtube.com/results?search_query=%EB%8B%A4%EC%8B%9C%ED%86%A0%20%EA%B3%A0%EB%A9%94%20MUKU%20%EC%95%84%EB%9D%BC%EC%8B%9C%EC%95%BC%EB%A7%88%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
@@ -3808,14 +3811,15 @@ Tabelog Award Bronze 5회(2021~2023·2025·2026)와 일본요리 백명점 3회�
 <a id="kyoto-181"></a>
 #### ★ 아라시야마 요시다 (あらし山 よしだ) — 🍲 우동·소바 · 타베로그 3.09
 
-라덴 아라시야마역 바로 앞, 메이지부터 이어졌다는 우동집. 시그니처 한 접시는 페이지에 없다.
+라덴 아라시야마역 바로 앞, 메이지부터 이어졌다는 우동집. 공식 메뉴 첫 항목은 와규와 쿠조 파 우동 1,800엔이고, 시그니처라고 적혀 있지는 않다.
 
 - **온라인 예약: ❔ 미확인**
 - 예약 팁: 전화
 - 🚭 흡연: **금연** — 전석 금연
 - 📞 [075-861-0213](tel:0758610213)
 - ⚠️ 공지: 좌표는 국토지리원 주소 검색이 조로지초 20번지로 묶은 점이다. 같은 번지 중심에 다른 가게 핀이 겹칠 수 있다.
-- 가격: 타베로그·히토사라 예산 1,000–1,999엔. 단품 가격은 확인하지 못함.
+- 🍴 와규와 쿠조 파 우동 (和牛と九条ねぎうどん)
+- 가격: 공식 메뉴: 와규와 쿠조 파 우동·소바 1,800엔, 교야채와 새우튀김 1,800엔, 가케 우동·소바 850엔.
 - 영업 공식: 11:00–15:00 / 17:00–19:30 (L.O. 19:00). 타베로그: 11:00–15:30
 - 🚃 京福嵐山駅 すぐ
 - [구글 지도](https://www.google.com/maps/search/?api=1&query=%E3%81%82%E3%82%89%E3%81%97%E5%B1%B1%20%E3%82%88%E3%81%97%E3%81%A0%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E9%80%A0%E8%B7%AF%E7%94%BA20-24) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%81%82%E3%82%89%E3%81%97%E5%B1%B1%20%E3%82%88%E3%81%97%E3%81%A0%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E9%80%A0%E8%B7%AF%E7%94%BA20-24) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260403/26043394/) · [유튜브](https://www.youtube.com/results?search_query=%EC%95%84%EB%9D%BC%EC%8B%9C%EC%95%BC%EB%A7%88%20%EC%9A%94%EC%8B%9C%EB%8B%A4%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)

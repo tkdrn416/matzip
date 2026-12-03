@@ -61,7 +61,20 @@
   const hm = (n) => `${String(Math.floor(n / 60) % 24).padStart(2, "0")}:${String(n % 60).padStart(2, "0")}`;
   const padHm = (t) => { const [h, m] = String(t).split(":"); return `${String(+h).padStart(2, "0")}:${String(+m || 0).padStart(2, "0")}`; };
   function normDates(txt) {
-    return String(txt || "").replace(/\d{4}-(\d{2})-(\d{2})/g, (m0, a, b) => `${+a}/${+b}`).replace(/(?:\d{4}년\s*)?(\d{1,2})월\s*(\d{1,2})일/g, "$1/$2").replace(/\d{4}\//g, "");
+    let s = String(txt || "").replace(/\d{4}-(\d{2})-(\d{2})/g, (m0, a, b) => `${+a}/${+b}`).replace(/(?:\d{4}년\s*)?(\d{1,2})월\s*(\d{1,2})일/g, "$1/$2").replace(/\d{4}\//g, "");
+    // '12월은 추가로 24일, 27–31일'처럼 월만 앞에 있고 날짜가 뒤에 오는 문장.
+    s = s.replace(/(\d{1,2})월([^월]{0,80})/g, (m0, mo, tail) => {
+      const rewritten = tail
+        .replace(/(\d{1,2})\s*[~〜–—\-]\s*(\d{1,2})\s*일/g, `${mo}/$1~${mo}/$2`)
+        .replace(/(\d{1,2})\s*일/g, `${mo}/$1`);
+      return `${mo}월${rewritten}`;
+    });
+    // '1/6·7·13'은 같은 달의 6·7·13일. '12/24·12/31'처럼 날짜가 이어지면 그대로 둔다.
+    s = s.replace(/(\d{1,2})\/(\d{1,2})((?:\s*[·・]\s*\d{1,2}(?![\d/]))+)/g, (m0, mo, day, rest) => {
+      const days = [day].concat(rest.split(/[·・]/).map((x) => x.trim()).filter(Boolean));
+      return days.map((d) => `${mo}/${d}`).join(", ");
+    });
+    return s;
   }
   function rangesIn(clause) {
     const re = /(\d{1,2})\/(\d{1,2})\s*[~〜]\s*(?:(\d{1,2})\/)?(\d{1,2})/g;
@@ -80,17 +93,32 @@
   }
   function noticeParts(txt, fromClosed) {
     const out = [], hours = [];
-    normDates(txt).split(/[,，、|｜。\n;]|\.\s+/).forEach((raw) => {
-      const clause = raw.trim();
-      if (!clause) return;
+    const clauses = normDates(txt).split(/[,，、|｜。\n;]|\.\s+/).map((raw) => raw.trim()).filter(Boolean);
+    const flags = clauses.map((clause) => ({
+      shut: /휴무|휴업/.test(clause) && !/미공지|없음|아니|모름/.test(clause),
+      openWord: /단축|영업|오픈|임시/.test(clause),
+      hasDates: rangesIn(clause).length + singlesIn(clause).length > 0,
+    }));
+    // '12/25~30, 1/6, 1/7, 1/13 휴무'처럼 휴무가 뒤 구절에만 있어도 앞의 날짜에 적용한다.
+    // 날짜 없는 '휴무 가능'이나 '임시영업'에는 넘기지 않는다.
+    const inherited = clauses.map((_, i) => {
+      if (flags[i].shut || flags[i].openWord) return false;
+      for (let j = i + 1; j < clauses.length; j++) {
+        if (flags[j].openWord && !flags[j].shut) return false;
+        if (flags[j].shut && flags[j].hasDates) return true;
+        if (flags[j].shut) return false;
+      }
+      return false;
+    });
+    clauses.forEach((clause, i) => {
       const ranges = rangesIn(clause), singles = singlesIn(clause);
       const dates = ranges.concat(singles);
       if (!dates.length) return;
       const span = clause.match(/(\d{1,2}:\d{2})\s*[-~〜]\s*(\d{1,2}:\d{2})/);
-      const shut = /휴무|휴업/.test(clause);
-      const openWord = /단축|영업|오픈|임시/.test(clause);
+      const shut = flags[i].shut;
+      const openWord = flags[i].openWord;
       if (span && !shut) dates.forEach((rg) => hours.push({ s: rg[0], e: rg[1], o: padHm(span[1]), c: padHm(span[2]) }));
-      else if (shut || (fromClosed && !openWord)) dates.forEach((rg) => out.push(rg));
+      else if (shut || inherited[i] || (fromClosed && !openWord)) dates.forEach((rg) => out.push(rg));
     });
     return { out, hours };
   }
@@ -570,15 +598,40 @@
     return out;
   }
   function yenFigures(s) {
-    return String(s || "").match(/\d[\d,]*(?:~\d[\d,]*)?\s*엔/g) || [];
+    const out = [];
+    const re = /(\d[\d,]*(?:~\d[\d,]*)?(?:\s*[·・]\s*\d[\d,]*(?:~\d[\d,]*)?)*)\s*엔/g;
+    const text = String(s || "");
+    let m;
+    while ((m = re.exec(text))) {
+      const bits = m[1].split(/\s*[·・]\s*/);
+      bits.forEach((b) => out.push(b.replace(/\s+/g, "") + "엔"));
+    }
+    return out;
+  }
+  // '4,400·6,600엔'과 '3,800엔·6,500엔'은 한 금액이다. 가운데 점으로 문장을 나누는 경우만 자른다.
+  function yenClauses(note) {
+    const parts = [];
+    let start = 0;
+    const re = /\s*·\s*/g;
+    let m;
+    while ((m = re.exec(note))) {
+      const left = note.slice(start, m.index);
+      const right = note.slice(m.index + m[0].length);
+      if (/(?:\d|엔)\s*$/.test(left) && /^\d/.test(right)) continue;
+      parts.push(left.trim());
+      start = m.index + m[0].length;
+    }
+    parts.push(note.slice(start).trim());
+    return parts.filter(Boolean);
   }
   // 문장에 이미 있는 금액은 가격 줄에서 빼서 1,380엔을 두 번 쓰지 않는다.
+  // 범위의 앞자리만 남기고 6,600엔을 지우지는 않는다.
   function yenKept(sentence, note) {
     const noteStr = String(note || "").trim();
     if (!noteStr) return "";
     const have = new Set(yenFigures(sentence).map((x) => x.replace(/\s+/g, "")));
     if (!have.size) return noteStr;
-    return noteStr.split(/\s*·\s*/).filter((part) => {
+    return yenClauses(noteStr).filter((part) => {
       const figs = yenFigures(part).map((x) => x.replace(/\s+/g, ""));
       if (!figs.length) return true;
       return figs.some((f) => !have.has(f));
@@ -592,9 +645,14 @@
   }
   // 목록·핀·폰 카드에 한 번만. serves 와 signature 가 같으면 그 문장만.
   // 메뉴 이름과 한글이 똑같으면(뜻풀이가 없으면) 줄을 더하지 않는다.
+  function priceText(note) {
+    const raw = String(note || "").trim();
+    if (!raw || raw.toLowerCase() === "unknown") return "확인 필요";
+    return raw;
+  }
   function glance(r) {
     if (!r) return { gloss: "", yen: "" };
-    const yen = String(r.price_note || "").trim() === "unknown" ? "" : String(r.price_note || "").trim();
+    const yen = priceText(r.price_note);
     const dish = String(r.dish || "").trim();
     const serves = String(r.serves || "").trim();
     const sig = String(r.signature || "").trim();
@@ -617,7 +675,7 @@
       name: r.name_ko,
       dish: gloss && lead && String(gloss).startsWith(lead) ? "" : pointLine(r),
       gloss: gloss,
-      yen: (r.serves || r.signature) ? g.yen : (String(r.price_note || "").trim() === "unknown" ? "" : (r.price_note || g.yen || "")),
+      yen: (r.serves || r.signature) ? g.yen : priceText(r.price_note),
       book: r.reservation || "",
       when: st && slot ? `${slot.label} ${st.t}` : "",
       closed: !!(st && st.s === "x"),

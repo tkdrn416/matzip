@@ -126,6 +126,22 @@ function selfTest() {
       console.error("FAIL", name, got, "want", want);
     }
   }
+  const ordered = orderPhotos([
+    { url: "a", score: 0.2 },
+    { url: "b", score: 0.9 },
+    { url: "c", score: 0.1 },
+    { url: "d", score: 0.8 },
+    { url: "e", score: 0.4 },
+  ]);
+  const orderIds = ordered.map((r) => r.url).join(",");
+  if (orderIds !== "b,d,e") {
+    bad++;
+    console.error("FAIL order", orderIds);
+  }
+  if (orderPhotos([{ url: "x", score: 0.29 }, { url: "y", score: 0.1 }]).length) {
+    bad++;
+    console.error("FAIL no-food kept");
+  }
   if (bad) process.exit(1);
   console.log("self-test ok", cases.length);
 }
@@ -146,11 +162,40 @@ function toWebp(src, dest) {
 from PIL import Image
 im = Image.open(${JSON.stringify(src)}).convert("RGB")
 im.thumbnail((720, 720))
-im.save(${JSON.stringify(dest)}, "WEBP", quality=68, method=4)
+import os
+for q in (68, 58, 48, 40):
+    im.save(${JSON.stringify(dest)}, "WEBP", quality=q, method=4)
+    if os.path.getsize(${JSON.stringify(dest)}) <= 42 * 1024:
+        break
 print(im.size[0], im.size[1])
 `;
   const run = spawnSync("python3", ["-c", py], { encoding: "utf8" });
   return run.status === 0;
+}
+
+const MIN_FOOD = 0.30;
+
+function foodScore(file) {
+  const py = `
+import sys
+sys.path.insert(0, ${JSON.stringify(path.join(root, "scripts"))})
+from PIL import Image
+from google_photos import food_score
+print(food_score(Image.open(${JSON.stringify(file)})))
+`;
+  const run = spawnSync("python3", ["-c", py], { encoding: "utf8" });
+  if (run.status !== 0) return -1;
+  const n = Number(String(run.stdout || "").trim().split("\n").pop());
+  return Number.isFinite(n) ? n : -1;
+}
+
+// 음식 점수가 있는 장만 남긴다. 첫 장은 음식. 외관은 한 장까지, 전부 합쳐 3장.
+function orderPhotos(rows) {
+  const foods = rows.filter((r) => r.score >= MIN_FOOD).sort((a, b) => b.score - a.score);
+  if (!foods.length) return [];
+  const used = new Set(foods.map((r) => r.url || r.path));
+  const rest = rows.filter((r) => !used.has(r.url || r.path));
+  return foods.concat(rest.slice(0, 1)).slice(0, 3);
 }
 
 async function shot(page, place) {
@@ -191,27 +236,46 @@ async function shot(page, place) {
   return { blocked: false, why: urls.length ? "photos" : "no-photo", title: first.title, address: first.address, href: first.href, photos: urls, files: [] };
 }
 
+async function downloadJpg(remote, dest) {
+  const url = remote.includes("googleusercontent.com") && !/=w\d+/.test(remote) ? remote + "=w800-h800-k-no" : remote;
+  const resp = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0" } });
+  if (!resp.ok) return false;
+  const buf = Buffer.from(await resp.arrayBuffer());
+  if (buf.length < 8000) return false;
+  writeFileSync(dest, buf);
+  return true;
+}
+
 async function pack(place, urls) {
   const dir = path.join(photoRoot, place.id);
   mkdirSync(dir, { recursive: true });
-  const files = [];
+  const tmp = path.join(dir, "_tmp");
+  mkdirSync(tmp, { recursive: true });
+  const scored = [];
   let n = 0;
   for (const remote of urls) {
-    if (files.length >= 3) break;
     n += 1;
-    const jpg = path.join(dir, `${n}.jpg`);
-    const webp = path.join(dir, `${n}.webp`);
+    const jpg = path.join(tmp, `${n}.jpg`);
     try {
-      const resp = await fetch(remote + "=w800-h800-k-no", { headers: { "User-Agent": "Mozilla/5.0" } });
-      if (!resp.ok) continue;
-      const buf = Buffer.from(await resp.arrayBuffer());
-      if (buf.length < 8000) continue;
-      writeFileSync(jpg, buf);
-      if (toWebp(jpg, webp)) files.push(path.relative(root, webp));
-      try { unlinkSync(jpg); } catch { /* 중간 파일 */ }
+      if (!(await downloadJpg(remote, jpg))) continue;
+      scored.push({ url: remote, path: jpg, score: foodScore(jpg) });
     } catch {
       /* 한 장이 실패해도 다음 장을 본다 */
     }
+  }
+  const picked = orderPhotos(scored);
+  for (const name of existsSync(dir) ? readdirSync(dir) : []) {
+    if (/^\d+\.webp$/.test(name)) unlinkSync(path.join(dir, name));
+  }
+  const files = [];
+  picked.forEach((row, i) => {
+    const webp = path.join(dir, `${i + 1}.webp`);
+    if (toWebp(row.path, webp)) files.push(path.relative(root, webp));
+  });
+  try { rmSync(tmp, { recursive: true, force: true }); } catch { /* 임시 */ }
+  if (!files.length && existsSync(dir)) {
+    const left = readdirSync(dir).filter((name) => name !== "." && name !== "..");
+    if (!left.length) rmSync(dir, { recursive: true, force: true });
   }
   return files;
 }
@@ -264,6 +328,13 @@ function audit() {
       row.files = localFiles(id);
       continue;
     }
+    if (row.source === "official-site") {
+      row.files = localFiles(id);
+      row.ok = row.files.length > 0;
+      row.why = row.files.length ? "official" : "no-photo";
+      if (row.files.length) kept += 1;
+      continue;
+    }
     const why = decide(place.name_ja, place.address_ja, row.title || "", row.address || "");
     if (why !== "photos") {
       const dir = path.join(photoRoot, id);
@@ -284,6 +355,48 @@ function audit() {
   saveProgress(data);
   const indexed = writeIndex(data, restaurants);
   console.log("audit kept", kept, "dropped", dropped, "indexed", indexed);
+}
+
+const SKIP_HOST = /tabelog|retty|google|goo\.gl|maps\.|gsi\.go|instagram|youtube|youtu\.be|hitosara|jalan\.net|hotpepper|gurunavi|gnavi\.|tripadvisor|facebook|twitter\.com|(^|\.)x\.com|navitime|rurubu|gltjp|watch\.impress|goguynet|hamoni|wikipedia|wikimedia|macaro-ni|kyotopi|lemon8/;
+
+function officialPages(place) {
+  const urls = [];
+  for (const s of place.sources || []) if (typeof s === "string") urls.push(s);
+  for (const v of Object.values(place.field_sources || {})) {
+    if (typeof v === "string" && v.startsWith("http")) urls.push(v);
+  }
+  const out = [];
+  for (const u of urls) {
+    let host = "";
+    try { host = new URL(u).hostname.replace(/^www\./, ""); } catch { continue; }
+    if (SKIP_HOST.test(host)) continue;
+    if (!out.includes(u)) out.push(u);
+  }
+  return out.slice(0, 3);
+}
+
+async function fallbackUrls(place) {
+  const found = [];
+  for (const pageUrl of officialPages(place)) {
+    try {
+      const resp = await fetch(pageUrl, { headers: { "User-Agent": "Mozilla/5.0" }, redirect: "follow" });
+      if (!resp.ok) continue;
+      const html = await resp.text();
+      const title = (html.match(/<title[^>]*>([^<]+)/i) || [])[1] || "";
+      if (!nearName(place.name_ja, title) && !html.includes(place.name_ja)) continue;
+      const metas = [...html.matchAll(/<meta\b[^>]*>/gi)].map((m) => m[0]);
+      for (const tag of metas) {
+        if (!/property=["']og:image["']/i.test(tag)) continue;
+        const content = (tag.match(/content=["']([^"']+)["']/i) || [])[1];
+        if (!content) continue;
+        try {
+          const abs = new URL(content, pageUrl).href;
+          if (abs.startsWith("https://")) found.push(abs);
+        } catch { /* 잘못된 주소 */ }
+      }
+    } catch { /* 공식 페이지를 열지 못하면 다음 */ }
+  }
+  return [...new Set(found)].slice(0, 4);
 }
 
 function parseArgs(argv) {
@@ -353,41 +466,58 @@ async function main() {
   const page = await browser.newPage();
   await page.setViewport({ width: 1400, height: 1000 });
   let blockedRun = 0;
+  let googleOff = false;
   let done = 0;
   try {
     for (const place of todo) {
       if (done >= args.limit) break;
-      let result;
-      try {
-        result = await shot(page, place);
-      } catch (err) {
-        console.log("ERR", place.id, err.message);
-        continue;
+      let result = { blocked: googleOff, why: googleOff ? "blocked" : "", photos: [], title: "", address: "", href: "" };
+      if (!googleOff) {
+        try {
+          result = await shot(page, place);
+        } catch (err) {
+          console.log("ERR", place.id, err.message);
+          continue;
+        }
       }
       if (result.blocked) {
         blockedRun += 1;
         data.blocked = "google-public";
+        const extra = await fallbackUrls(place);
+        const files = extra.length ? await pack(place, extra) : [];
         data.places[place.id] = {
           id: place.id, region: place.region, name_ja: place.name_ja,
-          source: "google-public", files: [], photo_urls: "stripped", ok: false, why: "blocked",
+          source: files.length ? "official-site" : "google-public",
+          files, photo_urls: "stripped", ok: files.length > 0,
+          why: files.length ? "official" : "blocked",
           title: result.title || "", address: result.address || "", href: result.href || "",
         };
         saveProgress(data);
-        console.log("BLOCKED", place.id, result.title);
-        if (blockedRun >= 2) break;
+        console.log(files.length ? "OFFICIAL" : "BLOCKED", place.id, files.length, result.title || "");
+        done += 1;
+        if (blockedRun >= 2) googleOff = true;
         continue;
       }
       blockedRun = 0;
-      const files = result.photos.length ? await pack(place, result.photos) : [];
+      const googleFiles = result.photos.length ? await pack(place, result.photos) : [];
+      let files = googleFiles;
+      let fromOfficial = false;
+      if (!files.length) {
+        const extra = await fallbackUrls(place);
+        if (extra.length) {
+          files = await pack(place, extra);
+          fromOfficial = files.length > 0;
+        }
+      }
       data.places[place.id] = {
         id: place.id,
         region: place.region,
         name_ja: place.name_ja,
-        source: files.length ? "local-webp" : "google-public",
+        source: fromOfficial ? "official-site" : (files.length ? "local-webp" : "google-public"),
         files,
         photo_urls: "stripped",
-        ok: result.why === "photos" && result.photos.length > 0,
-        why: result.photos.length ? "photos" : result.why,
+        ok: files.length > 0,
+        why: files.length ? (fromOfficial ? "official" : "photos") : (result.photos.length ? "no-food" : result.why),
         title: result.title,
         address: result.address,
         href: result.href,
@@ -400,6 +530,7 @@ async function main() {
   } finally {
     await browser.close();
   }
+  console.log("indexed", writeIndex(data, restaurants));
 }
 
 main().catch((err) => {

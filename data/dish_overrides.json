@@ -932,9 +932,9 @@
       "serves": null
     },
     "kyoto-181": {
-      "dish": null,
-      "dish_ja": null,
-      "dish_confidence": "low",
+      "dish": "와규와 쿠조 파 우동 (和牛と九条ねぎうどん)",
+      "dish_ja": "和牛と九条ねぎうどん",
+      "dish_confidence": "medium",
       "serves": null
     },
     "kyoto-182": {
@@ -956,9 +956,9 @@
       "serves": null
     },
     "kyoto-185": {
-      "dish": null,
-      "dish_ja": null,
-      "dish_confidence": "low",
+      "dish": "크로켓 (コロッケ)",
+      "dish_ja": "コロッケ",
+      "dish_confidence": "medium",
       "serves": null
     },
     "kyoto-186": {

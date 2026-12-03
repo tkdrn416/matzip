@@ -522,7 +522,7 @@
     const b = [];
     if (r.smoking === "흡연가능") b.push(`<span class="badge smk">🚬 흡연 가능</span>`);
     else if (r.smoking === "가열식만") b.push(`<span class="badge smk2">💨 가열식 담배만</span>`);
-    if (r.google_status === "CLOSED_TEMPORARILY") b.push(`<span class="badge st-warn">⚠️ 임시 휴업(구글)</span>`);
+    if (r.google_status === "CLOSED_TEMPORARILY") b.push(`<span class="badge st-warn">⚠️ 일시휴업(구글)</span>`);
     else if (r.google_status === "CLOSED_PERMANENTLY") b.push(`<span class="badge st-warn">⚠️ 폐업(구글)</span>`);
     const st = statusBadge(r);
     if (st) b.push(st);
@@ -562,7 +562,7 @@
     if (dish) b.push(`<span class="badge dish dish-${dish.grade}">🍝 ${esc(dish.name)} ${dish.grade === "A" ? "명물" : dish.grade === "B" ? "인기 메뉴" : "메뉴에 있음"}</span>`);
     if (r.smoking === "흡연가능") b.push(`<span class="badge smk">🚬 흡연 가능</span>`);
     else if (r.smoking === "가열식만") b.push(`<span class="badge smk2">💨 가열식만</span>`);
-    if (r.google_status === "CLOSED_TEMPORARILY" || r.google_status === "CLOSED_PERMANENTLY") b.push(`<span class="badge st-warn">⚠️ ${r.google_status === "CLOSED_TEMPORARILY" ? "임시 휴업" : "폐업"}(구글)</span>`);
+    if (r.google_status === "CLOSED_TEMPORARILY" || r.google_status === "CLOSED_PERMANENTLY") b.push(`<span class="badge st-warn">⚠️ ${r.google_status === "CLOSED_TEMPORARILY" ? "일시휴업" : "폐업"}(구글)</span>`);
     const st = statusBadge(r).replace(" · 휴무일 변동 있음", "");
     if (st) b.push(st);
     const wb = waitBadge(r);
@@ -872,7 +872,7 @@
     (r.dishes || []).forEach((d) => rows.unshift([`🍝 ${d.name}`, `${d.grade === "A" ? "명물" : d.grade === "B" ? "인기 메뉴" : "메뉴에 있음"} — ${d.evidence}`]));
     // 예약·이동 버튼을 맨 위에: 고르고 바로 행동할 수 있게
     const notice = `${r.notice ? `<div class="notice">⚠️ ${esc(r.notice)}</div>` : ""}
-      ${r.google_status && r.google_status !== "OPERATIONAL" ? `<div class="notice">⚠️ 구글 지도에 「${r.google_status === "CLOSED_TEMPORARILY" ? "임시 휴업" : r.google_status === "CLOSED_PERMANENTLY" ? "폐업" : esc(r.google_status)}」 표시 (${esc(r.google_checked_at || "")} 기준) — 방문 전 확인</div>` : ""}`;
+      ${r.google_status && r.google_status !== "OPERATIONAL" ? `<div class="notice">⚠️ 구글 지도에 「${r.google_status === "CLOSED_TEMPORARILY" ? "일시휴업" : r.google_status === "CLOSED_PERMANENTLY" ? "폐업" : esc(r.google_status)}」 표시 (${esc(r.google_checked_at || "")} 기준) — 방문 전 확인. 목록에서는 빼지 않습니다.</div>` : ""}`;
     const dl = (xs) => `<dl>${xs.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${k === "전화" && r.phone ? `<a href="${telHref(r.phone)}">${esc(telLocal(r.phone))}</a>` : esc(v)}</dd>`).join("")}</dl>`;
     const tail = `${NOMAP ? "" : `<button class="mapjump" data-act="mapview" data-id="${r.id}">🗺 이 지도에서 위치 보기</button>`}
       <div class="addr">${esc(r.address_ja)} ${esc(r.address_building || "")}</div>`;
