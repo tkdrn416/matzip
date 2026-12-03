@@ -2738,7 +2738,17 @@
     if (rule.meters) state.walkM = rule.meters;
     const focus = TripLib.slotFocus(slot);
     if (focus && focus.region) { state.region = focus.region; state.areas.clear(); }
-    if (!NOMAP && rule.lat != null) map.setView([rule.lat, rule.lng], 15, { animate: false });
+    frameHere(rule);
+  }
+  function frameHere(rule) {
+    if (NOMAP || !rule) return;
+    const ids = rule.ids || [];
+    const pts = ids.length ? R.filter((r) => ids.includes(r.id) && r.lat != null && r.lng != null) : [];
+    if (pts.length) {
+      map.fitBounds(L.latLngBounds(pts.map((r) => [r.lat, r.lng])).pad(0.18), { animate: false });
+      return;
+    }
+    if (rule.lat != null) map.setView([rule.lat, rule.lng], 15, { animate: false });
   }
   function applySlot(slot) {
     if (!slot) { state.when = ""; if ($("when")) $("when").value = ""; return false; }
@@ -2827,7 +2837,7 @@
     const focus = TripLib.slotFocus(slot);
     if (focus && focus.region) { state.region = focus.region; state.areas.clear(); }
     state.openNow = true;
-    if (focus && focus.lat && !NOMAP) setTimeout(() => map.setView([focus.lat, focus.lng], 15, { animate: false }), 200);
+    if (focus && !NOMAP) setTimeout(() => frameHere(focus.ids && focus.ids.length ? focus : { lat: focus.lat, lng: focus.lng }), 200);
     update();
   })();
   // 상세계획의 나라 당일치기: 나라공원·도다이지·가스가 타이샤를 그 날짜 동선에 넣고 편집을 연다
