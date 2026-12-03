@@ -441,10 +441,119 @@
     if (!slot || slot.date !== "2026-12-31") return "";
     return "12/31(오미소카)은 일찍 닫는 가게가 많아요. 점심은 여는 걸 확인한 곳이나 역·공항 안에서";
   }
+  // 메뉴 이름의 일본어 음차만 있고 뜻이 없을 때 붙이는 일반 설명. 그 가게만의 주장은 여기 넣지 않는다.
+  const FOOD_GLOSS = [
+    ["나마유바", "생 두부 껍질"],
+    ["하코즈시", "눌러 만든 초밥"],
+    ["이나리즈시", "유부초밥"],
+    ["사바즈시", "고등어 초밥"],
+    ["마스즈시", "송어 초밥"],
+    ["오코노미야키", "양배추 부침"],
+    ["모던야키", "면을 넣은 오코노미야키"],
+    ["키츠네우동", "유부 우동"],
+    ["니신소바", "청어 메밀국수"],
+    ["자루소바", "찬 메밀국수"],
+    ["가케소바", "따뜻한 메밀국수"],
+    ["히츠마부시", "장어덮밥"],
+    ["샤부샤부", "육수에 데치는 얇은 고기"],
+    ["와라비모치", "고사리 묵"],
+    ["도라야키", "팥소 구리빵"],
+    ["다이후쿠", "팥소 찹쌀떡"],
+    ["오차즈케", "밥에 차를 부은 요리"],
+    ["오니기리", "주먹밥"],
+    ["멘치카츠", "다진 고기 튀김"],
+    ["히레카츠", "안심 튀김"],
+    ["로스카츠", "등심 튀김"],
+    ["쿠시카츠", "꼬치 튀김"],
+    ["비프카츠", "소고기 튀김"],
+    ["규카츠", "소고기 튀김"],
+    ["타코야키", "문어 반죽 구이"],
+    ["아카시야키", "작은 문어볼"],
+    ["네기야키", "파 부침"],
+    ["부타타마", "돼지고기와 계란 부침"],
+    ["도테야키", "문어 전골"],
+    ["모츠나베", "내장 전골"],
+    ["돈코츠", "돼지뼈 육수"],
+    ["츠케멘", "국물에 찍어 먹는 면"],
+    ["야키토리", "닭꼬치"],
+    ["야키니쿠", "고기구이"],
+    ["스키야키", "간장 전골"],
+    ["오마카세", "셰프가 고르는 코스"],
+    ["카이세키", "차례로 내는 정식"],
+    ["가이세키", "차례로 내는 정식"],
+    ["가라아게", "닭튀김"],
+    ["오반자이", "교토 가정식 반찬"],
+    ["치라시", "회를 올린 초밥"],
+    ["니기리", "한 점 초밥"],
+    ["사시미", "회"],
+    ["타타키", "겉만 구운 회"],
+    ["호루몬", "내장 구이"],
+    ["부타만", "돼지고기 만두"],
+    ["슈마이", "만두"],
+    ["주와리", "메밀만 쓴 면"],
+    ["니하치", "메밀 8·밀가루 2"],
+    ["아라비키", "굵게 간 메밀"],
+    ["만요가유", "죽"],
+    ["유도후", "두부 전골"],
+    ["게미소", "게 내장"],
+    ["우나쥬", "장어덮밥"],
+    ["유바", "두부 껍질"],
+    ["오뎅", "어묵탕"],
+    ["아부리", "겉만 구운"],
+  ];
+  function glossBare(text) {
+    let out = String(text || "");
+    const terms = FOOD_GLOSS.slice().sort((a, b) => b[0].length - a[0].length);
+    terms.forEach(([term, gloss]) => {
+      if (!term || out.indexOf(gloss) >= 0) return;
+      let from = 0;
+      while (from < out.length) {
+        const i = out.indexOf(term, from);
+        if (i < 0) return;
+        const covered = terms.some(([t]) => t !== term && t.length > term.length && i >= t.length - term.length && out.slice(i - (t.length - term.length), i + term.length) === t);
+        const nxt = out.charAt(i + term.length);
+        if (!covered && nxt !== "(" && nxt !== "（") {
+          out = out.slice(0, i + term.length) + "(" + gloss + ")" + out.slice(i + term.length);
+          return;
+        }
+        from = i + term.length;
+      }
+    });
+    return out;
+  }
+  function hangulRun(s) {
+    return (String(s || "").match(/[가-힣]+/g) || []).join("");
+  }
+  // 목록·핀·폰 카드에 한 번만. serves 와 signature 가 같으면 그 문장만.
+  // 메뉴 이름과 한글이 똑같으면(뜻풀이가 없으면) 줄을 더하지 않는다.
+  function glance(r) {
+    if (!r) return { gloss: "", yen: "" };
+    const yen = String(r.price_note || "").trim();
+    const dish = String(r.dish || "").trim();
+    const serves = String(r.serves || "").trim();
+    const sig = String(r.signature || "").trim();
+    const sentence = serves || (sig && sig !== dish ? sig : "");
+    const base = sentence || dish;
+    const gloss = glossBare(base);
+    if (!gloss || gloss === dish || hangulRun(gloss) === hangulRun(dish)) return { gloss: "", yen };
+    return { gloss, yen };
+  }
+  function showMealListFirst(n) {
+    return n > 0 && n <= 8;
+  }
   function earlyCard(r, slot) {
     if (!r || !r.name_ko) return null;
     const st = slot && slot.date ? dayStatus(r, slot.date, toMin(slot.time)) : null;
-    return { name: r.name_ko, dish: pointLine(r), book: r.reservation || "", when: st && slot ? `${slot.label} ${st.t}` : "", closed: !!(st && st.s === "x") };
+    const g = glance(r);
+    return {
+      name: r.name_ko,
+      dish: pointLine(r),
+      gloss: r.gloss || g.gloss,
+      yen: r.price_note || g.yen,
+      book: r.reservation || "",
+      when: st && slot ? `${slot.label} ${st.t}` : "",
+      closed: !!(st && st.s === "x"),
+    };
   }
   function mealPast(slot, now) {
     if (!slot || !now || !now.date) return false;
@@ -658,7 +767,7 @@
     }
     return out;
   }
-  const SHORTLIST = ["./", "./index.html", "./list.html", "./near.html", "./plan.html", "./sw.js", "./assets/app.js", "./assets/plan.js", "./assets/near.js", "./assets/trip-lib.js", "./assets/early-card.js", "./assets/early-paint.js", "./assets/style.css", "./assets/page.css", "./assets/nav.css", "./assets/nomap.js", "./assets/vendor/leaflet/leaflet.css", "./assets/vendor/leaflet/leaflet.js", "./assets/vendor/maplibre/maplibre-gl.css", "./assets/vendor/maplibre/maplibre-gl.js", "./assets/vendor/maplibre/leaflet-maplibre-gl.js", "./data/restaurants.js", "./data/our_hotels.js", "./data/trip_plan.js", "./data/landmarks.js", "./data/streets.js"];
+  const SHORTLIST = ["./", "./index.html", "./list.html", "./near.html", "./plan.html", "./sw.js", "./assets/app.js", "./assets/plan.js", "./assets/near.js", "./assets/trip-lib.js", "./assets/early-card.js", "./assets/early-paint.js", "./assets/style.css", "./assets/page.css", "./assets/nav.css", "./assets/nomap.js", "./assets/vendor/leaflet/leaflet.css", "./assets/vendor/leaflet/leaflet.js", "./assets/vendor/maplibre/maplibre-gl.css", "./assets/vendor/maplibre/maplibre-gl.js", "./assets/vendor/maplibre/leaflet-maplibre-gl.js", "./data/restaurants.js", "./data/commons.js", "./data/our_hotels.js", "./data/trip_plan.js", "./data/landmarks.js", "./data/streets.js"];
   function missingUrls(urls, cached) {
     const have = new Set(cached || []);
     return (urls || []).filter((u) => !have.has(u));
@@ -699,7 +808,7 @@
     return `저장했어요. 타일 ${saved}장${miss} · 호텔, 기온, 난바, 나라공원.${road}`;
   }
 
-  window.TripLib = { esc, W, WK, dist, walkMin, walkTxt, mTxt, md, dLabel, weekOf, closures, dayStatus, openNow, TRIP_DATES, CLOCK, MEAL_SLOTS, tripMarks, pointLine, pointJa, localPhone, yearEndUnconfirmed, mustBook, callTargets, callWhen, callSlot, callSentence, nextMeal, walkIn, openingCue, closedLabel, factsLine, chooseSlots, slotKey, slotByKey, slotOn, pickSlot, namedSlot, sweetShop, slotFocus, hereFilter, sectionKey, bestOpen, fillSlots, readMeal, writeMeal, activeMeal, ensureMeal, loadPicks, savePicks, sharePicks, applySharePicks, setPick, loadCmp, saveCmp, toggleCmp, cmpFull, commitCmp, priceBand, bookBand, slotCard, compareRows, placeMeal, orderStops, withMealStop, commitPick, legMinutes, tripTiles, missingUrls, styleExtras, saveLine, SAVE_AREAS, SHORTLIST, TILE_CAP, MEAL_LS, PICK_LS, CMP_LS, slotClosed, dayNote, earlyCard };
+  window.TripLib = { esc, W, WK, dist, walkMin, walkTxt, mTxt, md, dLabel, weekOf, closures, dayStatus, openNow, TRIP_DATES, CLOCK, MEAL_SLOTS, tripMarks, pointLine, pointJa, localPhone, yearEndUnconfirmed, mustBook, callTargets, callWhen, callSlot, callSentence, nextMeal, walkIn, openingCue, closedLabel, factsLine, chooseSlots, slotKey, slotByKey, slotOn, pickSlot, namedSlot, sweetShop, slotFocus, hereFilter, sectionKey, bestOpen, fillSlots, readMeal, writeMeal, activeMeal, ensureMeal, loadPicks, savePicks, sharePicks, applySharePicks, setPick, loadCmp, saveCmp, toggleCmp, cmpFull, commitCmp, priceBand, bookBand, slotCard, compareRows, placeMeal, orderStops, withMealStop, commitPick, legMinutes, tripTiles, missingUrls, styleExtras, saveLine, SAVE_AREAS, SHORTLIST, TILE_CAP, MEAL_LS, PICK_LS, CMP_LS, slotClosed, dayNote, earlyCard, glance, glossBare, showMealListFirst };
 })();
 
 /* 공통 선 아이콘 (24px, stroke). TripLib.icon("plane") → <svg> 문자열. 일정 데이터의 이모지는 iconFor 로 바꿈 */

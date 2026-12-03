@@ -38,6 +38,11 @@ jobs:
           python3 scripts/google_photos.py --self-test
           python3 scripts/google_photos.py --mock scripts/fixtures/photos_mock.json
           python3 scripts/build.py --offline
+      - name: 핀 줌
+        run: |
+          npx --yes puppeteer@24.15.0 browsers install chrome
+          npm install --prefix /tmp/pinzoom puppeteer-core@24
+          NODE_PATH=/tmp/pinzoom/node_modules node scripts/test_pinzoom.js
       - name: 워커 채점 검사
         working-directory: worker
         run: |

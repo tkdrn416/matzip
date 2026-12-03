@@ -14,6 +14,8 @@
     if (card && card.name) {
       var bits = [];
       if (card.dish) bits.push("🍴 " + card.dish);
+      if (card.gloss) bits.push(card.gloss);
+      if (card.yen) bits.push(card.yen);
       if (card.when) bits.push(card.when);
       if (card.book === "권장") bits.push("예약 권장");
       else if (card.book === "필수") bits.push("예약 필수");
@@ -28,7 +30,7 @@
     if (href.indexOf("http") === 0) link.crossOrigin = "anonymous";
     document.head.appendChild(link);
   });
-  var srcs = ["assets/vendor/leaflet/leaflet.js", "assets/vendor/leaflet/leaflet.markercluster.js", "assets/vendor/maplibre/maplibre-gl.js", "assets/vendor/maplibre/leaflet-maplibre-gl.js", "data/restaurants.js", "data/landmarks.js", "data/our_hotels.js", "data/streets.js", "assets/config.js", "assets/app.js"];
+  var srcs = ["assets/vendor/leaflet/leaflet.js", "assets/vendor/leaflet/leaflet.markercluster.js", "assets/vendor/maplibre/maplibre-gl.js", "assets/vendor/maplibre/leaflet-maplibre-gl.js", "data/commons.js", "data/restaurants.js", "data/landmarks.js", "data/our_hotels.js", "data/streets.js", "assets/config.js", "assets/app.js"];
   function nextScript() {
     if (!srcs.length) return;
     var s = document.createElement("script");
