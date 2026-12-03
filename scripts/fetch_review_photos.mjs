@@ -371,9 +371,14 @@ function metersBetween(a, b) {
 const COORD_M = 60;
 
 // 지명·업종은 가게 이름에서 떼지 않는다. 60m에서는 제목이 그 이름 전체, 또는 별칭 하나를 통째로 품어야 한다.
-function flatName(s) {
-  return kata(norm(placeTitle(s)).replace(/[（）()「」『』・･\-－−—~〜/／ー\s]/g, ""))
+// SÉN처럼 부호가 붙은 글자는 SEN으로 맞춘다.
+function folded(s) {
+  return kata(norm(placeTitle(s)).normalize("NFKD").replace(/\p{M}/gu, ""))
     .replace(/[A-Za-z]/g, (ch) => ch.toLowerCase());
+}
+
+function flatName(s) {
+  return folded(s).replace(/[（）()「」『』・･\-－−—~〜/／ー\s.．]/g, "");
 }
 
 function titleSide(s) {
@@ -390,13 +395,34 @@ function aliasStandsAlone(extra) {
   return hasDistinctive(distinctiveParts(extra));
 }
 
+function nameTokens(s) {
+  return folded(s).split(/[^\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}0-9a-z]+/u).filter(Boolean);
+}
+
+function bareToken(token) {
+  let t = token.replace(/(総本店|本店|支店|分店|本館|別館|本舗)$/g, "");
+  if (t.endsWith("専門店")) t = t.replace(/専門店$/, "");
+  else t = t.replace(/店$/g, "");
+  return t;
+}
+
+// 세 글자보다 짧은 이름은 포함만으로 받지 않는다. 지점 말을 뺀 제목과 같거나, 띄어쓰기·문장부호로 갈라진 토큰이어야 한다.
+function holdsNeedle(needle, title) {
+  if (!needle) return false;
+  const raw = flatName(title);
+  const side = titleSide(title);
+  if (needle.length < 3) {
+    if (raw === needle || side === needle) return true;
+    return nameTokens(title).some((token) => token === needle || bareToken(token) === needle);
+  }
+  return raw.includes(needle) || side.includes(needle);
+}
+
 function titleHoldsShop(name, title, extras) {
-  const keys = [flatName(title), titleSide(title)];
-  const hit = (needle) => needle.length >= 2 && keys.some((key) => key.includes(needle));
-  if (hit(flatName(name))) return true;
+  if (holdsNeedle(flatName(name), title)) return true;
   for (const extra of extras || []) {
     if (!aliasStandsAlone(extra)) continue;
-    if (hit(flatName(extra))) return true;
+    if (holdsNeedle(flatName(extra), title)) return true;
   }
   return false;
 }
@@ -410,6 +436,8 @@ function decide(name, shopAddr, title, googleAddr, shopLL, googleLL, extras) {
   const close = metersBetween(shopLL, googleLL) <= COORD_M;
   const branchOk = branchClass(name) === branchClass(title || "");
   const holds = titleHoldsShop(name, title || "", extras);
+  // 떼고 나면 두 글자가 안 남아도, 제목이 가게 이름 전체면 60m 안에서 받는다.
+  if (holds && close && branchOk) return "photos";
   // 제목에 고유한 이름이 없으면 지번이 같을 때만 받는다. 60m는 쓰지 않는다.
   if (!hasDistinctive(distinctiveParts(title || ""))) return street ? "photos" : "address";
   if (street && (named || base)) return "photos";
@@ -488,6 +516,19 @@ function selfTest() {
     ["梅田おでん", "大阪府大阪市北区梅田1-5-21", "おでん - Google マップ", "住所: 日本、〒530-0001 大阪府大阪市北区梅田２−１", "address", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }],
     ["京都天丼", "京都府京都市下京区四条通1-5-21", "天丼 - Google マップ", "住所: 日本、〒600-0000 京都府京都市下京区四条通２−１", "address", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }],
     ["梅田パフェ", "大阪府大阪市北区梅田1-5-21", "パフェ - Google マップ", "住所: 日本、〒530-0001 大阪府大阪市北区梅田２−１", "address", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }],
+    ["焼鳥 京都橘", "京都府京都市中京区橘町1-5-21", "焼鳥 京都橘 - Google マップ", "住所: 日本、〒604-0000 京都府京都市中京区橘町２−１", "photos", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }],
+    ["焼き鳥 龍", "兵庫県西宮市門戸荘1-5-21", "焼き鳥 龍 - Google マップ", "住所: 日本、〒662-0000 兵庫県西宮市門戸荘２−１", "photos", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }],
+    ["祇園鮨 琢", "京都府京都市東山区清本町1-5-21", "祇園鮨 琢 - Google マップ", "住所: 日本、〒605-0000 京都府京都市東山区清本町２−１", "photos", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }],
+    ["食堂 燈", "大阪府大阪市北区曽根崎新地1-5-21", "食堂 燈 - Google マップ", "住所: 日本、〒530-0002 大阪府大阪市北区曽根崎新地２−１", "photos", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }],
+    ["Ramen 辻", "大阪府大阪市中央区鎗屋町1-5-21", "Ramen 辻 - Google マップ", "住所: 日本、〒540-0000 大阪府大阪市中央区鎗屋町２−１", "photos", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }],
+    ["ラ・ベ", "大阪府大阪市北区梅田1-5-21", "ラ・ベ - Google マップ", "住所: 日本、〒530-0001 大阪府大阪市北区梅田２−１", "photos", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }],
+    ["美々卯 本店", "大阪府大阪市中央区平野町1-5-21", "美々卯 本店 - Google マップ", "住所: 日本、〒541-0000 大阪府大阪市中央区平野町２−１", "photos", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }],
+    ["SÉN", "奈良県吉野郡天川村1-5-21", "SÉN - Google マップ", "住所: 日本、〒638-0000 奈良県吉野郡天川村２−１", "photos", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }],
+    ["SÉN", "奈良県吉野郡天川村1-5-21", "SEN - Google マップ", "住所: 日本、〒638-0000 奈良県吉野郡天川村２−１", "photos", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }],
+    ["丹", "京都府京都市東山区五軒町1-5-21", "丹 - Google マップ", "住所: 日本、〒605-0000 京都府京都市東山区五軒町２−１", "photos", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }],
+    ["玄", "奈良県奈良市福智院町1-5-21", "玄 - Google マップ", "住所: 日本、〒630-0000 奈良県奈良市福智院町２−１", "photos", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }],
+    ["丹", "京都府京都市東山区五軒町1-5-21", "丹波屋 - Google マップ", "住所: 日本、〒605-0000 京都府京都市東山区五軒町２−１", "address", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }],
+    ["玄", "奈良県奈良市福智院町1-5-21", "玄米 - Google マップ", "住所: 日本、〒630-0000 奈良県奈良市福智院町２−１", "address", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }],
   ];
   let bad = 0;
   for (const [name, addr, title, gaddr, want, shopLL, googleLL, extras] of cases) {
