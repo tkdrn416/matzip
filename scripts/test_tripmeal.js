@@ -319,7 +319,33 @@ assert.strictEqual(T.dayStatus({ hours_week: { mon: [["11:00", "16:00"]] }, open
 assert.strictEqual(T.dayStatus({ hours_week: { mon: [["11:00", "15:00"]] }, open_1228_lunch: "closed" }, "2026-12-28", 12 * 60).s, "x");
 assert.strictEqual(T.dayStatus({ hours_week: { mon: [["10:30", "19:30"]] }, open_1228_lunch: "open" }, "2026-12-28", 12 * 60).s, "o");
 assert.strictEqual(T.dayStatus({ hours_week: { mon: [["11:00", "16:00"]] } }, "2026-12-28", 12 * 60).s, "o");
-assert.strictEqual(T.glance({ price_note: "unknown", dish: "마메사라" }).yen, "");
+assert.strictEqual(T.glance({ price_note: "unknown", dish: "마메사라" }).yen, "확인 필요");
+assert.strictEqual(T.glance({ price_note: "", dish: "마메사라" }).yen, "확인 필요");
+assert.strictEqual(T.glance({ price_note: "unknown" }).yen, "확인 필요");
+const cutRange = T.glance({
+  dish: "일본요리 코스",
+  serves: "생선 요리 중심의 일본요리 코스(4,400·6,600엔)와 사케",
+  signature: "생선 요리 중심의 일본요리 코스(4,400·6,600엔)와 사케",
+  price_note: "5,000~5,999엔 (타베로그) / 코스 4,400·6,600엔",
+});
+assert.ok(cutRange.yen.includes("6,600"), cutRange.yen);
+assert.ok(cutRange.yen.includes("4,400·6,600"), cutRange.yen);
+const cutCourse = T.glance({
+  dish: "유키",
+  serves: "사찰 정진요리 코스 3,800엔·6,500엔·9,000엔",
+  signature: "사찰 정진요리 코스 3,800엔·6,500엔·9,000엔",
+  price_note: "점심 3,000~3,999엔 (타베로그) / 코스 3,800엔·6,500엔·9,000엔, 별도 관람료 500엔",
+});
+assert.ok(cutCourse.yen.includes("6,500"), cutCourse.yen);
+assert.ok(cutCourse.yen.includes("9,000"), cutCourse.yen);
+const midRange = T.glance({
+  dish: "코스",
+  serves: "코스(12,000엔·15,000엔)",
+  signature: "코스(12,000엔·15,000엔)",
+  price_note: "저녁 15,000~19,999엔 (타베로그) · 코스 12,000·14,000·15,000엔",
+});
+assert.ok(midRange.yen.includes("14,000"), midRange.yen);
+assert.ok(midRange.yen.includes("15,000~19,999"), midRange.yen);
 assert.ok(T.dayNote(T.slotOn("2026-12-31", "lunch")).includes("오미소카"));
 assert.strictEqual(T.dayNote(T.slotOn("2026-12-28", "lunch")), "");
 const hintCall = { id: "kyoto-152", phone: "075-746-5556", reservation: "권장", name_ko: "주라쿠다이" };
@@ -369,6 +395,18 @@ assert.ok(T.earlyCard(loadPlace("kyoto-185"), T.slotOn("2026-12-28", "lunch")).w
 assert.ok(T.earlyCard(loadPlace("kyoto-179"), T.slotOn("2026-12-28", "lunch")).when.includes("확인"));
 assert.ok(!T.earlyCard(loadPlace("kyoto-179"), T.slotOn("2026-12-28", "lunch")).when.includes("연말 휴무"));
 const byId = (id) => fullBox.MATZIP.restaurants.find((r) => r.id === id);
+["osaka-014", "kyoto-119", "kyoto-188"].forEach((id) => {
+  ["2026-12-27", "2026-12-28"].forEach((ds) => {
+    const st = T.dayStatus(byId(id), ds, 19 * 60);
+    assert.strictEqual(st.s, "x", id + " " + ds + " " + st.t);
+    const card = T.earlyCard(byId(id), T.slotOn(ds, ds === "2026-12-27" ? "dinner" : "lunch"));
+    assert.strictEqual(card.closed, true, id + " card " + ds);
+    assert.ok(/휴무/.test(card.when), id + " " + card.when);
+  });
+});
+const hiroshige = byId("kobe-034");
+assert.strictEqual(hiroshige.google_status, "CLOSED_TEMPORARILY");
+assert.notStrictEqual(T.dayStatus(hiroshige, "2026-12-28", 12 * 60).s, "x");
 const dan = byId("kyoto-184");
 const ozuru = byId("kyoto-180");
 const tori = byId("kyoto-188");

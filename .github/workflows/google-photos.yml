@@ -39,6 +39,8 @@ jobs:
           python3 scripts/google_photos.py --self-test
           python3 scripts/google_photos.py --mock scripts/fixtures/photos_mock.json
           python3 scripts/build.py --offline
+          node scripts/check_derived.js
+          git diff --exit-code -- data/restaurants.json data/restaurants.js data/restaurants.csv data/restaurants.geojson data/place docs/list exports/google-mymaps
       - name: 핀 줌
         run: |
           npx --yes puppeteer@24.15.0 browsers install chrome
