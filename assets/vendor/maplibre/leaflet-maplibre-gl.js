@@ -45,7 +45,11 @@
 			L.setOptions(this, options);
 			this._throttledUpdate = L.Util.throttle(this._update, this.options.updateInterval, this);
 		},
+		_alive: function() {
+			return !!(this._map && this._map._mapPane);
+		},
 		onAdd: function(map) {
+			if (!map._mapPane) return;
 			if (!this._container) this._initContainer();
 			var paneName = this.getPaneName();
 			map.getPane(paneName).appendChild(this._container);
@@ -109,6 +113,7 @@
 			};
 		},
 		_initContainer: function() {
+			if (!this._alive()) return;
 			var container = this._container = L.DomUtil.create("div", "leaflet-gl-layer");
 			this._resizeContainer();
 			var offset = this._map.getSize().multiplyBy(this.options.padding);
@@ -163,7 +168,7 @@
 			if (this.options.className) L.DomUtil.addClass(canvas, this.options.className);
 		},
 		_update: function(e) {
-			if (!this._map) return;
+			if (!this._alive()) return;
 			this._offset = this._map.containerPointToLayerPoint([0, 0]);
 			if (this._zooming) return;
 			var container = this._container, gl = this._glMap, offset = this._map.getSize().multiplyBy(this.options.padding), topLeft = this._map.containerPointToLayerPoint([0, 0]).subtract(offset);
@@ -178,12 +183,14 @@
 			});
 		},
 		_pinchZoom: function(e) {
+			if (!this._alive() || !this._glMap) return;
 			this._glMap.jumpTo({
 				zoom: this._map.getZoom() - 1,
 				center: this._map.getCenter()
 			});
 		},
 		_animateZoom: function(e) {
+			if (!this._alive() || !this._glMap) return;
 			var scale = this._map.getZoomScale(e.zoom);
 			var padding = this._map.getSize().multiplyBy(this.options.padding * scale);
 			var viewHalf = this.getSize()._divideBy(2);
@@ -195,6 +202,7 @@
 			this._zooming = true;
 		},
 		_zoomEnd: function() {
+			if (!this._alive() || !this._glMap) return;
 			var scale = this._map.getZoomScale(this._map.getZoom());
 			L.DomUtil.setTransform(this._glMap._actualCanvas, null, scale);
 			this._zooming = false;
@@ -202,6 +210,7 @@
 		},
 		_transitionEnd: function(e) {
 			L.Util.requestAnimFrame(function() {
+				if (!this._alive() || !this._glMap) return;
 				var zoom = this._map.getZoom();
 				var center = this._map.getCenter();
 				var offset = this._map.latLngToContainerPoint(this._map.getBounds().getNorthWest());

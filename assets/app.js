@@ -787,7 +787,7 @@
     if ((r.youtube || []).length) rows.push(["유튜브", r.youtube.join(", ")]);
     (r.dishes || []).forEach((d) => rows.unshift([`🍝 ${d.name}`, `${d.grade === "A" ? "명물" : d.grade === "B" ? "인기 메뉴" : "메뉴에 있음"} — ${d.evidence}`]));
     // 예약·이동 버튼을 맨 위에: 고르고 바로 행동할 수 있게
-    return `${onlineHtml(r)}
+    return `${pickBtns(r)}${onlineHtml(r)}
       ${r.notice ? `<div class="notice">⚠️ ${esc(r.notice)}</div>` : ""}
       ${r.google_status && r.google_status !== "OPERATIONAL" ? `<div class="notice">⚠️ 구글 지도에 「${r.google_status === "CLOSED_TEMPORARILY" ? "임시 휴업" : r.google_status === "CLOSED_PERMANENTLY" ? "폐업" : esc(r.google_status)}」 표시 (${esc(r.google_checked_at || "")} 기준) — 방문 전 확인</div>` : ""}
       ${linkBtns(r)}
@@ -1002,7 +1002,7 @@
       // 모바일: 지도 위 팝업은 짧게, 자세한 내용은 아래 목록에서 펼침
       const c2 = CAT[r.category] || CAT["기타"];
       const mhead = `<div class="pphead"><h3>${c2.emoji} ${esc(r.name_ko)}</h3>${tbScore(r)}</div>`;
-      return `<div class="pp">${photoBlock(r)}${mhead}${foodText(r, true)}${factsHtml(r)}<div class="badges">${statusBadge(r)}${waitBadge(r)}</div>${onlineHtml(r)}${quickBtns(r)}
+      return `<div class="pp">${photoBlock(r)}${mhead}${foodText(r, true)}${factsHtml(r)}<div class="badges">${statusBadge(r)}${waitBadge(r)}</div>${pickBtns(r)}${onlineHtml(r)}${quickBtns(r)}
         <div class="hint">↓ 선정 이유·영업시간·전화·팁은 아래 목록에서</div></div>`;
     }
     return `<div class="pp">${photoBlock(r)}${head}${foodText(r, true)}${factsHtml(r)}${detailHtml(r)}</div>`;
@@ -1527,6 +1527,7 @@
         ${tbScore(r)}</div>
       ${foodText(r, true)}
       ${factsHtml(r)}
+      ${pickBtns(r)}
       <div class="badges">${badgesHtml(r, 4)}</div>
       <div class="pc-why">${esc(r.why)}</div>
       <div class="pc-btns">${act}<a class="cta nav" href="${esc(dirUrl(r))}" target="_blank" rel="noopener">🧭 길찾기</a><button class="cta more" data-pc="more">📖 자세히</button><button class="cta pc-fav ${fav.has(r.id) ? "on" : ""}" data-pc="fav" aria-label="찜">${fav.has(r.id) ? "♥ 찜함" : "♡ 찜"}</button></div>`;
@@ -1596,6 +1597,14 @@
   }
   window.addEventListener("popstate", () => showHashed(hashPlace()));
   if ($("pcard")) $("pcard").addEventListener("click", (e) => {
+    const act = e.target.closest("[data-act]");
+    if (act && (act.dataset.act === "pick" || act.dataset.act === "cmp")) {
+      const r = R.find((x) => x.id === act.dataset.id);
+      if (r && act.dataset.act === "pick") chooseThis(r);
+      else if (r) compareThis(r);
+      if (r) showCard(r, true);
+      return;
+    }
     const t = e.target.closest("[data-pc]");
     if (!t) return;
     if (t.dataset.pc === "close") closePlace();
@@ -1702,6 +1711,40 @@
     if (a === "share") $("favShare").click();
     if (a === "off") { state.favOnly = false; update(); }
   }
+  function mealNow() {
+    return window.TripLib ? TripLib.activeMeal(localStorage, jstNow()) : null;
+  }
+  function chooseThis(r) {
+    const slot = mealNow();
+    if (!slot || !r || !window.TripLib) { toast("끼니를 먼저 고르세요"); return; }
+    const on = TripLib.loadPicks(localStorage)[TripLib.slotKey(slot)] === r.id;
+    const res = TripLib.commitPick(localStorage, trip, slot, on ? null : { n: r.name_ko, lat: r.lat, lng: r.lng, id: r.id });
+    if (!res.ok) { toast("이 시각은 고르는 칸이 없어요"); return; }
+    trip.days = res.trip.days;
+    saveTrip();
+    toast(on ? `${slot.label}에서 뺐어요` : `${slot.label} · ${r.name_ko}`);
+    update();
+  }
+  function compareThis(r) {
+    const slot = mealNow();
+    if (!slot || slot.meal !== "dinner") { toast("저녁 칸에서 비교해요"); return; }
+    const res = TripLib.commitCmp(localStorage, r.id, slot);
+    if (!res.ok) { toast("저녁 비교는 3곳까지예요"); return; }
+    toast(res.on ? "비교에 넣었어요. 상세계획에서 나란히 봐요" : "비교에서 뺐어요");
+    update();
+  }
+  function pickBtns(r) {
+    if (!window.TripLib) return "";
+    const slot = mealNow();
+    if (!slot) return "";
+    const choose = TripLib.chooseSlots().some((s) => TripLib.slotKey(s) === TripLib.slotKey(slot));
+    const on = TripLib.loadPicks(localStorage)[TripLib.slotKey(slot)] === r.id;
+    const cmp = TripLib.loadCmp(localStorage, slot);
+    const pick = choose ? `<button type="button" class="cta pick" data-act="pick" data-id="${r.id}">${on ? "이 끼니에서 빼기" : esc(slot.label) + "에 이걸로"}</button>` : "";
+    const cmpBtn = slot.meal === "dinner" ? `<button type="button" class="cta conc" data-act="cmp" data-id="${r.id}">${cmp.includes(r.id) ? "비교에서 빼기" : "저녁 비교"}</button>` : "";
+    if (!pick && !cmpBtn) return "";
+    return `<div class="btns two pickrow">${pick}${cmpBtn}</div>`;
+  }
   function handleAct(btn) {
     const id = btn.dataset.id, act = btn.dataset.act, r = R.find((x) => x.id === id);
     if (act === "fav") { toggle(fav, LS.fav, id); toast(fav.has(id) ? `찜했어요 (♥ 찜 ${fav.size}) — 목록 위 '♥ 찜'을 누르면 모아 보기` : "찜을 뺐어요"); }
@@ -1710,6 +1753,8 @@
     else if (act === "concierge") openConcierge(r);
     else if (act === "tripdlg") openTrip();
     else if (act === "mapview") { setListBig(false); setTimeout(() => { map.invalidateSize(); openPlace(id, false); }, 80); }
+    else if (act === "pick" && r) chooseThis(r);
+    else if (act === "cmp" && r) compareThis(r);
   }
 
   // ------------------------------------------------------------------ events
@@ -1762,9 +1807,20 @@
       if (current.length <= 80 || !current.some((r) => b.contains([r.lat, r.lng]))) map.fitBounds(L.latLngBounds(current.map((r) => [r.lat, r.lng])).pad(0.1), { maxZoom: 16 });
     }, 250);
   });
+  function resolveWhen(w) {
+    if (!w) return null;
+    if (w.date) return w;
+    const d = new Date(jstNow().date + "T00:00:00");
+    d.setDate(d.getDate() + (w.off || 0));
+    return { date: ymd(d), time: w.time, label: w.label };
+  }
   if ($("when")) $("when").addEventListener("change", (e) => {
     state.when = e.target.value;
-    if (state.when && state.tripDay) { const d = dayById(state.tripDay); if (d && d.date && d.date !== jstNow().date) toast("동선 일차 날짜가 우선이에요 — 동선을 끄면 이 시각으로 봐요"); }
+    const w = WHEN[state.when];
+    if (window.TripLib) {
+      if (w) TripLib.writeMeal(localStorage, resolveWhen(w));
+      else if (!state.when) TripLib.writeMeal(localStorage, null);
+    }
     update();
     if (state.when) toast(`${(WHEN[state.when] && WHEN[state.when].label) || ""} 기준으로 영업 여부를 보여 드려요 (🟢를 켜면 그때 여는 곳만)`);
   });
@@ -2166,13 +2222,15 @@
   }
   fillWhen();
   function targetTime() {
+    const w = WHEN[state.when];
+    if (w && w.date) return { date: w.date, time: w.time, label: w.label };
+    if (w) {
+      const d = new Date(jstNow().date + "T00:00:00"); d.setDate(d.getDate() + w.off);
+      return { date: ymd(d), time: w.time, label: w.label };
+    }
     const day = state.tripDay && dayById(state.tripDay);
     if (day && day.date && day.date !== jstNow().date) return { date: day.date, time: day.meal || "", label: fmtDate(day.date) + (day.meal ? " " + day.meal : "") };
-    const w = WHEN[state.when];
-    if (!w) return null;
-    if (w.date) return { date: w.date, time: w.time, label: w.label };
-    const d = new Date(jstNow().date + "T00:00:00"); d.setDate(d.getDate() + w.off);
-    return { date: ymd(d), time: w.time, label: w.label };
+    return null;
   }
   // 계획한 날/시각의 영업 표시
   function planStatus(r) {
@@ -2313,7 +2371,7 @@
       ${day ? `<section class="t-sec">
         <label class="t-date">날짜 <input type="date" data-t="date" value="${esc(day.date || "")}"></label>
         <span class="cnote">날짜를 넣으면 그날 쉬는 가게는 빼고 보여요</span>
-        <ol class="t-stops">${day.stops.map((s, i) => `<li><span class="no">${i + 1}</span><span class="nm">${esc(s.n)}</span><button type="button" data-t="rename" data-i="${i}" aria-label="이름 바꾸기">✏️</button><button type="button" data-t="up" data-i="${i}" aria-label="위로" ${i ? "" : "disabled"}>↑</button><button type="button" data-t="down" data-i="${i}" aria-label="아래로" ${i < day.stops.length - 1 ? "" : "disabled"}>↓</button><button type="button" class="del" data-t="del" data-i="${i}" aria-label="삭제">🗑</button></li>`).join("") || '<li class="t-empty">아직 장소가 없어요 — 아래에서 추가하세요.</li>'}</ol>
+        <ol class="t-stops">${(() => { const legs = window.TripLib ? TripLib.legMinutes(day.stops) : []; return day.stops.map((s, i) => `<li><span class="no">${i + 1}</span><span class="nm">${esc(s.n)}${s.kind === "meal" ? " · 식사" : ""}${legs[i] ? ` <small>다음까지 ${legs[i].min}분</small>` : ""}</span><button type="button" data-t="rename" data-i="${i}" aria-label="이름 바꾸기">✏️</button><button type="button" data-t="up" data-i="${i}" aria-label="위로" ${i ? "" : "disabled"}>↑</button><button type="button" data-t="down" data-i="${i}" aria-label="아래로" ${i < day.stops.length - 1 ? "" : "disabled"}>↓</button><button type="button" class="del" data-t="del" data-i="${i}" aria-label="삭제">🗑</button></li>`).join("") || '<li class="t-empty">아직 장소가 없어요 — 아래에서 추가하세요.</li>'; })()}</ol>
         ${tUndo && tUndo.day === day.id ? `<div class="t-undo">'${esc(tUndo.stop.n)}' 삭제함 <button type="button" data-t="undo">되돌리기</button></div>` : ""}
         <div class="t-btns"><button type="button" data-t="add-lm" aria-pressed="${tAdd === "lm"}">＋ 주요 관광지</button><button type="button" data-t="add-search" aria-pressed="${tAdd === "search" && tFor === "stop"}">🔎 장소 검색</button></div>
         ${tAdd === "lm" ? `<div class="t-lmreg">${Object.entries(D.regions).map(([k, v]) => `<button type="button" data-t="lmreg" data-k="${k}" aria-pressed="${k === lmReg}">${esc(v.ko)}</button>`).join("")}</div>
@@ -2343,6 +2401,7 @@
     if (!day) { day = { id: "d" + Date.now(), date: "", stops: [] }; trip.days.push(day); }
     trip.sel = day.id;
     day.stops.push({ n: p.n, lat: +(+p.lat).toFixed(6), lng: +(+p.lng).toFixed(6) });
+    if (window.TripLib) day.stops = TripLib.orderStops(day.stops);
     saveTrip();
     if (state.tripDay === day.id) update();
     return day;
@@ -2465,19 +2524,28 @@
   } catch (e) { /* */ }
   $("sub").textContent = Object.entries(D.regions).map(([k, v]) => `${v.ko} ${R.filter((r) => r.region === k).length}`).join(" · ") + ` · 총 ${R.length}곳`;
   $("gen").textContent = `데이터 기준일 ${D.generated}`;
-  function armNextMeal() {
-    // 목록 페이지도 지도와 같은 끼니로 연다. 지도를 옮기는 일은 focusNextMeal 쪽에 둔다.
-    if (!window.TripLib || location.hash.slice(1)) return false;
-    try {
-      const v = JSON.parse(localStorage.getItem("matzip:view") || "null");
-      if (v && Date.now() - v.t < 3 * 864e5) return false;
-    } catch (e) { /* */ }
-    const slot = TripLib.nextMeal(jstNow());
-    const key = "d" + slot.date + slot.time;
-    if (!WHEN[key]) return false;
+  function applySlot(slot) {
+    if (!slot) { state.when = ""; if ($("when")) $("when").value = ""; return false; }
+    let key = "d" + slot.date + slot.time;
+    if (!WHEN[key]) {
+      const now = jstNow().date;
+      const rel = Object.entries(WHEN).find(([, w]) => {
+        if (w.date || w.off == null) return false;
+        const d = new Date(now + "T00:00:00");
+        d.setDate(d.getDate() + w.off);
+        return ymd(d) === slot.date && w.time === slot.time;
+      });
+      key = rel ? rel[0] : "";
+    }
+    if (!key || !WHEN[key]) return false;
     state.when = key;
     if ($("when")) $("when").value = key;
     return true;
+  }
+  function armNextMeal() {
+    // 목록 페이지도 지도와 같은 끼니로 연다. 지도를 옮기는 일은 focusNextMeal 쪽에 둔다.
+    if (!window.TripLib) return false;
+    return applySlot(TripLib.ensureMeal(localStorage, jstNow()));
   }
   armNextMeal();
   PIN_STATUS = true;
@@ -2486,8 +2554,9 @@
   // 도움말을 닫은 뒤, 저장한 위치가 없으면 다음 빈 끼니의 호텔 동네로 연다. 시계도 그 끼니.
   function focusNextMeal() {
     if (NOMAP || !window.TripLib) return;
-    armNextMeal();
-    const slot = TripLib.nextMeal(jstNow());
+    const slot = TripLib.ensureMeal(localStorage, jstNow());
+    if (!slot) return;
+    applySlot(slot);
     const h = (window.MATZIP_OUR_HOTELS || []).find((x) => x.id === slot.hotel);
     if (h) map.setView([h.lat, h.lng], 15, { animate: false });
   }
@@ -2525,6 +2594,23 @@
     const today = trip.days.find((d) => d.date === jstNow().date && d.stops.length);
     if (today) { state.tripDay = today.id; setTimeout(() => toast(`오늘(${dayLabel(today)}) 동선 근처로 보여 드려요 — 끄려면 ✕ 해제`), 800); }
   }
+  if (window.TripLib) applySlot(TripLib.ensureMeal(localStorage, jstNow()));
+  // 빈 칸에서 온 링크: 그 끼니와 그날의 동네(12/29 점심은 나라)만 보여 준다
+  (() => {
+    const raw = decodeURIComponent(location.hash.replace(/^#/, ""));
+    const m = raw.match(/^slot=(\d{4}-\d{2}-\d{2}\|\d{2}:\d{2})$/);
+    if (!m || !window.TripLib) return;
+    const slot = TripLib.slotByKey(m[1]);
+    if (!slot) return;
+    history.replaceState(null, "", location.pathname + location.search);
+    TripLib.writeMeal(localStorage, slot);
+    applySlot(slot);
+    const focus = TripLib.slotFocus(slot);
+    if (focus && focus.region) { state.region = focus.region; state.areas.clear(); }
+    state.openNow = true;
+    if (focus && focus.lat && !NOMAP) setTimeout(() => map.setView([focus.lat, focus.lng], 15, { animate: false }), 200);
+    update();
+  })();
   // 상세계획의 나라 당일치기: 나라공원·도다이지·가스가 타이샤를 그 날짜 동선에 넣고 편집을 연다
   (() => {
     const m = location.hash.match(/^#plan-nara=(\d{4}-\d{2}-\d{2})$/);
@@ -2537,6 +2623,7 @@
       const lm = (window.MATZIP_LANDMARKS || []).find((x) => x.n.includes(k));
       if (lm && !day.stops.some((s) => s.n === lm.n)) day.stops.push({ n: lm.n, lat: lm.lat, lng: lm.lng });
     });
+    if (window.TripLib) day.stops = TripLib.orderStops(day.stops);
     trip.sel = day.id;
     saveTrip();
     setTimeout(openTrip, 300);

@@ -166,6 +166,10 @@ a { color: #1d70b8; }
 .cta.tel { background: #1a73e8; color: #fff !important; }
 .cta.conc { background: #fff; color: var(--ink); border-color: var(--line); }
 .pp .btns.two { grid-template-columns: 1fr 1fr; margin-top: 0; }
+.pickrow { margin: 8px 0; }
+.pickrow .cta.pick { background: #9a3412; color: #fff; border-color: #9a3412; }
+.pp .pickrow .cta:only-child { grid-column: 1 / -1; }
+.pickrow .cta, .pickrow button { min-height: 44px; }
 .pp .btns .cta { padding: 10px 6px; font-size: 13px; }
 .pp .alt { font-size: 12px; color: var(--muted); }
 .pp .alt a { color: #1a73e8; }
@@ -291,6 +295,7 @@ body.nomap .modenote2 { display: none; }
   a { color: #8ab4f8; }
   .pp .tips, .pp .alt.walk { background: #2a2621; color: var(--ink); }
   .pp .btns a, .pp .btns button { background: var(--card); color: var(--ink); border-color: var(--line); }
+  .pickrow .cta.pick { background: #9a3412; color: #fff; border-color: #9a3412; }
   .pp .btns a.tb { background: #3a2a12; color: #ffcf8a; border-color: #5a4220; }
   .pp .btns a.yt { background: #3a1a1a; color: #ff9b9b; border-color: #5a2a2a; }
   .pp .btns .on { background: #3a1a20; color: #ff8fa0; }
