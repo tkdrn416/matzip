@@ -78,17 +78,115 @@ function otherShop(extra) {
   return /(別館|本館|支店|分店|ホルモン)/.test(extra);
 }
 
-function nearName(name, title) {
+// 앞의 업종·지명을 떼면 가게 이름이 된다. 음식 이름 한가운데(そばしき)는 떼지 않는다.
+const JP_PREFIX = [
+  "自家焙煎珈琲工房", "生ホルモン処", "ホルモン処", "炭火焼鳥", "お好み焼き", "お好み焼",
+  "本格手打ち", "本格手打", "手打ち蕎麦", "手打ちそば", "手打ち", "手打",
+  "メインダイニングルーム", "ダイニングルーム", "ステーキハウス", "玉子焼き", "玉子焼",
+  "オステリア", "つけ麺", "ツケ麺", "居酒屋", "焼鳥", "喫茶", "料亭", "食堂", "甘味処",
+  "ホルモン", "焼肉", "野菜", "ホテル", "名物", "本家",
+  "黒門市場", "天満宮", "新幹線", "たかばし", "タカバシ",
+  "嵐山", "京都", "大阪", "梅田", "難波", "なんば", "祇園", "ぎおん", "四条", "明石", "奈良", "神戸", "黒門",
+];
+const JP_SUFFIX = [
+  "お好み焼き", "お好み焼", "ホルモン", "ラーメン", "らーめん", "コーヒー", "コーヒ", "珈琲",
+  "天ぷら", "てんぷら", "天麩羅", "天婦羅", "うどん", "そば", "ソバ", "カフェ", "寿司", "すし", "鮨",
+  "焼肉", "ステーキ", "市場", "駅",
+  "嵐山", "京都", "大阪", "梅田", "難波", "なんば", "祇園", "ぎおん",
+];
+
+function kataWord(s) {
+  return kata(norm(s));
+}
+
+function peelJp(run) {
+  let s = kataWord(run).replace(/(総本店|本店|支店|本舗)$/g, "");
+  if (/専門店$/.test(s)) s = s.replace(/専門店$/, "");
+  else s = s.replace(/店$/g, "");
+  const prefixes = JP_PREFIX.map(kataWord).sort((a, b) => b.length - a.length);
+  const suffixes = JP_SUFFIX.map(kataWord).sort((a, b) => b.length - a.length);
+  for (let guard = 0; guard < 6; guard++) {
+    const whole = prefixes.concat(suffixes);
+    if (whole.includes(s)) return "";
+    let next = s;
+    for (const g of suffixes) {
+      if (g.length >= 2 && next.endsWith(g) && next.length - g.length >= 2) {
+        next = next.slice(0, -g.length);
+        break;
+      }
+    }
+    if (next === s) {
+      for (const g of prefixes) {
+        if (g.length >= 2 && next.startsWith(g) && next.length - g.length >= 1) {
+          next = next.slice(g.length);
+          break;
+        }
+      }
+    }
+    if (next === s) break;
+    s = next;
+  }
+  if (/^[ノト]$/.test(s)) return "";
+  return s;
+}
+
+function distinctiveParts(s) {
+  let text = kataWord(placeTitle(s));
+  text = text.replace(/[A-Za-z]/g, (ch) => ch.toLowerCase());
+  text = text.replace(/[（）()「」『』・･\-－−—~〜/／]/g, " ");
+  text = text.replace(/\d+\s*(?:階|f)/gi, " ");
+  const runs = text.split(/[^0-9a-z\u30A0-\u30FF\u4E00-\u9FFF]+/i).filter(Boolean);
+  const out = [];
+  for (const run of runs) {
+    if (/^[a-z0-9]+$/i.test(run)) {
+      const token = run.toLowerCase();
+      if (token.length >= 3 && !/^\d+$/.test(token) && !GENERIC_LATIN.has(token)) out.push(token);
+      continue;
+    }
+    const peeled = peelJp(run);
+    if (peeled.length >= 1) out.push(peeled);
+  }
+  return out;
+}
+
+function sameParts(a, b) {
+  if (a.length !== b.length) return false;
+  const bag = new Set(b);
+  return a.every((t) => bag.has(t));
+}
+
+function hasDistinctive(parts) {
+  return parts.some((p) => p.length >= 2);
+}
+
+function kanaTail(shop, title) {
+  if (!shop.length || title.length !== shop.length + 1) return false;
+  const extra = title.filter((t) => !shop.includes(t));
+  if (extra.length !== 1 || !/^[\u30A0-\u30FFー]+$/.test(extra[0])) return false;
+  return sameParts(shop, title.filter((t) => t !== extra[0]));
+}
+
+function nearName(name, title, extras) {
+  const raw = placeTitle(title);
+  const titleD = distinctiveParts(raw);
+  // 제목에 커피·우동·지명만 남으면 이름이 아니다. 한 글자만 남은 것도 이름이 아니다.
+  if (!hasDistinctive(titleD)) return false;
+  const shopD = distinctiveParts(name);
+  if (shopD.length && (sameParts(shopD, titleD) || kanaTail(shopD, titleD))) return true;
+  for (const extra of extras || []) {
+    const aliasD = distinctiveParts(extra);
+    if (aliasD.length && (sameParts(aliasD, titleD) || kanaTail(aliasD, titleD))) return true;
+  }
   const n = squeeze(name);
-  const raw = norm(title).replace(/\s*-\s*Google マップ.*$/, "").split(/[|｜]/)[0];
   const t = squeeze(raw);
   if (!n || !t) return false;
   if (n === t) return true;
+  // 제목이 업종 말을 앞에 붙인 가게 이름 전체일 때만. 가게 이름이 짧은 제목으로 끝나면 받지 않는다.
   if (n.length >= 2 && t.endsWith(n)) return true;
-  if (t.length >= 3 && n.endsWith(t)) return true;
   if (n.length >= 4 && t.startsWith(n) && !otherShop(t.slice(n.length))) return true;
-  if (t.length >= 4 && n.startsWith(t) && !otherShop(n.slice(t.length))) return true;
   if (n.length >= 3 && t.startsWith(n) && /^[\u30A1-\u30F6ー]+$/.test(t.slice(n.length))) return true;
+  // 제목 뒤에 괄호 설명만 더 있는 경우. 제목이 보통 말이면 위에서 이미 거절한다.
+  if (t.length >= 4 && n.startsWith(t) && !otherShop(n.slice(t.length))) return true;
   if (oneGap(n, t)) return true;
   return tokenSetMatch(name, title);
 }
@@ -133,11 +231,13 @@ function baseName(name, title) {
   if (!n || !t) return false;
   const mark = (s) => (norm(s).match(/別館|本館|分店/g) || []).join(",");
   if (mark(name) !== mark(raw)) return false;
+  const shopD = distinctiveParts(name);
+  const titleD = distinctiveParts(raw);
+  if (!hasDistinctive(titleD)) return false;
+  if (shopD.length && (sameParts(shopD, titleD) || kanaTail(shopD, titleD))) return true;
   if (n === t) return true;
   if (n.length >= 2 && t.endsWith(n)) return true;
-  if (t.length >= 3 && n.endsWith(t)) return true;
   if (n.length >= 4 && t.startsWith(n) && !otherShop(t.slice(n.length))) return true;
-  if (t.length >= 4 && n.startsWith(t) && !otherShop(n.slice(t.length))) return true;
   if (n.length >= 3 && t.startsWith(n) && /^[\u30A1-\u30F6ー]+$/.test(t.slice(n.length))) return true;
   const strip = (s) => s.replace(/(総本店|本店|支店|本舗)$/g, "").replace(/店$/g, "");
   const a = strip(n);
@@ -226,8 +326,8 @@ const GENERIC_LATIN = new Set(`
   okonomiyaki takoyaki katsu tonkatsu kushikatsu kaiseki
   curry gyoza steak bakery noodle noodles wagashi dessert sweets
   kyoto osaka kobe nara gion namba nanba umeda arashiyama
-  kitahama sennichimae shinsaibashi dotonbori doutonbori kuromon
-  nishiki kawaramachi pontocho tennoji honmachi shijo
+  kitahama sennichimae shinsaibashi dotonbori doutonbori kuromon ichiba
+  nishiki kawaramachi pontocho tennoji honmachi shijo vegan osteria hotel
 `.split(/\s+/).filter(Boolean));
 
 function distinctiveTokens(tokens) {
@@ -267,13 +367,15 @@ function metersBetween(a, b) {
 const COORD_M = 60;
 
 function decide(name, shopAddr, title, googleAddr, shopLL, googleLL, extras) {
-  const named = nearName(name, title || "") || aliasMatch(title || "", extras, name);
+  const named = nearName(name, title || "", extras) || aliasMatch(title || "", extras, name);
   const base = baseName(name, title || "") || named;
   const street = fullStreet(shopAddr, googleAddr);
   const shopHasNums = nums(shopAddr).length > 0;
   const googleHasNums = nums(googleAddr || "").length > 0;
   const close = metersBetween(shopLL, googleLL) <= COORD_M;
   const branchOk = branchClass(name) === branchClass(title || "");
+  // 제목에 고유한 이름이 없으면 지번이 같을 때만 받는다. 60m는 쓰지 않는다.
+  if (!hasDistinctive(distinctiveParts(title || ""))) return street ? "photos" : "address";
   if (street && (named || base)) return "photos";
   if (!shopHasNums || !googleHasNums) {
     if (branchOk && (named || base) && close) return "photos";
@@ -326,6 +428,14 @@ function selfTest() {
     ["嵐山よしむら", "京都府京都市右京区嵯峨天龍寺芒ノ馬場町3", "Arashiyama - Google マップ", "住所: 日本、〒616-8385 京都府京都市右京区嵯峨天龍寺芒ノ馬場町５", "address", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }, ["Arashiyama Yoshimura"]],
     ["櫻バー", "京都府京都市東山区大和大路通五条上ル山崎町376", "Sakura - Google マップ", "住所: 日本、〒605-0811 京都府京都市東山区山崎町３８０", "address", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }, ["Sakura Bar"]],
     ["アラビカ京都 嵐山", "京都府京都市右京区嵯峨天龍寺芒ノ馬場町3-47", "% ARABICA Kyoto Arashiyama - Google マップ", "住所: 日本、〒616-8385 京都府京都市右京区嵯峨天龍寺芒ノ馬場町３−４７", "photos", null, null, ["% Arabica Kyoto Arashiyama"]],
+    ["ELEPHANT FACTORY COFFEE", "京都府京都市中京区堀川通1-2-3", "Coffee - Google マップ", "住所: 日本、〒604-0000 京都府京都市中京区堀川通２−３", "address", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }],
+    ["ELEPHANT FACTORY COFFEE", "京都府京都市中京区堀川通1-2-3", "Factory Coffee - Google マップ", "住所: 日本、〒604-0000 京都府京都市中京区堀川通２−３", "address", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }],
+    ["出汁と米 MUKU ARASHIYAMA", "京都府京都市右京区嵯峨天龍寺芒ノ馬場町3-25", "Arashiyama - Google マップ", "住所: 日本、〒616-8385 京都府京都市右京区嵯峨天龍寺芒ノ馬場町５", "address", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }],
+    ["梅田 釜たけうどん", "大阪府大阪市北区梅田1-5-21", "うどん - Google マップ", "住所: 日本、〒530-0001 大阪府大阪市北区梅田２−１", "address", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }],
+    ["き田たけうどん", "大阪府大阪市北区梅田1-5-21", "うどん - Google マップ", "住所: 日本、〒530-0001 大阪府大阪市北区梅田２−１", "address", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }],
+    ["日の出うどん", "京都府京都市下京区五条通1-5-21", "うどん - Google マップ", "住所: 日本、〒600-0000 京都府京都市下京区五条通２−１", "address", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }],
+    ["ゼンカフェ", "京都府京都市東山区大和大路1-5-21", "カフェ - Google マップ", "住所: 日本、〒605-0000 京都府京都市東山区大和大路２−１", "address", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }],
+    ["ELEPHANT FACTORY COFFEE", "京都府京都市中京区堀川通1-2-3", "Coffee - Google マップ", "住所: 日本、〒604-0000 京都府京都市中京区堀川通１−２−３", "photos"],
   ];
   let bad = 0;
   for (const [name, addr, title, gaddr, want, shopLL, googleLL, extras] of cases) {
