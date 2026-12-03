@@ -136,8 +136,8 @@ function decide(name, shopAddr, title, googleAddr, shopLL, googleLL) {
 }
 
 function llFromHref(href) {
-  const at = String(href || "").match(/@(-?\d+\.\d+),(-?\d+\.\d+)/);
-  if (at) return { lat: +at[1], lng: +at[2] };
+  const at = String(href || "").match(/@(-?\d+\.\d+),(-?\d+\.\d+),(\d+(?:\.\d+)?)z/);
+  if (at && +at[3] >= 15) return { lat: +at[1], lng: +at[2] };
   const d = String(href || "").match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/);
   if (d) return { lat: +d[1], lng: +d[2] };
   return null;
@@ -393,8 +393,20 @@ async function shot(page, place) {
       await new Promise((r) => setTimeout(r, 3000));
       first = await readPlace();
     }
+    const readPin = () => page.evaluate(() => {
+      const html = document.documentElement.innerHTML;
+      const m = html.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/);
+      return m ? { lat: +m[1], lng: +m[2] } : null;
+    });
+    let pin = await readPin();
+    if (!pin && first.address) {
+      await new Promise((r) => setTimeout(r, 2000));
+      first = await readPlace();
+      pin = await readPin();
+    }
     const blocked = /captcha|異常なトラフィック|アクセスが集中|sorry\/index/i.test(first.title + first.text);
-    const googleLL = llFromHref(first.href);
+    const onPlace = !!first.address || /\/maps\/place\//.test(first.href);
+    const googleLL = onPlace ? (pin || llFromHref(first.href)) : null;
     last = {
       blocked: blocked || status === 429, status, title: first.title, address: first.address, href: first.href,
       glat: googleLL && googleLL.lat, glng: googleLL && googleLL.lng, query: q,
@@ -403,17 +415,44 @@ async function shot(page, place) {
     const why = decide(place.name_ja, place.address_ja, first.title, first.address, { lat: place.lat, lng: place.lng }, googleLL);
     last.why = why;
     if (why !== "photos") continue;
-    await page.evaluate(() => {
-      const btn = [...document.querySelectorAll("button")].find((el) => (el.getAttribute("aria-label") || "").startsWith("写真"));
-      if (btn) btn.click();
+    const collectPhotos = () => page.evaluate(() => {
+      const html = document.body.innerHTML.replace(/\\\//g, "/");
+      const take = (re) => [...html.matchAll(re)].map((m) => m[0].split("=")[0]);
+      const cs = take(/https:\/\/lh3\.googleusercontent\.com\/gps-cs[^"'\\\s]+/g);
+      const other = take(/https:\/\/lh3\.googleusercontent\.com\/(?:gps-proxy|grass-proxy)\/[^"'\\\s]+/g);
+      const imgs = [...document.querySelectorAll("img")].map((img) => img.src || "").filter((src) => /lh3\.googleusercontent\.com\/(?:gps-cs|gps-proxy\/|grass-proxy\/)/.test(src)).map((src) => src.split("=")[0]);
+      const csImgs = imgs.filter((src) => src.includes("/gps-cs"));
+      const picked = cs.length || csImgs.length ? cs.concat(csImgs) : other.concat(imgs);
+      return [...new Set(picked)].slice(0, 8);
     });
-    await new Promise((r) => setTimeout(r, 3000));
-    const urls = await page.evaluate(() => {
-      const html = document.body.innerHTML;
-      const found = [...html.matchAll(/https:\/\/lh3\.googleusercontent\.com\/gps-cs[^"'\\ ]+/g)].map((m) => m[0].split("=")[0]);
-      return [...new Set(found)].slice(0, 6);
-    });
-    return { ...last, why: urls.length ? "photos" : "no-photo", photos: urls, files: [] };
+    let photoUrls = [];
+    for (let attempt = 0; attempt < 3 && photoUrls.filter((u) => u.includes("/gps-cs")).length < 4; attempt++) {
+      await new Promise((r) => setTimeout(r, 1500));
+      await page.evaluate(() => {
+        const box = document.querySelector('[role="main"]') || document.scrollingElement;
+        if (box) box.scrollTop += 700;
+      });
+      photoUrls = [...new Set(photoUrls.concat(await collectPhotos()))].slice(0, 8);
+    }
+    if (photoUrls.filter((u) => u.includes("/gps-cs")).length < 3) {
+      await page.evaluate(() => {
+        const buttons = [...document.querySelectorAll("button")];
+        const label = (el) => el.getAttribute("aria-label") || "";
+        const btn = buttons.find((el) => label(el).startsWith("写真:")) || buttons.find((el) => label(el).startsWith("写真"));
+        if (btn) btn.click();
+      });
+      for (let attempt = 0; attempt < 3 && photoUrls.length < 3; attempt++) {
+        await new Promise((r) => setTimeout(r, 1500));
+        await page.evaluate(() => {
+          const box = document.querySelector('[role="main"]') || document.scrollingElement;
+          if (box) box.scrollTop += 800;
+        });
+        const more = await collectPhotos();
+        photoUrls = [...new Set(photoUrls.concat(more))].slice(0, 8);
+      }
+    }
+    photoUrls = photoUrls.filter((u) => u.includes("/gps-cs"));
+    return { ...last, why: photoUrls.length ? "photos" : "no-photo", photos: photoUrls, files: [] };
   }
   return { ...last, photos: [], files: [] };
 }
@@ -712,7 +751,8 @@ async function main() {
   const todo = restaurants.filter((r) => {
     if (args.ids && !args.ids.has(r.id)) return false;
     const prev = data.places[r.id];
-    if (!args.ids && prev && decide(r.name_ja, r.address_ja, prev.title || "", prev.address || "") === "photos" && localFiles(r.id).length) return false;
+    if (!args.ids && localFiles(r.id).length) return false;
+    if (!args.ids && prev && Object.prototype.hasOwnProperty.call(prev, "glat")) return false;
     return true;
   });
   const p1 = new Set("kyoto-009 kyoto-010 kyoto-045 kyoto-046 kyoto-047 kyoto-152 kyoto-034 kyoto-056 kyoto-057 kyoto-058 kyoto-059 kyoto-139 kyoto-165 osaka-029 osaka-030 osaka-037 osaka-114 osaka-042".split(" "));
@@ -730,6 +770,7 @@ async function main() {
   const browser = await puppeteer.launch({
     executablePath: "/usr/bin/google-chrome",
     headless: false,
+    protocolTimeout: 30000,
     args: ["--no-sandbox", "--disable-dev-shm-usage", "--lang=ja", "--window-size=1400,1000"],
   });
   const pages = [];
