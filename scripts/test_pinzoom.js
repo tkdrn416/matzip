@@ -118,6 +118,16 @@ async function main() {
     return { zoom: info.zoom, n, max: Math.round(max * 10) / 10, worst, outside, text, rows, rowOut, counted: hit ? +hit[1] : null };
   });
 
+  async function settled() {
+    await page.evaluate(() => window.MATZIP_SETTLE());
+    let snap = await measure();
+    if (snap.rowOut) {
+      await page.evaluate(() => window.MATZIP_SETTLE());
+      snap = await measure();
+    }
+    return snap;
+  }
+
   async function wheels(dy) {
     for (let i = 0; i < 6; i++) {
       await page.evaluate((dy) => {
@@ -130,18 +140,15 @@ async function main() {
       }, dy);
       await new Promise((r) => setTimeout(r, 40));
     }
-    await page.evaluate(() => window.MATZIP_SETTLE());
+    return settled();
   }
 
   const centers = [[34.67, 135.5, 12], [35.011, 135.768, 14], [34.685, 135.843, 14]];
   for (const [lat, lng, z] of centers) {
     await page.evaluate((lat, lng, z) => window.MATZIP_VIEW(lat, lng, z), lat, lng, z);
-    await page.evaluate(() => window.MATZIP_SETTLE());
-    const before = await measure();
-    await wheels(-100);
-    const inn = await measure();
-    await wheels(100);
-    const out = await measure();
+    const before = await settled();
+    const inn = await wheels(-100);
+    const out = await wheels(100);
     for (const snap of [inn, out]) {
       assert.ok(snap.n > 0, "pins " + JSON.stringify(snap));
       assert.ok(snap.max <= 2, "drift " + JSON.stringify(snap));

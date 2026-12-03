@@ -2118,7 +2118,7 @@
   });
   if (!NOMAP) { new FilterCtl().addTo(map); syncFilterCtl(); }
   let inViewTimer;
-  map.on("moveend", () => { if (state.inView) { clearTimeout(inViewTimer); inViewTimer = setTimeout(() => renderList(current), 150); } });
+  map.on("moveend zoomend", () => { if (state.inView) { clearTimeout(inViewTimer); inViewTimer = setTimeout(() => renderList(current), 150); } });
 
   // ---- 결과 전체 보기
   const FitCtl = L.Control.extend({
@@ -2824,7 +2824,7 @@
       };
       const arm = () => {
         clearTimeout(timer);
-        timer = setTimeout(finish, 280);
+        timer = setTimeout(finish, 360);
       };
       map.on("moveend", arm);
       map.on("zoomend", arm);
