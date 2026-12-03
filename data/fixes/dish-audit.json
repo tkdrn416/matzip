@@ -1876,9 +1876,17 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "kyoto-071": {
-      "status": "correct",
+      "status": "fix",
       "source": "https://www.ryuhei-soba.jp/",
-      "note": "공식 페이지에 이 음식이 있다."
+      "note": "공식 메뉴는 모리소바 1,350엔, 오리육수 소바 2,550엔, 장어 야마카케 1,900엔. 주와리와 잉어는 없다.",
+      "set": {
+        "signature": "모리소바 · 오리육수 소바 · 장어 야마카케",
+        "dish": "모리소바 · 오리육수 소바 · 장어 야마카케",
+        "dish_ja": "盛りそば · 鴨汁蕎麦 · うなぎ山かけ",
+        "dish_confidence": "high",
+        "serves": null,
+        "why": "소바 百名店 2024·2025 연속 선정, 타베로그 3.74. 메뉴는 모리소바, 오리육수 소바, 장어 야마카케다. 2023년 가쓰라에 문을 열었다."
+      }
     },
     "kyoto-072": {
       "status": "unverified",
@@ -1911,9 +1919,16 @@
       "note": "영문 메뉴에 츠쿠네 100엔이 있다."
     },
     "kyoto-078": {
-      "status": "correct",
+      "status": "fix",
       "source": "https://tabelog.com/en/kyoto/A2601/A260201/26018696/dtlmenu/",
-      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+      "note": "영문 메뉴에 Steamed Soft-Shelled Turtle Soup 1,350엔이 있다. 아지 나메로·장어 튀김·깨두부는 그 목록에 없다.",
+      "set": {
+        "signature": "자라 찜수프 (すっぽんの蒸しスープ)",
+        "dish": "자라 찜수프 (すっぽんの蒸しスープ)",
+        "dish_ja": "すっぽんの蒸しスープ",
+        "dish_confidence": "high",
+        "serves": null
+      }
     },
     "kyoto-079": {
       "status": "unverified",
@@ -2064,7 +2079,11 @@
     "kyoto-107": {
       "status": "unverified",
       "source": "https://www.google.com/maps?cid=17035271493855125463&hl=en",
-      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+      "note": "확인 필요. 장어찜 문장은 열린 페이지에 없어 뺐다. 자라 마루나베는 히토사라가 열리지 않아 확인하지 못했다.",
+      "set": {
+        "signature": "자라 마루나베 (丸鍋)",
+        "serves": null
+      }
     },
     "kyoto-108": {
       "status": "unverified",

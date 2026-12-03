@@ -2,8 +2,8 @@
   "pass": "second-source",
   "queue": 249,
   "done": 249,
-  "correct": 66,
-  "fix": 0,
+  "correct": 65,
+  "fix": 1,
   "unverified": 183,
   "rows": {
     "kobe-001": {
@@ -262,7 +262,7 @@
       "via": "none"
     },
     "kyoto-071": {
-      "decision": "correct",
+      "decision": "fix",
       "source": "https://www.ryuhei-soba.jp/",
       "via": "site"
     },

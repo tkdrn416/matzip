@@ -419,6 +419,8 @@ button, .chip, .cta, a { touch-action: manipulation; }
 .plabel.pl-s6 { bottom: 36px; left: 36px; }
 .plabel.pl-s7 { bottom: 36px; right: 36px; }
 .plabel em { font-style: normal; font-weight: 800; }
+.plabel.pl-maybe { background: rgba(255,255,255,.78); }
+.plabel.pl-maybe em { font-weight: 650; }
 .show-labels .plabel { display: block; }
 .foodbar { position: absolute; z-index: 500; top: 8px; left: 8px; right: 52px; display: flex; gap: 6px; overflow-x: auto;
   scrollbar-width: none; pointer-events: auto; align-items: center; padding: 0 2px 2px 0; }
@@ -472,6 +474,7 @@ button, .chip, .cta, a { touch-action: manipulation; }
 }
 @media (prefers-color-scheme: dark) {
   .plabel { background: rgba(30,27,23,.92); color: #f2eee6; text-shadow: 0 0 1px #14120f, 0 0 3px #14120f; }
+  .plabel.pl-maybe { background: rgba(30,27,23,.72); }
   .plabel em { color: #fff; }
   .foodhint, .foodbar button { background: rgba(30,27,23,.92); color: #f2eee6; }
   .foodbar button[aria-pressed="true"] { background: #f2eee6; color: #14120f; }
@@ -518,6 +521,9 @@ button, .chip, .cta, a { touch-action: manipulation; }
 .menuname { font-size: 18px; font-weight: 800; line-height: 1.25; letter-spacing: -0.02em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .menuname .dja { display: inline; margin-left: 4px; font-size: 12px; font-weight: 650; color: var(--muted); }
 .menuname.catfall { font-size: 15px; font-weight: 650; color: var(--muted); }
+.needcheck { flex: none; align-self: center; font-size: 11px; font-weight: 700; line-height: 1.3; color: #6b665e; background: #f3f1ee; border-radius: 999px; padding: 1px 6px; }
+.dish .needcheck { margin-left: 6px; vertical-align: 1px; }
+@media (prefers-color-scheme: dark) { .needcheck { color: #c9c0b2; background: #2a261f; } }
 .menuyen { font-size: 16px; font-weight: 800; line-height: 1.25; }
 .menugloss { margin-top: 2px; color: var(--muted); font-size: 13px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
 .dishsrc { display: inline-block; margin-top: 2px; font-size: 12px; font-weight: 700; color: #1d70b8; }

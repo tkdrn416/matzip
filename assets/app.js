@@ -282,7 +282,8 @@
   }
   function mapLabelText(r) {
     const name = clipChars(shortShopName(r.name_ko), 10);
-    const dish = clipChars(specificFood(r.dish), 8);
+    let dish = clipChars(specificFood(r.dish), 8);
+    if (dish && r.dish_unverified) dish += "?";
     if (name && dish) return name + " (" + dish + ")";
     return name || dish;
   }
@@ -300,6 +301,7 @@
       if (st) dot = `<i class="sdot sd-${st.s === "open" || st.s === "soon" || st.s === "warn" ? "open" : "closed"}"></i>`;
     }
     const text = mapLabelText(r);
+    const unsure = r.dish_unverified ? " pl-maybe" : "";
     const nameOnly = clipChars(shortShopName(r.name_ko), 10);
     const lab = labelMetrics(text);
     const shortLab = labelMetrics(nameOnly);
@@ -308,7 +310,7 @@
     const rank = (selId === r.id ? 30000 : 0) + (PLAN_IDS.has(r.id) ? 9000 : 0) + star + (Number(r.tabelog_score) || 0);
     return L.divIcon({
       className: "pin-wrap",
-      html: `<div class="${cls}" style="background:${c.color}">${c.emoji}</div>${dot}<span class="plabel pl-s0 pl-hide" data-id="${esc(r.id)}" data-p="${rank}" data-w="${lab.w}" data-h="${lab.h}" data-wn="${shortLab.w}" data-name="${esc(nameOnly)}" data-full="${esc(text)}" aria-hidden="true"><em>${esc(text)}</em></span>`,
+      html: `<div class="${cls}" style="background:${c.color}">${c.emoji}</div>${dot}<span class="plabel pl-s0 pl-hide${unsure}" data-id="${esc(r.id)}" data-p="${rank}" data-w="${lab.w}" data-h="${lab.h}" data-wn="${shortLab.w}" data-name="${esc(nameOnly)}" data-full="${esc(text)}" aria-hidden="true"><em>${esc(text)}</em></span>`,
       iconSize: [34, 34], iconAnchor: [17, 17], popupAnchor: [0, -16],
     });
   }
@@ -1062,7 +1064,7 @@
     if (r.dish) {
       const ja = withJa && window.TripLib ? TripLib.pointJa(r) : "";
       const jaHtml = ja ? `<span class="dja">${esc(ja)}</span>` : "";
-      return `<div class="dish">🍴 ${esc(r.dish)}${jaHtml}</div>`;
+      return `<div class="dish">🍴 ${esc(r.dish)}${needTag(r)}${jaHtml}</div>`;
     }
     const c = CAT[r.category] || CAT["기타"];
     return `<div class="dish catfall">${c.emoji} ${esc(r.category)}</div>`;
@@ -1074,6 +1076,9 @@
     return (leads ? "" : dishLine(r, withJa))
       + (g.gloss ? `<div class="serves">${esc(g.gloss)}</div>` : "")
       + (g.yen ? `<div class="yen">${esc(g.yen)}</div>` : "");
+  }
+  function needTag(r) {
+    return r && r.dish_unverified ? `<span class="needcheck">확인 필요</span>` : "";
   }
   function dishSourceHtml(r) {
     const u = String((r && r.dish_source) || "");
@@ -1102,7 +1107,7 @@
       name = `<span class="menuname catfall">${c.emoji} ${esc(r.category)}</span>`;
     }
     const glossHtml = dish && gloss ? `<div class="menugloss">${esc(gloss)}</div>` : "";
-    return `<div class="menuline">${name}${yen}</div>${glossHtml}${dishSourceHtml(r)}`;
+    return `<div class="menuline">${name}${needTag(r)}${yen}</div>${glossHtml}${dishSourceHtml(r)}`;
   }
   function tripDots(r) {
     if (!window.TripLib) return "";

@@ -23,6 +23,7 @@ const CATS = new Set([
   "카페·킷사텐", "베이커리", "시장·길거리음식", "기타",
 ]);
 const SET_KEYS = new Set(["category", "signature", "dish", "dish_ja", "dish_confidence", "price_level", "price_note", "why", "serves"]);
+const ALIGN_KEYS = new Set(["signature", "why", "serves"]);
 const STATUS = {
   correct: "correct", fix: "fix",
   unverified: "unverified", "can't verify": "unverified", cant_verify: "unverified",
@@ -74,6 +75,17 @@ function loadAudit() {
   return audit;
 }
 
+function checkSet(id, set, allowed) {
+  if (!set || typeof set !== "object" || Array.isArray(set) || !Object.keys(set).length) fail(id + ": set 이 비었음");
+  for (const [k, v] of Object.entries(set)) {
+    if (!allowed.has(k)) fail(id + ": 허용되지 않은 칸 " + k);
+    if (k === "category" && !CATS.has(v)) fail(id + ": category " + v);
+    if (k === "price_level" && !(v === 1 || v === 2 || v === 3 || v === 4)) fail(id + ": price_level " + v);
+    if (k === "dish_confidence" && !["high", "medium", "low"].includes(v)) fail(id + ": dish_confidence " + v);
+    if (k !== "price_level" && v != null && typeof v !== "string") fail(id + ": " + k + " 는 문자열");
+  }
+}
+
 function checkRow(id, row, known) {
   if (!known.has(id)) fail("알 수 없는 id " + id);
   if (!row || typeof row !== "object") fail(id + ": 항목이 객체가 아님");
@@ -85,17 +97,11 @@ function checkRow(id, row, known) {
   }
   if (status === "fix") {
     if (!/^https:\/\//.test(String(row.source || ""))) fail(id + ": fix 에는 https 출처가 필요");
-    const set = row.set;
-    if (!set || typeof set !== "object" || Array.isArray(set) || !Object.keys(set).length) fail(id + ": set 이 비었음");
-    for (const [k, v] of Object.entries(set)) {
-      if (!SET_KEYS.has(k)) fail(id + ": 허용되지 않은 칸 " + k);
-      if (k === "category" && !CATS.has(v)) fail(id + ": category " + v);
-      if (k === "price_level" && !(v === 1 || v === 2 || v === 3 || v === 4)) fail(id + ": price_level " + v);
-      if (k === "dish_confidence" && !["high", "medium", "low"].includes(v)) fail(id + ": dish_confidence " + v);
-      if (k !== "price_level" && v != null && typeof v !== "string") fail(id + ": " + k + " 는 문자열");
-    }
+    checkSet(id, row.set, SET_KEYS);
   } else if (row.set && Object.keys(row.set).length) {
-    fail(id + ": " + status + " 에는 set 을 넣지 않음");
+    // 확인 필요는 음식 이름을 확정하지 않는다. 서로 다른 문장만 맞출 수 있다.
+    if (status === "correct") fail(id + ": correct 에는 set 을 넣지 않음");
+    checkSet(id, row.set, ALIGN_KEYS);
   }
   if (row.source && !/^https:\/\//.test(String(row.source))) fail(id + ": source 는 https");
   return status;
@@ -125,9 +131,36 @@ function main() {
   overrides.places = overrides.places || {};
   let overrideDirty = false;
   const fixes = [];
+  function writeRow(id, r) {
+    const block = findBlock(text, id);
+    const next = formatBlock(r);
+    if (text.slice(block.start, block.end) !== next) {
+      text = text.slice(0, block.start) + next + text.slice(block.end);
+      fixes.push(id);
+    }
+  }
   for (const [id, row] of Object.entries(audit.places)) {
-    if (STATUS[row.status] !== "fix") continue;
+    const kind = STATUS[row.status];
     const r = byId.get(id);
+    if (kind === "unverified" || kind === "genre_only" || kind === "unconfirmed") {
+      const beforeDish = r.dish;
+      if (row.set) {
+        for (const [k, v] of Object.entries(row.set)) {
+          if (v == null) delete r[k];
+          else r[k] = v;
+        }
+      }
+      if (r.dish !== beforeDish) fail(id + ": 확인 필요가 음식 이름을 바꿈");
+      r.dish_confidence = "low";
+      r.dish_unverified = true;
+      writeRow(id, r);
+      continue;
+    }
+    if (r.dish_unverified) {
+      delete r.dish_unverified;
+      writeRow(id, r);
+    }
+    if (kind !== "fix") continue;
     const set = row.set;
     for (const [k, v] of Object.entries(set)) {
       if (v == null) delete r[k];
@@ -138,6 +171,7 @@ function main() {
       if (!r.dish_confidence) r.dish_confidence = set.dish_confidence || "high";
     }
     r.dish_source = row.source;
+    delete r.dish_unverified;
     const block = findBlock(text, id);
     const next = formatBlock(r);
     if (text.slice(block.start, block.end) !== next) {
@@ -153,7 +187,10 @@ function main() {
       }
       if (set.dish_confidence) o.dish_confidence = set.dish_confidence;
       else if (set.dish) o.dish_confidence = o.dish_confidence || "high";
-      if ("serves" in set) o.serves = set.serves;
+      if ("serves" in set) {
+        if (set.serves) o.serves = set.serves;
+        else delete o.serves;
+      }
       overrideDirty = true;
     }
   }
