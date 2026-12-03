@@ -9,7 +9,7 @@
  *   node scripts/fetch_review_photos.mjs
  */
 import { spawnSync } from "node:child_process";
-import { mkdirSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, unlinkSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
@@ -18,28 +18,55 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const progressPath = path.join(root, "data/review_photo_progress.json");
 const restaurantsPath = path.join(root, "data/restaurants.json");
 const photoRoot = path.join(root, "data/review-photos");
+const indexPath = path.join(root, "data/review_photos.js");
 const require = createRequire(import.meta.url);
-const puppeteer = require("/tmp/puppeteer-run/node_modules/puppeteer-core");
 
-const VAR = { 曾: "曽", 髙: "高", 﨑: "崎", ヶ: "ケ", ヵ: "カ" };
+const VAR = { 曾: "曽", 髙: "高", 﨑: "崎", ヶ: "ケ", ヵ: "カ", を: "お", ゑ: "え", ゐ: "い", 處: "処", 麸: "麩" };
 
 function norm(s) {
-  return (s || "").normalize("NFKC").replace(/[曾髙﨑ヶヵ]/g, (ch) => VAR[ch] || ch);
+  return (s || "").normalize("NFKC").replace(/[曾髙﨑ヶヵをゑゐ處麸]/g, (ch) => VAR[ch] || ch);
 }
 
-function core(s) {
+function nameCore(s) {
   return norm(s).replace(/[\s・･]/g, "").replace(/(総本店|本店|本舗)$/g, "");
 }
 
-function nameHit(name, title) {
-  const t = core(title.replace(/ - Google マップ$/, ""));
-  const n = core(name);
-  if (n.length >= 2 && (t.includes(n) || n.includes(t))) return true;
-  return norm(name)
-    .split(/[\s・･]+/)
-    .map(core)
-    .filter((tok) => tok.length >= 2)
-    .some((tok) => t.includes(tok));
+function kata(s) {
+  return s.replace(/[\u3041-\u3096]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) + 0x60));
+}
+
+function squeeze(s) {
+  return kata(nameCore(s).replace(/専門店/g, "").replace(/[（）()「」『』・･\-－−—~〜/／ー]/g, ""));
+}
+
+function oneGap(a, b) {
+  if (a.length < 4 || b.length < 4 || Math.abs(a.length - b.length) > 4) return false;
+  const [long, short] = a.length >= b.length ? [a, b] : [b, a];
+  let i = 0;
+  while (i < short.length && short[i] === long[i]) i += 1;
+  const rest = short.slice(i);
+  const gap = long.length - rest.length - i;
+  return rest.length >= 2 && gap >= 1 && gap <= 4 && long.endsWith(rest);
+}
+
+// 이름 전체가 같거나, 한쪽이 다른 쪽의 끝이다(앞의 업종 말만 다른 경우).
+// 두 글자 조각을 잘라 다른 가게에 들어 있는지만 보지 않는다.
+function otherShop(extra) {
+  return /(別館|本館|支店|分店|ホルモン)/.test(extra);
+}
+
+function nearName(name, title) {
+  const n = squeeze(name);
+  const raw = norm(title).replace(/\s*-\s*Google マップ.*$/, "").split(/[|｜]/)[0];
+  const t = squeeze(raw);
+  if (!n || !t) return false;
+  if (n === t) return true;
+  if (n.length >= 2 && t.endsWith(n)) return true;
+  if (t.length >= 3 && n.endsWith(t)) return true;
+  if (n.length >= 4 && t.startsWith(n) && !otherShop(t.slice(n.length))) return true;
+  if (t.length >= 4 && n.startsWith(t) && !otherShop(n.slice(t.length))) return true;
+  if (n.length >= 3 && t.startsWith(n) && /^[\u30A1-\u30F6ー]+$/.test(t.slice(n.length))) return true;
+  return oneGap(n, t);
 }
 
 function nums(s) {
@@ -56,45 +83,40 @@ function hasSeq(hay, needle) {
   return false;
 }
 
-function streetHit(shop, google) {
+function fullStreet(shop, google) {
   const shopNums = nums(shop);
-  const g = nums(google);
+  if (!shopNums.length) return false;
   const street = shopNums.length >= 3 ? shopNums.slice(-3) : shopNums;
-  const gtext = norm(google).replace(/\s/g, "");
-  if (street.length >= 2) {
-    if (hasSeq(g, street)) return true;
-    return street.length >= 3 && hasSeq(g, street.slice(0, 2));
-  }
-  if (street.length === 1) {
-    const marks = [...norm(shop).matchAll(/([^\d]{2,8})(?=\d)/g)];
-    const town = marks.length ? marks[marks.length - 1][1].replace(/\s/g, "").slice(-4) : "";
-    return town.length >= 3 && gtext.includes(town) && g.includes(street[0]);
-  }
-  const town = norm(shop)
-    .replace(/京都府|大阪府|兵庫県|奈良県|京都市|大阪市|神戸市|奈良市|右京区|西京区|北区|中央区/g, "")
-    .replace(/\s/g, "");
-  return town.length >= 4 && gtext.includes(town);
+  return hasSeq(nums(google), street);
 }
 
 function decide(name, shopAddr, title, googleAddr) {
-  const street = streetHit(shopAddr, googleAddr);
-  const named = nameHit(name, title || "");
-  if (street && named) return "photos";
-  if (street) return "name";
+  const named = nearName(name, title || "");
+  const street = fullStreet(shopAddr, googleAddr);
+  const shopHasNums = nums(shopAddr).length > 0;
+  if (named && (street || !shopHasNums)) return "photos";
+  if (shopHasNums && !street) return "address";
+  if (!named) return "name";
   return "address";
 }
 
 function selfTest() {
   const cases = [
     ["大番", "大阪府大阪市北区曽根崎新地1-5-4", "焼肉 大番 - Google マップ", "住所: 日本、〒530-0002 大阪府大阪市北区曾根崎新地１丁目５−４", "photos"],
-    ["コロンビア エイト 北浜本店", "大阪府大阪市中央区道修町1-3-3", "Columbia8 北浜本店 - Google マップ", "住所: 日本、〒541-0045 大阪府大阪市中央区道修町１丁目３−３", "photos"],
+    ["コロンビア エイト 北浜本店", "大阪府大阪市中央区道修町1-3-3", "Columbia8 北浜本店 - Google マップ", "住所: 日本、〒541-0045 大阪府大阪市中央区道修町１丁目３−３", "name"],
     ["空 鶴橋総本店", "大阪府大阪市天王寺区下味原町1-10", "焼肉ホルモン 空 鶴橋本店 - Google マップ", "住所: 日本、〒543-0025 大阪府大阪市天王寺区下味原町１−１０", "photos"],
+    ["大番", "大阪府大阪市北区曽根崎新地1-5-4", "焼肉 大番別館 - Google マップ", "住所: 日本、〒530-0002 大阪府大阪市北区曾根崎新地１丁目５−９", "address"],
+    ["空 鶴橋総本店", "大阪府大阪市天王寺区下味原町1-10", "鶴橋ホルモン - Google マップ", "住所: 日本、〒543-0025 大阪府大阪市天王寺区下味原町１−１０", "name"],
     ["別の店", "大阪府大阪市中央区難波1-1-1", "全然違う店 - Google マップ", "住所: 日本、〒542-0076 大阪府大阪市中央区心斎橋筋１丁目５", "address"],
     ["嵐山よしむら", "京都府京都市右京区嵯峨天龍寺芒ノ馬場町3", "嵐山よしむら - Google マップ", "住所: 日本、〒616-8385 京都府京都市右京区嵯峨天龍寺芒ノ馬場町３", "photos"],
-    ["芳汕", "京都府京都市西京区嵐山中尾下町27-4-1", "手打ち蕎麦 芳汕 - Google マップ", "住所: 日本、〒616-0004 京都府京都市西京区嵐山中尾下町２７−４", "photos"],
+    ["芳汕", "京都府京都市西京区嵐山中尾下町27-4-1", "手打ち蕎麦 芳汕 - Google マップ", "住所: 日本、〒616-0004 京都府京都市西京区嵐山中尾下町２７−４", "address"],
     ["手打ちそば そばしき 嵐山総本店", "京都府京都市右京区嵯峨天龍寺芒ノ馬場町3-25-2 嵐山スクエア 1F", "手打ちそば そばしき 嵐山総本店 - Google マップ", "住所: 日本、〒616-8385 京都府京都市右京区嵯峨天龍寺芒ノ馬場町３−２５ ２", "photos"],
     ["団ぷ鈴", "京都府京都市西京区嵐山宮町3 松尾大社境内", "甘味処 団ぷ鈴 - Google マップ", "住所: 日本、〒616-0024 京都府京都市西京区嵐山宮町３ 松尾大社 境内", "photos"],
-    ["京料理 遊月", "京都府京都市右京区嵯峨中ノ島町官有地", "あらし山 遊月 - Google マップ", "住所: 日本、〒616-8383 京都府京都市右京区嵯峨中ノ島町 官有地", "photos"],
+    ["京料理 遊月", "京都府京都市右京区嵯峨中ノ島町官有地", "あらし山 遊月 - Google マップ", "住所: 日本、〒616-8383 京都府京都市右京区嵯峨中ノ島町 官有地", "name"],
+    ["お好み焼き ちとせ", "大阪府大阪市中央区心斎橋筋1-4-10", "ちとせ - Google マップ", "住所: 日本、〒542-0085 大阪府大阪市中央区心斎橋筋１丁目４−１０", "photos"],
+    ["無鉄砲 大阪店", "大阪府大阪市浪速区戎本町1-5-21", "無鉄砲 大阪本店 - Google マップ", "住所: 日本、〒556-0013 大阪府大阪市浪速区戎本町１丁目５−２１", "photos"],
+    ["お好み焼 きじ 梅田スカイビル店", "大阪府大阪市北区大淀中1-1-90", "お好み焼 きじ スカイビル店 - Google マップ", "住所: 日本、〒531-0076 大阪府大阪市北区大淀中１丁目１−９０", "photos"],
+    ["食堂 燈", "大阪府大阪市北区堂島1-3-4", "食堂 燈 あかり - Google マップ", "住所: 日本、〒530-0003 大阪府大阪市北区堂島１丁目３−４", "photos"],
   ];
   let bad = 0;
   for (const [name, addr, title, gaddr, want] of cases) {
@@ -194,12 +216,84 @@ async function pack(place, urls) {
   return files;
 }
 
+function localFiles(id) {
+  const dir = path.join(photoRoot, id);
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir)
+    .filter((name) => /^\d+\.webp$/.test(name))
+    .sort((a, b) => Number(a) - Number(b))
+    .map((name) => path.posix.join("data/review-photos", id, name));
+}
+
+function mapsHref(place, row) {
+  const href = row && typeof row.href === "string" ? row.href : "";
+  if (/^https:\/\/(www\.)?google\.com\/maps\/place\//.test(href)) return href;
+  if (/^https:\/\/(www\.)?google\.com\/maps\/search\//.test(href) && /[?&](query|q)=/.test(href)) return href;
+  const q = `${place.name_ja} ${place.address_ja}`;
+  return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+}
+
+function writeIndex(data, restaurants) {
+  const byId = new Map(restaurants.map((r) => [r.id, r]));
+  const out = {};
+  for (const place of restaurants) {
+    const files = localFiles(place.id);
+    if (!files.length) continue;
+    const row = data.places[place.id] || {};
+    out[place.id] = { files, maps: mapsHref(byId.get(place.id), row) };
+  }
+  const body = "/* 가게별 로컬 사진. 첫 화면 뒤에 불러 온다. lh3 주소는 두지 않는다. */\nwindow.MATZIP_REVIEW = "
+    + JSON.stringify(out)
+    + ";\n";
+  writeFileSync(indexPath, body);
+  return Object.keys(out).length;
+}
+
+function audit() {
+  const restaurants = JSON.parse(readFileSync(restaurantsPath, "utf8"));
+  const byId = new Map(restaurants.map((r) => [r.id, r]));
+  const data = loadProgress();
+  let kept = 0;
+  let dropped = 0;
+  for (const [id, row] of Object.entries(data.places)) {
+    delete row.photos;
+    row.photo_urls = "stripped";
+    const place = byId.get(id);
+    const wasPhotos = row.why === "photos" || localFiles(id).length > 0;
+    if (!place || !wasPhotos) {
+      row.files = localFiles(id);
+      continue;
+    }
+    const why = decide(place.name_ja, place.address_ja, row.title || "", row.address || "");
+    if (why !== "photos") {
+      const dir = path.join(photoRoot, id);
+      if (existsSync(dir)) rmSync(dir, { recursive: true, force: true });
+      row.files = [];
+      row.ok = false;
+      row.why = why;
+      dropped += 1;
+      console.log("drop", id, why, row.title || "");
+      continue;
+    }
+    row.files = localFiles(id);
+    row.ok = row.files.length > 0;
+    row.why = row.files.length ? "photos" : "no-photo";
+    if (row.files.length) kept += 1;
+  }
+  data.photo_urls = "non-authoritative; stripped. The app uses data/review-photos WebP only.";
+  saveProgress(data);
+  const indexed = writeIndex(data, restaurants);
+  console.log("audit kept", kept, "dropped", dropped, "indexed", indexed);
+}
+
 function parseArgs(argv) {
-  const out = { selfTest: false, ids: null, limit: Infinity, listRetry: false };
+  const out = { selfTest: false, ids: null, limit: Infinity, listRetry: false, audit: false, index: false };
   for (let i = 2; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--self-test") out.selfTest = true;
     else if (a === "--list-retry") out.listRetry = true;
+    else if (a === "--audit") out.audit = true;
+    else if (a === "--index") out.index = true;
     else if (a === "--ids") out.ids = new Set(argv[++i].split(","));
     else if (a === "--limit") out.limit = Number(argv[++i]);
   }
@@ -212,22 +306,33 @@ async function main() {
     selfTest();
     return;
   }
+  if (args.audit) {
+    audit();
+    return;
+  }
+  if (args.index) {
+    const restaurants = JSON.parse(readFileSync(restaurantsPath, "utf8"));
+    const data = loadProgress();
+    console.log("indexed", writeIndex(data, restaurants));
+    return;
+  }
   if (args.listRetry) {
     const restaurants = JSON.parse(readFileSync(restaurantsPath, "utf8"));
     const data = loadProgress();
     const ids = [];
     for (const place of restaurants) {
       const prev = data.places[place.id];
-      if (!prev || (prev.photos || []).length) continue;
+      if (!prev || localFiles(place.id).length) continue;
       if (!prev.address) {
         ids.push(place.id);
         continue;
       }
-      if (decide(place.name_ja, place.address_ja, prev.title || "", prev.address) === "photos") ids.push(place.id);
+      if (decide(place.name_ja, place.address_ja, prev.title || "", prev.address) === "photos" && !localFiles(place.id).length) ids.push(place.id);
     }
     console.log(ids.join(","));
     return;
   }
+  const puppeteer = require("/tmp/puppeteer-run/node_modules/puppeteer-core");
   const restaurants = JSON.parse(readFileSync(restaurantsPath, "utf8"));
   const data = loadProgress();
   data.sources.tabelog = data.sources.tabelog || "blocked: アクセスが集中";
@@ -236,7 +341,7 @@ async function main() {
   const todo = restaurants.filter((r) => {
     if (args.ids && !args.ids.has(r.id)) return false;
     const prev = data.places[r.id];
-    if (!args.ids && prev && prev.why === "photos" && (prev.photos || []).length) return false;
+    if (!args.ids && prev && decide(r.name_ja, r.address_ja, prev.title || "", prev.address || "") === "photos" && localFiles(r.id).length) return false;
     return true;
   });
   console.log("todo", Math.min(todo.length, args.limit), "of", todo.length);
@@ -264,7 +369,7 @@ async function main() {
         data.blocked = "google-public";
         data.places[place.id] = {
           id: place.id, region: place.region, name_ja: place.name_ja,
-          source: "google-public", photos: [], files: [], ok: false, why: "blocked",
+          source: "google-public", files: [], photo_urls: "stripped", ok: false, why: "blocked",
           title: result.title || "", address: result.address || "", href: result.href || "",
         };
         saveProgress(data);
@@ -278,9 +383,9 @@ async function main() {
         id: place.id,
         region: place.region,
         name_ja: place.name_ja,
-        source: "google-public",
-        photos: result.photos,
+        source: files.length ? "local-webp" : "google-public",
         files,
+        photo_urls: "stripped",
         ok: result.why === "photos" && result.photos.length > 0,
         why: result.photos.length ? "photos" : result.why,
         title: result.title,

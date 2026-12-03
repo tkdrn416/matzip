@@ -35,6 +35,7 @@ jobs:
           python3 scripts/test_dishes.py
           python3 scripts/test_google_photos.py
           python3 scripts/test_place_ids.py
+          node scripts/fetch_review_photos.mjs --self-test
           python3 scripts/google_photos.py --self-test
           python3 scripts/google_photos.py --mock scripts/fixtures/photos_mock.json
           python3 scripts/build.py --offline

@@ -434,7 +434,10 @@
       fitPopup(m);
       requestAnimationFrame(() => fitPopup(m));
       const imgs = m.getPopup() && m.getPopup().getElement();
-      if (imgs) imgs.querySelectorAll("img").forEach((img) => { if (!img.complete) img.addEventListener("load", () => fitPopup(m), { once: true }); });
+      if (imgs) {
+        imgs.querySelectorAll("img").forEach((img) => { if (!img.complete) img.addEventListener("load", () => fitPopup(m), { once: true }); });
+        armThumbs(imgs);
+      }
       pushPlace(r.id);
       if (state.open !== r.id) {
         state.open = r.id;
@@ -946,7 +949,23 @@
     if (!freeLicense(c.license)) return null;
     return c;
   }
+  function reviewOf(r) {
+    const all = window.MATZIP_REVIEW;
+    if (!all || !r) return null;
+    const row = all[r.id];
+    if (!row || !Array.isArray(row.files)) return null;
+    const files = row.files.filter((f) => typeof f === "string" && f.indexOf("data/review-photos/") === 0 && /\.webp$/.test(f));
+    if (!files.length) return null;
+    const maps = typeof row.maps === "string" && /^https:\/\/(www\.)?google\.com\/maps\//.test(row.maps) ? row.maps : "";
+    return { files, maps };
+  }
+  function mapsLink(rev) {
+    if (!rev || !rev.maps) return "";
+    return `<a class="psrc" href="${esc(rev.maps)}" target="_blank" rel="noopener">Google 지도</a>`;
+  }
   function photoSrc(r) {
+    const rev = reviewOf(r);
+    if (rev) return rev.files[0];
     const c = commonsOf(r);
     if (c) return c.src;
     if (!placesPhotoHere()) return "";
@@ -975,7 +994,7 @@
     return `<div class="pattr">사진 ${authors}${authors ? " · " : ""}<a href="${esc(meta.googleMapsUri)}" target="_blank" rel="noopener">Google Maps에서 사진</a></div>`;
   }
   function attachCredit(r, box) {
-    if (commonsOf(r)) return;
+    if (reviewOf(r) || commonsOf(r)) return;
     const base = photoProxy();
     if (!base || !r || !r.google_place_id || !box) return;
     fetch(base + "/photo/" + encodeURIComponent(r.google_place_id) + "?meta=1", { credentials: "omit" })
@@ -1042,15 +1061,18 @@
     return (line ? `<div class="facts">${esc(line)}</div>` : "") + (withDots === false ? "" : tripDots(r)) + (cue ? `<div class="arrive">${esc(cue)}</div>` : "");
   }
   function foodAlt(r) {
+    if (reviewOf(r)) return r.dish || r.name_ko || "음식";
     const c = commonsOf(r);
     if (c && c.caption) return c.caption;
     return r.dish || r.category || r.name_ko || "대표 메뉴";
   }
   function thumbHtml(r) {
     const c = CAT[r.category] || CAT["기타"];
+    const rev = reviewOf(r);
     const src = photoSrc(r);
     const alt = esc(foodAlt(r));
-    return `<div class="thumbfig"><div class="thumb${src ? " has-photo" : ""}" style="background:${c.color}22">${src ? `<img class="food" alt="${alt}" width="72" height="72" loading="lazy" decoding="async" data-src="${esc(src)}">` : ""}<span class="em" aria-hidden="true">${c.emoji}</span></div>${commonsCredit(r)}</div>`;
+    const credit = rev ? mapsLink(rev) : commonsCredit(r);
+    return `<div class="thumbfig"><div class="thumb${src ? " has-photo" : ""}" style="background:${c.color}22">${src ? `<img class="food" alt="${alt}" width="72" height="72" loading="lazy" decoding="async" data-src="${esc(src)}">` : ""}<span class="em" aria-hidden="true">${c.emoji}</span></div>${credit}</div>`;
   }
   // 화면에 들어온 썸네일만, 분당 20장까지. 서버 한도(24)보다 낮아서 첫 화면이 429로 비지 않는다.
   const photoPace = { t: 0, n: 0 };
@@ -1068,7 +1090,8 @@
     if (!imgs.length) return;
     const give = (img) => {
       if (img.getAttribute("src")) return true;
-      if (!takeThumbSlot()) return false;
+      const local = (img.dataset.src || "").indexOf("data/review-photos/") >= 0;
+      if (!local && !takeThumbSlot()) return false;
       img.src = img.dataset.src;
       return true;
     };
@@ -1076,19 +1099,33 @@
       imgs.forEach(give);
       return;
     }
-    if (thumbObserver) thumbObserver.disconnect();
-    thumbObserver = new IntersectionObserver((entries) => {
-      let held = false;
-      entries.forEach((en) => {
-        if (!en.isIntersecting) return;
-        if (give(en.target)) thumbObserver.unobserve(en.target);
-        else held = true;
-      });
-      if (held) setTimeout(() => armThumbs(root), 4000);
-    }, { rootMargin: "160px" });
-    imgs.forEach((img) => thumbObserver.observe(img));
+    if (!thumbObserver) {
+      thumbObserver = new IntersectionObserver((entries) => {
+        let held = false;
+        entries.forEach((en) => {
+          if (!en.isIntersecting) return;
+          if (give(en.target)) thumbObserver.unobserve(en.target);
+          else held = true;
+        });
+        if (held) setTimeout(() => armThumbs(document.body), 4000);
+      }, { rootMargin: "160px" });
+    }
+    imgs.forEach((img) => {
+      const box = img.getBoundingClientRect();
+      const shown = box.width > 0 && box.bottom > -160 && box.top < window.innerHeight + 160;
+      if (shown) give(img);
+      else thumbObserver.observe(img);
+    });
+  }
+  function photoStrip(r) {
+    const rev = reviewOf(r);
+    if (!rev) return "";
+    const imgs = rev.files.map((src) => `<img class="food" alt="${esc(foodAlt(r))}" width="72" height="54" loading="lazy" decoding="async" data-src="${esc(src)}">`).join("");
+    return `<div class="pstrip">${imgs}${mapsLink(rev)}</div>`;
   }
   function photoBlock(r) {
+    const strip = photoStrip(r);
+    if (strip) return strip;
     const src = photoSrc(r);
     if (!src) return "";
     return `<div class="pphoto" data-credit="${esc(r.id)}"><img class="food" alt="${esc(foodAlt(r))}" loading="lazy" decoding="async" src="${esc(src)}">${commonsCredit(r)}</div>`;
@@ -1114,10 +1151,10 @@
     if (isMobile()) {
       const c2 = CAT[r.category] || CAT["기타"];
       const mhead = `<div class="pphead"><h3>${c2.emoji} ${esc(r.name_ko)}</h3>${tbScore(r)}</div>`;
-      return `<div class="pp">${photoBlock(r)}${mhead}${menu}${factsHtml(r)}<div class="badges">${statusBadge(r)}${waitBadge(r)}</div>${pickBtns(r)}${onlineHtml(r)}${quickBtns(r)}
+      return `<div class="pp">${mhead}${menu}${photoBlock(r)}${factsHtml(r)}<div class="badges">${statusBadge(r)}${waitBadge(r)}</div>${pickBtns(r)}${onlineHtml(r)}${quickBtns(r)}
         <div class="hint">↓ 선정 이유·영업시간·전화·팁은 아래 목록에서</div></div>`;
     }
-    return `<div class="pp">${photoBlock(r)}${head}${factsHtml(r)}${detailHtml(r)}</div>`;
+    return `<div class="pp">${head}${photoBlock(r)}${factsHtml(r)}${detailHtml(r)}</div>`;
   }
 
   // ------------------------------------------------------------------ filters
@@ -1701,7 +1738,6 @@
     else if (r.phone && r.phone_booking !== false && r.booking_type === "전화예약만") act = `<a class="cta tel" href="${telHref(r.phone)}">📞 전화</a>`;
     const d = state.me ? map.distance(state.me, [r.lat, r.lng]) : null;
     const card = $("pcard");
-    const src = photoSrc(r);
     const reachBits = [];
     const slotNow = planStatus(r);
     const slotHours = slotNow && /\d{1,2}:\d{2}\s*[~〜–-]\s*\d{1,2}:\d{2}/.test(slotNow.t);
@@ -1711,12 +1747,12 @@
     const yenShown = window.TripLib && TripLib.glance(r).yen;
     const band = yenShown ? "" : (YEN[r.price_level] ? ` · ${YEN[r.price_level]}` : "");
     card.innerHTML = `<button class="pc-x" data-pc="close" aria-label="닫기">✕</button>
-      ${src ? `<div class="pc-photo"><img class="food" alt="${esc(foodAlt(r))}" loading="lazy" decoding="async" src="${esc(src)}">${commonsCredit(r)}</div>` : ""}
       <div class="pc-h"><span class="pc-em" style="background:${c.color}22">${c.emoji}</span>
         <div class="pc-t"><b>${esc(r.name_ko)}</b> <span class="lv">${"★".repeat(r.legend_level)}</span>${r.icon ? " 🏯" : ""}
           ${cardMenu(r)}
           <div class="pc-m">${esc(r.area)} · ${esc(r.category)}${band}${d != null ? ` · ${walk(d)}` : ""}</div></div>
         ${tbScore(r)}</div>
+      ${photoBlock(r)}
       ${reach}
       ${factsHtml(r)}
       ${pickBtns(r)}
@@ -1735,7 +1771,8 @@
     setSel(r.id);
     if (!fromPop) pushPlace(r.id);
     state.open = r.id; renderList(current); highlight(r.id);
-    attachCredit(r, card.querySelector(".pc-photo"));
+    armThumbs(card);
+    if (!reviewOf(r)) attachCredit(r, card.querySelector(".pphoto"));
   }
   let navLock = false;
   function hashPlace() {
@@ -2792,10 +2829,34 @@
     applyHere(slot);
     return applySlot(slot);
   }
+  function paintReview() {
+    renderList(current);
+    const card = $("pcard");
+    if (card && !card.hidden && card.dataset.id) {
+      const open = R.find((x) => x.id === card.dataset.id);
+      if (open) showCard(open, true);
+    }
+    markers.forEach((m) => {
+      if (!m.isPopupOpen || !m.isPopupOpen()) return;
+      const pop = m.getPopup();
+      if (pop) pop.update();
+      const el = pop && pop.getElement();
+      if (el) armThumbs(el);
+    });
+  }
+  function loadReviewIndex() {
+    if (window.MATZIP_REVIEW) { paintReview(); return; }
+    const s = document.createElement("script");
+    s.src = "data/review_photos.js";
+    s.async = true;
+    s.onload = () => paintReview();
+    document.head.appendChild(s);
+  }
   armNextMeal();
   PIN_STATUS = true;
   refreshPins();
   update(true, false);
+  loadReviewIndex();
   // 도움말을 닫은 뒤, 저장한 위치가 없으면 다음 빈 끼니의 호텔 동네로 연다. 시계도 그 끼니.
   function focusNextMeal() {
     if (NOMAP || !window.TripLib) return;
