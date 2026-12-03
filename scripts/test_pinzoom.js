@@ -128,7 +128,50 @@ async function main() {
     return snap;
   }
 
+  const labelSnap = () => page.evaluate(() => {
+    const map = document.getElementById("map");
+    const zoom = window.MATZIP_FRAME().zoom;
+    let visible = 0, detached = 0, far = 0, blocked = 0, badFont = 0, named = 0;
+    let sample = "", font = 0;
+    map.querySelectorAll(".plabel").forEach((el) => {
+      const icon = el.closest(".leaflet-marker-icon");
+      const pin = icon && icon.querySelector(".pin");
+      if (!icon || !pin || icon.querySelector(".plabel") !== el) { detached++; return; }
+      const hidden = el.classList.contains("pl-hide") || getComputedStyle(el).display === "none";
+      if (hidden) return;
+      visible++;
+      const pr = pin.getBoundingClientRect();
+      const lr = el.getBoundingClientRect();
+      const d = Math.hypot((lr.left + lr.width / 2) - (pr.left + pr.width / 2), (lr.top + lr.height / 2) - (pr.top + pr.height / 2));
+      if (d > 200) far++;
+      const cs = getComputedStyle(el);
+      if (cs.pointerEvents !== "none") blocked++;
+      font = parseFloat(cs.fontSize);
+      if (font < 11 || font > 12.5) badFont++;
+      const text = (el.textContent || "").replace(/\s+/g, " ").trim();
+      if (!sample) sample = text;
+      const dish = text.includes("(") ? /\([^)]+\)/.test(text) && text.indexOf("(") > 0 : text.length > 0 && text.length <= 12;
+      if (dish) named++;
+    });
+    return { zoom, shown: map.classList.contains("show-labels"), visible, detached, far, blocked, badFont, named, font, sample };
+  });
+
+  function assertLabels(info, tag) {
+    if (info.zoom < 14) {
+      assert.ok(!info.shown, tag + " labels on while zoomed out " + JSON.stringify(info));
+      return;
+    }
+    assert.ok(info.shown, tag + " labels off " + JSON.stringify(info));
+    assert.ok(info.visible > 0, tag + " no label " + JSON.stringify(info));
+    assert.strictEqual(info.detached, 0, tag + " detached " + JSON.stringify(info));
+    assert.strictEqual(info.far, 0, tag + " label left its pin " + JSON.stringify(info));
+    assert.strictEqual(info.blocked, 0, tag + " label catches taps " + JSON.stringify(info));
+    assert.strictEqual(info.badFont, 0, tag + " font " + JSON.stringify(info));
+    assert.strictEqual(info.named, info.visible, tag + " label text " + JSON.stringify(info));
+  }
+
   async function wheels(dy) {
+    let mid = null;
     for (let i = 0; i < 6; i++) {
       await page.evaluate((dy) => {
         const map = document.getElementById("map");
@@ -139,16 +182,27 @@ async function main() {
         }));
       }, dy);
       await new Promise((r) => setTimeout(r, 40));
+      if (i === 2) mid = await labelSnap();
     }
-    return settled();
+    return { settled: await settled(), mid };
   }
 
   const centers = [[34.67, 135.5, 12], [35.011, 135.768, 14], [34.685, 135.843, 14]];
   for (const [lat, lng, z] of centers) {
     await page.evaluate((lat, lng, z) => window.MATZIP_VIEW(lat, lng, z), lat, lng, z);
     const before = await settled();
-    const inn = await wheels(-100);
-    const out = await wheels(100);
+    assertLabels(await labelSnap(), "before");
+    const innW = await wheels(-100);
+    const outW = await wheels(100);
+    const inn = innW.settled;
+    const out = outW.settled;
+    for (const mid of [innW.mid, outW.mid]) {
+      if (!mid) continue;
+      assert.strictEqual(mid.detached, 0, "mid detached " + JSON.stringify(mid));
+      assert.strictEqual(mid.far, 0, "mid label left its pin " + JSON.stringify(mid));
+      if (mid.visible) assert.strictEqual(mid.blocked, 0, "mid taps " + JSON.stringify(mid));
+    }
+    assertLabels(await labelSnap(), "after");
     for (const snap of [inn, out]) {
       assert.ok(snap.n > 0, "pins " + JSON.stringify(snap));
       assert.ok(snap.max <= 2, "drift " + JSON.stringify(snap));
@@ -203,6 +257,34 @@ async function main() {
   });
   assert.ok(card.ok, "top-edge popup off screen " + JSON.stringify(card) + " placed " + JSON.stringify(placed));
   console.log("top pin", pin.frac.toFixed(2), card.shop.text, card.dish.top.toFixed(0), card.yen.top.toFixed(0));
+
+  await page.evaluate(() => window.MATZIP_ZOOM("kyoto-009", 17));
+  await page.evaluate(() => window.MATZIP_SETTLE());
+  const shopLabel = await page.evaluate(() => {
+    const el = document.querySelector('.plabel[data-id="kyoto-009"]');
+    if (!el) return null;
+    const pin = el.parentElement.querySelector(".pin").getBoundingClientRect();
+    const lr = el.getBoundingClientRect();
+    return {
+      text: (el.textContent || "").replace(/\s+/g, " ").trim(),
+      hide: el.classList.contains("pl-hide"),
+      d: Math.hypot((lr.left + lr.width / 2) - (pin.left + pin.width / 2), (lr.top + lr.height / 2) - (pin.top + pin.height / 2)),
+    };
+  });
+  assert.ok(shopLabel, "kyoto-009 label missing");
+  assert.strictEqual(shopLabel.text, "신푸쿠사이칸 (중화소바)");
+  assert.strictEqual(shopLabel.hide, false, JSON.stringify(shopLabel));
+  assert.ok(shopLabel.d < 160, JSON.stringify(shopLabel));
+  console.log("label", shopLabel.text, "offset", shopLabel.d.toFixed(0));
+
+  await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 2 });
+  await page.evaluate(() => window.MATZIP_VIEW(35.0036, 135.768, 16));
+  await page.evaluate(() => window.MATZIP_SETTLE());
+  const phone = await labelSnap();
+  assert.ok(phone.zoom >= 14 && phone.visible > 0, JSON.stringify(phone));
+  assert.strictEqual(phone.font, 11, JSON.stringify(phone));
+  assert.strictEqual(phone.blocked, 0, JSON.stringify(phone));
+  console.log("phone labels", phone.visible, "font", phone.font, phone.sample);
 
   await browser.close();
   server.close();

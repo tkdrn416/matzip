@@ -240,7 +240,21 @@
   map.addLayer(cluster);
   cluster.on("animationend", () => declutter());
 
-  // 핀에는 음식 이름 한 줄. '부위'·'오마카세'처럼 무엇인지는 말 안 하는 조각은 건너뛴다.
+  // 12/27–28 일정(교토·오사카 호텔 추천 + 상세계획에 적힌 가게)과 별이 많은 핀의 이름표를 먼저 남긴다.
+  const PLAN_IDS = new Set([
+    "kyoto-056", "kyoto-057", "kyoto-058", "kyoto-059", "kyoto-139",
+    "kyoto-165", "kyoto-180", "kyoto-183", "kyoto-186", "kyoto-188",
+  ]);
+  (window.MATZIP_OUR_HOTELS || []).forEach((h) => {
+    if (h.id !== "kyoto" && h.id !== "osaka") return;
+    (h.sections || []).forEach((s) => (s.items || []).forEach((it) => {
+      if (it && /^[a-z]+-\d+$/.test(it.id || "")) PLAN_IDS.add(it.id);
+    }));
+  });
+  const planBlob = JSON.stringify(window.MATZIP_TRIP_PLAN || {});
+  for (const m of planBlob.matchAll(/#(?:kyoto|osaka|kobe|nara)-\d{3}/g)) PLAN_IDS.add(m[0].slice(1));
+
+  // 핀에는 '가게 (대표메뉴)' 한 줄. '부위'·'오마카세'처럼 무엇인지는 말 안 하는 조각은 건너뛴다.
   const WEAK_DISH = new Set(["부위", "코스", "오마카세", "정식", "모둠", "안주", "메뉴", "아침", "점심", "저녁", "런치", "디너", "세트", "일품", "특선", "명물", "시즌", "제철", "오늘의", "인기", "추천", "요리", "코스형"]);
   function dishBits(text) {
     return String(text || "").split("·").map((s) => s.replace(/\s*[（(][^）)]*[）)]/g, "").trim()).filter(Boolean);
@@ -255,13 +269,27 @@
     const words = String(food).split(/[\s·・]+/).filter((w) => w && !WEAK_DISH.has(w));
     return words.join(" ") || food;
   }
+  function clipChars(s, n) {
+    const a = [...String(s || "")];
+    if (a.length <= n) return a.join("");
+    return a.slice(0, Math.max(1, n - 1)).join("") + "…";
+  }
+  function shortShopName(name) {
+    let n = String(name || "").replace(/\s*[（(][^）)]*[）)]/g, " ").replace(/\s+/g, " ").trim();
+    n = n.replace(/\s*(본점|총본점|본관|별관)$/g, "").trim();
+    n = n.replace(/\s+\S{1,8}점$/g, "").trim();
+    return n;
+  }
+  function mapLabelText(r) {
+    const name = clipChars(shortShopName(r.name_ko), 10);
+    const dish = clipChars(specificFood(r.dish), 8);
+    if (name && dish) return name + " (" + dish + ")";
+    return name || dish;
+  }
   function labelMetrics(text) {
-    let body = [...String(text || "")];
-    if (body.length > 16) body = body.slice(0, 15).concat("…");
-    const rows = body.length <= 8 ? [body.join("")] : [body.slice(0, 8).join(""), body.slice(8).join("")];
-    const w = Math.ceil(Math.max(1, ...rows.map((s) => [...s].length)) * 13.5 + 16);
-    const h = rows.length * 16 + 6;
-    return { rows, w, h };
+    const body = String(text || "");
+    const w = Math.ceil([...body].length * 12.2 + 16);
+    return { rows: [body], w, h: 20 };
   }
   function pinIcon(r) {
     const c = CAT[r.category] || CAT["기타"];
@@ -271,20 +299,21 @@
       const st = (typeof planStatus === "function" && planStatus(r)) || openStatus(r);
       if (st) dot = `<i class="sdot sd-${st.s === "open" || st.s === "soon" || st.s === "warn" ? "open" : "closed"}"></i>`;
     }
-    const food = specificFood(r.dish) || (c.name || "").split("·")[0];
-    const lab = labelMetrics(food);
-    const line = lab.rows.map((s) => esc(s)).join("<br>");
-    const rank = (selId === r.id ? 10000 : 0) + (Number(r.legend_level) || 0) * 100 + (food ? 20 : 0) + (Number(r.tabelog_score) || 0);
+    const text = mapLabelText(r);
+    const lab = labelMetrics(text);
+    const lv = Number(r.legend_level) || 0;
+    const star = lv >= 3 ? 5000 : lv === 2 ? 2200 : 600;
+    const rank = (selId === r.id ? 30000 : 0) + (PLAN_IDS.has(r.id) ? 9000 : 0) + star + (Number(r.tabelog_score) || 0);
     return L.divIcon({
       className: "pin-wrap",
-      html: `<div class="${cls}" style="background:${c.color}">${c.emoji}</div>${dot}<span class="plabel pl-s0 pl-hide" data-id="${esc(r.id)}" data-p="${rank}" data-w="${lab.w}" data-h="${lab.h}" aria-hidden="true"><em>${line}</em></span>`,
+      html: `<div class="${cls}" style="background:${c.color}">${c.emoji}</div>${dot}<span class="plabel pl-s0 pl-hide" data-id="${esc(r.id)}" data-p="${rank}" data-w="${lab.w}" data-h="${lab.h}" aria-hidden="true"><em>${esc(text)}</em></span>`,
       iconSize: [34, 34], iconAnchor: [17, 17], popupAnchor: [0, -16],
     });
   }
 
-  // 확대하면 핀 아래에 가게 이름·타베로그 점수
+  // 이름표는 핀 아이콘 안의 절대 위치라 휠 줌(맵 팬 트랜스폼) 동안 핀과 같이 움직인다. 겹침 정리는 zoomend 뒤에만.
   map.attributionControl.setPrefix(false); // 출처 표기를 한 줄로
-  const syncLabels = () => map.getContainer().classList.toggle("show-labels", map.getZoom() >= 15);
+  const syncLabels = () => map.getContainer().classList.toggle("show-labels", map.getZoom() >= 14);
   map.on("zoomend", syncLabels);
   // 별이 높은 메뉴 이름표부터 둔다. 칩·위치 버튼·지도/목록 알약과 겹치면 이름표를 숨긴다.
   let dcT;
@@ -338,19 +367,28 @@
       items.sort((a, b) => b.p - a.p);
       const kept = [...box.querySelectorAll(".stop-lbl")].map((e) => e.getBoundingClientRect());
       kept.push(...chromeRects());
+      const pins = [...box.querySelectorAll(".leaflet-marker-icon")].map((el) => {
+        const pin = el.querySelector(".pin") || el.querySelector(".mc-b");
+        if (!pin) return null;
+        const r = pin.getBoundingClientRect();
+        if (r.width < 2) return null;
+        return { el, left: r.left - 3, right: r.right + 3, top: r.top - 3, bottom: r.bottom + 3 };
+      }).filter(Boolean);
       const hit = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
       items.forEach((x) => {
         const cx = (x.pr.left + x.pr.right) / 2, cy = (x.pr.top + x.pr.bottom) / 2, w = x.w, h = x.h;
         const spots = [
           { left: cx - w / 2, top: x.pr.bottom + 4, right: cx + w / 2, bottom: x.pr.bottom + 4 + h },
           { left: cx - w / 2, top: x.pr.top - 4 - h, right: cx + w / 2, bottom: x.pr.top - 4 },
-          { left: x.pr.right + 4, top: cy - h / 2, right: x.pr.right + 4 + w, bottom: cy + h / 2 },
-          { left: x.pr.left - 4 - w, top: cy - h / 2, right: x.pr.left - 4, bottom: cy + h / 2 },
+          { left: x.pr.right + 6, top: cy - h / 2, right: x.pr.right + 6 + w, bottom: cy + h / 2 },
+          { left: x.pr.left - 6 - w, top: cy - h / 2, right: x.pr.left - 6, bottom: cy + h / 2 },
         ];
+        const own = x.e.closest(".leaflet-marker-icon");
         for (let i = 0; i < spots.length; i++) {
           const r = spots[i];
-          if (r.left < br.left || r.right > br.right || r.top < br.top || r.bottom > br.bottom) continue;
+          if (r.left < br.left + 2 || r.right > br.right - 2 || r.top < br.top + 2 || r.bottom > br.bottom - 2) continue;
           if (kept.some((k) => hit(r, k))) continue;
+          if (pins.some((p) => p.el !== own && hit(r, p))) continue;
           x.e.classList.remove("pl-hide");
           x.e.classList.add(SLOTS[i]);
           kept.push(r);
@@ -1023,6 +1061,11 @@
       + (g.gloss ? `<div class="serves">${esc(g.gloss)}</div>` : "")
       + (g.yen ? `<div class="yen">${esc(g.yen)}</div>` : "");
   }
+  function dishSourceHtml(r) {
+    const u = String((r && r.dish_source) || "");
+    if (!/^https:\/\//.test(u)) return "";
+    return `<a class="dishsrc" href="${esc(u)}" target="_blank" rel="noopener">대표메뉴 출처</a>`;
+  }
   // 핀 카드: 가게 이름 바로 아래 메뉴와 금액이 먼저 보이게. 문장에 이미 있는 말은 다시 쓰지 않는다.
   function cardMenu(r) {
     const g = window.TripLib ? TripLib.glance(r) : { gloss: "", yen: "" };
@@ -1045,7 +1088,7 @@
       name = `<span class="menuname catfall">${c.emoji} ${esc(r.category)}</span>`;
     }
     const glossHtml = dish && gloss ? `<div class="menugloss">${esc(gloss)}</div>` : "";
-    return `<div class="menuline">${name}${yen}</div>${glossHtml}`;
+    return `<div class="menuline">${name}${yen}</div>${glossHtml}${dishSourceHtml(r)}`;
   }
   function tripDots(r) {
     if (!window.TripLib) return "";
