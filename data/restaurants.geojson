@@ -11453,7 +11453,7 @@
         "phone": "+81-6-6301-0001",
         "geo": "google:喜八洲総本舗 本店",
         "price_level": 1,
-        "price_note": "미타라시 당고 1개 100엔 안팎(리뷰 기준)",
+        "price_note": "미타라시 당고 1본 140엔(세금 포함). 5본 700엔, 10본 1,400엔. 공식 상품 페이지가 이 가격을 적고, 홈의 2026-03-01 인상 안내는 새 금액을 적지 않는다.",
         "hours": "10:00-20:00",
         "closed": "무휴",
         "hours_week": {
@@ -11536,7 +11536,9 @@
           "노포·원조"
         ],
         "sources": [
-          "https://tabelog.com/en/osaka/A2701/A270302/27004531/"
+          "https://tabelog.com/en/osaka/A2701/A270302/27004531/",
+          "http://www.kiyasu.jp/contents/syouhin/01.html",
+          "http://www.kiyasu.jp/"
         ],
         "verified_open": true,
         "checked_at": "2026-11-21",
@@ -75557,16 +75559,18 @@
         "region": "kyoto",
         "area": "아라시야마",
         "category": "우동·소바",
+        "dish": "와규와 쿠조 파 우동 (和牛と九条ねぎうどん)",
+        "dish_ja": "和牛と九条ねぎうどん",
         "dish_confidence": "low",
         "dish_unverified": true,
         "dish_locked": true,
-        "why": "라덴 아라시야마역 바로 앞, 메이지부터 이어졌다는 우동집. 시그니처 한 접시는 페이지에 없다.",
+        "why": "라덴 아라시야마역 바로 앞, 메이지부터 이어졌다는 우동집. 공식 메뉴 첫 항목은 와규와 쿠조 파 우동 1,800엔이고, 시그니처라고 적혀 있지는 않다.",
         "address_ja": "京都府京都市右京区嵯峨天龍寺造路町20-24",
         "station": "京福嵐山駅 すぐ",
         "phone": "075-861-0213",
         "geo": "gsi:京都市右京区嵯峨天龍寺造路町20-24",
         "price_level": 2,
-        "price_note": "타베로그·히토사라 예산 1,000–1,999엔. 단품 가격은 확인하지 못함.",
+        "price_note": "공식 메뉴: 와규와 쿠조 파 우동·소바 1,800엔, 교야채와 새우튀김 1,800엔, 가케 우동·소바 850엔.",
         "hours": "공식: 11:00–15:00 / 17:00–19:30 (L.O. 19:00). 타베로그: 11:00–15:30",
         "hours_note": "공식 페이지에 정휴일이 없다. 타베로그도 휴일을 적지 않는다. 두 페이지의 영업 시간이 다르다.",
         "notice": "좌표는 국토지리원 주소 검색이 조로지초 20번지로 묶은 점이다. 같은 번지 중심에 다른 가게 핀이 겹칠 수 있다.",
@@ -75585,7 +75589,8 @@
           "https://tabelog.com/kyoto/A2601/A260403/26043394/",
           "https://tabelog.com/kyoto/C26108/C76242/rstLst/cond13-00-00/RC0123/",
           "https://hitosara.com/0031780455/",
-          "https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市右京区嵯峨天龍寺造路町20-24"
+          "https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市右京区嵯峨天龍寺造路町20-24",
+          "https://arashiyama-yoshida.jp/index.php/menu/all/"
         ],
         "checked_at": "2026-12-03",
         "field_sources": {
@@ -75595,11 +75600,11 @@
           "smoking": "https://arashiyama-yoshida.jp/",
           "phone": "https://tabelog.com/kyoto/A2601/A260403/26043394/",
           "reservation": "https://tabelog.com/kyoto/A2601/A260403/26043394/",
-          "price_note": "https://hitosara.com/0031780455/",
+          "price_note": "https://arashiyama-yoshida.jp/index.php/menu/all/",
           "tabelog_score": "https://tabelog.com/kyoto/C26108/C76242/rstLst/cond13-00-00/RC0123/",
           "lat": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市右京区嵯峨天龍寺造路町20-24",
           "closed": "",
-          "dish": "",
+          "dish": "https://arashiyama-yoshida.jp/index.php/menu/all/",
           "year_end_1228": ""
         },
         "open_1228_lunch": "unknown",
@@ -75989,6 +75994,7 @@
         "phone": "075-861-1888",
         "geo": "gsi:京都市右京区嵯峨天龍寺龍門町20",
         "price_level": 1,
+        "price_note": "크로켓 250엔, 멘치카츠 500엔(세금 포함). 2026-03 쟈란과 교토피가 같은 주소의 본점 가격으로 적음. 공식 사이트는 열리지 않음.",
         "hours": "9:00–19:00",
         "closed": "수요일",
         "hours_week": {
@@ -76036,7 +76042,9 @@
         "evidence": [],
         "sources": [
           "https://food-zeroproject.city.kyoto.lg.jp/kourilist/5444.html",
-          "https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市右京区嵯峨天龍寺龍門町20"
+          "https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市右京区嵯峨天龍寺龍門町20",
+          "https://www.jalan.net/news/article/299287/",
+          "https://kyotopi.jp/articles/1M5bf"
         ],
         "checked_at": "2026-12-03",
         "field_sources": {
@@ -76514,7 +76522,7 @@
         "station": "阪急嵐山駅 徒歩約5分",
         "phone": "050-3131-7060",
         "geo": "gsi:京都市西京区嵐山中尾下町45",
-        "price_note": "unknown",
+        "price_note": "공식: 아침 2,000엔, 점심 4,000엔(세금 포함). 1/1–1/3만 5,000엔. 12/28 영업 안내는 없음.",
         "hours": "7:00–11:00 (아침 최종 안내 9:30). 11:30–14:30 (점심 최종 안내 13:00)",
         "hours_week": {
           "mon": [
@@ -76632,7 +76640,8 @@
           "https://www.muku.yado.kyoto.jp/",
           "https://tabelog.com/kyoto/A2601/A260403/26038156/",
           "https://tabelog.com/japanese/kyoto/A2601/A260403/rank/",
-          "https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市西京区嵐山中尾下町45"
+          "https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市西京区嵐山中尾下町45",
+          "https://muku.yado.kyoto.jp/"
         ],
         "checked_at": "2026-12-03",
         "field_sources": {
@@ -76645,7 +76654,7 @@
           "tabelog_score": "https://tabelog.com/japanese/kyoto/A2601/A260403/rank/",
           "station": "https://tabelog.com/kyoto/A2601/A260403/26038156/",
           "lat": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市西京区嵐山中尾下町45",
-          "price_note": "",
+          "price_note": "https://muku.yado.kyoto.jp/",
           "closed": "",
           "year_end_1228": ""
         },
@@ -87734,7 +87743,7 @@
         "phone": "+81-742-27-8030",
         "geo": "google:志津香 公園店",
         "price_level": 2,
-        "price_note": null,
+        "price_note": "공식: 포장 가마메시 1,300엔부터, 오무스비 벤토 1,080엔. 점내 나라 7종 가마메시 1,880엔은 2026-03 쟈란(같은 주소).",
         "hours": "월·수~금 11:00-15:00 / 토·일 11:00-16:00 (타베로그 기준)",
         "closed": "화요일 (월 1회 부정기 연휴 있음)",
         "hours_week": {
@@ -87816,7 +87825,9 @@
         "sources": [
           "https://tabelog.com/nara/A2901/A290101/29000714/",
           "https://www.gltjp.com/ja/directory/item/13162/",
-          "https://www.hotpepper.jp/strJ000110820/"
+          "https://www.hotpepper.jp/strJ000110820/",
+          "https://kamameshi-shizuka.jp/",
+          "https://www.jalan.net/news/article/668342/"
         ],
         "verified_open": true,
         "checked_at": "2026-11-21",
@@ -88503,7 +88514,7 @@
         "phone": "+81-742-26-1008",
         "geo": "google:すき焼きと牛まぶし ももしき",
         "price_level": 3,
-        "price_note": null,
+        "price_note": "공식 본점: 야마토규 상스키야키 120g 4,980엔, 스키야키 런치(나미) 90g 2,530엔, 야마토규 마부시 아카미 타타키 2,420엔(세금 포함).",
         "hours": "11:00-22:00 (L.O. 21:00)",
         "closed": "무휴",
         "hours_week": {
@@ -88621,7 +88632,8 @@
           "https://r.gnavi.co.jp/k929500/",
           "https://www.navitime.co.jp/category/0305028/29/",
           "https://r.gnavi.co.jp/k929509/",
-          "https://tabelog.com/en/nara/A2901/A290101/29012172/"
+          "https://tabelog.com/en/nara/A2901/A290101/29012172/",
+          "https://www.fujin-nara.com/brands/momoshiki/shops/nara/menu/"
         ],
         "verified_open": true,
         "checked_at": "2026-11-21",

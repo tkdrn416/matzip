@@ -80,7 +80,10 @@ a { color: #1d70b8; }
 .pphoto { margin: 0 0 8px; }
 .pphoto img.food { display: block; width: 100%; height: 148px; object-fit: cover; border-radius: 10px; background: #eee; }
 .pstrip { display: flex; gap: 6px; align-items: center; margin-top: 6px; overflow-x: auto; }
-.pstrip img.food { width: 72px; height: 54px; flex: 0 0 auto; object-fit: cover; border-radius: 8px; background: #eee; }
+.pstrip .pshot { flex: 0 0 auto; width: 72px; height: 54px; padding: 0; border: 0; border-radius: 8px; background: #eee; overflow: hidden; cursor: zoom-in; display: block; }
+.pstrip img.food { width: 72px; height: 54px; flex: 0 0 auto; object-fit: cover; border-radius: 8px; background: #eee; display: block; }
+.pstrip .pshot img.food { width: 100%; height: 100%; border-radius: 0; }
+.pkind { flex: 0 0 auto; font-size: 10px; color: var(--muted); }
 .psrc { flex: 0 0 auto; font-size: 11px; line-height: 1.2; color: var(--muted); text-decoration: underline; }
 .thumbfig .psrc { display: block; max-width: 72px; font-size: 9px; margin-top: 2px; }
 .pp .dish, .pcard .dish { font-weight: 800; font-size: 14.5px; margin-top: 4px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
@@ -816,7 +819,7 @@ body { word-break: keep-all; overflow-wrap: anywhere; }
   .chip.trip[aria-pressed="false"] { background: #3a1a22; color: #ff9db3; }
   .item { border: 1px solid var(--line); }
   .search { background: #26231f; color: var(--ink); }
-  .pphoto img.food, .pc-photo img.food, .pstrip img.food, .thumb img.food { background: #2a2621; }
+  .pphoto img.food, .pc-photo img.food, .pstrip img.food, .pstrip .pshot, .thumb img.food { background: #2a2621; }
   .pattr { color: var(--muted); }
 }
 @media (max-width: 380px) {
@@ -856,3 +859,21 @@ body.hasnav .pcard { bottom: calc(var(--tabh, 64px) + 58px + env(safe-area-inset
   .ytline a, .dishlinks a, .pp .alt a, .pp .rs a { color: #9ec1ff; }
 }
 .sbtn { font-size: 18px; }
+.lb { position: fixed; inset: 0; z-index: 5000; display: flex; flex-direction: column; background: #070605; color: #fff; touch-action: none; overscroll-behavior: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.lb:focus { outline: none; }
+.lb-fig { flex: 1; min-height: 0; width: 100%; margin: 0; display: flex; align-items: center; justify-content: center; padding: 0; }
+.lb-img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; background: transparent; }
+.lb-x, .lb-nav { position: absolute; z-index: 1; width: 44px; height: 44px; min-width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgba(0, 0, 0, .48); color: #fff; font-size: 26px; line-height: 1; display: grid; place-items: center; cursor: pointer; }
+.lb-x { top: max(8px, env(safe-area-inset-top)); right: max(8px, env(safe-area-inset-right)); }
+.lb-nav.prev { left: max(8px, env(safe-area-inset-left)); top: 50%; transform: translateY(-50%); }
+.lb-nav.next { right: max(8px, env(safe-area-inset-right)); top: 50%; transform: translateY(-50%); }
+.lb-x:focus-visible, .lb-nav:focus-visible, .lb-src:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.pshot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lb-nav:disabled { opacity: .35; cursor: default; }
+.lb-bar { display: flex; align-items: center; gap: 10px; padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); min-height: 44px; }
+.lb-count { flex: none; font-weight: 800; font-variant-numeric: tabular-nums; font-size: 15px; }
+.lb-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 750; font-size: 15px; }
+.lb-src { flex: none; color: #fff; font-size: 13px; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+html.lb-on, html.lb-on body { overflow: hidden; touch-action: none; }
+html.lb-on #map { pointer-events: none; touch-action: none; }
+.lb-ghost { position: fixed; z-index: 6000; margin: 0; padding: 0; border: 0; background: transparent; touch-action: none; pointer-events: auto; }
