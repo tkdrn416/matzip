@@ -954,9 +954,9 @@
       "serves": null
     },
     "kyoto-185": {
-      "dish": null,
-      "dish_ja": null,
-      "dish_confidence": "low",
+      "dish": "크로켓 (コロッケ)",
+      "dish_ja": "コロッケ",
+      "dish_confidence": "high",
       "serves": null
     },
     "kyoto-186": {

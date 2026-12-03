@@ -27648,11 +27648,13 @@
     "region": "osaka",
     "area": "우메다·오사카역",
     "category": "중화·교자",
-    "signature": "딤섬(샤오롱바오·새우 찜만두), 전복 조림, 새우 칠리 등 중국요리 코스",
-    "dish": "딤섬 · 전복 조림 · 새우 칠리",
+    "signature": "点心 요리장 추천 딤섬 5종 모둠과 베이징 덕을 내는 리츠칼튼의 광둥 요리.",
+    "dish": "딤섬 5종 모둠 (点心五種盛り合わせ)",
+    "dish_ja": "点心五種盛り合わせ",
     "dish_confidence": "high",
-    "serves": "딤섬(샤오롱바오·새우 찜만두), 전복 조림, 새우 칠리 등 중국요리 코스",
-    "why": "리츠칼튼 오사카 안의 중국요리점으로 타베로그 3.71, 중국요리 百名店 4회(2021·2023·2024·2026) 선정. 딤섬부터 전복 요리까지 호텔다운 서비스로 즐길 수 있다.",
+    "dish_locked": true,
+    "serves": "点心 요리장 추천 딤섬 5종 모둠과 베이징 덕을 내는 리츠칼튼의 광둥 요리.",
+    "why": "리츠칼튼 오사카 안의 중국요리점으로 타베로그 3.71, 중국요리 百名店 4회(2021·2023·2024·2026) 선정. 딤섬 모둠과 베이징 덕을 호텔다운 서비스로 즐길 수 있다.",
     "reasons": [
       {
         "type": "타베로그",
@@ -27817,7 +27819,8 @@
       "https://tabelog.com/kr/osaka/A2701/A270101/27000699/"
     ],
     "verified_open": true,
-    "checked_at": "2026-11-21"
+    "checked_at": "2026-11-21",
+    "dish_source": "https://xiangtao.ritzcarltonosaka.com/our-menus"
   },
   {
     "id": "osaka-195",
@@ -39241,8 +39244,8 @@
     "lat": 34.668065,
     "lng": 135.500976,
     "geo": "google:味乃家 本店",
-    "price_level": 1,
-    "price_note": "공식 안내 예산 1,000엔~",
+    "price_level": 2,
+    "price_note": "아지노야 믹스 1,780엔",
     "hours": "화~일·공휴일 11:00-22:00",
     "closed": "월요일, 1/1",
     "hours_week": {
@@ -39329,7 +39332,8 @@
       "https://ajinoya-okonomiyaki.com/top/news/2026/20261127163900.php"
     ],
     "verified_open": true,
-    "checked_at": "2026-11-29"
+    "checked_at": "2026-11-29",
+    "dish_source": "https://ajinoya-okonomiyaki.com/top/menu/ranking.php"
   },
   {
     "id": "osaka-276",
@@ -43622,8 +43626,8 @@
     "lat": 35.003597,
     "lng": 135.774017,
     "geo": "gsi:京都府京都市東山区祇園町南側５７０番地",
-    "price_level": 1,
-    "price_note": "1,000~2,000엔",
+    "price_level": 2,
+    "price_note": "본와라비모치(松) 1,580엔",
     "hours": "12:00-18:00 (품절 시 종료)",
     "closed": "부정기",
     "hours_week": {
@@ -43714,7 +43718,8 @@
       "https://tabelog.com/en/kyoto/A2601/A260301/26002075/"
     ],
     "verified_open": true,
-    "checked_at": "2026-11-21"
+    "checked_at": "2026-11-21",
+    "dish_source": "https://www.jalan.net/news/article/474224/"
   },
   {
     "id": "kyoto-017",
@@ -43750,8 +43755,8 @@
     "lat": 35.003681,
     "lng": 135.772278,
     "geo": "google:総本家にしんそば 松葉 本店",
-    "price_level": 1,
-    "price_note": "1,000~2,000엔",
+    "price_level": 2,
+    "price_note": "니신소바 1,870엔",
     "hours": "10:30-20:30",
     "closed": "수요일",
     "hours_week": {
@@ -43833,7 +43838,8 @@
       "https://tabelog.com/en/kyoto/A2601/A260301/26001629/"
     ],
     "verified_open": true,
-    "checked_at": "2026-11-21"
+    "checked_at": "2026-11-21",
+    "dish_source": "https://www.sobamatsuba.co.jp/menu/"
   },
   {
     "id": "kyoto-018",
@@ -43868,8 +43874,8 @@
     "lat": 35.003665,
     "lng": 135.774477,
     "geo": "google:茶寮都路里 祇園本店",
-    "price_level": 1,
-    "price_note": "1,000~2,000엔",
+    "price_level": 2,
+    "price_note": "특선 츠지리 파르페 1,750엔",
     "hours": "10:30-20:30 (L.O. 19:30)",
     "closed": null,
     "hours_week": {
@@ -43986,7 +43992,8 @@
       "https://tabelog.com/en/kyoto/A2601/A260301/26000408/"
     ],
     "verified_open": true,
-    "checked_at": "2026-11-21"
+    "checked_at": "2026-11-21",
+    "dish_source": "https://www.giontsujiri.co.jp/uploads/59cc68d0b7104cb8aa428b26c728800745c9d2d9.pdf"
   },
   {
     "id": "kyoto-019",
@@ -46033,8 +46040,8 @@
     "lat": 35.008104,
     "lng": 135.763193,
     "geo": "google:イノダコーヒ 本店",
-    "price_level": 1,
-    "price_note": "1,000~2,000엔",
+    "price_level": 2,
+    "price_note": "교토의 아침 1,940엔",
     "hours": "07:00-18:00 (L.O. 17:30)",
     "closed": "연중무휴",
     "hours_week": {
@@ -46156,7 +46163,8 @@
         "evidence": "최근 타베로그 후기 3/40 언급 — 최근 후기 40개 중 3개만 '이탈리안'/스파게티 언급, 커피·교토의 아침식사·샌드위치가 압도; 사진 캡션 나폴리탄 0",
         "url": "https://tabelog.com/kr/kyoto/A2601/A260202/26000412/dtlrvwlst/B534195695/"
       }
-    ]
+    ],
+    "dish_source": "https://www.inoda-coffee.co.jp/shop/honten/honten_menu/"
   },
   {
     "id": "kyoto-034",
@@ -48330,10 +48338,12 @@
     "region": "kyoto",
     "area": "교토역",
     "category": "카페·킷사텐",
-    "signature": "말차 티라미수 세트(와즈카 홍차, 1,400엔)·오지기 파르페",
-    "dish": "말차 티라미수 세트 · 오지기 파르페",
+    "signature": "오지기 파르페(레인보우 키위 1,600엔), 말차 교노 본사이(1,700엔)",
+    "dish": "오지기 파르페 (おじぎぱふぇ) · 말차 교노 본사이 (京の盆栽)",
+    "dish_ja": "おじぎぱふぇ",
     "dish_confidence": "high",
-    "serves": "말차 티라미수 세트(와즈카 홍차, 1,400엔)·오지기 파르페",
+    "dish_locked": true,
+    "serves": "오지기 파르페(레인보우 키위 1,600엔), 말차 교노 본사이(1,700엔)",
     "why": "교토역 빌딩 안에 있는 일본차 카페. 타베로그 3.64, 카페 WEST 백명점 2025 선정으로 기차 시간 전 디저트 타임에 딱.",
     "reasons": [
       {
@@ -48355,8 +48365,8 @@
     "lat": 34.985763,
     "lng": 135.757835,
     "geo": "google:FUKUNAGA901",
-    "price_level": 1,
-    "price_note": "1,000~2,000엔",
+    "price_level": 2,
+    "price_note": "오지기 파르페 1,600엔, 교노 본사이 1,700엔",
     "hours": "10:00-19:30",
     "closed": "교토역 빌딩 휴무일에 따름",
     "hours_week": {
@@ -48446,7 +48456,8 @@
       "https://tabelog.com/kr/kyoto/A2601/A260101/26030973/"
     ],
     "verified_open": true,
-    "checked_at": "2026-11-21"
+    "checked_at": "2026-11-21",
+    "dish_source": "https://www.fukunaga294.jp/about.html"
   },
   {
     "id": "kyoto-050",
@@ -49314,11 +49325,12 @@
     "region": "kyoto",
     "area": "아라시야마",
     "category": "와규·스테이크",
-    "signature": "흑모와규(암소) 스테이크 + 교토 채소 코스 (점심 함박 3,000엔~, 오마카세 6,000엔~)",
+    "signature": "흑모와규(암소) 스테이크와 교토 채소. 점심 오마카세 A(함박) 6,000엔, B(로스 50g) 8,000엔",
     "dish": "흑모와규 (黒毛和牛) · 교토 채소 코스",
     "dish_ja": "黒毛和牛",
     "dish_confidence": "medium",
-    "serves": "흑모와규(암소) 스테이크 + 교토 채소 코스 (점심 함박 3,000엔~, 오마카세 6,000엔~)",
+    "dish_locked": true,
+    "serves": "흑모와규(암소) 스테이크와 교토 채소. 점심 오마카세 A(함박) 6,000엔, B(로스 50g) 8,000엔",
     "why": "1973년 문을 연 사가아라시야마의 스테이크집. 타베로그 3.70, 스테이크·철판구이 WEST 백명점 2024·2025 — 아라시야마 거점의 특별한 한 끼.",
     "reasons": [
       {
@@ -49346,7 +49358,7 @@
     "lng": 135.67907,
     "geo": "google:ぼるた",
     "price_level": 3,
-    "price_note": "점심 3,000~6,000엔 / 저녁 8,000~12,000엔",
+    "price_note": "점심 오마카세 6,000엔·8,000엔, 흑모와규 로스 9,000엔",
     "hours": "12:00-14:00(L.O.13:00), 17:00-21:00(L.O.19:00)",
     "closed": "화·수·목요일(공휴일은 영업)",
     "hours_week": {
@@ -49463,7 +49475,8 @@
       "https://page.line.me/031uxwuk"
     ],
     "verified_open": true,
-    "checked_at": "2026-11-21"
+    "checked_at": "2026-11-21",
+    "dish_source": "https://boruta.jp/menu/"
   },
   {
     "id": "kyoto-057",
@@ -64961,8 +64974,8 @@
     "lat": 35.015362,
     "lng": 135.677887,
     "geo": "gsi:京都府京都市右京区嵯峨天龍寺造路町３５番地",
-    "price_level": 1,
-    "price_note": "1,000~1,999엔 (타베로그)",
+    "price_level": 2,
+    "price_note": "당고 세트 1,850엔 · 텐류지 파르페 1,850엔",
     "hours": "09:00-18:00",
     "closed": "부정기 휴무",
     "hours_week": {
@@ -65049,7 +65062,8 @@
       "https://tabelog.com/kr/kyoto/A2601/A260403/26005251/dtlrvwlst/"
     ],
     "verified_open": true,
-    "checked_at": "2026-11-21"
+    "checked_at": "2026-11-21",
+    "dish_source": "https://tabelog.com/kyoto/A2601/A260403/26005251/dtlmenu/"
   },
   {
     "id": "kyoto-166",
@@ -65611,10 +65625,12 @@
     "region": "kyoto",
     "area": "교토역·고조",
     "category": "라멘",
-    "signature": "긴조 츠케멘 미소(진한 미소 츠케멘), 멘야 테이가쿠 특주면",
-    "dish": "긴조 츠케멘 미소 · 멘야 테이가쿠 특주면",
+    "signature": "간판은 초농후 미소 츠케멘. 멘야 테이가쿠(麺屋棣鄂)는 특주 면을 공급하는 제면소다.",
+    "dish": "긴조 미소 츠케멘 (吟醸つけ麺 味噌)",
+    "dish_ja": "吟醸つけ麺 味噌",
     "dish_confidence": "high",
-    "serves": "긴조 츠케멘 미소(진한 미소 츠케멘), 멘야 테이가쿠 특주면",
+    "dish_locked": true,
+    "serves": "간판은 초농후 미소 츠케멘. 멘야 테이가쿠(麺屋棣鄂)는 특주 면을 공급하는 제면소다.",
     "why": "진한 미소 츠케멘으로 유명한 교토 라멘 강자. 타베로그 3.73(리뷰 1,820건), 라멘 WEST 백명점에 2019~2025년 7년 연속 뽑혔다.",
     "reasons": [
       {
@@ -65782,7 +65798,8 @@
       "https://tabelog.com/en/kyoto/A2601/A260101/26004660/"
     ],
     "verified_open": true,
-    "checked_at": "2026-11-29"
+    "checked_at": "2026-11-29",
+    "dish_source": "https://tabelog.com/kyoto/A2601/A260101/26004660/dtlmenu/"
   },
   {
     "id": "kyoto-171",
@@ -67392,7 +67409,10 @@
     "region": "kyoto",
     "area": "아라시야마",
     "category": "튀김·돈카츠·규카츠",
-    "dish_confidence": "low",
+    "signature": "아라시야마 정육점 튀김 명물 크로켓. 기사에서 인기로 먹은 것은 민치카츠다.",
+    "dish": "크로켓 (コロッケ)",
+    "dish_ja": "コロッケ",
+    "dish_confidence": "high",
     "dish_locked": true,
     "why": "사가 류몬초의 정육·닭고기 가게. 튀김을 두고 이트인 코너가 있다고만 적혀 있다. 크로켓이라는 단어는 이 페이지에 없다.",
     "address_ja": "京都府京都市右京区嵯峨天龍寺龍門町20",
@@ -67400,7 +67420,8 @@
     "lat": 35.016369,
     "lng": 135.680618,
     "geo": "gsi:京都市右京区嵯峨天龍寺龍門町20",
-    "price_note": "unknown",
+    "price_level": 1,
+    "price_note": "크로켓 250엔, 민치카츠 500엔",
     "hours": "9:00–19:00",
     "closed": "수요일",
     "hours_week": {
@@ -67469,7 +67490,8 @@
       "크로켓",
       "포장",
       "사가"
-    ]
+    ],
+    "dish_source": "https://kyotopi.jp/articles/1M5bf"
   },
   {
     "id": "kyoto-186",
@@ -73126,11 +73148,12 @@
     "name_en": "Kobe Gyu-don Hiroshige",
     "region": "kobe",
     "area": "산노미야",
-    "category": "와규·스테이크",
-    "signature": "고베 비프 규동(곱빼기 1,700엔, 사진 기준)",
+    "category": "기타",
+    "signature": "고베 비프 규동(보통 2,860엔, 곱빼기 3,080엔)",
     "dish": "고베 비프 규동",
     "dish_confidence": "high",
-    "serves": "고베 비프 규동(곱빼기 1,700엔, 사진 기준)",
+    "dish_locked": true,
+    "serves": "고베 비프 규동(보통 2,860엔, 곱빼기 3,080엔)",
     "why": "고베 비프·다지마규 증명서를 걸어 둔 카운터 9석 규동집. 고베 비프를 덮밥 한 그릇으로 가볍게 먹을 수 있어 타베로그 3.68(리뷰 855)을 받았다.",
     "reasons": [
       {
@@ -73158,7 +73181,7 @@
     "lng": 135.192108,
     "geo": "google:神戸牛丼 広重",
     "price_level": 2,
-    "price_note": "규동 1,700엔(곱빼기, 사진 기준) / 리뷰 집계 3,000~3,999엔",
+    "price_note": "규동 보통 2,860엔, 곱빼기 3,080엔",
     "hours": "11:00-15:00 / 18:00-23:00 (품절 시 종료)",
     "closed": "수요일",
     "hours_week": {
@@ -73273,7 +73296,8 @@
       "https://tabelog.com/kr/hyogo/A2801/A280101/28033392/"
     ],
     "verified_open": true,
-    "checked_at": "2026-11-21"
+    "checked_at": "2026-11-21",
+    "dish_source": "https://kisspress.jp/features/27686/4/"
   },
   {
     "id": "kobe-035",
@@ -76042,10 +76066,12 @@
     "region": "kobe",
     "area": "산노미야",
     "category": "중화·교자",
-    "signature": "전복·대하·굴 등 해산물 중화요리, 송화게 게살 달걀볶음밥, 수정 교자",
-    "dish": "전복 · 대하 · 송화게 게살 달걀볶음밥",
+    "signature": "전복·대하 해산물 중화와 향주 게 카니타마(香住蟹のカニ玉), 수정 교자",
+    "dish": "전복 · 대하 · 향주게 카니타마 (香住蟹のカニ玉)",
+    "dish_ja": "香住蟹のカニ玉",
     "dish_confidence": "high",
-    "serves": "전복·대하·굴 등 해산물 중화요리, 송화게 게살 달걀볶음밥, 수정 교자",
+    "dish_locked": true,
+    "serves": "전복·대하 해산물 중화와 향주 게 카니타마(香住蟹のカニ玉), 수정 교자",
     "why": "타베로그 3.79, 중국요리 百名店 3회(2023·2024·2026). 산노미야역 바로 옆에서 전복·대하·굴 같은 해산물을 아낌없이 쓰는 중화요리로 이름난 곳.",
     "reasons": [
       {
@@ -76168,7 +76194,8 @@
       "https://tabelog.com/kr/hyogo/A2801/A280101/28035979/"
     ],
     "verified_open": true,
-    "checked_at": "2026-11-21"
+    "checked_at": "2026-11-21",
+    "dish_source": "https://retty.me/area/PRE28/ARE98/SUB9801/100000823654/"
   },
   {
     "id": "kobe-054",

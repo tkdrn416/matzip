@@ -968,9 +968,16 @@
       "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
     },
     "osaka-194": {
-      "status": "correct",
-      "source": "https://tabelog.com/en/osaka/A2701/A270101/27000699/dtlmenu/",
-      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+      "status": "fix",
+      "source": "https://xiangtao.ritzcarltonosaka.com/our-menus",
+      "note": "공식 아라카르트에 전복 조림·새우 칠리는 없고 추천은 딤섬 5종 모둠이다.",
+      "set": {
+        "dish": "딤섬 5종 모둠 (点心五種盛り合わせ)",
+        "dish_ja": "点心五種盛り合わせ",
+        "dish_confidence": "high",
+        "signature": "点心 요리장 추천 딤섬 5종 모둠과 베이징 덕을 내는 리츠칼튼의 광둥 요리.",
+        "why": "리츠칼튼 오사카 안의 중국요리점으로 타베로그 3.71, 중국요리 百名店 4회(2021·2023·2024·2026) 선정. 딤섬 모둠과 베이징 덕을 호텔다운 서비스로 즐길 수 있다."
+      }
     },
     "osaka-195": {
       "status": "correct",
@@ -1396,9 +1403,13 @@
       "note": "메뉴 항목은 비어 있고 장르(Stand-up bar)가 카테고리와 맞다."
     },
     "osaka-275": {
-      "status": "correct",
-      "source": "https://tabelog.com/en/osaka/A2701/A270202/27001439/dtlmenu/",
-      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+      "status": "fix",
+      "source": "https://ajinoya-okonomiyaki.com/top/menu/ranking.php",
+      "note": "인기 1위 아지노야 믹스가 1,780엔이라 1,500엔 미만이 아니다.",
+      "set": {
+        "price_level": 2,
+        "price_note": "아지노야 믹스 1,780엔"
+      }
     },
     "osaka-276": {
       "status": "correct",
@@ -1556,19 +1567,31 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "kyoto-016": {
-      "status": "correct",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26002075/dtlmenu/",
-      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+      "status": "fix",
+      "source": "https://www.jalan.net/news/article/474224/",
+      "note": "본와라비모치는 맞지만 松 1,580엔이라 1,500엔 미만 구간이 아니다.",
+      "set": {
+        "price_level": 2,
+        "price_note": "본와라비모치(松) 1,580엔"
+      }
     },
     "kyoto-017": {
-      "status": "correct",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26001629/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+      "status": "fix",
+      "source": "https://www.sobamatsuba.co.jp/menu/",
+      "note": "니신소바는 맞지만 공식 가격 1,870엔이라 1,500엔 미만이 아니다.",
+      "set": {
+        "price_level": 2,
+        "price_note": "니신소바 1,870엔"
+      }
     },
     "kyoto-018": {
-      "status": "correct",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26000408/dtlmenu/",
-      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+      "status": "fix",
+      "source": "https://www.giontsujiri.co.jp/uploads/59cc68d0b7104cb8aa428b26c728800745c9d2d9.pdf",
+      "note": "본점 공식 메뉴의 특선 츠지리 파르페는 1,750엔이라 1,500엔 미만이 아니다.",
+      "set": {
+        "price_level": 2,
+        "price_note": "특선 츠지리 파르페 1,750엔"
+      }
     },
     "kyoto-019": {
       "status": "correct",
@@ -1641,9 +1664,13 @@
       "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다."
     },
     "kyoto-033": {
-      "status": "correct",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260202/26000412/dtlmenu/",
-      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+      "status": "fix",
+      "source": "https://www.inoda-coffee.co.jp/shop/honten/honten_menu/",
+      "note": "아라비아의 진주는 830엔이나 함께 적힌 교토의 아침은 1,940엔이다.",
+      "set": {
+        "price_level": 2,
+        "price_note": "교토의 아침 1,940엔"
+      }
     },
     "kyoto-034": {
       "status": "correct",
@@ -1721,9 +1748,17 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "kyoto-049": {
-      "status": "correct",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260101/26030973/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+      "status": "fix",
+      "source": "https://www.fukunaga294.jp/about.html",
+      "note": "현재 메뉴에 말차 티라미수 세트가 없다. 오지기 파르페와 말차 교노 본사이가 있다.",
+      "set": {
+        "dish": "오지기 파르페 (おじぎぱふぇ) · 말차 교노 본사이 (京の盆栽)",
+        "dish_ja": "おじぎぱふぇ",
+        "dish_confidence": "high",
+        "signature": "오지기 파르페(레인보우 키위 1,600엔), 말차 교노 본사이(1,700엔)",
+        "price_level": 2,
+        "price_note": "오지기 파르페 1,600엔, 교노 본사이 1,700엔"
+      }
     },
     "kyoto-050": {
       "status": "unverified",
@@ -1756,9 +1791,13 @@
       "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
     },
     "kyoto-056": {
-      "status": "correct",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260403/26012281/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+      "status": "fix",
+      "source": "https://boruta.jp/menu/",
+      "note": "점심 함박은 3,000엔이 아니다. 오마카세 A가 6,000엔이다.",
+      "set": {
+        "signature": "흑모와규(암소) 스테이크와 교토 채소. 점심 오마카세 A(함박) 6,000엔, B(로스 50g) 8,000엔",
+        "price_note": "점심 오마카세 6,000엔·8,000엔, 흑모와규 로스 9,000엔"
+      }
     },
     "kyoto-057": {
       "status": "correct",
@@ -2301,9 +2340,13 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "kyoto-165": {
-      "status": "correct",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260403/26005251/dtlmenu/",
-      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+      "status": "fix",
+      "source": "https://tabelog.com/kyoto/A2601/A260403/26005251/dtlmenu/",
+      "note": "당고와 텐류지 파르페는 맞으나 각 1,850엔이라 1,500엔 미만이 아니다.",
+      "set": {
+        "price_level": 2,
+        "price_note": "당고 세트 1,850엔 · 텐류지 파르페 1,850엔"
+      }
     },
     "kyoto-166": {
       "status": "correct",
@@ -2329,9 +2372,15 @@
       }
     },
     "kyoto-170": {
-      "status": "correct",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260101/26004660/dtlmenu/",
-      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+      "status": "fix",
+      "source": "https://tabelog.com/kyoto/A2601/A260101/26004660/dtlmenu/",
+      "note": "주문 메뉴는 긴조 미소 츠케멘이다. 멘야 테이가쿠는 면을 넣는 제면소다.",
+      "set": {
+        "dish": "긴조 미소 츠케멘 (吟醸つけ麺 味噌)",
+        "dish_ja": "吟醸つけ麺 味噌",
+        "dish_confidence": "high",
+        "signature": "간판은 초농후 미소 츠케멘. 멘야 테이가쿠(麺屋棣鄂)는 특주 면을 공급하는 제면소다."
+      }
     },
     "kyoto-171": {
       "status": "unverified",
@@ -2401,8 +2450,17 @@
       "note": "확인 필요. 타베로그 영문 페이지를 열지 못했다."
     },
     "kyoto-185": {
-      "status": "unverified",
-      "note": "확인 필요. 타베로그 영문 페이지를 열지 못했다."
+      "status": "fix",
+      "source": "https://kyotopi.jp/articles/1M5bf",
+      "note": "정육점 튀김 코너의 명물은 크로켓이다. 대표 메뉴가 비어 있었다.",
+      "set": {
+        "dish": "크로켓 (コロッケ)",
+        "dish_ja": "コロッケ",
+        "dish_confidence": "high",
+        "signature": "아라시야마 정육점 튀김 명물 크로켓. 기사에서 인기로 먹은 것은 민치카츠다.",
+        "price_level": 1,
+        "price_note": "크로켓 250엔, 민치카츠 500엔"
+      }
     },
     "kyoto-186": {
       "status": "unverified",
@@ -2596,9 +2654,14 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "kobe-034": {
-      "status": "correct",
-      "source": "https://tabelog.com/en/hyogo/A2801/A280101/28033392/dtlmenu/",
-      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+      "status": "fix",
+      "source": "https://kisspress.jp/features/27686/4/",
+      "note": "스테이크가 아니라 규동만 내고, 곱빼기 1,700엔은 현재 가격이 아니다.",
+      "set": {
+        "category": "기타",
+        "signature": "고베 비프 규동(보통 2,860엔, 곱빼기 3,080엔)",
+        "price_note": "규동 보통 2,860엔, 곱빼기 3,080엔"
+      }
     },
     "kobe-035": {
       "status": "correct",
@@ -2691,9 +2754,15 @@
       "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
     },
     "kobe-053": {
-      "status": "correct",
-      "source": "https://tabelog.com/en/hyogo/A2801/A280101/28035979/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Chinese)가 카테고리와 맞다."
+      "status": "fix",
+      "source": "https://retty.me/area/PRE28/ARE98/SUB9801/100000823654/",
+      "note": "게살 달걀볶음밥은 확인되지 않고 추천은 향주게 카니타마다.",
+      "set": {
+        "dish": "전복 · 대하 · 향주게 카니타마 (香住蟹のカニ玉)",
+        "dish_ja": "香住蟹のカニ玉",
+        "dish_confidence": "high",
+        "signature": "전복·대하 해산물 중화와 향주 게 카니타마(香住蟹のカニ玉), 수정 교자"
+      }
     },
     "kobe-054": {
       "status": "correct",
