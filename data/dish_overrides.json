@@ -463,7 +463,8 @@
       "dish": "게미소 고로케 (カニミソコロッケ)",
       "dish_ja": "カニミソコロッケ",
       "dish_confidence": "high",
-      "note": "2025 아마카라: 명물이 「ミリオンセラーの名物・カニミソコロッケ」. 코코트 수프 예시는 내림. https://www.amakaratecho.jp/shop/1334098_15194.html"
+      "serves": "게미소 고로케(게 내장 고로케)",
+      "note": "2025 아마카라 본문: 「ミリオンセラーの名物・カニミソコロッケ」. 한 줄 설명에는 그 문장을 반복하지 않고 reasons 에 주소를 둔다. https://www.amakaratecho.jp/shop/1334098_15194.html"
     },
     "kyoto-079": {
       "dish": "카르초피 페페론치노 · 안티파스토 모둠",

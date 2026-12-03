@@ -1,0 +1,93 @@
+{
+  "places": {
+    "kyoto-003": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/a/ad/KinshiDonburi_Kyogoku_Kaneyo.jpg",
+      "author": "Kykk wiki",
+      "license": "CC0",
+      "file": "https://commons.wikimedia.org/wiki/File:KinshiDonburi_Kyogoku_Kaneyo.jpg",
+      "kind": "place",
+      "title": "File:KinshiDonburi Kyogoku Kaneyo.jpg"
+    },
+    "kyoto-007": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/2/23/Coffee_at_francois.jpg",
+      "author": "Kykk wiki",
+      "license": "CC BY-SA 4.0",
+      "file": "https://commons.wikimedia.org/wiki/File:Coffee_at_francois.jpg",
+      "kind": "place",
+      "title": "File:Coffee at francois.jpg"
+    },
+    "kyoto-016": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Warabimochi_GionTokuya.jpg",
+      "author": "Kykk wiki",
+      "license": "CC0",
+      "file": "https://commons.wikimedia.org/wiki/File:Warabimochi_GionTokuya.jpg",
+      "kind": "place",
+      "title": "File:Warabimochi GionTokuya.jpg"
+    },
+    "kyoto-021": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/d/da/Sabazushi_Izuju.jpg",
+      "author": "Kykk wiki",
+      "license": "CC0",
+      "file": "https://commons.wikimedia.org/wiki/File:Sabazushi_Izuju.jpg",
+      "kind": "place",
+      "title": "File:Sabazushi Izuju.jpg",
+      "caption": "사바즈시 · 2026.4 중단"
+    },
+    "kyoto-027": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/8/82/CurryUdon_HinodeUdon.jpg",
+      "author": "Kykk wiki",
+      "license": "CC0",
+      "file": "https://commons.wikimedia.org/wiki/File:CurryUdon_HinodeUdon.jpg",
+      "kind": "place",
+      "title": "File:CurryUdon HinodeUdon.jpg"
+    },
+    "kyoto-029": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/3/37/Warabimochi_at_Housen_in_Kyoto.jpg",
+      "author": "Kykk wiki",
+      "license": "CC0",
+      "file": "https://commons.wikimedia.org/wiki/File:Warabimochi_at_Housen_in_Kyoto.jpg",
+      "kind": "place",
+      "title": "File:Warabimochi at Housen in Kyoto.jpg"
+    },
+    "kyoto-032": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/9/95/Salada-role.jpg",
+      "author": "Kykk wiki",
+      "license": "CC0",
+      "file": "https://commons.wikimedia.org/wiki/File:Salada-role.jpg",
+      "kind": "place",
+      "title": "File:Salada-role.jpg"
+    },
+    "kyoto-052": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/2/29/NabeyakiUdon_Fumiya.jpg",
+      "author": "Kykk wiki",
+      "license": "CC0",
+      "file": "https://commons.wikimedia.org/wiki/File:NabeyakiUdon_Fumiya.jpg",
+      "kind": "place",
+      "title": "File:NabeyakiUdon Fumiya.jpg"
+    },
+    "kyoto-055": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/a/ae/CurryRice_Tyrol.jpg",
+      "author": "Kykk wiki",
+      "license": "CC0",
+      "file": "https://commons.wikimedia.org/wiki/File:CurryRice_Tyrol.jpg",
+      "kind": "place",
+      "title": "File:CurryRice Tyrol.jpg"
+    },
+    "kyoto-116": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Mr.gyoza.jpg",
+      "author": "Kykk wiki",
+      "license": "CC0",
+      "file": "https://commons.wikimedia.org/wiki/File:Mr.gyoza.jpg",
+      "kind": "place",
+      "title": "File:Mr.gyoza.jpg"
+    },
+    "kyoto-172": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Matsukaze_at_Kameyamutsu.jpg",
+      "author": "Kykk wiki",
+      "license": "CC0",
+      "file": "https://commons.wikimedia.org/wiki/File:Matsukaze_at_Kameyamutsu.jpg",
+      "kind": "place",
+      "title": "File:Matsukaze at Kameyamutsu.jpg"
+    }
+  }
+}
