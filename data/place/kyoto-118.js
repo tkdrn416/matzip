@@ -1,0 +1,1 @@
+window.MATZIP_CARD={"id":"kyoto-118","name_ko":"마시로","name_ja":"真白","category":"프렌치·이노베이티브","area":"시조·카라스마","region":"kyoto","dish":"우미 (雲丹)","dish_ja":"雲丹","closed":"부정기","hours_note":"점심·저녁 모두 정해진 시각에 다 같이 시작","reservation":"필수","booking_type":"앱예약","phone":"+81-50-3164-5815","lat":35.007243,"lng":135.760725,"price_level":4};

@@ -1,0 +1,1 @@
+window.MATZIP_CARD={"id":"osaka-239","name_ko":"오사카 나폴리탄","name_ja":"大阪ナポリタン","category":"기타","area":"우메다·오사카역","region":"osaka","dish":"나폴리탄 (ナポリタン)","dish_ja":"ナポリタン","hours_note":"타베로그에 영업시간이 없어 한신백화점 영업시간을 확인하고 갈 것","reservation":"불가","booking_type":"현장방문","phone":"+81-6-6345-1201","lat":34.700691,"lng":135.497528,"price_level":1};

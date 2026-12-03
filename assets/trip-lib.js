@@ -198,9 +198,11 @@
   }
   function mustBook(r) { return r && r.reservation === "필수"; }
   function callTargets(list, opt) {
-    const base = (list || []).filter((r) => r && r.phone && (mustBook(r) || yearEndUnconfirmed(r)));
+    const chosen = !!(opt && opt.chosen);
+    const base = (list || []).filter((r) => r && r.phone && (mustBook(r) || yearEndUnconfirmed(r) || (chosen && r.reservation === "권장")));
     if (!opt) return base;
     const saved = new Set(opt.saved || []);
+    if (opt.chosen) return base.filter((r) => saved.has(r.id));
     const near = new Set(opt.near || []);
     const tier = opt.tier == null ? 3 : opt.tier;
     return base.filter((r) => saved.has(r.id) || near.has(r.id) || (r.legend_level || 0) >= tier);
@@ -230,13 +232,13 @@
     return { date: ds, time, meal, label: `${x.m}/${x.d} ${meal}` };
   }
   function callWhen(r) { return callSlot(r).date; }
-  function callSentence(r, party) {
+  function callSentence(r, party, slot) {
     const n = party || 2;
-    const slot = callSlot(r);
-    const x = md(slot.date);
-    const when = slot.time ? `${x.m}月${x.d}日 ${jaClock(slot.time)}` : `${x.m}月${x.d}日`;
+    const use = slot && slot.date && dayStatus(r, slot.date, slot.time ? toMin(slot.time) : null).s !== "x" ? slot : callSlot(r);
+    const x = md(use.date);
+    const when = use.time ? `${x.m}月${x.d}日 ${jaClock(use.time)}` : `${x.m}月${x.d}日`;
     const dish = pointJa(r);
-    if (mustBook(r)) return `${when}、${n}名で${dish ? dish + "の予約" : "予約"}をお願いします。`;
+    if (mustBook(r) || (r && r.reservation === "권장")) return `${when}、${n}名で${dish ? dish + "の予約" : "予約"}をお願いします。`;
     return `${when}、${n}名で${dish ? dish + "、" : ""}行きたいです。営業していますか。`;
   }
   function nextMeal(now) {
@@ -303,11 +305,32 @@
     const choose = chooseSlots().filter((s) => s.date === date);
     return choose.find((s) => s.meal === meal) || choose[0] || null;
   }
+  // 시간표가 이미 이름을 적은 점심. 12/28은 13:02 토롯코 전 아라시야마(다이젠·시게츠·보루타).
+  function namedSlot(slot) {
+    if (!slot || slot.date !== "2026-12-28" || slot.meal !== "lunch") return null;
+    return { ids: ["kyoto-059", "kyoto-139", "kyoto-056"], names: ["아라시야마 다이젠", "텐류지 시게츠", "보루타"], region: "kyoto", lat: 35.01287, lng: 135.67776, n: "아라시야마" };
+  }
+  function sweetShop(r) {
+    return /화과자|디저트|카페|젤라또|빙수/.test(String((r && r.category) || ""));
+  }
   function slotFocus(slot) {
     if (!slot) return null;
+    const named = namedSlot(slot);
+    if (named) return { region: named.region, lat: named.lat, lng: named.lng, n: named.n, hotel: slot.hotel, ids: named.ids };
     if (slot.date === "2026-12-29" && slot.meal === "lunch") return { region: "nara", lat: 34.6851, lng: 135.843, n: "나라공원", hotel: slot.hotel };
     const home = SAVE_AREAS.find((a) => a.n.indexOf(slot.hotel === "kyoto" ? "교토" : "오사카") === 0);
     return { region: slot.hotel === "kyoto" ? "kyoto" : "osaka", hotel: slot.hotel, lat: home && home.lat, lng: home && home.lng, n: home && home.n };
+  }
+  // 그 칸의 목록. 시간표에 이름이 있으면 그 집만, 나라 점심은 공원 1.2km 안의 식사, 여행 당일은 15분 안.
+  function hereFilter(slot, now) {
+    if (!slot || slot.hour) return null;
+    const named = namedSlot(slot);
+    const onDay = !!(now && slot.date === now.date);
+    const naraLunch = slot.date === "2026-12-29" && slot.meal === "lunch";
+    if (named) return { open: true, meters: 0, lat: named.lat, lng: named.lng, ids: named.ids.slice(), savory: false };
+    if (!onDay && !naraLunch) return null;
+    const focus = slotFocus(slot);
+    return { open: true, meters: 1200, lat: focus && focus.lat, lng: focus && focus.lng, ids: null, savory: naraLunch };
   }
   // 빈 칸을 열었을 때 호텔 근처가 고르는 종류. 나라 점심은 호텔 목록이 아니라 지도다.
   function sectionKey(slot, sections) {
@@ -332,7 +355,7 @@
     for (let i = 0; i < (sec.items || []).length; i++) {
       const r = by.get(sec.items[i].id);
       if (!r || r.lat == null || taken.has(r.id) || bookedOut(r)) continue;
-      if (dayStatus(r, slot.date, min).s === "x") continue;
+      if (dayStatus(r, slot.date, min).s !== "o") continue;
       return r;
     }
     return null;
@@ -343,7 +366,24 @@
     const text = [r.why, r.tips, r.booking_note].filter(Boolean).join(" ");
     return (text.match(/(\d+)\s*석/g) || []).some((s) => parseInt(s, 10) <= 10);
   }
+  function walkRank(r) {
+    if (!r) return 2;
+    if (r.reservation === "불가" || r.booking_type === "현장방문") return 0;
+    if (r.reservation === "권장") return 2;
+    return 1;
+  }
   function bestOpen(list, slot, taken, hotels) {
+    const named = namedSlot(slot);
+    if (named) {
+      const by = new Map((list || []).filter((r) => r && r.id).map((r) => [r.id, r]));
+      for (let i = 0; i < named.ids.length; i++) {
+        const r = by.get(named.ids[i]);
+        if (!r || taken.has(r.id) || bookedOut(r)) continue;
+        if (dayStatus(r, slot.date, toMin(slot.time)).s !== "o") continue;
+        return r;
+      }
+      return null;
+    }
     const listed = listedOpen(list, slot, taken, hotels);
     if (listed) return listed;
     const focus = slotFocus(slot);
@@ -351,7 +391,12 @@
     if (hotels && hotels.length && focus.region !== "nara") return null;
     const origin = { lat: focus.lat, lng: focus.lng };
     const min = toMin(slot.time);
-    const pool = (list || []).filter((r) => r && r.id && r.lat != null && !taken.has(r.id) && !bookedOut(r) && (!focus.region || r.region === focus.region) && dayStatus(r, slot.date, min).s !== "x");
+    const pool = (list || []).filter((r) => r && r.id && r.lat != null && !taken.has(r.id) && !bookedOut(r) && (!focus.region || r.region === focus.region) && dayStatus(r, slot.date, min).s === "o");
+    if (focus.region === "nara" && slot.meal === "lunch") {
+      const savory = pool.filter((r) => !sweetShop(r) && dist(origin, r) <= 1200);
+      savory.sort((a, b) => walkRank(a) - walkRank(b) || dist(origin, a) - dist(origin, b));
+      return savory[0] || null;
+    }
     const near = pool.filter((r) => dist(origin, r) <= 1500);
     const use = near.length ? near : pool;
     use.sort((a, b) => (b.legend_level || 0) - (a.legend_level || 0) || (b.tabelog_score || 0) - (a.tabelog_score || 0) || dist(origin, a) - dist(origin, b));
@@ -388,16 +433,36 @@
     store.setItem(MEAL_LS, JSON.stringify({ date: slot.date, time: slot.time }));
     return slot;
   }
+  function slotClosed(r, slot) {
+    if (!r || !slot || !slot.date) return false;
+    return dayStatus(r, slot.date, toMin(slot.time)).s === "x";
+  }
+  function dayNote(slot) {
+    if (!slot || slot.date !== "2026-12-31") return "";
+    return "12/31(오미소카)은 일찍 닫는 가게가 많아요. 점심은 여는 걸 확인한 곳이나 역·공항 안에서";
+  }
+  function earlyCard(r, slot) {
+    if (!r || !r.name_ko) return null;
+    const st = slot && slot.date ? dayStatus(r, slot.date, toMin(slot.time)) : null;
+    return { name: r.name_ko, dish: pointLine(r), book: r.reservation || "", when: st && slot ? `${slot.label} ${st.t}` : "", closed: !!(st && st.s === "x") };
+  }
+  function mealPast(slot, now) {
+    if (!slot || !now || !now.date) return false;
+    if (slot.date < now.date) return true;
+    return slot.date === now.date && now.min != null && toMin(slot.time) < now.min;
+  }
   function activeMeal(store, now) {
     const r = readMeal(store);
     if (r.kind === "now") return null;
-    if (r.kind === "slot" || r.kind === "hour") return r.slot;
+    if (r.kind === "hour") return r.slot;
+    if (r.kind === "slot" && !mealPast(r.slot, now)) return r.slot;
     return nextMeal(now || { date: "2026-11-30", min: 0 });
   }
   function ensureMeal(store, now) {
     const r = readMeal(store);
     if (r.kind === "now") return null;
-    if (r.kind === "slot" || r.kind === "hour") return r.slot;
+    if (r.kind === "hour") return r.slot;
+    if (r.kind === "slot" && !mealPast(r.slot, now)) return r.slot;
     const slot = nextMeal(now || { date: "2026-11-30", min: 0 });
     writeMeal(store, slot);
     return slot;
@@ -411,6 +476,19 @@
   }
   function savePicks(store, picks) {
     if (store && store.setItem) store.setItem(PICK_LS, JSON.stringify(picks || {}));
+  }
+  function sharePicks(picks) {
+    const out = {};
+    chooseSlots().forEach((s) => {
+      const id = picks && picks[slotKey(s)];
+      if (typeof id === "string" && id) out[slotKey(s)] = id;
+    });
+    return out;
+  }
+  function applySharePicks(store, data) {
+    const p = sharePicks(data && data.p);
+    if (Object.keys(p).length) savePicks(store, p);
+    return p;
   }
   function setPick(picks, slot, id) {
     const hit = chooseSlots().find((s) => slotKey(s) === slotKey(slot));
@@ -466,14 +544,22 @@
   const PRICE_KO = { 1: "¥", 2: "¥¥", 3: "¥¥¥", 4: "¥¥¥¥" };
   function priceBand(r) { return PRICE_KO[r && r.price_level] || ""; }
   function bookBand(r) { return (r && (BOOK_KO[r.booking_type] || r.booking_type)) || ""; }
+  function cardOrigin(hotel, slot) {
+    const focus = slotFocus(slot);
+    if (focus && focus.lat != null && (namedSlot(slot) || focus.region === "nara")) return focus;
+    return hotel || null;
+  }
   function slotCard(r, hotel, slot) {
     if (!r || !slot) return null;
+    const origin = cardOrigin(hotel, slot);
+    const focused = origin && origin !== hotel;
     return {
       id: r.id,
       name: r.name_ko || "",
       dish: pointLine(r),
       marks: tripMarks(r, toMin(slot.time)),
-      walk: hotel && hotel.lat != null ? walkMin(dist(hotel, r)) : null,
+      walk: origin && origin.lat != null ? walkMin(dist(origin, r)) : null,
+      where: focused ? (origin.n || "") : "",
       price: priceBand(r),
       book: bookBand(r),
     };
@@ -572,7 +658,7 @@
     }
     return out;
   }
-  const SHORTLIST = ["./", "./index.html", "./list.html", "./near.html", "./plan.html", "./sw.js", "./assets/app.js", "./assets/plan.js", "./assets/near.js", "./assets/trip-lib.js", "./assets/style.css", "./assets/page.css", "./assets/nav.css", "./assets/nomap.js", "./assets/vendor/leaflet/leaflet.css", "./assets/vendor/leaflet/leaflet.js", "./assets/vendor/maplibre/maplibre-gl.css", "./assets/vendor/maplibre/maplibre-gl.js", "./assets/vendor/maplibre/leaflet-maplibre-gl.js", "./data/restaurants.js", "./data/our_hotels.js", "./data/trip_plan.js", "./data/landmarks.js", "./data/streets.js"];
+  const SHORTLIST = ["./", "./index.html", "./list.html", "./near.html", "./plan.html", "./sw.js", "./assets/app.js", "./assets/plan.js", "./assets/near.js", "./assets/trip-lib.js", "./assets/early-card.js", "./assets/early-paint.js", "./assets/style.css", "./assets/page.css", "./assets/nav.css", "./assets/nomap.js", "./assets/vendor/leaflet/leaflet.css", "./assets/vendor/leaflet/leaflet.js", "./assets/vendor/maplibre/maplibre-gl.css", "./assets/vendor/maplibre/maplibre-gl.js", "./assets/vendor/maplibre/leaflet-maplibre-gl.js", "./data/restaurants.js", "./data/our_hotels.js", "./data/trip_plan.js", "./data/landmarks.js", "./data/streets.js"];
   function missingUrls(urls, cached) {
     const have = new Set(cached || []);
     return (urls || []).filter((u) => !have.has(u));
@@ -613,7 +699,7 @@
     return `저장했어요. 타일 ${saved}장${miss} · 호텔, 기온, 난바, 나라공원.${road}`;
   }
 
-  window.TripLib = { esc, W, WK, dist, walkMin, walkTxt, mTxt, md, dLabel, weekOf, closures, dayStatus, openNow, TRIP_DATES, CLOCK, MEAL_SLOTS, tripMarks, pointLine, pointJa, localPhone, yearEndUnconfirmed, mustBook, callTargets, callWhen, callSlot, callSentence, nextMeal, walkIn, openingCue, closedLabel, factsLine, chooseSlots, slotKey, slotByKey, slotOn, pickSlot, slotFocus, sectionKey, bestOpen, fillSlots, readMeal, writeMeal, activeMeal, ensureMeal, loadPicks, savePicks, setPick, loadCmp, saveCmp, toggleCmp, cmpFull, commitCmp, priceBand, bookBand, slotCard, compareRows, placeMeal, orderStops, withMealStop, commitPick, legMinutes, tripTiles, missingUrls, styleExtras, saveLine, SAVE_AREAS, SHORTLIST, TILE_CAP, MEAL_LS, PICK_LS, CMP_LS };
+  window.TripLib = { esc, W, WK, dist, walkMin, walkTxt, mTxt, md, dLabel, weekOf, closures, dayStatus, openNow, TRIP_DATES, CLOCK, MEAL_SLOTS, tripMarks, pointLine, pointJa, localPhone, yearEndUnconfirmed, mustBook, callTargets, callWhen, callSlot, callSentence, nextMeal, walkIn, openingCue, closedLabel, factsLine, chooseSlots, slotKey, slotByKey, slotOn, pickSlot, namedSlot, sweetShop, slotFocus, hereFilter, sectionKey, bestOpen, fillSlots, readMeal, writeMeal, activeMeal, ensureMeal, loadPicks, savePicks, sharePicks, applySharePicks, setPick, loadCmp, saveCmp, toggleCmp, cmpFull, commitCmp, priceBand, bookBand, slotCard, compareRows, placeMeal, orderStops, withMealStop, commitPick, legMinutes, tripTiles, missingUrls, styleExtras, saveLine, SAVE_AREAS, SHORTLIST, TILE_CAP, MEAL_LS, PICK_LS, CMP_LS, slotClosed, dayNote, earlyCard };
 })();
 
 /* 공통 선 아이콘 (24px, stroke). TripLib.icon("plane") → <svg> 문자열. 일정 데이터의 이모지는 iconFor 로 바꿈 */
