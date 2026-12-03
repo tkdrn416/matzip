@@ -44,22 +44,36 @@ function nameHit(name, title) {
 
 function nums(s) {
   let text = norm(s).replace(/〒\s*\d{3}-\d{4}/g, " ");
+  text = text.replace(/\d+\s*(?:階|F|Ｆ)/gi, " ");
   return [...text.matchAll(/\d+/g)].map((m) => Number(m[0])).filter((n) => n < 100000);
+}
+
+function hasSeq(hay, needle) {
+  if (needle.length < 1) return false;
+  for (let i = 0; i <= hay.length - needle.length; i++) {
+    if (needle.every((n, k) => hay[i + k] === n)) return true;
+  }
+  return false;
 }
 
 function streetHit(shop, google) {
   const shopNums = nums(shop);
-  const street = shopNums.length >= 3 ? shopNums.slice(-3) : shopNums;
   const g = nums(google);
+  const street = shopNums.length >= 3 ? shopNums.slice(-3) : shopNums;
+  const gtext = norm(google).replace(/\s/g, "");
   if (street.length >= 2) {
-    for (let i = 0; i <= g.length - street.length; i++) {
-      if (street.every((n, k) => g[i + k] === n)) return true;
-    }
-    return false;
+    if (hasSeq(g, street)) return true;
+    return street.length >= 3 && hasSeq(g, street.slice(0, 2));
   }
-  if (street.length !== 1) return false;
-  const town = norm(shop).replace(/[0-9０-９]/g, "").slice(-4);
-  return town.length >= 3 && norm(google).includes(town) && g.includes(street[0]);
+  if (street.length === 1) {
+    const marks = [...norm(shop).matchAll(/([^\d]{2,8})(?=\d)/g)];
+    const town = marks.length ? marks[marks.length - 1][1].replace(/\s/g, "").slice(-4) : "";
+    return town.length >= 3 && gtext.includes(town) && g.includes(street[0]);
+  }
+  const town = norm(shop)
+    .replace(/京都府|大阪府|兵庫県|奈良県|京都市|大阪市|神戸市|奈良市|右京区|西京区|北区|中央区/g, "")
+    .replace(/\s/g, "");
+  return town.length >= 4 && gtext.includes(town);
 }
 
 function decide(name, shopAddr, title, googleAddr) {
@@ -77,6 +91,10 @@ function selfTest() {
     ["空 鶴橋総本店", "大阪府大阪市天王寺区下味原町1-10", "焼肉ホルモン 空 鶴橋本店 - Google マップ", "住所: 日本、〒543-0025 大阪府大阪市天王寺区下味原町１−１０", "photos"],
     ["別の店", "大阪府大阪市中央区難波1-1-1", "全然違う店 - Google マップ", "住所: 日本、〒542-0076 大阪府大阪市中央区心斎橋筋１丁目５", "address"],
     ["嵐山よしむら", "京都府京都市右京区嵯峨天龍寺芒ノ馬場町3", "嵐山よしむら - Google マップ", "住所: 日本、〒616-8385 京都府京都市右京区嵯峨天龍寺芒ノ馬場町３", "photos"],
+    ["芳汕", "京都府京都市西京区嵐山中尾下町27-4-1", "手打ち蕎麦 芳汕 - Google マップ", "住所: 日本、〒616-0004 京都府京都市西京区嵐山中尾下町２７−４", "photos"],
+    ["手打ちそば そばしき 嵐山総本店", "京都府京都市右京区嵯峨天龍寺芒ノ馬場町3-25-2 嵐山スクエア 1F", "手打ちそば そばしき 嵐山総本店 - Google マップ", "住所: 日本、〒616-8385 京都府京都市右京区嵯峨天龍寺芒ノ馬場町３−２５ ２", "photos"],
+    ["団ぷ鈴", "京都府京都市西京区嵐山宮町3 松尾大社境内", "甘味処 団ぷ鈴 - Google マップ", "住所: 日本、〒616-0024 京都府京都市西京区嵐山宮町３ 松尾大社 境内", "photos"],
+    ["京料理 遊月", "京都府京都市右京区嵯峨中ノ島町官有地", "あらし山 遊月 - Google マップ", "住所: 日本、〒616-8383 京都府京都市右京区嵯峨中ノ島町 官有地", "photos"],
   ];
   let bad = 0;
   for (const [name, addr, title, gaddr, want] of cases) {
@@ -119,12 +137,17 @@ async function shot(page, place) {
   const resp = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 45000 });
   await new Promise((r) => setTimeout(r, 2500));
   const status = resp ? resp.status() : 0;
-  const first = await page.evaluate(() => {
+  const readPlace = () => page.evaluate(() => {
     const title = document.title || "";
     const text = document.body ? document.body.innerText.slice(0, 400) : "";
     const addrBtn = [...document.querySelectorAll("button")].find((b) => (b.getAttribute("aria-label") || "").startsWith("住所"));
     return { title, text, address: addrBtn ? addrBtn.getAttribute("aria-label") : "", href: location.href };
   });
+  let first = await readPlace();
+  if (!first.address) {
+    await new Promise((r) => setTimeout(r, 3000));
+    first = await readPlace();
+  }
   const blocked = /captcha|異常なトラフィック|アクセスが集中|sorry\/index/i.test(first.title + first.text);
   if (blocked || status === 429) {
     return { blocked: true, status, title: first.title, address: first.address, href: first.href };
@@ -172,10 +195,11 @@ async function pack(place, urls) {
 }
 
 function parseArgs(argv) {
-  const out = { selfTest: false, ids: null, limit: Infinity };
+  const out = { selfTest: false, ids: null, limit: Infinity, listRetry: false };
   for (let i = 2; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--self-test") out.selfTest = true;
+    else if (a === "--list-retry") out.listRetry = true;
     else if (a === "--ids") out.ids = new Set(argv[++i].split(","));
     else if (a === "--limit") out.limit = Number(argv[++i]);
   }
@@ -186,6 +210,22 @@ async function main() {
   const args = parseArgs(process.argv);
   if (args.selfTest) {
     selfTest();
+    return;
+  }
+  if (args.listRetry) {
+    const restaurants = JSON.parse(readFileSync(restaurantsPath, "utf8"));
+    const data = loadProgress();
+    const ids = [];
+    for (const place of restaurants) {
+      const prev = data.places[place.id];
+      if (!prev || (prev.photos || []).length) continue;
+      if (!prev.address) {
+        ids.push(place.id);
+        continue;
+      }
+      if (decide(place.name_ja, place.address_ja, prev.title || "", prev.address) === "photos") ids.push(place.id);
+    }
+    console.log(ids.join(","));
     return;
   }
   const restaurants = JSON.parse(readFileSync(restaurantsPath, "utf8"));
