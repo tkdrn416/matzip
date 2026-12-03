@@ -1,9 +1,9 @@
 {
   "places": {
     "osaka-001": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270107/27002949/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Stand-up bar)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=11050747874980278285&hl=en",
+      "note": "구글 지도 공개 문구가 이 음식을 적는다. Simple street-food stand specializing in tuna cheeks, sashimi & other classic fish dishes."
     },
     "osaka-002": {
       "status": "correct",
@@ -11,19 +11,19 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "osaka-003": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270101/27057420/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=5850482256756436459&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-004": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270101/27118018/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=8786908061230927811&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-005": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270101/27077650/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=2088242581366837619&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-006": {
       "status": "correct",
@@ -31,9 +31,9 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "osaka-007": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270101/27016897/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Izakaya (Japanese style tavern))가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=14654312220387651662&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-008": {
       "status": "correct",
@@ -51,9 +51,9 @@
       "note": "영문 메뉴에 비프·치킨·키마 카레가 있다."
     },
     "osaka-011": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270102/27015618/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=8174338616631393474&hl=en",
+      "note": "구글 지도 공개 문구가 이 음식을 적는다. Curries are dished up in this compact, popular restaurant with an unadorned vibe.  "
     },
     "osaka-012": {
       "status": "correct",
@@ -116,14 +116,14 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "osaka-024": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270202/27013511/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Oden)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://takoume.jp/",
+      "note": "공식 페이지에 이 음식이 있다."
     },
     "osaka-025": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270202/27001312/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=2120556066066794875&hl=en",
+      "note": "구글 지도 공개 문구가 이 음식을 적는다. Dumplings, set meals & sweets, as well as dim sum with an all-you-can-drink service.   3"
     },
     "osaka-026": {
       "status": "correct",
@@ -141,9 +141,9 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "osaka-029": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270202/27001310/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Yoshoku (Japanese style western cuisine))가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=365342684045844433&hl=en",
+      "note": "구글 지도 공개 문구가 이 음식을 적는다. In addition to the specialty curry & rice, this venue offers hayashi rice, omelet rice & b"
     },
     "osaka-030": {
       "status": "correct",
@@ -161,9 +161,9 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "osaka-033": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270202/27001511/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=17566366636701267772&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-034": {
       "status": "correct",
@@ -171,19 +171,19 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "osaka-035": {
-      "status": "unconfirmed",
-      "source": "https://tabelog.com/en/osaka/A2701/A270202/27001250/dtlmenu/",
-      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다. 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=6129541567121181724&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-036": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270202/27001286/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Japanese Cuisine)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=4139773270745534990&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-037": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270202/27123561/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://tenpura-ando.com/",
+      "note": "공식 페이지에 이 음식이 있다."
     },
     "osaka-038": {
       "status": "correct",
@@ -191,14 +191,14 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "osaka-039": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2705/A270501/27001079/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://yasuke-sakai.orwst.com/",
+      "note": "공식 페이지에 이 음식이 있다."
     },
     "osaka-040": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2705/A270501/27001078/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Japanese traditional sweets)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=5321635333233198905&hl=en",
+      "note": "구글 지도 공개 문구가 이 음식을 적는다. Centuries-old sweets shop known for its walnut mochi confection served with shaved ice.  "
     },
     "osaka-041": {
       "status": "correct",
@@ -226,9 +226,9 @@
       "source": "https://tabelog.com/en/osaka/A2701/A270202/27001274/dtlmenu/"
     },
     "osaka-046": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270201/27001834/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=12921712387673618451&hl=en",
+      "note": "구글 지도 공개 문구가 이 음식을 적는다. Compact restaurant specializing in rice omelettes, chicken katsu & other homestyle dishes."
     },
     "osaka-047": {
       "status": "correct",
@@ -236,14 +236,14 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "osaka-048": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270201/27000411/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=16891895298749739451&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-049": {
-      "status": "unconfirmed",
-      "source": "https://tabelog.com/en/osaka/A2701/A270201/27000889/dtlmenu/",
-      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다. 확인 필요."
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=568154845182932388&hl=en",
+      "note": "구글 지도 공개 문구가 이 음식을 적는다. Snug local eatery offering tableside sukiyaki bowls served in cozy private dining rooms. "
     },
     "osaka-050": {
       "status": "fix",
@@ -268,9 +268,9 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "osaka-053": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270206/27001105/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Yoshoku (Japanese style western cuisine))가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=18159818243211090275&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-054": {
       "status": "correct",
@@ -293,9 +293,9 @@
       "source": "https://tabelog.com/en/osaka/A2701/A270205/27000564/dtlmenu/"
     },
     "osaka-058": {
-      "status": "unconfirmed",
-      "source": "https://tabelog.com/en/osaka/A2701/A270205/27000560/dtlmenu/",
-      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다. 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=10995549564776691126&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-059": {
       "status": "correct",
@@ -313,9 +313,9 @@
       "source": "https://tabelog.com/en/osaka/A2701/A270101/27013772/dtlmenu/"
     },
     "osaka-062": {
-      "status": "unconfirmed",
-      "source": "https://tabelog.com/en/osaka/A2701/A270101/27000322/dtlmenu/",
-      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다. 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=16710215185814148984&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-063": {
       "status": "correct",
@@ -323,24 +323,24 @@
       "note": "영문 메뉴에 소고기 꼬치와 영계 꼬치가 있다."
     },
     "osaka-064": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270101/27012248/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Takoyaki (Octopus balls))가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=11352409233880323705&hl=en",
+      "note": "구글 지도 공개 문구가 이 음식을 적는다. No-frills stop for takoyaki, grilled spheres of octopus & batter, topped with green onions"
     },
     "osaka-065": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270101/27002290/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=10966306726722928089&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-066": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270204/27060944/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=17362797368194333286&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-067": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270205/27104509/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=1811395221721162600&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-068": {
       "status": "correct",
@@ -353,9 +353,9 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "osaka-070": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270102/27000267/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://k032700.gorp.jp/",
+      "note": "공식 페이지에 이 음식이 있다."
     },
     "osaka-071": {
       "status": "correct",
@@ -368,9 +368,9 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "osaka-073": {
-      "status": "unconfirmed",
-      "source": "https://tabelog.com/en/osaka/A2701/A270108/27002698/dtlmenu/",
-      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다. 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=7968571347243365068&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-074": {
       "status": "correct",
@@ -413,9 +413,9 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "osaka-082": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270108/27001234/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://ayamuya.myconciergejapan.net/",
+      "note": "공식 페이지에 이 음식이 있다."
     },
     "osaka-083": {
       "status": "correct",
@@ -464,9 +464,9 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "osaka-091": {
-      "status": "unconfirmed",
-      "source": "https://tabelog.com/en/osaka/A2701/A270202/27000401/dtlmenu/",
-      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다. 확인 필요."
+      "status": "correct",
+      "source": "https://www.rokukakutei.co.jp/",
+      "note": "공식 페이지에 이 음식이 있다."
     },
     "osaka-092": {
       "status": "correct",
@@ -474,24 +474,24 @@
       "note": "영문 메뉴 첫 항목이 명물 도테야키다."
     },
     "osaka-093": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270202/27104034/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://shuhari.site/shop",
+      "note": "공식 페이지에 이 음식이 있다."
     },
     "osaka-094": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270202/27012983/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=15123496326032779613&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-095": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270202/27112089/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=6712168601677447523&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-097": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270202/27001483/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Takoyaki (Octopus balls))가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=13233410597884382898&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-098": {
       "status": "correct",
@@ -509,9 +509,9 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "osaka-101": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270203/27066977/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Curry)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=4872431967231017423&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-102": {
       "status": "correct",
@@ -534,9 +534,9 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "osaka-106": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270104/27092793/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=95778445716286493&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-107": {
       "status": "correct",
@@ -559,19 +559,19 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "osaka-111": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270101/27092965/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Sushi)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=15314857107174454809&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-112": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270101/27011966/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=10298230041858614051&hl=en",
+      "note": "구글 지도 공개 문구가 이 음식을 적는다. Stylish cafe for coffee from an array of beans & roasts, in dainty cups with Viennese-styl"
     },
     "osaka-113": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270106/27000011/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=1836599017792475107&hl=en",
+      "note": "구글 지도 공개 문구가 이 음식을 적는다. Understated, contemporary eatery serving Osaka-style pressed sushi & boxed lunch sets.  "
     },
     "osaka-114": {
       "status": "unverified",
@@ -579,9 +579,9 @@
       "source": "https://tabelog.com/en/osaka/A2701/A270202/27001300/dtlmenu/"
     },
     "osaka-115": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270202/27156304/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Japanese Cuisine)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=15534404178089478185&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-116": {
       "status": "unverified",
@@ -609,14 +609,14 @@
       "source": "https://tabelog.com/en/osaka/A2701/A270101/27135796/dtlmenu/"
     },
     "osaka-121": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270101/27119864/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://www.tenpura-tenboshi.com/numata.html",
+      "note": "공식 페이지에 이 음식이 있다."
     },
     "osaka-122": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270101/27121156/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Japanese Cuisine)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=15905909141504103024&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-123": {
       "status": "unverified",
@@ -624,14 +624,14 @@
       "source": "https://tabelog.com/en/osaka/A2701/A270101/27013209/dtlmenu/"
     },
     "osaka-124": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270101/27112164/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=5392570398292975606&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-125": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270101/27121125/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Chinese)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=10814174547925606661&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-126": {
       "status": "correct",
@@ -644,29 +644,29 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "osaka-128": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270101/27112023/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Izakaya (Japanese style tavern))가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=8688922531133264162&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-129": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270101/27078821/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Sushi)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=8653565446348493078&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-130": {
-      "status": "unconfirmed",
-      "source": "https://tabelog.com/en/osaka/A2701/A270101/27065615/dtlmenu/",
-      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다. 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=16425285006266594945&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-131": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270102/27084462/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Chinese)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=2511317299809278474&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-132": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270101/27131042/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://www.kuushin.com/",
+      "note": "공식 페이지에 이 음식이 있다."
     },
     "osaka-133": {
       "status": "correct",
@@ -674,9 +674,9 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "osaka-134": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270101/27042091/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=555918032484063341&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-135": {
       "status": "unverified",
@@ -684,29 +684,29 @@
       "source": "https://tabelog.com/en/osaka/A2701/A270101/27042412/dtlmenu/"
     },
     "osaka-136": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270101/27110894/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://sushi-akatoshiro.com/",
+      "note": "공식 페이지에 이 음식이 있다."
     },
     "osaka-137": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270102/27092520/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=13649143057986906644&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-138": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270103/27082740/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=15722465968261134572&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-139": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270101/27140129/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://www.tenpura-tenboshi.com/sou/",
+      "note": "공식 페이지에 이 음식이 있다."
     },
     "osaka-140": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270103/27106973/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Chinese)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=3071888703183031350&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-141": {
       "status": "unverified",
@@ -719,9 +719,9 @@
       "source": "https://tabelog.com/en/osaka/A2701/A270103/27117938/dtlmenu/"
     },
     "osaka-143": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270102/27132209/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=18145275855948789476&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-144": {
       "status": "correct",
@@ -754,19 +754,19 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "osaka-150": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270102/27133325/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=12926911658237334084&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-151": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270103/27080059/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Soba (Buckwheat noodles))가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=8976884441611702587&hl=en",
+      "note": "구글 지도 공개 문구가 이 음식을 적는다. Pared-down eatery dishing up bowls of handmade soba noodles with various broths & sauces. "
     },
     "osaka-152": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270106/27115978/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=8950576890194580900&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-153": {
       "status": "correct",
@@ -784,9 +784,9 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "osaka-156": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270102/27142187/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Chinese)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=11482446867429773769&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-157": {
       "status": "unverified",
@@ -794,14 +794,14 @@
       "source": "https://tabelog.com/en/osaka/A2701/A270106/27001808/dtlmenu/"
     },
     "osaka-158": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270102/27089982/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=8268619294289410108&hl=en",
+      "note": "구글 지도 공개 문구가 이 음식을 적는다. Elegant shop/tea salon offering high-end chocolates & pastries, plus tea, coffee & beef ca"
     },
     "osaka-159": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270106/27092216/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://katsuhana.jp/",
+      "note": "공식 페이지에 이 음식이 있다."
     },
     "osaka-160": {
       "status": "unverified",
@@ -809,19 +809,19 @@
       "source": "https://tabelog.com/en/osaka/A2701/A270106/27087689/dtlmenu/"
     },
     "osaka-161": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270101/27119221/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Japanese Cuisine)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=16205045269896387045&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-162": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270101/27140756/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=1515225113414494575&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-163": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270101/27128426/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Chinese)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=3326528243867738444&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-164": {
       "status": "unverified",
@@ -834,14 +834,14 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "osaka-166": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270202/27000369/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Chinese)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://opusone.gorp.jp/",
+      "note": "공식 페이지에 이 음식이 있다."
     },
     "osaka-167": {
-      "status": "unconfirmed",
-      "source": "https://tabelog.com/en/osaka/A2701/A270202/27141118/dtlmenu/",
-      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다. 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=11466714150229971593&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-168": {
       "status": "unverified",
@@ -849,19 +849,19 @@
       "source": "https://tabelog.com/en/osaka/A2701/A270405/27125127/dtlmenu/"
     },
     "osaka-169": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270401/27131194/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=11351081122352569752&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-170": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2705/A270501/27052134/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=6410278050612072430&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-171": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2705/A270501/27104114/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Sushi)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=14854511297343644624&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-172": {
       "status": "correct",
@@ -869,14 +869,14 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "osaka-173": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270201/27119987/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=15144315993328157470&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-174": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270201/27107555/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=18386036872914663312&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-175": {
       "status": "correct",
@@ -884,9 +884,9 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "osaka-176": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270201/27093524/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Sushi)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=14565439345579033767&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-177": {
       "status": "correct",
@@ -894,9 +894,9 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "osaka-178": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270203/27058206/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=15056895054181113367&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-179": {
       "status": "correct",
@@ -904,34 +904,34 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "osaka-180": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270203/27146800/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=8642509704207090885&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-181": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270203/27015415/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=5156107881070906128&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-182": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270203/27033152/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Tempura)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=6104062204424908541&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-183": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2707/A270705/27013624/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=371562154138431314&hl=en",
+      "note": "구글 지도 공개 문구가 이 음식을 적는다. Snug counter serve specializing in breaded pork cutlets served with a range of dipping sau"
     },
     "osaka-184": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2706/A270602/27017728/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Tempura)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://www.shunsaiten-tsuchiya.com/",
+      "note": "공식 페이지에 이 음식이 있다."
     },
     "osaka-185": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270104/27152450/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=17655392979059327079&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-186": {
       "status": "unverified",
@@ -944,9 +944,9 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "osaka-188": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270204/27096691/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=17867415077503796819&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-189": {
       "status": "correct",
@@ -954,9 +954,9 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "osaka-190": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270204/27110474/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Izakaya (Japanese style tavern))가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=5339044211610738795&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-191": {
       "status": "unverified",
@@ -964,14 +964,14 @@
       "source": "https://tabelog.com/en/osaka/A2701/A270101/27000702/dtlmenu/"
     },
     "osaka-192": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270101/27147971/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://umekita.com/sc/shop-detail/sugata/",
+      "note": "공식 페이지에 이 음식이 있다."
     },
     "osaka-193": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270101/27060097/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=6094802162753901428&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-194": {
       "status": "fix",
@@ -986,9 +986,9 @@
       }
     },
     "osaka-195": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270101/27002558/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Chinese)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=11624578470388114213&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-196": {
       "status": "correct",
@@ -996,9 +996,9 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "osaka-197": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270102/27142354/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=15700312246658194786&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-198": {
       "status": "correct",
@@ -1011,9 +1011,9 @@
       "source": "https://tabelog.com/en/osaka/A2701/A270106/27090095/dtlmenu/"
     },
     "osaka-200": {
-      "status": "unconfirmed",
-      "source": "https://tabelog.com/en/osaka/A2701/A270102/27081431/dtlmenu/",
-      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다. 확인 필요."
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=3356544104562591040&hl=en",
+      "note": "구글 지도 공개 문구가 이 음식을 적는다. Quaint Basque eatery dishing up creative tapas in contemporary quarters with outdoor table"
     },
     "osaka-201": {
       "status": "unverified",
@@ -1021,44 +1021,44 @@
       "source": "https://tabelog.com/en/osaka/A2701/A270105/27060726/dtlmenu/"
     },
     "osaka-202": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270102/27068624/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=17410275858861525779&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-203": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270105/27137773/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=7216378644804564319&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-204": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270201/27013493/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://o-ri-be.com/",
+      "note": "공식 페이지에 이 음식이 있다."
     },
     "osaka-205": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270201/27135751/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=15818101025596334233&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-206": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270306/27017087/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Japanese Cuisine)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=3411891841155554425&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-207": {
-      "status": "unconfirmed",
-      "source": "https://tabelog.com/en/osaka/A2701/A270103/27106249/dtlmenu/",
-      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다. 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=16196461324516461551&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-208": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270103/27105145/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Sushi)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=11028155930163131439&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-209": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270103/27113956/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=4731666646878660485&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-210": {
       "status": "correct",
@@ -1071,14 +1071,14 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "osaka-212": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270103/27051741/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Sushi)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=295089222129010642&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-213": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270103/27094765/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Sushi)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=1646861851034599301&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-214": {
       "status": "unverified",
@@ -1096,14 +1096,14 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "osaka-217": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270103/27119037/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://www.tenpura-tenboshi.com/tenboshi/",
+      "note": "공식 페이지에 이 음식이 있다."
     },
     "osaka-218": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270108/27080791/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=5000748241300724738&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-219": {
       "status": "correct",
@@ -1136,9 +1136,9 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "osaka-225": {
-      "status": "unconfirmed",
-      "source": "https://tabelog.com/en/osaka/A2701/A270108/27050186/dtlmenu/",
-      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다. 확인 필요."
+      "status": "correct",
+      "source": "https://www.takeuchi-italia.jp/",
+      "note": "공식 페이지에 이 음식이 있다."
     },
     "osaka-226": {
       "status": "correct",
@@ -1156,29 +1156,29 @@
       "source": "https://tabelog.com/en/osaka/A2701/A270108/27120782/dtlmenu/"
     },
     "osaka-229": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270108/27150231/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=14366878444781359421&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-230": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270108/27095193/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=6331862876290251265&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-231": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270108/27133688/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=15078255085736691098&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-232": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270108/27117007/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Izakaya (Japanese style tavern))가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=17999394953173744852&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-233": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270102/27112024/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=16906887599822739661&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-234": {
       "status": "unverified",
@@ -1186,14 +1186,14 @@
       "source": "https://tabelog.com/en/osaka/A2701/A270101/27147023/dtlmenu/"
     },
     "osaka-235": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270101/27140862/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=2332808340527279990&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-236": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270205/27136410/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=16752384855777546505&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-237": {
       "status": "correct",
@@ -1252,19 +1252,19 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "osaka-245": {
-      "status": "genre_only",
+      "status": "unverified",
       "source": "https://tabelog.com/en/osaka/A2701/A270101/27130010/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Sweets (Western style))가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-246": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270406/27123254/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=6281425491966983406&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-248": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270202/27132839/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Stand-up bar)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=5933211336560870122&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-249": {
       "status": "correct",
@@ -1282,9 +1282,9 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "osaka-252": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270202/27130878/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Stand-up bar)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=7988117311787284847&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-253": {
       "status": "correct",
@@ -1292,9 +1292,9 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "osaka-254": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270202/27115885/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Stand-up bar)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=16000012661484791949&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-255": {
       "status": "unverified",
@@ -1307,9 +1307,9 @@
       "source": "https://tabelog.com/en/osaka/A2701/A270202/27001480/dtlmenu/"
     },
     "osaka-257": {
-      "status": "unconfirmed",
-      "source": "https://tabelog.com/en/osaka/A2701/A270203/27056274/dtlmenu/",
-      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다. 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=3545541098389636740&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-258": {
       "status": "fix",
@@ -1331,9 +1331,9 @@
       "source": "https://tabelog.com/en/osaka/A2701/A270204/27000581/dtlmenu/"
     },
     "osaka-261": {
-      "status": "genre_only",
+      "status": "unverified",
       "source": "https://tabelog.com/en/osaka/A2701/A270104/27142222/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-262": {
       "status": "fix",
@@ -1354,9 +1354,9 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "osaka-264": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270101/27123985/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Stand-up bar)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=1311654871573112263&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-265": {
       "status": "correct",
@@ -1369,24 +1369,24 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "osaka-267": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270105/27125197/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://kissasuigei.com/",
+      "note": "공식 페이지에 이 음식이 있다."
     },
     "osaka-268": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270103/27065349/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Cafe)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=1086229928787486003&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-269": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270103/27029446/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Kissa (Japanese coffee shop))가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=12243001173305405869&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-270": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270103/27004204/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Stand-up bar)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=11517419779007139927&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-271": {
       "status": "correct",
@@ -1399,14 +1399,14 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "osaka-273": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270103/27106713/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Stand-up bar)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=5692788974190995942&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-274": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270108/27092474/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Stand-up bar)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=741836037109329817&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-275": {
       "status": "fix",
@@ -1458,9 +1458,9 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "osaka-284": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270202/27146560/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=707644661065397303&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-285": {
       "status": "correct",
@@ -1478,9 +1478,9 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "osaka-288": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270201/27072989/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=13512893280402813564&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-289": {
       "status": "unverified",
@@ -1488,9 +1488,9 @@
       "source": "https://tabelog.com/en/osaka/A2701/A270201/27092229/dtlmenu/"
     },
     "osaka-290": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/osaka/A2701/A270202/27050511/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=4814360859733060155&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "osaka-291": {
       "status": "correct",
@@ -1498,14 +1498,14 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "kyoto-001": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260302/26001072/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=15755540826425964427&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-002": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26000665/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=16478169323700992172&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-003": {
       "status": "correct",
@@ -1513,9 +1513,9 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "kyoto-004": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26000766/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://kikunoi.jp/restaurant/roan.html",
+      "note": "공식 페이지에 이 음식이 있다."
     },
     "kyoto-005": {
       "status": "correct",
@@ -1528,9 +1528,9 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "kyoto-007": {
-      "status": "unconfirmed",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26000900/dtlmenu/",
-      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다. 확인 필요."
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=18118152212597146212&hl=en",
+      "note": "구글 지도 공개 문구가 이 음식을 적는다. Cafe founded in 1934 featuring coffee, tea, cakes & puddings, plus classical music & stain"
     },
     "kyoto-008": {
       "status": "correct",
@@ -1548,14 +1548,14 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "kyoto-011": {
-      "status": "unconfirmed",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260101/26000797/dtlmenu/",
-      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다. 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=11327509786405904139&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-012": {
-      "status": "unconfirmed",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26001346/dtlmenu/",
-      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다. 확인 필요."
+      "status": "correct",
+      "source": "https://kikunoi.jp/restaurant/",
+      "note": "공식 페이지에 이 음식이 있다."
     },
     "kyoto-013": {
       "status": "correct",
@@ -1600,9 +1600,9 @@
       }
     },
     "kyoto-019": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26001625/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Tofu dishes)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=15171176335987554794&hl=en",
+      "note": "구글 지도 공개 문구가 이 음식을 적는다. Restaurant specializing in tofu set meals served in an elegant setting overlooking gardens"
     },
     "kyoto-020": {
       "status": "correct",
@@ -1620,9 +1620,9 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "kyoto-023": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26001012/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Japanese Cuisine)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://hyotei.co.jp/",
+      "note": "공식 페이지에 이 음식이 있다."
     },
     "kyoto-024": {
       "status": "correct",
@@ -1630,14 +1630,14 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "kyoto-025": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26001013/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Tofu dishes)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://www.to-fu.co.jp/news/409/",
+      "note": "공식 페이지에 이 음식이 있다."
     },
     "kyoto-026": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260302/26001803/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Udon (Wheat noodles))가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=6519410145993321678&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-027": {
       "status": "correct",
@@ -1655,9 +1655,9 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "kyoto-030": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260302/26001041/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=13533481228629289184&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-031": {
       "status": "unverified",
@@ -1665,9 +1665,9 @@
       "source": "https://tabelog.com/en/kyoto/A2601/A260202/26004652/dtlmenu/"
     },
     "kyoto-032": {
-      "status": "unconfirmed",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260203/26003237/dtlmenu/",
-      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다. 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=16849004629883831225&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-033": {
       "status": "fix",
@@ -1684,9 +1684,9 @@
       "note": "영문 메뉴에 우나주와 간 구이가 있다."
     },
     "kyoto-035": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260403/26001312/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://kyoto-kitcho.com/restaurant/arashiyama/",
+      "note": "공식 페이지에 이 음식이 있다."
     },
     "kyoto-036": {
       "status": "correct",
@@ -1714,9 +1714,9 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "kyoto-041": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260203/26002592/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Izakaya (Japanese style tavern))가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=17453149126217448234&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-042": {
       "status": "correct",
@@ -1734,14 +1734,14 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "kyoto-045": {
-      "status": "unconfirmed",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260101/26036754/dtlmenu/",
-      "note": "메뉴가 간장 중화소바·특제 중화소바이고 장르가 라멘이다. 별칭 가이다시멘은 번역문에 없지만 같은 면이다. 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=17089015779610438882&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-046": {
-      "status": "unconfirmed",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260101/26000484/dtlmenu/",
-      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다. 확인 필요."
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=1947312411215831509&hl=en",
+      "note": "공식 페이지(http://kyorinsen.kyoyamato.com/)에 이 음식이 있다."
     },
     "kyoto-047": {
       "status": "correct",
@@ -1777,14 +1777,14 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "kyoto-052": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26017337/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Udon (Wheat noodles))가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://www.kyoto-fumiya.co.jp/",
+      "note": "공식 페이지에 이 음식이 있다."
     },
     "kyoto-053": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260203/26020410/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=7924686316326849924&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-054": {
       "status": "correct",
@@ -1792,9 +1792,9 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "kyoto-055": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260203/26002251/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://tyrol.favy.jp/",
+      "note": "공식 페이지에 이 음식이 있다."
     },
     "kyoto-056": {
       "status": "fix",
@@ -1811,14 +1811,14 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "kyoto-058": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260403/26025913/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Coffee Stand)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=17029760350450268096&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-059": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260403/26022843/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=748064463898465650&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-060": {
       "status": "unverified",
@@ -1841,9 +1841,9 @@
       "source": "https://tabelog.com/en/kyoto/A2601/A260601/26027659/dtlmenu/"
     },
     "kyoto-064": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260601/26024211/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=11346485251786058840&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-065": {
       "status": "correct",
@@ -1851,9 +1851,9 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "kyoto-066": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260202/26029638/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=14623616051134978570&hl=en",
+      "note": "구글 지도 공개 문구가 이 음식을 적는다. Compact ramen restaurant offering homemade noodles & toppings amid streamlined surrounds. "
     },
     "kyoto-067": {
       "status": "correct",
@@ -1861,9 +1861,9 @@
       "note": "영문 메뉴가 교토 요리의 제철 모둠이라 오반자이 모둠과 같다."
     },
     "kyoto-068": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26000698/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Japanese Cuisine)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=11519110095288407472&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-069": {
       "status": "unverified",
@@ -1876,19 +1876,19 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "kyoto-071": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260401/26038921/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://www.ryuhei-soba.jp/",
+      "note": "공식 페이지에 이 음식이 있다."
     },
     "kyoto-072": {
-      "status": "genre_only",
+      "status": "unverified",
       "source": "https://tabelog.com/en/kyoto/A2601/A260201/26033554/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Innovative)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-073": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26033284/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Chinese)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=1313096853007742559&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-074": {
       "status": "unverified",
@@ -1896,14 +1896,14 @@
       "source": "https://tabelog.com/en/kyoto/A2601/A260202/26036590/dtlmenu/"
     },
     "kyoto-075": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26005522/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=13334936177403750717&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-076": {
-      "status": "unconfirmed",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26015997/dtlmenu/",
-      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다. 확인 필요."
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=8314229089480926589&hl=en",
+      "note": "구글 지도 공개 문구가 이 음식을 적는다. An elevator ride leads to a tranquil venue providing single-origin coffee & blends, plus c"
     },
     "kyoto-077": {
       "status": "correct",
@@ -1921,14 +1921,14 @@
       "source": "https://tabelog.com/en/kyoto/A2601/A260101/26025876/dtlmenu/"
     },
     "kyoto-080": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260202/26034042/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=12862959678918329345&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-081": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260202/26017103/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(French)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=16910764462209659709&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-082": {
       "status": "correct",
@@ -1936,14 +1936,14 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "kyoto-083": {
-      "status": "unconfirmed",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260202/26029017/dtlmenu/",
-      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다. 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=10913836995780421214&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-084": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260202/26032695/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Izakaya (Japanese style tavern))가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=18164702230017870339&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-085": {
       "status": "correct",
@@ -1951,9 +1951,9 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "kyoto-086": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260202/26000516/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=15776756795654271686&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-087": {
       "status": "fix",
@@ -1967,14 +1967,14 @@
       }
     },
     "kyoto-088": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26014312/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Japanese Cuisine)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=8034613776727832318&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-089": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26022200/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Chinese)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=15814621694987037155&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-090": {
       "status": "unverified",
@@ -1982,19 +1982,19 @@
       "source": "https://tabelog.com/en/kyoto/A2601/A260301/26032575/dtlmenu/"
     },
     "kyoto-091": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26023422/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Chinese)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=13460299118949197461&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-092": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26002259/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=1975952149347487712&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-093": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26036658/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Japanese Cuisine)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=15879698127925680908&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-094": {
       "status": "unverified",
@@ -2002,9 +2002,9 @@
       "source": "https://tabelog.com/en/kyoto/A2601/A260301/26006057/dtlmenu/"
     },
     "kyoto-095": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26028853/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://kikunoi.jp/restaurant/muge.html",
+      "note": "공식 페이지에 이 음식이 있다."
     },
     "kyoto-096": {
       "status": "correct",
@@ -2012,14 +2012,14 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "kyoto-097": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26002579/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://sushi-matsumoto.myconciergejapan.net/",
+      "note": "공식 페이지에 이 음식이 있다."
     },
     "kyoto-098": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26021305/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Cafe)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=13946416017923670593&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-099": {
       "status": "unverified",
@@ -2027,9 +2027,9 @@
       "source": "https://tabelog.com/en/kyoto/A2601/A260301/26006119/dtlmenu/"
     },
     "kyoto-100": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26001337/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=6032617932279016189&hl=en",
+      "note": "구글 지도 공개 문구가 이 음식을 적는다. Donburi, soba & udon pair with sake & beer in this quaint, down-to-earth restaurant.   2"
     },
     "kyoto-101": {
       "status": "correct",
@@ -2042,14 +2042,14 @@
       "source": "https://tabelog.com/en/kyoto/A2601/A260301/26027731/dtlmenu/"
     },
     "kyoto-103": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260503/26002211/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Chinese)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=11531307203345214795&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-104": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260503/26000389/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=8433023701721421667&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-105": {
       "status": "correct",
@@ -2062,9 +2062,9 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "kyoto-107": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260503/26032840/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Japanese Cuisine)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=17035271493855125463&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-108": {
       "status": "unverified",
@@ -2077,14 +2077,14 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "kyoto-110": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26006497/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Chinese)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=16701796047058387078&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-111": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26036476/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Japanese Cuisine)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=4989194122280627023&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-112": {
       "status": "unverified",
@@ -2092,9 +2092,9 @@
       "source": "https://tabelog.com/en/kyoto/A2601/A260301/26029971/dtlmenu/"
     },
     "kyoto-113": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260302/26035247/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Chinese)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=7071238453798882842&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-114": {
       "status": "unverified",
@@ -2112,14 +2112,14 @@
       "source": "https://tabelog.com/en/kyoto/A2601/A260604/26000028/dtlmenu/"
     },
     "kyoto-117": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260401/26000319/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://jpneazy.com/restaurants/73?rwg_token=ALcMQYb8TDLFb2TZCZeqRRTfxK43ysFLaP9fK_0fNAJp7YxG-fxfITYZJxnHYfwuuVzNKkbWnWQnb2mDfafM58jgiEOVlw2R2w%3D%3D",
+      "note": "공식 페이지에 이 음식이 있다."
     },
     "kyoto-118": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260202/26039931/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Innovative)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=16460800853119497742&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-119": {
       "status": "unverified",
@@ -2127,24 +2127,24 @@
       "source": "https://tabelog.com/en/kyoto/A2601/A260202/26000621/dtlmenu/"
     },
     "kyoto-120": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26030495/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Japanese Cuisine)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=14098570252291302664&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-121": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260202/26041485/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Innovative)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=7436141805011625876&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-122": {
-      "status": "unconfirmed",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260202/26033122/dtlmenu/",
-      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다. 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=16141766245578585022&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-123": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26039000/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Chinese)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://www.hirosawa-kyoto.com/?utm_source=GBP&utm_medium=organic",
+      "note": "공식 페이지에 이 음식이 있다."
     },
     "kyoto-124": {
       "status": "correct",
@@ -2152,19 +2152,19 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "kyoto-125": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26029825/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Japanese Cuisine)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=894862364999278717&hl=en",
+      "note": "공식 페이지(http://karatu.jp/)에 이 음식이 있다."
     },
     "kyoto-126": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26026013/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Izakaya (Japanese style tavern))가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=4702899363786546259&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-127": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260202/26038357/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Chinese)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=9945771202845295071&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-128": {
       "status": "unverified",
@@ -2172,9 +2172,9 @@
       "source": "https://tabelog.com/en/kyoto/A2601/A260201/26042618/dtlmenu/"
     },
     "kyoto-129": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260203/26039593/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=3015550719160363452&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-130": {
       "status": "unverified",
@@ -2192,9 +2192,9 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "kyoto-133": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260101/26039638/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=8439747565284068228&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-134": {
       "status": "correct",
@@ -2202,9 +2202,9 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "kyoto-135": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26023068/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=9688624614093002498&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-136": {
       "status": "unverified",
@@ -2212,29 +2212,29 @@
       "source": "https://tabelog.com/en/kyoto/A2601/A260202/26000459/dtlmenu/"
     },
     "kyoto-137": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26018372/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=16239957818945249075&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-138": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260101/26040610/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Japanese Cuisine)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=2574143462023300011&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-139": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260403/26000923/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Japanese Cuisine)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=17233467866362761812&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-140": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260603/26029597/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=4413489747528142873&hl=en",
+      "note": "구글 지도 공개 문구가 이 음식을 적는다. Relaxed restaurant serving up deep-fried pork cutlets in a down-to-earth dining room.   "
     },
     "kyoto-141": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260402/26040084/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=7511451645655946917&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-142": {
       "status": "fix",
@@ -2245,19 +2245,19 @@
       }
     },
     "kyoto-143": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260501/26011319/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=4733775832002355281&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-144": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260202/26039172/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=8863646451484581366&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-145": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260202/26019438/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=5652686409188030875&hl=en",
+      "note": "구글 지도 공개 문구가 이 음식을 적는다. Intimate cafe filled with books & movie posters, serving rice dishes, sandwiches & hot dri"
     },
     "kyoto-146": {
       "status": "correct",
@@ -2265,19 +2265,19 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "kyoto-147": {
-      "status": "genre_only",
+      "status": "unverified",
       "source": "https://tabelog.com/en/kyoto/A2601/A260201/26006491/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Yakiniku (Japanese BBQ))가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-148": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26032384/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Izakaya (Japanese style tavern))가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=15081841896794390273&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-149": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26041273/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Izakaya (Japanese style tavern))가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=11566995803222078760&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-150": {
       "status": "correct",
@@ -2295,14 +2295,14 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "kyoto-153": {
-      "status": "unconfirmed",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260304/26001618/dtlmenu/",
-      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다. 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=17313994089237639032&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-154": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26021262/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Izakaya (Japanese style tavern))가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=8014132849273907560&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-155": {
       "status": "correct",
@@ -2320,24 +2320,24 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "kyoto-158": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26031016/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Izakaya (Japanese style tavern))가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=11790201431363454259&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-159": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260203/26030601/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=5614739330656938348&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-160": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260203/26010910/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=8204346492541130960&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-161": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26000829/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=11420048742519586874&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-162": {
       "status": "correct",
@@ -2345,9 +2345,9 @@
       "note": "영문 메뉴에 육회(Yukke)가 있다."
     },
     "kyoto-163": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260203/26040022/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Izakaya (Japanese style tavern))가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=3499207347594609255&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-164": {
       "status": "correct",
@@ -2364,9 +2364,9 @@
       }
     },
     "kyoto-166": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260101/26021764/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://www.oc-ogawa.co.jp/shop/",
+      "note": "공식 페이지에 이 음식이 있다."
     },
     "kyoto-167": {
       "status": "correct",
@@ -2374,9 +2374,9 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "kyoto-168": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260101/26042786/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Izakaya (Japanese style tavern))가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=13839592833107371619&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-169": {
       "status": "fix",
@@ -2403,19 +2403,19 @@
       "source": "https://tabelog.com/en/kyoto/A2601/A260101/26000863/dtlmenu/"
     },
     "kyoto-172": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/kyoto/A2601/A260101/26002071/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Japanese traditional sweets)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://www.kameyamutsu.jp/",
+      "note": "공식 페이지에 이 음식이 있다."
     },
     "kyoto-173": {
-      "status": "genre_only",
+      "status": "unverified",
       "source": "https://tabelog.com/en/kyoto/A2601/A260101/26006790/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Cafe featuring Japanese sweets)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-174": {
-      "status": "genre_only",
+      "status": "unverified",
       "source": "https://tabelog.com/en/kyoto/A2601/A260101/26022799/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-175": {
       "status": "correct",
@@ -2431,9 +2431,9 @@
       }
     },
     "kyoto-177": {
-      "status": "genre_only",
+      "status": "unverified",
       "source": "https://tabelog.com/en/kyoto/A2601/A260403/26000403/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-178": {
       "status": "unverified",
@@ -2449,14 +2449,14 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "kyoto-181": {
-      "status": "genre_only",
+      "status": "unverified",
       "source": "https://tabelog.com/en/kyoto/A2601/A260403/26043394/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Udon (Wheat noodles))가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-182": {
-      "status": "genre_only",
+      "status": "unverified",
       "source": "https://tabelog.com/en/kyoto/A2601/A260403/26023738/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-183": {
       "status": "correct",
@@ -2484,9 +2484,9 @@
       "note": "확인 필요. 타베로그 영문 페이지를 열지 못했다."
     },
     "kyoto-187": {
-      "status": "genre_only",
+      "status": "unverified",
       "source": "https://tabelog.com/en/kyoto/A2601/A260403/26002718/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Japanese Cuisine)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kyoto-188": {
       "status": "unverified",
@@ -2506,24 +2506,24 @@
       "note": "확인 필요. 타베로그 영문 페이지를 열지 못했다."
     },
     "kobe-001": {
-      "status": "unconfirmed",
-      "source": "https://tabelog.com/en/hyogo/A2801/A280101/28000106/dtlmenu/",
-      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다. 확인 필요."
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=8014203383370559515&hl=en",
+      "note": "구글 지도 공개 문구가 이 음식을 적는다. Sandwiches & pastries in a storied German bakery & cafe set in a former church with white "
     },
     "kobe-002": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/hyogo/A2801/A280102/28000884/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Chinese)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=7585522683107397721&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kobe-003": {
-      "status": "genre_only",
+      "status": "unverified",
       "source": "https://tabelog.com/en/hyogo/A2801/A280103/28006575/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kobe-004": {
-      "status": "unconfirmed",
-      "source": "https://tabelog.com/en/hyogo/A2801/A280101/28000954/dtlmenu/",
-      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다. 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=8278835397755998982&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kobe-005": {
       "status": "correct",
@@ -2531,9 +2531,9 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "kobe-006": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/hyogo/A2801/A280102/28000947/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=5464853522272701238&hl=en",
+      "note": "구글 지도 공개 문구가 이 음식을 적는다. Cantonese-recipe fried gyoza dumplings & pork steamed buns in a casual cafe with an open k"
     },
     "kobe-007": {
       "status": "correct",
@@ -2571,14 +2571,14 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "kobe-014": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/hyogo/A2801/A280102/28000650/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=16029639196709618620&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kobe-015": {
-      "status": "unconfirmed",
-      "source": "https://tabelog.com/en/hyogo/A2801/A280101/28000615/dtlmenu/",
-      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다. 확인 필요."
+      "status": "correct",
+      "source": "https://www.mouriya.co.jp/",
+      "note": "공식 페이지에 이 음식이 있다."
     },
     "kobe-016": {
       "status": "correct",
@@ -2617,14 +2617,14 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "kobe-022": {
-      "status": "unconfirmed",
-      "source": "https://tabelog.com/en/hyogo/A2801/A280101/28004087/dtlmenu/",
-      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다. 확인 필요."
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=6021112084175066680&hl=en",
+      "note": "구글 지도 공개 문구가 이 음식을 적는다. Classic French pastries & light lunches in a chic/casual cafe with rustic decor & exposed "
     },
     "kobe-023": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/hyogo/A2801/A280101/28060647/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=4052083110137100163&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kobe-024": {
       "status": "unverified",
@@ -2632,19 +2632,19 @@
       "source": "https://tabelog.com/en/hyogo/A2801/A280101/28001625/dtlmenu/"
     },
     "kobe-025": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/hyogo/A2803/A280301/28001357/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Cake)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=1501679150619229747&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kobe-026": {
-      "status": "unconfirmed",
-      "source": "https://tabelog.com/en/hyogo/A2804/A280401/28000374/dtlmenu/",
-      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다. 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=14704887228210169699&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kobe-027": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/hyogo/A2804/A280401/28031883/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=4072536056309844922&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kobe-028": {
       "status": "correct",
@@ -2662,14 +2662,14 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "kobe-031": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/hyogo/A2801/A280106/28025768/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Stand-up bar)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=10281105234232242805&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kobe-032": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/hyogo/A2801/A280102/28000918/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Yakiniku (Japanese BBQ))가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=5087958474330908315&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kobe-033": {
       "status": "correct",
@@ -2702,14 +2702,14 @@
       "source": "https://tabelog.com/en/hyogo/A2801/A280101/28005803/dtlmenu/"
     },
     "kobe-038": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/hyogo/A2801/A280112/28027412/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Japanese traditional sweets)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://tansan.co.jp/",
+      "note": "공식 페이지에 이 음식이 있다."
     },
     "kobe-039": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/hyogo/A2801/A280112/28044218/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://arima-stagione.jp/",
+      "note": "공식 페이지에 이 음식이 있다."
     },
     "kobe-040": {
       "status": "unverified",
@@ -2722,9 +2722,9 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "kobe-042": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/hyogo/A2801/A280102/28009951/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=962394482290028395&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kobe-043": {
       "status": "correct",
@@ -2752,9 +2752,9 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "kobe-048": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/hyogo/A2801/A280102/28053397/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Sushi)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=6611366882808610394&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kobe-049": {
       "status": "correct",
@@ -2767,48 +2767,48 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "kobe-051": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/hyogo/A2801/A280102/28048384/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Chinese)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=17083067228842668980&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kobe-052": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/hyogo/A2801/A280101/28045408/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=545476692816670962&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kobe-053": {
       "status": "unverified",
       "note": "확인 필요. retty 페이지가 열리지 않고, 타베로그 영문 페이지는 전복·대하 후기만 보여 카니타마로 바꾼 내용은 되돌렸다."
     },
     "kobe-054": {
-      "status": "unconfirmed",
-      "source": "https://tabelog.com/en/hyogo/A2801/A280101/28045860/dtlmenu/",
-      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다. 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=18330144321793175223&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kobe-055": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/hyogo/A2803/A280302/28064476/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=11049880221307788152&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kobe-056": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/hyogo/A2803/A280302/28010196/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=11645989647559509789&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kobe-057": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/hyogo/A2803/A280301/28006932/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=18212069635589569865&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kobe-058": {
-      "status": "unconfirmed",
-      "source": "https://tabelog.com/en/hyogo/A2803/A280301/28064963/dtlmenu/",
-      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다. 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=526101463169712491&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kobe-059": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/hyogo/A2803/A280301/28069327/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=8490120392849091599&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "kobe-060": {
       "status": "fix",
@@ -2824,14 +2824,14 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "kobe-062": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/hyogo/A2803/A280302/28058371/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Izakaya (Japanese style tavern))가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=3215606200232925754&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "nara-001": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/nara/A2901/A290101/29008456/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=4131753742139846190&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "nara-002": {
       "status": "unverified",
@@ -2897,24 +2897,24 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "nara-016": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/nara/A2901/A290101/29007516/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=16947665511496280812&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "nara-017": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/nara/A2901/A290101/29012612/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=11174650697522134876&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "nara-018": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/nara/A2901/A290101/29000753/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://hiraso.jp/shop/shop-nara/",
+      "note": "공식 페이지에 이 음식이 있다."
     },
     "nara-019": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/nara/A2901/A290101/29000615/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Cafe)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=11017317038791907565&hl=en",
+      "note": "구글 지도 공개 문구가 이 음식을 적는다. Light rice dishes & soups, plus renowned lemon & cheese cakes, in a cozy space with tatami"
     },
     "nara-020": {
       "status": "correct",
@@ -2922,19 +2922,19 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "nara-021": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/nara/A2901/A290101/29014444/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=4483389256223460047&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "nara-022": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/nara/A2905/A290501/29008812/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르(Japanese traditional sweets)가 카테고리와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=9412201621940802632&hl=en",
+      "note": "구글 지도 공개 문구가 이 음식을 적는다. Snug shop offering kudzu-based confections such as kuzukiri & kuzumochi, plus live demonst"
     },
     "nara-023": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/nara/A2905/A290501/29001686/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=7907346791701780967&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "nara-024": {
       "status": "unverified",
@@ -2947,9 +2947,9 @@
       "note": "영문 메뉴에 현재 대표 메뉴가 있다."
     },
     "nara-026": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/nara/A2901/A290101/29001366/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "correct",
+      "source": "https://dandannara.com/",
+      "note": "공식 페이지에 이 음식이 있다."
     },
     "nara-027": {
       "status": "fix",
@@ -2960,9 +2960,9 @@
       }
     },
     "nara-028": {
-      "status": "genre_only",
-      "source": "https://tabelog.com/en/nara/A2905/A290503/29014703/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=2204829709495839987&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     },
     "nara-029": {
       "status": "correct",
@@ -2975,9 +2975,9 @@
       "source": "https://tabelog.com/en/nara/A2901/A290102/29014001/dtlmenu/"
     },
     "nara-031": {
-      "status": "genre_only",
+      "status": "unverified",
       "source": "https://tabelog.com/en/nara/A2901/A290101/29011976/dtlmenu/",
-      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다. 음식 이름은 확인 필요."
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
     }
   }
 }
