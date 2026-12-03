@@ -76,6 +76,7 @@ a { color: #1d70b8; }
 .pcredit a { color: inherit; text-decoration: underline; }
 .pattr { font-size: 10.5px; color: var(--muted); line-height: 1.3; margin-top: 2px; }
 .pattr a { color: inherit; text-decoration: underline dotted; }
+.leaflet-popup.popup-below .leaflet-popup-tip-container { top: 0; margin-top: -20px; transform: rotate(180deg); }
 .pphoto { margin: 0 0 8px; }
 .pphoto img.food { display: block; width: 100%; height: 148px; object-fit: cover; border-radius: 10px; background: #eee; }
 .pp .dish, .pcard .dish { font-weight: 800; font-size: 14.5px; margin-top: 4px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
@@ -501,8 +502,16 @@ button, .chip, .cta, a { touch-action: manipulation; }
 .pc-m { font-size: 13px; color: var(--muted); margin-top: 2px; }
 .pcard .badges { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 5px; }
 .pc-why { font-size: 14px; line-height: 1.5; margin-top: 8px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.pc-btns { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; margin-top: 10px; }
-.pc-btns .cta { padding: 12px 6px; font-size: 15px; border-radius: 12px; }
+.menuline { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin-top: 3px; }
+.menuname { font-size: 18px; font-weight: 800; line-height: 1.25; letter-spacing: -0.02em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.menuname .dja { display: inline; margin-left: 4px; font-size: 12px; font-weight: 650; color: var(--muted); }
+.menuname.catfall { font-size: 15px; font-weight: 650; color: var(--muted); }
+.menuyen { font-size: 16px; font-weight: 800; line-height: 1.25; }
+.menugloss { margin-top: 2px; color: var(--muted); font-size: 13px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.pc-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+.pc-btns .cta { flex: 1 1 0; padding: 12px 6px; font-size: 15px; border-radius: 12px; min-height: 44px; }
+.leaflet-popup .pp a.cta.nav,
+.pcard a.cta.nav { display: inline-flex; align-items: center; justify-content: center; gap: 4px; flex: 0 0 auto; width: auto; min-width: 36px; min-height: 36px; padding: 6px 10px; font-size: 13px; font-weight: 650; background: transparent !important; color: var(--ink) !important; border: 1px solid var(--line); }
 .pc-btns .cta.more { background: var(--chip); color: var(--ink); border: 1px solid var(--line); }
 .pin.sel { transform: scale(1.25); box-shadow: 0 0 0 3px #1a73e8, 0 2px 8px #0006; }
 .sdot { position: absolute; right: -2px; top: -2px; width: 11px; height: 11px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 1px 2px #0004; }
@@ -798,7 +807,7 @@ body { word-break: keep-all; overflow-wrap: anywhere; }
   .item .dish { font-size: 14px; }
   .tbs { min-width: 44px; }
   .tbs b { font-size: 15px; }
-  .pc-btns { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
+  .pc-btns { display: flex; }
   .pcard { max-height: 58%; }
   .pc-t b { font-size: 15px; }
 }
@@ -806,6 +815,8 @@ body.hasnav .pcard { bottom: calc(var(--tabh, 64px) + 58px + env(safe-area-inset
 @media (max-height: 700px) {
   .pcard .pc-why { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
   .pcard .serves { -webkit-line-clamp: 1; }
+  .pcard { max-height: 74%; }
+  .pc-photo img.food { height: 88px; }
 }
 @media (max-width: 860px) {
   body.hasnav:not(.mapbig) .app { height: calc(100dvh - var(--tabh) - 120px); }
