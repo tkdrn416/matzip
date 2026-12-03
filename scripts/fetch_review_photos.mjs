@@ -36,7 +36,30 @@ function kata(s) {
 }
 
 function squeeze(s) {
-  return kata(nameCore(s).replace(/専門店/g, "").replace(/[（）()「」『』・･\-－−—~〜/／ー]/g, ""));
+  return kata(nameCore(s).replace(/専門店/g, "").replace(/[（）()「」『』・･\-－−—~〜/／ー]/g, ""))
+    .replace(/[A-Za-z]/g, (ch) => ch.toLowerCase());
+}
+
+function latinKey(s) {
+  return norm(s).toLowerCase().replace(/[^a-z0-9]/g, "");
+}
+
+function placeTitle(s) {
+  return norm(s).replace(/\s*-\s*Google マップ.*$/, "").split(/[|｜]/)[0];
+}
+
+// 본점·총본점·지점·점, 그리고 ○○점은 가게 이름과 따로 둔다.
+function branchClass(s) {
+  const compact = placeTitle(s).replace(/[\s・･]/g, "");
+  if (/別館$/.test(compact)) return "別館";
+  if (/本館$/.test(compact)) return "本館";
+  if (/分店$/.test(compact)) return "分店";
+  if (/総本店$/.test(compact)) return "総本店";
+  if (/本店$/.test(compact)) return "本店";
+  if (/支店$/.test(compact)) return "支店";
+  if (/専門店$/.test(compact)) return "";
+  if (/店$/.test(compact)) return "店";
+  return "";
 }
 
 function oneGap(a, b) {
@@ -66,7 +89,17 @@ function nearName(name, title) {
   if (n.length >= 4 && t.startsWith(n) && !otherShop(t.slice(n.length))) return true;
   if (t.length >= 4 && n.startsWith(t) && !otherShop(n.slice(t.length))) return true;
   if (n.length >= 3 && t.startsWith(n) && /^[\u30A1-\u30F6ー]+$/.test(t.slice(n.length))) return true;
-  return oneGap(n, t);
+  if (oneGap(n, t)) return true;
+  return tokenSetMatch(name, title);
+}
+
+// 伊勢丹과 JR처럼 글자 순서만 다른 같은 가게. 글자 주머니가 같아야 한다.
+function tokenSetMatch(name, title) {
+  const bag = (s) => [...placeTitle(s).replace(/\d+\s*(?:階|F|Ｆ)/gi, "").replace(/[\s・･\-－−—~〜/／]/g, "").toLowerCase()].sort().join("");
+  const a = bag(name);
+  const b = bag(title);
+  if (a.length < 4 || a !== b) return false;
+  return /[\u3040-\u30ff\u4e00-\u9fff]|[a-z]{3,}/.test(a);
 }
 
 function nums(s) {
@@ -90,11 +123,12 @@ function fullStreet(shop, google) {
   return hasSeq(nums(google), street);
 }
 
-// 지번이 없어도, 지점 말만 다른 같은 이름이고 좌표가 60m 안이면 그 가게다.
-// 한 글자 차이(oneGap)나 별관·다른 가게 이름은 좌표가 가까워도 받지 않는다.
-function nameForPlace(name, title) {
+// 지번이 같으면 지점 말이 달라도 그 가게다.
+// 지번이 다르거나 숫자가 없으면, 지점 말(本店·総本店·支店·店)이 같을 때만 60m 안을 본다.
+// 별관·한 글자 차이·다른 가게 이름은 좌표가 가까워도 받지 않는다.
+function baseName(name, title) {
   const n = squeeze(name);
-  const raw = norm(title).replace(/\s*-\s*Google マップ.*$/, "").split(/[|｜]/)[0];
+  const raw = placeTitle(title);
   const t = squeeze(raw);
   if (!n || !t) return false;
   const mark = (s) => (norm(s).match(/別館|本館|分店/g) || []).join(",");
@@ -111,6 +145,91 @@ function nameForPlace(name, title) {
   return a.length >= 2 && a === b;
 }
 
+function nameForPlace(name, title) {
+  if (branchClass(name) !== branchClass(title)) return false;
+  return baseName(name, title);
+}
+
+const KANA_ROMA = {
+  ア: "a", イ: "i", ウ: "u", エ: "e", オ: "o",
+  カ: "ka", キ: "ki", ク: "ku", ケ: "ke", コ: "ko",
+  サ: "sa", シ: "shi", ス: "su", セ: "se", ソ: "so",
+  タ: "ta", チ: "chi", ツ: "tsu", テ: "te", ト: "to",
+  ナ: "na", ニ: "ni", ヌ: "nu", ネ: "ne", ノ: "no",
+  ハ: "ha", ヒ: "hi", フ: "fu", ヘ: "he", ホ: "ho",
+  マ: "ma", ミ: "mi", ム: "mu", メ: "me", モ: "mo",
+  ヤ: "ya", ユ: "yu", ヨ: "yo", ラ: "ra", リ: "ri", ル: "ru", レ: "re", ロ: "ro",
+  ワ: "wa", ヲ: "o", ン: "n", ガ: "ga", ギ: "gi", グ: "gu", ゲ: "ge", ゴ: "go",
+  ザ: "za", ジ: "ji", ズ: "zu", ゼ: "ze", ゾ: "zo",
+  ダ: "da", ヂ: "ji", ヅ: "zu", デ: "de", ド: "do",
+  バ: "ba", ビ: "bi", ブ: "bu", ベ: "be", ボ: "bo",
+  パ: "pa", ピ: "pi", プ: "pu", ペ: "pe", ポ: "po", ヴ: "vu",
+};
+
+function kanaToRomaji(s) {
+  const src = kata(norm(s)).replace(/[\s・･]/g, "");
+  if (/[\u4E00-\u9FFF]/.test(src)) return "";
+  let out = "";
+  for (let i = 0; i < src.length; i++) {
+    const ch = src[i];
+    const next = src[i + 1];
+    if (ch === "ッ") {
+      const tail = KANA_ROMA[next];
+      if (!tail) return "";
+      out += tail[0];
+      continue;
+    }
+    if (next && "ャュョァィゥェォ".includes(next) && KANA_ROMA[ch]) {
+      const head = KANA_ROMA[ch];
+      const small = { ャ: "ya", ュ: "yu", ョ: "yo", ァ: "a", ィ: "i", ゥ: "u", ェ: "e", ォ: "o" }[next];
+      if (!/[aiueo]$/.test(head)) return "";
+      out += head.slice(0, -1) + small;
+      i += 1;
+      continue;
+    }
+    if (KANA_ROMA[ch]) {
+      out += KANA_ROMA[ch];
+      continue;
+    }
+    if (ch === "ー") {
+      const vow = out.match(/[aeiou]/g);
+      if (vow) out += vow[vow.length - 1];
+      continue;
+    }
+    if (/[0-9a-z]/i.test(ch)) {
+      out += ch.toLowerCase();
+      continue;
+    }
+    return "";
+  }
+  return out;
+}
+
+function aliasesOf(place) {
+  const out = [];
+  const en = (place && place.name_en || "").trim();
+  if (en) out.push(en);
+  const roma = kanaToRomaji(place && place.name_ja || "");
+  if (roma && roma !== latinKey(en)) out.push(roma);
+  return out;
+}
+
+// 영문·로마자 별칭. 짧은 이름은 제목의 영문과 똑같을 때만, 가게 한자가 같이 있으면 그 말도 본다.
+function aliasMatch(title, extras, nameJa) {
+  const titleLatin = latinKey(placeTitle(title));
+  const ja = norm(nameJa).replace(/[\s・･\-－−]/g, "");
+  const blob = placeTitle(title).replace(/[\s・･\-－−]/g, "");
+  const jaHit = ja.length >= 1 && blob.includes(ja);
+  for (const extra of extras || []) {
+    const key = latinKey(extra);
+    if (key.length < 3 || !titleLatin) continue;
+    if (titleLatin === key) return true;
+    if (key.length >= 6 && titleLatin.length >= 6 && (titleLatin.includes(key) || key.includes(titleLatin))) return true;
+    if (jaHit && titleLatin.includes(key)) return true;
+  }
+  return false;
+}
+
 function metersBetween(a, b) {
   if (!a || !b || !Number.isFinite(+a.lat) || !Number.isFinite(+b.lat) || !Number.isFinite(+a.lng) || !Number.isFinite(+b.lng)) return Infinity;
   const R = 6371000;
@@ -124,14 +243,23 @@ function metersBetween(a, b) {
 
 const COORD_M = 60;
 
-function decide(name, shopAddr, title, googleAddr, shopLL, googleLL) {
-  const named = nearName(name, title || "");
+function decide(name, shopAddr, title, googleAddr, shopLL, googleLL, extras) {
+  const named = nearName(name, title || "") || aliasMatch(title || "", extras, name);
+  const base = baseName(name, title || "") || named;
   const street = fullStreet(shopAddr, googleAddr);
   const shopHasNums = nums(shopAddr).length > 0;
-  if (named && (street || !shopHasNums)) return "photos";
-  if (nameForPlace(name, title || "") && metersBetween(shopLL, googleLL) <= COORD_M) return "photos";
-  if (shopHasNums && !street) return "address";
-  if (!named) return "name";
+  const googleHasNums = nums(googleAddr || "").length > 0;
+  const close = metersBetween(shopLL, googleLL) <= COORD_M;
+  const branchOk = branchClass(name) === branchClass(title || "");
+  if (street && (named || base)) return "photos";
+  if (!shopHasNums || !googleHasNums) {
+    if (branchOk && (named || base) && close) return "photos";
+    if (!(named || base)) return "name";
+    return "address";
+  }
+  if (branchOk && base && close) return "photos";
+  if (!street) return "address";
+  if (!(named || base)) return "name";
   return "address";
 }
 
@@ -164,6 +292,12 @@ function selfTest() {
     ["空 鶴橋総本店", "大阪府大阪市天王寺区下味原町1-10", "鶴橋ホルモン - Google マップ", "住所: 日本、〒543-0025 大阪府大阪市天王寺区下味原町１−１０", "name", { lat: 34.6640, lng: 135.5280 }, { lat: 34.6641, lng: 135.5281 }],
     ["芳汕", "京都府京都市西京区嵐山中尾下町27-4-1", "手打ち蕎麦 芳汕 - Google マップ", "住所: 日本、〒616-0004 京都府京都市西京区嵐山中尾下町２７−４", "photos", { lat: 35.010445, lng: 135.679123 }, { lat: 35.01060, lng: 135.67920 }],
     ["芳汕", "京都府京都市西京区嵐山中尾下町27-4-1", "手打ち蕎麦 芳汕 - Google マップ", "住所: 日本、〒616-0004 京都府京都市西京区嵐山中尾下町２７−４", "address", { lat: 35.010445, lng: 135.679123 }, { lat: 35.01400, lng: 135.679123 }],
+    ["空 鶴橋総本店", "大阪府大阪市天王寺区下味原町1-10", "空 鶴橋支店 - Google マップ", "住所: 日本、〒543-0025 大阪府大阪市天王寺区下味原町２−３", "address", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }],
+    ["無鉄砲 大阪店", "大阪府大阪市浪速区戎本町1-5-21", "無鉄砲 大阪支店 - Google マップ", "住所: 日本、〒556-0013 大阪府大阪市浪速区戎本町２−１", "address", { lat: 34.65900, lng: 135.50500 }, { lat: 34.659216, lng: 135.50500 }],
+    ["空 鶴橋総本店", "大阪府大阪市天王寺区下味原町1-10", "空 鶴橋支店 - Google マップ", "住所: 日本、〒543-0025 大阪府大阪市天王寺区下味原町１−１０", "photos"],
+    ["芳汕", "京都府京都市西京区嵐山中尾下町", "手打ち蕎麦 芳汕 - Google マップ", "住所: 日本、〒616-0004 京都府京都市西京区嵐山中尾下町", "address", { lat: 35.010445, lng: 135.679123 }, { lat: 35.014792, lng: 135.679123 }],
+    ["芳汕", "京都府京都市西京区嵐山中尾下町", "手打ち蕎麦 芳汕 - Google マップ", "住所: 日本、〒616-0004 京都府京都市西京区嵐山中尾下町", "address", { lat: 35.010445, lng: 135.679123 }, null],
+    ["芳汕", "京都府京都市西京区嵐山中尾下町", "手打ち蕎麦 芳汕 - Google マップ", "住所: 日本、〒616-0004 京都府京都市西京区嵐山中尾下町", "photos", { lat: 35.010445, lng: 135.679123 }, { lat: 35.01060, lng: 135.67920 }],
   ];
   let bad = 0;
   for (const [name, addr, title, gaddr, want, shopLL, googleLL] of cases) {
@@ -223,6 +357,45 @@ function selfTest() {
   if (captionProblem("an £ be", rikuro) !== "" || captionProblem("£4", rikuro) !== "" || captionProblem("OXFORD", rikuro) !== "" || captionProblem("GEREEM Maen", rikuro) !== "") {
     bad++;
     console.error("FAIL symbol noise");
+  }
+  const shiten = metersBetween({ lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 });
+  const shiten2 = metersBetween({ lat: 34.65900, lng: 135.50500 }, { lat: 34.659216, lng: 135.50500 });
+  const far = metersBetween({ lat: 35.010445, lng: 135.679123 }, { lat: 35.014792, lng: 135.679123 });
+  if (shiten < 16 || shiten > 18 || shiten2 < 23 || shiten2 > 25 || far < 470 || far > 500) {
+    bad++;
+    console.error("FAIL distances", shiten, shiten2, far);
+  }
+  if (kanaToRomaji("フクナガ901") !== "fukunaga901") {
+    bad++;
+    console.error("FAIL romaji", kanaToRomaji("フクナガ901"));
+  }
+  const arabica = decide(
+    "アラビカ京都 嵐山", "京都府京都市右京区嵯峨天龍寺芒ノ馬場町3-47",
+    "% ARABICA Kyoto Arashiyama - Google マップ",
+    "住所: 日本、〒616-8385 京都府京都市右京区嵯峨天龍寺芒ノ馬場町３−４７",
+    null, null, ["% Arabica Kyoto Arashiyama"],
+  );
+  const fuku = decide(
+    "フクナガ901", "京都府京都市下京区烏丸通塩小路下る東塩小路町901",
+    "FUKUNAGA901 - Google マップ",
+    "住所: 日本、〒600-8216 京都府京都市下京区東塩小路町９０１番地",
+    null, null, ["Fukunaga 901"],
+  );
+  const sen = decide(
+    "杦", "京都府京都市下京区五条通柳馬場上ル塩竈町379",
+    "杦-SEN- - Google マップ",
+    "住所: 日本、〒600-8103 京都府京都市下京区柳馬場上ル塩竈町３７９",
+    null, null, ["Sen"],
+  );
+  const morita = decide(
+    "モリタ屋 JR京都伊勢丹店", "京都府京都市下京区烏丸通塩小路下る東塩小路町901",
+    "モリタ屋 伊勢丹 JR京都店 11F - Google マップ",
+    "住所: 日本、〒600-8711 京都府京都市下京区東塩小路町９０１",
+    null, null,
+  );
+  if (arabica !== "photos" || fuku !== "photos" || sen !== "photos" || morita !== "photos") {
+    bad++;
+    console.error("FAIL alias", arabica, fuku, sen, morita);
   }
   if (bad) process.exit(1);
   console.log("self-test ok", cases.length);
@@ -369,10 +542,14 @@ function searchQueries(place) {
   const area = (addr.match(/^.+?[市区町村]/) || [""])[0];
   const name = (place.name_ja || "").trim();
   const bare = name.replace(/\s*(総本店|本店|支店|本舗)$/g, "").trim();
+  const en = (place.name_en || "").trim();
   const qs = [`${name} ${addr}`, `${name} ${area}`];
+  if (en && latinKey(en) !== latinKey(name)) qs.push(`${en} ${area}`);
+  const roma = kanaToRomaji(name);
+  if (roma && latinKey(roma) !== latinKey(en)) qs.push(`${roma} ${area}`);
   if (bare && bare !== name) qs.push(`${bare} ${area}`);
   if (bare && !/(本店|支店)/.test(name)) qs.push(`${bare} 本店 ${area}`);
-  return [...new Set(qs.map((s) => s.replace(/\s+/g, " ").trim()).filter(Boolean))].slice(0, 3);
+  return [...new Set(qs.map((s) => s.replace(/\s+/g, " ").trim()).filter(Boolean))].slice(0, 4);
 }
 
 async function shot(page, place) {
@@ -412,7 +589,7 @@ async function shot(page, place) {
       glat: googleLL && googleLL.lat, glng: googleLL && googleLL.lng, query: q,
     };
     if (last.blocked) return { ...last, photos: [], files: [] };
-    const why = decide(place.name_ja, place.address_ja, first.title, first.address, { lat: place.lat, lng: place.lng }, googleLL);
+    const why = decide(place.name_ja, place.address_ja, first.title, first.address, { lat: place.lat, lng: place.lng }, googleLL, aliasesOf(place));
     last.why = why;
     if (why !== "photos") continue;
     const collectPhotos = () => page.evaluate(() => {
@@ -548,6 +725,29 @@ function writeIndex(data, restaurants) {
   return Object.keys(out).length;
 }
 
+function recheck() {
+  const restaurants = JSON.parse(readFileSync(restaurantsPath, "utf8"));
+  const byId = new Map(restaurants.map((r) => [r.id, r]));
+  const data = loadProgress();
+  const drops = [];
+  for (const place of restaurants) {
+    if (!localFiles(place.id).length) continue;
+    const row = data.places[place.id] || {};
+    const googleLL = row.glat != null ? { lat: row.glat, lng: row.glng } : null;
+    const why = decide(place.name_ja, place.address_ja, row.title || "", row.address || "", { lat: place.lat, lng: place.lng }, googleLL, aliasesOf(place));
+    const dist = Math.round(metersBetween({ lat: place.lat, lng: place.lng }, googleLL));
+    if (row.source === "official-site") {
+      console.log("official", place.id, why, dist);
+      continue;
+    }
+    if (why !== "photos") {
+      drops.push(place.id);
+      console.log("drop", place.id, why, dist, (row.title || "").slice(0, 60));
+    }
+  }
+  console.log("would drop", drops.length, drops.join(","));
+}
+
 function audit() {
   const restaurants = JSON.parse(readFileSync(restaurantsPath, "utf8"));
   const byId = new Map(restaurants.map((r) => [r.id, r]));
@@ -574,6 +774,7 @@ function audit() {
       place.name_ja, place.address_ja, row.title || "", row.address || "",
       { lat: place.lat, lng: place.lng },
       row.glat != null ? { lat: row.glat, lng: row.glng } : null,
+      aliasesOf(place),
     );
     if (why !== "photos") {
       const dir = path.join(photoRoot, id);
@@ -663,7 +864,7 @@ async function fallbackUrls(place) {
       if (!resp.ok) continue;
       const html = await resp.text();
       const title = (html.match(/<title[^>]*>([^<]+)/i) || [])[1] || "";
-      if (!nearName(place.name_ja, title) && !html.includes(place.name_ja)) continue;
+      if (!nearName(place.name_ja, title) && !html.includes(place.name_ja) && !aliasMatch(title, aliasesOf(place), place.name_ja)) continue;
       const metas = [...html.matchAll(/<meta\b[^>]*>/gi)].map((m) => m[0]);
       for (const tag of metas) {
         if (!/property=["']og:image["']/i.test(tag)) continue;
@@ -681,7 +882,7 @@ async function fallbackUrls(place) {
 }
 
 function parseArgs(argv) {
-  const out = { selfTest: false, ids: null, limit: Infinity, listRetry: false, audit: false, index: false, scan: false };
+  const out = { selfTest: false, ids: null, limit: Infinity, listRetry: false, audit: false, index: false, scan: false, recheck: false, empty: false };
   for (let i = 2; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--self-test") out.selfTest = true;
@@ -689,6 +890,8 @@ function parseArgs(argv) {
     else if (a === "--audit") out.audit = true;
     else if (a === "--index") out.index = true;
     else if (a === "--scan") out.scan = true;
+    else if (a === "--recheck") out.recheck = true;
+    else if (a === "--empty") out.empty = true;
     else if (a === "--ids") out.ids = new Set(argv[++i].split(","));
     else if (a === "--limit") out.limit = Number(argv[++i]);
   }
@@ -699,6 +902,10 @@ async function main() {
   const args = parseArgs(process.argv);
   if (args.selfTest) {
     selfTest();
+    return;
+  }
+  if (args.recheck) {
+    recheck();
     return;
   }
   if (args.audit) {
@@ -737,7 +944,7 @@ async function main() {
         ids.push(place.id);
         continue;
       }
-      if (decide(place.name_ja, place.address_ja, prev.title || "", prev.address) === "photos" && !localFiles(place.id).length) ids.push(place.id);
+      if (decide(place.name_ja, place.address_ja, prev.title || "", prev.address, { lat: place.lat, lng: place.lng }, prev.glat != null ? { lat: prev.glat, lng: prev.glng } : null, aliasesOf(place)) === "photos" && !localFiles(place.id).length) ids.push(place.id);
     }
     console.log(ids.join(","));
     return;
@@ -751,6 +958,7 @@ async function main() {
   const todo = restaurants.filter((r) => {
     if (args.ids && !args.ids.has(r.id)) return false;
     const prev = data.places[r.id];
+    if (args.empty) return !localFiles(r.id).length;
     if (!args.ids && localFiles(r.id).length) return false;
     if (!args.ids && prev && Object.prototype.hasOwnProperty.call(prev, "glat")) return false;
     return true;
