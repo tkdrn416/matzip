@@ -1248,7 +1248,7 @@
     if (!rev) return;
     ensureLb();
     if (lbGhostEl) lbGhostEl.hidden = true;
-    lbGhostUntil = 0;
+    lbGhostLeft = 0;
     lbGhostRect = null;
     clearTimeout(lbGhostTimer);
     const was = lbOn;
@@ -1278,9 +1278,10 @@
       history.replaceState({ place: history.state.place || null, photo: lbRec.id, photoIndex: n }, "");
     }
   }
-  // 닫은 뒤 400ms 동안, 닫기 버튼이 있던 자리의 탭은 뒤의 링크나 지도로 내려가지 않는다.
+  // 닫은 뒤 약 350ms 동안, 닫기 버튼이 있던 자리의 탭은 뒤의 링크나 지도로 내려가지 않는다.
+  // 이벤트 루프가 막힌 시간은 세지 않는다. 닫기 클릭이 늦어도 막이 먼저 걷히지 않게.
   const LB_GHOST_MS = 400;
-  let lbGhostUntil = 0, lbGhostRect = null, lbGhostEl = null, lbGhostTimer = 0, lbGhostPtrs = 0;
+  let lbGhostLeft = 0, lbGhostTickAt = 0, lbGhostRect = null, lbGhostEl = null, lbGhostTimer = 0, lbGhostPtrs = 0;
   function ghostPoint(e) {
     const t = (e.changedTouches && e.changedTouches[0]) || (e.touches && e.touches[0]);
     const x = t ? t.clientX : e.clientX;
@@ -1288,7 +1289,7 @@
     return Number.isFinite(x) && Number.isFinite(y) ? { x: x, y: y } : null;
   }
   function eatGhost(e) {
-    if (lbOn || !lbGhostRect || Date.now() > lbGhostUntil) return;
+    if (lbOn || !lbGhostRect || lbGhostLeft <= 0) return;
     const p = ghostPoint(e);
     if (!p) return;
     const r = lbGhostRect;
@@ -1298,12 +1299,22 @@
     if (e.stopImmediatePropagation) e.stopImmediatePropagation();
   }
   function retireGhost() {
-    lbGhostUntil = 0;
+    lbGhostLeft = 0;
     lbGhostRect = null;
+    clearTimeout(lbGhostTimer);
     if (!lbGhostEl || lbGhostPtrs) return;
     lbGhostEl.style.pointerEvents = "none";
     const el = lbGhostEl;
     requestAnimationFrame(() => { el.hidden = true; });
+  }
+  function ghostTick() {
+    if (!lbGhostRect) return;
+    const now = Date.now();
+    const gap = now - lbGhostTickAt;
+    lbGhostTickAt = now;
+    if (gap > 0 && gap < 150) lbGhostLeft -= gap;
+    if (lbGhostLeft <= 0) { retireGhost(); return; }
+    lbGhostTimer = setTimeout(ghostTick, 40);
   }
   function armGhostShield() {
     const btn = lbEl && lbEl.querySelector(".lb-x");
@@ -1311,7 +1322,8 @@
     if (!b || b.width < 1) return;
     const pad = 12;
     lbGhostRect = { left: b.left - pad, top: b.top - pad, right: b.right + pad, bottom: b.bottom + pad };
-    lbGhostUntil = Date.now() + LB_GHOST_MS;
+    lbGhostLeft = LB_GHOST_MS;
+    lbGhostTickAt = Date.now();
     if (!lbGhostEl) {
       lbGhostEl = document.createElement("div");
       lbGhostEl.className = "lb-ghost";
@@ -1323,7 +1335,7 @@
         }
         e.preventDefault();
         e.stopPropagation();
-        if (lbGhostPtrs === 0 && Date.now() > lbGhostUntil) retireGhost();
+        if (lbGhostPtrs === 0 && lbGhostLeft <= 0) retireGhost();
       };
       ["pointerdown", "pointerup", "pointercancel", "mousedown", "mouseup", "touchstart", "touchend", "touchcancel", "click", "dblclick"].forEach((type) => {
         lbGhostEl.addEventListener(type, stop, { passive: false });
@@ -1338,7 +1350,7 @@
     lbGhostEl.style.width = (r.right - r.left) + "px";
     lbGhostEl.style.height = (r.bottom - r.top) + "px";
     clearTimeout(lbGhostTimer);
-    lbGhostTimer = setTimeout(retireGhost, LB_GHOST_MS);
+    lbGhostTimer = setTimeout(ghostTick, 40);
   }
   ["pointerdown", "pointerup", "pointercancel", "mousedown", "mouseup", "touchstart", "touchend", "click"].forEach((type) => {
     document.addEventListener(type, eatGhost, true);
