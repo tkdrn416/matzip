@@ -1120,7 +1120,9 @@
   function photoStrip(r) {
     const rev = reviewOf(r);
     if (!rev) return "";
-    const imgs = rev.files.map((src) => `<img class="food" alt="${esc(foodAlt(r))}" width="72" height="54" loading="lazy" decoding="async" data-src="${esc(src)}">`).join("");
+    const alt = foodAlt(r);
+    const n = rev.files.length;
+    const imgs = rev.files.map((src, i) => `<button type="button" class="pshot" data-i="${i}" aria-label="${esc(alt)} ${i + 1}/${n}"><img class="food" alt="" width="72" height="54" loading="lazy" decoding="async" data-src="${esc(src)}"></button>`).join("");
     return `<div class="pstrip">${imgs}${mapsLink(rev)}</div>`;
   }
   function photoBlock(r) {
@@ -1139,6 +1141,208 @@
       box.classList.remove("has-photo");
       box.querySelectorAll(".pattr").forEach((n) => n.remove());
     }
+  }, true);
+
+  // 작은 사진을 누르면 그 가게 것만 크게 본다. 뒤로 가기는 페이지를 나가지 않고 이 화면만 닫는다.
+  let lbEl = null, lbRec = null, lbOn = false, lbDrag = null, lbMoved = false, mapLocked = [];
+  function ensureLb() {
+    if (lbEl) return lbEl;
+    lbEl = document.createElement("div");
+    lbEl.className = "lb";
+    lbEl.hidden = true;
+    lbEl.tabIndex = -1;
+    lbEl.setAttribute("role", "dialog");
+    lbEl.setAttribute("aria-modal", "true");
+    lbEl.innerHTML = '<button type="button" class="lb-x" data-lb="x" aria-label="닫기">✕</button>'
+      + '<button type="button" class="lb-nav prev" data-lb="prev" aria-label="이전 사진">‹</button>'
+      + '<button type="button" class="lb-nav next" data-lb="next" aria-label="다음 사진">›</button>'
+      + '<figure class="lb-fig"><img class="lb-img" alt=""></figure>'
+      + '<div class="lb-bar"><span class="lb-count" aria-live="polite"></span><span class="lb-name"></span><a class="lb-src" target="_blank" rel="noopener">Google 지도</a></div>';
+    document.body.appendChild(lbEl);
+    lbEl.addEventListener("click", onLbClick);
+    lbEl.addEventListener("pointerdown", onLbDown);
+    lbEl.addEventListener("pointermove", onLbMove, { passive: false });
+    lbEl.addEventListener("pointerup", onLbUp);
+    lbEl.addEventListener("pointercancel", onLbUp);
+    lbEl.addEventListener("wheel", (e) => e.preventDefault(), { passive: false });
+    return lbEl;
+  }
+  function setBehind(on) {
+    document.querySelectorAll("body > *").forEach((el) => {
+      if (el === lbEl) return;
+      if (on) el.setAttribute("inert", "");
+      else el.removeAttribute("inert");
+    });
+  }
+  function lockMap(on) {
+    if (NOMAP) return;
+    const names = ["dragging", "touchZoom", "doubleClickZoom", "scrollWheelZoom", "boxZoom", "keyboard"];
+    if (on) {
+      mapLocked = names.filter((name) => map[name] && map[name].enabled && map[name].enabled());
+      mapLocked.forEach((name) => map[name].disable());
+    } else {
+      mapLocked.forEach((name) => { if (map[name] && map[name].enable) map[name].enable(); });
+      mapLocked = [];
+    }
+  }
+  function renderLb() {
+    const r = R.find((x) => x.id === lbRec.id);
+    const rev = r && reviewOf(r);
+    if (!rev) { finishCloseLightbox(); return; }
+    const n = rev.files.length;
+    lbRec.i = Math.max(0, Math.min(lbRec.i, n - 1));
+    const img = lbEl.querySelector(".lb-img");
+    const src = rev.files[lbRec.i];
+    if (img.getAttribute("src") !== src) img.src = src;
+    img.alt = foodAlt(r);
+    lbEl.querySelector(".lb-count").textContent = (lbRec.i + 1) + "/" + n;
+    lbEl.querySelector(".lb-name").textContent = r.name_ko || r.name_ja || "";
+    lbEl.setAttribute("aria-label", (r.name_ko || "가게") + " 사진");
+    const link = lbEl.querySelector(".lb-src");
+    if (rev.maps) { link.href = rev.maps; link.hidden = false; }
+    else link.hidden = true;
+    lbEl.querySelector("[data-lb=prev]").disabled = lbRec.i <= 0;
+    lbEl.querySelector("[data-lb=next]").disabled = lbRec.i >= n - 1;
+    [rev.files[lbRec.i - 1], rev.files[lbRec.i + 1]].forEach((s) => {
+      if (!s) return;
+      const warm = new Image();
+      warm.decoding = "async";
+      warm.src = s;
+    });
+  }
+  function openLightbox(r, index, opener, fromHist) {
+    const rev = reviewOf(r);
+    if (!rev) return;
+    ensureLb();
+    const was = lbOn;
+    lbRec = { id: r.id, i: index | 0, focus: (opener && opener.focus) ? opener : document.activeElement };
+    lbOn = true;
+    renderLb();
+    lbEl.hidden = false;
+    document.documentElement.classList.add("lb-on");
+    document.body.classList.add("lb-on");
+    if (!was) { setBehind(true); lockMap(true); }
+    lbEl.focus({ preventScroll: true });
+    if (!fromHist && !(history.state && history.state.photo)) {
+      const place = (history.state && history.state.place) || hashPlace() || null;
+      history.pushState({ place, photo: r.id, photoIndex: lbRec.i }, "");
+    }
+  }
+  function stepLightbox(d) {
+    if (!lbOn || !lbRec) return;
+    const r = R.find((x) => x.id === lbRec.id);
+    const rev = r && reviewOf(r);
+    if (!rev) return;
+    const n = lbRec.i + d;
+    if (n < 0 || n >= rev.files.length) return;
+    lbRec.i = n;
+    renderLb();
+    if (history.state && history.state.photo === lbRec.id) {
+      history.replaceState({ place: history.state.place || null, photo: lbRec.id, photoIndex: n }, "");
+    }
+  }
+  function finishCloseLightbox() {
+    if (!lbOn && (!lbEl || lbEl.hidden)) return;
+    const focus = lbRec && lbRec.focus;
+    lbOn = false;
+    lbRec = null;
+    lbDrag = null;
+    lbMoved = false;
+    if (lbEl) lbEl.hidden = true;
+    document.documentElement.classList.remove("lb-on");
+    document.body.classList.remove("lb-on");
+    setBehind(false);
+    lockMap(false);
+    const back = focus && focus.isConnected ? focus : document.querySelector(".leaflet-popup .pshot, #pcard:not([hidden]) .pshot");
+    if (back && back.focus) back.focus({ preventScroll: true });
+  }
+  function requestCloseLightbox() {
+    if (!lbOn) return;
+    if (history.state && history.state.photo) { history.back(); return; }
+    finishCloseLightbox();
+  }
+  function onHistPop() {
+    const st = history.state;
+    if (lbOn) {
+      if (st && st.photo && lbRec) {
+        const r = R.find((x) => x.id === st.photo);
+        if (r && reviewOf(r)) { lbRec.id = st.photo; lbRec.i = st.photoIndex || 0; renderLb(); return; }
+      }
+      finishCloseLightbox();
+      return;
+    }
+    if (st && st.photo) {
+      const r = R.find((x) => x.id === st.photo);
+      if (r) { openLightbox(r, st.photoIndex || 0, null, true); return; }
+    }
+    showHashed(hashPlace());
+  }
+  function onLbClick(e) {
+    const act = e.target.closest("[data-lb]");
+    // 쓸어 넘긴 직후 브라우저가 보내는 클릭은 배경만 무시한다. 버튼 탭은 받는다.
+    if (lbMoved && !act) { lbMoved = false; e.preventDefault(); e.stopPropagation(); return; }
+    lbMoved = false;
+    if (act) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (act.disabled) return;
+      if (act.dataset.lb === "x") requestCloseLightbox();
+      else if (act.dataset.lb === "prev") stepLightbox(-1);
+      else if (act.dataset.lb === "next") stepLightbox(1);
+      return;
+    }
+    if (e.target.closest("a, .lb-img")) return;
+    if (e.target === lbEl || e.target.classList.contains("lb-fig")) requestCloseLightbox();
+  }
+  function onLbDown(e) {
+    if (!lbOn || (e.pointerType === "mouse" && e.button !== 0) || lbDrag) return;
+    lbDrag = { id: e.pointerId, x: e.clientX, y: e.clientY };
+    lbMoved = false;
+    try { lbEl.setPointerCapture(e.pointerId); } catch (err) { /* */ }
+  }
+  function onLbMove(e) {
+    if (!lbDrag || e.pointerId !== lbDrag.id) return;
+    if (Math.hypot(e.clientX - lbDrag.x, e.clientY - lbDrag.y) > 8) { lbMoved = true; e.preventDefault(); }
+  }
+  function onLbUp(e) {
+    if (!lbDrag || (e.pointerId != null && e.pointerId !== lbDrag.id)) return;
+    const dx = e.clientX - lbDrag.x, dy = e.clientY - lbDrag.y;
+    lbDrag = null;
+    if (!Number.isFinite(dx) || Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy)) return;
+    lbMoved = true;
+    stepLightbox(dx < 0 ? 1 : -1);
+  }
+  document.addEventListener("pointerdown", (e) => {
+    const strip = e.target.closest && e.target.closest(".pstrip");
+    if (strip) strip.dataset.sx = String(strip.scrollLeft);
+  }, true);
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest && e.target.closest(".pshot");
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const strip = btn.closest(".pstrip");
+    if (strip && Math.abs(strip.scrollLeft - Number(strip.dataset.sx || strip.scrollLeft)) > 6) return;
+    const host = btn.closest("#pcard, .item");
+    const id = (host && host.dataset.id) || state.open;
+    const r = R.find((x) => x.id === id);
+    if (r) openLightbox(r, Number(btn.dataset.i) || 0, btn, false);
+  }, true);
+  document.addEventListener("keydown", (e) => {
+    if (!lbOn || !lbEl) return;
+    if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); requestCloseLightbox(); return; }
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      e.preventDefault();
+      e.stopPropagation();
+      stepLightbox(e.key === "ArrowRight" ? 1 : -1);
+      return;
+    }
+    if (e.key !== "Tab") return;
+    const nodes = [...lbEl.querySelectorAll("button, a[href]")].filter((n) => !n.disabled && !n.hidden);
+    if (!nodes.length) { e.preventDefault(); return; }
+    const first = nodes[0], last = nodes[nodes.length - 1], cur = document.activeElement;
+    if (e.shiftKey && (cur === first || !lbEl.contains(cur))) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && (cur === last || !lbEl.contains(cur))) { e.preventDefault(); first.focus(); }
   }, true);
 
   function popupHtml(r) {
@@ -1828,8 +2032,9 @@
       }
     } finally { navLock = false; }
   }
-  window.addEventListener("popstate", () => showHashed(hashPlace()));
+  window.addEventListener("popstate", onHistPop);
   if ($("pcard")) $("pcard").addEventListener("click", (e) => {
+    if (e.target.closest(".pshot, .lb")) return;
     const act = e.target.closest("[data-act]");
     if (act && (act.dataset.act === "pick" || act.dataset.act === "cmp")) {
       const r = R.find((x) => x.id === act.dataset.id);
@@ -1857,7 +2062,7 @@
       setTimeout(() => scrollAbovePill(document.querySelector(`.item[data-id="${id}"] .more`) || document.querySelector(`.item[data-id="${id}"]`)), 140);
     }
   });
-  map.on("click", () => { if (USE_CARD && $("pcard") && !$("pcard").hidden) closePlace(); });
+  map.on("click", () => { if (lbOn) return; if (USE_CARD && $("pcard") && !$("pcard").hidden) closePlace(); });
 
   // ---- 공유 · 컨시어지 문구 · 찜 경로
   function shareText(r) {
@@ -2000,6 +2205,7 @@
     update(true);
   });
   $("list").addEventListener("click", (e) => {
+    if (e.target.closest(".pshot, .lb")) return;
     const ub = e.target.closest("[data-unblock]");
     if (ub) { unblock(ub.dataset.unblock); return; }
     const fb = e.target.closest("[data-favbar]");
