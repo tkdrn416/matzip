@@ -31,6 +31,7 @@ jobs:
         run: pip install "pillow>=10,<12"
       - name: 파이썬 검사
         run: |
+          node scripts/test_tripmeal.js
           python3 scripts/test_dishes.py
           python3 scripts/test_google_photos.py
           python3 scripts/test_place_ids.py
