@@ -318,7 +318,7 @@ function aliasesOf(place) {
 }
 
 function latinTokens(s) {
-  return norm(placeTitle(s)).normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().match(/[a-z0-9]+/g) || [];
+  return folded(s).match(/[a-z0-9]+/g) || [];
 }
 
 // 음식 종류와 지명은 그 말만으로 가게를 가리지 못한다.
@@ -371,10 +371,10 @@ function metersBetween(a, b) {
 const COORD_M = 60;
 
 // 지명·업종은 가게 이름에서 떼지 않는다. 60m에서는 제목이 그 이름 전체, 또는 별칭 하나를 통째로 품어야 한다.
-// SÉN처럼 부호가 붙은 글자는 SEN으로 맞춘다.
+// 가나 탁점·반탁점은 남긴다. 라틴 글자의 악센트만 떼서 SÉN을 SEN으로 맞춘다.
 function folded(s) {
-  return kata(norm(placeTitle(s)).normalize("NFKD").replace(/\p{M}/gu, ""))
-    .replace(/[A-Za-z]/g, (ch) => ch.toLowerCase());
+  const base = norm(placeTitle(s)).replace(/\p{Script=Latin}\p{M}*/gu, (chunk) => chunk.normalize("NFKD").replace(/\p{M}/gu, ""));
+  return kata(base).replace(/[A-Za-z]/g, (ch) => ch.toLowerCase());
 }
 
 function flatName(s) {
@@ -406,12 +406,13 @@ function bareToken(token) {
   return t;
 }
 
-// 세 글자보다 짧은 이름은 포함만으로 받지 않는다. 지점 말을 뺀 제목과 같거나, 띄어쓰기·문장부호로 갈라진 토큰이어야 한다.
+// 세 글자보다 짧은 이름, 그리고 다섯 글자 이하의 라틴 이름·별칭은 통째 토큰으로만 맞는다.
 function holdsNeedle(needle, title) {
   if (!needle) return false;
   const raw = flatName(title);
   const side = titleSide(title);
-  if (needle.length < 3) {
+  const latin = /^[a-z0-9]+$/.test(needle);
+  if (needle.length < 3 || (latin && needle.length <= 5)) {
     if (raw === needle || side === needle) return true;
     return nameTokens(title).some((token) => token === needle || bareToken(token) === needle);
   }
@@ -529,6 +530,20 @@ function selfTest() {
     ["玄", "奈良県奈良市福智院町1-5-21", "玄 - Google マップ", "住所: 日本、〒630-0000 奈良県奈良市福智院町２−１", "photos", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }],
     ["丹", "京都府京都市東山区五軒町1-5-21", "丹波屋 - Google マップ", "住所: 日本、〒605-0000 京都府京都市東山区五軒町２−１", "address", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }],
     ["玄", "奈良県奈良市福智院町1-5-21", "玄米 - Google マップ", "住所: 日本、〒630-0000 奈良県奈良市福智院町２−１", "address", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }],
+    ["おがわ", "大阪府大阪市北区1-5-21", "おかわ - Google マップ", "住所: 日本、〒530-0001 大阪府大阪市北区２−１", "address", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }],
+    ["ごはん", "大阪府大阪市北区1-5-21", "こはん - Google マップ", "住所: 日本、〒530-0001 大阪府大阪市北区２−１", "address", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }],
+    ["ラ・ベ", "大阪府大阪市北区梅田1-5-21", "ラヘ - Google マップ", "住所: 日本、〒530-0001 大阪府大阪市北区梅田２−１", "address", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }],
+    ["友野", "大阪府大阪市北区1-5-21", "TOMONO - Google マップ", "住所: 日本、〒530-0001 大阪府大阪市北区２−１", "address", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }, ["Ono"]],
+    ["杦", "京都府京都市下京区1-5-21", "Sento - Google マップ", "住所: 日本、〒600-0000 京都府京都市下京区２−１", "address", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }, ["Sen"]],
+    ["杦", "京都府京都市下京区1-5-21", "Sento - Google マップ", "住所: 日本、〒600-0000 京都府京都市下京区２−１", "address", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }, ["SEN"]],
+    ["丹", "京都府京都市東山区1-5-21", "Tango - Google マップ", "住所: 日本、〒605-0000 京都府京都市東山区２−１", "address", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }, ["Tan"]],
+    ["玄", "奈良県奈良市1-5-21", "General - Google マップ", "住所: 日本、〒630-0000 奈良県奈良市２−１", "address", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }, ["Gen"]],
+    ["おがわ", "大阪府大阪市北区1-5-21", "おがわ - Google マップ", "住所: 日本、〒530-0001 大阪府大阪市北区２−１", "photos", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }],
+    ["ごはん", "大阪府大阪市北区1-5-21", "ごはん - Google マップ", "住所: 日本、〒530-0001 大阪府大阪市北区２−１", "photos", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }],
+    ["友野", "大阪府大阪市北区1-5-21", "Ono - Google マップ", "住所: 日本、〒530-0001 大阪府大阪市北区２−１", "photos", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }, ["Ono"]],
+    ["杦", "京都府京都市下京区1-5-21", "Sen - Google マップ", "住所: 日本、〒600-0000 京都府京都市下京区２−１", "photos", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }, ["Sen"]],
+    ["丹", "京都府京都市東山区1-5-21", "Tan - Google マップ", "住所: 日本、〒605-0000 京都府京都市東山区２−１", "photos", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }, ["Tan"]],
+    ["玄", "奈良県奈良市1-5-21", "Gen - Google マップ", "住所: 日本、〒630-0000 奈良県奈良市２−１", "photos", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }, ["Gen"]],
   ];
   let bad = 0;
   for (const [name, addr, title, gaddr, want, shopLL, googleLL, extras] of cases) {
