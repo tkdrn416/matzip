@@ -90,14 +90,57 @@ function fullStreet(shop, google) {
   return hasSeq(nums(google), street);
 }
 
-function decide(name, shopAddr, title, googleAddr) {
+// 지번이 없어도, 지점 말만 다른 같은 이름이고 좌표가 60m 안이면 그 가게다.
+// 한 글자 차이(oneGap)나 별관·다른 가게 이름은 좌표가 가까워도 받지 않는다.
+function nameForPlace(name, title) {
+  const n = squeeze(name);
+  const raw = norm(title).replace(/\s*-\s*Google マップ.*$/, "").split(/[|｜]/)[0];
+  const t = squeeze(raw);
+  if (!n || !t) return false;
+  const mark = (s) => (norm(s).match(/別館|本館|分店/g) || []).join(",");
+  if (mark(name) !== mark(raw)) return false;
+  if (n === t) return true;
+  if (n.length >= 2 && t.endsWith(n)) return true;
+  if (t.length >= 3 && n.endsWith(t)) return true;
+  if (n.length >= 4 && t.startsWith(n) && !otherShop(t.slice(n.length))) return true;
+  if (t.length >= 4 && n.startsWith(t) && !otherShop(n.slice(t.length))) return true;
+  if (n.length >= 3 && t.startsWith(n) && /^[\u30A1-\u30F6ー]+$/.test(t.slice(n.length))) return true;
+  const strip = (s) => s.replace(/(総本店|本店|支店|本舗)$/g, "").replace(/店$/g, "");
+  const a = strip(n);
+  const b = strip(t);
+  return a.length >= 2 && a === b;
+}
+
+function metersBetween(a, b) {
+  if (!a || !b || !Number.isFinite(+a.lat) || !Number.isFinite(+b.lat) || !Number.isFinite(+a.lng) || !Number.isFinite(+b.lng)) return Infinity;
+  const R = 6371000;
+  const p1 = (+a.lat) * Math.PI / 180;
+  const p2 = (+b.lat) * Math.PI / 180;
+  const dphi = (+b.lat - +a.lat) * Math.PI / 180;
+  const dl = (+b.lng - +a.lng) * Math.PI / 180;
+  const h = Math.sin(dphi / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2;
+  return 2 * R * Math.asin(Math.min(1, Math.sqrt(h)));
+}
+
+const COORD_M = 60;
+
+function decide(name, shopAddr, title, googleAddr, shopLL, googleLL) {
   const named = nearName(name, title || "");
   const street = fullStreet(shopAddr, googleAddr);
   const shopHasNums = nums(shopAddr).length > 0;
   if (named && (street || !shopHasNums)) return "photos";
+  if (nameForPlace(name, title || "") && metersBetween(shopLL, googleLL) <= COORD_M) return "photos";
   if (shopHasNums && !street) return "address";
   if (!named) return "name";
   return "address";
+}
+
+function llFromHref(href) {
+  const at = String(href || "").match(/@(-?\d+\.\d+),(-?\d+\.\d+)/);
+  if (at) return { lat: +at[1], lng: +at[2] };
+  const d = String(href || "").match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/);
+  if (d) return { lat: +d[1], lng: +d[2] };
+  return null;
 }
 
 function selfTest() {
@@ -117,10 +160,14 @@ function selfTest() {
     ["無鉄砲 大阪店", "大阪府大阪市浪速区戎本町1-5-21", "無鉄砲 大阪本店 - Google マップ", "住所: 日本、〒556-0013 大阪府大阪市浪速区戎本町１丁目５−２１", "photos"],
     ["お好み焼 きじ 梅田スカイビル店", "大阪府大阪市北区大淀中1-1-90", "お好み焼 きじ スカイビル店 - Google マップ", "住所: 日本、〒531-0076 大阪府大阪市北区大淀中１丁目１−９０", "photos"],
     ["食堂 燈", "大阪府大阪市北区堂島1-3-4", "食堂 燈 あかり - Google マップ", "住所: 日本、〒530-0003 大阪府大阪市北区堂島１丁目３−４", "photos"],
+    ["大番", "大阪府大阪市北区曽根崎新地1-5-4", "焼肉 大番別館 - Google マップ", "住所: 日本、〒530-0002 大阪府大阪市北区曾根崎新地１丁目５−９", "address", { lat: 34.6970, lng: 135.4980 }, { lat: 34.6971, lng: 135.4981 }],
+    ["空 鶴橋総本店", "大阪府大阪市天王寺区下味原町1-10", "鶴橋ホルモン - Google マップ", "住所: 日本、〒543-0025 大阪府大阪市天王寺区下味原町１−１０", "name", { lat: 34.6640, lng: 135.5280 }, { lat: 34.6641, lng: 135.5281 }],
+    ["芳汕", "京都府京都市西京区嵐山中尾下町27-4-1", "手打ち蕎麦 芳汕 - Google マップ", "住所: 日本、〒616-0004 京都府京都市西京区嵐山中尾下町２７−４", "photos", { lat: 35.010445, lng: 135.679123 }, { lat: 35.01060, lng: 135.67920 }],
+    ["芳汕", "京都府京都市西京区嵐山中尾下町27-4-1", "手打ち蕎麦 芳汕 - Google マップ", "住所: 日本、〒616-0004 京都府京都市西京区嵐山中尾下町２７−４", "address", { lat: 35.010445, lng: 135.679123 }, { lat: 35.01400, lng: 135.679123 }],
   ];
   let bad = 0;
-  for (const [name, addr, title, gaddr, want] of cases) {
-    const got = decide(name, addr, title, gaddr);
+  for (const [name, addr, title, gaddr, want, shopLL, googleLL] of cases) {
+    const got = decide(name, addr, title, gaddr, shopLL, googleLL);
     if (got !== want) {
       bad++;
       console.error("FAIL", name, got, "want", want);
@@ -141,6 +188,41 @@ function selfTest() {
   if (orderPhotos([{ url: "x", score: 0.29 }, { url: "y", score: 0.1 }]).length) {
     bad++;
     console.error("FAIL no-food kept");
+  }
+  const ext = orderPhotos([{ url: "m", score: 0.1, exterior: true }, { url: "n", score: 0.05 }]);
+  if (ext.map((r) => r.url).join(",") !== "m" || ext.lead !== "exterior") {
+    bad++;
+    console.error("FAIL exterior", ext.map((r) => r.url).join(","), ext.lead);
+  }
+  const rikuro = { name_ja: "りくろーおじさんの店 なんば本店", name_en: "Rikuro Ojisan no Mise Namba Honten" };
+  const maru = { name_ja: "丸福珈琲店 千日前本店", name_en: "Marufuku Coffee Sennichimae Honten" };
+  if (captionProblem("KAHVE 180 TL", maru) !== "foreign-currency") {
+    bad++;
+    console.error("FAIL tl");
+  }
+  if (captionProblem("Momo With Cream Cheese", rikuro) !== "other-brand") {
+    bad++;
+    console.error("FAIL momo");
+  }
+  if (captionProblem("チーズケーキ りくろー", rikuro) !== "") {
+    bad++;
+    console.error("FAIL rikuro food");
+  }
+  if (captionProblem("丸福珈琲店", maru) !== "") {
+    bad++;
+    console.error("FAIL marufuku sign");
+  }
+  if (captionProblem("¥1,490", { name_ja: "NEXT□", name_en: "NEXT Shikaku" }) !== "") {
+    bad++;
+    console.error("FAIL yen");
+  }
+  if (captionProblem("Mais oO he 2 gee ae", rikuro) !== "") {
+    bad++;
+    console.error("FAIL ocr noise");
+  }
+  if (captionProblem("an £ be", rikuro) !== "" || captionProblem("£4", rikuro) !== "" || captionProblem("OXFORD", rikuro) !== "" || captionProblem("GEREEM Maen", rikuro) !== "") {
+    bad++;
+    console.error("FAIL symbol noise");
   }
   if (bad) process.exit(1);
   console.log("self-test ok", cases.length);
@@ -189,51 +271,151 @@ print(food_score(Image.open(${JSON.stringify(file)})))
   return Number.isFinite(n) ? n : -1;
 }
 
-// 음식 점수가 있는 장만 남긴다. 첫 장은 음식. 외관은 한 장까지, 전부 합쳐 3장.
+// 첫 장은 음식. 음식이 없으면, 간판·노렌에서 가게 이름이 읽힌 외관 한 장만.
 function orderPhotos(rows) {
   const foods = rows.filter((r) => r.score >= MIN_FOOD).sort((a, b) => b.score - a.score);
-  if (!foods.length) return [];
+  const fronts = rows.filter((r) => r.exterior && r.score < MIN_FOOD);
+  if (!foods.length) {
+    const out = fronts.slice(0, 1);
+    out.lead = out.length ? "exterior" : "";
+    return out;
+  }
   const used = new Set(foods.map((r) => r.url || r.path));
-  const rest = rows.filter((r) => !used.has(r.url || r.path));
-  return foods.concat(rest.slice(0, 1)).slice(0, 3);
+  const one = fronts.find((r) => !used.has(r.url || r.path)) || rows.find((r) => !used.has(r.url || r.path) && r.score < MIN_FOOD);
+  const out = foods.concat(one ? [one] : []).slice(0, 3);
+  out.lead = "food";
+  return out;
+}
+
+function scoreFiles(paths) {
+  if (!paths.length) return [];
+  const py = `
+import json, sys
+sys.path.insert(0, ${JSON.stringify(path.join(root, "scripts"))})
+from PIL import Image
+from google_photos import food_score
+paths = json.loads(sys.stdin.read())
+print(json.dumps([food_score(Image.open(p)) for p in paths]))
+`;
+  const run = spawnSync("python3", ["-c", py], { input: JSON.stringify(paths), encoding: "utf8" });
+  if (run.status !== 0) return paths.map(() => -1);
+  try {
+    const nums = JSON.parse(run.stdout.trim().split("\n").pop());
+    return paths.map((_, i) => Number.isFinite(+nums[i]) ? +nums[i] : -1);
+  } catch {
+    return paths.map(() => -1);
+  }
+}
+
+const GENERIC_SIGN = new Set(["京都", "大阪", "神戸", "奈良", "本店", "支店", "食堂", "料理", "ラーメン", "カフェ"]);
+
+function signMatches(name, text) {
+  const blob = norm(text).replace(/\s+/g, "");
+  if (!blob) return false;
+  const bits = (norm(name).match(/[\u3040-\u30ff\u4e00-\u9fff]{2,}/g) || []).filter((b) => !GENERIC_SIGN.has(b) && !/^(総本店|本店|支店|本舗)$/.test(b));
+  return bits.some((b) => {
+    if (b.length <= 3) return blob.includes(b);
+    for (let i = 0; i <= b.length - 3; i++) {
+      const slice = b.slice(i, i + 3);
+      if (!GENERIC_SIGN.has(slice) && blob.includes(slice)) return true;
+    }
+    return false;
+  });
+}
+
+function readSign(file) {
+  const run = spawnSync("tesseract", [file, "stdout", "-l", "jpn+eng", "--psm", "6"], { encoding: "utf8" });
+  if (run.status !== 0) return "";
+  return run.stdout || "";
+}
+
+const FOOD_WORDS = new Set("coffee cafe cake cheese ramen sushi pork beef matcha tea cream sauce menu lunch dinner osaka kyoto kobe nara japan inshot iphone pasta bread rice soup noodle egg milk sugar cheesecake sandwich with from and the this that have here there photo image best very good fresh original special limited single side set".split(" "));
+
+// 다른 나라 돈, 다른 가게 이름, 다른 언어 안내가 보이면 그 장은 버린다.
+// 글자 인식이 흘린 짧은 영어 조각은 브랜드로 보지 않는다.
+function captionProblem(text, place) {
+  const raw = String(text || "");
+  if (/\d[\d.,]*\s*(?:TL|TRY|EUR|USD|THB|SGD|MYR|KRW|GBP|AUD|CAD|CNY|NTD|INR)\b/i.test(raw)) return "foreign-currency";
+  if (/\b(?:TL|TRY|EUR|USD|THB|SGD|MYR|KRW|GBP)\s*\d/i.test(raw)) return "foreign-currency";
+  if (/\d{2,}[\d.,]*\s*[€₩£฿₹]|[€₩£฿₹]\s*\d{2,}/.test(raw)) return "foreign-currency";
+  if (/[ğüşöçıĞÜŞÖÇİ]|[\u0600-\u06FF]|[\u0E00-\u0E7F]|[\u0400-\u04FF]/.test(raw)) return "other-language";
+  const shopEn = norm(place && place.name_en || "").toLowerCase();
+  const shopJa = norm(place && place.name_ja || "");
+  const blob = norm(raw).replace(/\s+/g, "");
+  const shopInPhoto = !!(shopJa && signMatches(shopJa, raw));
+  if (!shopInPhoto) {
+    for (const line of raw.split(/\n/)) {
+      const trimmed = line.trim();
+      const junk = (trimmed.match(/[^A-Za-z0-9\s.,'"!?:-]/g) || []).length;
+      const letters = (trimmed.match(/[A-Za-z]/g) || []).length;
+      if (letters < 8 || junk / trimmed.length > 0.05) continue;
+      const words = line.match(/\b[A-Za-z]{4,16}\b/g) || [];
+      const real = words.filter((w) => FOOD_WORDS.has(w.toLowerCase()) || shopEn.includes(w.toLowerCase()));
+      const brand = words.find((w) => /^[A-Z]/.test(w) && !FOOD_WORDS.has(w.toLowerCase()) && !shopEn.includes(w.toLowerCase()));
+      if (brand && real.length >= 1) return "other-brand";
+    }
+  }
+  const hits = blob.match(/[\u4e00-\u9fff]{2,8}(?:店|館|亭|庵|家|屋)/g) || [];
+  for (const h of hits) {
+    if (shopJa.includes(h)) continue;
+    if (place && nameForPlace(place.name_ja || "", h)) continue;
+    return "other-shop";
+  }
+  return "";
+}
+
+function searchQueries(place) {
+  const addr = place.address_ja || "";
+  const area = (addr.match(/^.+?[市区町村]/) || [""])[0];
+  const name = (place.name_ja || "").trim();
+  const bare = name.replace(/\s*(総本店|本店|支店|本舗)$/g, "").trim();
+  const qs = [`${name} ${addr}`, `${name} ${area}`];
+  if (bare && bare !== name) qs.push(`${bare} ${area}`);
+  if (bare && !/(本店|支店)/.test(name)) qs.push(`${bare} 本店 ${area}`);
+  return [...new Set(qs.map((s) => s.replace(/\s+/g, " ").trim()).filter(Boolean))].slice(0, 3);
 }
 
 async function shot(page, place) {
-  const q = `${place.name_ja} ${place.address_ja}`;
-  const url = "https://www.google.com/maps/search/?api=1&hl=ja&query=" + encodeURIComponent(q);
-  const resp = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 45000 });
-  await new Promise((r) => setTimeout(r, 2500));
-  const status = resp ? resp.status() : 0;
-  const readPlace = () => page.evaluate(() => {
-    const title = document.title || "";
-    const text = document.body ? document.body.innerText.slice(0, 400) : "";
-    const addrBtn = [...document.querySelectorAll("button")].find((b) => (b.getAttribute("aria-label") || "").startsWith("住所"));
-    return { title, text, address: addrBtn ? addrBtn.getAttribute("aria-label") : "", href: location.href };
-  });
-  let first = await readPlace();
-  if (!first.address) {
+  let last = { blocked: false, why: "name", title: "", address: "", href: "", photos: [], files: [] };
+  for (const q of searchQueries(place)) {
+    const url = "https://www.google.com/maps/search/?api=1&hl=ja&query=" + encodeURIComponent(q);
+    const resp = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 45000 });
+    await new Promise((r) => setTimeout(r, 2500));
+    const status = resp ? resp.status() : 0;
+    const readPlace = () => page.evaluate(() => {
+      const title = document.title || "";
+      const text = document.body ? document.body.innerText.slice(0, 400) : "";
+      const addrBtn = [...document.querySelectorAll("button")].find((b) => (b.getAttribute("aria-label") || "").startsWith("住所"));
+      return { title, text, address: addrBtn ? addrBtn.getAttribute("aria-label") : "", href: location.href };
+    });
+    let first = await readPlace();
+    if (!first.address) {
+      await new Promise((r) => setTimeout(r, 3000));
+      first = await readPlace();
+    }
+    const blocked = /captcha|異常なトラフィック|アクセスが集中|sorry\/index/i.test(first.title + first.text);
+    const googleLL = llFromHref(first.href);
+    last = {
+      blocked: blocked || status === 429, status, title: first.title, address: first.address, href: first.href,
+      glat: googleLL && googleLL.lat, glng: googleLL && googleLL.lng, query: q,
+    };
+    if (last.blocked) return { ...last, photos: [], files: [] };
+    const why = decide(place.name_ja, place.address_ja, first.title, first.address, { lat: place.lat, lng: place.lng }, googleLL);
+    last.why = why;
+    if (why !== "photos") continue;
+    await page.evaluate(() => {
+      const btn = [...document.querySelectorAll("button")].find((el) => (el.getAttribute("aria-label") || "").startsWith("写真"));
+      if (btn) btn.click();
+    });
     await new Promise((r) => setTimeout(r, 3000));
-    first = await readPlace();
+    const urls = await page.evaluate(() => {
+      const html = document.body.innerHTML;
+      const found = [...html.matchAll(/https:\/\/lh3\.googleusercontent\.com\/gps-cs[^"'\\ ]+/g)].map((m) => m[0].split("=")[0]);
+      return [...new Set(found)].slice(0, 6);
+    });
+    return { ...last, why: urls.length ? "photos" : "no-photo", photos: urls, files: [] };
   }
-  const blocked = /captcha|異常なトラフィック|アクセスが集中|sorry\/index/i.test(first.title + first.text);
-  if (blocked || status === 429) {
-    return { blocked: true, status, title: first.title, address: first.address, href: first.href };
-  }
-  const why = decide(place.name_ja, place.address_ja, first.title, first.address);
-  if (why !== "photos") {
-    return { blocked: false, why, title: first.title, address: first.address, href: first.href, photos: [], files: [] };
-  }
-  await page.evaluate(() => {
-    const btn = [...document.querySelectorAll("button")].find((el) => (el.getAttribute("aria-label") || "").startsWith("写真"));
-    if (btn) btn.click();
-  });
-  await new Promise((r) => setTimeout(r, 3000));
-  const urls = await page.evaluate(() => {
-    const html = document.body.innerHTML;
-    const found = [...html.matchAll(/https:\/\/lh3\.googleusercontent\.com\/gps-cs[^"'\\ ]+/g)].map((m) => m[0].split("=")[0]);
-    return [...new Set(found)].slice(0, 6);
-  });
-  return { blocked: false, why: urls.length ? "photos" : "no-photo", title: first.title, address: first.address, href: first.href, photos: urls, files: [] };
+  return { ...last, photos: [], files: [] };
 }
 
 async function downloadJpg(remote, dest) {
@@ -251,18 +433,29 @@ async function pack(place, urls) {
   mkdirSync(dir, { recursive: true });
   const tmp = path.join(dir, "_tmp");
   mkdirSync(tmp, { recursive: true });
-  const scored = [];
+  const got = [];
   let n = 0;
   for (const remote of urls) {
     n += 1;
     const jpg = path.join(tmp, `${n}.jpg`);
     try {
-      if (!(await downloadJpg(remote, jpg))) continue;
-      scored.push({ url: remote, path: jpg, score: foodScore(jpg) });
+      if (await downloadJpg(remote, jpg)) got.push({ url: remote, path: jpg });
     } catch {
       /* 한 장이 실패해도 다음 장을 본다 */
     }
   }
+  const scores = scoreFiles(got.map((row) => row.path));
+  const scored = [];
+  got.forEach((row, i) => {
+    const text = readSign(row.path);
+    const problem = captionProblem(text, place);
+    if (problem) {
+      console.log("skip", place.id, problem);
+      return;
+    }
+    const score = scores[i];
+    scored.push({ ...row, score, exterior: score < MIN_FOOD && signMatches(place.name_ja, text) });
+  });
   const picked = orderPhotos(scored);
   for (const name of existsSync(dir) ? readdirSync(dir) : []) {
     if (/^\d+\.webp$/.test(name)) unlinkSync(path.join(dir, name));
@@ -277,6 +470,7 @@ async function pack(place, urls) {
     const left = readdirSync(dir).filter((name) => name !== "." && name !== "..");
     if (!left.length) rmSync(dir, { recursive: true, force: true });
   }
+  files.lead = picked.lead || "";
   return files;
 }
 
@@ -304,7 +498,9 @@ function writeIndex(data, restaurants) {
     const files = localFiles(place.id);
     if (!files.length) continue;
     const row = data.places[place.id] || {};
-    out[place.id] = { files, maps: mapsHref(byId.get(place.id), row) };
+    const card = { files, maps: mapsHref(byId.get(place.id), row) };
+    if (row.lead === "exterior") card.lead = "exterior";
+    out[place.id] = card;
   }
   const body = "/* 가게별 로컬 사진. 첫 화면 뒤에 불러 온다. lh3 주소는 두지 않는다. */\nwindow.MATZIP_REVIEW = "
     + JSON.stringify(out)
@@ -335,7 +531,11 @@ function audit() {
       if (row.files.length) kept += 1;
       continue;
     }
-    const why = decide(place.name_ja, place.address_ja, row.title || "", row.address || "");
+    const why = decide(
+      place.name_ja, place.address_ja, row.title || "", row.address || "",
+      { lat: place.lat, lng: place.lng },
+      row.glat != null ? { lat: row.glat, lng: row.glng } : null,
+    );
     if (why !== "photos") {
       const dir = path.join(photoRoot, id);
       if (existsSync(dir)) rmSync(dir, { recursive: true, force: true });
@@ -375,6 +575,47 @@ function officialPages(place) {
   return out.slice(0, 3);
 }
 
+async function commonsUrls(place) {
+  const name = place.name_ja || "";
+  if (name.length < 2) return [];
+  const q = new URLSearchParams({
+    action: "query", format: "json", list: "search", srnamespace: "6", srlimit: "3",
+    srsearch: `"${name}"`,
+  });
+  try {
+    const resp = await fetch("https://commons.wikimedia.org/w/api.php?" + q, {
+      headers: { "User-Agent": "matzip-photos/1.0 (personal restaurant map)" },
+    });
+    if (!resp.ok) return [];
+    const data = await resp.json();
+    const titles = ((data.query || {}).search || []).map((h) => h.title);
+    const found = [];
+    for (const title of titles) {
+      const iq = new URLSearchParams({
+        action: "query", format: "json", titles: title, prop: "imageinfo",
+        iiprop: "url|extmetadata|mime", iiurlwidth: "800",
+      });
+      const info = await fetch("https://commons.wikimedia.org/w/api.php?" + iq, {
+        headers: { "User-Agent": "matzip-photos/1.0 (personal restaurant map)" },
+      });
+      if (!info.ok) continue;
+      const body = await info.json();
+      const page = Object.values((body.query || {}).pages || {})[0] || {};
+      const row = (page.imageinfo || [])[0];
+      if (!row || !String(row.mime || "").startsWith("image/")) continue;
+      const meta = row.extmetadata || {};
+      const license = ((meta.LicenseShortName || {}).value || "");
+      if (!/^(CC0|CC BY|CC BY-SA|Public domain|PD)/i.test(license)) continue;
+      const blob = [meta.ImageDescription, meta.ObjectName].map((x) => ((x || {}).value || "").replace(/<[^>]+>/g, " ")).join(" ");
+      if (!blob.includes(name)) continue;
+      if (row.thumburl) found.push(row.thumburl);
+    }
+    return found;
+  } catch {
+    return [];
+  }
+}
+
 async function fallbackUrls(place) {
   const found = [];
   for (const pageUrl of officialPages(place)) {
@@ -396,17 +637,19 @@ async function fallbackUrls(place) {
       }
     } catch { /* 공식 페이지를 열지 못하면 다음 */ }
   }
+  if (!found.length) found.push(...await commonsUrls(place));
   return [...new Set(found)].slice(0, 4);
 }
 
 function parseArgs(argv) {
-  const out = { selfTest: false, ids: null, limit: Infinity, listRetry: false, audit: false, index: false };
+  const out = { selfTest: false, ids: null, limit: Infinity, listRetry: false, audit: false, index: false, scan: false };
   for (let i = 2; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--self-test") out.selfTest = true;
     else if (a === "--list-retry") out.listRetry = true;
     else if (a === "--audit") out.audit = true;
     else if (a === "--index") out.index = true;
+    else if (a === "--scan") out.scan = true;
     else if (a === "--ids") out.ids = new Set(argv[++i].split(","));
     else if (a === "--limit") out.limit = Number(argv[++i]);
   }
@@ -421,6 +664,21 @@ async function main() {
   }
   if (args.audit) {
     audit();
+    return;
+  }
+  if (args.scan) {
+    const restaurants = JSON.parse(readFileSync(restaurantsPath, "utf8"));
+    let n = 0;
+    for (const place of restaurants) {
+      for (const file of localFiles(place.id)) {
+        const text = readSign(path.join(root, file));
+        const problem = captionProblem(text, place);
+        if (!problem) continue;
+        n += 1;
+        console.log(problem, file, text.replace(/\s+/g, " ").trim().slice(0, 80));
+      }
+    }
+    console.log("flagged", n);
     return;
   }
   if (args.index) {
@@ -457,76 +715,99 @@ async function main() {
     if (!args.ids && prev && decide(r.name_ja, r.address_ja, prev.title || "", prev.address || "") === "photos" && localFiles(r.id).length) return false;
     return true;
   });
+  const p1 = new Set("kyoto-009 kyoto-010 kyoto-045 kyoto-046 kyoto-047 kyoto-152 kyoto-034 kyoto-056 kyoto-057 kyoto-058 kyoto-059 kyoto-139 kyoto-165 osaka-029 osaka-030 osaka-037 osaka-114 osaka-042".split(" "));
+  const p2 = new Set("kyoto-048 kyoto-049 kyoto-166 kyoto-169 kyoto-171 kyoto-168 kyoto-174 kyoto-170 kyoto-120 kyoto-124 kyoto-035 kyoto-179 kyoto-182 kyoto-185 kyoto-187 kyoto-189 kyoto-190 osaka-291 osaka-278 osaka-280 osaka-281 osaka-022 osaka-094 osaka-283 osaka-025 osaka-026 osaka-027 osaka-028 osaka-031 osaka-032 osaka-033 osaka-034 osaka-035 osaka-036 osaka-095 osaka-115 osaka-248 osaka-249 osaka-250 osaka-275 osaka-282 osaka-290 osaka-279 osaka-288 osaka-289 osaka-284 osaka-285 osaka-041 osaka-044 osaka-100 osaka-251 osaka-252 osaka-253 osaka-255 osaka-277 osaka-286 osaka-287".split(" "));
+  const foci = [[34.988735, 135.759003], [34.66573, 135.497574], [35.0037, 135.7758], [34.66616, 135.50027], [34.6851, 135.843], [35.01287, 135.67776]];
+  const rank = (r) => {
+    if (p1.has(r.id)) return 0;
+    if (p2.has(r.id)) return 1;
+    if (r.legend_level === 3) return 2;
+    const near = foci.some(([lat, lng]) => metersBetween({ lat: r.lat, lng: r.lng }, { lat, lng }) <= 800);
+    return near ? 3 : 4;
+  };
+  todo.sort((a, b) => rank(a) - rank(b) || a.id.localeCompare(b.id));
   console.log("todo", Math.min(todo.length, args.limit), "of", todo.length);
   const browser = await puppeteer.launch({
     executablePath: "/usr/bin/google-chrome",
     headless: false,
     args: ["--no-sandbox", "--disable-dev-shm-usage", "--lang=ja", "--window-size=1400,1000"],
   });
-  const page = await browser.newPage();
-  await page.setViewport({ width: 1400, height: 1000 });
+  const pages = [];
+  for (let i = 0; i < 2; i++) {
+    const page = await browser.newPage();
+    await page.setViewport({ width: 1400, height: 1000 });
+    pages.push(page);
+  }
   let blockedRun = 0;
   let googleOff = false;
   let done = 0;
-  try {
-    for (const place of todo) {
-      if (done >= args.limit) break;
-      let result = { blocked: googleOff, why: googleOff ? "blocked" : "", photos: [], title: "", address: "", href: "" };
-      if (!googleOff) {
-        try {
-          result = await shot(page, place);
-        } catch (err) {
-          console.log("ERR", place.id, err.message);
-          continue;
-        }
-      }
-      if (result.blocked) {
-        blockedRun += 1;
-        data.blocked = "google-public";
-        const extra = await fallbackUrls(place);
-        const files = extra.length ? await pack(place, extra) : [];
-        data.places[place.id] = {
-          id: place.id, region: place.region, name_ja: place.name_ja,
-          source: files.length ? "official-site" : "google-public",
-          files, photo_urls: "stripped", ok: files.length > 0,
-          why: files.length ? "official" : "blocked",
-          title: result.title || "", address: result.address || "", href: result.href || "",
-        };
-        saveProgress(data);
-        console.log(files.length ? "OFFICIAL" : "BLOCKED", place.id, files.length, result.title || "");
-        done += 1;
-        if (blockedRun >= 2) googleOff = true;
-        continue;
-      }
-      blockedRun = 0;
-      const googleFiles = result.photos.length ? await pack(place, result.photos) : [];
-      let files = googleFiles;
-      let fromOfficial = false;
-      if (!files.length) {
-        const extra = await fallbackUrls(place);
-        if (extra.length) {
-          files = await pack(place, extra);
-          fromOfficial = files.length > 0;
-        }
-      }
+  let next = 0;
+  let writing = Promise.resolve();
+  const note = (place, result, files, fromOfficial) => {
+    writing = writing.then(() => {
       data.places[place.id] = {
         id: place.id,
         region: place.region,
         name_ja: place.name_ja,
         source: fromOfficial ? "official-site" : (files.length ? "local-webp" : "google-public"),
         files,
+        lead: files.lead || "",
         photo_urls: "stripped",
         ok: files.length > 0,
-        why: files.length ? (fromOfficial ? "official" : "photos") : (result.photos.length ? "no-food" : result.why),
-        title: result.title,
-        address: result.address,
-        href: result.href,
+        why: files.length ? (fromOfficial ? "official" : (result.blocked ? "blocked" : "photos")) : (result.blocked ? "blocked" : (result.photos && result.photos.length ? "no-food" : result.why)),
+        title: result.title || "",
+        address: result.address || "",
+        href: result.href || "",
+        glat: result.glat ?? null,
+        glng: result.glng ?? null,
       };
+      if (result.blocked) data.blocked = "google-public";
       saveProgress(data);
       done += 1;
-      console.log(done, place.id, data.places[place.id].why, result.photos.length, files.length, result.title);
-      await new Promise((r) => setTimeout(r, 1200));
-    }
+      console.log(done, place.id, data.places[place.id].why, (result.photos || []).length, files.length, files.lead || "", result.title || "");
+    });
+    return writing;
+  };
+  try {
+    await Promise.all(pages.map(async (page) => {
+      for (;;) {
+        if (done >= args.limit || googleOff && done >= args.limit) break;
+        const i = next++;
+        if (i >= todo.length || done >= args.limit) return;
+        const place = todo[i];
+        let result = { blocked: googleOff, why: googleOff ? "blocked" : "", photos: [], title: "", address: "", href: "" };
+        if (!googleOff) {
+          try {
+            result = await shot(page, place);
+          } catch (err) {
+            console.log("ERR", place.id, err.message);
+            continue;
+          }
+        }
+        if (result.blocked) {
+          blockedRun += 1;
+          if (blockedRun >= 2) googleOff = true;
+          const extra = await fallbackUrls(place);
+          const files = extra.length ? await pack(place, extra) : [];
+          await note(place, result, files, files.length > 0);
+          continue;
+        }
+        blockedRun = 0;
+        const googleFiles = result.photos.length ? await pack(place, result.photos) : [];
+        let files = googleFiles;
+        let fromOfficial = false;
+        if (!files.length) {
+          const extra = await fallbackUrls(place);
+          if (extra.length) {
+            files = await pack(place, extra);
+            fromOfficial = files.length > 0;
+          }
+        }
+        await note(place, result, files, fromOfficial);
+        await new Promise((r) => setTimeout(r, 800));
+      }
+    }));
+    await writing;
   } finally {
     await browser.close();
   }

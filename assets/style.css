@@ -81,6 +81,7 @@ a { color: #1d70b8; }
 .pphoto img.food { display: block; width: 100%; height: 148px; object-fit: cover; border-radius: 10px; background: #eee; }
 .pstrip { display: flex; gap: 6px; align-items: center; margin-top: 6px; overflow-x: auto; }
 .pstrip img.food { width: 72px; height: 54px; flex: 0 0 auto; object-fit: cover; border-radius: 8px; background: #eee; }
+.pkind { flex: 0 0 auto; font-size: 10px; color: var(--muted); }
 .psrc { flex: 0 0 auto; font-size: 11px; line-height: 1.2; color: var(--muted); text-decoration: underline; }
 .thumbfig .psrc { display: block; max-width: 72px; font-size: 9px; margin-top: 2px; }
 .pp .dish, .pcard .dish { font-weight: 800; font-size: 14.5px; margin-top: 4px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }

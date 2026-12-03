@@ -957,7 +957,8 @@
     const files = row.files.filter((f) => typeof f === "string" && f.indexOf("data/review-photos/") === 0 && /\.webp$/.test(f));
     if (!files.length) return null;
     const maps = typeof row.maps === "string" && /^https:\/\/(www\.)?google\.com\/maps\//.test(row.maps) ? row.maps : "";
-    return { files, maps };
+    const lead = row.lead === "exterior" ? "exterior" : "food";
+    return { files, maps, lead };
   }
   function mapsLink(rev) {
     if (!rev || !rev.maps) return "";
@@ -1121,7 +1122,8 @@
     const rev = reviewOf(r);
     if (!rev) return "";
     const imgs = rev.files.map((src) => `<img class="food" alt="${esc(foodAlt(r))}" width="72" height="54" loading="lazy" decoding="async" data-src="${esc(src)}">`).join("");
-    return `<div class="pstrip">${imgs}${mapsLink(rev)}</div>`;
+    const kind = rev.lead === "exterior" ? `<span class="pkind">외관</span>` : "";
+    return `<div class="pstrip">${imgs}${kind}${mapsLink(rev)}</div>`;
   }
   function photoBlock(r) {
     const strip = photoStrip(r);
