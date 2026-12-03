@@ -80,6 +80,8 @@
     return (hours || []).find((h) => inRange(n, [h.s, h.e]));
   }
   function dayStatus(r, ds, min) {
+    if (ds === "2026-12-28" && r.open_1228_lunch === "closed") return { s: "x", t: "휴무", spans: [] };
+    if (ds === "2026-12-28" && r.open_1228_lunch === "unknown") return { s: "q", t: "확인", spans: [] };
     const x = md(ds), k = W[x.w], n = x.m * 100 + x.d;
     const note = [r.hours_note, r.notice].filter(Boolean).join(" | ");
     const cl = closures(r.closed || "", note);
@@ -308,7 +310,11 @@
   // 시간표가 이미 이름을 적은 점심. 12/28은 13:02 토롯코 전 아라시야마(다이젠·시게츠·보루타).
   function namedSlot(slot) {
     if (!slot || slot.date !== "2026-12-28" || slot.meal !== "lunch") return null;
-    return { ids: ["kyoto-059", "kyoto-139", "kyoto-056"], names: ["아라시야마 다이젠", "텐류지 시게츠", "보루타"], region: "kyoto", lat: 35.01287, lng: 135.67776, n: "아라시야마" };
+    return {
+      ids: ["kyoto-059", "kyoto-139", "kyoto-056", "kyoto-177", "kyoto-178", "kyoto-179", "kyoto-180", "kyoto-181", "kyoto-182", "kyoto-183", "kyoto-184", "kyoto-185", "kyoto-186", "kyoto-187", "kyoto-188", "kyoto-189", "kyoto-190", "kyoto-191"],
+      names: ["아라시야마 다이젠", "텐류지 시게츠", "보루타", "아라시야마 우동 오즈루", "소바시키 아라시야마 소혼텐", "교 스이란"],
+      region: "kyoto", lat: 35.01287, lng: 135.67776, n: "아라시야마",
+    };
   }
   function sweetShop(r) {
     return /화과자|디저트|카페|젤라또|빙수/.test(String((r && r.category) || ""));
@@ -558,7 +564,7 @@
   // 메뉴 이름과 한글이 똑같으면(뜻풀이가 없으면) 줄을 더하지 않는다.
   function glance(r) {
     if (!r) return { gloss: "", yen: "" };
-    const yen = String(r.price_note || "").trim();
+    const yen = String(r.price_note || "").trim() === "unknown" ? "" : String(r.price_note || "").trim();
     const dish = String(r.dish || "").trim();
     const serves = String(r.serves || "").trim();
     const sig = String(r.signature || "").trim();
@@ -581,7 +587,7 @@
       name: r.name_ko,
       dish: gloss && lead && String(gloss).startsWith(lead) ? "" : pointLine(r),
       gloss: gloss,
-      yen: (r.serves || r.signature) ? g.yen : (r.price_note || g.yen || ""),
+      yen: (r.serves || r.signature) ? g.yen : (String(r.price_note || "").trim() === "unknown" ? "" : (r.price_note || g.yen || "")),
       book: r.reservation || "",
       when: st && slot ? `${slot.label} ${st.t}` : "",
       closed: !!(st && st.s === "x"),

@@ -1202,7 +1202,7 @@
       (!state.onlyIds || state.onlyIds.has(r.id)) &&
       (!state.savory || !(window.TripLib && TripLib.sweetShop(r))) &&
       (!state.walkM || metersFrom(r) <= state.walkM) &&
-      (!state.openNow || openOk(r)) &&
+      (!state.openNow || (state.onlyIds && state.onlyIds.has(r.id)) || openOk(r)) &&
       (!state.easyWait || easyWait(r)) &&
       (!state.noSmoke || noSmoke(r)) &&
       (!state.strong || (r.evidence || []).length >= 3) &&

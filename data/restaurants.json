@@ -66585,6 +66585,1641 @@
     "checked_at": "2026-11-29"
   },
   {
+    "id": "kyoto-177",
+    "name_ko": "아라시야마 요시무라",
+    "name_ja": "嵐山よしむら",
+    "name_en": "Arashiyama Yoshimura",
+    "region": "kyoto",
+    "area": "아라시야마",
+    "category": "우동·소바",
+    "signature": "손타치 니하치 소바. 세트는 아라시야마젠·도게츠젠",
+    "dish": "니하치 소바 (二八そば)",
+    "dish_ja": "二八そば",
+    "dish_confidence": "high",
+    "dish_locked": true,
+    "why": "도게츠쿄 북쪽 손타치 소바. 예약 없이 점심.",
+    "address_ja": "京都府京都市右京区嵯峨天龍寺芒ノ馬場町3",
+    "station": "京福嵐山駅 徒歩3分",
+    "phone": "075-863-5700",
+    "lat": 35.013912,
+    "lng": 135.674866,
+    "geo": "gsi:京都市右京区嵯峨天龍寺芒ノ馬場町3",
+    "price_level": 2,
+    "price_note": "니하치 소바 등 소바 1,600엔(교토 반찬 포함). 아라시야마젠 2,200엔, 도게츠젠 2,540엔, 텐자루젠 2,780엔. 전부 세금 포함. 연말 특별 메뉴 가격은 미공개.",
+    "hours": "11:00–16:00. 토·일·공휴일 17:00까지. 관광 시즌 10:30–17:00",
+    "closed": "정기 휴무 없음. 1월 1일만 휴업",
+    "hours_week": {
+      "mon": [
+        [
+          "11:00",
+          "16:00"
+        ]
+      ],
+      "tue": [
+        [
+          "11:00",
+          "16:00"
+        ]
+      ],
+      "wed": [
+        [
+          "11:00",
+          "16:00"
+        ]
+      ],
+      "thu": [
+        [
+          "11:00",
+          "16:00"
+        ]
+      ],
+      "fri": [
+        [
+          "11:00",
+          "16:00"
+        ]
+      ],
+      "sat": [
+        [
+          "11:00",
+          "17:00"
+        ]
+      ],
+      "sun": [
+        [
+          "11:00",
+          "17:00"
+        ]
+      ]
+    },
+    "hours_note": "벚꽃·GW·오봉·단풍·연말연시는 특별 메뉴. 사이트는 2026-10-23–12-07 메뉴만 안내하고 12/28은 안내하지 않음.",
+    "notice": "평일 월요일은 영업 시간에 들어가지만, 연말 특별 메뉴 기간의 2026-12-28 영업은 페이지에 없다.",
+    "reservation": "불가",
+    "tabelog_url": "https://tabelog.com/kyoto/A2601/A260403/26000403/",
+    "tabelog_score": 3.49,
+    "legend_level": 1,
+    "editor_level": 1,
+    "icon": false,
+    "evidence": [],
+    "sources": [
+      "https://www.yoshimura-gr.com/arashiyama/shop/",
+      "https://yoshimura-gr.com/arashiyama/menu/",
+      "https://tabelog.com/kyoto/A2601/A260403/26000403/",
+      "https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市右京区嵯峨天龍寺芒ノ馬場町3"
+    ],
+    "checked_at": "2026-12-03",
+    "field_sources": {
+      "name_ja": "https://www.yoshimura-gr.com/arashiyama/shop/",
+      "address_ja": "https://www.yoshimura-gr.com/arashiyama/shop/",
+      "phone": "https://www.yoshimura-gr.com/arashiyama/shop/",
+      "station": "https://www.yoshimura-gr.com/arashiyama/shop/",
+      "hours": "https://www.yoshimura-gr.com/arashiyama/shop/",
+      "closed": "https://www.yoshimura-gr.com/arashiyama/shop/",
+      "dish": "https://yoshimura-gr.com/arashiyama/menu/",
+      "price_note": "https://yoshimura-gr.com/arashiyama/menu/",
+      "reservation": "https://tabelog.com/kyoto/A2601/A260403/26000403/",
+      "tabelog_score": "https://tabelog.com/kyoto/A2601/A260403/26000403/",
+      "lat": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市右京区嵯峨天龍寺芒ノ馬場町3",
+      "year_end_1228": "https://www.yoshimura-gr.com/arashiyama/shop/"
+    },
+    "open_1228_lunch": "unknown",
+    "year_end_1228": "unknown",
+    "topic_tags": [
+      "소바",
+      "런치",
+      "예약불가",
+      "도게츠쿄"
+    ]
+  },
+  {
+    "id": "kyoto-178",
+    "name_ko": "두부토 유바 마츠가에",
+    "name_ja": "とうふと湯葉 松ヶ枝",
+    "name_en": "Tofu to Yuba Matsugae",
+    "region": "kyoto",
+    "area": "아라시야마",
+    "category": "두부·쇼진요리",
+    "signature": "유두부 또는 테오케 두부가 들어가는 마츠가에 세트",
+    "dish": "유두부 (湯豆腐)",
+    "dish_ja": "湯豆腐",
+    "dish_confidence": "high",
+    "dish_locked": true,
+    "why": "요시무라와 같은 거리의 유두부·유바 점심. 같은 가게가 아님.",
+    "address_ja": "京都府京都市右京区嵯峨天龍寺芒ノ馬場町3",
+    "station": "京福嵐山駅 徒歩3分",
+    "phone": "075-872-0102",
+    "lat": 35.013972,
+    "lng": 135.674926,
+    "geo": "gsi:京都市右京区嵯峨天龍寺芒ノ馬場町3",
+    "price_level": 2,
+    "price_note": "한나리 세트 2,000엔. 마츠가에 2,600엔(유두부 또는 테오케 두부). 사이후 3,180엔. 덴푸라동 1,940엔. 유바 사시 860엔. 세금 포함. 소바 가루 사용.",
+    "hours": "11:00–16:00. 토·일·공휴일 16:30까지. 관광 시즌 10:30–17:00. 스위츠 14:30–",
+    "closed": "정기 휴무 없음. 1월 1일만 휴업",
+    "hours_week": {
+      "mon": [
+        [
+          "11:00",
+          "16:00"
+        ]
+      ],
+      "tue": [
+        [
+          "11:00",
+          "16:00"
+        ]
+      ],
+      "wed": [
+        [
+          "11:00",
+          "16:00"
+        ]
+      ],
+      "thu": [
+        [
+          "11:00",
+          "16:00"
+        ]
+      ],
+      "fri": [
+        [
+          "11:00",
+          "16:00"
+        ]
+      ],
+      "sat": [
+        [
+          "11:00",
+          "16:30"
+        ]
+      ],
+      "sun": [
+        [
+          "11:00",
+          "16:30"
+        ]
+      ]
+    },
+    "hours_note": "연말연시는 특별 메뉴라고만 되어 있고 2026-12-28은 게시되지 않음.",
+    "notice": "타베로그 점수 3.49는 2025-03-05 정리 글의 숫자다. 가게 페이지를 다시 열어 확인하지 못했다.",
+    "tabelog_score": 3.49,
+    "legend_level": 1,
+    "editor_level": 1,
+    "icon": false,
+    "evidence": [],
+    "sources": [
+      "https://www.yoshimura-gr.com/matsugae/shop/",
+      "https://www.yoshimura-gr.com/matsugae/menu/",
+      "https://tabelog.com/matome/28105/",
+      "https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市右京区嵯峨天龍寺芒ノ馬場町3"
+    ],
+    "checked_at": "2026-12-03",
+    "field_sources": {
+      "name_ja": "https://www.yoshimura-gr.com/matsugae/shop/",
+      "address_ja": "https://www.yoshimura-gr.com/matsugae/shop/",
+      "phone": "https://www.yoshimura-gr.com/matsugae/shop/",
+      "hours": "https://www.yoshimura-gr.com/matsugae/shop/",
+      "closed": "https://www.yoshimura-gr.com/matsugae/shop/",
+      "dish": "https://www.yoshimura-gr.com/matsugae/menu/",
+      "price_note": "https://www.yoshimura-gr.com/matsugae/menu/",
+      "tabelog_score": "https://tabelog.com/matome/28105/",
+      "reservation": "",
+      "lat": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市右京区嵯峨天龍寺芒ノ馬場町3",
+      "year_end_1228": "https://www.yoshimura-gr.com/matsugae/shop/"
+    },
+    "open_1228_lunch": "unknown",
+    "year_end_1228": "unknown",
+    "topic_tags": [
+      "유두부",
+      "유바",
+      "런치"
+    ]
+  },
+  {
+    "id": "kyoto-179",
+    "name_ko": "사가 두부 이나 기타점",
+    "name_ja": "嵯峨とうふ 稲 北店",
+    "name_en": "Saga Tofu Ine Kita",
+    "region": "kyoto",
+    "area": "아라시야마",
+    "category": "두부·쇼진요리",
+    "signature": "유두부가 메인이 되는 사가고젠. 와라비모치는 아라시야마 명물로 적혀 있음",
+    "dish": "사가고젠 (嵯峨御膳)",
+    "dish_ja": "嵯峨御膳",
+    "dish_confidence": "high",
+    "dish_locked": true,
+    "why": "히로카와 옆 기타점의 유두부·유바 정식. 채식 고젠도 있다.",
+    "address_ja": "京都府京都市右京区嵯峨天龍寺北造路町46-2",
+    "phone": "075-864-5313",
+    "lat": 35.017326,
+    "lng": 135.677505,
+    "geo": "gsi:京都市右京区嵯峨天龍寺北造路町46-2",
+    "price_level": 2,
+    "price_note": "타베로그 정리 글 예산 2,000–2,999엔. 공식 메뉴 페이지에는 엔 가격이 없다.",
+    "hours": "11:00–19:00 (L.O.). 성수기 연장 있음",
+    "closed": "연중무휴라고 적혀 있음. 2026-12-28을 적은 달력은 없음",
+    "hours_week": {
+      "mon": [
+        [
+          "11:00",
+          "19:00"
+        ]
+      ],
+      "tue": [
+        [
+          "11:00",
+          "19:00"
+        ]
+      ],
+      "wed": [
+        [
+          "11:00",
+          "19:00"
+        ]
+      ],
+      "thu": [
+        [
+          "11:00",
+          "19:00"
+        ]
+      ],
+      "fri": [
+        [
+          "11:00",
+          "19:00"
+        ]
+      ],
+      "sat": [
+        [
+          "11:00",
+          "19:00"
+        ]
+      ],
+      "sun": [
+        [
+          "11:00",
+          "19:00"
+        ]
+      ]
+    },
+    "notice": "점수 3.45와 전화는 2025-03-05 타베로그 정리 글. 사쿠라모치 점포는 공사 중이라 넣지 않음.",
+    "tabelog_score": 3.45,
+    "legend_level": 1,
+    "editor_level": 1,
+    "icon": false,
+    "evidence": [],
+    "sources": [
+      "https://www.kyo-ine.com/tofu/menu.html",
+      "https://tabelog.com/matome/28105/",
+      "https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市右京区嵯峨天龍寺北造路町46-2"
+    ],
+    "checked_at": "2026-12-03",
+    "field_sources": {
+      "name_ja": "https://www.kyo-ine.com/tofu/menu.html",
+      "address_ja": "https://www.kyo-ine.com/tofu/menu.html",
+      "hours": "https://www.kyo-ine.com/tofu/menu.html",
+      "closed": "https://www.kyo-ine.com/tofu/menu.html",
+      "dish": "https://www.kyo-ine.com/tofu/menu.html",
+      "phone": "https://tabelog.com/matome/28105/",
+      "price_note": "https://tabelog.com/matome/28105/",
+      "tabelog_score": "https://tabelog.com/matome/28105/",
+      "lat": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市右京区嵯峨天龍寺北造路町46-2",
+      "year_end_1228": "https://www.kyo-ine.com/tofu/menu.html"
+    },
+    "open_1228_lunch": "unknown",
+    "year_end_1228": "unknown",
+    "topic_tags": [
+      "유두부",
+      "유바",
+      "와라비모치"
+    ]
+  },
+  {
+    "id": "kyoto-180",
+    "name_ko": "아라시야마 우동 오즈루",
+    "name_ja": "自家製麺 嵐山うどん おづる",
+    "name_en": "Arashiyama Udon Ozuru",
+    "region": "kyoto",
+    "area": "아라시야마",
+    "category": "우동·소바",
+    "signature": "가게가 명물로 적은 아라시야마 우동(유바 우동)",
+    "dish": "유바 우동 (湯葉うどん)",
+    "dish_ja": "嵐山うどん（湯葉うどん）",
+    "dish_confidence": "high",
+    "dish_locked": true,
+    "why": "도게츠쿄 근처 자가제면 우동. 예약 없이 들어감.",
+    "address_ja": "京都府京都市右京区嵯峨天龍寺芒ノ馬場町22-4",
+    "station": "京福嵐山駅 徒歩3分",
+    "phone": "050-5484-7411",
+    "lat": 35.015942,
+    "lng": 135.674225,
+    "geo": "gsi:京都市右京区嵯峨天龍寺芒ノ馬場町22-4",
+    "price_level": 2,
+    "price_note": "페이지에 적힌 가격: 에비텐 우동 1,400엔, 소고기 우동 1,200엔, 토로타마 우동 1,000엔. 명물로 적은 유바 우동의 엔 가격은 그 목록에 없다.",
+    "hours": "10:30–19:30, L.O. 19:00",
+    "closed": "정기 휴무 없음. 연말은 31일까지, 31일만 16:00 LO. 1월 1일부터 통상",
+    "hours_week": {
+      "mon": [
+        [
+          "10:30",
+          "19:30"
+        ]
+      ],
+      "tue": [
+        [
+          "10:30",
+          "19:30"
+        ]
+      ],
+      "wed": [
+        [
+          "10:30",
+          "19:30"
+        ]
+      ],
+      "thu": [
+        [
+          "10:30",
+          "19:30"
+        ]
+      ],
+      "fri": [
+        [
+          "10:30",
+          "19:30"
+        ]
+      ],
+      "sat": [
+        [
+          "10:30",
+          "19:30"
+        ]
+      ],
+      "sun": [
+        [
+          "10:30",
+          "19:30"
+        ]
+      ]
+    },
+    "notice": "12/28을 '열림'으로 둔 근거는 12월 31일까지 연다는 문장이다. 2026년이라고 박힌 달력은 아니다. 타베로그 점수는 확인하지 못해 null.",
+    "lo_week": {
+      "mon": [
+        "19:00"
+      ],
+      "tue": [
+        "19:00"
+      ],
+      "wed": [
+        "19:00"
+      ],
+      "thu": [
+        "19:00"
+      ],
+      "fri": [
+        "19:00"
+      ],
+      "sat": [
+        "19:00"
+      ],
+      "sun": [
+        "19:00"
+      ]
+    },
+    "smoking": "금연",
+    "smoking_note": "전석 금연",
+    "tabelog_url": "https://tabelog.com/kyoto/A2601/A260403/26014273/",
+    "legend_level": 1,
+    "editor_level": 1,
+    "icon": false,
+    "evidence": [],
+    "sources": [
+      "https://ozuru.gorp.jp/",
+      "https://tabelog.com/kyoto/A2601/A260403/26014273/",
+      "https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市右京区嵯峨天龍寺芒ノ馬場町22-4"
+    ],
+    "checked_at": "2026-12-03",
+    "field_sources": {
+      "name_ja": "https://ozuru.gorp.jp/",
+      "address_ja": "https://ozuru.gorp.jp/",
+      "hours": "https://ozuru.gorp.jp/",
+      "closed": "https://ozuru.gorp.jp/",
+      "dish": "https://ozuru.gorp.jp/",
+      "price_note": "https://ozuru.gorp.jp/",
+      "phone": "https://ozuru.gorp.jp/",
+      "station": "https://ozuru.gorp.jp/",
+      "smoking": "https://ozuru.gorp.jp/",
+      "reservation": "",
+      "year_end_1228": "https://ozuru.gorp.jp/",
+      "open_1228_lunch": "https://ozuru.gorp.jp/",
+      "lat": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市右京区嵯峨天龍寺芒ノ馬場町22-4",
+      "tabelog_score": ""
+    },
+    "open_1228_lunch": "open",
+    "year_end_1228": "open",
+    "topic_tags": [
+      "우동",
+      "유바",
+      "예약불가"
+    ]
+  },
+  {
+    "id": "kyoto-181",
+    "name_ko": "아라시야마 요시다",
+    "name_ja": "あらし山 よしだ",
+    "name_en": "Arashiyama Yoshida",
+    "region": "kyoto",
+    "area": "아라시야마",
+    "category": "우동·소바",
+    "dish_confidence": "low",
+    "dish_locked": true,
+    "why": "라덴 아라시야마역 바로 앞, 메이지부터 이어졌다는 우동집. 시그니처 한 접시는 페이지에 없다.",
+    "address_ja": "京都府京都市右京区嵯峨天龍寺造路町20-24",
+    "station": "京福嵐山駅 すぐ",
+    "phone": "075-861-0213",
+    "lat": 35.015422,
+    "lng": 135.677947,
+    "geo": "gsi:京都市右京区嵯峨天龍寺造路町20-24",
+    "price_level": 2,
+    "price_note": "타베로그·히토사라 예산 1,000–1,999엔. 단품 가격은 확인하지 못함.",
+    "hours": "공식: 11:00–15:00 / 17:00–19:30 (L.O. 19:00). 타베로그: 11:00–15:30",
+    "hours_note": "공식 페이지에 정휴일이 없다. 타베로그도 휴일을 적지 않는다. 두 페이지의 영업 시간이 다르다.",
+    "notice": "좌표는 국토지리원 주소 검색이 조로지초 20번지로 묶은 점이다. 같은 번지 중심에 다른 가게 핀이 겹칠 수 있다.",
+    "reservation": "가능",
+    "booking_note": "전화",
+    "smoking": "금연",
+    "smoking_note": "전석 금연",
+    "tabelog_url": "https://tabelog.com/kyoto/A2601/A260403/26043394/",
+    "tabelog_score": 3.09,
+    "legend_level": 1,
+    "editor_level": 1,
+    "icon": false,
+    "evidence": [],
+    "sources": [
+      "https://arashiyama-yoshida.jp/",
+      "https://tabelog.com/kyoto/A2601/A260403/26043394/",
+      "https://tabelog.com/kyoto/C26108/C76242/rstLst/cond13-00-00/RC0123/",
+      "https://hitosara.com/0031780455/",
+      "https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市右京区嵯峨天龍寺造路町20-24"
+    ],
+    "checked_at": "2026-12-03",
+    "field_sources": {
+      "name_ja": "https://arashiyama-yoshida.jp/",
+      "address_ja": "https://arashiyama-yoshida.jp/",
+      "hours": "https://arashiyama-yoshida.jp/",
+      "smoking": "https://arashiyama-yoshida.jp/",
+      "phone": "https://tabelog.com/kyoto/A2601/A260403/26043394/",
+      "reservation": "https://tabelog.com/kyoto/A2601/A260403/26043394/",
+      "price_note": "https://hitosara.com/0031780455/",
+      "tabelog_score": "https://tabelog.com/kyoto/C26108/C76242/rstLst/cond13-00-00/RC0123/",
+      "lat": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市右京区嵯峨天龍寺造路町20-24",
+      "closed": "",
+      "dish": "",
+      "year_end_1228": ""
+    },
+    "open_1228_lunch": "unknown",
+    "year_end_1228": "unknown",
+    "topic_tags": [
+      "우동",
+      "역앞"
+    ]
+  },
+  {
+    "id": "kyoto-182",
+    "name_ko": "호잔",
+    "name_ja": "芳汕",
+    "name_en": "Houzan",
+    "region": "kyoto",
+    "area": "아라시야마",
+    "category": "우동·소바",
+    "signature": "손타치 세이로소바. 2025년 12월 방문기가 880엔이라고 적음",
+    "dish": "세이로소바 (せいろそば)",
+    "dish_ja": "せいろそば",
+    "dish_confidence": "medium",
+    "dish_locked": true,
+    "why": "한큐 아라시야마 도보 2분의 손타치 소바. 영업 시간이 출처마다 다르다.",
+    "address_ja": "京都府京都市西京区嵐山中尾下町27-4-1",
+    "station": "阪急嵐山駅 徒歩2分",
+    "phone": "075-872-6877",
+    "lat": 35.010445,
+    "lng": 135.679123,
+    "geo": "gsi:京都市西京区嵐山中尾下町27-4",
+    "price_level": 1,
+    "price_note": "2025년 12월 레티 방문: 세이로소바 880엔, 네기와 아부라아게 소바 980엔, 덴푸라 모둠 1,200엔. 타베로그 예산은 1,000–1,999엔.",
+    "hours": "출처가 갈림. 타베로그 11:30–20:00 부정기 휴무. 레티 11:30–15:00 / 17:30–20:00, 목요일 휴무",
+    "hours_note": "목요일 휴무는 레티에만 있다. 타베로그는 不定休.",
+    "reservation": "가능",
+    "booking_note": "전화",
+    "smoking": "금연",
+    "smoking_note": "전석 금연",
+    "tabelog_url": "https://tabelog.com/kyoto/A2601/A260403/26023738/",
+    "tabelog_score": 3.32,
+    "legend_level": 1,
+    "editor_level": 1,
+    "icon": false,
+    "evidence": [],
+    "sources": [
+      "https://tabelog.com/kyoto/A2601/A260403/26023738/",
+      "https://retty.me/area/PRE26/ARE114/SUB11401/100001169708/",
+      "https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市西京区嵐山中尾下町27-4"
+    ],
+    "checked_at": "2026-12-03",
+    "field_sources": {
+      "name_ja": "https://tabelog.com/kyoto/A2601/A260403/26023738/",
+      "address_ja": "https://tabelog.com/kyoto/A2601/A260403/26023738/",
+      "phone": "https://tabelog.com/kyoto/A2601/A260403/26023738/",
+      "hours": "https://tabelog.com/kyoto/A2601/A260403/26023738/",
+      "reservation": "https://tabelog.com/kyoto/A2601/A260403/26023738/",
+      "smoking": "https://tabelog.com/kyoto/A2601/A260403/26023738/",
+      "tabelog_score": "https://tabelog.com/kyoto/A2601/A260403/26023738/",
+      "dish": "https://retty.me/area/PRE26/ARE114/SUB11401/100001169708/",
+      "price_note": "https://retty.me/area/PRE26/ARE114/SUB11401/100001169708/",
+      "lat": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市西京区嵐山中尾下町27-4",
+      "closed": "",
+      "year_end_1228": ""
+    },
+    "open_1228_lunch": "unknown",
+    "year_end_1228": "unknown",
+    "topic_tags": [
+      "소바",
+      "한큐아라시야마"
+    ]
+  },
+  {
+    "id": "kyoto-183",
+    "name_ko": "소바시키 아라시야마 소혼텐",
+    "name_ja": "手打ちそば そばしき 嵐山総本店",
+    "name_en": "Sobashiki Arashiyama",
+    "region": "kyoto",
+    "area": "아라시야마",
+    "category": "우동·소바",
+    "signature": "가게 PR이 인기 메뉴로 적은 새우와 제철 채소 오로시 텐세이로",
+    "dish": "새우·제철 채소 오로시 텐세이로 (海老と季節野菜のおろし天せいろ)",
+    "dish_ja": "海老と季節野菜のおろし天せいろ",
+    "dish_confidence": "high",
+    "dish_locked": true,
+    "why": "10시에 여는 손타치 소바. 타베로그가 연말연시 통상 영업이라고 이틀 전에 고쳤다.",
+    "address_ja": "京都府京都市右京区嵯峨天龍寺芒ノ馬場町3-25-2 嵐山スクエア 1F",
+    "address_building": "嵐山スクエア 1F",
+    "station": "京福嵐山駅 徒歩1分",
+    "phone": "075-366-0916",
+    "lat": 35.014032,
+    "lng": 135.674986,
+    "geo": "gsi:京都市右京区嵯峨天龍寺芒ノ馬場町3-25",
+    "price_level": 2,
+    "price_note": "타베로그 예산 2,000–2,999엔. 리뷰 집계는 1,000–1,999엔. 단품 가격은 미확인.",
+    "hours": "10:00–19:00, 요리 L.O. 18:00. 공휴일·공휴일 전날도 동일",
+    "closed": "부정기 휴무. 연말연시는 통상 영업",
+    "hours_week": {
+      "mon": [
+        [
+          "10:00",
+          "19:00"
+        ]
+      ],
+      "tue": [
+        [
+          "10:00",
+          "19:00"
+        ]
+      ],
+      "wed": [
+        [
+          "10:00",
+          "19:00"
+        ]
+      ],
+      "thu": [
+        [
+          "10:00",
+          "19:00"
+        ]
+      ],
+      "fri": [
+        [
+          "10:00",
+          "19:00"
+        ]
+      ],
+      "sat": [
+        [
+          "10:00",
+          "19:00"
+        ]
+      ],
+      "sun": [
+        [
+          "10:00",
+          "19:00"
+        ]
+      ]
+    },
+    "notice": "좌표는 국토지리원이 3-25를 3번지로 묶어서 요시무라·마츠가에와 같은 점이다. 실제 건물은 아라시야마 스퀘어.",
+    "reservation": "불가",
+    "lo_week": {
+      "mon": [
+        "18:00"
+      ],
+      "tue": [
+        "18:00"
+      ],
+      "wed": [
+        "18:00"
+      ],
+      "thu": [
+        "18:00"
+      ],
+      "fri": [
+        "18:00"
+      ],
+      "sat": [
+        "18:00"
+      ],
+      "sun": [
+        "18:00"
+      ]
+    },
+    "smoking": "금연",
+    "smoking_note": "전석 금연",
+    "tabelog_url": "https://tabelog.com/kyoto/A2601/A260403/26037294/",
+    "tabelog_score": 3.28,
+    "legend_level": 1,
+    "editor_level": 1,
+    "icon": false,
+    "evidence": [],
+    "sources": [
+      "https://tabelog.com/kyoto/A2601/A260403/26037294/",
+      "https://tabelog.com/soba/kyoto/A2601/A260403/rank/",
+      "https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市右京区嵯峨天龍寺芒ノ馬場町3-25"
+    ],
+    "checked_at": "2026-12-03",
+    "field_sources": {
+      "name_ja": "https://tabelog.com/kyoto/A2601/A260403/26037294/",
+      "address_ja": "https://tabelog.com/kyoto/A2601/A260403/26037294/",
+      "phone": "https://tabelog.com/kyoto/A2601/A260403/26037294/",
+      "hours": "https://tabelog.com/kyoto/A2601/A260403/26037294/",
+      "closed": "https://tabelog.com/kyoto/A2601/A260403/26037294/",
+      "reservation": "https://tabelog.com/kyoto/A2601/A260403/26037294/",
+      "smoking": "https://tabelog.com/kyoto/A2601/A260403/26037294/",
+      "dish": "https://tabelog.com/kyoto/A2601/A260403/26037294/",
+      "price_note": "https://tabelog.com/kyoto/A2601/A260403/26037294/",
+      "tabelog_score": "https://tabelog.com/soba/kyoto/A2601/A260403/rank/",
+      "open_1228_lunch": "https://tabelog.com/kyoto/A2601/A260403/26037294/",
+      "year_end_1228": "https://tabelog.com/kyoto/A2601/A260403/26037294/",
+      "lat": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市右京区嵯峨天龍寺芒ノ馬場町3-25"
+    },
+    "open_1228_lunch": "open",
+    "year_end_1228": "open",
+    "topic_tags": [
+      "소바",
+      "예약불가",
+      "연말영업"
+    ]
+  },
+  {
+    "id": "kyoto-184",
+    "name_ko": "단푸린",
+    "name_ja": "団ぷ鈴",
+    "name_en": "Danpurin",
+    "region": "kyoto",
+    "area": "마츠오",
+    "category": "화과자·디저트",
+    "signature": "가게가 추천으로 적은 미타라시 당고. 토로로소바도 메뉴에 있음",
+    "dish": "미타라시 당고 (みたらし団子)",
+    "dish_ja": "みたらし団子",
+    "dish_confidence": "high",
+    "dish_locked": true,
+    "why": "마츠오타이샤 경내 화과자. 토로로소바도 있어 점심이 된다. 사가에서 걸어서 13:02 전에 닿는 거리는 아니다.",
+    "address_ja": "京都府京都市西京区嵐山宮町3 松尾大社境内",
+    "station": "阪急松尾大社駅 徒歩1分",
+    "phone": "075-861-0078",
+    "lat": 35.000652,
+    "lng": 135.682739,
+    "geo": "gsi:京都市西京区嵐山宮町3",
+    "price_level": 1,
+    "price_note": "미타라시 당고 3개 400엔, 포장 5개 600엔. 말차 세트는 +200엔. 토로로소바 900엔, 시바즈케 토로로 1,000엔, 가케 600엔, 자루 700엔. 세금 포함.",
+    "hours": "10:30–16:00",
+    "closed": "수요일",
+    "hours_week": {
+      "mon": [
+        [
+          "10:30",
+          "16:00"
+        ]
+      ],
+      "tue": [
+        [
+          "10:30",
+          "16:00"
+        ]
+      ],
+      "thu": [
+        [
+          "10:30",
+          "16:00"
+        ]
+      ],
+      "fri": [
+        [
+          "10:30",
+          "16:00"
+        ]
+      ],
+      "sat": [
+        [
+          "10:30",
+          "16:00"
+        ]
+      ],
+      "sun": [
+        [
+          "10:30",
+          "16:00"
+        ]
+      ],
+      "wed": []
+    },
+    "notice": "점수 3.47은 2026-11-01 카페 랭킹. 전용 가게 페이지의 점수는 다시 열지 못했다.",
+    "reservation": "불가",
+    "smoking": "금연",
+    "smoking_note": "전석 금연",
+    "tabelog_score": 3.47,
+    "legend_level": 1,
+    "editor_level": 1,
+    "icon": false,
+    "evidence": [],
+    "sources": [
+      "https://www.danpurin.com/shop",
+      "https://www.danpurin.com/menu",
+      "https://tabelog.com/cafe/kyoto/A2601/A260403/rank/",
+      "https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市西京区嵐山宮町3"
+    ],
+    "checked_at": "2026-12-03",
+    "field_sources": {
+      "name_ja": "https://www.danpurin.com/shop",
+      "address_ja": "https://www.danpurin.com/shop",
+      "phone": "https://www.danpurin.com/shop",
+      "hours": "https://www.danpurin.com/shop",
+      "closed": "https://www.danpurin.com/shop",
+      "reservation": "https://www.danpurin.com/shop",
+      "station": "https://www.danpurin.com/shop",
+      "dish": "https://www.danpurin.com/menu",
+      "price_note": "https://www.danpurin.com/menu",
+      "smoking": "https://www.danpurin.com/shop",
+      "tabelog_score": "https://tabelog.com/cafe/kyoto/A2601/A260403/rank/",
+      "lat": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市西京区嵐山宮町3",
+      "year_end_1228": ""
+    },
+    "open_1228_lunch": "unknown",
+    "year_end_1228": "unknown",
+    "topic_tags": [
+      "마츠오타이샤",
+      "소바",
+      "당고"
+    ]
+  },
+  {
+    "id": "kyoto-185",
+    "name_ko": "나카무라야 소혼텐",
+    "name_ja": "中村屋総本店",
+    "name_en": "Nakamura-ya Sohonten",
+    "region": "kyoto",
+    "area": "아라시야마",
+    "category": "튀김·돈카츠·규카츠",
+    "dish_confidence": "low",
+    "dish_locked": true,
+    "why": "사가 류몬초의 정육·닭고기 가게. 튀김을 두고 이트인 코너가 있다고만 적혀 있다. 크로켓이라는 단어는 이 페이지에 없다.",
+    "address_ja": "京都府京都市右京区嵯峨天龍寺龍門町20",
+    "phone": "075-861-1888",
+    "lat": 35.016369,
+    "lng": 135.680618,
+    "geo": "gsi:京都市右京区嵯峨天龍寺龍門町20",
+    "price_note": "unknown",
+    "hours": "9:00–19:00",
+    "closed": "수요일",
+    "hours_week": {
+      "mon": [
+        [
+          "09:00",
+          "19:00"
+        ]
+      ],
+      "tue": [
+        [
+          "09:00",
+          "19:00"
+        ]
+      ],
+      "thu": [
+        [
+          "09:00",
+          "19:00"
+        ]
+      ],
+      "fri": [
+        [
+          "09:00",
+          "19:00"
+        ]
+      ],
+      "sat": [
+        [
+          "09:00",
+          "19:00"
+        ]
+      ],
+      "sun": [
+        [
+          "09:00",
+          "19:00"
+        ]
+      ],
+      "wed": []
+    },
+    "legend_level": 1,
+    "editor_level": 1,
+    "icon": false,
+    "evidence": [],
+    "sources": [
+      "https://food-zeroproject.city.kyoto.lg.jp/kourilist/5444.html",
+      "https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市右京区嵯峨天龍寺龍門町20"
+    ],
+    "checked_at": "2026-12-03",
+    "field_sources": {
+      "name_ja": "https://food-zeroproject.city.kyoto.lg.jp/kourilist/5444.html",
+      "address_ja": "https://food-zeroproject.city.kyoto.lg.jp/kourilist/5444.html",
+      "phone": "https://food-zeroproject.city.kyoto.lg.jp/kourilist/5444.html",
+      "hours": "https://food-zeroproject.city.kyoto.lg.jp/kourilist/5444.html",
+      "closed": "https://food-zeroproject.city.kyoto.lg.jp/kourilist/5444.html",
+      "dish": "",
+      "lat": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市右京区嵯峨天龍寺龍門町20",
+      "price_note": "",
+      "tabelog_score": "",
+      "year_end_1228": ""
+    },
+    "open_1228_lunch": "unknown",
+    "year_end_1228": "unknown",
+    "topic_tags": [
+      "크로켓",
+      "포장",
+      "사가"
+    ]
+  },
+  {
+    "id": "kyoto-186",
+    "name_ko": "교 스이란",
+    "name_ja": "京 翠嵐",
+    "name_en": "Kyo Suiran",
+    "region": "kyoto",
+    "area": "아라시야마",
+    "category": "일식·카이세키",
+    "signature": "2026-12-26–2027-01-03 점심은 장어덮밥과 스테이크덮밥",
+    "dish": "장어덮밥 (鰻重)",
+    "dish_ja": "鰻重",
+    "dish_confidence": "high",
+    "dish_locked": true,
+    "why": "12/28 점심이 날짜로 게시된 곳. 평소 가이세키는 그 주에 빠진다.",
+    "address_ja": "京都府京都市右京区嵯峨天龍寺芒ノ馬場町12",
+    "address_building": "翠嵐ラグジュアリーコレクションホテル京都",
+    "phone": "075-872-1555",
+    "lat": 35.013256,
+    "lng": 135.674469,
+    "geo": "gsi:京都市右京区嵯峨天龍寺芒ノ馬場町12",
+    "price_level": 4,
+    "price_note": "2026-12-26–2027-01-03 점심: 장어덮밥 10,120엔, 스테이크덮밥 15,180엔. 저녁 코스 28,463엔. 그 기간 밖의 키노카 런치 8,855엔은 12/1–25와 1/4–2/28만.",
+    "hours": "점심 11:30–14:30. 저녁 17:30–21:00. 12/26–1/3도 같은 시간",
+    "hours_week": {
+      "mon": [
+        [
+          "11:30",
+          "14:30"
+        ],
+        [
+          "17:30",
+          "21:00"
+        ]
+      ],
+      "tue": [
+        [
+          "11:30",
+          "14:30"
+        ],
+        [
+          "17:30",
+          "21:00"
+        ]
+      ],
+      "wed": [
+        [
+          "11:30",
+          "14:30"
+        ],
+        [
+          "17:30",
+          "21:00"
+        ]
+      ],
+      "thu": [
+        [
+          "11:30",
+          "14:30"
+        ],
+        [
+          "17:30",
+          "21:00"
+        ]
+      ],
+      "fri": [
+        [
+          "11:30",
+          "14:30"
+        ],
+        [
+          "17:30",
+          "21:00"
+        ]
+      ],
+      "sat": [
+        [
+          "11:30",
+          "14:30"
+        ],
+        [
+          "17:30",
+          "21:00"
+        ]
+      ],
+      "sun": [
+        [
+          "11:30",
+          "14:30"
+        ],
+        [
+          "17:30",
+          "21:00"
+        ]
+      ]
+    },
+    "notice": "타베로그 점수는 확인하지 못해 null. 레스토랑 페이지의 '2027-03-01 영업 재개' 문구와, 공사 중에도 교 스이란은 연다는 2026-11-20 공지가 같이 있다. 날짜가 있는 공지를 따름.",
+    "reservation": "필수",
+    "booking_note": "전날까지 예약. 12/26–1/3은 축제 메뉴.",
+    "tags": [
+      "예약필수"
+    ],
+    "legend_level": 1,
+    "editor_level": 1,
+    "icon": false,
+    "evidence": [],
+    "sources": [
+      "https://www.suihotels.com/suiran-kyoto/news/93/",
+      "https://www.suihotels.com/suiran-kyoto/restaurant/kyo-suiran/",
+      "https://www.tablecheck.com/ja/shops/suirankyoto-kyo-suiran/reserve",
+      "https://www.suihotels.com/suiran-kyoto/restaurant/kyo-suiran/",
+      "https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市右京区嵯峨天龍寺芒ノ馬場町12"
+    ],
+    "checked_at": "2026-12-03",
+    "field_sources": {
+      "name_ja": "https://www.suihotels.com/suiran-kyoto/news/93/",
+      "dish": "https://www.suihotels.com/suiran-kyoto/news/93/",
+      "price_note": "https://www.suihotels.com/suiran-kyoto/news/93/",
+      "hours": "https://www.suihotels.com/suiran-kyoto/news/93/",
+      "open_1228_lunch": "https://www.suihotels.com/suiran-kyoto/news/93/",
+      "year_end_1228": "https://www.suihotels.com/suiran-kyoto/news/93/",
+      "reservation": "https://www.suihotels.com/suiran-kyoto/restaurant/kyo-suiran/",
+      "address_ja": "https://www.suihotels.com/suiran-kyoto/restaurant/kyo-suiran/",
+      "phone": "https://www.suihotels.com/suiran-kyoto/restaurant/kyo-suiran/",
+      "closed": "",
+      "lat": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市右京区嵯峨天龍寺芒ノ馬場町12",
+      "tabelog_score": ""
+    },
+    "open_1228_lunch": "open",
+    "year_end_1228": "open",
+    "topic_tags": [
+      "카이세키",
+      "장어",
+      "연말영업"
+    ]
+  },
+  {
+    "id": "kyoto-187",
+    "name_ko": "교료리 유게츠",
+    "name_ja": "京料理 遊月",
+    "name_en": "Kyo-ryori Yugetsu",
+    "region": "kyoto",
+    "area": "아라시야마",
+    "category": "일식·카이세키",
+    "signature": "공식 문구의 사가 명물 유두부. 가이세키·샤브·유바·나베도 같이 적힘",
+    "dish": "유두부 (湯豆腐)",
+    "dish_ja": "湯豆腐",
+    "dish_confidence": "medium",
+    "dish_locked": true,
+    "why": "도게츠쿄 중노시마의 백 년 넘은 강변 일식. 한 접시만 내세우지는 않는다.",
+    "address_ja": "京都府京都市右京区嵯峨中ノ島町官有地",
+    "station": "京福・阪急嵐山駅 徒歩約5分",
+    "phone": "075-861-0210",
+    "lat": 35.012196,
+    "lng": 135.678238,
+    "geo": "gsi:京都市右京区嵯峨中ノ島町",
+    "price_level": 2,
+    "price_note": "타베로그 점심 2,000–2,999엔, 저녁 6,000–7,999엔. 공식 메뉴 가격은 확인하지 못함.",
+    "hours": "공식: 11:00–라스트오더 19:00. 타베로그: 11:00–18:00, 예약 시 19:00",
+    "closed": "공식은 수요일(관광 시즌은 부정기). 타베로그는 목요일(봄·GW·가을은 무휴)",
+    "notice": "점수 3.25는 이 목록에서 낮다. 휴일 충돌을 그대로 적음. 좌표는 중노시마초 번지 점.",
+    "reservation": "가능",
+    "booking_note": "전화",
+    "tabelog_url": "https://tabelog.com/kyoto/A2601/A260403/26002718/",
+    "tabelog_score": 3.25,
+    "legend_level": 1,
+    "editor_level": 1,
+    "icon": false,
+    "evidence": [],
+    "sources": [
+      "https://yu-getu.com/",
+      "https://tabelog.com/kyoto/A2601/A260403/26002718/",
+      "https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市右京区嵯峨中ノ島町"
+    ],
+    "checked_at": "2026-12-03",
+    "field_sources": {
+      "name_ja": "https://yu-getu.com/",
+      "address_ja": "https://yu-getu.com/",
+      "phone": "https://yu-getu.com/",
+      "hours": "https://yu-getu.com/",
+      "closed": "https://yu-getu.com/",
+      "dish": "https://yu-getu.com/",
+      "station": "https://yu-getu.com/",
+      "reservation": "https://tabelog.com/kyoto/A2601/A260403/26002718/",
+      "price_note": "https://tabelog.com/kyoto/A2601/A260403/26002718/",
+      "tabelog_score": "https://tabelog.com/kyoto/A2601/A260403/26002718/",
+      "lat": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市右京区嵯峨中ノ島町",
+      "year_end_1228": ""
+    },
+    "open_1228_lunch": "unknown",
+    "year_end_1228": "unknown",
+    "topic_tags": [
+      "가이세키",
+      "유두부",
+      "강변"
+    ]
+  },
+  {
+    "id": "kyoto-188",
+    "name_ko": "교료리 토리요네",
+    "name_ja": "京料理 鳥米",
+    "name_en": "Kyo-ryori Toriyone",
+    "region": "kyoto",
+    "area": "마츠오",
+    "category": "일식·카이세키",
+    "signature": "2026년 12월 공지가 내고 있다고 적은 고치소 고젠",
+    "dish": "고치소 고젠 (ごちそう御膳)",
+    "dish_ja": "ごちそう御膳",
+    "dish_confidence": "high",
+    "dish_locked": true,
+    "why": "마츠오타이샤 입구 가이세키. 2026-12-28 점심은 공지상 휴업.",
+    "address_ja": "京都府京都市西京区嵐山朝月町66",
+    "station": "阪急松尾大社駅 すぐ",
+    "phone": "075-872-7711",
+    "lat": 35.001476,
+    "lng": 135.686462,
+    "geo": "gsi:京都市西京区嵐山朝月町66",
+    "price_level": 3,
+    "price_note": "타베로그 랭킹 점심 2,000–2,999엔, 저녁 8,000–9,999엔. 고치소 고젠의 엔 가격은 공지에 없다.",
+    "hours": "11:00–15:00 / 17:00–22:00 (L.O. 21:00)",
+    "closed": "수요일(공휴일이면 영업). 2026년 12월은 추가로 24일, 27–31일",
+    "hours_week": {
+      "mon": [
+        [
+          "11:00",
+          "15:00"
+        ],
+        [
+          "17:00",
+          "22:00"
+        ]
+      ],
+      "tue": [
+        [
+          "11:00",
+          "15:00"
+        ],
+        [
+          "17:00",
+          "22:00"
+        ]
+      ],
+      "thu": [
+        [
+          "11:00",
+          "15:00"
+        ],
+        [
+          "17:00",
+          "22:00"
+        ]
+      ],
+      "fri": [
+        [
+          "11:00",
+          "15:00"
+        ],
+        [
+          "17:00",
+          "22:00"
+        ]
+      ],
+      "sat": [
+        [
+          "11:00",
+          "15:00"
+        ],
+        [
+          "17:00",
+          "22:00"
+        ]
+      ],
+      "sun": [
+        [
+          "11:00",
+          "15:00"
+        ],
+        [
+          "17:00",
+          "22:00"
+        ]
+      ],
+      "wed": []
+    },
+    "notice": "점수 3.33은 2026-12-01 일본요리 랭킹. 전용 가게 URL의 점수는 그 랭킹 카드에서 읽었다.",
+    "reservation": "권장",
+    "booking_note": "저녁은 전날까지 예약만. 점심 예약 조건은 이 페이지에 없다. 전화",
+    "lo_week": {
+      "mon": [
+        null,
+        "21:00"
+      ],
+      "tue": [
+        null,
+        "21:00"
+      ],
+      "thu": [
+        null,
+        "21:00"
+      ],
+      "fri": [
+        null,
+        "21:00"
+      ],
+      "sat": [
+        null,
+        "21:00"
+      ],
+      "sun": [
+        null,
+        "21:00"
+      ],
+      "wed": []
+    },
+    "closed_rule": {
+      "hol": "open"
+    },
+    "tabelog_score": 3.33,
+    "legend_level": 1,
+    "editor_level": 1,
+    "icon": false,
+    "evidence": [],
+    "sources": [
+      "https://www.toriyone.com/news/12%E6%9C%88%E5%96%B6%E6%A5%AD%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/",
+      "https://www.toriyone.com/about/",
+      "https://tabelog.com/japanese/kyoto/A2601/A260403/rank/",
+      "https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市西京区嵐山朝月町66"
+    ],
+    "checked_at": "2026-12-03",
+    "field_sources": {
+      "name_ja": "https://www.toriyone.com/about/",
+      "address_ja": "https://www.toriyone.com/about/",
+      "phone": "https://www.toriyone.com/about/",
+      "station": "https://www.toriyone.com/about/",
+      "hours": "https://www.toriyone.com/news/12%E6%9C%88%E5%96%B6%E6%A5%AD%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/",
+      "closed": "https://www.toriyone.com/news/12%E6%9C%88%E5%96%B6%E6%A5%AD%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/",
+      "dish": "https://www.toriyone.com/news/12%E6%9C%88%E5%96%B6%E6%A5%AD%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/",
+      "open_1228_lunch": "https://www.toriyone.com/news/12%E6%9C%88%E5%96%B6%E6%A5%AD%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/",
+      "year_end_1228": "https://www.toriyone.com/news/12%E6%9C%88%E5%96%B6%E6%A5%AD%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/",
+      "reservation": "https://www.toriyone.com/news/12%E6%9C%88%E5%96%B6%E6%A5%AD%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/",
+      "price_note": "https://tabelog.com/japanese/kyoto/A2601/A260403/rank/",
+      "tabelog_score": "https://tabelog.com/japanese/kyoto/A2601/A260403/rank/",
+      "lat": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市西京区嵐山朝月町66"
+    },
+    "open_1228_lunch": "closed",
+    "year_end_1228": "closed",
+    "topic_tags": [
+      "가이세키",
+      "마츠오타이샤",
+      "12/28휴업"
+    ]
+  },
+  {
+    "id": "kyoto-189",
+    "name_ko": "다시토 고메 MUKU 아라시야마",
+    "name_ja": "出汁と米 MUKU ARASHIYAMA",
+    "name_en": "Dashi to Kome MUKU Arashiyama",
+    "region": "kyoto",
+    "area": "아라시야마",
+    "category": "일식·카이세키",
+    "signature": "오쿠도산에서 지은 밥과 제철 마메사라",
+    "dish": "마메사라 (豆皿料理)",
+    "dish_ja": "豆皿料理",
+    "dish_confidence": "high",
+    "dish_locked": true,
+    "why": "한큐 아라시야마 도보 약 5분. 점심 마지막 안내가 13:00이라 13:02 열차와 겹친다.",
+    "address_ja": "京都府京都市西京区嵐山中尾下町45 YADO Arashiyama 1階",
+    "address_building": "YADO Arashiyama 1F",
+    "station": "阪急嵐山駅 徒歩約5分",
+    "phone": "050-3131-7060",
+    "lat": 35.010525,
+    "lng": 135.677643,
+    "geo": "gsi:京都市西京区嵐山中尾下町45",
+    "price_note": "unknown",
+    "hours": "7:00–11:00 (아침 최종 안내 9:30). 11:30–14:30 (점심 최종 안내 13:00)",
+    "hours_week": {
+      "mon": [
+        [
+          "07:00",
+          "11:00"
+        ],
+        [
+          "11:30",
+          "14:30"
+        ]
+      ],
+      "tue": [
+        [
+          "07:00",
+          "11:00"
+        ],
+        [
+          "11:30",
+          "14:30"
+        ]
+      ],
+      "wed": [
+        [
+          "07:00",
+          "11:00"
+        ],
+        [
+          "11:30",
+          "14:30"
+        ]
+      ],
+      "thu": [
+        [
+          "07:00",
+          "11:00"
+        ],
+        [
+          "11:30",
+          "14:30"
+        ]
+      ],
+      "fri": [
+        [
+          "07:00",
+          "11:00"
+        ],
+        [
+          "11:30",
+          "14:30"
+        ]
+      ],
+      "sat": [
+        [
+          "07:00",
+          "11:00"
+        ],
+        [
+          "11:30",
+          "14:30"
+        ]
+      ],
+      "sun": [
+        [
+          "07:00",
+          "11:00"
+        ],
+        [
+          "11:30",
+          "14:30"
+        ]
+      ]
+    },
+    "hours_note": "타베로그는 부정기 휴무, 2026-06 갱신, 07:00–14:00 L.O. 13:15. 공식 최종 안내 시각과 어긋난다.",
+    "notice": "점수 3.46은 2026-12-01 일본요리 랭킹.",
+    "reservation": "가능",
+    "booking_note": "전화",
+    "lo_week": {
+      "mon": [
+        null,
+        "13:15"
+      ],
+      "tue": [
+        null,
+        "13:15"
+      ],
+      "wed": [
+        null,
+        "13:15"
+      ],
+      "thu": [
+        null,
+        "13:15"
+      ],
+      "fri": [
+        null,
+        "13:15"
+      ],
+      "sat": [
+        null,
+        "13:15"
+      ],
+      "sun": [
+        null,
+        "13:15"
+      ]
+    },
+    "tabelog_url": "https://tabelog.com/kyoto/A2601/A260403/26038156/",
+    "tabelog_score": 3.46,
+    "legend_level": 1,
+    "editor_level": 1,
+    "icon": false,
+    "evidence": [],
+    "sources": [
+      "https://www.muku.yado.kyoto.jp/",
+      "https://tabelog.com/kyoto/A2601/A260403/26038156/",
+      "https://tabelog.com/japanese/kyoto/A2601/A260403/rank/",
+      "https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市西京区嵐山中尾下町45"
+    ],
+    "checked_at": "2026-12-03",
+    "field_sources": {
+      "name_ja": "https://www.muku.yado.kyoto.jp/",
+      "address_ja": "https://www.muku.yado.kyoto.jp/",
+      "phone": "https://www.muku.yado.kyoto.jp/",
+      "hours": "https://www.muku.yado.kyoto.jp/",
+      "dish": "https://www.muku.yado.kyoto.jp/",
+      "reservation": "https://tabelog.com/kyoto/A2601/A260403/26038156/",
+      "tabelog_score": "https://tabelog.com/japanese/kyoto/A2601/A260403/rank/",
+      "station": "https://tabelog.com/kyoto/A2601/A260403/26038156/",
+      "lat": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市西京区嵐山中尾下町45",
+      "price_note": "",
+      "closed": "",
+      "year_end_1228": ""
+    },
+    "open_1228_lunch": "unknown",
+    "year_end_1228": "unknown",
+    "topic_tags": [
+      "런치",
+      "마메사라",
+      "아이입장제한"
+    ]
+  },
+  {
+    "id": "kyoto-190",
+    "name_ko": "오코치 산소",
+    "name_ja": "大河内山荘",
+    "name_en": "Okochi Sanso",
+    "region": "kyoto",
+    "area": "아라시야마",
+    "category": "카페·킷사텐",
+    "signature": "입장료에 포함되는 말차와 과자. 식당 코스가 아님",
+    "dish": "말차와 과자 (抹茶とお菓子)",
+    "dish_ja": "抹茶とお菓子",
+    "dish_confidence": "high",
+    "dish_locked": true,
+    "why": "오코치 산장. 식사가 필요한 점심 대신은 아니다. 토롯코 아라시야마역에서는 가깝고, 사가역에서 13:02 전에 들르기에는 멀다.",
+    "address_ja": "京都府京都市右京区嵯峨小倉山田淵山町8",
+    "phone": "075-872-2233",
+    "lat": 35.016983,
+    "lng": 135.668991,
+    "geo": "gsi:京都市右京区嵯峨小倉山田淵山町8",
+    "price_level": 1,
+    "price_note": "교토부 관광: 일반·고등·대학 1,000엔, 초·중학생 500엔. 말차 포함은 이 요금표에 없고, 사가노 관광철도 페이지가 입장료에 말차와 과자가 포함된다고 적는다.",
+    "hours": "9:00–17:00. 입장 마감 16:30",
+    "closed": "정기 휴무 없음",
+    "hours_week": {
+      "mon": [
+        [
+          "09:00",
+          "17:00"
+        ]
+      ],
+      "tue": [
+        [
+          "09:00",
+          "17:00"
+        ]
+      ],
+      "wed": [
+        [
+          "09:00",
+          "17:00"
+        ]
+      ],
+      "thu": [
+        [
+          "09:00",
+          "17:00"
+        ]
+      ],
+      "fri": [
+        [
+          "09:00",
+          "17:00"
+        ]
+      ],
+      "sat": [
+        [
+          "09:00",
+          "17:00"
+        ]
+      ],
+      "sun": [
+        [
+          "09:00",
+          "17:00"
+        ]
+      ]
+    },
+    "lo_week": {
+      "mon": [
+        "16:30"
+      ],
+      "tue": [
+        "16:30"
+      ],
+      "wed": [
+        "16:30"
+      ],
+      "thu": [
+        "16:30"
+      ],
+      "fri": [
+        "16:30"
+      ],
+      "sat": [
+        "16:30"
+      ],
+      "sun": [
+        "16:30"
+      ]
+    },
+    "legend_level": 1,
+    "editor_level": 1,
+    "icon": false,
+    "evidence": [],
+    "sources": [
+      "https://www.kyoto-kankou.or.jp/info_search/3683",
+      "https://www.sagano-kanko.co.jp/spot/441/",
+      "https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市右京区嵯峨小倉山田淵山町8"
+    ],
+    "checked_at": "2026-12-03",
+    "field_sources": {
+      "name_ja": "https://www.kyoto-kankou.or.jp/info_search/3683",
+      "address_ja": "https://www.kyoto-kankou.or.jp/info_search/3683",
+      "phone": "https://www.kyoto-kankou.or.jp/info_search/3683",
+      "hours": "https://www.kyoto-kankou.or.jp/info_search/3683",
+      "closed": "https://www.kyoto-kankou.or.jp/info_search/3683",
+      "price_note": "https://www.kyoto-kankou.or.jp/info_search/3683",
+      "dish": "https://www.sagano-kanko.co.jp/spot/441/",
+      "lat": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市右京区嵯峨小倉山田淵山町8",
+      "tabelog_score": "",
+      "year_end_1228": ""
+    },
+    "open_1228_lunch": "unknown",
+    "year_end_1228": "unknown",
+    "topic_tags": [
+      "말차",
+      "정원",
+      "오코치"
+    ]
+  },
+  {
+    "id": "kyoto-191",
+    "name_ko": "후쿠주엔 아라시야마 차야",
+    "name_ja": "福寿園 嵐山茶屋",
+    "name_en": "Fukujuen Arashiyama Chaya",
+    "region": "kyoto",
+    "area": "아라시야마",
+    "category": "카페·킷사텐",
+    "signature": "우지차 라테. 말차 소프트도 메뉴에 있음",
+    "dish": "우지차 라테 (宇治茶ラテ)",
+    "dish_ja": "宇治茶ラテ",
+    "dish_confidence": "high",
+    "dish_locked": true,
+    "why": "쇼류엔 안의 우지차 카페. 시조 본점과는 다른 가게.",
+    "address_ja": "京都府京都市右京区嵯峨天龍寺芒ノ馬場町40-8",
+    "address_building": "嵐山昇龍苑内",
+    "phone": "075-861-2910",
+    "lat": 35.015011,
+    "lng": 135.676514,
+    "geo": "gsi:京都市右京区嵯峨天龍寺芒ノ馬場町40-8",
+    "price_level": 1,
+    "price_note": "우지차 라테·호지차 라테 450엔. 드립 티 400엔. 우지 말차 소프트·호지차 소프트 700엔. 우지차 플로트 850엔. 세금 포함.",
+    "hours": "10:00–17:00, L.O. 16:30",
+    "closed": "쇼류엔 휴무에 따름. 쇼류엔 사이트는 연중무휴",
+    "hours_week": {
+      "mon": [
+        [
+          "10:00",
+          "17:00"
+        ]
+      ],
+      "tue": [
+        [
+          "10:00",
+          "17:00"
+        ]
+      ],
+      "wed": [
+        [
+          "10:00",
+          "17:00"
+        ]
+      ],
+      "thu": [
+        [
+          "10:00",
+          "17:00"
+        ]
+      ],
+      "fri": [
+        [
+          "10:00",
+          "17:00"
+        ]
+      ],
+      "sat": [
+        [
+          "10:00",
+          "17:00"
+        ]
+      ],
+      "sun": [
+        [
+          "10:00",
+          "17:00"
+        ]
+      ]
+    },
+    "lo_week": {
+      "mon": [
+        "16:30"
+      ],
+      "tue": [
+        "16:30"
+      ],
+      "wed": [
+        "16:30"
+      ],
+      "thu": [
+        "16:30"
+      ],
+      "fri": [
+        "16:30"
+      ],
+      "sat": [
+        "16:30"
+      ],
+      "sun": [
+        "16:30"
+      ]
+    },
+    "legend_level": 1,
+    "editor_level": 1,
+    "icon": false,
+    "evidence": [],
+    "sources": [
+      "https://shop.fukujuen.com/n/arashiyamachaya/",
+      "https://www.syoryuen.jp/",
+      "https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市右京区嵯峨天龍寺芒ノ馬場町40-8"
+    ],
+    "checked_at": "2026-12-03",
+    "field_sources": {
+      "name_ja": "https://shop.fukujuen.com/n/arashiyamachaya/",
+      "address_ja": "https://shop.fukujuen.com/n/arashiyamachaya/",
+      "phone": "https://shop.fukujuen.com/n/arashiyamachaya/",
+      "hours": "https://shop.fukujuen.com/n/arashiyamachaya/",
+      "closed": "https://www.syoryuen.jp/",
+      "lat": "https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市右京区嵯峨天龍寺芒ノ馬場町40-8",
+      "dish": "https://shop.fukujuen.com/n/arashiyamachaya/",
+      "price_note": "https://shop.fukujuen.com/n/arashiyamachaya/",
+      "tabelog_score": "",
+      "year_end_1228": ""
+    },
+    "open_1228_lunch": "unknown",
+    "year_end_1228": "unknown",
+    "topic_tags": [
+      "우지차",
+      "쇼류엔"
+    ]
+  },
+  {
     "id": "kobe-001",
     "name_ko": "프로인드리브 이쿠타점(본점)",
     "name_ja": "フロインドリーブ 生田店",

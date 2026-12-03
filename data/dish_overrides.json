@@ -906,6 +906,96 @@
       "dish_confidence": "high",
       "note": "2026년 후진가호가 大和まな를 주인장의 스페셜리테라고 한다. https://www.fujingaho.jp/travel/plan/a73647639/akordu-nara-260919/",
       "dish_ja": "大和まな"
+    },
+    "kyoto-177": {
+      "dish": "니하치 소바 (二八そば)",
+      "dish_ja": "二八そば",
+      "dish_confidence": "high",
+      "serves": null
+    },
+    "kyoto-178": {
+      "dish": "유두부 (湯豆腐)",
+      "dish_ja": "湯豆腐",
+      "dish_confidence": "high",
+      "serves": null
+    },
+    "kyoto-179": {
+      "dish": "사가고젠 (嵯峨御膳)",
+      "dish_ja": "嵯峨御膳",
+      "dish_confidence": "high",
+      "serves": null
+    },
+    "kyoto-180": {
+      "dish": "유바 우동 (湯葉うどん)",
+      "dish_ja": "嵐山うどん（湯葉うどん）",
+      "dish_confidence": "high",
+      "serves": null
+    },
+    "kyoto-181": {
+      "dish": null,
+      "dish_ja": null,
+      "dish_confidence": "low",
+      "serves": null
+    },
+    "kyoto-182": {
+      "dish": "세이로소바 (せいろそば)",
+      "dish_ja": "せいろそば",
+      "dish_confidence": "medium",
+      "serves": null
+    },
+    "kyoto-183": {
+      "dish": "새우·제철 채소 오로시 텐세이로 (海老と季節野菜のおろし天せいろ)",
+      "dish_ja": "海老と季節野菜のおろし天せいろ",
+      "dish_confidence": "high",
+      "serves": null
+    },
+    "kyoto-184": {
+      "dish": "미타라시 당고 (みたらし団子)",
+      "dish_ja": "みたらし団子",
+      "dish_confidence": "high",
+      "serves": null
+    },
+    "kyoto-185": {
+      "dish": null,
+      "dish_ja": null,
+      "dish_confidence": "low",
+      "serves": null
+    },
+    "kyoto-186": {
+      "dish": "장어덮밥 (鰻重)",
+      "dish_ja": "鰻重",
+      "dish_confidence": "high",
+      "serves": null
+    },
+    "kyoto-187": {
+      "dish": "유두부 (湯豆腐)",
+      "dish_ja": "湯豆腐",
+      "dish_confidence": "medium",
+      "serves": null
+    },
+    "kyoto-188": {
+      "dish": "고치소 고젠 (ごちそう御膳)",
+      "dish_ja": "ごちそう御膳",
+      "dish_confidence": "high",
+      "serves": null
+    },
+    "kyoto-189": {
+      "dish": "마메사라 (豆皿料理)",
+      "dish_ja": "豆皿料理",
+      "dish_confidence": "high",
+      "serves": null
+    },
+    "kyoto-190": {
+      "dish": "말차와 과자 (抹茶とお菓子)",
+      "dish_ja": "抹茶とお菓子",
+      "dish_confidence": "high",
+      "serves": null
+    },
+    "kyoto-191": {
+      "dish": "우지차 라테 (宇治茶ラテ)",
+      "dish_ja": "宇治茶ラテ",
+      "dish_confidence": "high",
+      "serves": null
     }
   }
 }

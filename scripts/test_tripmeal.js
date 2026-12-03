@@ -206,7 +206,7 @@ assert.strictEqual(lunchRule.open, true);
 assert.strictEqual(lunchRule.savory, true);
 assert.strictEqual(lunchRule.meters, 1200);
 assert.strictEqual(T.hereFilter(T.slotOn("2026-12-27", "dinner"), { date: "2026-11-30", min: 0 }), null);
-assert.strictEqual(T.hereFilter(T.slotOn("2026-12-28", "lunch"), { date: "2026-11-30", min: 0 }).ids.join(","), "kyoto-059,kyoto-139,kyoto-056");
+assert.strictEqual(T.hereFilter(T.slotOn("2026-12-28", "lunch"), { date: "2026-11-30", min: 0 }).ids.join(","), "kyoto-059,kyoto-139,kyoto-056,kyoto-177,kyoto-178,kyoto-179,kyoto-180,kyoto-181,kyoto-182,kyoto-183,kyoto-184,kyoto-185,kyoto-186,kyoto-187,kyoto-188,kyoto-189,kyoto-190,kyoto-191");
 assert.strictEqual(T.chooseSlots().some((s) => s.date === "2026-12-31" && s.meal === "dinner"), false);
 const mealsFirst = [
   { n: "점심집", lat: 34.6852, lng: 135.8432, id: "nara-1", kind: "meal", slot: "2026-12-29|12:30" },
@@ -314,7 +314,12 @@ const clock29 = T.hereFilter(T.slotOn("2026-12-29", "lunch"), { date: "2026-12-2
 assert.ok(clock28.ids.indexOf("kyoto-059") >= 0);
 assert.strictEqual(clock29.ids, null);
 assert.strictEqual(clock29.savory, true);
-assert.strictEqual(T.namedSlot(T.slotOn("2026-12-28", "lunch")).names.join(" · "), "아라시야마 다이젠 · 텐류지 시게츠 · 보루타");
+assert.strictEqual(T.namedSlot(T.slotOn("2026-12-28", "lunch")).names.join(" · "), "아라시야마 다이젠 · 텐류지 시게츠 · 보루타 · 아라시야마 우동 오즈루 · 소바시키 아라시야마 소혼텐 · 교 스이란");
+assert.strictEqual(T.dayStatus({ hours_week: { mon: [["11:00", "16:00"]] }, open_1228_lunch: "unknown" }, "2026-12-28", 12 * 60).s, "q");
+assert.strictEqual(T.dayStatus({ hours_week: { mon: [["11:00", "15:00"]] }, open_1228_lunch: "closed" }, "2026-12-28", 12 * 60).s, "x");
+assert.strictEqual(T.dayStatus({ hours_week: { mon: [["10:30", "19:30"]] }, open_1228_lunch: "open" }, "2026-12-28", 12 * 60).s, "o");
+assert.strictEqual(T.dayStatus({ hours_week: { mon: [["11:00", "16:00"]] } }, "2026-12-28", 12 * 60).s, "o");
+assert.strictEqual(T.glance({ price_note: "unknown", dish: "마메사라" }).yen, "");
 assert.ok(T.dayNote(T.slotOn("2026-12-31", "lunch")).includes("오미소카"));
 assert.strictEqual(T.dayNote(T.slotOn("2026-12-28", "lunch")), "");
 const hintCall = { id: "kyoto-152", phone: "075-746-5556", reservation: "권장", name_ko: "주라쿠다이" };

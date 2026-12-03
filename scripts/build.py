@@ -377,8 +377,7 @@ def validate(items: list[dict]) -> list[str]:
         ids = r.get("id")
         if ids is not None and not re.match(r"^(osaka|kyoto|kobe|nara)-\d{3}$", ids):
             errors.append(f"{tag}: id 형식 이상 → {ids}")
-        if r.get("tabelog_score") is None or not r.get("tabelog_url"):
-            errors.append(f"{tag}: 타베로그 점수·URL 은 필수")
+        # 가게 페이지가 없는 곳은 점수나 URL이 없을 수 있다. 있으면 위의 형식 검사만 통과하면 된다.
         if r.get("phone_booking") is False and r.get("booking_type") == "전화예약만":
             errors.append(f"{tag}: 전화 예약 불가인데 booking_type=전화예약만")
     dup_ids = [k for k, v in Counter(r.get("id") for r in items if r.get("id")).items() if v > 1]
@@ -798,7 +797,7 @@ def write_mymaps(items: list[dict]) -> None:
         for r in rs:
             lines.append(
                 "<Placemark>"
-                f"<name>{html.escape(r['name_ko'])} ⭐{r['tabelog_score']:.2f}</name>"
+                f"<name>{html.escape(r['name_ko'])} ⭐{(format(r['tabelog_score'], '.2f') if r.get('tabelog_score') is not None else '-')}</name>"
                 f"<description><![CDATA[{description_html(r)}]]></description>"
                 "<ExtendedData>"
                 f'<Data name="카테고리"><value>{html.escape(r["category"])}</value></Data>'
@@ -813,7 +812,7 @@ def write_mymaps(items: list[dict]) -> None:
         # CSV (My Maps 에서 '카테고리' 열로 스타일 지정 가능)
         rows = [
             {
-                "이름": f"{r['name_ko']} ⭐{r['tabelog_score']:.2f}", "일본어": r["name_ja"], "타베로그점수": f"{r['tabelog_score']:.2f}",
+                "이름": f"{r['name_ko']} ⭐{(format(r['tabelog_score'], '.2f') if r.get('tabelog_score') is not None else '-')}", "일본어": r["name_ja"], "타베로그점수": f"{r['tabelog_score']:.2f}" if r.get("tabelog_score") is not None else "-",
                 "위도": r["lat"], "경도": r["lng"],
                 "카테고리": r["category"], "등급": "★" * r["legend_level"], "지역": r["area"],
                 "온라인예약": online_label(r), "흡연": r.get("smoking") or "미확인", "선정이유": reasons_text(r),
@@ -868,7 +867,7 @@ def write_list_md(items: list[dict], generated: str) -> None:
             ob = "✅ 가능" if ob == "가능" else ("❔" if ob == "미확인" else f"🚫 {BOOKING_TYPES[r['booking_type']]} {r['booking_type']}")
             g = f"{r['google_rating']}" + (f" ({r['google_reviews']:,})" if r.get("google_reviews") else "") if r.get("google_rating") else ""
             lines.append(
-                f"- {'★' * r['legend_level']} **{format(r['tabelog_score'], '.2f')}** [{r['name_ko']}](#{r['id']}) "
+                f"- {'★' * r['legend_level']} **{format(r['tabelog_score'], '.2f') if r.get('tabelog_score') is not None else '-'}** [{r['name_ko']}](#{r['id']}) "
                 f"· {CATEGORIES[r['category']][0]} {r['category']} · {r['area']} · {ob}" + (f" · 구글 {g}" if g else "")
             )
         lines.append("")
@@ -880,7 +879,7 @@ def write_list_md(items: list[dict], generated: str) -> None:
             for r in ars:
                 lk = links(r)
                 lines.append(f'<a id="{r["id"]}"></a>')
-                lines.append(f"#### {'★' * r['legend_level']}{' 🏯' if r.get('icon') else ''} {r['name_ko']} ({r['name_ja']}) — {CATEGORIES[r['category']][0]} {r['category']} · 타베로그 {r['tabelog_score']:.2f}")
+                lines.append(f"#### {'★' * r['legend_level']}{' 🏯' if r.get('icon') else ''} {r['name_ko']} ({r['name_ja']}) — {CATEGORIES[r['category']][0]} {r['category']} · 타베로그 {(format(r['tabelog_score'], '.2f') if r.get('tabelog_score') is not None else '-')}")
                 lines.append("")
                 lines.append(f"{r['why']}")
                 lines.append("")
