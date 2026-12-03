@@ -766,7 +766,11 @@
   function detailHtml(r) {
     const rows = [];
     if (r.signature && String(r.signature).trim() !== String(r.serves || "").trim()) rows.push(["대표메뉴", r.signature]);
-    rows.push(["가격", (r.price_note || D.priceLabel[r.price_level] || "-") + (r.price_level ? ` (${YEN[r.price_level]})` : "")]);
+    const shownYen = window.TripLib ? String(TripLib.glance(r).yen || "") : "";
+    if (!shownYen) {
+      const label = D.priceLabel[r.price_level];
+      if (label) rows.push(["가격", label]);
+    }
     if (r.hours) rows.push(["영업", r.hours]);
     if (r.closed) rows.push(["휴무", r.closed]);
     if (r.booking_type) rows.push(["예약", `${BOOK[r.booking_type] ? BOOK[r.booking_type].emoji + " " : ""}${paidOnly(r) ? "유료 예약 대행" : BOOK_SHORT[r.booking_type] || r.booking_type}${r.reservation ? " · 예약 " + r.reservation : ""}`]);
