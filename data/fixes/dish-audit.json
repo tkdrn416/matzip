@@ -1,0 +1,2892 @@
+{
+  "places": {
+    "osaka-001": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270107/27002949/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Stand-up bar)가 카테고리와 맞다."
+    },
+    "osaka-002": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270107/27090232/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-003": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27057420/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-004": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27118018/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-005": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27077650/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-006": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27002139/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-007": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27016897/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Izakaya (Japanese style tavern))가 카테고리와 맞다."
+    },
+    "osaka-008": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270102/27003404/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-009": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270106/27001820/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-010": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270102/27003694/dtlmenu/",
+      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다."
+    },
+    "osaka-011": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270102/27015618/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-012": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270108/27073991/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-013": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270106/27012545/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-014": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270102/27000015/dtlmenu/",
+      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다."
+    },
+    "osaka-015": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27104891/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-016": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27003232/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-017": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27091193/dtlmenu/",
+      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다."
+    },
+    "osaka-018": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27067874/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-019": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270406/27001123/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-020": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270206/27019100/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-021": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270301/27064584/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-022": {
+      "status": "unverified",
+      "note": "확인 필요. 영문 메뉴 앞줄: 6 Pieces / 8 Pieces / 10 Pieces",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27001576/dtlmenu/"
+    },
+    "osaka-023": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27072765/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-024": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27013511/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Oden)가 카테고리와 맞다."
+    },
+    "osaka-025": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27001312/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-026": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27001289/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-027": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27002336/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-028": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27001278/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-029": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27001310/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Yoshoku (Japanese style western cuisine))가 카테고리와 맞다."
+    },
+    "osaka-030": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27001305/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-031": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27015375/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-032": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27005758/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-033": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27001511/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-034": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27001308/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-035": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27001250/dtlmenu/",
+      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다."
+    },
+    "osaka-036": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27001286/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Japanese Cuisine)가 카테고리와 맞다."
+    },
+    "osaka-037": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27123561/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-038": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27001538/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-039": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2705/A270501/27001079/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-040": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2705/A270501/27001078/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Japanese traditional sweets)가 카테고리와 맞다."
+    },
+    "osaka-041": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27002763/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-042": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27002665/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-043": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27084754/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-044": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27002320/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-045": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Omurice (Omelette rice) 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27001274/dtlmenu/"
+    },
+    "osaka-046": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270201/27001834/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-047": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270201/27000931/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-048": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270201/27000411/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-049": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270201/27000889/dtlmenu/",
+      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다."
+    },
+    "osaka-050": {
+      "status": "fix",
+      "source": "https://www.kiwamino.com/articles/restaurants/8885",
+      "note": "주문은 월간 오마카세 코스이고, 스페어립은 코스 안 숯불 구이 선택이다. 타베로그 예산 20,000–29,999엔, 비고 저녁 16,000엔.",
+      "set": {
+        "dish": "가이세키 코스",
+        "dish_ja": null,
+        "dish_confidence": "high",
+        "signature": "월간 오마카세 (저녁 16,000엔~). 꿀·적포도주·간장 숯불 스페어립은 구이 선택",
+        "price_note": "20,000~29,999엔 (타베로그) · 비고 저녁 16,000엔"
+      }
+    },
+    "osaka-051": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270201/27134224/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-052": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270206/27004260/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-053": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270206/27001105/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Yoshoku (Japanese style western cuisine))가 카테고리와 맞다."
+    },
+    "osaka-054": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270206/27005006/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-055": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270206/27000443/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-056": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270205/27000561/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-057": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Tripe 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/osaka/A2701/A270205/27000564/dtlmenu/"
+    },
+    "osaka-058": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270205/27000560/dtlmenu/",
+      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다."
+    },
+    "osaka-059": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270203/27059500/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-060": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270104/27081196/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-061": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Juice stand 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27013772/dtlmenu/"
+    },
+    "osaka-062": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27000322/dtlmenu/",
+      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다."
+    },
+    "osaka-063": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27001927/dtlmenu/",
+      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다."
+    },
+    "osaka-064": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27012248/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Takoyaki (Octopus balls))가 카테고리와 맞다."
+    },
+    "osaka-065": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27002290/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-066": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270204/27060944/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-067": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270205/27104509/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-068": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270105/27001084/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-069": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270102/27015488/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-070": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270102/27000267/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-071": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270302/27000981/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-072": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270302/27004531/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-073": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270108/27002698/dtlmenu/",
+      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다."
+    },
+    "osaka-074": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270103/27002205/dtlmenu/",
+      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다."
+    },
+    "osaka-075": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270103/27002291/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-076": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270103/27002204/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-077": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270103/27000671/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-078": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270103/27040987/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-079": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270103/27002221/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-080": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270108/27093282/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-081": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270108/27091454/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-082": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270108/27001234/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-083": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270108/27003802/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-084": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270201/27013496/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-085": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270201/27083055/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-086": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270206/27045066/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-087": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270206/27000442/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-088": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270205/27103780/dtlmenu/",
+      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다."
+    },
+    "osaka-089": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270301/27012977/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-090": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270301/27012792/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-091": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27000401/dtlmenu/",
+      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다."
+    },
+    "osaka-092": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27050565/dtlmenu/",
+      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다."
+    },
+    "osaka-093": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27104034/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-094": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27012983/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-095": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27112089/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-097": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27001483/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Takoyaki (Octopus balls))가 카테고리와 맞다."
+    },
+    "osaka-098": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270402/27085855/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-099": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270402/27081824/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-100": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27094403/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-101": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270203/27066977/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Curry)가 카테고리와 맞다."
+    },
+    "osaka-102": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270206/27017860/dtlmenu/",
+      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다."
+    },
+    "osaka-103": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270206/27011377/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-104": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270203/27002750/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-105": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270104/27011721/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-106": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270104/27092793/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-107": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27000479/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-108": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27135358/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-109": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27080479/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-110": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27052204/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-111": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27092965/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Sushi)가 카테고리와 맞다."
+    },
+    "osaka-112": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27011966/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-113": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270106/27000011/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-114": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Fugu (Pufferfish) 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27001300/dtlmenu/"
+    },
+    "osaka-115": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27156304/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Japanese Cuisine)가 카테고리와 맞다."
+    },
+    "osaka-116": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Cafeteria 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/osaka/A2705/A270501/27134058/dtlmenu/"
+    },
+    "osaka-117": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Fugu (Pufferfish) 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/osaka/A2701/A270306/27032294/dtlmenu/"
+    },
+    "osaka-118": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270302/27009857/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-119": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270107/27134873/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-120": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Dumpling 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27135796/dtlmenu/"
+    },
+    "osaka-121": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27119864/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-122": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27121156/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Japanese Cuisine)가 카테고리와 맞다."
+    },
+    "osaka-123": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Yakitori (Grilled chicken skewers) 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27013209/dtlmenu/"
+    },
+    "osaka-124": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27112164/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-125": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27121125/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Chinese)가 카테고리와 맞다."
+    },
+    "osaka-126": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27002171/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-127": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27000217/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-128": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27112023/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Izakaya (Japanese style tavern))가 카테고리와 맞다."
+    },
+    "osaka-129": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27078821/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Sushi)가 카테고리와 맞다."
+    },
+    "osaka-130": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27065615/dtlmenu/",
+      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다."
+    },
+    "osaka-131": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270102/27084462/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Chinese)가 카테고리와 맞다."
+    },
+    "osaka-132": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27131042/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-133": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27101683/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-134": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27042091/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-135": {
+      "status": "unverified",
+      "note": "확인 필요. 영문 메뉴 앞줄: Cutlassfish / Kawahagi / Longfin Tuna",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27042412/dtlmenu/"
+    },
+    "osaka-136": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27110894/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-137": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270102/27092520/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-138": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270103/27082740/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-139": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27140129/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-140": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270103/27106973/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Chinese)가 카테고리와 맞다."
+    },
+    "osaka-141": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Yakitori (Grilled chicken skewers) 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/osaka/A2701/A270102/27106123/dtlmenu/"
+    },
+    "osaka-142": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Yakitori (Grilled chicken skewers) 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/osaka/A2701/A270103/27117938/dtlmenu/"
+    },
+    "osaka-143": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270102/27132209/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-144": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270102/27000029/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-145": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270108/27074000/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-146": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27074083/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-147": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270106/27115366/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-148": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270103/27060666/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-149": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270106/27003262/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-150": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270102/27133325/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-151": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270103/27080059/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Soba (Buckwheat noodles))가 카테고리와 맞다."
+    },
+    "osaka-152": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270106/27115978/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-153": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270106/27092595/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-154": {
+      "status": "unverified",
+      "note": "확인 필요. 영문 메뉴 앞줄: [Evening] 12000 Yen Course / Night 18000 Yen Course / Themed Assorted Appetizers on a Decorative Shelf Like a Bean Ferris Wheel",
+      "source": "https://tabelog.com/en/osaka/A2701/A270103/27060667/dtlmenu/"
+    },
+    "osaka-155": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270102/27082212/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-156": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270102/27142187/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Chinese)가 카테고리와 맞다."
+    },
+    "osaka-157": {
+      "status": "unverified",
+      "note": "확인 필요. 영문 메뉴 앞줄: Shrimp Bread",
+      "source": "https://tabelog.com/en/osaka/A2701/A270106/27001808/dtlmenu/"
+    },
+    "osaka-158": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270102/27089982/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-159": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270106/27092216/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-160": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Japanese Cuisine 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/osaka/A2701/A270106/27087689/dtlmenu/"
+    },
+    "osaka-161": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27119221/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Japanese Cuisine)가 카테고리와 맞다."
+    },
+    "osaka-162": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27140756/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-163": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27128426/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Chinese)가 카테고리와 맞다."
+    },
+    "osaka-164": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Thai 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27130892/dtlmenu/"
+    },
+    "osaka-165": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27001443/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-166": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27000369/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Chinese)가 카테고리와 맞다."
+    },
+    "osaka-167": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27141118/dtlmenu/",
+      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다."
+    },
+    "osaka-168": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Dim sum &amp; Yum cha 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/osaka/A2701/A270405/27125127/dtlmenu/"
+    },
+    "osaka-169": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270401/27131194/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-170": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2705/A270501/27052134/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-171": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2705/A270501/27104114/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Sushi)가 카테고리와 맞다."
+    },
+    "osaka-172": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270304/27131908/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-173": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270201/27119987/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-174": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270201/27107555/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-175": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270201/27135982/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-176": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270201/27093524/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Sushi)가 카테고리와 맞다."
+    },
+    "osaka-177": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270201/27086074/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-178": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270203/27058206/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-179": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270203/27116315/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-180": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270203/27146800/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-181": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270203/27015415/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-182": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270203/27033152/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Tempura)가 카테고리와 맞다."
+    },
+    "osaka-183": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2707/A270705/27013624/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-184": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2706/A270602/27017728/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Tempura)가 카테고리와 맞다."
+    },
+    "osaka-185": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270104/27152450/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-186": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Italian 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/osaka/A2701/A270104/27112899/dtlmenu/"
+    },
+    "osaka-187": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270204/27065032/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-188": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270204/27096691/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-189": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270204/27040266/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-190": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270204/27110474/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Izakaya (Japanese style tavern))가 카테고리와 맞다."
+    },
+    "osaka-191": {
+      "status": "unverified",
+      "note": "확인 필요. 영문 메뉴 앞줄: Dekuvert / La Baie / Signature Dish",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27000702/dtlmenu/"
+    },
+    "osaka-192": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27147971/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-193": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27060097/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-194": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27000699/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-195": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27002558/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Chinese)가 카테고리와 맞다."
+    },
+    "osaka-196": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270205/27135395/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-197": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270102/27142354/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-198": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270105/27074473/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-199": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Spanish 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/osaka/A2701/A270106/27090095/dtlmenu/"
+    },
+    "osaka-200": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270102/27081431/dtlmenu/",
+      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다."
+    },
+    "osaka-201": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Yakitori (Grilled chicken skewers) 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/osaka/A2701/A270105/27060726/dtlmenu/"
+    },
+    "osaka-202": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270102/27068624/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-203": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270105/27137773/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-204": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270201/27013493/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-205": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270201/27135751/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-206": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270306/27017087/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Japanese Cuisine)가 카테고리와 맞다."
+    },
+    "osaka-207": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270103/27106249/dtlmenu/",
+      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다."
+    },
+    "osaka-208": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270103/27105145/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Sushi)가 카테고리와 맞다."
+    },
+    "osaka-209": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270103/27113956/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-210": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270103/27083921/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-211": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270103/27000530/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-212": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270103/27051741/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Sushi)가 카테고리와 맞다."
+    },
+    "osaka-213": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270103/27094765/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Sushi)가 카테고리와 맞다."
+    },
+    "osaka-214": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Yakitori (Grilled chicken skewers) 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/osaka/A2701/A270103/27114882/dtlmenu/"
+    },
+    "osaka-215": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270103/27126273/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-216": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270103/27110013/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-217": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270103/27119037/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-218": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270108/27080791/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-219": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270108/27095726/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-220": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270108/27050827/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-221": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270108/27002682/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-222": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270108/27004511/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-223": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Yakitori (Grilled chicken skewers) 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/osaka/A2701/A270108/27103401/dtlmenu/"
+    },
+    "osaka-224": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270108/27114944/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-225": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270108/27050186/dtlmenu/",
+      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다."
+    },
+    "osaka-226": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270108/27053626/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-227": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270108/27052335/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-228": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Yakitori (Grilled chicken skewers) 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/osaka/A2701/A270108/27120782/dtlmenu/"
+    },
+    "osaka-229": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270108/27150231/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-230": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270108/27095193/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-231": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270108/27133688/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-232": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270108/27117007/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Izakaya (Japanese style tavern))가 카테고리와 맞다."
+    },
+    "osaka-233": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270102/27112024/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-234": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Yakitori (Grilled chicken skewers) 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27147023/dtlmenu/"
+    },
+    "osaka-235": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27140862/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-236": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270205/27136410/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-237": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270102/27054884/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-238": {
+      "status": "fix",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27004819/dtlmenu/",
+      "note": "게시 메뉴 13개는 토스트·샌드위치·파르페뿐이고 치즈케이크·함바그 샌드는 없다.",
+      "set": {
+        "dish": "햄 토스트 · 초콜릿 파르페",
+        "dish_ja": null,
+        "dish_confidence": "high",
+        "signature": "햄 토스트, 믹스 샌드위치, 초콜릿 파르페",
+        "why": "타베로그 3.59(리뷰 1,045건). 1947년 무렵 우메다에서 창업해 1970년 오사카역앞 제1빌딩으로 옮기면서 우주선을 모티브로 꾸민 레트로 퓨처 킷사텐. 게시된 메뉴는 토스트·샌드위치·파르페다."
+      }
+    },
+    "osaka-239": {
+      "status": "fix",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27134181/dtlmenu/",
+      "note": "타베로그 장르가 Pasta 라서 카테고리를 맞춘다. 대표 메뉴 문장은 그대로 둔다.",
+      "set": {
+        "category": "경양식·오므라이스"
+      }
+    },
+    "osaka-240": {
+      "status": "fix",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27013283/dtlmenu/",
+      "note": "메뉴 앞줄이 아카시 도미 사시미를 비롯한 제철 회이고 왕새우 샐러드는 없다.",
+      "set": {
+        "dish": "아카시 도미 사시미",
+        "dish_ja": null,
+        "dish_confidence": "high",
+        "signature": "제철 생선 사시미(아카시 도미가 메뉴 첫 줄)와 주인이 고른 사케"
+      }
+    },
+    "osaka-241": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27014760/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-242": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270104/27124019/dtlmenu/",
+      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다."
+    },
+    "osaka-243": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270102/27130325/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-244": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270106/27119246/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-245": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27130010/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Sweets (Western style))가 카테고리와 맞다."
+    },
+    "osaka-246": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270406/27123254/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-248": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27132839/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Stand-up bar)가 카테고리와 맞다."
+    },
+    "osaka-249": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27011050/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-250": {
+      "status": "unverified",
+      "note": "확인 필요. 영문 메뉴 앞줄: Lamb Trimmings with Salt and Sesame Oil / Yokowa Belly Sashimi / Natural Hamachi with Sesame Soy Sauce",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27133979/dtlmenu/"
+    },
+    "osaka-251": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27124383/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-252": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27130878/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Stand-up bar)가 카테고리와 맞다."
+    },
+    "osaka-253": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27070641/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-254": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27115885/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Stand-up bar)가 카테고리와 맞다."
+    },
+    "osaka-255": {
+      "status": "unverified",
+      "note": "확인 필요. 영문 메뉴 앞줄: Chicken Kara-age with Rakkyo Tartar Sauce / Ginger Tempura",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27017138/dtlmenu/"
+    },
+    "osaka-256": {
+      "status": "unverified",
+      "note": "확인 필요. 영문 메뉴 앞줄: Cake Set",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27001480/dtlmenu/"
+    },
+    "osaka-257": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270203/27056274/dtlmenu/",
+      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다."
+    },
+    "osaka-258": {
+      "status": "fix",
+      "source": "https://tabelog.com/en/osaka/A2701/A270203/27133984/dtlmenu/",
+      "note": "타베로그 장르는 이자카야이고 게시 메뉴는 오마숨 사시미·족발·마파 전골·호르몬이다. 나폴리탄은 이 목록에 없다.",
+      "set": {
+        "category": "이자카야·다치노미",
+        "dish": "오마숨 사시미 · 모츠나베",
+        "dish_ja": null,
+        "dish_confidence": "high",
+        "signature": "흰 오마숨 사시미, 족발, 마파두부 전골, 호르몬 스튜",
+        "why": "타베로그 장르는 이자카야, 점수 3.40(리뷰 69건). 게시 메뉴는 흰 오마숨 사시미, 족발, 마파두부 전골, 호르몬 스튜다.",
+        "price_note": "저녁 3,000~3,999엔 · 낮 ~999엔 (타베로그)"
+      }
+    },
+    "osaka-259": {
+      "status": "unverified",
+      "note": "확인 필요. 영문 메뉴 앞줄: Live Hairy Crab with Jelly",
+      "source": "https://tabelog.com/en/osaka/A2701/A270204/27000581/dtlmenu/"
+    },
+    "osaka-261": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270104/27142222/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-262": {
+      "status": "fix",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27090826/dtlmenu/",
+      "note": "게시 메뉴 10개가 모두 닭 꼬치(간·염통·모래집·허벅지)다. 활어회는 이 목록에 없다.",
+      "set": {
+        "category": "야키토리·닭요리",
+        "dish": "미카도리 야키토리",
+        "dish_ja": null,
+        "dish_confidence": "high",
+        "signature": "와카야마산 미카도리 숯불 꼬치 (간·염통·모래집·허벅지)",
+        "why": "타베로그 3.64(리뷰 433건), 이자카야 百名店 2025·2026. 게시 메뉴는 와카야마산 미카도리 숯불 꼬치다."
+      }
+    },
+    "osaka-263": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27107119/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-264": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27123985/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Stand-up bar)가 카테고리와 맞다."
+    },
+    "osaka-265": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27142194/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-266": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270205/27088921/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-267": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270105/27125197/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-268": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270103/27065349/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Cafe)가 카테고리와 맞다."
+    },
+    "osaka-269": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270103/27029446/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Kissa (Japanese coffee shop))가 카테고리와 맞다."
+    },
+    "osaka-270": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270103/27004204/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Stand-up bar)가 카테고리와 맞다."
+    },
+    "osaka-271": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270103/27136227/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-272": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270103/27152446/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-273": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270103/27106713/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Stand-up bar)가 카테고리와 맞다."
+    },
+    "osaka-274": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270108/27092474/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Stand-up bar)가 카테고리와 맞다."
+    },
+    "osaka-275": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27001439/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-276": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27001213/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-277": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27001450/dtlmenu/",
+      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다."
+    },
+    "osaka-278": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27005087/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-279": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27003344/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-280": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27024361/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-281": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27103359/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-282": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27142200/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-283": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27125763/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-284": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27146560/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-285": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270206/27004092/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-286": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27001206/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-287": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270201/27001436/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-288": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270201/27072989/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-289": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Soft serve ice cream 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/osaka/A2701/A270201/27092229/dtlmenu/"
+    },
+    "osaka-290": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27050511/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "osaka-291": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270201/27069514/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-001": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260302/26001072/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "kyoto-002": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26000665/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "kyoto-003": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26001330/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-004": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26000766/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "kyoto-005": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26032368/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-006": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26000647/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-007": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26000900/dtlmenu/",
+      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다."
+    },
+    "kyoto-008": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260202/26000943/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-009": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260101/26000791/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-010": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260101/26000873/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-011": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260101/26000797/dtlmenu/",
+      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다."
+    },
+    "kyoto-012": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26001346/dtlmenu/",
+      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다."
+    },
+    "kyoto-013": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26000585/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-014": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26001887/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-015": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26000252/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-016": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26002075/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-017": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26001629/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "kyoto-018": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26000408/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-019": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26001625/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Tofu dishes)가 카테고리와 맞다."
+    },
+    "kyoto-020": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26001870/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-021": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26002550/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-022": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26002504/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-023": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26001012/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Japanese Cuisine)가 카테고리와 맞다."
+    },
+    "kyoto-024": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26000009/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-025": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26001013/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Tofu dishes)가 카테고리와 맞다."
+    },
+    "kyoto-026": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260302/26001803/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Udon (Wheat noodles))가 카테고리와 맞다."
+    },
+    "kyoto-027": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26000815/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-028": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260302/26001520/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-029": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260503/26001872/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-030": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260302/26001041/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "kyoto-031": {
+      "status": "unverified",
+      "note": "확인 필요. 영문 메뉴 앞줄: Matcha Milk / Most Popular Amber Pudding / Special Warabi Mochi",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260202/26004652/dtlmenu/"
+    },
+    "kyoto-032": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260203/26003237/dtlmenu/",
+      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다."
+    },
+    "kyoto-033": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260202/26000412/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-034": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260403/26000921/dtlmenu/",
+      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다."
+    },
+    "kyoto-035": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260403/26001312/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "kyoto-036": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2607/A260701/26000722/dtlmenu/",
+      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다."
+    },
+    "kyoto-037": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2607/A260701/26025957/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-038": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260303/26017870/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-039": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260303/26001199/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-040": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260302/26000716/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-041": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260203/26002592/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Izakaya (Japanese style tavern))가 카테고리와 맞다."
+    },
+    "kyoto-042": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260503/26001669/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-043": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260601/26015996/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-044": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260601/26020260/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-045": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260101/26036754/dtlmenu/",
+      "note": "메뉴가 간장 중화소바·특제 중화소바이고 장르가 라멘이다. 별칭 가이다시멘은 번역문에 없지만 같은 면이다."
+    },
+    "kyoto-046": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260101/26000484/dtlmenu/",
+      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다."
+    },
+    "kyoto-047": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260101/26039724/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-048": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260101/26034294/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-049": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260101/26030973/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "kyoto-050": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Japanese Cuisine 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26004870/dtlmenu/"
+    },
+    "kyoto-051": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26007146/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-052": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26017337/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Udon (Wheat noodles))가 카테고리와 맞다."
+    },
+    "kyoto-053": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260203/26020410/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "kyoto-054": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260203/26003254/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-055": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260203/26002251/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "kyoto-056": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260403/26012281/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "kyoto-057": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260403/26001309/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-058": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260403/26025913/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Coffee Stand)가 카테고리와 맞다."
+    },
+    "kyoto-059": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260403/26022843/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "kyoto-060": {
+      "status": "unverified",
+      "note": "확인 필요. 영문 메뉴 앞줄: White Plum (5 pieces) / Red Plum (3 pieces) / Shaved Ice with Syrup",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260501/26001539/dtlmenu/"
+    },
+    "kyoto-061": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260501/26026908/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-062": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260601/26007559/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-063": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Japanese sake bar 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260601/26027659/dtlmenu/"
+    },
+    "kyoto-064": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260601/26024211/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "kyoto-065": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26033014/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-066": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260202/26029638/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "kyoto-067": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26001266/dtlmenu/",
+      "note": "영문 메뉴가 교토 요리의 제철 모둠이라 오반자이 모둠과 같다."
+    },
+    "kyoto-068": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26000698/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Japanese Cuisine)가 카테고리와 맞다."
+    },
+    "kyoto-069": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Restaurants 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26028888/dtlmenu/"
+    },
+    "kyoto-070": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260401/26002126/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-071": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260401/26038921/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "kyoto-072": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26033554/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Innovative)가 카테고리와 맞다."
+    },
+    "kyoto-073": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26033284/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Chinese)가 카테고리와 맞다."
+    },
+    "kyoto-074": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Yakitori (Grilled chicken skewers) 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260202/26036590/dtlmenu/"
+    },
+    "kyoto-075": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26005522/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "kyoto-076": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26015997/dtlmenu/",
+      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다."
+    },
+    "kyoto-077": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26005610/dtlmenu/",
+      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다."
+    },
+    "kyoto-078": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26018696/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-079": {
+      "status": "unverified",
+      "note": "확인 필요. 영문 메뉴 앞줄: We also accept inquiries for Omakase courses starting from JPY 8,800. / Appetizer / Main Dish",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260101/26025876/dtlmenu/"
+    },
+    "kyoto-080": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260202/26034042/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "kyoto-081": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260202/26017103/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(French)가 카테고리와 맞다."
+    },
+    "kyoto-082": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260202/26028604/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-083": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260202/26029017/dtlmenu/",
+      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다."
+    },
+    "kyoto-084": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260202/26032695/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Izakaya (Japanese style tavern))가 카테고리와 맞다."
+    },
+    "kyoto-085": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260202/26023992/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-086": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260202/26000516/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "kyoto-087": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260304/26023771/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Chinese)가 카테고리와 맞다."
+    },
+    "kyoto-088": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26014312/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Japanese Cuisine)가 카테고리와 맞다."
+    },
+    "kyoto-089": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26022200/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Chinese)가 카테고리와 맞다."
+    },
+    "kyoto-090": {
+      "status": "unverified",
+      "note": "확인 필요. 영문 메뉴 앞줄: Omakase Course / Omakase Course / Omakase Course",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26032575/dtlmenu/"
+    },
+    "kyoto-091": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26023422/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Chinese)가 카테고리와 맞다."
+    },
+    "kyoto-092": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26002259/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "kyoto-093": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26036658/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Japanese Cuisine)가 카테고리와 맞다."
+    },
+    "kyoto-094": {
+      "status": "unverified",
+      "note": "확인 필요. 영문 메뉴 앞줄: Impressive Guji with Crispy Skin Crafted by Skilled Artisans / Fun Carrot with Snack-like Appearance and Sweetness / Wakasagi that looks mor",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26006057/dtlmenu/"
+    },
+    "kyoto-095": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26028853/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "kyoto-096": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26030839/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-097": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26002579/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "kyoto-098": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26021305/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Cafe)가 카테고리와 맞다."
+    },
+    "kyoto-099": {
+      "status": "unverified",
+      "note": "확인 필요. 영문 메뉴 앞줄: Grilled Foie Gras on Butter Rice",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26006119/dtlmenu/"
+    },
+    "kyoto-100": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26001337/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "kyoto-101": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26000254/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-102": {
+      "status": "unverified",
+      "note": "확인 필요. 영문 메뉴 앞줄: Tan Specialty This Month's Salad / Tempura of Tango Vegetables / 3 Types of Croquettes",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26027731/dtlmenu/"
+    },
+    "kyoto-103": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260503/26002211/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Chinese)가 카테고리와 맞다."
+    },
+    "kyoto-104": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260503/26000389/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "kyoto-105": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260503/26024473/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-106": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260503/26001676/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-107": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260503/26032840/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Japanese Cuisine)가 카테고리와 맞다."
+    },
+    "kyoto-108": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Noodles 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260503/26042753/dtlmenu/"
+    },
+    "kyoto-109": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260302/26024914/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-110": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26006497/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Chinese)가 카테고리와 맞다."
+    },
+    "kyoto-111": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26036476/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Japanese Cuisine)가 카테고리와 맞다."
+    },
+    "kyoto-112": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Italian 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26029971/dtlmenu/"
+    },
+    "kyoto-113": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260302/26035247/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Chinese)가 카테고리와 맞다."
+    },
+    "kyoto-114": {
+      "status": "unverified",
+      "note": "확인 필요. 영문 메뉴 앞줄: Kyoto-Produced Mochi Pork Spare Ribs",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260302/26000996/dtlmenu/"
+    },
+    "kyoto-115": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260203/26037048/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-116": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Dumpling 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260604/26000028/dtlmenu/"
+    },
+    "kyoto-117": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260401/26000319/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "kyoto-118": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260202/26039931/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Innovative)가 카테고리와 맞다."
+    },
+    "kyoto-119": {
+      "status": "unverified",
+      "note": "확인 필요. 영문 메뉴 앞줄: Evening Omakase Course / Omakase Course 22000 yen / Omakase Course 27,500 yen",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260202/26000621/dtlmenu/"
+    },
+    "kyoto-120": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26030495/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Japanese Cuisine)가 카테고리와 맞다."
+    },
+    "kyoto-121": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260202/26041485/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Innovative)가 카테고리와 맞다."
+    },
+    "kyoto-122": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260202/26033122/dtlmenu/",
+      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다."
+    },
+    "kyoto-123": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26039000/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Chinese)가 카테고리와 맞다."
+    },
+    "kyoto-124": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26018600/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-125": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26029825/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Japanese Cuisine)가 카테고리와 맞다."
+    },
+    "kyoto-126": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26026013/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Izakaya (Japanese style tavern))가 카테고리와 맞다."
+    },
+    "kyoto-127": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260202/26038357/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Chinese)가 카테고리와 맞다."
+    },
+    "kyoto-128": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Yakitori (Grilled chicken skewers) 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26042618/dtlmenu/"
+    },
+    "kyoto-129": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260203/26039593/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "kyoto-130": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Creative 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26029432/dtlmenu/"
+    },
+    "kyoto-131": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260202/26041180/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-132": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26034583/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-133": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260101/26039638/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "kyoto-134": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260202/26001255/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-135": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26023068/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "kyoto-136": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Japanese Cuisine 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260202/26000459/dtlmenu/"
+    },
+    "kyoto-137": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26018372/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "kyoto-138": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260101/26040610/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Japanese Cuisine)가 카테고리와 맞다."
+    },
+    "kyoto-139": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260403/26000923/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Japanese Cuisine)가 카테고리와 맞다."
+    },
+    "kyoto-140": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260603/26029597/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "kyoto-141": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260402/26040084/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "kyoto-142": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260303/26037391/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "kyoto-143": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260501/26011319/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "kyoto-144": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260202/26039172/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "kyoto-145": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260202/26019438/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "kyoto-146": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260202/26037932/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-147": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26006491/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Yakiniku (Japanese BBQ))가 카테고리와 맞다."
+    },
+    "kyoto-148": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26032384/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Izakaya (Japanese style tavern))가 카테고리와 맞다."
+    },
+    "kyoto-149": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26041273/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Izakaya (Japanese style tavern))가 카테고리와 맞다."
+    },
+    "kyoto-150": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26041584/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-151": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260202/26006085/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-152": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260101/26041195/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-153": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260304/26001618/dtlmenu/",
+      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다."
+    },
+    "kyoto-154": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26021262/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Izakaya (Japanese style tavern))가 카테고리와 맞다."
+    },
+    "kyoto-155": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26040681/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-156": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Creative 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26040523/dtlmenu/"
+    },
+    "kyoto-157": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26006086/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-158": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26031016/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Izakaya (Japanese style tavern))가 카테고리와 맞다."
+    },
+    "kyoto-159": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260203/26030601/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "kyoto-160": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260203/26010910/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "kyoto-161": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26000829/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "kyoto-162": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260202/26030731/dtlmenu/",
+      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다."
+    },
+    "kyoto-163": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260203/26040022/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Izakaya (Japanese style tavern))가 카테고리와 맞다."
+    },
+    "kyoto-164": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26036774/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-165": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260403/26005251/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-166": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260101/26021764/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "kyoto-167": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260101/26031063/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-168": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260101/26042786/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Izakaya (Japanese style tavern))가 카테고리와 맞다."
+    },
+    "kyoto-169": {
+      "status": "fix",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260101/26000411/dtlmenu/",
+      "note": "타베로그 장르가 Sukiyaki (Japanese sweet soy hotpot) 라서 카테고리를 맞춘다. 대표 메뉴 문장은 그대로 둔다.",
+      "set": {
+        "category": "일식·카이세키"
+      }
+    },
+    "kyoto-170": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260101/26004660/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-171": {
+      "status": "unverified",
+      "note": "확인 필요. 영문 메뉴 앞줄: December Suou / December Benibana / December Ai - 15,000 JPY Course",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260101/26000863/dtlmenu/"
+    },
+    "kyoto-172": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260101/26002071/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Japanese traditional sweets)가 카테고리와 맞다."
+    },
+    "kyoto-173": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260101/26006790/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Cafe featuring Japanese sweets)가 카테고리와 맞다."
+    },
+    "kyoto-174": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260101/26022799/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "kyoto-175": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260101/26014547/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-176": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260101/26022699/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Yakiniku (Japanese BBQ))가 카테고리와 맞다."
+    },
+    "kyoto-177": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260403/26000403/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "kyoto-178": {
+      "status": "unverified",
+      "note": "확인 필요. 타베로그 영문 페이지를 열지 못했다."
+    },
+    "kyoto-179": {
+      "status": "unverified",
+      "note": "확인 필요. 타베로그 영문 페이지를 열지 못했다."
+    },
+    "kyoto-180": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260403/26014273/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-181": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260403/26043394/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Udon (Wheat noodles))가 카테고리와 맞다."
+    },
+    "kyoto-182": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260403/26023738/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "kyoto-183": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260403/26037294/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-184": {
+      "status": "unverified",
+      "note": "확인 필요. 타베로그 영문 페이지를 열지 못했다."
+    },
+    "kyoto-185": {
+      "status": "unverified",
+      "note": "확인 필요. 타베로그 영문 페이지를 열지 못했다."
+    },
+    "kyoto-186": {
+      "status": "unverified",
+      "note": "확인 필요. 타베로그 영문 페이지를 열지 못했다."
+    },
+    "kyoto-187": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260403/26002718/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Japanese Cuisine)가 카테고리와 맞다."
+    },
+    "kyoto-188": {
+      "status": "unverified",
+      "note": "확인 필요. 타베로그 영문 페이지를 열지 못했다."
+    },
+    "kyoto-189": {
+      "status": "unverified",
+      "note": "확인 필요. 영문 메뉴 앞줄: Rice with Red Egg Topped with Sea Urchin and Dashi Soy Sauce / Sea Bream Chazuke with Drip Dashi",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260403/26038156/dtlmenu/"
+    },
+    "kyoto-190": {
+      "status": "unverified",
+      "note": "확인 필요. 타베로그 영문 페이지를 열지 못했다."
+    },
+    "kyoto-191": {
+      "status": "unverified",
+      "note": "확인 필요. 타베로그 영문 페이지를 열지 못했다."
+    },
+    "kobe-001": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280101/28000106/dtlmenu/",
+      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다."
+    },
+    "kobe-002": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280102/28000884/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Chinese)가 카테고리와 맞다."
+    },
+    "kobe-003": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280103/28006575/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "kobe-004": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280101/28000954/dtlmenu/",
+      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다."
+    },
+    "kobe-005": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280106/28000407/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kobe-006": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280102/28000947/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "kobe-007": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280102/28000923/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kobe-008": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280102/28000849/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kobe-009": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280102/28002315/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kobe-010": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280102/28000524/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kobe-011": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280102/28000847/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kobe-012": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280102/28001007/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kobe-013": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280102/28002361/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kobe-014": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280102/28000650/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "kobe-015": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280101/28000615/dtlmenu/",
+      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다."
+    },
+    "kobe-016": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280101/28000962/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kobe-017": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280101/28000531/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kobe-018": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280101/28032718/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kobe-019": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280101/28002413/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kobe-020": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280101/28000977/dtlmenu/",
+      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다."
+    },
+    "kobe-021": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280101/28002105/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kobe-022": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280101/28004087/dtlmenu/",
+      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다."
+    },
+    "kobe-023": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280101/28060647/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "kobe-024": {
+      "status": "unverified",
+      "note": "확인 필요. 영문 메뉴 앞줄: Cheesecake Set",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280101/28001625/dtlmenu/"
+    },
+    "kobe-025": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2803/A280301/28001357/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Cake)가 카테고리와 맞다."
+    },
+    "kobe-026": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2804/A280401/28000374/dtlmenu/",
+      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다."
+    },
+    "kobe-027": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2804/A280401/28031883/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "kobe-028": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2804/A280401/28001170/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kobe-029": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280105/28001078/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kobe-030": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280106/28008517/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kobe-031": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280106/28025768/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Stand-up bar)가 카테고리와 맞다."
+    },
+    "kobe-032": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280102/28000918/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Yakiniku (Japanese BBQ))가 카테고리와 맞다."
+    },
+    "kobe-033": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280101/28008218/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kobe-034": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280101/28033392/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kobe-035": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280101/28035865/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kobe-036": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280101/28000604/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kobe-037": {
+      "status": "unverified",
+      "note": "확인 필요. 영문 메뉴 앞줄: Assorted Kizushi / Assorted Simmered Dishes / Welsh Onion Salad",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280101/28005803/dtlmenu/"
+    },
+    "kobe-038": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280112/28027412/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Japanese traditional sweets)가 카테고리와 맞다."
+    },
+    "kobe-039": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280112/28044218/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "kobe-040": {
+      "status": "unverified",
+      "note": "확인 필요. 영문 메뉴 앞줄: Awaji Oe Nori",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280112/28001997/dtlmenu/"
+    },
+    "kobe-041": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280102/28008755/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kobe-042": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280102/28009951/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "kobe-043": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280110/28000773/dtlmenu/",
+      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다."
+    },
+    "kobe-044": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280110/28002109/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kobe-045": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280101/28000366/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kobe-046": {
+      "status": "unverified",
+      "note": "확인 필요. 영문 메뉴 앞줄: 2023 Chinese New Year Osechi / 2023 Osechi Menu / Mouthwatering Chicken",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280105/28022858/dtlmenu/"
+    },
+    "kobe-047": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280106/28062284/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kobe-048": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280102/28053397/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Sushi)가 카테고리와 맞다."
+    },
+    "kobe-049": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280102/28049146/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kobe-050": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280102/28042596/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kobe-051": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280102/28048384/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Chinese)가 카테고리와 맞다."
+    },
+    "kobe-052": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280101/28045408/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "kobe-053": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280101/28035979/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Chinese)가 카테고리와 맞다."
+    },
+    "kobe-054": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280101/28045860/dtlmenu/",
+      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다."
+    },
+    "kobe-055": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2803/A280302/28064476/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "kobe-056": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2803/A280302/28010196/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "kobe-057": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2803/A280301/28006932/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "kobe-058": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2803/A280301/28064963/dtlmenu/",
+      "note": "장르가 대표 메뉴와 맞고, 항목 번역에서는 같은 음식이 확인되지 않았다."
+    },
+    "kobe-059": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2803/A280301/28069327/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "kobe-060": {
+      "status": "fix",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280102/28012994/dtlmenu/",
+      "note": "타베로그 장르가 Bistro 라서 카테고리를 맞춘다. 대표 메뉴 문장은 그대로 둔다.",
+      "set": {
+        "category": "경양식·오므라이스"
+      }
+    },
+    "kobe-061": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280101/28023316/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kobe-062": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2803/A280302/28058371/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Izakaya (Japanese style tavern))가 카테고리와 맞다."
+    },
+    "nara-001": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/nara/A2901/A290101/29008456/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "nara-002": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Yakitori (Grilled chicken skewers) 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/nara/A2903/A290302/29012942/dtlmenu/"
+    },
+    "nara-003": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/nara/A2901/A290101/29000222/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "nara-004": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Kamameshi 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/nara/A2901/A290101/29000714/dtlmenu/"
+    },
+    "nara-005": {
+      "status": "unverified",
+      "note": "확인 필요. 영문 메뉴 앞줄: Dinner / Course Menu / Buffet Menu",
+      "source": "https://tabelog.com/en/nara/A2901/A290101/29010346/dtlmenu/"
+    },
+    "nara-006": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/nara/A2901/A290101/29000715/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "nara-007": {
+      "status": "unverified",
+      "note": "확인 필요. 영문 메뉴 앞줄: Yaezakura / Heijo / Kasugano",
+      "source": "https://tabelog.com/en/nara/A2901/A290101/29000026/dtlmenu/"
+    },
+    "nara-008": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/nara/A2901/A290101/29012172/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "nara-009": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/nara/A2901/A290101/29004169/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "nara-011": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/nara/A2901/A290101/29010047/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "nara-012": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/nara/A2901/A290101/29001343/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "nara-014": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/nara/A2901/A290101/29002296/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "nara-015": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/nara/A2901/A290101/29011038/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "nara-016": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/nara/A2901/A290101/29007516/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "nara-017": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/nara/A2901/A290101/29012612/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "nara-018": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/nara/A2901/A290101/29000753/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "nara-019": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/nara/A2901/A290101/29000615/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Cafe)가 카테고리와 맞다."
+    },
+    "nara-020": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/nara/A2904/A290401/29000407/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "nara-021": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/nara/A2901/A290101/29014444/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "nara-022": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/nara/A2905/A290501/29008812/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르(Japanese traditional sweets)가 카테고리와 맞다."
+    },
+    "nara-023": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/nara/A2905/A290501/29001686/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "nara-024": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Indian 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/nara/A2901/A290101/29012452/dtlmenu/"
+    },
+    "nara-025": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/nara/A2901/A290101/29000052/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "nara-026": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/nara/A2901/A290101/29001366/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "nara-027": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/nara/A2901/A290101/29012436/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "nara-028": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/nara/A2905/A290503/29014703/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    },
+    "nara-029": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/nara/A2901/A290102/29000217/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "nara-030": {
+      "status": "unverified",
+      "note": "확인 필요. 영문 메뉴 앞줄: White Liver Mousse and Brioche with Anpo Persimmon Coulis / Jerusalem Artichoke and New Onion Potage / Homemade Jumbo Blanc de Ham from Shim",
+      "source": "https://tabelog.com/en/nara/A2901/A290102/29014001/dtlmenu/"
+    },
+    "nara-031": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/nara/A2901/A290101/29011976/dtlmenu/",
+      "note": "메뉴 항목은 비어 있고 장르가 대표 메뉴와 맞다."
+    }
+  }
+}

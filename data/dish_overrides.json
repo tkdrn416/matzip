@@ -190,8 +190,7 @@
       "dish_confidence": "high"
     },
     "osaka-238": {
-      "dish": "치즈케이크 · 함바그샌드",
-      "dish_ja": "チーズケーキ",
+      "dish": "햄 토스트 · 초콜릿 파르페",
       "dish_confidence": "high"
     },
     "osaka-251": {
@@ -765,10 +764,9 @@
       "dish_ja": "煮物椀"
     },
     "osaka-050": {
-      "dish": "숯불 스페어립 (スペアリブ)",
+      "dish": "가이세키 코스",
       "dish_confidence": "high",
-      "note": "기사의 인기 구이가 꿀·적포도주·간장에 재운 スペアリブ다. 손님이 재료를 고르므로 유일한 메뉴는 아니다. https://www.kiwamino.com/articles/restaurants/8885",
-      "dish_ja": "スペアリブ"
+      "note": "주문은 월간 오마카세이고, 꿀·적포도주·간장 스페어립은 코스 안의 구이 선택이다. https://www.kiwamino.com/articles/restaurants/8885"
     },
     "osaka-077": {
       "dish": "후와토로 부타타마 (ふわとろ豚玉)",
