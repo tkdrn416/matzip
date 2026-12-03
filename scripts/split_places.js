@@ -10,7 +10,7 @@ vm.runInNewContext(fs.readFileSync(path.join("assets", "trip-lib.js"), "utf8"), 
 vm.runInNewContext(fs.readFileSync(path.join("data", "restaurants.js"), "utf8"), sandbox);
 const list = (sandbox.MATZIP && sandbox.MATZIP.restaurants) || [];
 const glance = sandbox.TripLib && sandbox.TripLib.glance;
-const KEYS = ["id", "name_ko", "name_ja", "category", "area", "region", "dish", "dish_ja", "hours_week", "closed", "hours_note", "notice", "lo_week", "closed_rule", "reservation", "booking_type", "phone", "lat", "lng", "price_level"];
+const KEYS = ["id", "name_ko", "name_ja", "category", "area", "region", "dish", "dish_ja", "hours_week", "closed", "hours_note", "notice", "lo_week", "closed_rule", "reservation", "booking_type", "phone", "lat", "lng", "price_level", "open_1228_lunch"];
 const dir = path.join("data", "place");
 fs.mkdirSync(dir, { recursive: true });
 const keep = new Set();

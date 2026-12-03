@@ -377,8 +377,7 @@ def validate(items: list[dict]) -> list[str]:
         ids = r.get("id")
         if ids is not None and not re.match(r"^(osaka|kyoto|kobe|nara)-\d{3}$", ids):
             errors.append(f"{tag}: id 형식 이상 → {ids}")
-        if r.get("tabelog_score") is None or not r.get("tabelog_url"):
-            errors.append(f"{tag}: 타베로그 점수·URL 은 필수")
+        # 가게 페이지가 없는 곳은 점수나 URL이 없을 수 있다. 있으면 위의 형식 검사만 통과하면 된다.
         if r.get("phone_booking") is False and r.get("booking_type") == "전화예약만":
             errors.append(f"{tag}: 전화 예약 불가인데 booking_type=전화예약만")
     dup_ids = [k for k, v in Counter(r.get("id") for r in items if r.get("id")).items() if v > 1]
@@ -735,6 +734,17 @@ def write_geojson(items: list[dict]) -> None:
     dump_json(DATA / "restaurants.geojson", {"type": "FeatureCollection", "features": feats})
 
 
+def shown_price(r: dict) -> str:
+    """가격 줄. 'unknown'은 금액이 아니므로 목록·KML에 적지 않는다."""
+    note = (r.get("price_note") or "").strip()
+    if note.lower() == "unknown":
+        return ""
+    if note:
+        return note
+    level = r.get("price_level")
+    return PRICE_LABEL.get(level, "") if level else ""
+
+
 def description_html(r: dict) -> str:
     lk = links(r)
     e = html.escape
@@ -749,8 +759,9 @@ def description_html(r: dict) -> str:
     if r.get("tips"):
         parts.append(f"<b>팁</b> {e(r['tips'])}")
     meta = []
-    if r.get("price_note") or r.get("price_level"):
-        meta.append(f"가격 {e(r.get('price_note') or PRICE_LABEL[r['price_level']])}")
+    price = shown_price(r)
+    if price:
+        meta.append(f"가격 {e(price)}")
     if r.get("hours"):
         meta.append(f"영업 {e(r['hours'])}")
     if r.get("closed"):
@@ -798,7 +809,7 @@ def write_mymaps(items: list[dict]) -> None:
         for r in rs:
             lines.append(
                 "<Placemark>"
-                f"<name>{html.escape(r['name_ko'])} ⭐{r['tabelog_score']:.2f}</name>"
+                f"<name>{html.escape(r['name_ko'])} ⭐{(format(r['tabelog_score'], '.2f') if r.get('tabelog_score') is not None else '-')}</name>"
                 f"<description><![CDATA[{description_html(r)}]]></description>"
                 "<ExtendedData>"
                 f'<Data name="카테고리"><value>{html.escape(r["category"])}</value></Data>'
@@ -813,13 +824,13 @@ def write_mymaps(items: list[dict]) -> None:
         # CSV (My Maps 에서 '카테고리' 열로 스타일 지정 가능)
         rows = [
             {
-                "이름": f"{r['name_ko']} ⭐{r['tabelog_score']:.2f}", "일본어": r["name_ja"], "타베로그점수": f"{r['tabelog_score']:.2f}",
+                "이름": f"{r['name_ko']} ⭐{(format(r['tabelog_score'], '.2f') if r.get('tabelog_score') is not None else '-')}", "일본어": r["name_ja"], "타베로그점수": f"{r['tabelog_score']:.2f}" if r.get("tabelog_score") is not None else "-",
                 "위도": r["lat"], "경도": r["lng"],
                 "카테고리": r["category"], "등급": "★" * r["legend_level"], "지역": r["area"],
                 "온라인예약": online_label(r), "흡연": r.get("smoking") or "미확인", "선정이유": reasons_text(r),
                 "예상웨이팅": " ".join(x for x in [WAIT_LABEL.get((r.get("wait") or {}).get("level"), ""), (r.get("wait") or {}).get("estimate") or ""] if x),
                 "대표메뉴": r.get("dish") or r.get("signature") or "", "설명": r["why"], "팁": r.get("tips") or "",
-                "가격": r.get("price_note") or PRICE_LABEL.get(r.get("price_level"), ""),
+                "가격": shown_price(r),
                 "영업시간": r.get("hours") or "", "휴무": r.get("closed") or "",
                 "예약방식": r.get("booking_type") or "미확인",
                 "예약앱": ", ".join(b["app"] for b in r.get("booking_apps") or []),
@@ -868,7 +879,7 @@ def write_list_md(items: list[dict], generated: str) -> None:
             ob = "✅ 가능" if ob == "가능" else ("❔" if ob == "미확인" else f"🚫 {BOOKING_TYPES[r['booking_type']]} {r['booking_type']}")
             g = f"{r['google_rating']}" + (f" ({r['google_reviews']:,})" if r.get("google_reviews") else "") if r.get("google_rating") else ""
             lines.append(
-                f"- {'★' * r['legend_level']} **{format(r['tabelog_score'], '.2f')}** [{r['name_ko']}](#{r['id']}) "
+                f"- {'★' * r['legend_level']} **{format(r['tabelog_score'], '.2f') if r.get('tabelog_score') is not None else '-'}** [{r['name_ko']}](#{r['id']}) "
                 f"· {CATEGORIES[r['category']][0]} {r['category']} · {r['area']} · {ob}" + (f" · 구글 {g}" if g else "")
             )
         lines.append("")
@@ -880,7 +891,7 @@ def write_list_md(items: list[dict], generated: str) -> None:
             for r in ars:
                 lk = links(r)
                 lines.append(f'<a id="{r["id"]}"></a>')
-                lines.append(f"#### {'★' * r['legend_level']}{' 🏯' if r.get('icon') else ''} {r['name_ko']} ({r['name_ja']}) — {CATEGORIES[r['category']][0]} {r['category']} · 타베로그 {r['tabelog_score']:.2f}")
+                lines.append(f"#### {'★' * r['legend_level']}{' 🏯' if r.get('icon') else ''} {r['name_ko']} ({r['name_ja']}) — {CATEGORIES[r['category']][0]} {r['category']} · 타베로그 {(format(r['tabelog_score'], '.2f') if r.get('tabelog_score') is not None else '-')}")
                 lines.append("")
                 lines.append(f"{r['why']}")
                 lines.append("")
@@ -921,7 +932,7 @@ def write_list_md(items: list[dict], generated: str) -> None:
                     lines.append(f"- {r['serves']}")
                 if r.get("signature") and r.get("signature") not in (r.get("dish"), r.get("serves")):
                     lines.append(f"- 대표 메뉴: {r['signature']}")
-                price = r.get("price_note") or PRICE_LABEL.get(r.get("price_level"), "")
+                price = shown_price(r)
                 if price:
                     lines.append(f"- 가격: {price}")
                 hc = " / ".join(x for x in [r.get("hours") and f"영업 {r['hours']}", r.get("closed") and f"휴무 {r['closed']}"] if x)
