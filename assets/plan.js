@@ -439,7 +439,7 @@
     const need = new Set(TripLib.missingUrls(tileUrls.concat(styles, extras), have));
     const total = shell.length + styles.length + tiles.length + extras.length;
     let done = 0, tileMiss = 0, streetMiss = 0;
-    const app = await caches.open("matzip-v53");
+    const app = await caches.open("matzip-v54");
     const tick = () => { done += 1; prog.textContent = `저장 ${done}/${total} · 타일 상한 ${TripLib.TILE_CAP}`; };
     async function putFresh(url, cache) {
       try {

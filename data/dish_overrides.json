@@ -54,8 +54,8 @@
       "dish_confidence": "high"
     },
     "osaka-088": {
-      "dish": "오사카야키 믹스 (大阪焼ミックス)",
-      "dish_ja": "大阪焼ミックス",
+      "dish": "야키소바 믹스 (焼きそばミックス)",
+      "dish_ja": "焼きそばミックス",
       "dish_confidence": "high"
     },
     "osaka-089": {
@@ -190,8 +190,7 @@
       "dish_confidence": "high"
     },
     "osaka-238": {
-      "dish": "치즈케이크 · 함바그샌드",
-      "dish_ja": "チーズケーキ",
+      "dish": "햄 토스트 · 초콜릿 파르페",
       "dish_confidence": "high"
     },
     "osaka-251": {
@@ -258,8 +257,8 @@
       "dish_confidence": "high"
     },
     "kyoto-087": {
-      "dish": "전복간 아에소바 (鮑の肝の和えそば)",
-      "dish_ja": "鮑の肝の和えそば",
+      "dish": "사천 오마카세",
+      "dish_ja": "四川おまかせ",
       "dish_confidence": "high"
     },
     "kyoto-088": {
@@ -389,8 +388,8 @@
       "dish_confidence": "high"
     },
     "kobe-020": {
-      "dish": "스지야키 · 소바메시 (すじ焼 · そばめし)",
-      "dish_ja": "すじ焼 · そばめし",
+      "dish": "고베규 스지 오코노미야키",
+      "dish_ja": "神戸牛すじのお好み焼き",
       "dish_confidence": "high"
     },
     "kobe-023": {
@@ -765,10 +764,9 @@
       "dish_ja": "煮物椀"
     },
     "osaka-050": {
-      "dish": "숯불 스페어립 (スペアリブ)",
+      "dish": "가이세키 코스",
       "dish_confidence": "high",
-      "note": "기사의 인기 구이가 꿀·적포도주·간장에 재운 スペアリブ다. 손님이 재료를 고르므로 유일한 메뉴는 아니다. https://www.kiwamino.com/articles/restaurants/8885",
-      "dish_ja": "スペアリブ"
+      "note": "월간 오마카세. 타베로그는 미슐랭 스타 일식, 예산 20,000–29,999엔, 비고 저녁 16,000엔. https://tabelog.com/en/osaka/A2701/A270201/27000578/"
     },
     "osaka-077": {
       "dish": "후와토로 부타타마 (ふわとろ豚玉)",
@@ -958,7 +956,7 @@
     "kyoto-185": {
       "dish": "크로켓 (コロッケ)",
       "dish_ja": "コロッケ",
-      "dish_confidence": "medium",
+      "dish_confidence": "high",
       "serves": null
     },
     "kyoto-186": {

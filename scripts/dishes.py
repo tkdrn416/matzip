@@ -778,9 +778,23 @@ def derive(r: dict) -> dict:
     return {"dish": dish, "dish_ja": dish_ja, "dish_confidence": conf, "serves": serves}
 
 
+def _unverified_ids() -> set[str]:
+    """패치에서 확인 필요로 남은 가게. 다시 빌드해도 확신도를 올리지 않는다."""
+    path = ROOT / "data" / "fixes" / "dish-audit.json"
+    if not path.exists():
+        return set()
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    places = raw.get("places") if isinstance(raw, dict) else None
+    if not isinstance(places, dict):
+        return set()
+    keep = {"unverified", "genre_only", "unconfirmed", "can't verify", "cant_verify"}
+    return {i for i, row in places.items() if isinstance(row, dict) and row.get("status") in keep}
+
+
 def apply_dishes(items: list[dict]) -> Counter:
-    """마스터 항목에 필드를 채운다. 가게 수·signature 는 바꾸지 않는다."""
+    """마스터 항목에 필드를 채운다. 가게 수·signature·음식 이름은 바꾸지 않는다."""
     counts: Counter = Counter()
+    unverified = _unverified_ids()
     for r in items:
         got = derive(r)
         for k, v in got.items():
@@ -790,7 +804,12 @@ def apply_dishes(items: list[dict]) -> Counter:
                 r[k] = v
         if _overrides().get(r["id"]):
             r["dish_locked"] = True
-        counts[got["dish_confidence"]] += 1
+        if r["id"] in unverified:
+            r["dish_confidence"] = "low"
+            r["dish_unverified"] = True
+        else:
+            r.pop("dish_unverified", None)
+        counts[r.get("dish_confidence") or "low"] += 1
     return counts
 
 

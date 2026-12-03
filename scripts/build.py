@@ -109,7 +109,7 @@ BOOKING_APPS = {
 
 FIELD_ORDER = [
     "id", "name_ko", "name_ja", "name_en", "region", "area", "category", "signature",
-    "dish", "dish_ja", "dish_confidence", "dish_locked", "serves", "why", "reasons", "tips",
+    "dish", "dish_ja", "dish_confidence", "dish_unverified", "dish_locked", "serves", "why", "reasons", "tips",
     "address_ja", "address_building", "station", "phone", "lat", "lng", "geo",
     "price_level", "price_note", "hours", "closed", "hours_week", "hours_note", "notice", "reservation",
     "booking_type", "booking_apps", "booking_note", "booking_checked", "phone_booking", "lo_week", "closed_rule", "wait", "smoking", "smoking_note",

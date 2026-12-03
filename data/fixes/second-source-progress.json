@@ -1,0 +1,1255 @@
+{
+  "pass": "second-source",
+  "queue": 249,
+  "done": 249,
+  "correct": 65,
+  "fix": 1,
+  "unverified": 183,
+  "rows": {
+    "kobe-001": {
+      "decision": "correct",
+      "source": "https://www.google.com/maps?cid=8014203383370559515&hl=en",
+      "via": "maps"
+    },
+    "kobe-002": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=7585522683107397721&hl=en",
+      "via": "none"
+    },
+    "kobe-003": {
+      "decision": "unverified",
+      "source": "",
+      "via": "none"
+    },
+    "kobe-004": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=8278835397755998982&hl=en",
+      "via": "none"
+    },
+    "kobe-006": {
+      "decision": "correct",
+      "source": "https://www.google.com/maps?cid=5464853522272701238&hl=en",
+      "via": "maps"
+    },
+    "kobe-014": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=16029639196709618620&hl=en",
+      "via": "none"
+    },
+    "kobe-015": {
+      "decision": "correct",
+      "source": "https://www.mouriya.co.jp/",
+      "via": "site"
+    },
+    "kobe-022": {
+      "decision": "correct",
+      "source": "https://www.google.com/maps?cid=6021112084175066680&hl=en",
+      "via": "maps"
+    },
+    "kobe-023": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=4052083110137100163&hl=en",
+      "via": "none"
+    },
+    "kobe-025": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=1501679150619229747&hl=en",
+      "via": "none"
+    },
+    "kobe-026": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=14704887228210169699&hl=en",
+      "via": "none"
+    },
+    "kobe-027": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=4072536056309844922&hl=en",
+      "via": "none"
+    },
+    "kobe-031": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=10281105234232242805&hl=en",
+      "via": "none"
+    },
+    "kobe-032": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=5087958474330908315&hl=en",
+      "via": "none"
+    },
+    "kobe-038": {
+      "decision": "correct",
+      "source": "https://tansan.co.jp/",
+      "via": "site"
+    },
+    "kobe-039": {
+      "decision": "correct",
+      "source": "https://arima-stagione.jp/",
+      "via": "site"
+    },
+    "kobe-042": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=962394482290028395&hl=en",
+      "via": "none"
+    },
+    "kobe-048": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=6611366882808610394&hl=en",
+      "via": "none"
+    },
+    "kobe-051": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=17083067228842668980&hl=en",
+      "via": "none"
+    },
+    "kobe-052": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=545476692816670962&hl=en",
+      "via": "none"
+    },
+    "kobe-054": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=18330144321793175223&hl=en",
+      "via": "none"
+    },
+    "kobe-055": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=11049880221307788152&hl=en",
+      "via": "none"
+    },
+    "kobe-056": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=11645989647559509789&hl=en",
+      "via": "none"
+    },
+    "kobe-057": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=18212069635589569865&hl=en",
+      "via": "none"
+    },
+    "kobe-058": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=526101463169712491&hl=en",
+      "via": "none"
+    },
+    "kobe-059": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=8490120392849091599&hl=en",
+      "via": "none"
+    },
+    "kobe-062": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=3215606200232925754&hl=en",
+      "via": "none"
+    },
+    "kyoto-001": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=15755540826425964427&hl=en",
+      "via": "none"
+    },
+    "kyoto-002": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=16478169323700992172&hl=en",
+      "via": "none"
+    },
+    "kyoto-004": {
+      "decision": "correct",
+      "source": "https://kikunoi.jp/restaurant/roan.html",
+      "via": "site"
+    },
+    "kyoto-007": {
+      "decision": "correct",
+      "source": "https://www.google.com/maps?cid=18118152212597146212&hl=en",
+      "via": "maps"
+    },
+    "kyoto-011": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=11327509786405904139&hl=en",
+      "via": "none"
+    },
+    "kyoto-012": {
+      "decision": "correct",
+      "source": "https://kikunoi.jp/restaurant/",
+      "via": "site"
+    },
+    "kyoto-019": {
+      "decision": "correct",
+      "source": "https://www.google.com/maps?cid=15171176335987554794&hl=en",
+      "via": "maps"
+    },
+    "kyoto-023": {
+      "decision": "correct",
+      "source": "https://hyotei.co.jp/",
+      "via": "site"
+    },
+    "kyoto-025": {
+      "decision": "correct",
+      "source": "https://www.to-fu.co.jp/news/409/",
+      "via": "site"
+    },
+    "kyoto-026": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=6519410145993321678&hl=en",
+      "via": "none"
+    },
+    "kyoto-030": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=13533481228629289184&hl=en",
+      "via": "none"
+    },
+    "kyoto-032": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=16849004629883831225&hl=en",
+      "via": "none"
+    },
+    "kyoto-035": {
+      "decision": "correct",
+      "source": "https://kyoto-kitcho.com/restaurant/arashiyama/",
+      "via": "site"
+    },
+    "kyoto-041": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=17453149126217448234&hl=en",
+      "via": "none"
+    },
+    "kyoto-045": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=17089015779610438882&hl=en",
+      "via": "none"
+    },
+    "kyoto-046": {
+      "decision": "correct",
+      "source": "https://www.google.com/maps?cid=1947312411215831509&hl=en",
+      "via": "site"
+    },
+    "kyoto-052": {
+      "decision": "correct",
+      "source": "https://www.kyoto-fumiya.co.jp/",
+      "via": "site"
+    },
+    "kyoto-053": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=7924686316326849924&hl=en",
+      "via": "none"
+    },
+    "kyoto-055": {
+      "decision": "correct",
+      "source": "https://tyrol.favy.jp/",
+      "via": "site"
+    },
+    "kyoto-058": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=17029760350450268096&hl=en",
+      "via": "none"
+    },
+    "kyoto-059": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=748064463898465650&hl=en",
+      "via": "none"
+    },
+    "kyoto-064": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=11346485251786058840&hl=en",
+      "via": "none"
+    },
+    "kyoto-066": {
+      "decision": "correct",
+      "source": "https://www.google.com/maps?cid=14623616051134978570&hl=en",
+      "via": "maps"
+    },
+    "kyoto-068": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=11519110095288407472&hl=en",
+      "via": "none"
+    },
+    "kyoto-071": {
+      "decision": "fix",
+      "source": "https://www.ryuhei-soba.jp/",
+      "via": "site"
+    },
+    "kyoto-072": {
+      "decision": "unverified",
+      "source": "",
+      "via": "none"
+    },
+    "kyoto-073": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=1313096853007742559&hl=en",
+      "via": "none"
+    },
+    "kyoto-075": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=13334936177403750717&hl=en",
+      "via": "none"
+    },
+    "kyoto-076": {
+      "decision": "correct",
+      "source": "https://www.google.com/maps?cid=8314229089480926589&hl=en",
+      "via": "maps"
+    },
+    "kyoto-080": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=12862959678918329345&hl=en",
+      "via": "none"
+    },
+    "kyoto-081": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=16910764462209659709&hl=en",
+      "via": "none"
+    },
+    "kyoto-083": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=10913836995780421214&hl=en",
+      "via": "none"
+    },
+    "kyoto-084": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=18164702230017870339&hl=en",
+      "via": "none"
+    },
+    "kyoto-086": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=15776756795654271686&hl=en",
+      "via": "none"
+    },
+    "kyoto-088": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=8034613776727832318&hl=en",
+      "via": "none"
+    },
+    "kyoto-089": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=15814621694987037155&hl=en",
+      "via": "none"
+    },
+    "kyoto-091": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=13460299118949197461&hl=en",
+      "via": "none"
+    },
+    "kyoto-092": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=1975952149347487712&hl=en",
+      "via": "none"
+    },
+    "kyoto-093": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=15879698127925680908&hl=en",
+      "via": "none"
+    },
+    "kyoto-095": {
+      "decision": "correct",
+      "source": "https://kikunoi.jp/restaurant/muge.html",
+      "via": "site"
+    },
+    "kyoto-097": {
+      "decision": "correct",
+      "source": "https://sushi-matsumoto.myconciergejapan.net/",
+      "via": "site"
+    },
+    "kyoto-098": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=13946416017923670593&hl=en",
+      "via": "none"
+    },
+    "kyoto-100": {
+      "decision": "correct",
+      "source": "https://www.google.com/maps?cid=6032617932279016189&hl=en",
+      "via": "maps"
+    },
+    "kyoto-103": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=11531307203345214795&hl=en",
+      "via": "none"
+    },
+    "kyoto-104": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=8433023701721421667&hl=en",
+      "via": "none"
+    },
+    "kyoto-107": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=17035271493855125463&hl=en",
+      "via": "none"
+    },
+    "kyoto-110": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=16701796047058387078&hl=en",
+      "via": "none"
+    },
+    "kyoto-111": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=4989194122280627023&hl=en",
+      "via": "none"
+    },
+    "kyoto-113": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=7071238453798882842&hl=en",
+      "via": "none"
+    },
+    "kyoto-117": {
+      "decision": "correct",
+      "source": "https://jpneazy.com/restaurants/73?rwg_token=ALcMQYb8TDLFb2TZCZeqRRTfxK43ysFLaP9fK_0fNAJp7YxG-fxfITYZJxnHYfwuuVzNKkbWnWQnb2mDfafM58jgiEOVlw2R2w%3D%3D",
+      "via": "site"
+    },
+    "kyoto-118": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=16460800853119497742&hl=en",
+      "via": "none"
+    },
+    "kyoto-120": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=14098570252291302664&hl=en",
+      "via": "none"
+    },
+    "kyoto-121": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=7436141805011625876&hl=en",
+      "via": "none"
+    },
+    "kyoto-122": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=16141766245578585022&hl=en",
+      "via": "none"
+    },
+    "kyoto-123": {
+      "decision": "correct",
+      "source": "https://www.hirosawa-kyoto.com/?utm_source=GBP&utm_medium=organic",
+      "via": "site"
+    },
+    "kyoto-125": {
+      "decision": "correct",
+      "source": "https://www.google.com/maps?cid=894862364999278717&hl=en",
+      "via": "site"
+    },
+    "kyoto-126": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=4702899363786546259&hl=en",
+      "via": "none"
+    },
+    "kyoto-127": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=9945771202845295071&hl=en",
+      "via": "none"
+    },
+    "kyoto-129": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=3015550719160363452&hl=en",
+      "via": "none"
+    },
+    "kyoto-133": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=8439747565284068228&hl=en",
+      "via": "none"
+    },
+    "kyoto-135": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=9688624614093002498&hl=en",
+      "via": "none"
+    },
+    "kyoto-137": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=16239957818945249075&hl=en",
+      "via": "none"
+    },
+    "kyoto-138": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=2574143462023300011&hl=en",
+      "via": "none"
+    },
+    "kyoto-139": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=17233467866362761812&hl=en",
+      "via": "none"
+    },
+    "kyoto-140": {
+      "decision": "correct",
+      "source": "https://www.google.com/maps?cid=4413489747528142873&hl=en",
+      "via": "maps"
+    },
+    "kyoto-141": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=7511451645655946917&hl=en",
+      "via": "none"
+    },
+    "kyoto-143": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=4733775832002355281&hl=en",
+      "via": "none"
+    },
+    "kyoto-144": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=8863646451484581366&hl=en",
+      "via": "none"
+    },
+    "kyoto-145": {
+      "decision": "correct",
+      "source": "https://www.google.com/maps?cid=5652686409188030875&hl=en",
+      "via": "maps"
+    },
+    "kyoto-147": {
+      "decision": "unverified",
+      "source": "",
+      "via": "none"
+    },
+    "kyoto-148": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=15081841896794390273&hl=en",
+      "via": "none"
+    },
+    "kyoto-149": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=11566995803222078760&hl=en",
+      "via": "none"
+    },
+    "kyoto-153": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=17313994089237639032&hl=en",
+      "via": "none"
+    },
+    "kyoto-154": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=8014132849273907560&hl=en",
+      "via": "none"
+    },
+    "kyoto-158": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=11790201431363454259&hl=en",
+      "via": "none"
+    },
+    "kyoto-159": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=5614739330656938348&hl=en",
+      "via": "none"
+    },
+    "kyoto-160": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=8204346492541130960&hl=en",
+      "via": "none"
+    },
+    "kyoto-161": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=11420048742519586874&hl=en",
+      "via": "none"
+    },
+    "kyoto-163": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=3499207347594609255&hl=en",
+      "via": "none"
+    },
+    "kyoto-166": {
+      "decision": "correct",
+      "source": "https://www.oc-ogawa.co.jp/shop/",
+      "via": "site"
+    },
+    "kyoto-168": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=13839592833107371619&hl=en",
+      "via": "none"
+    },
+    "kyoto-172": {
+      "decision": "correct",
+      "source": "https://www.kameyamutsu.jp/",
+      "via": "site"
+    },
+    "kyoto-173": {
+      "decision": "unverified",
+      "source": "",
+      "via": "none"
+    },
+    "kyoto-174": {
+      "decision": "unverified",
+      "source": "",
+      "via": "none"
+    },
+    "kyoto-177": {
+      "decision": "unverified",
+      "source": "",
+      "via": "none"
+    },
+    "kyoto-181": {
+      "decision": "unverified",
+      "source": "",
+      "via": "none"
+    },
+    "kyoto-182": {
+      "decision": "unverified",
+      "source": "",
+      "via": "none"
+    },
+    "kyoto-187": {
+      "decision": "unverified",
+      "source": "",
+      "via": "none"
+    },
+    "nara-001": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=4131753742139846190&hl=en",
+      "via": "none"
+    },
+    "nara-016": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=16947665511496280812&hl=en",
+      "via": "none"
+    },
+    "nara-017": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=11174650697522134876&hl=en",
+      "via": "none"
+    },
+    "nara-018": {
+      "decision": "correct",
+      "source": "https://hiraso.jp/shop/shop-nara/",
+      "via": "site"
+    },
+    "nara-019": {
+      "decision": "correct",
+      "source": "https://www.google.com/maps?cid=11017317038791907565&hl=en",
+      "via": "maps"
+    },
+    "nara-021": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=4483389256223460047&hl=en",
+      "via": "none"
+    },
+    "nara-022": {
+      "decision": "correct",
+      "source": "https://www.google.com/maps?cid=9412201621940802632&hl=en",
+      "via": "maps"
+    },
+    "nara-023": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=7907346791701780967&hl=en",
+      "via": "none"
+    },
+    "nara-026": {
+      "decision": "correct",
+      "source": "https://dandannara.com/",
+      "via": "site"
+    },
+    "nara-028": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=2204829709495839987&hl=en",
+      "via": "none"
+    },
+    "nara-031": {
+      "decision": "unverified",
+      "source": "",
+      "via": "none"
+    },
+    "osaka-001": {
+      "decision": "correct",
+      "source": "https://www.google.com/maps?cid=11050747874980278285&hl=en",
+      "via": "maps"
+    },
+    "osaka-003": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=5850482256756436459&hl=en",
+      "via": "none"
+    },
+    "osaka-004": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=8786908061230927811&hl=en",
+      "via": "none"
+    },
+    "osaka-005": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=2088242581366837619&hl=en",
+      "via": "none"
+    },
+    "osaka-007": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=14654312220387651662&hl=en",
+      "via": "none"
+    },
+    "osaka-011": {
+      "decision": "correct",
+      "source": "https://www.google.com/maps?cid=8174338616631393474&hl=en",
+      "via": "maps"
+    },
+    "osaka-024": {
+      "decision": "correct",
+      "source": "https://takoume.jp/",
+      "via": "site"
+    },
+    "osaka-025": {
+      "decision": "correct",
+      "source": "https://www.google.com/maps?cid=2120556066066794875&hl=en",
+      "via": "maps"
+    },
+    "osaka-029": {
+      "decision": "correct",
+      "source": "https://www.google.com/maps?cid=365342684045844433&hl=en",
+      "via": "maps"
+    },
+    "osaka-033": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=17566366636701267772&hl=en",
+      "via": "none"
+    },
+    "osaka-035": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=6129541567121181724&hl=en",
+      "via": "none"
+    },
+    "osaka-036": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=4139773270745534990&hl=en",
+      "via": "none"
+    },
+    "osaka-037": {
+      "decision": "correct",
+      "source": "https://tenpura-ando.com/",
+      "via": "site"
+    },
+    "osaka-039": {
+      "decision": "correct",
+      "source": "https://yasuke-sakai.orwst.com/",
+      "via": "site"
+    },
+    "osaka-040": {
+      "decision": "correct",
+      "source": "https://www.google.com/maps?cid=5321635333233198905&hl=en",
+      "via": "maps"
+    },
+    "osaka-046": {
+      "decision": "correct",
+      "source": "https://www.google.com/maps?cid=12921712387673618451&hl=en",
+      "via": "maps"
+    },
+    "osaka-048": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=16891895298749739451&hl=en",
+      "via": "none"
+    },
+    "osaka-049": {
+      "decision": "correct",
+      "source": "https://www.google.com/maps?cid=568154845182932388&hl=en",
+      "via": "maps"
+    },
+    "osaka-053": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=18159818243211090275&hl=en",
+      "via": "none"
+    },
+    "osaka-058": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=10995549564776691126&hl=en",
+      "via": "none"
+    },
+    "osaka-062": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=16710215185814148984&hl=en",
+      "via": "none"
+    },
+    "osaka-064": {
+      "decision": "correct",
+      "source": "https://www.google.com/maps?cid=11352409233880323705&hl=en",
+      "via": "maps"
+    },
+    "osaka-065": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=10966306726722928089&hl=en",
+      "via": "none"
+    },
+    "osaka-066": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=17362797368194333286&hl=en",
+      "via": "none"
+    },
+    "osaka-067": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=1811395221721162600&hl=en",
+      "via": "none"
+    },
+    "osaka-070": {
+      "decision": "correct",
+      "source": "https://k032700.gorp.jp/",
+      "via": "site"
+    },
+    "osaka-073": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=7968571347243365068&hl=en",
+      "via": "none"
+    },
+    "osaka-082": {
+      "decision": "correct",
+      "source": "https://ayamuya.myconciergejapan.net/",
+      "via": "site"
+    },
+    "osaka-091": {
+      "decision": "correct",
+      "source": "https://www.rokukakutei.co.jp/",
+      "via": "site"
+    },
+    "osaka-093": {
+      "decision": "correct",
+      "source": "https://shuhari.site/shop",
+      "via": "site"
+    },
+    "osaka-094": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=15123496326032779613&hl=en",
+      "via": "none"
+    },
+    "osaka-095": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=6712168601677447523&hl=en",
+      "via": "none"
+    },
+    "osaka-097": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=13233410597884382898&hl=en",
+      "via": "none"
+    },
+    "osaka-101": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=4872431967231017423&hl=en",
+      "via": "none"
+    },
+    "osaka-106": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=95778445716286493&hl=en",
+      "via": "none"
+    },
+    "osaka-111": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=15314857107174454809&hl=en",
+      "via": "none"
+    },
+    "osaka-112": {
+      "decision": "correct",
+      "source": "https://www.google.com/maps?cid=10298230041858614051&hl=en",
+      "via": "maps"
+    },
+    "osaka-113": {
+      "decision": "correct",
+      "source": "https://www.google.com/maps?cid=1836599017792475107&hl=en",
+      "via": "maps"
+    },
+    "osaka-115": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=15534404178089478185&hl=en",
+      "via": "none"
+    },
+    "osaka-121": {
+      "decision": "correct",
+      "source": "https://www.tenpura-tenboshi.com/numata.html",
+      "via": "site"
+    },
+    "osaka-122": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=15905909141504103024&hl=en",
+      "via": "none"
+    },
+    "osaka-124": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=5392570398292975606&hl=en",
+      "via": "none"
+    },
+    "osaka-125": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=10814174547925606661&hl=en",
+      "via": "none"
+    },
+    "osaka-128": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=8688922531133264162&hl=en",
+      "via": "none"
+    },
+    "osaka-129": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=8653565446348493078&hl=en",
+      "via": "none"
+    },
+    "osaka-130": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=16425285006266594945&hl=en",
+      "via": "none"
+    },
+    "osaka-131": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=2511317299809278474&hl=en",
+      "via": "none"
+    },
+    "osaka-132": {
+      "decision": "correct",
+      "source": "https://www.kuushin.com/",
+      "via": "site"
+    },
+    "osaka-134": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=555918032484063341&hl=en",
+      "via": "none"
+    },
+    "osaka-136": {
+      "decision": "correct",
+      "source": "https://sushi-akatoshiro.com/",
+      "via": "site"
+    },
+    "osaka-137": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=13649143057986906644&hl=en",
+      "via": "none"
+    },
+    "osaka-138": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=15722465968261134572&hl=en",
+      "via": "none"
+    },
+    "osaka-139": {
+      "decision": "correct",
+      "source": "https://www.tenpura-tenboshi.com/sou/",
+      "via": "site"
+    },
+    "osaka-140": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=3071888703183031350&hl=en",
+      "via": "none"
+    },
+    "osaka-143": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=18145275855948789476&hl=en",
+      "via": "none"
+    },
+    "osaka-150": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=12926911658237334084&hl=en",
+      "via": "none"
+    },
+    "osaka-151": {
+      "decision": "correct",
+      "source": "https://www.google.com/maps?cid=8976884441611702587&hl=en",
+      "via": "maps"
+    },
+    "osaka-152": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=8950576890194580900&hl=en",
+      "via": "none"
+    },
+    "osaka-156": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=11482446867429773769&hl=en",
+      "via": "none"
+    },
+    "osaka-158": {
+      "decision": "correct",
+      "source": "https://www.google.com/maps?cid=8268619294289410108&hl=en",
+      "via": "maps"
+    },
+    "osaka-159": {
+      "decision": "correct",
+      "source": "https://katsuhana.jp/",
+      "via": "site"
+    },
+    "osaka-161": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=16205045269896387045&hl=en",
+      "via": "none"
+    },
+    "osaka-162": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=1515225113414494575&hl=en",
+      "via": "none"
+    },
+    "osaka-163": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=3326528243867738444&hl=en",
+      "via": "none"
+    },
+    "osaka-166": {
+      "decision": "correct",
+      "source": "https://opusone.gorp.jp/",
+      "via": "site"
+    },
+    "osaka-167": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=11466714150229971593&hl=en",
+      "via": "none"
+    },
+    "osaka-169": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=11351081122352569752&hl=en",
+      "via": "none"
+    },
+    "osaka-170": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=6410278050612072430&hl=en",
+      "via": "none"
+    },
+    "osaka-171": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=14854511297343644624&hl=en",
+      "via": "none"
+    },
+    "osaka-173": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=15144315993328157470&hl=en",
+      "via": "none"
+    },
+    "osaka-174": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=18386036872914663312&hl=en",
+      "via": "none"
+    },
+    "osaka-176": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=14565439345579033767&hl=en",
+      "via": "none"
+    },
+    "osaka-178": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=15056895054181113367&hl=en",
+      "via": "none"
+    },
+    "osaka-180": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=8642509704207090885&hl=en",
+      "via": "none"
+    },
+    "osaka-181": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=5156107881070906128&hl=en",
+      "via": "none"
+    },
+    "osaka-182": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=6104062204424908541&hl=en",
+      "via": "none"
+    },
+    "osaka-183": {
+      "decision": "correct",
+      "source": "https://www.google.com/maps?cid=371562154138431314&hl=en",
+      "via": "maps"
+    },
+    "osaka-184": {
+      "decision": "correct",
+      "source": "https://www.shunsaiten-tsuchiya.com/",
+      "via": "site"
+    },
+    "osaka-185": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=17655392979059327079&hl=en",
+      "via": "none"
+    },
+    "osaka-188": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=17867415077503796819&hl=en",
+      "via": "none"
+    },
+    "osaka-190": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=5339044211610738795&hl=en",
+      "via": "none"
+    },
+    "osaka-192": {
+      "decision": "correct",
+      "source": "https://umekita.com/sc/shop-detail/sugata/",
+      "via": "site"
+    },
+    "osaka-193": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=6094802162753901428&hl=en",
+      "via": "none"
+    },
+    "osaka-195": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=11624578470388114213&hl=en",
+      "via": "none"
+    },
+    "osaka-197": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=15700312246658194786&hl=en",
+      "via": "none"
+    },
+    "osaka-200": {
+      "decision": "correct",
+      "source": "https://www.google.com/maps?cid=3356544104562591040&hl=en",
+      "via": "maps"
+    },
+    "osaka-202": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=17410275858861525779&hl=en",
+      "via": "none"
+    },
+    "osaka-203": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=7216378644804564319&hl=en",
+      "via": "none"
+    },
+    "osaka-204": {
+      "decision": "correct",
+      "source": "https://o-ri-be.com/",
+      "via": "site"
+    },
+    "osaka-205": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=15818101025596334233&hl=en",
+      "via": "none"
+    },
+    "osaka-206": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=3411891841155554425&hl=en",
+      "via": "none"
+    },
+    "osaka-207": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=16196461324516461551&hl=en",
+      "via": "none"
+    },
+    "osaka-208": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=11028155930163131439&hl=en",
+      "via": "none"
+    },
+    "osaka-209": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=4731666646878660485&hl=en",
+      "via": "none"
+    },
+    "osaka-212": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=295089222129010642&hl=en",
+      "via": "none"
+    },
+    "osaka-213": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=1646861851034599301&hl=en",
+      "via": "none"
+    },
+    "osaka-217": {
+      "decision": "correct",
+      "source": "https://www.tenpura-tenboshi.com/tenboshi/",
+      "via": "site"
+    },
+    "osaka-218": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=5000748241300724738&hl=en",
+      "via": "none"
+    },
+    "osaka-225": {
+      "decision": "correct",
+      "source": "https://www.takeuchi-italia.jp/",
+      "via": "site"
+    },
+    "osaka-229": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=14366878444781359421&hl=en",
+      "via": "none"
+    },
+    "osaka-230": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=6331862876290251265&hl=en",
+      "via": "none"
+    },
+    "osaka-231": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=15078255085736691098&hl=en",
+      "via": "none"
+    },
+    "osaka-232": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=17999394953173744852&hl=en",
+      "via": "none"
+    },
+    "osaka-233": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=16906887599822739661&hl=en",
+      "via": "none"
+    },
+    "osaka-235": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=2332808340527279990&hl=en",
+      "via": "none"
+    },
+    "osaka-236": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=16752384855777546505&hl=en",
+      "via": "none"
+    },
+    "osaka-245": {
+      "decision": "unverified",
+      "source": "",
+      "via": "none"
+    },
+    "osaka-246": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=6281425491966983406&hl=en",
+      "via": "none"
+    },
+    "osaka-248": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=5933211336560870122&hl=en",
+      "via": "none"
+    },
+    "osaka-252": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=7988117311787284847&hl=en",
+      "via": "none"
+    },
+    "osaka-254": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=16000012661484791949&hl=en",
+      "via": "none"
+    },
+    "osaka-257": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=3545541098389636740&hl=en",
+      "via": "none"
+    },
+    "osaka-261": {
+      "decision": "unverified",
+      "source": "",
+      "via": "none"
+    },
+    "osaka-264": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=1311654871573112263&hl=en",
+      "via": "none"
+    },
+    "osaka-267": {
+      "decision": "correct",
+      "source": "https://kissasuigei.com/",
+      "via": "site"
+    },
+    "osaka-268": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=1086229928787486003&hl=en",
+      "via": "none"
+    },
+    "osaka-269": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=12243001173305405869&hl=en",
+      "via": "none"
+    },
+    "osaka-270": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=11517419779007139927&hl=en",
+      "via": "none"
+    },
+    "osaka-273": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=5692788974190995942&hl=en",
+      "via": "none"
+    },
+    "osaka-274": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=741836037109329817&hl=en",
+      "via": "none"
+    },
+    "osaka-284": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=707644661065397303&hl=en",
+      "via": "none"
+    },
+    "osaka-288": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=13512893280402813564&hl=en",
+      "via": "none"
+    },
+    "osaka-290": {
+      "decision": "unverified",
+      "source": "https://www.google.com/maps?cid=4814360859733060155&hl=en",
+      "via": "none"
+    }
+  }
+}

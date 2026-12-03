@@ -1,0 +1,3002 @@
+{
+  "places": {
+    "osaka-001": {
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=11050747874980278285&hl=en",
+      "note": "구글 지도 공개 문구가 이 음식을 적는다. Simple street-food stand specializing in tuna cheeks, sashimi & other classic fish dishes."
+    },
+    "osaka-002": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270107/27090232/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-003": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=5850482256756436459&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-004": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=8786908061230927811&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-005": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=2088242581366837619&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-006": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27002139/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-007": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=14654312220387651662&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-008": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270102/27003404/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-009": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270106/27001820/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-010": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270102/27003694/dtlmenu/",
+      "note": "영문 메뉴에 비프·치킨·키마 카레가 있다."
+    },
+    "osaka-011": {
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=8174338616631393474&hl=en",
+      "note": "구글 지도 공개 문구가 이 음식을 적는다. Curries are dished up in this compact, popular restaurant with an unadorned vibe.  "
+    },
+    "osaka-012": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270108/27073991/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-013": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270106/27012545/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-014": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270102/27000015/dtlmenu/",
+      "note": "타베로그 가게 페이지가 저녁은 우동스키 코스뿐이라고 적는다."
+    },
+    "osaka-015": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27104891/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-016": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27003232/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-017": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27091193/dtlmenu/",
+      "note": "장르가 빙수고 메뉴에 가루루 밀크가 있다."
+    },
+    "osaka-018": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27067874/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-019": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270406/27001123/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-020": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270206/27019100/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-021": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270301/27064584/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-022": {
+      "status": "unverified",
+      "note": "확인 필요. 영문 메뉴 앞줄: 6 Pieces / 8 Pieces / 10 Pieces",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27001576/dtlmenu/"
+    },
+    "osaka-023": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27072765/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-024": {
+      "status": "correct",
+      "source": "https://takoume.jp/",
+      "note": "공식 페이지에 이 음식이 있다."
+    },
+    "osaka-025": {
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=2120556066066794875&hl=en",
+      "note": "구글 지도 공개 문구가 이 음식을 적는다. Dumplings, set meals & sweets, as well as dim sum with an all-you-can-drink service.   3"
+    },
+    "osaka-026": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27001289/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-027": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27002336/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-028": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27001278/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-029": {
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=365342684045844433&hl=en",
+      "note": "구글 지도 공개 문구가 이 음식을 적는다. In addition to the specialty curry & rice, this venue offers hayashi rice, omelet rice & b"
+    },
+    "osaka-030": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27001305/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-031": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27015375/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-032": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27005758/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-033": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=17566366636701267772&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-034": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27001308/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-035": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=6129541567121181724&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-036": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=4139773270745534990&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-037": {
+      "status": "correct",
+      "source": "https://tenpura-ando.com/",
+      "note": "공식 페이지에 이 음식이 있다."
+    },
+    "osaka-038": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27001538/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-039": {
+      "status": "correct",
+      "source": "https://yasuke-sakai.orwst.com/",
+      "note": "공식 페이지에 이 음식이 있다."
+    },
+    "osaka-040": {
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=5321635333233198905&hl=en",
+      "note": "구글 지도 공개 문구가 이 음식을 적는다. Centuries-old sweets shop known for its walnut mochi confection served with shaved ice.  "
+    },
+    "osaka-041": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27002763/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-042": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27002665/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-043": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27084754/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-044": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27002320/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-045": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Omurice (Omelette rice) 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27001274/dtlmenu/"
+    },
+    "osaka-046": {
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=12921712387673618451&hl=en",
+      "note": "구글 지도 공개 문구가 이 음식을 적는다. Compact restaurant specializing in rice omelettes, chicken katsu & other homestyle dishes."
+    },
+    "osaka-047": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270201/27000931/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-048": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=16891895298749739451&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-049": {
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=568154845182932388&hl=en",
+      "note": "구글 지도 공개 문구가 이 음식을 적는다. Snug local eatery offering tableside sukiyaki bowls served in cozy private dining rooms. "
+    },
+    "osaka-050": {
+      "status": "fix",
+      "source": "https://tabelog.com/en/osaka/A2701/A270201/27000578/",
+      "note": "타베로그는 미슐랭 스타 일식, 예산 20,000–29,999엔, 비고 저녁 16,000엔. 스페어립을 적은 기사는 열리지 않아 뺐다.",
+      "set": {
+        "dish": "가이세키 코스",
+        "dish_ja": null,
+        "dish_confidence": "high",
+        "signature": "월간 오마카세 (저녁 16,000엔~)",
+        "price_note": "20,000~29,999엔 (타베로그) · 비고 저녁 16,000엔"
+      }
+    },
+    "osaka-051": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270201/27134224/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-052": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270206/27004260/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-053": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=18159818243211090275&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-054": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270206/27005006/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-055": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270206/27000443/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-056": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270205/27000561/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-057": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Tripe 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/osaka/A2701/A270205/27000564/dtlmenu/"
+    },
+    "osaka-058": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=10995549564776691126&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-059": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270203/27059500/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-060": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270104/27081196/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-061": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Juice stand 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27013772/dtlmenu/"
+    },
+    "osaka-062": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=16710215185814148984&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-063": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27001927/dtlmenu/",
+      "note": "영문 메뉴에 소고기 꼬치와 영계 꼬치가 있다."
+    },
+    "osaka-064": {
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=11352409233880323705&hl=en",
+      "note": "구글 지도 공개 문구가 이 음식을 적는다. No-frills stop for takoyaki, grilled spheres of octopus & batter, topped with green onions"
+    },
+    "osaka-065": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=10966306726722928089&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-066": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=17362797368194333286&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-067": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=1811395221721162600&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-068": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270105/27001084/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-069": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270102/27015488/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-070": {
+      "status": "correct",
+      "source": "https://k032700.gorp.jp/",
+      "note": "공식 페이지에 이 음식이 있다."
+    },
+    "osaka-071": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270302/27000981/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-072": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270302/27004531/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-073": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=7968571347243365068&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-074": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270103/27002205/dtlmenu/",
+      "note": "영문 메뉴에 참치·오징어·문어 니기리가 있다."
+    },
+    "osaka-075": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270103/27002291/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-076": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270103/27002204/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-077": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270103/27000671/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-078": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270103/27040987/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-079": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270103/27002221/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-080": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270108/27093282/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-081": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270108/27091454/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-082": {
+      "status": "correct",
+      "source": "https://ayamuya.myconciergejapan.net/",
+      "note": "공식 페이지에 이 음식이 있다."
+    },
+    "osaka-083": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270108/27003802/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-084": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270201/27013496/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-085": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270201/27083055/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-086": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270206/27045066/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-087": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270206/27000442/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-088": {
+      "status": "fix",
+      "source": "https://tabelog.com/en/osaka/A2701/A270205/27103780/dtlmenu/",
+      "note": "게시된 메뉴 8개가 모두 야키소바다. 오사카야키 믹스는 없다.",
+      "set": {
+        "dish": "야키소바 믹스 (焼きそばミックス)",
+        "dish_ja": "焼きそばミックス",
+        "dish_confidence": "high",
+        "signature": "철판 야키소바 믹스(오징어·돼지고기·새우, 1,600엔)"
+      }
+    },
+    "osaka-089": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270301/27012977/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-090": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270301/27012792/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-091": {
+      "status": "correct",
+      "source": "https://www.rokukakutei.co.jp/",
+      "note": "공식 페이지에 이 음식이 있다."
+    },
+    "osaka-092": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27050565/dtlmenu/",
+      "note": "영문 메뉴 첫 항목이 명물 도테야키다."
+    },
+    "osaka-093": {
+      "status": "correct",
+      "source": "https://shuhari.site/shop",
+      "note": "공식 페이지에 이 음식이 있다."
+    },
+    "osaka-094": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=15123496326032779613&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-095": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=6712168601677447523&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-097": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=13233410597884382898&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-098": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270402/27085855/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-099": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270402/27081824/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-100": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27094403/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-101": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=4872431967231017423&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-102": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270206/27017860/dtlmenu/",
+      "note": "타베로그 후기 제목이 믹스주스의 원조라고 적는다."
+    },
+    "osaka-103": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270206/27011377/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-104": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270203/27002750/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-105": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270104/27011721/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-106": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=95778445716286493&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-107": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27000479/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-108": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27135358/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-109": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27080479/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-110": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27052204/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-111": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=15314857107174454809&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-112": {
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=10298230041858614051&hl=en",
+      "note": "구글 지도 공개 문구가 이 음식을 적는다. Stylish cafe for coffee from an array of beans & roasts, in dainty cups with Viennese-styl"
+    },
+    "osaka-113": {
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=1836599017792475107&hl=en",
+      "note": "구글 지도 공개 문구가 이 음식을 적는다. Understated, contemporary eatery serving Osaka-style pressed sushi & boxed lunch sets.  "
+    },
+    "osaka-114": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Fugu (Pufferfish) 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27001300/dtlmenu/"
+    },
+    "osaka-115": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=15534404178089478185&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-116": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Cafeteria 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/osaka/A2705/A270501/27134058/dtlmenu/"
+    },
+    "osaka-117": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Fugu (Pufferfish) 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/osaka/A2701/A270306/27032294/dtlmenu/"
+    },
+    "osaka-118": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270302/27009857/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-119": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270107/27134873/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-120": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Dumpling 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27135796/dtlmenu/"
+    },
+    "osaka-121": {
+      "status": "correct",
+      "source": "https://www.tenpura-tenboshi.com/numata.html",
+      "note": "공식 페이지에 이 음식이 있다."
+    },
+    "osaka-122": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=15905909141504103024&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-123": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Yakitori (Grilled chicken skewers) 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27013209/dtlmenu/"
+    },
+    "osaka-124": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=5392570398292975606&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-125": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=10814174547925606661&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-126": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27002171/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-127": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27000217/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-128": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=8688922531133264162&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-129": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=8653565446348493078&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-130": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=16425285006266594945&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-131": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=2511317299809278474&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-132": {
+      "status": "correct",
+      "source": "https://www.kuushin.com/",
+      "note": "공식 페이지에 이 음식이 있다."
+    },
+    "osaka-133": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27101683/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-134": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=555918032484063341&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-135": {
+      "status": "unverified",
+      "note": "확인 필요. 영문 메뉴 앞줄: Cutlassfish / Kawahagi / Longfin Tuna",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27042412/dtlmenu/"
+    },
+    "osaka-136": {
+      "status": "correct",
+      "source": "https://sushi-akatoshiro.com/",
+      "note": "공식 페이지에 이 음식이 있다."
+    },
+    "osaka-137": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=13649143057986906644&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-138": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=15722465968261134572&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-139": {
+      "status": "correct",
+      "source": "https://www.tenpura-tenboshi.com/sou/",
+      "note": "공식 페이지에 이 음식이 있다."
+    },
+    "osaka-140": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=3071888703183031350&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-141": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Yakitori (Grilled chicken skewers) 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/osaka/A2701/A270102/27106123/dtlmenu/"
+    },
+    "osaka-142": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Yakitori (Grilled chicken skewers) 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/osaka/A2701/A270103/27117938/dtlmenu/"
+    },
+    "osaka-143": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=18145275855948789476&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-144": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270102/27000029/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-145": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270108/27074000/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-146": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27074083/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-147": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270106/27115366/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-148": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270103/27060666/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-149": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270106/27003262/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-150": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=12926911658237334084&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-151": {
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=8976884441611702587&hl=en",
+      "note": "구글 지도 공개 문구가 이 음식을 적는다. Pared-down eatery dishing up bowls of handmade soba noodles with various broths & sauces. "
+    },
+    "osaka-152": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=8950576890194580900&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-153": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270106/27092595/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-154": {
+      "status": "unverified",
+      "note": "확인 필요. 영문 메뉴 앞줄: [Evening] 12000 Yen Course / Night 18000 Yen Course / Themed Assorted Appetizers on a Decorative Shelf Like a Bean Ferris Wheel",
+      "source": "https://tabelog.com/en/osaka/A2701/A270103/27060667/dtlmenu/"
+    },
+    "osaka-155": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270102/27082212/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-156": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=11482446867429773769&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-157": {
+      "status": "unverified",
+      "note": "확인 필요. 영문 메뉴 앞줄: Shrimp Bread",
+      "source": "https://tabelog.com/en/osaka/A2701/A270106/27001808/dtlmenu/"
+    },
+    "osaka-158": {
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=8268619294289410108&hl=en",
+      "note": "구글 지도 공개 문구가 이 음식을 적는다. Elegant shop/tea salon offering high-end chocolates & pastries, plus tea, coffee & beef ca"
+    },
+    "osaka-159": {
+      "status": "correct",
+      "source": "https://katsuhana.jp/",
+      "note": "공식 페이지에 이 음식이 있다."
+    },
+    "osaka-160": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Japanese Cuisine 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/osaka/A2701/A270106/27087689/dtlmenu/"
+    },
+    "osaka-161": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=16205045269896387045&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-162": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=1515225113414494575&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-163": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=3326528243867738444&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-164": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Thai 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27130892/dtlmenu/"
+    },
+    "osaka-165": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27001443/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-166": {
+      "status": "correct",
+      "source": "https://opusone.gorp.jp/",
+      "note": "공식 페이지에 이 음식이 있다."
+    },
+    "osaka-167": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=11466714150229971593&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-168": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Dim sum &amp; Yum cha 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/osaka/A2701/A270405/27125127/dtlmenu/"
+    },
+    "osaka-169": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=11351081122352569752&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-170": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=6410278050612072430&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-171": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=14854511297343644624&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-172": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270304/27131908/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-173": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=15144315993328157470&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-174": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=18386036872914663312&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-175": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270201/27135982/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-176": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=14565439345579033767&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-177": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270201/27086074/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-178": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=15056895054181113367&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-179": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270203/27116315/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-180": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=8642509704207090885&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-181": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=5156107881070906128&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-182": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=6104062204424908541&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-183": {
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=371562154138431314&hl=en",
+      "note": "구글 지도 공개 문구가 이 음식을 적는다. Snug counter serve specializing in breaded pork cutlets served with a range of dipping sau"
+    },
+    "osaka-184": {
+      "status": "correct",
+      "source": "https://www.shunsaiten-tsuchiya.com/",
+      "note": "공식 페이지에 이 음식이 있다."
+    },
+    "osaka-185": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=17655392979059327079&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-186": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Italian 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/osaka/A2701/A270104/27112899/dtlmenu/"
+    },
+    "osaka-187": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270204/27065032/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-188": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=17867415077503796819&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-189": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270204/27040266/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-190": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=5339044211610738795&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-191": {
+      "status": "unverified",
+      "note": "확인 필요. 영문 메뉴 앞줄: Dekuvert / La Baie / Signature Dish",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27000702/dtlmenu/"
+    },
+    "osaka-192": {
+      "status": "correct",
+      "source": "https://umekita.com/sc/shop-detail/sugata/",
+      "note": "공식 페이지에 이 음식이 있다."
+    },
+    "osaka-193": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=6094802162753901428&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-194": {
+      "status": "fix",
+      "source": "https://xiangtao.ritzcarltonosaka.com/our-menus",
+      "note": "공식 아라카르트에 전복 조림·새우 칠리는 없고 추천은 딤섬 5종 모둠이다.",
+      "set": {
+        "dish": "딤섬 5종 모둠 (点心五種盛り合わせ)",
+        "dish_ja": "点心五種盛り合わせ",
+        "dish_confidence": "high",
+        "signature": "点心 요리장 추천 딤섬 5종 모둠과 베이징 덕을 내는 리츠칼튼의 광둥 요리.",
+        "why": "리츠칼튼 오사카 안의 중국요리점으로 타베로그 3.71, 중국요리 百名店 4회(2021·2023·2024·2026) 선정. 딤섬 모둠과 베이징 덕을 호텔다운 서비스로 즐길 수 있다."
+      }
+    },
+    "osaka-195": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=11624578470388114213&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-196": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270205/27135395/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-197": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=15700312246658194786&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-198": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270105/27074473/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-199": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Spanish 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/osaka/A2701/A270106/27090095/dtlmenu/"
+    },
+    "osaka-200": {
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=3356544104562591040&hl=en",
+      "note": "구글 지도 공개 문구가 이 음식을 적는다. Quaint Basque eatery dishing up creative tapas in contemporary quarters with outdoor table"
+    },
+    "osaka-201": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Yakitori (Grilled chicken skewers) 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/osaka/A2701/A270105/27060726/dtlmenu/"
+    },
+    "osaka-202": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=17410275858861525779&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-203": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=7216378644804564319&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-204": {
+      "status": "correct",
+      "source": "https://o-ri-be.com/",
+      "note": "공식 페이지에 이 음식이 있다."
+    },
+    "osaka-205": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=15818101025596334233&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-206": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=3411891841155554425&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-207": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=16196461324516461551&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-208": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=11028155930163131439&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-209": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=4731666646878660485&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-210": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270103/27083921/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-211": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270103/27000530/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-212": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=295089222129010642&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-213": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=1646861851034599301&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-214": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Yakitori (Grilled chicken skewers) 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/osaka/A2701/A270103/27114882/dtlmenu/"
+    },
+    "osaka-215": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270103/27126273/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-216": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270103/27110013/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-217": {
+      "status": "correct",
+      "source": "https://www.tenpura-tenboshi.com/tenboshi/",
+      "note": "공식 페이지에 이 음식이 있다."
+    },
+    "osaka-218": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=5000748241300724738&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-219": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270108/27095726/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-220": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270108/27050827/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-221": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270108/27002682/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-222": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270108/27004511/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-223": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Yakitori (Grilled chicken skewers) 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/osaka/A2701/A270108/27103401/dtlmenu/"
+    },
+    "osaka-224": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270108/27114944/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-225": {
+      "status": "correct",
+      "source": "https://www.takeuchi-italia.jp/",
+      "note": "공식 페이지에 이 음식이 있다."
+    },
+    "osaka-226": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270108/27053626/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-227": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270108/27052335/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-228": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Yakitori (Grilled chicken skewers) 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/osaka/A2701/A270108/27120782/dtlmenu/"
+    },
+    "osaka-229": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=14366878444781359421&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-230": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=6331862876290251265&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-231": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=15078255085736691098&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-232": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=17999394953173744852&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-233": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=16906887599822739661&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-234": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Yakitori (Grilled chicken skewers) 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27147023/dtlmenu/"
+    },
+    "osaka-235": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=2332808340527279990&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-236": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=16752384855777546505&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-237": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270102/27054884/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-238": {
+      "status": "fix",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27004819/dtlmenu/",
+      "note": "게시 메뉴 13개는 토스트·샌드위치·파르페뿐이고 치즈케이크·함바그 샌드는 없다.",
+      "set": {
+        "dish": "햄 토스트 · 초콜릿 파르페",
+        "dish_ja": null,
+        "dish_confidence": "high",
+        "signature": "햄 토스트, 믹스 샌드위치, 초콜릿 파르페",
+        "why": "타베로그 3.59(리뷰 1,045건). 1947년 무렵 우메다에서 창업해 1970년 오사카역앞 제1빌딩으로 옮기면서 우주선을 모티브로 꾸민 레트로 퓨처 킷사텐. 게시된 메뉴는 토스트·샌드위치·파르페다."
+      }
+    },
+    "osaka-239": {
+      "status": "fix",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27134181/dtlmenu/",
+      "note": "타베로그 장르가 Pasta 라서 카테고리를 맞춘다. 대표 메뉴 문장은 그대로 둔다.",
+      "set": {
+        "category": "경양식·오므라이스"
+      }
+    },
+    "osaka-240": {
+      "status": "fix",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27013283/dtlmenu/",
+      "note": "메뉴 앞줄이 아카시 도미 사시미를 비롯한 제철 회이고 왕새우 샐러드는 없다.",
+      "set": {
+        "dish": "아카시 도미 사시미",
+        "dish_ja": null,
+        "dish_confidence": "high",
+        "signature": "제철 생선 사시미(아카시 도미가 메뉴 첫 줄)와 주인이 고른 사케"
+      }
+    },
+    "osaka-241": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27014760/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-242": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270104/27124019/dtlmenu/",
+      "note": "영문 메뉴에 초로 라멘 950엔이 있다."
+    },
+    "osaka-243": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270102/27130325/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-244": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270106/27119246/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-245": {
+      "status": "unverified",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27130010/dtlmenu/",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-246": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=6281425491966983406&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-248": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=5933211336560870122&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-249": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27011050/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-250": {
+      "status": "unverified",
+      "note": "확인 필요. 영문 메뉴 앞줄: Lamb Trimmings with Salt and Sesame Oil / Yokowa Belly Sashimi / Natural Hamachi with Sesame Soy Sauce",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27133979/dtlmenu/"
+    },
+    "osaka-251": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27124383/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-252": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=7988117311787284847&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-253": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27070641/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-254": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=16000012661484791949&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-255": {
+      "status": "unverified",
+      "note": "확인 필요. 영문 메뉴 앞줄: Chicken Kara-age with Rakkyo Tartar Sauce / Ginger Tempura",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27017138/dtlmenu/"
+    },
+    "osaka-256": {
+      "status": "unverified",
+      "note": "확인 필요. 영문 메뉴 앞줄: Cake Set",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27001480/dtlmenu/"
+    },
+    "osaka-257": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=3545541098389636740&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-258": {
+      "status": "fix",
+      "source": "https://tabelog.com/en/osaka/A2701/A270203/27133984/dtlmenu/",
+      "note": "타베로그 장르는 이자카야이고 게시 메뉴는 오마숨 사시미·족발·마파 전골·호르몬이다. 나폴리탄은 이 목록에 없다.",
+      "set": {
+        "category": "이자카야·다치노미",
+        "dish": "오마숨 사시미 · 모츠나베",
+        "dish_ja": null,
+        "dish_confidence": "high",
+        "signature": "흰 오마숨 사시미, 족발, 마파두부 전골, 호르몬 스튜",
+        "why": "타베로그 장르는 이자카야, 점수 3.40(리뷰 69건). 게시 메뉴는 흰 오마숨 사시미, 족발, 마파두부 전골, 호르몬 스튜다.",
+        "price_note": "저녁 3,000~3,999엔 · 낮 ~999엔 (타베로그)"
+      }
+    },
+    "osaka-259": {
+      "status": "unverified",
+      "note": "확인 필요. 영문 메뉴 앞줄: Live Hairy Crab with Jelly",
+      "source": "https://tabelog.com/en/osaka/A2701/A270204/27000581/dtlmenu/"
+    },
+    "osaka-261": {
+      "status": "unverified",
+      "source": "https://tabelog.com/en/osaka/A2701/A270104/27142222/dtlmenu/",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-262": {
+      "status": "fix",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27090826/dtlmenu/",
+      "note": "게시 메뉴는 폐계 꼬치와 간·염통·모래집·허벅지다. 미카도리는 없다.",
+      "set": {
+        "category": "야키토리·닭요리",
+        "dish": "폐계 야키토리",
+        "dish_ja": "廃鶏",
+        "dish_confidence": "high",
+        "signature": "폐계(오래된 암탉) 숯불 꼬치 (간·염통·모래집·허벅지)",
+        "why": "타베로그 3.64(리뷰 433건), 이자카야 百名店 2025·2026. 게시 메뉴 첫 항목은 폐계(Old Chicken) 꼬치다."
+      }
+    },
+    "osaka-263": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27107119/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-264": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=1311654871573112263&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-265": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270101/27142194/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-266": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270205/27088921/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-267": {
+      "status": "correct",
+      "source": "https://kissasuigei.com/",
+      "note": "공식 페이지에 이 음식이 있다."
+    },
+    "osaka-268": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=1086229928787486003&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-269": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=12243001173305405869&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-270": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=11517419779007139927&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-271": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270103/27136227/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-272": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270103/27152446/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-273": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=5692788974190995942&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-274": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=741836037109329817&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-275": {
+      "status": "fix",
+      "source": "https://ajinoya-okonomiyaki.com/top/menu/ranking.php",
+      "note": "인기 1위 아지노야 믹스가 1,780엔이라 1,500엔 미만이 아니다.",
+      "set": {
+        "price_level": 2,
+        "price_note": "아지노야 믹스 1,780엔"
+      }
+    },
+    "osaka-276": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27001213/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-277": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27001450/dtlmenu/",
+      "note": "영문 메뉴에 팬케이크 880엔이 있다."
+    },
+    "osaka-278": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27005087/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-279": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27003344/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-280": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27024361/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-281": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27103359/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-282": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27142200/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-283": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27125763/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-284": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=707644661065397303&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-285": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270206/27004092/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-286": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270202/27001206/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-287": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270201/27001436/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "osaka-288": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=13512893280402813564&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-289": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Soft serve ice cream 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/osaka/A2701/A270201/27092229/dtlmenu/"
+    },
+    "osaka-290": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=4814360859733060155&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "osaka-291": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/osaka/A2701/A270201/27069514/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-001": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=15755540826425964427&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-002": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=16478169323700992172&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-003": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26001330/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-004": {
+      "status": "correct",
+      "source": "https://kikunoi.jp/restaurant/roan.html",
+      "note": "공식 페이지에 이 음식이 있다."
+    },
+    "kyoto-005": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26032368/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-006": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26000647/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-007": {
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=18118152212597146212&hl=en",
+      "note": "구글 지도 공개 문구가 이 음식을 적는다. Cafe founded in 1934 featuring coffee, tea, cakes & puddings, plus classical music & stain"
+    },
+    "kyoto-008": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260202/26000943/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-009": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260101/26000791/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-010": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260101/26000873/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-011": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=11327509786405904139&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-012": {
+      "status": "correct",
+      "source": "https://kikunoi.jp/restaurant/",
+      "note": "공식 페이지에 이 음식이 있다."
+    },
+    "kyoto-013": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26000585/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-014": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26001887/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-015": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26000252/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-016": {
+      "status": "fix",
+      "source": "https://www.jalan.net/news/article/474224/",
+      "note": "본와라비모치는 맞지만 松 1,580엔이라 1,500엔 미만 구간이 아니다.",
+      "set": {
+        "price_level": 2,
+        "price_note": "본와라비모치(松) 1,580엔"
+      }
+    },
+    "kyoto-017": {
+      "status": "fix",
+      "source": "https://www.sobamatsuba.co.jp/menu/",
+      "note": "니신소바는 맞지만 공식 가격 1,870엔이라 1,500엔 미만이 아니다.",
+      "set": {
+        "price_level": 2,
+        "price_note": "니신소바 1,870엔"
+      }
+    },
+    "kyoto-018": {
+      "status": "fix",
+      "source": "https://www.giontsujiri.co.jp/uploads/59cc68d0b7104cb8aa428b26c728800745c9d2d9.pdf",
+      "note": "본점 공식 메뉴의 특선 츠지리 파르페는 1,750엔이라 1,500엔 미만이 아니다.",
+      "set": {
+        "price_level": 2,
+        "price_note": "특선 츠지리 파르페 1,750엔"
+      }
+    },
+    "kyoto-019": {
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=15171176335987554794&hl=en",
+      "note": "구글 지도 공개 문구가 이 음식을 적는다. Restaurant specializing in tofu set meals served in an elegant setting overlooking gardens"
+    },
+    "kyoto-020": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26001870/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-021": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26002550/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-022": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26002504/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-023": {
+      "status": "correct",
+      "source": "https://hyotei.co.jp/",
+      "note": "공식 페이지에 이 음식이 있다."
+    },
+    "kyoto-024": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26000009/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-025": {
+      "status": "correct",
+      "source": "https://www.to-fu.co.jp/news/409/",
+      "note": "공식 페이지에 이 음식이 있다."
+    },
+    "kyoto-026": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=6519410145993321678&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-027": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26000815/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-028": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260302/26001520/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-029": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260503/26001872/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-030": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=13533481228629289184&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-031": {
+      "status": "unverified",
+      "note": "확인 필요. 영문 메뉴 앞줄: Matcha Milk / Most Popular Amber Pudding / Special Warabi Mochi",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260202/26004652/dtlmenu/"
+    },
+    "kyoto-032": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=16849004629883831225&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-033": {
+      "status": "fix",
+      "source": "https://www.inoda-coffee.co.jp/shop/honten/honten_menu/",
+      "note": "아라비아의 진주는 830엔이나 함께 적힌 교토의 아침은 1,940엔이다.",
+      "set": {
+        "price_level": 2,
+        "price_note": "교토의 아침 1,940엔"
+      }
+    },
+    "kyoto-034": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260403/26000921/dtlmenu/",
+      "note": "영문 메뉴에 우나주와 간 구이가 있다."
+    },
+    "kyoto-035": {
+      "status": "correct",
+      "source": "https://kyoto-kitcho.com/restaurant/arashiyama/",
+      "note": "공식 페이지에 이 음식이 있다."
+    },
+    "kyoto-036": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2607/A260701/26000722/dtlmenu/",
+      "note": "영문 메뉴에 생차 젤리 520엔이 있다."
+    },
+    "kyoto-037": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2607/A260701/26025957/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-038": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260303/26017870/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-039": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260303/26001199/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-040": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260302/26000716/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-041": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=17453149126217448234&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-042": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260503/26001669/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-043": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260601/26015996/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-044": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260601/26020260/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-045": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=17089015779610438882&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-046": {
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=1947312411215831509&hl=en",
+      "note": "공식 페이지(http://kyorinsen.kyoyamato.com/)에 이 음식이 있다."
+    },
+    "kyoto-047": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260101/26039724/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-048": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260101/26034294/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-049": {
+      "status": "fix",
+      "source": "https://www.fukunaga294.jp/about.html",
+      "note": "현재 메뉴에 말차 티라미수 세트가 없다. 오지기 파르페와 말차 교노 본사이가 있다.",
+      "set": {
+        "dish": "오지기 파르페 (おじぎぱふぇ) · 말차 교노 본사이 (京の盆栽)",
+        "dish_ja": "おじぎぱふぇ",
+        "dish_confidence": "high",
+        "signature": "오지기 파르페(레인보우 키위 1,600엔), 말차 교노 본사이(1,700엔)",
+        "price_level": 2,
+        "price_note": "오지기 파르페 1,600엔, 교노 본사이 1,700엔"
+      }
+    },
+    "kyoto-050": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Japanese Cuisine 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26004870/dtlmenu/"
+    },
+    "kyoto-051": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26007146/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-052": {
+      "status": "correct",
+      "source": "https://www.kyoto-fumiya.co.jp/",
+      "note": "공식 페이지에 이 음식이 있다."
+    },
+    "kyoto-053": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=7924686316326849924&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-054": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260203/26003254/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-055": {
+      "status": "correct",
+      "source": "https://tyrol.favy.jp/",
+      "note": "공식 페이지에 이 음식이 있다."
+    },
+    "kyoto-056": {
+      "status": "fix",
+      "source": "https://boruta.jp/menu/",
+      "note": "점심 함박은 3,000엔이 아니다. 오마카세 A가 6,000엔이다.",
+      "set": {
+        "signature": "흑모와규(암소) 스테이크와 교토 채소. 점심 오마카세 A(함박) 6,000엔, B(로스 50g) 8,000엔",
+        "price_note": "점심 오마카세 6,000엔·8,000엔, 흑모와규 로스 9,000엔"
+      }
+    },
+    "kyoto-057": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260403/26001309/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-058": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=17029760350450268096&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-059": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=748064463898465650&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-060": {
+      "status": "unverified",
+      "note": "확인 필요. 영문 메뉴 앞줄: White Plum (5 pieces) / Red Plum (3 pieces) / Shaved Ice with Syrup",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260501/26001539/dtlmenu/"
+    },
+    "kyoto-061": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260501/26026908/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-062": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260601/26007559/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-063": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Japanese sake bar 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260601/26027659/dtlmenu/"
+    },
+    "kyoto-064": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=11346485251786058840&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-065": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26033014/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-066": {
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=14623616051134978570&hl=en",
+      "note": "구글 지도 공개 문구가 이 음식을 적는다. Compact ramen restaurant offering homemade noodles & toppings amid streamlined surrounds. "
+    },
+    "kyoto-067": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26001266/dtlmenu/",
+      "note": "영문 메뉴가 교토 요리의 제철 모둠이라 오반자이 모둠과 같다."
+    },
+    "kyoto-068": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=11519110095288407472&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-069": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Restaurants 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26028888/dtlmenu/"
+    },
+    "kyoto-070": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260401/26002126/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-071": {
+      "status": "fix",
+      "source": "https://www.ryuhei-soba.jp/",
+      "note": "공식 메뉴는 모리소바 1,350엔, 오리육수 소바 2,550엔, 장어 야마카케 1,900엔. 주와리와 잉어는 없다.",
+      "set": {
+        "signature": "모리소바 · 오리육수 소바 · 장어 야마카케",
+        "dish": "모리소바 · 오리육수 소바 · 장어 야마카케",
+        "dish_ja": "盛りそば · 鴨汁蕎麦 · うなぎ山かけ",
+        "dish_confidence": "high",
+        "serves": null,
+        "why": "소바 百名店 2024·2025 연속 선정, 타베로그 3.74. 메뉴는 모리소바, 오리육수 소바, 장어 야마카케다. 2023년 가쓰라에 문을 열었다."
+      }
+    },
+    "kyoto-072": {
+      "status": "unverified",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26033554/dtlmenu/",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-073": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=1313096853007742559&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-074": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Yakitori (Grilled chicken skewers) 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260202/26036590/dtlmenu/"
+    },
+    "kyoto-075": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=13334936177403750717&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-076": {
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=8314229089480926589&hl=en",
+      "note": "구글 지도 공개 문구가 이 음식을 적는다. An elevator ride leads to a tranquil venue providing single-origin coffee & blends, plus c"
+    },
+    "kyoto-077": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26005610/dtlmenu/",
+      "note": "영문 메뉴에 츠쿠네 100엔이 있다."
+    },
+    "kyoto-078": {
+      "status": "fix",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26018696/dtlmenu/",
+      "note": "영문 메뉴에 Steamed Soft-Shelled Turtle Soup 1,350엔이 있다. 아지 나메로·장어 튀김·깨두부는 그 목록에 없다.",
+      "set": {
+        "signature": "자라 찜수프 (すっぽんの蒸しスープ)",
+        "dish": "자라 찜수프 (すっぽんの蒸しスープ)",
+        "dish_ja": "すっぽんの蒸しスープ",
+        "dish_confidence": "high",
+        "serves": null
+      }
+    },
+    "kyoto-079": {
+      "status": "unverified",
+      "note": "확인 필요. 영문 메뉴 앞줄: We also accept inquiries for Omakase courses starting from JPY 8,800. / Appetizer / Main Dish",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260101/26025876/dtlmenu/"
+    },
+    "kyoto-080": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=12862959678918329345&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-081": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=16910764462209659709&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-082": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260202/26028604/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-083": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=10913836995780421214&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-084": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=18164702230017870339&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-085": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260202/26023992/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-086": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=15776756795654271686&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-087": {
+      "status": "fix",
+      "source": "https://www.tablecheck.com/ko/shops/saika/reserve",
+      "note": "TableCheck에 오마카세 코스 30,250엔이 있다. 전복간 아에소바는 메뉴에 없어 뺐다.",
+      "set": {
+        "dish": "사천 오마카세",
+        "dish_ja": "四川おまかせ",
+        "dish_confidence": "high",
+        "signature": "사천 오마카세 (코스 30,250엔)"
+      }
+    },
+    "kyoto-088": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=8034613776727832318&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-089": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=15814621694987037155&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-090": {
+      "status": "unverified",
+      "note": "확인 필요. 영문 메뉴 앞줄: Omakase Course / Omakase Course / Omakase Course",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26032575/dtlmenu/"
+    },
+    "kyoto-091": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=13460299118949197461&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-092": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=1975952149347487712&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-093": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=15879698127925680908&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-094": {
+      "status": "unverified",
+      "note": "확인 필요. 영문 메뉴 앞줄: Impressive Guji with Crispy Skin Crafted by Skilled Artisans / Fun Carrot with Snack-like Appearance and Sweetness / Wakasagi that looks mor",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26006057/dtlmenu/"
+    },
+    "kyoto-095": {
+      "status": "correct",
+      "source": "https://kikunoi.jp/restaurant/muge.html",
+      "note": "공식 페이지에 이 음식이 있다."
+    },
+    "kyoto-096": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26030839/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-097": {
+      "status": "correct",
+      "source": "https://sushi-matsumoto.myconciergejapan.net/",
+      "note": "공식 페이지에 이 음식이 있다."
+    },
+    "kyoto-098": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=13946416017923670593&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-099": {
+      "status": "unverified",
+      "note": "확인 필요. 영문 메뉴 앞줄: Grilled Foie Gras on Butter Rice",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26006119/dtlmenu/"
+    },
+    "kyoto-100": {
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=6032617932279016189&hl=en",
+      "note": "구글 지도 공개 문구가 이 음식을 적는다. Donburi, soba & udon pair with sake & beer in this quaint, down-to-earth restaurant.   2"
+    },
+    "kyoto-101": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26000254/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-102": {
+      "status": "unverified",
+      "note": "확인 필요. 영문 메뉴 앞줄: Tan Specialty This Month's Salad / Tempura of Tango Vegetables / 3 Types of Croquettes",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26027731/dtlmenu/"
+    },
+    "kyoto-103": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=11531307203345214795&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-104": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=8433023701721421667&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-105": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260503/26024473/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-106": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260503/26001676/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-107": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=17035271493855125463&hl=en",
+      "note": "확인 필요. 장어찜 문장은 열린 페이지에 없어 뺐다. 자라 마루나베는 히토사라가 열리지 않아 확인하지 못했다.",
+      "set": {
+        "signature": "자라 마루나베 (丸鍋)",
+        "serves": null
+      }
+    },
+    "kyoto-108": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Noodles 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260503/26042753/dtlmenu/"
+    },
+    "kyoto-109": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260302/26024914/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-110": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=16701796047058387078&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-111": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=4989194122280627023&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-112": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Italian 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26029971/dtlmenu/"
+    },
+    "kyoto-113": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=7071238453798882842&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-114": {
+      "status": "unverified",
+      "note": "확인 필요. 영문 메뉴 앞줄: Kyoto-Produced Mochi Pork Spare Ribs",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260302/26000996/dtlmenu/"
+    },
+    "kyoto-115": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260203/26037048/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-116": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Dumpling 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260604/26000028/dtlmenu/"
+    },
+    "kyoto-117": {
+      "status": "correct",
+      "source": "https://jpneazy.com/restaurants/73?rwg_token=ALcMQYb8TDLFb2TZCZeqRRTfxK43ysFLaP9fK_0fNAJp7YxG-fxfITYZJxnHYfwuuVzNKkbWnWQnb2mDfafM58jgiEOVlw2R2w%3D%3D",
+      "note": "공식 페이지에 이 음식이 있다."
+    },
+    "kyoto-118": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=16460800853119497742&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-119": {
+      "status": "unverified",
+      "note": "확인 필요. 영문 메뉴 앞줄: Evening Omakase Course / Omakase Course 22000 yen / Omakase Course 27,500 yen",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260202/26000621/dtlmenu/"
+    },
+    "kyoto-120": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=14098570252291302664&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-121": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=7436141805011625876&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-122": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=16141766245578585022&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-123": {
+      "status": "correct",
+      "source": "https://www.hirosawa-kyoto.com/?utm_source=GBP&utm_medium=organic",
+      "note": "공식 페이지에 이 음식이 있다."
+    },
+    "kyoto-124": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26018600/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-125": {
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=894862364999278717&hl=en",
+      "note": "공식 페이지(http://karatu.jp/)에 이 음식이 있다."
+    },
+    "kyoto-126": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=4702899363786546259&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-127": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=9945771202845295071&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-128": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Yakitori (Grilled chicken skewers) 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26042618/dtlmenu/"
+    },
+    "kyoto-129": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=3015550719160363452&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-130": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Creative 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26029432/dtlmenu/"
+    },
+    "kyoto-131": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260202/26041180/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-132": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26034583/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-133": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=8439747565284068228&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-134": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260202/26001255/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-135": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=9688624614093002498&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-136": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Japanese Cuisine 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260202/26000459/dtlmenu/"
+    },
+    "kyoto-137": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=16239957818945249075&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-138": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=2574143462023300011&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-139": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=17233467866362761812&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-140": {
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=4413489747528142873&hl=en",
+      "note": "구글 지도 공개 문구가 이 음식을 적는다. Relaxed restaurant serving up deep-fried pork cutlets in a down-to-earth dining room.   "
+    },
+    "kyoto-141": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=7511451645655946917&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-142": {
+      "status": "fix",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260303/26037391/dtlmenu/",
+      "note": "특제 라멘이 1,700엔이라 ~1,500엔 구간이 아니다. 메뉴 항목은 비어 있어 음식 이름은 확인 필요.",
+      "set": {
+        "price_level": 2
+      }
+    },
+    "kyoto-143": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=4733775832002355281&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-144": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=8863646451484581366&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-145": {
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=5652686409188030875&hl=en",
+      "note": "구글 지도 공개 문구가 이 음식을 적는다. Intimate cafe filled with books & movie posters, serving rice dishes, sandwiches & hot dri"
+    },
+    "kyoto-146": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260202/26037932/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-147": {
+      "status": "unverified",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26006491/dtlmenu/",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-148": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=15081841896794390273&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-149": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=11566995803222078760&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-150": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26041584/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-151": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260202/26006085/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-152": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260101/26041195/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-153": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=17313994089237639032&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-154": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=8014132849273907560&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-155": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260301/26040681/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-156": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Creative 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26040523/dtlmenu/"
+    },
+    "kyoto-157": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26006086/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-158": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=11790201431363454259&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-159": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=5614739330656938348&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-160": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=8204346492541130960&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-161": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=11420048742519586874&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-162": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260202/26030731/dtlmenu/",
+      "note": "영문 메뉴에 육회(Yukke)가 있다."
+    },
+    "kyoto-163": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=3499207347594609255&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-164": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260201/26036774/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-165": {
+      "status": "fix",
+      "source": "https://tabelog.com/kyoto/A2601/A260403/26005251/dtlmenu/",
+      "note": "당고와 텐류지 파르페는 맞으나 각 1,850엔이라 1,500엔 미만이 아니다.",
+      "set": {
+        "price_level": 2,
+        "price_note": "당고 세트 1,850엔 · 텐류지 파르페 1,850엔"
+      }
+    },
+    "kyoto-166": {
+      "status": "correct",
+      "source": "https://www.oc-ogawa.co.jp/shop/",
+      "note": "공식 페이지에 이 음식이 있다."
+    },
+    "kyoto-167": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260101/26031063/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-168": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=13839592833107371619&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-169": {
+      "status": "fix",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260101/26000411/dtlmenu/",
+      "note": "타베로그 장르가 Sukiyaki (Japanese sweet soy hotpot) 라서 카테고리를 맞춘다. 대표 메뉴 문장은 그대로 둔다.",
+      "set": {
+        "category": "일식·카이세키"
+      }
+    },
+    "kyoto-170": {
+      "status": "fix",
+      "source": "https://tabelog.com/kyoto/A2601/A260101/26004660/dtlmenu/",
+      "note": "주문 메뉴는 긴조 미소 츠케멘이다. 멘야 테이가쿠는 면을 넣는 제면소다.",
+      "set": {
+        "dish": "긴조 미소 츠케멘 (吟醸つけ麺 味噌)",
+        "dish_ja": "吟醸つけ麺 味噌",
+        "dish_confidence": "high",
+        "signature": "간판은 초농후 미소 츠케멘. 멘야 테이가쿠(麺屋棣鄂)는 특주 면을 공급하는 제면소다."
+      }
+    },
+    "kyoto-171": {
+      "status": "unverified",
+      "note": "확인 필요. 영문 메뉴 앞줄: December Suou / December Benibana / December Ai - 15,000 JPY Course",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260101/26000863/dtlmenu/"
+    },
+    "kyoto-172": {
+      "status": "correct",
+      "source": "https://www.kameyamutsu.jp/",
+      "note": "공식 페이지에 이 음식이 있다."
+    },
+    "kyoto-173": {
+      "status": "unverified",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260101/26006790/dtlmenu/",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-174": {
+      "status": "unverified",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260101/26022799/dtlmenu/",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-175": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260101/26014547/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-176": {
+      "status": "fix",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260101/26022699/dtlmenu/",
+      "note": "가게 기준 4,000~4,999엔, 후기 5,000~5,999엔이라 ~4,000엔 구간이 아니다. 메뉴는 비어 있어 음식 이름은 확인 필요.",
+      "set": {
+        "price_level": 3
+      }
+    },
+    "kyoto-177": {
+      "status": "unverified",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260403/26000403/dtlmenu/",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-178": {
+      "status": "unverified",
+      "note": "확인 필요. 타베로그 영문 페이지를 열지 못했다."
+    },
+    "kyoto-179": {
+      "status": "unverified",
+      "note": "확인 필요. 타베로그 영문 페이지를 열지 못했다."
+    },
+    "kyoto-180": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260403/26014273/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-181": {
+      "status": "unverified",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260403/26043394/dtlmenu/",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-182": {
+      "status": "unverified",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260403/26023738/dtlmenu/",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-183": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260403/26037294/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kyoto-184": {
+      "status": "unverified",
+      "note": "확인 필요. 타베로그 영문 페이지를 열지 못했다."
+    },
+    "kyoto-185": {
+      "status": "fix",
+      "source": "https://kyotopi.jp/articles/1M5bf",
+      "note": "정육점 튀김 코너의 명물은 크로켓이다. 대표 메뉴가 비어 있었다.",
+      "set": {
+        "dish": "크로켓 (コロッケ)",
+        "dish_ja": "コロッケ",
+        "dish_confidence": "high",
+        "signature": "아라시야마 정육점 튀김 명물 크로켓. 기사에서 인기로 먹은 것은 민치카츠다.",
+        "price_level": 1
+      }
+    },
+    "kyoto-186": {
+      "status": "unverified",
+      "note": "확인 필요. 타베로그 영문 페이지를 열지 못했다."
+    },
+    "kyoto-187": {
+      "status": "unverified",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260403/26002718/dtlmenu/",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kyoto-188": {
+      "status": "unverified",
+      "note": "확인 필요. 타베로그 영문 페이지를 열지 못했다."
+    },
+    "kyoto-189": {
+      "status": "unverified",
+      "note": "확인 필요. 영문 메뉴 앞줄: Rice with Red Egg Topped with Sea Urchin and Dashi Soy Sauce / Sea Bream Chazuke with Drip Dashi",
+      "source": "https://tabelog.com/en/kyoto/A2601/A260403/26038156/dtlmenu/"
+    },
+    "kyoto-190": {
+      "status": "unverified",
+      "note": "확인 필요. 타베로그 영문 페이지를 열지 못했다."
+    },
+    "kyoto-191": {
+      "status": "unverified",
+      "note": "확인 필요. 타베로그 영문 페이지를 열지 못했다."
+    },
+    "kobe-001": {
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=8014203383370559515&hl=en",
+      "note": "구글 지도 공개 문구가 이 음식을 적는다. Sandwiches & pastries in a storied German bakery & cafe set in a former church with white "
+    },
+    "kobe-002": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=7585522683107397721&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kobe-003": {
+      "status": "unverified",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280103/28006575/dtlmenu/",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kobe-004": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=8278835397755998982&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kobe-005": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280106/28000407/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kobe-006": {
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=5464853522272701238&hl=en",
+      "note": "구글 지도 공개 문구가 이 음식을 적는다. Cantonese-recipe fried gyoza dumplings & pork steamed buns in a casual cafe with an open k"
+    },
+    "kobe-007": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280102/28000923/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kobe-008": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280102/28000849/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kobe-009": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280102/28002315/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kobe-010": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280102/28000524/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kobe-011": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280102/28000847/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kobe-012": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280102/28001007/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kobe-013": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280102/28002361/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kobe-014": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=16029639196709618620&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kobe-015": {
+      "status": "correct",
+      "source": "https://www.mouriya.co.jp/",
+      "note": "공식 페이지에 이 음식이 있다."
+    },
+    "kobe-016": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280101/28000962/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kobe-017": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280101/28000531/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kobe-018": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280101/28032718/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kobe-019": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280101/28002413/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kobe-020": {
+      "status": "fix",
+      "source": "https://www.gltjp.com/en/directory/item/16809/",
+      "note": "GOOD LUCK TRIP는 고베식 스지(힘줄)가 명물인 오코노미야키라고 적는다. 타베로그 게시 항목은 간 볶음 650엔뿐이라 스지야키·소바메시는 뺐다.",
+      "set": {
+        "dish": "고베규 스지 오코노미야키",
+        "dish_ja": "神戸牛すじのお好み焼き",
+        "dish_confidence": "high",
+        "signature": "고베식 힘줄(스지) 오코노미야키. 타베로그에 올라온 항목은 간 볶음 650엔이다."
+      }
+    },
+    "kobe-021": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280101/28002105/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kobe-022": {
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=6021112084175066680&hl=en",
+      "note": "구글 지도 공개 문구가 이 음식을 적는다. Classic French pastries & light lunches in a chic/casual cafe with rustic decor & exposed "
+    },
+    "kobe-023": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=4052083110137100163&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kobe-024": {
+      "status": "unverified",
+      "note": "확인 필요. 영문 메뉴 앞줄: Cheesecake Set",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280101/28001625/dtlmenu/"
+    },
+    "kobe-025": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=1501679150619229747&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kobe-026": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=14704887228210169699&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kobe-027": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=4072536056309844922&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kobe-028": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2804/A280401/28001170/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kobe-029": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280105/28001078/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kobe-030": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280106/28008517/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kobe-031": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=10281105234232242805&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kobe-032": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=5087958474330908315&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kobe-033": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280101/28008218/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kobe-034": {
+      "status": "fix",
+      "source": "https://kisspress.jp/features/27686/4/",
+      "note": "스테이크가 아니라 규동만 내고, 곱빼기 1,700엔은 현재 가격이 아니다.",
+      "set": {
+        "category": "기타",
+        "signature": "고베 비프 규동(보통 2,860엔, 곱빼기 3,080엔)",
+        "price_note": "규동 보통 2,860엔, 곱빼기 3,080엔"
+      }
+    },
+    "kobe-035": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280101/28035865/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kobe-036": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280101/28000604/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kobe-037": {
+      "status": "unverified",
+      "note": "확인 필요. 영문 메뉴 앞줄: Assorted Kizushi / Assorted Simmered Dishes / Welsh Onion Salad",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280101/28005803/dtlmenu/"
+    },
+    "kobe-038": {
+      "status": "correct",
+      "source": "https://tansan.co.jp/",
+      "note": "공식 페이지에 이 음식이 있다."
+    },
+    "kobe-039": {
+      "status": "correct",
+      "source": "https://arima-stagione.jp/",
+      "note": "공식 페이지에 이 음식이 있다."
+    },
+    "kobe-040": {
+      "status": "unverified",
+      "note": "확인 필요. 영문 메뉴 앞줄: Awaji Oe Nori",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280112/28001997/dtlmenu/"
+    },
+    "kobe-041": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280102/28008755/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kobe-042": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=962394482290028395&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kobe-043": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280110/28000773/dtlmenu/",
+      "note": "영문 메뉴에 스지야키 500엔, 스지소바메시 750엔이 있다."
+    },
+    "kobe-044": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280110/28002109/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kobe-045": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280101/28000366/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kobe-046": {
+      "status": "unverified",
+      "note": "확인 필요. 영문 메뉴 앞줄: 2023 Chinese New Year Osechi / 2023 Osechi Menu / Mouthwatering Chicken",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280105/28022858/dtlmenu/"
+    },
+    "kobe-047": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280106/28062284/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kobe-048": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=6611366882808610394&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kobe-049": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280102/28049146/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kobe-050": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280102/28042596/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kobe-051": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=17083067228842668980&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kobe-052": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=545476692816670962&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kobe-053": {
+      "status": "unverified",
+      "note": "확인 필요. retty 페이지가 열리지 않고, 타베로그 영문 페이지는 전복·대하 후기만 보여 카니타마로 바꾼 내용은 되돌렸다."
+    },
+    "kobe-054": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=18330144321793175223&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kobe-055": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=11049880221307788152&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kobe-056": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=11645989647559509789&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kobe-057": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=18212069635589569865&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kobe-058": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=526101463169712491&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kobe-059": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=8490120392849091599&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "kobe-060": {
+      "status": "fix",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280102/28012994/dtlmenu/",
+      "note": "타베로그 장르가 Bistro 라서 카테고리를 맞춘다. 대표 메뉴 문장은 그대로 둔다.",
+      "set": {
+        "category": "경양식·오므라이스"
+      }
+    },
+    "kobe-061": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/hyogo/A2801/A280101/28023316/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "kobe-062": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=3215606200232925754&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "nara-001": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=4131753742139846190&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "nara-002": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Yakitori (Grilled chicken skewers) 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/nara/A2903/A290302/29012942/dtlmenu/"
+    },
+    "nara-003": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/nara/A2901/A290101/29000222/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "nara-004": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Kamameshi 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/nara/A2901/A290101/29000714/dtlmenu/"
+    },
+    "nara-005": {
+      "status": "unverified",
+      "note": "확인 필요. 영문 메뉴 앞줄: Dinner / Course Menu / Buffet Menu",
+      "source": "https://tabelog.com/en/nara/A2901/A290101/29010346/dtlmenu/"
+    },
+    "nara-006": {
+      "status": "fix",
+      "source": "https://tabelog.com/en/nara/A2901/A290101/29000715/dtlmenu/",
+      "note": "타베로그 영문 메뉴의 만요가유는 1,050엔이다.",
+      "set": {
+        "price_note": "만요가유 1,050엔"
+      }
+    },
+    "nara-007": {
+      "status": "unverified",
+      "note": "확인 필요. 영문 메뉴 앞줄: Yaezakura / Heijo / Kasugano",
+      "source": "https://tabelog.com/en/nara/A2901/A290101/29000026/dtlmenu/"
+    },
+    "nara-008": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/nara/A2901/A290101/29012172/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "nara-009": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/nara/A2901/A290101/29004169/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "nara-011": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/nara/A2901/A290101/29010047/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "nara-012": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/nara/A2901/A290101/29001343/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "nara-014": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/nara/A2901/A290101/29002296/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "nara-015": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/nara/A2901/A290101/29011038/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "nara-016": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=16947665511496280812&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "nara-017": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=11174650697522134876&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "nara-018": {
+      "status": "correct",
+      "source": "https://hiraso.jp/shop/shop-nara/",
+      "note": "공식 페이지에 이 음식이 있다."
+    },
+    "nara-019": {
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=11017317038791907565&hl=en",
+      "note": "구글 지도 공개 문구가 이 음식을 적는다. Light rice dishes & soups, plus renowned lemon & cheese cakes, in a cozy space with tatami"
+    },
+    "nara-020": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/nara/A2904/A290401/29000407/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "nara-021": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=4483389256223460047&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "nara-022": {
+      "status": "correct",
+      "source": "https://www.google.com/maps?cid=9412201621940802632&hl=en",
+      "note": "구글 지도 공개 문구가 이 음식을 적는다. Snug shop offering kudzu-based confections such as kuzukiri & kuzumochi, plus live demonst"
+    },
+    "nara-023": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=7907346791701780967&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "nara-024": {
+      "status": "unverified",
+      "note": "확인 필요. 장르 Indian 만 있고 대표 메뉴를 확인하지 못했다.",
+      "source": "https://tabelog.com/en/nara/A2901/A290101/29012452/dtlmenu/"
+    },
+    "nara-025": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/nara/A2901/A290101/29000052/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "nara-026": {
+      "status": "correct",
+      "source": "https://dandannara.com/",
+      "note": "공식 페이지에 이 음식이 있다."
+    },
+    "nara-027": {
+      "status": "fix",
+      "source": "https://tabelog.com/en/nara/A2901/A290101/29012436/dtlmenu/",
+      "note": "저녁 2,000~3,000엔이라 ~1,500엔 구간이 아니다. 메뉴 항목은 비어 있어 음식 이름은 확인 필요.",
+      "set": {
+        "price_level": 2
+      }
+    },
+    "nara-028": {
+      "status": "unverified",
+      "source": "https://www.google.com/maps?cid=2204829709495839987&hl=en",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    },
+    "nara-029": {
+      "status": "correct",
+      "source": "https://tabelog.com/en/nara/A2901/A290102/29000217/dtlmenu/",
+      "note": "영문 메뉴에 현재 대표 메뉴가 있다."
+    },
+    "nara-030": {
+      "status": "unverified",
+      "note": "확인 필요. 영문 메뉴 앞줄: White Liver Mousse and Brioche with Anpo Persimmon Coulis / Jerusalem Artichoke and New Onion Potage / Homemade Jumbo Blanc de Ham from Shim",
+      "source": "https://tabelog.com/en/nara/A2901/A290102/29014001/dtlmenu/"
+    },
+    "nara-031": {
+      "status": "unverified",
+      "source": "https://tabelog.com/en/nara/A2901/A290101/29011976/dtlmenu/",
+      "note": "확인 필요. 구글 지도 공개 문구와 연결된 공식 페이지에서 이 음식이 확인되지 않았다. 타베로그 일본어 페이지는 열리지 않았다."
+    }
+  }
+}
