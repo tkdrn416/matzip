@@ -45,6 +45,7 @@ jobs:
           npm install --prefix /tmp/pinzoom puppeteer-core@24
           NODE_PATH=/tmp/pinzoom/node_modules node scripts/test_pinzoom.js
           NODE_PATH=/tmp/pinzoom/node_modules node scripts/test_review_photo_cache.js
+          NODE_PATH=/tmp/pinzoom/node_modules node scripts/test_lightbox.js
       - name: 워커 채점 검사
         working-directory: worker
         run: |
