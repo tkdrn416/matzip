@@ -845,9 +845,9 @@ body.hasnav .pcard { bottom: calc(var(--tabh, 64px) + 58px + env(safe-area-inset
 .sbtn { font-size: 18px; }
 .lb { position: fixed; inset: 0; z-index: 5000; display: flex; flex-direction: column; background: #070605; color: #fff; touch-action: none; overscroll-behavior: none; user-select: none; -webkit-tap-highlight-color: transparent; }
 .lb:focus { outline: none; }
-.lb-fig { flex: 1; min-height: 0; margin: 0; display: flex; align-items: center; justify-content: center; padding: 60px 56px 8px; }
+.lb-fig { flex: 1; min-height: 0; width: 100%; margin: 0; display: flex; align-items: center; justify-content: center; padding: 0; }
 .lb-img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; background: transparent; }
-.lb-x, .lb-nav { position: absolute; z-index: 1; width: 44px; height: 44px; min-width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .16); color: #fff; font-size: 26px; line-height: 1; display: grid; place-items: center; cursor: pointer; }
+.lb-x, .lb-nav { position: absolute; z-index: 1; width: 44px; height: 44px; min-width: 44px; min-height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgba(0, 0, 0, .48); color: #fff; font-size: 26px; line-height: 1; display: grid; place-items: center; cursor: pointer; }
 .lb-x { top: max(8px, env(safe-area-inset-top)); right: max(8px, env(safe-area-inset-right)); }
 .lb-nav.prev { left: max(8px, env(safe-area-inset-left)); top: 50%; transform: translateY(-50%); }
 .lb-nav.next { right: max(8px, env(safe-area-inset-right)); top: 50%; transform: translateY(-50%); }
@@ -858,5 +858,5 @@ body.hasnav .pcard { bottom: calc(var(--tabh, 64px) + 58px + env(safe-area-inset
 .lb-count { flex: none; font-weight: 800; font-variant-numeric: tabular-nums; font-size: 15px; }
 .lb-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 750; font-size: 15px; }
 .lb-src { flex: none; color: #fff; font-size: 13px; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
-html.lb-on, html.lb-on body { overflow: hidden; }
-html.lb-on #map { pointer-events: none; }
+html.lb-on, html.lb-on body { overflow: hidden; touch-action: none; }
+html.lb-on #map { pointer-events: none; touch-action: none; }

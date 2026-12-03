@@ -1144,7 +1144,7 @@
   }, true);
 
   // 작은 사진을 누르면 그 가게 것만 크게 본다. 뒤로 가기는 페이지를 나가지 않고 이 화면만 닫는다.
-  let lbEl = null, lbRec = null, lbOn = false, lbDrag = null, lbMoved = false, mapLocked = [];
+  let lbEl = null, lbRec = null, lbOn = false, lbPtr = null, lbDownEl = null, lbSwiped = false, lbClosing = false, mapLocked = [], mapBlocked = false, lbView = null, lbHold = false;
   function ensureLb() {
     if (lbEl) return lbEl;
     lbEl = document.createElement("div");
@@ -1164,7 +1164,10 @@
     lbEl.addEventListener("pointermove", onLbMove, { passive: false });
     lbEl.addEventListener("pointerup", onLbUp);
     lbEl.addEventListener("pointercancel", onLbUp);
-    lbEl.addEventListener("wheel", (e) => e.preventDefault(), { passive: false });
+    ["touchstart", "touchmove", "touchend", "touchcancel"].forEach((type) => {
+      lbEl.addEventListener(type, onLbTouch, { passive: false });
+    });
+    lbEl.addEventListener("wheel", (e) => { e.preventDefault(); e.stopPropagation(); }, { passive: false });
     return lbEl;
   }
   function setBehind(on) {
@@ -1174,15 +1177,45 @@
       else el.removeAttribute("inert");
     });
   }
+  const MAP_LOCKS = ["dragging", "touchZoom", "scrollWheelZoom", "doubleClickZoom", "boxZoom", "keyboard", "tapHold"];
+  function stopMapGesture(e) {
+    e.preventDefault();
+    e.stopPropagation();
+  }
+  function bindMapBlock(on) {
+    const el = map.getContainer();
+    const opts = { capture: true, passive: false };
+    ["pointerdown", "pointermove", "pointerup", "pointercancel", "mousedown", "mousemove", "mouseup", "touchstart", "touchmove", "touchend", "touchcancel", "wheel"].forEach((type) => {
+      if (on) el.addEventListener(type, stopMapGesture, opts);
+      else el.removeEventListener(type, stopMapGesture, opts);
+    });
+    mapBlocked = on;
+  }
+  // 끌기·확대는 끄고, 카드가 자리를 옮기려고 panBy 해도 중심을 붙잡아 둔다.
+  function holdMapView() {
+    if (!lbOn || !lbView || lbHold) return;
+    const c = map.getCenter();
+    if (Math.abs(c.lat - lbView.lat) < 1e-8 && Math.abs(c.lng - lbView.lng) < 1e-8 && map.getZoom() === lbView.zoom) return;
+    lbHold = true;
+    if (map.stop) map.stop();
+    map.setView([lbView.lat, lbView.lng], lbView.zoom, { animate: false });
+    lbHold = false;
+  }
   function lockMap(on) {
     if (NOMAP) return;
-    const names = ["dragging", "touchZoom", "doubleClickZoom", "scrollWheelZoom", "boxZoom", "keyboard"];
     if (on) {
-      mapLocked = names.filter((name) => map[name] && map[name].enabled && map[name].enabled());
-      mapLocked.forEach((name) => map[name].disable());
+      const c = map.getCenter();
+      lbView = { lat: c.lat, lng: c.lng, zoom: map.getZoom() };
+      mapLocked = MAP_LOCKS.filter((name) => map[name] && map[name].enabled && map[name].enabled());
+      MAP_LOCKS.forEach((name) => { if (map[name] && map[name].disable) map[name].disable(); });
+      if (!mapBlocked) bindMapBlock(true);
+      map.on("move", holdMapView);
     } else {
+      map.off("move", holdMapView);
+      if (mapBlocked) bindMapBlock(false);
       mapLocked.forEach((name) => { if (map[name] && map[name].enable) map[name].enable(); });
       mapLocked = [];
+      lbView = null;
     }
   }
   function renderLb() {
@@ -1242,12 +1275,14 @@
     }
   }
   function finishCloseLightbox() {
-    if (!lbOn && (!lbEl || lbEl.hidden)) return;
+    if (!lbOn && (!lbEl || lbEl.hidden)) { lbClosing = false; return; }
     const focus = lbRec && lbRec.focus;
     lbOn = false;
+    lbClosing = false;
     lbRec = null;
-    lbDrag = null;
-    lbMoved = false;
+    lbPtr = null;
+    lbDownEl = null;
+    lbSwiped = false;
     if (lbEl) lbEl.hidden = true;
     document.documentElement.classList.remove("lb-on");
     document.body.classList.remove("lb-on");
@@ -1257,14 +1292,18 @@
     if (back && back.focus) back.focus({ preventScroll: true });
   }
   function requestCloseLightbox() {
-    if (!lbOn) return;
-    if (history.state && history.state.photo) { history.back(); return; }
+    if (!lbOn || lbClosing) return;
+    if (history.state && history.state.photo) {
+      lbClosing = true;
+      history.back();
+      return;
+    }
     finishCloseLightbox();
   }
   function onHistPop() {
     const st = history.state;
     if (lbOn) {
-      if (st && st.photo && lbRec) {
+      if (!lbClosing && st && st.photo && lbRec) {
         const r = R.find((x) => x.id === st.photo);
         if (r && reviewOf(r)) { lbRec.id = st.photo; lbRec.i = st.photoIndex || 0; renderLb(); return; }
       }
@@ -1277,40 +1316,80 @@
     }
     showHashed(hashPlace());
   }
+  function lbAt(e) {
+    let el = null;
+    if (Number.isFinite(e.clientX) && Number.isFinite(e.clientY)) el = document.elementFromPoint(e.clientX, e.clientY);
+    if (!el || !lbEl.contains(el)) el = (lbDownEl && lbDownEl.isConnected) ? lbDownEl : e.target;
+    return el;
+  }
   function onLbClick(e) {
-    const act = e.target.closest("[data-lb]");
-    // 쓸어 넘긴 직후 브라우저가 보내는 클릭은 배경만 무시한다. 버튼 탭은 받는다.
-    if (lbMoved && !act) { lbMoved = false; e.preventDefault(); e.stopPropagation(); return; }
-    lbMoved = false;
-    if (act) {
+    // 포인터를 대화상자에 잡으면 click target 이 버튼이 아니라 배경이 된다. 좌표로 다시 찾는다.
+    const hit = lbAt(e);
+    lbDownEl = null;
+    const control = hit && hit.closest && hit.closest("button, a");
+    if (lbSwiped) {
+      lbSwiped = false;
       e.preventDefault();
       e.stopPropagation();
-      if (act.disabled) return;
-      if (act.dataset.lb === "x") requestCloseLightbox();
-      else if (act.dataset.lb === "prev") stepLightbox(-1);
-      else if (act.dataset.lb === "next") stepLightbox(1);
       return;
     }
-    if (e.target.closest("a, .lb-img")) return;
-    if (e.target === lbEl || e.target.classList.contains("lb-fig")) requestCloseLightbox();
+    if (control && lbEl.contains(control)) {
+      if (control.tagName === "A") return;
+      e.preventDefault();
+      e.stopPropagation();
+      if (control.disabled) return;
+      if (control.dataset.lb === "x") requestCloseLightbox();
+      else if (control.dataset.lb === "prev") stepLightbox(-1);
+      else if (control.dataset.lb === "next") stepLightbox(1);
+      return;
+    }
+    if (hit && hit.closest && hit.closest(".lb-img, .lb-bar")) return;
+    if (hit === lbEl || (hit && hit.closest && hit.closest(".lb-fig"))) {
+      e.preventDefault();
+      e.stopPropagation();
+      requestCloseLightbox();
+    }
   }
   function onLbDown(e) {
-    if (!lbOn || (e.pointerType === "mouse" && e.button !== 0) || lbDrag) return;
-    lbDrag = { id: e.pointerId, x: e.clientX, y: e.clientY };
-    lbMoved = false;
-    try { lbEl.setPointerCapture(e.pointerId); } catch (err) { /* */ }
+    if (!lbOn || (e.pointerType === "mouse" && e.button !== 0) || lbPtr) return;
+    e.stopPropagation();
+    const control = e.target.closest && e.target.closest("button, a");
+    lbDownEl = e.target;
+    lbPtr = { id: e.pointerId, x: e.clientX, y: e.clientY, control: !!control };
+    lbSwiped = false;
+    // 버튼에서 캡처하면 클릭이 배경으로 들어가 화면이 닫힌다.
+    if (!control) {
+      try { lbEl.setPointerCapture(e.pointerId); } catch (err) { /* */ }
+    }
   }
   function onLbMove(e) {
-    if (!lbDrag || e.pointerId !== lbDrag.id) return;
-    if (Math.hypot(e.clientX - lbDrag.x, e.clientY - lbDrag.y) > 8) { lbMoved = true; e.preventDefault(); }
+    if (!lbPtr || e.pointerId !== lbPtr.id) return;
+    e.stopPropagation();
+    if (e.cancelable) e.preventDefault();
+    if (!Number.isFinite(e.clientX) || (e.clientX === 0 && e.clientY === 0)) return;
+    lbPtr.lx = e.clientX;
+    lbPtr.ly = e.clientY;
+    if (Math.hypot(e.clientX - lbPtr.x, e.clientY - lbPtr.y) > 10) lbPtr.swipe = true;
   }
   function onLbUp(e) {
-    if (!lbDrag || (e.pointerId != null && e.pointerId !== lbDrag.id)) return;
-    const dx = e.clientX - lbDrag.x, dy = e.clientY - lbDrag.y;
-    lbDrag = null;
-    if (!Number.isFinite(dx) || Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy)) return;
-    lbMoved = true;
+    if (!lbPtr || (e.pointerId != null && e.pointerId !== lbPtr.id)) return;
+    e.stopPropagation();
+    // 움직임을 막으면 브라우저가 pointercancel 을 0,0 으로 보낸다. 마지막 좌표로 판단한다.
+    const x = e.type === "pointercancel" ? lbPtr.lx : e.clientX;
+    const y = e.type === "pointercancel" ? lbPtr.ly : e.clientY;
+    const dx = x - lbPtr.x, dy = y - lbPtr.y;
+    const ptr = lbPtr;
+    lbPtr = null;
+    if (x == null || y == null) return;
+    if (!ptr.swipe || !Number.isFinite(dx) || Math.abs(dx) < 48 || Math.abs(dx) <= Math.abs(dy)) return;
+    lbSwiped = true;
     stepLightbox(dx < 0 ? 1 : -1);
+  }
+  function onLbTouch(e) {
+    if (!lbOn) return;
+    e.stopPropagation();
+    // touchstart 를 막으면 ‹ › 탭의 click 이 사라진다. 움직이는 것만 막는다.
+    if (e.type === "touchmove" && e.cancelable) e.preventDefault();
   }
   document.addEventListener("pointerdown", (e) => {
     const strip = e.target.closest && e.target.closest(".pstrip");
@@ -1338,11 +1417,13 @@
       return;
     }
     if (e.key !== "Tab") return;
-    const nodes = [...lbEl.querySelectorAll("button, a[href]")].filter((n) => !n.disabled && !n.hidden);
+    const nodes = [...lbEl.querySelectorAll("button, a[href]")].filter((n) => !n.disabled && !n.hidden && n.tabIndex !== -1);
     if (!nodes.length) { e.preventDefault(); return; }
     const first = nodes[0], last = nodes[nodes.length - 1], cur = document.activeElement;
-    if (e.shiftKey && (cur === first || !lbEl.contains(cur))) { e.preventDefault(); last.focus(); }
-    else if (!e.shiftKey && (cur === last || !lbEl.contains(cur))) { e.preventDefault(); first.focus(); }
+    // 루트(tabIndex=-1)는 contains 가 참이라 밖으로 빠진다. 루트도 밖과 같이 본다.
+    const inside = cur && cur !== lbEl && lbEl.contains(cur);
+    if (e.shiftKey && (!inside || cur === first)) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && (!inside || cur === last)) { e.preventDefault(); first.focus(); }
   }, true);
 
   function popupHtml(r) {

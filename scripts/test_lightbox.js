@@ -138,13 +138,72 @@ async function main() {
       assert.ok(b.w > 2 && b.h > 2, name + " " + JSON.stringify(b));
       assert.ok(b.left >= -1 && b.top >= -1 && b.right <= view.vw + 1 && b.bottom <= view.vh + 1, name + " off " + JSON.stringify(b) + " " + view.vw + "x" + view.vh);
     }
+    async function frame(page) {
+      return page.evaluate(() => window.MATZIP_FRAME());
+    }
+    function sameFrame(a, b, msg) {
+      assert.strictEqual(b.zoom, a.zoom, msg + " zoom");
+      assert.strictEqual(b.lat, a.lat, msg + " lat " + a.lat + " -> " + b.lat);
+      assert.strictEqual(b.lng, a.lng, msg + " lng " + a.lng + " -> " + b.lng);
+    }
+    async function pointOf(page, sel) {
+      const h = await page.$(sel);
+      const b = await h.boundingBox();
+      assert.ok(b && b.width > 2 && b.height > 2, sel + " " + JSON.stringify(b));
+      return { x: b.x + b.width / 2, y: b.y + b.height / 2, b };
+    }
+    async function realClick(page, sel) {
+      const p = await pointOf(page, sel);
+      if (page.viewport().hasTouch) await page.touchscreen.tap(p.x, p.y);
+      else await page.mouse.click(p.x, p.y);
+    }
+    async function dragLightbox(page) {
+      const before = await frame(page);
+      const p = await pointOf(page, ".lb-img");
+      const x = p.x;
+      const y = p.b.y + Math.min(36, p.b.height / 3);
+      if (page.viewport().hasTouch) {
+        await page.touchscreen.touchStart(x, y);
+        for (let i = 1; i <= 10; i++) await page.touchscreen.touchMove(x + 3, y + i * 16);
+        await page.touchscreen.touchEnd();
+      } else {
+        await page.mouse.move(x, y);
+        await page.mouse.down();
+        await page.mouse.move(x + 3, y + 170, { steps: 14 });
+        await page.mouse.up();
+      }
+      await new Promise((r) => setTimeout(r, 300));
+      sameFrame(before, await frame(page), "lightbox drag");
+      const still = await page.evaluate(() => ({
+        hidden: document.querySelector(".lb").hidden,
+        count: document.querySelector(".lb-count").textContent,
+      }));
+      assert.strictEqual(still.hidden, false, "drag closed the lightbox");
+      return still.count;
+    }
 
     const desk = await openApp(1400, 900);
     await desk.waitForSelector(".leaflet-popup .pshot", { timeout: 20000 });
     const before = await desk.evaluate(() => window.MATZIP_INFO());
-    await desk.click(".leaflet-popup .pshot");
+    await realClick(desk, ".leaflet-popup .pshot");
     await desk.waitForSelector(".lb:not([hidden])", { timeout: 5000 });
     await shown(desk);
+    await desk.keyboard.down("Shift");
+    await desk.keyboard.press("Tab");
+    await desk.keyboard.up("Shift");
+    const trapped = await desk.evaluate(() => {
+      const lb = document.querySelector(".lb");
+      const a = document.activeElement;
+      return { inside: !!(a && (a === lb || lb.contains(a))), tag: a && a.tagName, cls: a && a.className };
+    });
+    assert.ok(trapped.inside, "shift+tab left the dialog " + JSON.stringify(trapped));
+    await desk.keyboard.press("Tab");
+    const trappedTab = await desk.evaluate(() => {
+      const lb = document.querySelector(".lb");
+      const a = document.activeElement;
+      return { inside: !!(a && (a === lb || lb.contains(a))), cls: a && a.className };
+    });
+    assert.ok(trappedTab.inside, "tab left the dialog " + JSON.stringify(trappedTab));
     let view = await readLb(desk);
     assert.strictEqual(view.role, "dialog");
     assert.strictEqual(view.modal, "true");
@@ -172,9 +231,15 @@ async function main() {
     assert.ok(stayed.popup, "popup closed");
     assert.ok(stayed.strip, "source link missing in popup");
     assert.strictEqual(stayed.card, true);
-    await desk.evaluate(() => document.querySelector(".lb-nav.next").click());
-    await desk.waitForFunction(() => document.querySelector(".lb-count").textContent === "2/3");
+    const anchored = await frame(desk);
+    await realClick(desk, ".lb-nav.next");
+    await desk.waitForFunction(() => !document.querySelector(".lb").hidden && document.querySelector(".lb-count").textContent === "2/3");
     await shown(desk);
+    await realClick(desk, ".lb-img");
+    assert.strictEqual(await desk.evaluate(() => document.querySelector(".lb").hidden), false, "image tap closed");
+    assert.strictEqual(await desk.evaluate(() => document.querySelector(".lb-count").textContent), "2/3");
+    assert.strictEqual(await dragLightbox(desk), "2/3", "drag changed the photo");
+    sameFrame(anchored, await frame(desk), "after next");
     view = await readLb(desk);
     assert.ok(view.src.endsWith("/2.webp"), view.src);
     assert.strictEqual(view.prevOff, false);
@@ -202,7 +267,11 @@ async function main() {
     assert.strictEqual(still.lat, held.lat, "map panned while open");
     assert.strictEqual(still.lng, held.lng, "map panned while open");
     assert.strictEqual(await desk.evaluate(() => document.querySelector(".lb-count").textContent), "2/3");
-    await desk.keyboard.press("Escape");
+    await desk.evaluate(() => {
+      const fire = () => document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
+      fire();
+      fire();
+    });
     await desk.waitForFunction(() => document.querySelector(".lb").hidden);
     const closed = await desk.evaluate(() => ({
       popup: !!document.querySelector(".leaflet-popup"),
@@ -214,7 +283,19 @@ async function main() {
     assert.ok(closed.hash.includes("osaka-006"), closed.hash);
     assert.strictEqual(closed.photo, false);
     assert.ok(closed.focus, "focus not restored");
-    await desk.click(".leaflet-popup .pshot");
+    await realClick(desk, ".leaflet-popup .pshot");
+    await desk.waitForSelector(".lb:not([hidden])");
+    await desk.evaluate(() => {
+      const x = document.querySelector(".lb-x");
+      const b = x.getBoundingClientRect();
+      const ev = () => x.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, clientX: b.left + b.width / 2, clientY: b.top + b.height / 2 }));
+      ev();
+      ev();
+    });
+    await desk.waitForFunction(() => document.querySelector(".lb").hidden);
+    assert.ok((await desk.evaluate(() => location.href)).includes("index.html"), "double close left the page");
+    assert.ok((await desk.evaluate(() => location.hash)).includes("osaka-006"));
+    await realClick(desk, ".leaflet-popup .pshot");
     await desk.waitForSelector(".lb:not([hidden])");
     await desk.evaluate(() => history.back());
     await desk.waitForFunction(() => document.querySelector(".lb").hidden);
@@ -242,7 +323,7 @@ async function main() {
       const page = await openApp(w, h);
       await page.waitForSelector("#pcard:not([hidden]) .pshot", { timeout: 20000 });
       const openSel = file ? "#pcard .pshot[data-i='1']" : "#pcard .pshot";
-      await page.click(openSel);
+      await realClick(page, openSel);
       await page.waitForSelector(".lb:not([hidden])");
       await shown(page);
       const card = await page.evaluate(() => {
@@ -279,33 +360,40 @@ async function main() {
       inside(info, info.linkBox, "link");
       inside(info, info.countBox, "count");
       inside(info, info.nameBox, "name");
+      assert.ok(info.img.w >= info.vw - 8, "photo " + info.img.w + " of " + info.vw);
+      const navBg = await page.evaluate(() => getComputedStyle(document.querySelector(".lb-nav.next")).backgroundColor);
+      assert.ok(/rgba\(0,\s*0,\s*0,\s*0\.[0-9]+\)/.test(navBg), navBg);
+      const dragged = await dragLightbox(page);
+      assert.strictEqual(dragged, info.count, "phone drag changed photo");
       if (file) {
         assert.strictEqual(info.count, "2/3");
         assert.ok(info.src.endsWith("/2.webp"), info.src);
+        await realClick(page, ".lb-nav.next");
+        await page.waitForFunction(() => !document.querySelector(".lb").hidden && document.querySelector(".lb-count").textContent === "3/3");
+        await realClick(page, ".lb-nav.prev");
+        await page.waitForFunction(() => !document.querySelector(".lb").hidden && document.querySelector(".lb-count").textContent === "2/3");
         await shot(page, file);
         await page.evaluate(() => history.back());
         await page.waitForFunction(() => document.querySelector(".lb").hidden);
       } else {
         assert.strictEqual(info.count, "1/3");
-        await page.evaluate(() => document.querySelector(".lb-nav.next").click());
-        await page.waitForFunction(() => document.querySelector(".lb-count").textContent === "2/3");
+        await realClick(page, ".lb-nav.next");
+        await page.waitForFunction(() => !document.querySelector(".lb").hidden && document.querySelector(".lb-count").textContent === "2/3");
         await shown(page);
         await shot(page, "lightbox_phone_390.png");
-        await page.evaluate(() => {
-          const el = document.querySelector(".lb-img");
-          const y = 200;
-          const opts = (x) => ({ pointerId: 7, pointerType: "touch", isPrimary: true, bubbles: true, cancelable: true, clientX: x, clientY: y });
-          el.dispatchEvent(new PointerEvent("pointerdown", opts(220)));
-          el.dispatchEvent(new PointerEvent("pointermove", opts(160)));
-          el.dispatchEvent(new PointerEvent("pointermove", opts(110)));
-          el.dispatchEvent(new PointerEvent("pointerup", opts(110)));
-        });
-        await page.waitForFunction(() => document.querySelector(".lb-count").textContent === "3/3");
+        const img = await pointOf(page, ".lb-img");
+        const x1 = img.b.x + img.b.width * 0.82;
+        const x2 = img.b.x + img.b.width * 0.18;
+        const y = img.y;
+        await page.touchscreen.touchStart(x1, y);
+        for (let i = 1; i <= 8; i++) await page.touchscreen.touchMove(x1 + (x2 - x1) * i / 8, y);
+        await page.touchscreen.touchEnd();
+        await page.waitForFunction(() => !document.querySelector(".lb").hidden && document.querySelector(".lb-count").textContent === "3/3");
         await page.keyboard.press("ArrowLeft");
         await page.waitForFunction(() => document.querySelector(".lb-count").textContent === "2/3");
         await page.keyboard.press("Escape");
         await page.waitForFunction(() => document.querySelector(".lb").hidden);
-        await page.click("#pcard .pshot");
+        await realClick(page, "#pcard .pshot");
         await page.waitForSelector(".lb:not([hidden])");
         await page.evaluate(() => history.back());
         await page.waitForFunction(() => document.querySelector(".lb").hidden);
