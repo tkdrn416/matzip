@@ -860,3 +860,4 @@ body.hasnav .pcard { bottom: calc(var(--tabh, 64px) + 58px + env(safe-area-inset
 .lb-src { flex: none; color: #fff; font-size: 13px; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
 html.lb-on, html.lb-on body { overflow: hidden; touch-action: none; }
 html.lb-on #map { pointer-events: none; touch-action: none; }
+.lb-ghost { position: fixed; z-index: 6000; margin: 0; padding: 0; border: 0; background: transparent; touch-action: none; pointer-events: auto; }

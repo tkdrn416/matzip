@@ -318,6 +318,12 @@ async function main() {
     assert.ok(backed.path.endsWith("index.html"), backed.path);
     assert.strictEqual(backed.photo, false);
     console.log("desktop popup ok", before.zoom);
+    await desk.close();
+    const ghostDesk = await openApp(1400, 900);
+    await ghostDesk.waitForSelector(".leaflet-popup .pshot", { timeout: 20000 });
+    await ghostClick(ghostDesk, 140);
+    await ghostClick(ghostDesk, 300);
+    await ghostDesk.close();
 
     async function phone(w, h, file) {
       const page = await openApp(w, h);
@@ -408,7 +414,60 @@ async function main() {
       assert.ok(left.path.endsWith("index.html"), left.path);
       assert.strictEqual(left.photo, false);
       console.log("phone", w, "ok");
+      if (w <= 360) {
+        await ghostClick(page, 140);
+        await ghostClick(page, 300);
+      }
       await page.close();
+    }
+    async function shopState(page) {
+      return page.evaluate(() => {
+        const card = document.getElementById("pcard");
+        return {
+          href: location.href,
+          hash: location.hash,
+          path: location.pathname,
+          place: (history.state && history.state.place) || "",
+          photo: !!(history.state && history.state.photo),
+          popup: (() => {
+            const el = document.querySelector(".leaflet-popup");
+            if (!el) return false;
+            const b = el.getBoundingClientRect();
+            return b.width > 2 && b.height > 2 && getComputedStyle(el).display !== "none";
+          })(),
+          cardHidden: !card || card.hidden,
+          cardId: (card && card.dataset.id) || "",
+        };
+      });
+    }
+    async function ghostClick(page, waitMs) {
+      const openSel = page.viewport().width < 900 ? "#pcard:not([hidden]) .pshot" : ".leaflet-popup .pshot";
+      await realClick(page, openSel);
+      await page.waitForSelector(".lb:not([hidden])");
+      const spot = await pointOf(page, ".lb-x");
+      const before = await shopState(page);
+      await realClick(page, ".lb-x");
+      await page.waitForFunction(() => document.querySelector(".lb").hidden);
+      await new Promise((r) => setTimeout(r, waitMs));
+      if (page.viewport().hasTouch) await page.touchscreen.tap(spot.x, spot.y);
+      else await page.mouse.click(spot.x, spot.y);
+      await new Promise((r) => setTimeout(r, 250));
+      const after = await shopState(page);
+      const tag = waitMs + "px" + page.viewport().width;
+      assert.strictEqual(after.href, before.href, tag + " url " + after.href);
+      assert.strictEqual(after.hash, before.hash, tag + " hash");
+      assert.ok(after.hash.includes("osaka-006"), tag + " " + after.hash);
+      assert.ok(after.path.endsWith("index.html"), tag + " " + after.path);
+      assert.ok(!after.href.includes("plan.html"), tag + " " + after.href);
+      assert.strictEqual(after.photo, false, tag + " photo state");
+      assert.strictEqual(after.place, "osaka-006", tag + " place " + after.place);
+      if (page.viewport().width < 900) {
+        assert.strictEqual(after.cardHidden, false, tag + " card closed");
+        assert.strictEqual(after.cardId, "osaka-006", tag + " card");
+      } else {
+        assert.strictEqual(after.popup, true, tag + " popup closed");
+      }
+      console.log("ghost", tag, "ok");
     }
     await phone(390, 844, "");
     await phone(360, 640, "lightbox_phone_360.png");
