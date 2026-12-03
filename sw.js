@@ -65,14 +65,20 @@ function tileFetch(req) {
 function isReviewPhoto(url) {
   return url.pathname.indexOf("/data/review-photos/") >= 0;
 }
+let photoWrite = Promise.resolve();
+function saveReviewPhoto(cache, req, res) {
+  const job = photoWrite.then(async () => {
+    await cache.put(req, res);
+    const keys = await cache.keys();
+    if (keys.length > PHOTO_MAX) await Promise.all(keys.slice(0, keys.length - PHOTO_MAX).map((key) => cache.delete(key)));
+  });
+  photoWrite = job.then(() => {}, () => {});
+  return job;
+}
 function reviewPhotoFetch(req) {
-  return caches.open(PHOTO_CACHE).then((c) => c.match(req).then((hit) => {
+  return caches.open(PHOTO_CACHE).then((cache) => cache.match(req).then((hit) => {
     const net = fetch(req).then(async (res) => {
-      if (res && res.ok) {
-        const keys = await c.keys();
-        if (keys.length >= PHOTO_MAX) await c.delete(keys[0]);
-        await c.put(req, res.clone());
-      }
+      if (res && res.ok) await saveReviewPhoto(cache, req, res.clone()).catch(() => {});
       return res;
     });
     if (hit) { net.catch(() => {}); return hit; }
