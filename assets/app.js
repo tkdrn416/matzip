@@ -791,23 +791,40 @@
     if ((r.youtube || []).length) rows.push(["유튜브", r.youtube.join(", ")]);
     (r.dishes || []).forEach((d) => rows.unshift([`🍝 ${d.name}`, `${d.grade === "A" ? "명물" : d.grade === "B" ? "인기 메뉴" : "메뉴에 있음"} — ${d.evidence}`]));
     // 예약·이동 버튼을 맨 위에: 고르고 바로 행동할 수 있게
+    const notice = `${r.notice ? `<div class="notice">⚠️ ${esc(r.notice)}</div>` : ""}
+      ${r.google_status && r.google_status !== "OPERATIONAL" ? `<div class="notice">⚠️ 구글 지도에 「${r.google_status === "CLOSED_TEMPORARILY" ? "임시 휴업" : r.google_status === "CLOSED_PERMANENTLY" ? "폐업" : esc(r.google_status)}」 표시 (${esc(r.google_checked_at || "")} 기준) — 방문 전 확인</div>` : ""}`;
+    const dl = (xs) => `<dl>${xs.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${k === "전화" && r.phone ? `<a href="${telHref(r.phone)}">${esc(telLocal(r.phone))}</a>` : esc(v)}</dd>`).join("")}</dl>`;
+    const tail = `${NOMAP ? "" : `<button class="mapjump" data-act="mapview" data-id="${r.id}">🗺 이 지도에서 위치 보기</button>`}
+      <div class="addr">${esc(r.address_ja)} ${esc(r.address_building || "")}</div>`;
+    // 폰에서 펼친 행이 화면을 다 채우면 같은 끼니의 다음 가게가 사라진다.
+    if (isMobile()) {
+      const CORE = new Set(["가격", "영업", "휴무", "전화"]);
+      const core = rows.filter(([k]) => CORE.has(k));
+      const rest = rows.filter(([k]) => !CORE.has(k));
+      return `${pickBtns(r)}${notice}${dl(core)}
+        <details class="moreinfo"><summary>예약·근처·자세한 정보</summary>
+          ${onlineHtml(r)}${linkBtns(r)}
+          <div class="badges dbadges">${badgesHtml(r)}</div>
+          <div class="why">${esc(r.why)}</div>
+          ${reasonsHtml(r)}
+          ${r.tips ? `<div class="tips">💡 ${esc(r.tips)}</div>` : ""}
+          ${dl(rest)}${nearHtml(r)}${tail}
+        </details>`;
+    }
     return `${pickBtns(r)}${onlineHtml(r)}
-      ${r.notice ? `<div class="notice">⚠️ ${esc(r.notice)}</div>` : ""}
-      ${r.google_status && r.google_status !== "OPERATIONAL" ? `<div class="notice">⚠️ 구글 지도에 「${r.google_status === "CLOSED_TEMPORARILY" ? "임시 휴업" : r.google_status === "CLOSED_PERMANENTLY" ? "폐업" : esc(r.google_status)}」 표시 (${esc(r.google_checked_at || "")} 기준) — 방문 전 확인</div>` : ""}
+      ${notice}
       ${linkBtns(r)}
       <div class="badges dbadges">${badgesHtml(r)}</div>
       <div class="why">${esc(r.why)}</div>
       ${reasonsHtml(r)}
       ${r.tips ? `<div class="tips">💡 ${esc(r.tips)}</div>` : ""}
-      ${(() => { // 자주 보는 정보만 펼쳐 두고 나머지는 '자세한 정보'로
+      ${(() => {
         const MAIN = new Set(["대표메뉴", "가격", "영업", "휴무", "예약", "예약팁", "웨이팅", "한산한 때", "흡연", ...(r.dishes || []).map((d) => `🍝 ${d.name}`)]);
-        const dl = (xs) => `<dl>${xs.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`;
         const main = rows.filter(([k]) => MAIN.has(k)), rest = rows.filter(([k]) => !MAIN.has(k));
         return dl(main) + (rest.length ? `<details class="moreinfo"><summary>자세한 정보 (${rest.map(([k]) => k).slice(0, 4).join("·")}${rest.length > 4 ? " 등" : ""})</summary>${dl(rest)}</details>` : "");
       })()}
       ${nearHtml(r)}
-      ${NOMAP ? "" : `<button class="mapjump" data-act="mapview" data-id="${r.id}">🗺 이 지도에서 위치 보기</button>`}
-      <div class="addr">${esc(r.address_ja)} ${esc(r.address_building || "")}</div>`;
+      ${tail}`;
   }
 
   // 모바일 지도 팝업용: 가장 중요한 두 버튼만 (예약 또는 전화 + 길찾기)
@@ -865,7 +882,8 @@
     const c = commonsOf(r);
     if (!c) return "";
     const kind = c.kind === "generic" ? "예시 그림 · " : "";
-    return `<div class="pcredit">${kind}<a href="${esc(c.file)}" target="_blank" rel="noopener">${esc(c.author || "작가 미상")} · ${esc(c.license)}</a></div>`;
+    const cap = c.caption ? `<div class="pcap">${esc(c.caption)}</div>` : "";
+    return `${cap}<div class="pcredit">${kind}<a href="${esc(c.file)}" target="_blank" rel="noopener">${esc(c.author || "작가 미상")} · ${esc(c.license)}</a></div>`;
   }
   function creditHtml(meta) {
     if (!meta || typeof meta.googleMapsUri !== "string" || meta.googleMapsUri.indexOf("https://") !== 0) return "";
@@ -880,6 +898,7 @@
     return `<div class="pattr">사진 ${authors}${authors ? " · " : ""}<a href="${esc(meta.googleMapsUri)}" target="_blank" rel="noopener">Google Maps에서 사진</a></div>`;
   }
   function attachCredit(r, box) {
+    if (commonsOf(r)) return;
     const base = photoProxy();
     if (!base || !r || !r.google_place_id || !box) return;
     fetch(base + "/photo/" + encodeURIComponent(r.google_place_id) + "?meta=1", { credentials: "omit" })
@@ -902,7 +921,9 @@
   }
   function foodText(r, withJa) {
     const g = window.TripLib ? TripLib.glance(r) : { gloss: "", yen: "" };
-    return dishLine(r, withJa)
+    const lead = String(r.dish || "").trim().split(/[(\/（]/)[0].trim();
+    const leads = !!(g.gloss && lead && g.gloss.startsWith(lead));
+    return (leads ? "" : dishLine(r, withJa))
       + (g.gloss ? `<div class="serves">${esc(g.gloss)}</div>` : "")
       + (g.yen ? `<div class="yen">${esc(g.yen)}</div>` : "");
   }
@@ -920,6 +941,8 @@
     return (line ? `<div class="facts">${esc(line)}</div>` : "") + (withDots === false ? "" : tripDots(r)) + (cue ? `<div class="arrive">${esc(cue)}</div>` : "");
   }
   function foodAlt(r) {
+    const c = commonsOf(r);
+    if (c && c.caption) return c.caption;
     return r.dish || r.category || r.name_ko || "대표 메뉴";
   }
   function thumbHtml(r) {
@@ -1435,6 +1458,7 @@
       attachCredit(open, ol.querySelector(".more .pphoto"));
     }
     armThumbs(ol);
+    syncMealCompact();
   }
 
   const FLT_LS = "matzip:filters";
@@ -1497,6 +1521,18 @@
     cluster.zoomToShowLayer(m, () => { map.panTo(m.getLatLng()); setSel(id); });
     pushPlace(id);
   }
+  function openLinkedPlace(id) {
+    const r = R.find((x) => x.id === id);
+    if (!r || !markers.has(id)) return;
+    const early = $("shopEarly");
+    if (early) early.hidden = true;
+    if (USE_CARD) {
+      if (curMode() !== "map") setViewMode("map");
+      showCard(r);
+      return;
+    }
+    openPlace(id, true);
+  }
   function openPlace(id, scrollList) {
     const m = markers.get(id);
     if (!m) return;
@@ -1514,8 +1550,7 @@
     if (listOnly()) {
       if (state.open !== id) { state.open = id; renderList(current); }
       pushPlace(id);
-      const el = document.querySelector(`.item[data-id="${id}"]`);
-      if (el) el.scrollIntoView({ block: "start" });
+      scrollAbovePill(document.querySelector(`.item[data-id="${id}"]`));
       return;
     }
     map.setView([r.lat, r.lng], Math.max(map.getZoom(), 16), { animate: false });
@@ -1548,6 +1583,10 @@
     const d = state.me ? map.distance(state.me, [r.lat, r.lng]) : null;
     const card = $("pcard");
     const src = photoSrc(r);
+    const reachBits = [];
+    if (r.hours) reachBits.push(`<span>${esc(r.hours)}</span>`);
+    if (r.phone) reachBits.push(`<a href="${telHref(r.phone)}">📞 ${esc(telLocal(r.phone))}</a>`);
+    const reach = reachBits.length ? `<div class="pc-reach">${reachBits.join("")}</div>` : "";
     card.innerHTML = `<button class="pc-x" data-pc="close" aria-label="닫기">✕</button>
       ${src ? `<div class="pc-photo"><img class="food" alt="${esc(foodAlt(r))}" loading="lazy" decoding="async" src="${esc(src)}">${commonsCredit(r)}</div>` : ""}
       <div class="pc-h"><span class="pc-em" style="background:${c.color}22">${c.emoji}</span>
@@ -1555,11 +1594,12 @@
           <div class="pc-m">${esc(r.area)} · ${esc(r.category)} · ${YEN[r.price_level] || ""}${d != null ? ` · ${walk(d)}` : ""}</div></div>
         ${tbScore(r)}</div>
       ${foodText(r, true)}
+      ${reach}
       ${factsHtml(r)}
       ${pickBtns(r)}
+      <div class="pc-btns">${act}<a class="cta nav" href="${esc(dirUrl(r))}" target="_blank" rel="noopener">🧭 길찾기</a><button class="cta more" data-pc="more">📖 자세히</button><button class="cta pc-fav ${fav.has(r.id) ? "on" : ""}" data-pc="fav" aria-label="찜">${fav.has(r.id) ? "♥ 찜함" : "♡ 찜"}</button></div>
       <div class="badges">${badgesHtml(r, 4)}</div>
-      <div class="pc-why">${esc(r.why)}</div>
-      <div class="pc-btns">${act}<a class="cta nav" href="${esc(dirUrl(r))}" target="_blank" rel="noopener">🧭 길찾기</a><button class="cta more" data-pc="more">📖 자세히</button><button class="cta pc-fav ${fav.has(r.id) ? "on" : ""}" data-pc="fav" aria-label="찜">${fav.has(r.id) ? "♥ 찜함" : "♡ 찜"}</button></div>`;
+      <div class="pc-why">${esc(r.why)}</div>`;
     if (curMode() === "split") setViewMode("map"); // 작은 지도에선 카드가 잘림 → 지도 크게
     card.hidden = false;
     card.dataset.id = r.id;
@@ -1617,8 +1657,10 @@
         return;
       }
       const r = R.find((x) => x.id === id);
-      if (USE_CARD && curMode() !== "list") showCard(r, true);
-      else {
+      if (USE_CARD) {
+        if (curMode() !== "map") setViewMode("map");
+        showCard(r, true);
+      } else {
         state.open = id;
         renderList(current);
         const el = document.querySelector(`.item[data-id="${id}"] .more`) || document.querySelector(`.item[data-id="${id}"]`);
@@ -2018,13 +2060,24 @@
   renderChips = function () { _renderChips(); syncMore(); };
 
   // 모바일 보기: split(지도+목록) / map(지도 크게) / list(목록 크게)
+  function mealListShort() {
+    if (!PHONE || !window.TripLib) return false;
+    if (TripLib.readMeal(localStorage).kind !== "slot") return false;
+    return TripLib.showMealListFirst(current.length);
+  }
+  function syncMealCompact() {
+    const on = mealListShort() && curMode() === "list";
+    document.body.classList.toggle("mealcompact", on);
+  }
   function setViewMode(mode) {
     document.body.classList.toggle("listbig", mode === "list");
     document.body.classList.toggle("mapbig", mode === "map");
     document.querySelectorAll("#viewSeg [data-view]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === mode)));
     if (mode !== "list") setTimeout(() => map.invalidateSize(), 60);
     if (mode === "list") hideCard();
+    syncMealCompact();
   }
+  window.addEventListener("resize", () => syncMealCompact());
   const setListBig = (on) => setViewMode(on ? "list" : "split");
   const curMode = () => (document.body.classList.contains("mapbig") ? "map" : document.body.classList.contains("listbig") ? "list" : "split");
   document.querySelectorAll("#viewSeg [data-view]").forEach((b) => b.addEventListener("click", () => setViewMode(curMode() === b.dataset.view ? "split" : b.dataset.view)));
@@ -2716,7 +2769,9 @@
     setTimeout(openTrip, 300);
   })();
   update(); if (state.tripDay) fitTrip();
-  if (PHONE && !NOMAP) {
+  const hash = decodeURIComponent(location.hash.slice(1));
+  const linked = !!(hash && markers.has(hash));
+  if (PHONE && !NOMAP && !linked) {
     const mealOn = window.TripLib && TripLib.readMeal(localStorage).kind === "slot";
     if (mealOn && TripLib.showMealListFirst(current.length)) { setViewMode("list"); renderList(current); }
     else setViewMode("map");
@@ -2756,11 +2811,27 @@
       });
       return out;
     };
+    window.MATZIP_SETTLE = () => new Promise((resolve) => {
+      let timer = null;
+      const finish = () => {
+        map.off("moveend", arm);
+        map.off("zoomend", arm);
+        requestAnimationFrame(() => requestAnimationFrame(resolve));
+      };
+      const arm = () => {
+        clearTimeout(timer);
+        timer = setTimeout(finish, 280);
+      };
+      map.on("moveend", arm);
+      map.on("zoomend", arm);
+      arm();
+    });
   }
-  const hash = decodeURIComponent(location.hash.slice(1));
-  if (hash && markers.has(hash)) setTimeout(() => openPlace(hash, true), 100);
+  if (linked) setTimeout(() => openLinkedPlace(hash), 100);
   window.addEventListener("hashchange", () => {
     const h = decodeURIComponent(location.hash.slice(1));
-    if (markers.has(h) && !markers.get(h).isPopupOpen()) openPlace(h, true);
+    if (!markers.has(h) || markers.get(h).isPopupOpen()) return;
+    if (USE_CARD) openLinkedPlace(h);
+    else openPlace(h, true);
   });
 })();

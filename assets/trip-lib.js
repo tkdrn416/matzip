@@ -505,14 +505,26 @@
     let out = String(text || "");
     const terms = FOOD_GLOSS.slice().sort((a, b) => b[0].length - a[0].length);
     terms.forEach(([term, gloss]) => {
-      if (!term || out.indexOf(gloss) >= 0) return;
+      if (!term) return;
       let from = 0;
       while (from < out.length) {
         const i = out.indexOf(term, from);
         if (i < 0) return;
         const covered = terms.some(([t]) => t !== term && t.length > term.length && i >= t.length - term.length && out.slice(i - (t.length - term.length), i + term.length) === t);
         const nxt = out.charAt(i + term.length);
-        if (!covered && nxt !== "(" && nxt !== "（") {
+        // 일본어 괄호만 있으면 뜻이 줄 끝에 가려진다. 한글 뜻을 괄호 앞에 붙인다.
+        if (!covered && (nxt === "(" || nxt === "（")) {
+          const closeCh = nxt === "(" ? ")" : "）";
+          const close = out.indexOf(closeCh, i + term.length + 1);
+          if (close >= 0) {
+            const inside = out.slice(i + term.length + 1, close);
+            if (!inside.includes(gloss) && !/[가-힣]/.test(inside)) {
+              out = out.slice(0, i + term.length + 1) + gloss + "·" + inside + out.slice(close);
+            }
+          }
+          return;
+        }
+        if (!covered && out.indexOf(gloss) < 0) {
           out = out.slice(0, i + term.length) + "(" + gloss + ")" + out.slice(i + term.length);
           return;
         }
@@ -520,6 +532,24 @@
       }
     });
     return out;
+  }
+  function yenFigures(s) {
+    return String(s || "").match(/\d[\d,]*(?:~\d[\d,]*)?\s*엔/g) || [];
+  }
+  // 문장에 이미 있는 금액은 가격 줄에서 빼서 1,380엔을 두 번 쓰지 않는다.
+  function yenKept(sentence, note) {
+    const noteStr = String(note || "").trim();
+    if (!noteStr) return "";
+    const have = new Set(yenFigures(sentence).map((x) => x.replace(/\s+/g, "")));
+    if (!have.size) return noteStr;
+    return noteStr.split(/\s*·\s*/).filter((part) => {
+      const figs = yenFigures(part).map((x) => x.replace(/\s+/g, ""));
+      if (!figs.length) return true;
+      return figs.some((f) => !have.has(f));
+    }).join(" · ").trim();
+  }
+  function dishLead(dish) {
+    return String(dish || "").trim().split(/[(\/（]/)[0].trim();
   }
   function hangulRun(s) {
     return (String(s || "").match(/[가-힣]+/g) || []).join("");
@@ -535,8 +565,8 @@
     const sentence = serves || (sig && sig !== dish ? sig : "");
     const base = sentence || dish;
     const gloss = glossBare(base);
-    if (!gloss || gloss === dish || hangulRun(gloss) === hangulRun(dish)) return { gloss: "", yen };
-    return { gloss, yen };
+    const shown = gloss && gloss !== dish && hangulRun(gloss) !== hangulRun(dish) ? gloss : "";
+    return { gloss: shown, yen: yenKept(shown, yen) };
   }
   function showMealListFirst(n) {
     return n > 0 && n <= 8;
@@ -545,11 +575,13 @@
     if (!r || !r.name_ko) return null;
     const st = slot && slot.date ? dayStatus(r, slot.date, toMin(slot.time)) : null;
     const g = glance(r);
+    const gloss = r.gloss || g.gloss;
+    const lead = dishLead(r.dish);
     return {
       name: r.name_ko,
-      dish: pointLine(r),
-      gloss: r.gloss || g.gloss,
-      yen: r.price_note || g.yen,
+      dish: gloss && lead && String(gloss).startsWith(lead) ? "" : pointLine(r),
+      gloss: gloss,
+      yen: (r.serves || r.signature) ? g.yen : (r.price_note || g.yen || ""),
       book: r.reservation || "",
       when: st && slot ? `${slot.label} ${st.t}` : "",
       closed: !!(st && st.s === "x"),

@@ -25,7 +25,8 @@ window.MATZIP_COMMONS = {
     "author": "Kykk wiki",
     "license": "CC0",
     "file": "https://commons.wikimedia.org/wiki/File:Sabazushi_Izuju.jpg",
-    "kind": "place"
+    "kind": "place",
+    "caption": "사바즈시 · 2026.4 중단"
   },
   "kyoto-027": {
     "src": "https://upload.wikimedia.org/wikipedia/commons/8/82/CurryUdon_HinodeUdon.jpg",

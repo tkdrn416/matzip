@@ -130,13 +130,13 @@ async function main() {
       }, dy);
       await new Promise((r) => setTimeout(r, 40));
     }
-    await new Promise((r) => setTimeout(r, 800));
+    await page.evaluate(() => window.MATZIP_SETTLE());
   }
 
   const centers = [[34.67, 135.5, 12], [35.011, 135.768, 14], [34.685, 135.843, 14]];
   for (const [lat, lng, z] of centers) {
     await page.evaluate((lat, lng, z) => window.MATZIP_VIEW(lat, lng, z), lat, lng, z);
-    await new Promise((r) => setTimeout(r, 400));
+    await page.evaluate(() => window.MATZIP_SETTLE());
     const before = await measure();
     await wheels(-100);
     const inn = await measure();
