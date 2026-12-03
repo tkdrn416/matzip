@@ -220,6 +220,8 @@
   // 묶음(클러스터): 많이 확대할수록 작은 반경으로 → 의미 없는 "2"·"3" 묶음이 줄어듦. 묶음 안 최고 타베로그 점수도 표시
   const cluster = L.markerClusterGroup({
     showCoverageOnHover: false, disableClusteringAtZoom: 15, spiderfyOnMaxZoom: true,
+    // 묶음이 풀릴 때 핀을 중심에서 날려 보내는 애니메이션은 휠 줌 동안 좌표를 벗어난다. 묶음은 유지하고 이동만 즉시.
+    animate: false,
     maxClusterRadius: (z) => (z <= 13 ? 40 : 26),
     iconCreateFunction: (cl) => {
       const ms = cl.getAllChildMarkers();
