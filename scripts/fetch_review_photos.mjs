@@ -214,18 +214,41 @@ function aliasesOf(place) {
   return out;
 }
 
-// 영문·로마자 별칭. 짧은 이름은 제목의 영문과 똑같을 때만, 가게 한자가 같이 있으면 그 말도 본다.
-function aliasMatch(title, extras, nameJa) {
-  const titleLatin = latinKey(placeTitle(title));
-  const ja = norm(nameJa).replace(/[\s・･\-－−]/g, "");
-  const blob = placeTitle(title).replace(/[\s・･\-－−]/g, "");
-  const jaHit = ja.length >= 1 && blob.includes(ja);
+function latinTokens(s) {
+  return norm(placeTitle(s)).normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().match(/[a-z0-9]+/g) || [];
+}
+
+// 음식 종류와 지명은 그 말만으로 가게를 가리지 못한다.
+const GENERIC_LATIN = new Set(`
+  coffee cafe cafes kissaten tea matcha bar restaurant dining shop store
+  tempura tenpura sushi ramen udon soba sakura
+  izakaya yakiniku yakitori wagyu unagi tofu yuba
+  okonomiyaki takoyaki katsu tonkatsu kushikatsu kaiseki
+  curry gyoza steak bakery noodle noodles wagashi dessert sweets
+  kyoto osaka kobe nara gion namba nanba umeda arashiyama
+  kitahama sennichimae shinsaibashi dotonbori doutonbori kuromon
+  nishiki kawaramachi pontocho tennoji honmachi shijo
+`.split(/\s+/).filter(Boolean));
+
+function distinctiveTokens(tokens) {
+  return tokens.filter((t) => t.length >= 3 && !/^\d+$/.test(t) && !GENERIC_LATIN.has(t));
+}
+
+// 별칭만으로 맞출 때는 별칭의 토큰이 통째로 있어야 한다. 이어 붙인 글자의 부분 일치는 받지 않는다.
+// 커피·덴푸라·사쿠라·아라시야마처럼 어디서나 나오는 말이 이름의 전부이거나 그것만 남으면 거른다.
+function aliasMatch(title, extras) {
+  const titleTokens = latinTokens(title);
+  if (!titleTokens.length) return false;
+  const titleSet = new Set(titleTokens);
+  const titleKey = titleTokens.join("");
   for (const extra of extras || []) {
-    const key = latinKey(extra);
-    if (key.length < 3 || !titleLatin) continue;
-    if (titleLatin === key) return true;
-    if (key.length >= 6 && titleLatin.length >= 6 && (titleLatin.includes(key) || key.includes(titleLatin))) return true;
-    if (jaHit && titleLatin.includes(key)) return true;
+    const aliasTokens = latinTokens(extra);
+    const distinct = distinctiveTokens(aliasTokens);
+    if (!distinct.length) continue;
+    const aliasKey = aliasTokens.join("");
+    const glued = titleKey.length >= 3 && titleKey === aliasKey;
+    const full = distinct.every((t) => titleSet.has(t));
+    if (glued || full) return true;
   }
   return false;
 }
@@ -298,10 +321,15 @@ function selfTest() {
     ["芳汕", "京都府京都市西京区嵐山中尾下町", "手打ち蕎麦 芳汕 - Google マップ", "住所: 日本、〒616-0004 京都府京都市西京区嵐山中尾下町", "address", { lat: 35.010445, lng: 135.679123 }, { lat: 35.014792, lng: 135.679123 }],
     ["芳汕", "京都府京都市西京区嵐山中尾下町", "手打ち蕎麦 芳汕 - Google マップ", "住所: 日本、〒616-0004 京都府京都市西京区嵐山中尾下町", "address", { lat: 35.010445, lng: 135.679123 }, null],
     ["芳汕", "京都府京都市西京区嵐山中尾下町", "手打ち蕎麦 芳汕 - Google マップ", "住所: 日本、〒616-0004 京都府京都市西京区嵐山中尾下町", "photos", { lat: 35.010445, lng: 135.679123 }, { lat: 35.01060, lng: 135.67920 }],
+    ["アラビヤコーヒー", "大阪府大阪市中央区難波1-6-7", "Coffee - Google マップ", "住所: 日本、〒542-0076 大阪府大阪市中央区難波２−３", "address", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }, ["Arabiya Coffee"]],
+    ["天婦羅処 京林泉", "京都府京都市下京区烏丸通塩小路下ル東塩小路町901", "Tempura - Google マップ", "住所: 日本、〒600-8216 京都府京都市下京区東塩小路町５", "address", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }, ["Tempura-dokoro Kyorinsen"]],
+    ["嵐山よしむら", "京都府京都市右京区嵯峨天龍寺芒ノ馬場町3", "Arashiyama - Google マップ", "住所: 日本、〒616-8385 京都府京都市右京区嵯峨天龍寺芒ノ馬場町５", "address", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }, ["Arashiyama Yoshimura"]],
+    ["櫻バー", "京都府京都市東山区大和大路通五条上ル山崎町376", "Sakura - Google マップ", "住所: 日本、〒605-0811 京都府京都市東山区山崎町３８０", "address", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }, ["Sakura Bar"]],
+    ["アラビカ京都 嵐山", "京都府京都市右京区嵯峨天龍寺芒ノ馬場町3-47", "% ARABICA Kyoto Arashiyama - Google マップ", "住所: 日本、〒616-8385 京都府京都市右京区嵯峨天龍寺芒ノ馬場町３−４７", "photos", null, null, ["% Arabica Kyoto Arashiyama"]],
   ];
   let bad = 0;
-  for (const [name, addr, title, gaddr, want, shopLL, googleLL] of cases) {
-    const got = decide(name, addr, title, gaddr, shopLL, googleLL);
+  for (const [name, addr, title, gaddr, want, shopLL, googleLL, extras] of cases) {
+    const got = decide(name, addr, title, gaddr, shopLL, googleLL, extras);
     if (got !== want) {
       bad++;
       console.error("FAIL", name, got, "want", want);
@@ -393,9 +421,16 @@ function selfTest() {
     "住所: 日本、〒600-8711 京都府京都市下京区東塩小路町９０１",
     null, null,
   );
-  if (arabica !== "photos" || fuku !== "photos" || sen !== "photos" || morita !== "photos") {
+  const arabicaFar = decide(
+    "アラビカ京都 嵐山", "京都府京都市右京区嵯峨天龍寺芒ノ馬場町3-47",
+    "% ARABICA Kyoto Arashiyama - Google マップ",
+    "住所: 日本、〒616-8385 京都府京都市右京区嵯峨天龍寺芒ノ馬場町９９",
+    { lat: 35.010445, lng: 135.679123 }, { lat: 35.014792, lng: 135.679123 },
+    ["% Arabica Kyoto Arashiyama"],
+  );
+  if (arabica !== "photos" || fuku !== "photos" || sen !== "photos" || morita !== "photos" || arabicaFar !== "address") {
     bad++;
-    console.error("FAIL alias", arabica, fuku, sen, morita);
+    console.error("FAIL alias", arabica, fuku, sen, morita, arabicaFar);
   }
   if (bad) process.exit(1);
   console.log("self-test ok", cases.length);
