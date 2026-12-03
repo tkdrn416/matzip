@@ -35,6 +35,7 @@ jobs:
           python3 scripts/test_dishes.py
           python3 scripts/test_google_photos.py
           python3 scripts/test_place_ids.py
+          node scripts/fetch_review_photos.mjs --self-test
           python3 scripts/google_photos.py --self-test
           python3 scripts/google_photos.py --mock scripts/fixtures/photos_mock.json
           python3 scripts/build.py --offline
@@ -43,6 +44,7 @@ jobs:
           npx --yes puppeteer@24.15.0 browsers install chrome
           npm install --prefix /tmp/pinzoom puppeteer-core@24
           NODE_PATH=/tmp/pinzoom/node_modules node scripts/test_pinzoom.js
+          NODE_PATH=/tmp/pinzoom/node_modules node scripts/test_review_photo_cache.js
       - name: 워커 채점 검사
         working-directory: worker
         run: |

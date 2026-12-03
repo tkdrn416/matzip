@@ -1,7 +1,7 @@
 // 오프라인 지원: 한 번 열어 두면 로밍이 끊겨도 목록·상세가 열리도록 앱 파일과 데이터를 저장.
 // 한국어 지도(OpenFreeMap) 타일은 본 적 있는 구역만 따로 저장(최대 TILE_MAX개) → 로밍이 끊겨도 가 본 동네 지도는 보임.
 // 구글 지도 타일과 Places 음식 사진(lh3.googleusercontent.com, 짧은 주소)은 약관상 저장하지 않음. GitHub Pages 등 https 에서만 동작.
-const CACHE = "matzip-v50";
+const CACHE = "matzip-v51";
 const MAP_SHELL = [
   "./assets/vendor/leaflet/leaflet.css",
   "./assets/vendor/leaflet/MarkerCluster.css",
@@ -13,6 +13,8 @@ const MAP_SHELL = [
   "./assets/vendor/maplibre/leaflet-maplibre-gl.js",
 ];
 const TILE_CACHE = "matzip-tiles-v1";
+const PHOTO_CACHE = "matzip-review-photos-v1";
+const PHOTO_MAX = 48;
 const TILE_MAX = 1500;
 const TILE_HOSTS = ["tiles.openfreemap.org", "cdn.jsdelivr.net"]; // 지도 타일 + 웹폰트(Pretendard)
 const SHELL = [
@@ -38,7 +40,7 @@ self.addEventListener("install", (e) => {
   })());
 });
 self.addEventListener("activate", (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE && k !== TILE_CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE && k !== TILE_CACHE && k !== PHOTO_CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 let putCount = 0;
 async function trimTiles() {
@@ -60,10 +62,34 @@ function tileFetch(req) {
     return net;
   }));
 }
+function isReviewPhoto(url) {
+  return url.pathname.indexOf("/data/review-photos/") >= 0;
+}
+let photoWrite = Promise.resolve();
+function saveReviewPhoto(cache, req, res) {
+  const job = photoWrite.then(async () => {
+    await cache.put(req, res);
+    const keys = await cache.keys();
+    if (keys.length > PHOTO_MAX) await Promise.all(keys.slice(0, keys.length - PHOTO_MAX).map((key) => cache.delete(key)));
+  });
+  photoWrite = job.then(() => {}, () => {});
+  return job;
+}
+function reviewPhotoFetch(req) {
+  return caches.open(PHOTO_CACHE).then((cache) => cache.match(req).then((hit) => {
+    const net = fetch(req).then(async (res) => {
+      if (res && res.ok) await saveReviewPhoto(cache, req, res.clone()).catch(() => {});
+      return res;
+    });
+    if (hit) { net.catch(() => {}); return hit; }
+    return net;
+  }));
+}
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET") return;
   if (TILE_HOSTS.includes(url.hostname)) { e.respondWith(tileFetch(e.request)); return; }
+  if (url.origin === location.origin && isReviewPhoto(url)) { e.respondWith(reviewPhotoFetch(e.request)); return; }
   // Places 사진 프록시와 lh3 짧은 주소는 캐시하지 않는다. 워커가 다른 출처여도, 같은 출처에 붙어 있어도 저장하지 않는다.
   if (url.hostname === "lh3.googleusercontent.com" || url.pathname.indexOf("/photo/") === 0) return;
   if (url.origin !== location.origin) return;
