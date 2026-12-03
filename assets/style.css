@@ -118,6 +118,14 @@ a { color: #1d70b8; }
 .pin.fav::after { content: "♥"; position: absolute; top: -6px; right: -6px; font-size: 12px; color: var(--accent); background: #fff; border-radius: 50%; width: 16px; height: 16px; display: grid; place-items: center; box-shadow: 0 1px 2px #0005; }
 .pin-wrap { position: relative; }
 .leaflet-marker-icon.pin-wrap { position: absolute; }
+/* 휠·핀치 확대는 줌 값이 먼저 바뀌고, 핀과 지도 캔버스의 transform을 0.25초 동안 이징한다.
+   그 사이 핀이 좌표에서 미끄러졌다가 zoomend에 튕긴다. 위치는 매 프레임 지도와 같이 두고 이징만 끈다. */
+.leaflet-zoom-anim .leaflet-marker-icon,
+.leaflet-zoom-anim .leaflet-marker-shadow,
+.leaflet-zoom-anim .maplibregl-canvas.leaflet-zoom-animated {
+  /* leaflet.css가 이 파일보다 뒤에 붙으므로 이징을 확실히 끈다 */
+  transition: none !important;
+}
 .me-dot { width: 16px; height: 16px; border-radius: 50%; background: #1d70b8; border: 3px solid #fff; box-shadow: 0 0 0 6px #1d70b833; }
 
 /* popup */
