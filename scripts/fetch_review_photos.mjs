@@ -370,14 +370,33 @@ function metersBetween(a, b) {
 
 const COORD_M = 60;
 
-// 60m(지번이 아닌) 길에서는 제목이 가게의 고유 이름 전체를 포함해야 한다.
-// 보통 말과 지명을 뺀 뒤에 남은 이름이 제목에 없으면, 제목은 가게 이름의 일부일 뿐이다.
+// 지명·업종은 가게 이름에서 떼지 않는다. 60m에서는 제목이 그 이름 전체, 또는 별칭 하나를 통째로 품어야 한다.
+function flatName(s) {
+  return kata(norm(placeTitle(s)).replace(/[（）()「」『』・･\-－−—~〜/／ー\s]/g, ""))
+    .replace(/[A-Za-z]/g, (ch) => ch.toLowerCase());
+}
+
+function titleSide(s) {
+  let t = flatName(s);
+  t = t.replace(/(総本店|本店|支店|分店|本館|別館|本舗)$/g, "");
+  if (t.endsWith("専門店")) t = t.replace(/専門店$/, "");
+  else t = t.replace(/店$/g, "");
+  return t;
+}
+
+function aliasStandsAlone(extra) {
+  const tokens = latinTokens(extra);
+  if (tokens.length && distinctiveTokens(tokens).length) return true;
+  return hasDistinctive(distinctiveParts(extra));
+}
+
 function titleHoldsShop(name, title, extras) {
-  const titleKey = squeeze(title || "");
-  const covered = (parts) => parts.length > 0 && parts.every((p) => titleKey.includes(p));
-  if (covered(distinctiveParts(name))) return true;
+  const keys = [flatName(title), titleSide(title)];
+  const hit = (needle) => needle.length >= 2 && keys.some((key) => key.includes(needle));
+  if (hit(flatName(name))) return true;
   for (const extra of extras || []) {
-    if (covered(distinctiveParts(extra))) return true;
+    if (!aliasStandsAlone(extra)) continue;
+    if (hit(flatName(extra))) return true;
   }
   return false;
 }
@@ -461,6 +480,14 @@ function selfTest() {
     ["とんかつ みな斗", "大阪府大阪市浪速区日本橋1-5-21", "とんかつ - Google マップ", "住所: 日本、〒556-0005 大阪府大阪市浪速区日本橋２−１", "address", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }],
     ["とんかつ ふじ井", "大阪府大阪市旭区千林1-5-21", "とんかつ - Google マップ", "住所: 日本、〒535-0012 大阪府大阪市旭区千林２−１", "address", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }],
     ["とんかつ マンジェ", "大阪府八尾市1-5-21", "とんかつ - Google マップ", "住所: 日本、〒581-0000 大阪府八尾市２−１", "address", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }],
+    ["大阪餃子", "大阪府大阪市中央区難波1-5-21", "餃子 - Google マップ", "住所: 日本、〒542-0076 大阪府大阪市中央区難波２−１", "address", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }],
+    ["京都餃子", "京都府京都市下京区四条通1-5-21", "餃子 - Google マップ", "住所: 日本、〒600-0000 京都府京都市下京区四条通２−１", "address", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }],
+    ["梅田餃子", "大阪府大阪市北区梅田1-5-21", "餃子 - Google マップ", "住所: 日本、〒530-0001 大阪府大阪市北区梅田２−１", "address", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }],
+    ["京都おでん", "京都府京都市下京区四条通1-5-21", "おでん - Google マップ", "住所: 日本、〒600-0000 京都府京都市下京区四条通２−１", "address", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }],
+    ["大阪おでん", "大阪府大阪市中央区難波1-5-21", "おでん - Google マップ", "住所: 日本、〒542-0076 大阪府大阪市中央区難波２−１", "address", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }],
+    ["梅田おでん", "大阪府大阪市北区梅田1-5-21", "おでん - Google マップ", "住所: 日本、〒530-0001 大阪府大阪市北区梅田２−１", "address", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }],
+    ["京都天丼", "京都府京都市下京区四条通1-5-21", "天丼 - Google マップ", "住所: 日本、〒600-0000 京都府京都市下京区四条通２−１", "address", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }],
+    ["梅田パフェ", "大阪府大阪市北区梅田1-5-21", "パフェ - Google マップ", "住所: 日本、〒530-0001 大阪府大阪市北区梅田２−１", "address", { lat: 34.66400, lng: 135.52800 }, { lat: 34.664153, lng: 135.52800 }],
   ];
   let bad = 0;
   for (const [name, addr, title, gaddr, want, shopLL, googleLL, extras] of cases) {
