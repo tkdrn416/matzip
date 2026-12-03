@@ -429,9 +429,12 @@
   R.forEach((r) => {
     const m = L.marker(POS.get(r.id) || [r.lat, r.lng], { icon: pinIcon(r), title: r.name_ko, keyboard: false, riseOnHover: true, zIndexOffset: r.legend_level * 100, score: Number(r.tabelog_score) || 0, region: r.region });
     if (USE_CARD) m.on("click", () => showCard(r));
-    else m.bindPopup(() => popupHtml(r), { maxWidth: 320, minWidth: 260, maxHeight: Math.max(240, map.getSize().y - 72), autoPanPaddingTopLeft: [24, 48], autoPanPaddingBottomRight: [24, 28], keepInView: true });
+    else m.bindPopup(() => popupHtml(r), { maxWidth: 320, minWidth: 260, maxHeight: Math.max(240, map.getSize().y - 96), autoPan: false, keepInView: false });
     m.on("popupopen", () => {
+      fitPopup(m);
       requestAnimationFrame(() => fitPopup(m));
+      const imgs = m.getPopup() && m.getPopup().getElement();
+      if (imgs) imgs.querySelectorAll("img").forEach((img) => { if (!img.complete) img.addEventListener("load", () => fitPopup(m), { once: true }); });
       pushPlace(r.id);
       if (state.open !== r.id) {
         state.open = r.id;
@@ -441,17 +444,59 @@
       }
       highlight(r.id);
     });
+    m.on("popupclose", () => {
+      const pop = m.getPopup();
+      if (!pop) return;
+      pop.options.offset = L.point(0, 7);
+      pop.options.maxHeight = Math.max(240, map.getSize().y - 96);
+      const el = pop.getElement();
+      if (el) el.classList.remove("popup-below");
+    });
     markers.set(r.id, m);
   });
 
-  // 팝업은 핀 위로 열린다. 핀이 화면 가운데면 가게 이름과 금액이 창 밖으로 나가므로, 그 줄이 지도 안에 보이게 지도를 민다.
+  // 팝업은 기본적으로 핀 위로 열린다. 핀이 지도 위쪽이면 그 자리로는 가게 이름과 금액이 창 밖으로 나가므로 아래로 연다.
+  // 그 밖의 자리는 지도를 옮긴다. panBy는 팝업이 열리는 중에 중심을 그대로 두는 일이 있어 setView를 쓴다.
+  function shiftMap(dx, dy) {
+    if (Math.abs(dx) < 2 && Math.abs(dy) < 2) return;
+    if (map._panAnim && map._panAnim.stop) map._panAnim.stop();
+    const zoom = map.getZoom();
+    const pt = map.latLngToContainerPoint(map.getCenter()).add([dx, dy]);
+    map.setView(map.containerPointToLatLng(pt), zoom, { animate: false });
+  }
   function fitPopup(m) {
-    const el = m.getPopup() && m.getPopup().getElement();
-    if (!el) return;
+    const pop = m.getPopup();
+    const el = pop && pop.getElement();
+    if (!el || pop._fitting || !el.offsetHeight) return;
     const mapBox = map.getContainer().getBoundingClientRect();
-    const padT = 12, padB = 16, padX = 12;
+    let padTop = mapBox.top + 12;
+    document.querySelectorAll("#foodbar, .leaflet-control-zoom, .leaflet-control-layers").forEach((node) => {
+      const r = node.getBoundingClientRect();
+      if (r.height > 2 && r.bottom > padTop && r.top < mapBox.top + 140) padTop = r.bottom + 8;
+    });
+    const padBot = mapBox.bottom - 12;
+    const pin = m.getElement && m.getElement();
+    const pinBox = pin && pin.getBoundingClientRect();
     let box = el.getBoundingClientRect();
-    const room = mapBox.height - padT - padB;
+    const spaceAbove = pinBox ? pinBox.top - padTop : mapBox.height;
+    const spaceBelow = pinBox ? padBot - pinBox.bottom : 0;
+    if (!el.classList.contains("popup-below") && box.top < padTop && pinBox && spaceAbove < box.height && spaceBelow > spaceAbove) {
+      const content = el.querySelector(".leaflet-popup-content");
+      const extra = content ? box.height - content.getBoundingClientRect().height : 36;
+      pop._fitting = true;
+      try {
+        pop.options.maxHeight = Math.max(180, Math.floor(spaceBelow - extra - 8));
+        const cur = pop.options.offset || L.point(0, 7);
+        const drop = (pinBox.bottom + 10) - box.top;
+        pop.options.offset = L.point(cur.x || 0, (cur.y || 0) + drop);
+        el.classList.add("popup-below");
+        pop.update();
+        const contentNow = el.querySelector(".leaflet-popup-content");
+        if (contentNow) contentNow.scrollTop = 0;
+      } finally { pop._fitting = false; }
+      box = el.getBoundingClientRect();
+    }
+    const room = padBot - padTop;
     if (box.height > room) {
       const content = el.querySelector(".leaflet-popup-content");
       if (content) {
@@ -462,11 +507,11 @@
       }
     }
     let dx = 0, dy = 0;
-    if (box.top < mapBox.top + padT) dy = box.top - mapBox.top - padT;
-    else if (box.bottom > mapBox.bottom - padB) dy = box.bottom - (mapBox.bottom - padB);
-    if (box.left < mapBox.left + padX) dx = box.left - mapBox.left - padX;
-    else if (box.right > mapBox.right - padX) dx = box.right - (mapBox.right - padX);
-    if (Math.abs(dx) > 1 || Math.abs(dy) > 1) map.panBy([dx, dy], { animate: false });
+    if (box.top < padTop) dy = box.top - padTop;
+    else if (box.bottom > padBot) dy = box.bottom - padBot;
+    if (box.left < mapBox.left + 12) dx = box.left - mapBox.left - 12;
+    else if (box.right > mapBox.right - 12) dx = box.right - (mapBox.right - 12);
+    shiftMap(dx, dy);
   }
 
   // ------------------------------------------------------------------ popup

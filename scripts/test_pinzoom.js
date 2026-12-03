@@ -160,6 +160,50 @@ async function main() {
     assert.ok(inn.counted < before.counted, "count did not follow the zoom " + before.counted + " → " + inn.counted);
     console.log("center", lat, lng, "zoom", before.zoom, "→", inn.zoom, "→", out.zoom, "count", before.counted, "→", inn.counted, "drift", inn.max, out.max);
   }
+
+  // 지도 위쪽(위에서 약 12%) 핀을 열어도 가게 이름·메뉴·금액이 화면 안에 있어야 한다.
+  await page.evaluate(() => window.MATZIP_ZOOM("kyoto-059", 16));
+  await page.evaluate(() => window.MATZIP_SETTLE());
+  const placed = await page.evaluate(() => {
+    const id = "kyoto-059";
+    const frame = window.MATZIP_FRAME();
+    const mapBox = document.getElementById("map").getBoundingClientRect();
+    const icon = document.querySelector('.plabel[data-id="' + id + '"]').closest(".leaflet-marker-icon");
+    const b = icon.getBoundingClientRect();
+    const pinY = b.y + b.height / 2;
+    const targetY = mapBox.top + mapBox.height * 0.12;
+    const dLat = -(156543.03392 * Math.cos(frame.lat * Math.PI / 180) / 2 ** frame.zoom) / 111320;
+    window.MATZIP_VIEW(frame.lat - (targetY - pinY) * dLat, frame.lng, frame.zoom);
+    return { targetY };
+  });
+  await page.evaluate(() => window.MATZIP_SETTLE());
+  const pin = await page.evaluate(() => {
+    const icon = document.querySelector('.plabel[data-id="kyoto-059"]').closest(".leaflet-marker-icon");
+    const b = icon.getBoundingClientRect();
+    const mapBox = document.getElementById("map").getBoundingClientRect();
+    return { x: b.x + b.width / 2, y: b.y + b.height / 2, frac: (b.y + b.height / 2 - mapBox.top) / mapBox.height };
+  });
+  assert.ok(pin.frac > 0.06 && pin.frac < 0.2, "top pin not at 12% " + JSON.stringify(pin));
+  await page.mouse.click(pin.x, pin.y);
+  await page.waitForSelector(".leaflet-popup .menuname", { timeout: 5000 });
+  await new Promise((r) => setTimeout(r, 80));
+  const card = await page.evaluate(() => {
+    const mapBox = document.getElementById("map").getBoundingClientRect();
+    const box = (sel) => {
+      const el = document.querySelector(sel);
+      if (!el) return null;
+      const b = el.getBoundingClientRect();
+      return { top: b.top, bottom: b.bottom, h: b.height, text: el.innerText.replace(/\s+/g, " ").trim() };
+    };
+    const shop = box(".leaflet-popup h3");
+    const dish = box(".leaflet-popup .menuname");
+    const yen = box(".leaflet-popup .menuyen");
+    const inside = (b) => !!b && b.h > 8 && b.top >= mapBox.top - 1 && b.bottom <= mapBox.bottom + 1;
+    return { shop, dish, yen, mapTop: mapBox.top, mapBot: mapBox.bottom, ok: inside(shop) && inside(dish) && inside(yen) };
+  });
+  assert.ok(card.ok, "top-edge popup off screen " + JSON.stringify(card) + " placed " + JSON.stringify(placed));
+  console.log("top pin", pin.frac.toFixed(2), card.shop.text, card.dish.top.toFixed(0), card.yen.top.toFixed(0));
+
   await browser.close();
   server.close();
   console.log("pinzoom ok");
