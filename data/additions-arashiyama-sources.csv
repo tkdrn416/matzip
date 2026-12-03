@@ -1,0 +1,177 @@
+id,field,value,source_url
+ara-001,name_ja,嵐山よしむら,https://www.yoshimura-gr.com/arashiyama/shop/
+ara-001,address_ja,京都府京都市右京区嵯峨天龍寺芒ノ馬場町3,https://www.yoshimura-gr.com/arashiyama/shop/
+ara-001,phone,075-863-5700,https://www.yoshimura-gr.com/arashiyama/shop/
+ara-001,station,京福嵐山駅 徒歩3分,https://www.yoshimura-gr.com/arashiyama/shop/
+ara-001,hours,11:00–16:00. 토·일·공휴일 17:00까지. 관광 시즌 10:30–17:00,https://www.yoshimura-gr.com/arashiyama/shop/
+ara-001,closed,정기 휴무 없음. 1월 1일만 휴업,https://www.yoshimura-gr.com/arashiyama/shop/
+ara-001,dish,니하치 소바 (二八そば),https://yoshimura-gr.com/arashiyama/menu/
+ara-001,price_note,"니하치 소바 등 소바 1,600엔(교토 반찬 포함). 아라시야마젠 2,200엔, 도게츠젠 2,540엔, 텐자루젠 2,780엔. 전부 세금 포함. 연말 특별 메뉴 가격은 미공개.",https://yoshimura-gr.com/arashiyama/menu/
+ara-001,reservation,불가,https://tabelog.com/kyoto/A2601/A260403/26000403/
+ara-001,tabelog_score,3.49,https://tabelog.com/kyoto/A2601/A260403/26000403/
+ara-001,lat,35.013912,https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市右京区嵯峨天龍寺芒ノ馬場町3
+ara-001,year_end_1228,unknown,https://www.yoshimura-gr.com/arashiyama/shop/
+ara-002,name_ja,とうふと湯葉 松ヶ枝,https://www.yoshimura-gr.com/matsugae/shop/
+ara-002,address_ja,京都府京都市右京区嵯峨天龍寺芒ノ馬場町3,https://www.yoshimura-gr.com/matsugae/shop/
+ara-002,phone,075-872-0102,https://www.yoshimura-gr.com/matsugae/shop/
+ara-002,hours,11:00–16:00. 토·일·공휴일 16:30까지. 관광 시즌 10:30–17:00. 스위츠 14:30–,https://www.yoshimura-gr.com/matsugae/shop/
+ara-002,closed,정기 휴무 없음. 1월 1일만 휴업,https://www.yoshimura-gr.com/matsugae/shop/
+ara-002,dish,유두부 (湯豆腐),https://www.yoshimura-gr.com/matsugae/menu/
+ara-002,price_note,"한나리 세트 2,000엔. 마츠가에 2,600엔(유두부 또는 테오케 두부). 사이후 3,180엔. 덴푸라동 1,940엔. 유바 사시 860엔. 세금 포함. 소바 가루 사용.",https://www.yoshimura-gr.com/matsugae/menu/
+ara-002,tabelog_score,3.49,https://tabelog.com/matome/28105/
+ara-002,reservation,unknown,
+ara-002,lat,35.013912,https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市右京区嵯峨天龍寺芒ノ馬場町3
+ara-002,year_end_1228,unknown,https://www.yoshimura-gr.com/matsugae/shop/
+ara-003,name_ja,嵯峨とうふ 稲 北店,https://www.kyo-ine.com/tofu/menu.html
+ara-003,address_ja,京都府京都市右京区嵯峨天龍寺北造路町46-2,https://www.kyo-ine.com/tofu/menu.html
+ara-003,hours,11:00–19:00 (L.O.). 성수기 연장 있음,https://www.kyo-ine.com/tofu/menu.html
+ara-003,closed,연중무휴라고 적혀 있음. 2026-12-28을 적은 달력은 없음,https://www.kyo-ine.com/tofu/menu.html
+ara-003,dish,사가고젠 (嵯峨御膳),https://www.kyo-ine.com/tofu/menu.html
+ara-003,phone,075-864-5313,https://tabelog.com/matome/28105/
+ara-003,price_note,"타베로그 정리 글 예산 2,000–2,999엔. 공식 메뉴 페이지에는 엔 가격이 없다.",https://tabelog.com/matome/28105/
+ara-003,tabelog_score,3.45,https://tabelog.com/matome/28105/
+ara-003,lat,35.017326,https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市右京区嵯峨天龍寺北造路町46-2
+ara-003,year_end_1228,unknown,https://www.kyo-ine.com/tofu/menu.html
+ara-004,name_ja,自家製麺 嵐山うどん おづる,https://ozuru.gorp.jp/
+ara-004,address_ja,京都府京都市右京区嵯峨天龍寺芒ノ馬場町22-4,https://ozuru.gorp.jp/
+ara-004,hours,"10:30–19:30, L.O. 19:00",https://ozuru.gorp.jp/
+ara-004,closed,"정기 휴무 없음. 연말은 31일까지, 31일만 16:00 LO. 1월 1일부터 통상",https://ozuru.gorp.jp/
+ara-004,dish,유바 우동 (湯葉うどん),https://ozuru.gorp.jp/
+ara-004,price_note,"페이지에 적힌 가격: 에비텐 우동 1,400엔, 소고기 우동 1,200엔, 토로타마 우동 1,000엔. 명물로 적은 유바 우동의 엔 가격은 그 목록에 없다.",https://ozuru.gorp.jp/
+ara-004,phone,050-5484-7411,https://ozuru.gorp.jp/
+ara-004,station,京福嵐山駅 徒歩3分,https://ozuru.gorp.jp/
+ara-004,smoking,전석 금연,https://ozuru.gorp.jp/
+ara-004,reservation,unknown,
+ara-004,year_end_1228,open,https://ozuru.gorp.jp/
+ara-004,open_1228_lunch,open,https://ozuru.gorp.jp/
+ara-004,lat,35.015942,https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市右京区嵯峨天龍寺芒ノ馬場町22-4
+ara-004,tabelog_score,,
+ara-005,name_ja,あらし山 よしだ,https://arashiyama-yoshida.jp/
+ara-005,address_ja,京都府京都市右京区嵯峨天龍寺造路町20-24,https://arashiyama-yoshida.jp/
+ara-005,hours,공식: 11:00–15:00 / 17:00–19:30 (L.O. 19:00). 타베로그: 11:00–15:30,https://arashiyama-yoshida.jp/
+ara-005,smoking,전석 금연,https://arashiyama-yoshida.jp/
+ara-005,phone,075-861-0213,https://tabelog.com/kyoto/A2601/A260403/26043394/
+ara-005,reservation,가능,https://tabelog.com/kyoto/A2601/A260403/26043394/
+ara-005,price_note,"타베로그·히토사라 예산 1,000–1,999엔. 단품 가격은 확인하지 못함.",https://hitosara.com/0031780455/
+ara-005,tabelog_score,3.09,https://tabelog.com/kyoto/C26108/C76242/rstLst/cond13-00-00/RC0123/
+ara-005,lat,35.015362,https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市右京区嵯峨天龍寺造路町20-24
+ara-005,closed,unknown,
+ara-005,dish,,
+ara-005,year_end_1228,unknown,
+ara-006,name_ja,芳汕,https://tabelog.com/kyoto/A2601/A260403/26023738/
+ara-006,address_ja,京都府京都市西京区嵐山中尾下町27-4-1,https://tabelog.com/kyoto/A2601/A260403/26023738/
+ara-006,phone,075-872-6877,https://tabelog.com/kyoto/A2601/A260403/26023738/
+ara-006,hours,"출처가 갈림. 타베로그 11:30–20:00 부정기 휴무. 레티 11:30–15:00 / 17:30–20:00, 목요일 휴무",https://tabelog.com/kyoto/A2601/A260403/26023738/
+ara-006,reservation,가능,https://tabelog.com/kyoto/A2601/A260403/26023738/
+ara-006,smoking,전석 금연,https://tabelog.com/kyoto/A2601/A260403/26023738/
+ara-006,tabelog_score,3.32,https://tabelog.com/kyoto/A2601/A260403/26023738/
+ara-006,dish,세이로소바 (せいろそば),https://retty.me/area/PRE26/ARE114/SUB11401/100001169708/
+ara-006,price_note,"2025년 12월 레티 방문: 세이로소바 880엔, 네기와 아부라아게 소바 980엔, 덴푸라 모둠 1,200엔. 타베로그 예산은 1,000–1,999엔.",https://retty.me/area/PRE26/ARE114/SUB11401/100001169708/
+ara-006,lat,35.010445,https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市西京区嵐山中尾下町27-4
+ara-006,closed,unknown,
+ara-006,year_end_1228,unknown,
+ara-007,name_ja,手打ちそば そばしき 嵐山総本店,https://tabelog.com/kyoto/A2601/A260403/26037294/
+ara-007,address_ja,京都府京都市右京区嵯峨天龍寺芒ノ馬場町3-25-2 嵐山スクエア 1F,https://tabelog.com/kyoto/A2601/A260403/26037294/
+ara-007,phone,075-366-0916,https://tabelog.com/kyoto/A2601/A260403/26037294/
+ara-007,hours,"10:00–19:00, 요리 L.O. 18:00. 공휴일·공휴일 전날도 동일",https://tabelog.com/kyoto/A2601/A260403/26037294/
+ara-007,closed,부정기 휴무. 연말연시는 통상 영업,https://tabelog.com/kyoto/A2601/A260403/26037294/
+ara-007,reservation,불가,https://tabelog.com/kyoto/A2601/A260403/26037294/
+ara-007,smoking,전석 금연,https://tabelog.com/kyoto/A2601/A260403/26037294/
+ara-007,dish,새우·제철 채소 오로시 텐세이로 (海老と季節野菜のおろし天せいろ),https://tabelog.com/kyoto/A2601/A260403/26037294/
+ara-007,price_note,"타베로그 예산 2,000–2,999엔. 리뷰 집계는 1,000–1,999엔. 단품 가격은 미확인.",https://tabelog.com/kyoto/A2601/A260403/26037294/
+ara-007,tabelog_score,3.28,https://tabelog.com/soba/kyoto/A2601/A260403/rank/
+ara-007,open_1228_lunch,open,https://tabelog.com/kyoto/A2601/A260403/26037294/
+ara-007,year_end_1228,open,https://tabelog.com/kyoto/A2601/A260403/26037294/
+ara-007,lat,35.013912,https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市右京区嵯峨天龍寺芒ノ馬場町3-25
+ara-008,name_ja,団ぷ鈴,https://www.danpurin.com/shop
+ara-008,address_ja,京都府京都市西京区嵐山宮町3 松尾大社境内,https://www.danpurin.com/shop
+ara-008,phone,075-861-0078,https://www.danpurin.com/shop
+ara-008,hours,10:30–16:00,https://www.danpurin.com/shop
+ara-008,closed,수요일,https://www.danpurin.com/shop
+ara-008,reservation,불가,https://www.danpurin.com/shop
+ara-008,station,阪急松尾大社駅 徒歩1分,https://www.danpurin.com/shop
+ara-008,dish,미타라시 당고 (みたらし団子),https://www.danpurin.com/menu
+ara-008,price_note,"미타라시 당고 3개 400엔, 포장 5개 600엔. 말차 세트는 +200엔. 토로로소바 900엔, 시바즈케 토로로 1,000엔, 가케 600엔, 자루 700엔. 세금 포함.",https://www.danpurin.com/menu
+ara-008,smoking,전석 금연,https://www.danpurin.com/shop
+ara-008,tabelog_score,3.47,https://tabelog.com/cafe/kyoto/A2601/A260403/rank/
+ara-008,lat,35.000652,https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市西京区嵐山宮町3
+ara-008,year_end_1228,unknown,
+ara-009,name_ja,中村屋総本店,https://food-zeroproject.city.kyoto.lg.jp/kourilist/5444.html
+ara-009,address_ja,京都府京都市右京区嵯峨天龍寺龍門町20,https://food-zeroproject.city.kyoto.lg.jp/kourilist/5444.html
+ara-009,phone,075-861-1888,https://food-zeroproject.city.kyoto.lg.jp/kourilist/5444.html
+ara-009,hours,9:00–19:00,https://food-zeroproject.city.kyoto.lg.jp/kourilist/5444.html
+ara-009,closed,수요일,https://food-zeroproject.city.kyoto.lg.jp/kourilist/5444.html
+ara-009,dish,,
+ara-009,lat,35.016369,https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市右京区嵯峨天龍寺龍門町20
+ara-009,price_note,unknown,
+ara-009,tabelog_score,,
+ara-009,year_end_1228,unknown,
+ara-010,name_ja,京 翠嵐,https://www.suihotels.com/suiran-kyoto/news/93/
+ara-010,dish,장어덮밥 (鰻重),https://www.suihotels.com/suiran-kyoto/news/93/
+ara-010,price_note,"2026-12-26–2027-01-03 점심: 장어덮밥 10,120엔, 스테이크덮밥 15,180엔. 저녁 코스 28,463엔. 그 기간 밖의 키노카 런치 8,855엔은 12/1–25와 1/4–2/28만.",https://www.suihotels.com/suiran-kyoto/news/93/
+ara-010,hours,점심 11:30–14:30. 저녁 17:30–21:00. 12/26–1/3도 같은 시간,https://www.suihotels.com/suiran-kyoto/news/93/
+ara-010,open_1228_lunch,open,https://www.suihotels.com/suiran-kyoto/news/93/
+ara-010,year_end_1228,open,https://www.suihotels.com/suiran-kyoto/news/93/
+ara-010,reservation,필수,https://www.suihotels.com/suiran-kyoto/restaurant/kyo-suiran/
+ara-010,address_ja,京都府京都市右京区嵯峨天龍寺芒ノ馬場町12,https://www.suihotels.com/suiran-kyoto/restaurant/kyo-suiran/
+ara-010,phone,075-872-1555,https://www.suihotels.com/suiran-kyoto/restaurant/kyo-suiran/
+ara-010,closed,unknown,
+ara-010,lat,35.013256,https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市右京区嵯峨天龍寺芒ノ馬場町12
+ara-010,tabelog_score,,
+ara-011,name_ja,京料理 遊月,https://yu-getu.com/
+ara-011,address_ja,京都府京都市右京区嵯峨中ノ島町官有地,https://yu-getu.com/
+ara-011,phone,075-861-0210,https://yu-getu.com/
+ara-011,hours,"공식: 11:00–라스트오더 19:00. 타베로그: 11:00–18:00, 예약 시 19:00",https://yu-getu.com/
+ara-011,closed,공식은 수요일(관광 시즌은 부정기). 타베로그는 목요일(봄·GW·가을은 무휴),https://yu-getu.com/
+ara-011,dish,유두부 (湯豆腐),https://yu-getu.com/
+ara-011,station,京福・阪急嵐山駅 徒歩約5分,https://yu-getu.com/
+ara-011,reservation,가능,https://tabelog.com/kyoto/A2601/A260403/26002718/
+ara-011,price_note,"타베로그 점심 2,000–2,999엔, 저녁 6,000–7,999엔. 공식 메뉴 가격은 확인하지 못함.",https://tabelog.com/kyoto/A2601/A260403/26002718/
+ara-011,tabelog_score,3.25,https://tabelog.com/kyoto/A2601/A260403/26002718/
+ara-011,lat,35.012196,https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市右京区嵯峨中ノ島町
+ara-011,year_end_1228,unknown,
+ara-012,name_ja,京料理 鳥米,https://www.toriyone.com/about/
+ara-012,address_ja,京都府京都市西京区嵐山朝月町66,https://www.toriyone.com/about/
+ara-012,phone,075-872-7711,https://www.toriyone.com/about/
+ara-012,station,阪急松尾大社駅 すぐ,https://www.toriyone.com/about/
+ara-012,hours,11:00–15:00 / 17:00–22:00 (L.O. 21:00),https://www.toriyone.com/news/12%E6%9C%88%E5%96%B6%E6%A5%AD%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/
+ara-012,closed,"수요일(공휴일이면 영업). 2026년 12월은 추가로 24일, 27–31일",https://www.toriyone.com/news/12%E6%9C%88%E5%96%B6%E6%A5%AD%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/
+ara-012,dish,고치소 고젠 (ごちそう御膳),https://www.toriyone.com/news/12%E6%9C%88%E5%96%B6%E6%A5%AD%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/
+ara-012,open_1228_lunch,closed,https://www.toriyone.com/news/12%E6%9C%88%E5%96%B6%E6%A5%AD%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/
+ara-012,year_end_1228,closed,https://www.toriyone.com/news/12%E6%9C%88%E5%96%B6%E6%A5%AD%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/
+ara-012,reservation,권장,https://www.toriyone.com/news/12%E6%9C%88%E5%96%B6%E6%A5%AD%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/
+ara-012,price_note,"타베로그 랭킹 점심 2,000–2,999엔, 저녁 8,000–9,999엔. 고치소 고젠의 엔 가격은 공지에 없다.",https://tabelog.com/japanese/kyoto/A2601/A260403/rank/
+ara-012,tabelog_score,3.33,https://tabelog.com/japanese/kyoto/A2601/A260403/rank/
+ara-012,lat,35.001476,https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市西京区嵐山朝月町66
+ara-013,name_ja,出汁と米 MUKU ARASHIYAMA,https://www.muku.yado.kyoto.jp/
+ara-013,address_ja,京都府京都市西京区嵐山中尾下町45 YADO Arashiyama 1階,https://www.muku.yado.kyoto.jp/
+ara-013,phone,050-3131-7060,https://www.muku.yado.kyoto.jp/
+ara-013,hours,7:00–11:00 (아침 최종 안내 9:30). 11:30–14:30 (점심 최종 안내 13:00),https://www.muku.yado.kyoto.jp/
+ara-013,dish,마메사라 (豆皿料理),https://www.muku.yado.kyoto.jp/
+ara-013,reservation,가능,https://tabelog.com/kyoto/A2601/A260403/26038156/
+ara-013,tabelog_score,3.46,https://tabelog.com/japanese/kyoto/A2601/A260403/rank/
+ara-013,station,阪急嵐山駅 徒歩約5分,https://tabelog.com/kyoto/A2601/A260403/26038156/
+ara-013,lat,35.010525,https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市西京区嵐山中尾下町45
+ara-013,price_note,unknown,
+ara-013,closed,unknown,
+ara-013,year_end_1228,unknown,
+ara-014,name_ja,大河内山荘,https://www.kyoto-kankou.or.jp/info_search/3683
+ara-014,address_ja,京都府京都市右京区嵯峨小倉山田淵山町8,https://www.kyoto-kankou.or.jp/info_search/3683
+ara-014,phone,075-872-2233,https://www.kyoto-kankou.or.jp/info_search/3683
+ara-014,hours,9:00–17:00. 입장 마감 16:30,https://www.kyoto-kankou.or.jp/info_search/3683
+ara-014,closed,정기 휴무 없음,https://www.kyoto-kankou.or.jp/info_search/3683
+ara-014,price_note,"교토부 관광: 일반·고등·대학 1,000엔, 초·중학생 500엔. 말차 포함은 이 요금표에 없고, 사가노 관광철도 페이지가 입장료에 말차와 과자가 포함된다고 적는다.",https://www.kyoto-kankou.or.jp/info_search/3683
+ara-014,dish,말차와 과자 (抹茶とお菓子),https://www.sagano-kanko.co.jp/spot/441/
+ara-014,lat,35.016983,https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市右京区嵯峨小倉山田淵山町8
+ara-014,tabelog_score,,
+ara-014,year_end_1228,unknown,
+ara-015,name_ja,福寿園 嵐山茶屋,https://shop.fukujuen.com/n/arashiyamachaya/
+ara-015,address_ja,京都府京都市右京区嵯峨天龍寺芒ノ馬場町40-8,https://shop.fukujuen.com/n/arashiyamachaya/
+ara-015,phone,075-861-2910,https://shop.fukujuen.com/n/arashiyamachaya/
+ara-015,hours,"10:00–17:00, L.O. 16:30",https://shop.fukujuen.com/n/arashiyamachaya/
+ara-015,closed,쇼류엔 휴무에 따름. 쇼류엔 사이트는 연중무휴,https://www.syoryuen.jp/
+ara-015,lat,35.015011,https://msearch.gsi.go.jp/address-search/AddressSearch?q=京都市右京区嵯峨天龍寺芒ノ馬場町40-8
+ara-015,dish,우지차 라테 (宇治茶ラテ),https://shop.fukujuen.com/n/arashiyamachaya/
+ara-015,price_note,우지차 라테·호지차 라테 450엔. 드립 티 400엔. 우지 말차 소프트·호지차 소프트 700엔. 우지차 플로트 850엔. 세금 포함.,https://shop.fukujuen.com/n/arashiyamachaya/
+ara-015,tabelog_score,,
+ara-015,year_end_1228,unknown,
