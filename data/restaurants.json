@@ -67561,7 +67561,15 @@
     },
     "notice": "타베로그 점수는 확인하지 못해 null. 레스토랑 페이지의 '2027-03-01 영업 재개' 문구와, 공사 중에도 교 스이란은 연다는 2026-11-20 공지가 같이 있다. 날짜가 있는 공지를 따름.",
     "reservation": "필수",
+    "booking_type": "앱예약",
+    "booking_apps": [
+      {
+        "app": "TableCheck",
+        "url": "https://www.tablecheck.com/ja/shops/suirankyoto-kyo-suiran/reserve"
+      }
+    ],
     "booking_note": "전날까지 예약. 12/26–1/3은 축제 메뉴.",
+    "phone_booking": true,
     "tags": [
       "예약필수"
     ],
@@ -67585,6 +67593,7 @@
       "open_1228_lunch": "https://www.suihotels.com/suiran-kyoto/news/93/",
       "year_end_1228": "https://www.suihotels.com/suiran-kyoto/news/93/",
       "reservation": "https://www.suihotels.com/suiran-kyoto/restaurant/kyo-suiran/",
+      "booking_type": "https://www.suihotels.com/suiran-kyoto/restaurant/kyo-suiran/",
       "address_ja": "https://www.suihotels.com/suiran-kyoto/restaurant/kyo-suiran/",
       "phone": "https://www.suihotels.com/suiran-kyoto/restaurant/kyo-suiran/",
       "closed": "",

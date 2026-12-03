@@ -183,8 +183,9 @@
       }
       if (!r) return `<button type="button" class="slot empty${on}" data-slot="${esc(TripLib.slotKey(slot))}"><b>${esc(slot.label)}</b><span>아직 없음 · ${esc(hint)}</span>${noteHtml}</button>`;
       const card = TripLib.slotCard(r, h, slot);
-      const reserve = r.reservation === "권장" ? `<span class="rdish">예약 권장</span>` : "";
-      return `<div class="slot${on}"><button type="button" class="slot-h" data-slot="${esc(TripLib.slotKey(slot))}"><b>${esc(slot.label)}${r.reservation === "권장" ? " · 예약 권장" : ""}</b><span>${esc(r.name_ko)}</span></button>
+      const mustTxt = r.reservation === "필수" ? "예약 필수" + (/전날/.test(String(r.booking_note || "")) ? "(전날까지)" : "") : "";
+      const reserve = mustTxt ? `<span class="rdish">${esc(mustTxt)}</span>` : r.reservation === "권장" ? `<span class="rdish">예약 권장</span>` : "";
+      return `<div class="slot${on}"><button type="button" class="slot-h" data-slot="${esc(TripLib.slotKey(slot))}"><b>${esc(slot.label)}${mustTxt ? " · " + mustTxt : r.reservation === "권장" ? " · 예약 권장" : ""}</b><span>${esc(r.name_ko)}</span></button>
         <a class="slot-b" href="near.html#${esc(slot.hotel)}/${encodeURIComponent(r.id)}">${card.dish ? `<span class="rdish">🍴 ${esc(card.dish)}</span>` : ""}${reserve}<span>🚶 ${card.walk == null ? "" : card.walk + "분 · "}${esc(card.where || (h && h.short) || "")}</span>${noteHtml}${dotsHtml(card.marks)}</a>
         <button type="button" class="linkbtn slot-x" data-clear="${esc(TripLib.slotKey(slot))}">빼기</button></div>`;
     }).join("");

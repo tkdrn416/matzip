@@ -28,7 +28,7 @@
   const state = { q: "", region: "all", cats: new Set(), level: 0, prices: new Set(), books: new Set(), areas: new Set(), favOnly: false, hideVisited: false, openNow: false, easyWait: false, noSmoke: false, strong: false, me: null, sort: "level", tripDay: null, when: "", onlyIds: null, savory: false, walkM: 0, anchor: null, inView: true };
   const BOOK = Object.fromEntries((D.bookingTypes || []).map((b) => [b.name, b]));
   const BOOK_SHORT = { "앱예약": "온라인 예약", "전화예약만": "전화 예약만", "원격줄서기": "원격 번호표", "현장방문": "예약 없이 방문" };
-  const resLabel = (r) => (r.reservation === "필수" ? " · 예약 필수" : "");
+  const resLabel = (r) => (r.reservation === "필수" ? " · 예약 필수" + (/전날/.test(String(r.booking_note || "")) ? "(전날까지)" : "") : "");
   // 예약은 받지만 꼭 할 필요는 없는 곳 (예약 '가능'·정보 없음) → 그냥 가도 됨
   const walkInOk = (r) => r.reservation !== "필수" && r.reservation !== "권장";
   const bookShort = (r) => (r.booking_type === "전화예약만" && walkInOk(r) ? "예약 없이 OK · 전화 예약 가능" : paidOnly(r) ? "유료 대행" : BOOK_SHORT[r.booking_type] || r.booking_type);
@@ -1216,6 +1216,16 @@
       grating: (a, b) => (b.google_rating || 0) - (a.google_rating || 0) || (b.google_reviews || 0) - (a.google_reviews || 0),
       quiet: (a, b) => qOf(b).s - qOf(a).s || (b.tabelog_score || 0) - (a.tabelog_score || 0),
     };
+    if (state.onlyIds && window.TripLib && TripLib.sagaLunchOrder) {
+      const tt = targetTime();
+      if (tt && tt.date === "2026-12-28" && tt.time && toMin(tt.time) < 16 * 60) {
+        out.sort((a, b) => {
+          const A = TripLib.sagaLunchOrder(a), B = TripLib.sagaLunchOrder(b);
+          return A.tier - B.tier || A.tight - B.tight || A.book - B.book || A.walk - B.walk;
+        });
+        return out;
+      }
+    }
     if (state.walkM || state.onlyIds) {
       out.forEach((r) => { r._d = metersFrom(r); });
       out.sort((a, b) => (walkInOk(a) ? 0 : 1) - (walkInOk(b) ? 0 : 1) || a._d - b._d);
@@ -1491,6 +1501,12 @@
     if (!o || r.lat == null || !window.TripLib) return Infinity;
     return TripLib.dist(o, r);
   }
+  function sagaRow(r) {
+    const tt = targetTime();
+    if (!state.onlyIds || !window.TripLib || !TripLib.sagaNote || !tt || tt.date !== "2026-12-28") return "";
+    const note = TripLib.sagaNote(r);
+    return note ? `<div class="tripd">${esc(note)}</div>` : "";
+  }
   function renderList(rs) {
     const ol = $("list");
     if (state.inView && !listOnly()) {
@@ -1543,6 +1559,7 @@
           ${tripDots(r)}
           <div class="meta">${esc(D.regions[r.region].ko)} ${esc(r.area)} · ${esc(r.category)} · <span class="nw">${YEN[r.price_level] || ""}</span>${noSmoke(r) ? ` · <span class="nw" title="${esc(smokeLabel[r.smoking])}">🚭${r.smoking === "분연" ? " 분연" : ""}</span>` : ""}</div>
           ${state.tripDay && r._trip ? `<div class="tripd">📍 ${esc(r._trip.n)}에서 ${walk(r._trip.d)}</div>` : ""}
+          ${sagaRow(r)}
           ${foodText(r)}
           ${factsHtml(r, false)}
           <div class="badges">${cardBadges(r)}</div>

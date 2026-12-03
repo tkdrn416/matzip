@@ -75932,7 +75932,15 @@
         },
         "notice": "타베로그 점수는 확인하지 못해 null. 레스토랑 페이지의 '2027-03-01 영업 재개' 문구와, 공사 중에도 교 스이란은 연다는 2026-11-20 공지가 같이 있다. 날짜가 있는 공지를 따름.",
         "reservation": "필수",
+        "booking_type": "앱예약",
+        "booking_apps": [
+          {
+            "app": "TableCheck",
+            "url": "https://www.tablecheck.com/ja/shops/suirankyoto-kyo-suiran/reserve"
+          }
+        ],
         "booking_note": "전날까지 예약. 12/26–1/3은 축제 메뉴.",
+        "phone_booking": true,
         "tags": [
           "예약필수"
         ],
@@ -75956,6 +75964,7 @@
           "open_1228_lunch": "https://www.suihotels.com/suiran-kyoto/news/93/",
           "year_end_1228": "https://www.suihotels.com/suiran-kyoto/news/93/",
           "reservation": "https://www.suihotels.com/suiran-kyoto/restaurant/kyo-suiran/",
+          "booking_type": "https://www.suihotels.com/suiran-kyoto/restaurant/kyo-suiran/",
           "address_ja": "https://www.suihotels.com/suiran-kyoto/restaurant/kyo-suiran/",
           "phone": "https://www.suihotels.com/suiran-kyoto/restaurant/kyo-suiran/",
           "closed": "",
@@ -75970,7 +75979,12 @@
           "연말영업"
         ],
         "links": {
-          "booking": [],
+          "booking": [
+            {
+              "app": "TableCheck",
+              "url": "https://www.tablecheck.com/ko/shops/suirankyoto-kyo-suiran/reserve"
+            }
+          ],
           "google_maps": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%20%E7%BF%A0%E5%B5%90%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E8%8A%92%E3%83%8E%E9%A6%AC%E5%A0%B4%E7%94%BA12",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E4%BA%AC%20%E7%BF%A0%E5%B5%90%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E8%8A%92%E3%83%8E%E9%A6%AC%E5%A0%B4%E7%94%BA12",
           "tabelog": "https://tabelog.com/kyoto/rstLst/?vs=1&sk=%E4%BA%AC%20%E7%BF%A0%E5%B5%90",
