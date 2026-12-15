@@ -40,7 +40,7 @@
       get(".photo-license").href = licenseUrl(p.license);
     }
     document.addEventListener("error", e => {
-      if (!e.target.matches?.(".trip-shot img, .course-scene img")) return;
+      if (!e.target.matches?.(".trip-shot img, .stop-photo img, .course-feature img")) return;
       e.target.hidden = true;
       const b = e.target.closest("[data-shot]");
       if (b) b.disabled = true;
@@ -48,7 +48,8 @@
     document.addEventListener("click", e => {
       const b = e.target.closest("[data-shot]:enabled");
       if (!b) return;
-      keys = Array.from(b.parentElement.querySelectorAll("[data-shot]:enabled"), x => x.dataset.shot);
+      const album = b.closest("[data-album]")?.dataset.album;
+      keys = album ? album.split(" ") : Array.from(b.parentElement.querySelectorAll("[data-shot]:enabled"), x => x.dataset.shot);
       show(keys.indexOf(b.dataset.shot));
       dialog.showModal();
     });

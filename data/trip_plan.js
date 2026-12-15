@@ -1,6 +1,6 @@
 // 상세계획(plan.html) 기본 일정. 숙소 정보는 data/our_hotels.js, 내가 넣은 갈 곳은 맛집지도의 '🧳 내 동선'(이 기기 저장)에서 가져옴.
 // items: { i: 아이콘(이모지 → 선 아이콘), t: 시간(선택), h: 내용(HTML) }
-// pins: 미니 지도에 찍을 일정 장소(내 동선이 없을 때). tbd: 아직 안 정한 날, ideas: 후보
+// pins: 미니 지도에 찍을 일정 장소(내 동선이 없을 때). tbd: 코스를 고를 수 있는 날
 window.MATZIP_TRIP_PLAN = {
   title: "교토 1박 + 오사카 3박",
   days: [
@@ -39,13 +39,11 @@ window.MATZIP_TRIP_PLAN = {
     {
       d: "2026-12-29", city: "osaka", sleep: "osaka", title: "오사카 남쪽 또는 근교 하루", tbd: true,
       photoTitle: "화요일 코스 후보", photos: ["tram","aquarium","harbor","deer"],
-      ideas: ["노면전차·신세카이·덴덴타운", "가이유칸·하루카스", "고베 산과 항구", "나라공원·도다이지"],
       items: [{ i: "🚃", h: "시내는 한카이 노면전차 운행과 가이유칸 시간 지정권, 근교는 로프웨이 운행 또는 대불전 관람 시간을 확인하세요." }],
     },
     {
       d: "2026-12-30", city: "osaka", sleep: "osaka", title: "오사카성에서 우메다 야경까지", tbd: true,
       photoTitle: "가볼 곳 미리보기", photos: ["castle","hall","tenjin","sky"],
-      ideas: ["성 공원·나카노시마·덴마·우메다", "우메다 실내 위주"],
       items: [
         { i: "⚠️", h: "연말 휴관에 대비해 천수각은 외관과 공원 위주로 봐요." },
         { i: "📸", t: "16:00", h: "일몰 전 전망대 도착이 목표예요. 14시에도 강변이면 덴마를 생략해요." },
@@ -54,7 +52,6 @@ window.MATZIP_TRIP_PLAN = {
     {
       d: "2026-12-31", city: "osaka", sleep: null, title: "난바에서 간사이공항으로", tbd: true,
       photoTitle: "출국일 후보", photos: ["lion","market","rapit","kix"],
-      ideas: ["공항 직행", "짐 맡기고 난바 야사카 신사와 구로몬 시장"],
       items: [
         { i: "🧳", t: "~11:00", h: "체크아웃. 비행기가 늦으면 프런트에 짐 맡기고 마지막 관광" },
         { i: "🚆", h: "공항 갈 때: 호텔 → 난카이 난바역 걸어서 약 8~10분 → <b>특급 라피트</b>(전석 지정, 약 35~40분). 표가 없으면 공항급행(약 45분)" },

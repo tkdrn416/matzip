@@ -48,7 +48,7 @@
   const selectionKey = "matzip:course-days-v1";
   const stored = ls.get(selectionKey, {});
   const saved = stored && typeof stored === "object" && !Array.isArray(stored) ? stored : {};
-  const { courseVariant, airportAdvice } = window.CourseTime;
+  const { courseVariant, airportAdvice, timetable, clock } = window.CourseTime;
   const params = new URLSearchParams(location.hash.slice(1));
   const options = new Set();
   const adjustments = {};
@@ -70,17 +70,59 @@
     const alt = params.has(d.option) ? params.get(d.option) === "1" : !params.get("courses") && savedDay(d.date)?.alt;
     if (alt) options.add(d.option);
   }
-  selectCourse(params.get("courses") || savedDay(courses[0].days[1].date)?.course.id, params.get("day"));
+  selectCourse(params.get("courses") || savedDay(courses[0].days[1].date)?.course.id, params.get("day") || jst);
+
+  function openDayCourse(date) {
+    const choice = savedDay(date);
+    const tuesday = date === courses[0].days[1].date;
+    selectCourse(tuesday && choice ? choice.course.id : S.course.id, date);
+    if (choice?.day.option) {
+      if (choice.alt) options.add(choice.day.option); else options.delete(choice.day.option);
+    }
+  }
 
   function shortcut(date) {
     const base = S.course.days.find(d => d.date === date);
     if (!base) return "";
     const choice = savedDay(date);
     const d = choice?.day || courseVariant(base,options);
-    return `<button type="button" class="course-shortcut card" data-tab="courses">${icon("route")}
-      <span>${choice ? "저장한 코스" : "추천 코스"} · ${d.airport ? "숙소 출발 시각 계산" : esc(d.duration)}<b>${esc(d.route)}</b></span><i>›</i></button>
-      ${choice ? `<details class="day-schedule card"><summary>저장한 시간표 보기</summary>
-        <ol>${d.stops.map(s=>`<li><b>${esc(s.time)}</b>${esc(s.name)}</li>`).join("")}</ol></details>` : ""}`;
+    const t = timetable(d,adjustments[d.id]);
+    const duration = t ? clock(t.start)+" – "+clock(t.end) : d.duration;
+    const title = d.airport ? "숙소 출발 시각 계산" : duration;
+    return `<section class="day-link card">
+      <button type="button" class="course-shortcut" data-tab="courses">${icon("route")}
+        <span>${choice ? "저장한 코스" : "추천 코스"} · ${esc(title)}<b>${esc(d.route)}</b></span>
+        <span class="live-stop" hidden></span><i aria-hidden="true">›</i></button>
+      ${choice ? `<details class="day-schedule"><summary>${t?.delay ? "조정한 시간표 · +"+t.delay+"분" : "시간표 보기"}</summary>
+        <ol>${(t?.stops || d.stops).map((s,i)=>`<li><button type="button" data-go-stop="${i}">
+          <b>${esc(s.time)}</b>${t && !s.mins ? `<s>${esc(s.name)} 생략</s>` : esc(s.name)}<i aria-hidden="true">›</i>
+        </button></li>`).join("")}</ol></details>` : ""}
+    </section>`;
+  }
+
+  // 저장한 코스의 당일 시간표만 갱신한다. 열린 상세, 포커스, 스크롤은 그대로 둔다.
+  function markCurrentStop() {
+    if (S.tab !== "day" && S.tab !== "courses") return;
+    const now = new Date(Date.now() + 9 * 3600e3);
+    const date = now.toISOString().slice(0,10);
+    const selected = S.tab === "day" ? savedDay(S.day)?.day : courseVariant(S.courseDay,options);
+    const today = selected?.date === date && saved[date] === selected.id;
+    const minute = now.getUTCHours()*60 + now.getUTCMinutes();
+    const active = today && window.CourseTime.activeStop(timetable(selected,adjustments[selected.id]), minute);
+    const shortcut = document.querySelector(".course-shortcut");
+    if (shortcut) {
+      const label = shortcut.querySelector(".live-stop");
+      shortcut.querySelector("span").hidden = !!active;
+      label.hidden = !active;
+      if (active) {
+        label.innerHTML = `일정상 ${active.label} · ${active.stop.time}<b>${esc(active.stop.name)}</b>`;
+        shortcut.dataset.goStop = active.index;
+      } else delete shortcut.dataset.goStop;
+    }
+    const last = document.querySelector(".stop-time[data-now]");
+    if (last) delete last.dataset.now;
+    const current = active && document.querySelector(`[data-stop="${active.index}"] .stop-time`);
+    if (current) current.dataset.now = active.label;
   }
   const cityOf = (day) => (day.city === "kyoto" && day.sleep === "osaka" ? "move" : day.city);
   const cityKo = (day) => (cityOf(day) === "move" ? "교토 → 오사카" : day.sleep ? (HB[day.city] || {}).city : "귀국");
@@ -90,16 +132,13 @@
     const nf = [...fav].filter((id) => BY.has(id)).length;
     $("tabs").innerHTML = [["day", "일정"], ["courses", "추천 코스"], ["fav", `찜${nf ? " " + nf : ""}`], ["prep", "준비"]].map(([k, t]) => `<button type="button" role="tab" data-tab="${k}" aria-selected="${S.tab === k}">${esc(t)}</button>`).join("");
     $("dayRow").hidden = S.tab !== "day";
-    $("dpills").innerHTML = P.days.map((d, i) => { const x = md(d.d); return `<button type="button" class="dpill${d.d === jst ? " today" : ""}" role="tab" data-day="${d.d}" aria-selected="${S.day === d.d}"><span>${i + 1}일차</span><b>${x.m}/${x.d}</b><span>${WK[x.w]} · ${esc(cityKo(d))}</span></button>`; }).join("");
-    const on = $("dpills").querySelector('[aria-selected="true"]');
-    const row = $("dpills");
-    if (on && row && row.clientWidth) {
-      const pad = 12;
-      const left = on.offsetLeft - pad;
-      const right = on.offsetLeft + on.offsetWidth + pad;
-      if (left < row.scrollLeft) row.scrollLeft = Math.max(0, left);
-      else if (right > row.scrollLeft + row.clientWidth) row.scrollLeft = right - row.clientWidth;
-    }
+    if (S.tab !== "day") return;
+    $("dpills").innerHTML = P.days.map((d, i) => {
+      const x = md(d.d);
+      const place = cityOf(d) === "move" ? "이동" : savedDay(d.d)?.day.name || cityKo(d);
+      return `<button type="button" class="dpill${d.d === jst ? " today" : ""}" role="tab" data-day="${d.d}" aria-selected="${S.day === d.d}" aria-label="${i+1}일차 · ${dLabel(d.d)} · ${esc(place)}">
+        <b>${x.d} ${WK[x.w]}</b><span>${esc(place)}</span></button>`;
+    }).join("");
   }
 
   // ---------- 일정: 하루
@@ -108,13 +147,10 @@
     const dd = Math.round((new Date(first + "T00:00:00") - new Date(jst + "T00:00:00")) / 864e5);
     const di = P.days.findIndex((d) => d.d === jst);
     const badge = dd > 0 ? `D-${dd}` : di >= 0 ? `여행 ${di + 1}일차` : "여행 끝";
-    const nights = HOTELS.reduce((a, h) => a + (h.nights || Math.round((new Date(h.co) - new Date(h.ci)) / 864e5)), 0);
-    const stops = [...HOTELS.map((h) => `<span><i class="${h.id}"></i>${esc(h.city)} ${Math.round((new Date(h.co) - new Date(h.ci)) / 864e5)}박</span>`), '<span><i class="home"></i>귀국</span>'];
     $("cover").innerHTML = `<div class="cv-in">
-      <div class="cv-top"><span class="cv-k">간사이 여행</span><span class="cv-d">${badge}</span></div>
       <h1>${esc(P.title)}</h1>
-      <p>${dLabel(first)} – ${dLabel(last)} · ${nights}박 ${nights + 1}일</p>
-      <div class="cv-route">${stops.join('<b aria-hidden="true"></b>')}</div></div>`;
+      <span>${dLabel(first)} – ${dLabel(last)}</span><b>${badge}</b>
+    </div>`;
   }
 
   // ---------- 그날 동선 미니 지도 (숙소 → 내 동선 → 숙소)
@@ -214,6 +250,7 @@
     const prev = P.days[idx - 1], next = P.days[idx + 1];
     const picked = savedDay(day.d)?.day;
     const showRoute = !stops.length && picked?.pins?.length;
+    const showMap = stops.length || day.pins?.length;
     let notes = day.items.map(it => {
       if (picked && day.city === "kyoto" && it.i === "🗺️") return {...it,h:esc(picked.route)};
       return it;
@@ -229,27 +266,23 @@
         ${sleep ? `<span class="sl">${icon("bed")} ${esc(sleep.short)}</span>` : `<span class="sl">${icon("plane")} 귀국일</span>`}
       </section>
       ${shortcut(day.d)}
-      ${PlanPhotos.gallery(picked && day.tbd ? picked.photos : day.photos, picked && day.tbd ? "저장한 코스" : day.photoTitle || "사진으로 보는 일정")}
+      ${PlanPhotos.gallery(picked && day.tbd ? picked.photos : day.photos, picked && day.tbd ? "동선 사진" : day.photoTitle || "사진으로 보는 일정")}
       ${renderChosen(day)}
       ${renderCompare(day)}
       ${showRoute ? `<section class="minicard card saved-route">
         <div class="mini-cap"><strong>${icon("route")} ${day.city === "kyoto" ? "오사카 저녁" : "저장한 코스"} · 주요 지점</strong><small>점선은 방문 순서예요</small></div>
         <div id="mini" class="mini" aria-hidden="true"></div>
         <ol>${picked.pins.map((p,i)=>`<li><b aria-hidden="true">${i+1}</b>${esc(p.n)}</li>`).join("")}</ol>
-      </section>` : `<a class="minicard card" href="./#plan-go=${day.d}" aria-label="지도에서 이날 동선 보기">
+      </section>` : showMap ? `<a class="minicard card" href="./#plan-go=${day.d}" aria-label="지도에서 이날 동선 보기">
         <div id="mini" class="mini"></div>
-        <div class="mini-cap"><span>${icon("route")} ${stops.length ? `숙소 → ${stops.map((s) => esc(s.n)).join(" → ")}` : (day.pins || []).length ? (day.pins || []).map((s) => esc(s.n)).join(" → ") : cityOf(day) === "move" ? "교토 숙소 → 오사카 숙소" : "숙소 주변"}</span><b>지도 보기 ›</b></div>
-      </a>`}
-      ${day.tbd && !picked ? `<div class="tbd card pad"><div class="tbd-h">${icon("sparkle")} <b>아직 정하지 않은 날이에요</b></div>
-        ${(day.ideas || []).length ? `<div class="tbd-l">후보</div><div class="ideas">${day.ideas.map((x) => x.indexOf("나라 당일치기") === 0 ? `<a href="./#plan-nara=${day.d}">${esc(x)}</a>` : `<span>${esc(x)}</span>`).join("")}</div>` : ""}
-        <div class="btnrow"><a class="btn pri sm" href="./#plan-trip=${day.d}">${icon("edit")} 갈 곳 정하기</a></div></div>` : ""}
-      <div class="sec-h"><h2>${day.tbd ? "정해진 것·주의" : "타임라인"}</h2></div>
+        <div class="mini-cap"><span>${icon("route")} ${(stops.length ? stops : day.pins).map(s=>esc(s.n)).join(" → ")}</span><b>지도 보기 ›</b></div>
+      </a>` : ""}
+      <div class="sec-h"><h2>${day.tbd ? "동선 팁" : "타임라인"}</h2></div>
       <ol class="tl card">${notes.map((it) => `<li><span class="ti">${iconFor(it.i)}</span><div class="tc">${it.t ? `<span class="tt">${esc(it.t)}</span>` : ""}${it.h}</div></li>`).join("")}</ol>
-      <div class="sec-h"><h2>내 동선</h2><small>맛집 지도의 🧳 내 동선</small></div>
-      <div class="card pad">
-        ${stops.length ? stopsHtml(stops) : '<div class="hint">맛집 지도에서 따로 추가한 장소가 없어요.</div>'}
-        <div class="btnrow"><a class="btn sec sm" href="./#plan-trip=${day.d}">${icon("edit")} ${stops.length ? "편집" : "갈 곳 넣기"}</a><a class="btn pri sm" href="./#plan-go=${day.d}">${icon("map")} 지도 보기</a></div>
-      </div>
+      ${stops.length ? `<div class="sec-h"><h2>내 동선</h2><small>맛집 지도에서 추가한 장소</small></div>
+        <div class="card pad">${stopsHtml(stops)}
+          <div class="btnrow"><a class="btn sec sm" href="./#plan-trip=${day.d}">${icon("edit")} 편집</a><a class="btn pri sm" href="./#plan-go=${day.d}">${icon("map")} 지도 보기</a></div>
+        </div>` : `<div class="btnrow"><a class="btn sec sm" href="./#plan-trip=${day.d}">${icon("map")} 지도에서 갈 곳 추가</a></div>`}
       <div class="sec-h"><h2>메모</h2><small>이 기기에 저장</small></div>
       <div class="card pad" style="padding-top:6px"><textarea class="memo" data-memo="${day.d}" placeholder="예약 시간, 일행 의견, 꼭 살 것…">${esc(memo[day.d] || "")}</textarea></div>
       <div class="pager">
@@ -323,7 +356,8 @@
   }
 
   function render(scrollTop) {
-    renderCover(); renderBar();
+    document.body.classList.toggle("browsing-courses", S.tab === "courses");
+    renderBar();
     if (S.tab !== "day" && mini) { mini.remove(); mini = null; }
     if (S.tab === "courses") {
       $("main").innerHTML = window.renderCourses(S.course,S.courseDay,options,flight,saved,adjustments);
@@ -334,6 +368,7 @@
       ({ day: renderDay, fav: renderFav, prep: renderPrep })[S.tab]();
       history.replaceState(null, "", S.tab === "day" ? "#d=" + S.day : "#" + S.tab);
     }
+    markCurrentStop();
     if (scrollTop) window.scrollTo({ top: Math.min(window.scrollY, document.querySelector(".cover").offsetHeight) });
   }
 
@@ -345,9 +380,14 @@
   function changeDelay(field,value,control) {
     const day = courseVariant(S.courseDay, options);
     adjustments[day.id] = {...adjustments[day.id],[field]:value};
+    refreshCourse(control, field === "from" ? "#adjustFrom" : `[data-delay="${value}"]`);
+  }
+  // 다시 그린 후에도 펼친 경로, 키보드 포커스와 화면 위치를 유지한다.
+  function refreshCourse(control, selector) {
+    const opened = [...document.querySelectorAll(".course-detail details")].map(el=>el.open);
     const before = control.getBoundingClientRect().top;
-    const selector = field === "from" ? "#adjustFrom" : `[data-delay="${value}"]`;
     render();
+    document.querySelectorAll(".course-detail details").forEach((el,i)=>{ el.open=opened[i]; });
     const current = document.querySelector(selector);
     current.focus({preventScroll:true});
     window.scrollBy(0,current.getBoundingClientRect().top-before);
@@ -356,7 +396,7 @@
     if (!e.target.matches("#flightTime, #flightTerminal")) return;
     flight.time = $("flightTime").value;
     flight.terminal = $("flightTerminal").value;
-    $("flightAdvice").textContent = airportAdvice(flight.time, flight.terminal);
+    $("flightAdvice").textContent = airportAdvice(flight.time, flight.terminal, options.has("market"));
   });
   $("main").addEventListener("change", e => {
     if (e.target.id === "adjustFrom") changeDelay("from",Number(e.target.value),e.target);
@@ -374,49 +414,46 @@
       catch { toast("기기 저장 공간을 확인해 주세요."); return; }
       if (remove) delete saved[day.date]; else saved[day.date]=day.id;
       setDay(day.date);
-      render();
-      document.querySelector("[data-save-course]").focus({preventScroll:true});
-      toast(remove ? "일정에서 코스를 뺐어요." : dLabel(day.date) + " 일정에 기본 코스를 담았어요.");
+      refreshCourse(e.target.closest("[data-save-course]"), "[data-save-course]");
+      toast(remove ? "일정에서 뺐어요" : dLabel(day.date) + " 기본 코스 저장");
       return;
     }
     const option = e.target.closest("[data-course-option]");
     if (option) {
-      const k = S.courseDay.option;
-      if (option.dataset.courseOption === "1") options.add(k); else options.delete(k);
-      render();
-      $("courseDetail").querySelector('.course-options [aria-pressed="true"]').focus({preventScroll:true});
-      $("courseDetail").scrollIntoView({block:"start"});
-      return;
-    }
-    if (e.target.closest("[data-back-to-courses]")) {
-      $("courseChoices").querySelector('[aria-pressed="true"]').focus({preventScroll:true});
-      $("courseChoices").scrollIntoView({block:"start"});
-      return;
-    }
-    const course = e.target.closest("[data-course],[data-course-day]");
-    if (course) {
-      const {course:id,courseDay} = course.dataset;
-      selectCourse(id || S.course.id,courseDay);
-      render();
-      if (id) $("courseChoices").querySelector('[aria-pressed="true"]').focus({preventScroll:true});
-      else jump("courseDetail");
-      return;
-    }
-    const tb = e.target.closest("[data-tab]");
-    if (tb) {
-      S.tab = tb.dataset.tab;
-      if (S.tab === "fav") fav = new Set(ls.get("matzip:fav", []));
-      const direct = tb.classList.contains("course-shortcut");
-      if (direct) {
-        const choice = savedDay(S.day);
-        const tuesday = S.day === courses[0].days[1].date;
-        selectCourse(tuesday && choice ? choice.course.id : S.course.id, S.day);
-        if (choice && choice.day.option) {
-          if (choice.alt) options.add(choice.day.option); else options.delete(choice.day.option);
-        }
+      selectCourse(option.dataset.course, S.courseDay.date);
+      const key = S.courseDay.option;
+      if (key) {
+        if (option.dataset.courseOption === "1") options.add(key); else options.delete(key);
       }
+      render();
+      $("courseChoices").querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+      return;
+    }
+    const dayButton = e.target.closest("[data-course-day]");
+    if (dayButton || e.target.closest("[data-back-to-courses]")) {
+      if (dayButton) {
+        selectCourse(S.course.id,dayButton.dataset.courseDay);
+        render();
+      }
+      const active = document.querySelector('.course-days [aria-pressed="true"]');
+      active.focus({preventScroll:true});
+      if (!dayButton) active.scrollIntoView({block:"start"});
+      return;
+    }
+    const go = e.target.closest("[data-go-stop]");
+    const tb = e.target.closest("[data-tab]");
+    if (tb || go) {
+      const fromDay = S.tab === "day";
+      S.tab = go ? "courses" : tb.dataset.tab;
+      if (S.tab === "fav") fav = new Set(ls.get("matzip:fav", []));
+      if (fromDay && S.tab === "courses" && S.course.days.some(d=>d.date===S.day)) openDayCourse(S.day);
       render(true);
-      if (direct) jump("courseDetail");
+      if (go) {
+        const stop = document.querySelector(`[data-stop="${go.dataset.goStop}"]`);
+        stop.open = true;
+        stop.querySelector("summary").focus({preventScroll:true});
+        stop.scrollIntoView({block:"start"});
+      }
       return;
     }
     const fill = e.target.closest("[data-fill]");
@@ -464,7 +501,7 @@
   // 일정: 옆으로 넘겨 날짜 이동
   (() => {
     let x0 = null, y0 = null;
-    $("main").addEventListener("touchstart", (e) => { if (S.tab !== "day" || e.target.closest("textarea, .dpills")) return; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    $("main").addEventListener("touchstart", (e) => { if (S.tab !== "day" || e.target.closest("textarea, .dpills, .trip-shots")) return; x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
     $("main").addEventListener("touchend", (e) => {
       if (x0 == null) return;
       const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
@@ -480,6 +517,9 @@
   if (m && P.days.some((d) => d.d === m[1])) setDay(m[1]);
   else if (params.has("courses")) S.tab = "courses";
   else if (h === "fav" || h === "prep") S.tab = h;
+  renderCover();
+  setInterval(markCurrentStop,60000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) markCurrentStop(); });
   window.PlanPhotos.init($("photoViewer"));
   if ($("saveTrip")) $("saveTrip").addEventListener("click", saveForTrip);
   render();
@@ -527,7 +567,7 @@
     const need = new Set(TripLib.missingUrls(tileUrls.concat(styles, extras), have));
     const total = shell.length + styles.length + tiles.length + extras.length;
     let done = 0, tileMiss = 0, streetMiss = 0;
-    const app = await caches.open("matzip-v55");
+    const app = await caches.open("matzip-v56");
     const tick = () => { done += 1; prog.textContent = `저장 ${done}/${total} · 타일 상한 ${TripLib.TILE_CAP}`; };
     async function putFresh(url, cache) {
       try {

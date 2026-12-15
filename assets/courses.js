@@ -13,115 +13,168 @@
     return `<a class="course-directions" href="https://www.google.com/maps/dir/?${esc(p)}" target="_blank" rel="noopener noreferrer">
       ${icon(mode === "walking" ? "walk" : "train")}${esc(label || link.label)} ↗</a>`;
   }
-  function leg(data, label) {
-    return data ? `<div class="course-train"><span>${esc(data.text)}</span>${directions(data.link,label)}</div>` : "";
-  }
-
-  function timeSummary(t) {
-    if (!t) return "";
-    const items = [["관광·체험",t.visits],["식사",t.meals],["짐 보관·수령",t.luggage],["이동·여유",t.travel],["지연",t.delay]];
-    return `<div class="course-timebox">
-      <button type="button" data-timeline aria-controls="courseTimeline">
-        <b>${icon("clock")} ${clock(t.start)} ~ ${clock(t.end)}</b><span>시간표 보기 ↓</span>
-      </button>
-      <dl>${items.filter(([,n])=>n).map(([label,n])=>`<div><dt>${label}</dt><dd>${lengthText(n)}</dd></div>`).join("")}</dl>
+  function choices(course, selected, day) {
+    const options = selected.date === course.days[1].date ? courses : [course];
+    return `<div id="courseChoices" class="course-options" role="group" aria-label="${dLabel(day.date)} 코스 선택">
+      ${options.map(c=>{
+        const base = c.days.find(d=>d.date===day.date);
+        return [base,base.alternate].filter(Boolean).map((d,i)=>
+          `<button type="button" data-course="${c.id}" data-course-option="${i}" aria-pressed="${d.id===day.id}">${esc(d.label)}</button>`
+        ).join("");
+      }).join("")}
     </div>`;
   }
 
-  function airportPanel(flight) {
+  function overview(course, selected, options, saved) {
+    return `<div class="course-days" role="group" aria-label="오사카 날짜별 코스">
+      ${course.days.map(d=>{
+        const choice = courseVariant(d, options);
+        return `<button type="button" data-course-day="${d.date}" aria-pressed="${selected===d}" aria-controls="courseDetail">
+          <time datetime="${d.date}">${dLabel(d.date)}</time>
+          <b>${esc(choice.name)}${saved[d.date]===choice.id ? '<i aria-label="저장됨">'+icon("check")+'</i>' : ""}</b>
+        </button>`;
+      }).join("")}
+    </div>`;
+  }
+
+  function feature(day) {
+    const p = window.MATZIP_PLAN_PHOTOS[day.hero];
+    return `<div class="course-feature">
+      <img src="${PlanPhotos.url(day.hero)}" alt="${esc(p.alt)}" fetchpriority="high">
+      <div><h2 id="courseTitle">${esc(day.title)}</h2><p>${esc(day.route)}</p></div>
+      <button type="button" class="feature-photos" data-shot="${day.hero}" aria-haspopup="dialog" aria-label="${esc(day.name)} 사진 ${day.photos.length}장 보기">
+        <span>${icon("camera")} ${day.photos.length}장</span>
+      </button>
+    </div>`;
+  }
+
+  function review(day, t) {
+    const items = t && [["관광",t.visits],["식사",t.meals],["짐",t.luggage],["이동·여유",t.travel],["지연",t.delay]];
+    return `<details class="course-review">
+      <summary><span>${icon("sparkle")} ${esc(day.verdict)}</span><small>장단점</small></summary>
+      <dl>
+        ${t ? `<dt>시간 배분</dt><dd>${items.filter(([,n])=>n).map(([label,n])=>label+" "+lengthText(n)).join(" · ")}</dd>` : ""}
+        <dt>좋은 점</dt><dd>${esc(day.strength)}</dd>
+        <dt>아쉬운 점</dt><dd>${esc(day.limit)}</dd>
+        <dt>조정 팁</dt><dd>${esc(day.tip)}</dd>
+        <dt>출발 전</dt><dd>${esc(day.check)}</dd>
+      </dl>
+    </details>`;
+  }
+
+  function airportPanel(flight,day) {
     return `<div class="course-airport">
       <div><label>국제선 출발 시각<input type="time" id="flightTime" value="${esc(flight.time)}"></label>
       <label>터미널<select id="flightTerminal"><option value="2">2터미널 / 미정</option>
         <option value="1" ${flight.terminal === "1" ? "selected" : ""}>1터미널</option></select></label></div>
-      <output id="flightAdvice" for="flightTime flightTerminal">${airportAdvice(flight.time,flight.terminal)}</output>
-      <small>터미널 도착 여유 3시간 + 도보·열차·대기 90분. 2터미널과 미정은 셔틀 30분을 더 잡아요. 연말 운행표를 확인하세요.</small>
+      <output id="flightAdvice" for="flightTime flightTerminal">${airportAdvice(flight.time,flight.terminal,day.id==="market")}</output>
+      <small>출국 수속 3시간과 이동 90분을 뺀 시각이에요. 터미널이 2번이거나 미정이면 셔틀 30분을 더 잡아요.</small>
     </div>`;
   }
 
   function adjustPanel(day,t) {
     if (!canAdjust(day)) return "";
-    return `<div class="course-adjust">
-      <label>일정이 밀렸다면 <select id="adjustFrom" aria-label="늦게 도착하는 지점">
-        ${day.stops.map((s,i)=>`<option value="${i}" ${i===t.from ? "selected" : ""}>${s.time} · ${esc(s.name)}부터</option>`).join("")}
-      </select></label>
-      <div role="group" aria-label="도착 지연">${[0,30,60,90].map(n=>`<button type="button" data-delay="${n}" aria-pressed="${t.delay===n}">${n ? "+"+n+"분" : "정시"}</button>`).join("")}</div>
-      <div role="status">${t.delay ? `<b>숙소 복귀 ${clock(t.end)} · ${t.end===t.originalEnd ? "예정대로" : t.end-t.originalEnd+"분 늦게"}</b>
-        <p>${t.changes.length ? t.changes.map(esc).join(" · ") : "줄일 수 있는 방문지가 없어 남은 시각을 뒤로 옮겼어요."}</p>
-        ${t.warnings.map(w=>`<strong>${esc(w)}</strong>`).join("")}` : "이동과 식사 시간은 유지하고 남은 체류 시간을 조정해요."}</div>
+    return `<details class="course-adjust" ${t.delay ? "open" : ""}>
+      <summary>${icon("clock")} ${t.delay ? "+"+t.delay+"분 적용 중" : "시간 조정"}</summary>
+      <div>
+        <label>늦게 도착하는 곳<select id="adjustFrom">
+          ${day.stops.map((s,i)=>`<option value="${i}" ${i===t.from ? "selected" : ""}>${s.time} · ${esc(s.name)}</option>`).join("")}
+        </select></label>
+        <div role="group" aria-label="도착 지연">${[0,30,60,90].map(n=>`<button type="button" data-delay="${n}" aria-pressed="${t.delay===n}">${n ? "+"+n+"분" : "정시"}</button>`).join("")}</div>
+        <p>남은 관람 시간만 조정해요. 새로고침하면 원래대로 돌아와요.</p>
+      </div>
+    </details>`;
+  }
+
+  function adjustmentNote(t) {
+    if (!t?.delay) return "";
+    return `<div class="adjust-note" role="status">
+      <b>숙소 복귀 ${clock(t.end)} · ${t.end===t.originalEnd ? "예정대로" : t.end-t.originalEnd+"분 늦게"}</b>
+      <p>${t.changes.length ? t.changes.map(esc).join(" · ") : "남은 일정이 그대로 늦춰져요."}</p>
+      ${t.warnings.map(w=>`<strong>${icon("warn")} ${esc(w)}</strong>`).join("")}
     </div>`;
   }
 
-  function timeline(day,t) {
-    return `<h4 id="courseTimeline" tabindex="-1">시간대별 동선</h4>
-      ${adjustPanel(day,t)}
-      ${leg(day.outbound,"가는 길")}
-      <ol class="course-stops">${(t?.stops || day.stops).map((s,i) => {
-        const skip = !!t && !s.mins;
-        const gap = i < day.stops.length-1 ? "이동·여유" : day.airport ? "출발 전 여유" : "숙소 복귀";
-        return `<li class="${skip ? "is-skipped" : s.meal ? "is-meal" : ""}">
-          <span aria-hidden="true">${i+1}</span><div>
-          ${t?.delay && t.from === i ? `<div class="stop-delay">여기서 ${t.delay}분 지연 · 원래 ${day.stops[i].time}</div>` : ""}
-          <div class="stop-time">${s.time}${s.finish && !skip ? "~"+s.finish : ""} ${s.mins ? `<small>${lengthText(s.mins)}</small>` : ""}
-            ${skip ? "<em>생략</em>" : s.original > s.mins ? "<em>단축</em>" : s.min===0 ? "<em>늦으면 생략</em>" : ""}
-          </div>
-          <h4>${esc(s.name)}</h4>
-          ${skip ? "" : `<p>${esc(s.text)}</p>`}
+  function stopRow(s,i,t,day) {
+    const skip = !!t && !s.mins;
+    const photo = !skip && window.MATZIP_PLAN_PHOTOS[s.shot];
+    const gap = i < day.stops.length-1 ? "다음 장소까지" : day.airport ? "출발 전 여유" : "숙소 복귀";
+    const tag = skip ? "생략" : s.original > s.mins ? "단축" : "";
+    const action = [s.mins && lengthText(s.mins),photo?.action].filter(Boolean).join(" · ");
+    return `<li class="${skip ? "is-skipped" : s.meal ? "is-meal" : ""}">
+      <details data-stop="${i}">
+        <summary class="${photo ? "with-photo" : ""}">
+          <span class="stop-time">${esc(s.time)}</span>
+          <span class="stop-name">
+            ${t?.delay && t.from === i ? `<small class="stop-delay">여기서 ${t.delay}분 지연</small>` : ""}
+            <b>${esc(s.name)}</b>${tag ? `<em>${tag}</em>` : ""}
+            ${action ? `<small>${esc(action)}</small>` : ""}
+          </span>
+        </summary>
+        <div class="stop-more">
+          ${skip ? "<p>체류 없이 다음 일정으로 이동해요.</p>" : `<p>${esc(s.text)}</p>`}
           ${directions(s.train)}${directions(skip ? s.bypass : s.walk)}
-          ${s.gap ? `<div class="stop-gap">${gap} ${s.gap}분</div>` : ""}
-          </div></li>`;
-      }).join("")}</ol>
-      ${leg(day.inbound,day.airport ? "공항행" : "오는 길")}`;
+          ${s.finish && !skip ? `<small>${s.finish} 종료${s.gap ? " · "+gap+" "+s.gap+"분" : ""}${s.min===0 ? " · 생략 가능" : ""}</small>` : ""}
+        </div>
+      </details>
+      ${photo ? `<button type="button" class="stop-photo" aria-label="${esc(photo.title)} 사진 확대" data-shot="${s.shot}" aria-haspopup="dialog">
+        <img loading="lazy" src="${PlanPhotos.url(s.shot)}" alt="${esc(photo.alt)}">
+      </button>` : ""}
+    </li>`;
   }
 
-  function choices(c,options) {
-    const bay = options.has("bay");
-    return `<h2>오사카에서 나흘, 어떻게 보낼까?</h2>
-      <p class="course-intro">화요일 코스 선택 · 월요일 저녁부터 목요일 출국까지</p>
-      <div class="course-choices" id="courseChoices" role="group" aria-label="화요일 코스">
-        ${courses.map(x=>{
-          const sea = x.id==="osaka" && bay;
-          return `<button type="button" class="card" data-course="${x.id}" aria-pressed="${c===x}">
-            <span class="course-scene" aria-hidden="true"><img src="${PlanPhotos.url(sea ? "aquarium" : x.cover)}" alt="">${x===c ? icon("check") : ""}</span>
-            <b>${esc(x.name)}</b><span>${sea ? "수족관 · 복고 골목" : esc(x.theme)}</span><small>${esc(x.travel)}</small>
-          </button>`;
-        }).join("")}
+  function endpoint(time,title,data,label) {
+    const content = `<span class="stop-time">${time}</span><b>${title}</b>`;
+    return data ? `<li><details><summary>${content}</summary><div class="stop-more">
+      <p>${esc(data.text)}</p>${directions(data.link,label)}</div></details></li>`
+      : `<li class="endpoint">${content}</li>`;
+  }
+
+  function timeline(day,t) {
+    const start = t && t.start < t.stops[0].at;
+    const end = day.airport ? (t ? "난바 산책 종료 · 공항 가는 길" : "간사이공항으로") : "숙소 복귀";
+    return `<section class="course-timeline card" aria-label="시간표">
+      <div class="timeline-head">
+        <h3 id="courseTimeline" tabindex="-1">시간표</h3>
+        ${adjustPanel(day,t)}
       </div>
-      <p class="course-why">${icon("sparkle")}<span>${c.id==="osaka" && bay ? "오전엔 가이유칸, 오후엔 신세카이와 덴노지예요. 하루카스와 우메다 전망대는 날씨가 좋은 날 한 곳만 골라요." : esc(c.why)}</span></p>`;
+      ${adjustmentNote(t)}
+      <ol class="course-stops">
+        ${start ? endpoint(clock(t.start),"숙소 출발",day.outbound,"가는 길") : ""}
+        ${(t?.stops || day.stops).map((s,i)=>stopRow(s,i,t,day)).join("")}
+        ${t || day.inbound ? endpoint(t ? clock(t.end) : "이동",end,day.inbound,day.airport ? "공항행" : "오는 길") : ""}
+      </ol>
+    </section>`;
   }
 
   function renderCourses(course,selected,options,flight = {},saved = {},adjustments = {}) {
     const day = courseVariant(selected, options);
-    const table = timetable(day, adjustments[day.id]);
+    const t = timetable(day, adjustments[day.id]);
     const picked = saved[day.date] === day.id;
-    return `<section class="courses" data-city="${course.id}">
-      ${choices(course,options)}
-      <div class="course-overview"><h3>나흘 한눈에 보기</h3><span>날짜별 시간표</span></div>
-      <div class="course-days card" role="group" aria-label="날짜별 동선">
-        ${course.days.map(d=>{
-          const variant = courseVariant(d,options);
-          return `<button type="button" data-course-day="${d.date}" aria-pressed="${selected===d}" aria-controls="courseDetail">
-            <time datetime="${d.date}">${dLabel(d.date)}</time><span><small>${esc(variant.duration)}${saved[d.date]===variant.id ? " · 저장됨" : ""}</small>${esc(variant.route)}</span><i aria-hidden="true">›</i></button>`;
-        }).join("")}
+    const duration = t ? clock(t.start)+" – "+clock(t.end) : day.duration;
+    return `<section class="courses" data-city="${day.id}" data-album="${day.photos.join(" ")}">
+      ${overview(course,selected,options,saved)}
+      <div class="course-detail" id="courseDetail" aria-labelledby="courseTitle" tabindex="-1">
+        <div class="course-preview">
+          ${choices(course,selected,day)}
+          <div class="card course-overview">
+            ${feature(day)}
+            <div class="course-facts">
+              <button type="button" data-timeline aria-controls="courseTimeline" aria-label="시간표 보기 · ${esc(duration)}">
+                <b>${esc(duration)} ↓</b><span>${icon("walk")} ${esc(day.pace)}</span>
+              </button>
+              <button type="button" data-save-course aria-pressed="${picked}" ${picked ? 'aria-label="저장됨 · 일정에서 빼기" title="일정에서 빼기"' : ""}>
+                ${picked ? icon("check")+" 저장됨" : saved[day.date] ? "일정 바꾸기" : "＋ 일정에 담기"}
+              </button>
+            </div>
+            ${day.airport ? airportPanel(flight,day) : ""}
+            ${review(day,t)}
+          </div>
+        </div>
+        ${timeline(day,t)}
       </div>
-      <section class="course-detail card" id="courseDetail" aria-labelledby="courseTitle" tabindex="-1">
-        <div class="course-kicker"><span>${icon("route")} ${dLabel(day.date)} · ${day.option ? "오사카" : esc(course.name)}</span>
-          <button type="button" data-save-course aria-pressed="${picked}">${picked ? "✓ 일정에서 빼기" : saved[day.date] ? "일정 바꾸기" : "＋ 일정에 담기"}</button>
-        </div>
-        <h3 id="courseTitle">${esc(day.title)}</h3>
-        ${day.option ? `<div class="course-options" role="group" aria-label="이날 일정 선택">
-          ${day.labels.map((label,i)=>`<button type="button" data-course-option="${i}" aria-pressed="${options.has(day.option)===!!i}">${esc(label)}</button>`).join("")}</div>` : ""}
-        ${day.airport ? airportPanel(flight) : ""}
-        ${timeSummary(table)}
-        ${PlanPhotos.gallery(day.photos,"사진으로 보는 동선")}
-        <div class="course-review">
-          <div class="course-verdict">${icon("sparkle")} ${esc(day.verdict)}</div>
-          <div class="course-stats">${table ? "" : icon("clock")+" "+esc(day.duration)+" · "}${icon("walk")} ${esc(day.pace)}</div>
-          <dl><dt>좋은 점</dt><dd>${esc(day.strength)}</dd><dt>아쉬운 점</dt><dd>${esc(day.limit)}</dd><dt>조정 팁</dt><dd>${esc(day.tip)}</dd><dt>출발 전</dt><dd>${esc(day.check)}</dd></dl>
-        </div>
-        ${timeline(day,table)}
-        <button type="button" data-back-to-courses class="course-back">↑ 다른 코스와 날짜 보기</button>
-      </section>
-      <p class="note-s">일본 현지 시각 기준 예시예요. 연말 운행과 입장권을 확인하세요. 일정에 담으면 기본 코스만 이 기기에 저장돼요. 지연 계산과 항공편 입력은 새로고침하면 초기화돼요.</p>
+      <button type="button" data-back-to-courses class="course-back">↑ 날짜와 코스 선택</button>
+      <p class="note-s">일본 현지 시각 기준 예상 일정입니다. 연말 운영 시간은 방문 전에 확인하세요.</p>
     </section>`;
   }
   window.renderCourses = renderCourses;

@@ -80,7 +80,6 @@ function checkTimes(d) {
   assert.equal(JSON.stringify(d),original);
 }
 for (const course of courses) {
-  ids.add(course.cover);
   assert.deepEqual(course.days.map(d=>d.date),plan.days.slice(1).map(d=>d.d));
   for (const day of course.days) {
     for (const alt of day.alternate ? [false,true] : [false]) {
@@ -89,6 +88,13 @@ for (const course of courses) {
       const view = ctx.renderCourses(course,day,opts,{}, {[day.date]:d.id});
       assert(view.includes(d.title) && view.includes("일정에서 빼기"));
       assert.doesNotMatch(view,/undefined|NaN|near\.html|data-fill|data-pick/);
+      assert(d.photos.includes(d.hero),d.id + " 대표 사진");
+      assert.equal((view.match(/data-course-day=/g) || []).length,4);
+      const buttons = [...view.matchAll(/data-course="(\w+)" data-course-option="(\d)" aria-pressed="(true|false)">([^<]+)/g)];
+      assert.equal(buttons.length,day === course.days[1] ? 4 : 2);
+      assert.deepEqual(buttons.filter(b=>b[3]==="true").map(b=>b[4]),[d.label]);
+      assert.equal((view.match(/data-stop="/g) || []).length,d.stops.length);
+      assert.equal((view.match(/class="stop-photo"/g) || []).length,d.stops.filter(s=>s.shot).length);
       if (variants.has(d.id)) assert.deepEqual(variants.get(d.id),d);
       variants.set(d.id,d);
       d.photos.forEach(id=>ids.add(id));
@@ -97,6 +103,7 @@ for (const course of courses) {
         for (const p of d.pins) assert(p.n && Number.isFinite(p.lat) && Number.isFinite(p.lng));
       }
       for (const s of d.stops) {
+        if (s.shot) assert(d.photos.includes(s.shot),s.name + " 사진 순서");
         checkLinks(s.train);
         checkLinks(s.walk);
         checkLinks(s.bypass);
@@ -111,7 +118,15 @@ for (const course of courses) {
 for (const d of variants.values()) checkTimes(d);
 assert.equal(variants.size,10);
 const adjusted = (id,from,delay) => timetable(variants.get(id),{from,delay});
+const south = adjusted("south",0,0);
+assert.equal(CourseTime.activeStop(south,479),null);
+assert.equal(CourseTime.activeStop(south,480).label,"다음");
+assert.equal(CourseTime.activeStop(south,520).label,"지금");
+assert.equal(CourseTime.activeStop(south,570).index,1);
+assert.equal(CourseTime.activeStop(south,21*60),null);
 const late = adjusted("south",0,60);
+assert.equal(CourseTime.activeStop(late,16*60+50).index,7);
+assert.equal(CourseTime.activeStop(late,16*60+50).label,"다음");
 assert.equal(late.stops[6].mins,0);
 assert.equal(late.stops[7].mins,55);
 assert.equal(clock(late.end),"21:00");
@@ -124,6 +139,8 @@ assert.match(airportAdvice("04:00","2"),/전날 23:00/);
 assert.match(airportAdvice("14:29","2"),/직행/);
 assert.match(airportAdvice("14:30","2"),/신사만/);
 assert.match(airportAdvice("16:00","2"),/11:00.*신사만/);
+assert.match(airportAdvice("16:00","2",true),/3시간 코스는 어려워요/);
+assert.doesNotMatch(airportAdvice("16:00","1",true),/어려워요/);
 assert.match(airportAdvice("16:00","1"),/11:30.*시장/);
 assert.match(airportAdvice("18:30","2"),/난바 시티/);
 assert.deepEqual([...ids].sort(),Object.keys(photos).sort());
