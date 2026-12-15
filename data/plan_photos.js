@@ -1,0 +1,307 @@
+// 원본과 촬영자는 사진 확대 화면에 표시합니다.
+window.MATZIP_PLAN_PHOTOS = {
+  "kiyomizu": {
+    "title": "기요미즈데라",
+    "action": "언덕에서 본당 바라보기",
+    "alt": "숲 위로 돌출된 기요미즈데라 목조 무대와 단풍",
+    "author": "Martin Falbisoner",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kiyomizu-dera,_Kyoto,_November_2016_-01.jpg",
+    "note": "가을 촬영"
+  },
+  "sannenzaka": {
+    "title": "산넨자카",
+    "action": "전통 가옥 사이 걷기",
+    "alt": "목조 상점이 늘어선 산넨자카 돌계단",
+    "author": "Andrea Schaffer",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sannenzaka_street,_Kyoto_(3811257874).jpg"
+  },
+  "yasaka": {
+    "title": "야사카 신사",
+    "action": "붉은 서문 지나기",
+    "alt": "야사카 신사의 서문 아래 계단",
+    "author": "DXR",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nishiromon_Gate,_Yasaka_Shrine,_Kyoto,_West_view_20190416_1.jpg"
+  },
+  "gion": {
+    "title": "기온",
+    "action": "등불 따라 밤 산책",
+    "alt": "기온의 목조 건물과 어두워진 돌길",
+    "author": "lumoplank",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Streets_of_Gion,_Kyoto_-_Gion7708.jpg"
+  },
+  "bamboo": {
+    "title": "아라시야마",
+    "action": "대나무 숲길 걷기",
+    "alt": "울창한 대나무 사이로 난 산책로",
+    "author": "Casey Yee from Vancouver, BC, Canada",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sagano_Bamboo_forest,_Arashiyama,_Kyoto.jpg"
+  },
+  "togetsu": {
+    "title": "도게츠교",
+    "action": "강가에서 다리 보기",
+    "alt": "산을 배경으로 놓인 도게츠교",
+    "author": "Hyougushi from Arashiyama, Kyoto",
+    "license": "CC BY-SA 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Togetsukyo_east_side_view_and_Arashiyama_by_Hyougushi.jpg"
+  },
+  "sagano": {
+    "title": "사가노 토롯코",
+    "action": "열차 타고 협곡 보기",
+    "alt": "강 옆 절벽을 따라 달리는 붉은 관광 열차",
+    "author": "Toshinori baba",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sagano_scenic_railway_hotsukyo.jpg"
+  },
+  "hozenji": {
+    "title": "호젠지 요코초",
+    "action": "홍등 켜진 돌길 걷기",
+    "alt": "밤의 호젠지 골목과 붉은 등불",
+    "author": "Choi2451",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hozenji_Yokocho_at_night.jpg"
+  },
+  "river": {
+    "title": "도톤보리 강변",
+    "action": "물에 비친 네온 보기",
+    "alt": "야간 조명이 켜진 도톤보리 운하와 산책로",
+    "author": "Emma0mb",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dotonbori_river_night.jpg"
+  },
+  "midosuji": {
+    "title": "미도스지",
+    "action": "가로수길 건너기",
+    "alt": "미도스지의 겨울 가로수 조명",
+    "author": "Tokumeigakarinoaoshima",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Midosuji_illumination_on_4th_December_2024.jpg",
+    "note": "지난 겨울 촬영"
+  },
+  "shinsaibashi": {
+    "title": "신사이바시",
+    "action": "아케이드 쇼핑",
+    "alt": "천장이 높은 신사이바시스지와 양쪽의 밝은 간판",
+    "author": "Don Ramey Logan",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Shinsaibashi_Suji_Shopping_Street_Osaka_Japan_by_Don_Ramey_Logan.jpg"
+  },
+  "sumiyoshi": {
+    "title": "스미요시타이샤",
+    "action": "연못에 비친 다리 찍기",
+    "alt": "스미요시타이샤의 아치형 붉은 다리",
+    "author": "Saigen Jiro",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sumiyoshi-taisha,_Sorihashi.jpg"
+  },
+  "tram": {
+    "title": "한카이 노면전차",
+    "action": "전차 타고 덴노지로",
+    "alt": "도로 위 선로를 따라 달리는 초록색 노면전차",
+    "author": "高崎の鉄塊",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Hankai_mo161.jpg",
+    "note": "차량은 달라질 수 있어요"
+  },
+  "denden": {
+    "title": "덴덴타운",
+    "action": "레트로 게임 찾기",
+    "alt": "전자상가 간판이 늘어선 덴덴타운",
+    "author": "Clemens Vasters",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Den-Den_Town,_Nipponbashi,_Osaka_-_Jul_12,_2023.jpg"
+  },
+  "parks": {
+    "title": "난바 파크스",
+    "action": "계단식 옥상 정원 걷기",
+    "alt": "곡선형 테라스와 여러 층으로 이어진 녹지",
+    "author": "663highland",
+    "license": "CC BY 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:150328_Namba_Parks_Osaka_Japan02s5.jpg",
+    "note": "주간 촬영"
+  },
+  "tenjin": {
+    "title": "덴진바시스지",
+    "action": "동네 상점가 탐방",
+    "alt": "아케이드 상점가 입구",
+    "author": "Suikotei",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tenjinbashi-suji-2018-1.jpg"
+  },
+  "lion": {
+    "title": "난바 야사카 신사",
+    "action": "사자 무대 앞에서 사진",
+    "alt": "사자의 입 안에 놓인 무대",
+    "author": "KENPEI",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Namba-yasaka-jinja_shishibutai.jpg"
+  },
+  "nunobiki": {
+    "title": "누노비키 허브원",
+    "action": "산에서 시내 내려다보기",
+    "alt": "허브원에서 내려다본 고베 야경",
+    "author": "Tim Vickerman",
+    "license": "Public domain",
+    "source": "https://commons.wikimedia.org/wiki/File:Kobe_Night_View_from_Nunobiki_Herb_Garden.jpg",
+    "note": "야간 촬영 · 방문은 오전"
+  },
+  "chinatown": {
+    "title": "난킨마치",
+    "action": "차이나타운 골목 구경",
+    "alt": "고베 차이나타운 거리의 붉은 등",
+    "author": "Zairon",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kobe_Kobe_Chinatown_2.jpg"
+  },
+  "meriken": {
+    "title": "메리켄 파크",
+    "action": "포트타워 따라 걷기",
+    "alt": "고베 해안의 포트타워와 해양박물관",
+    "author": "KishujiRapid",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kobe_Port_Tower_and_Hotel_Okura_Kobe.jpg"
+  },
+  "harbor": {
+    "title": "고베 하버랜드",
+    "action": "맞은편 항구 야경 보기",
+    "alt": "고베항 건너편 메리켄 파크 야경",
+    "author": "Kakidai",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Meriken_Park_at_night.jpg"
+  },
+  "aquarium": {
+    "title": "가이유칸",
+    "action": "고래상어와 가오리 보기",
+    "alt": "가이유칸 대형 수조에서 함께 헤엄치는 고래상어와 가오리",
+    "author": "SR EXR",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Kaiyukan_Manta_and_Whale_shark.JPG"
+  },
+  "tower": {
+    "title": "신세카이",
+    "action": "츠텐카쿠 골목 탐방",
+    "alt": "상점가의 간판과 불 켜진 츠텐카쿠",
+    "author": "Stephen Kelly",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Ts%C5%ABtenkaku_Tower_in_Shinsekai_2016_(26808218551).jpg",
+    "note": "야간 촬영"
+  },
+  "harukas": {
+    "title": "덴노지",
+    "action": "하루카스 올려다보기",
+    "alt": "덴노지역 너머로 솟은 아베노 하루카스",
+    "author": "Oilstreet",
+    "license": "CC BY 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Tennoji_Station_Osaka_Japan01-r.jpg"
+  },
+  "deer": {
+    "title": "나라공원",
+    "action": "멀리서 사슴 지켜보기",
+    "alt": "나라공원에서 쉬는 꽃사슴",
+    "author": "Jakub Hałun",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Sika_Deer_in_Nara,_Japan,_20240819_1546_4782.jpg"
+  },
+  "todaiji": {
+    "title": "도다이지",
+    "action": "대불전 앞마당 걷기",
+    "alt": "도다이지 대불전과 잔디 마당",
+    "author": "Cun Cun",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:T%C5%8Ddai-ji_Daibutsuden,_June_2019.jpg"
+  },
+  "buddha": {
+    "title": "대불전 내부",
+    "action": "거대한 대불 올려다보기",
+    "alt": "대불전 안의 청동 불상",
+    "author": "Zairon",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nara_Todai-ji_Daibutsuden_Interior_Daibutsu_05.jpg"
+  },
+  "nigatsudo": {
+    "title": "니가쓰도",
+    "action": "언덕 위 회랑 오르기",
+    "alt": "경사지에 세워진 니가쓰도의 목조 회랑",
+    "author": "Christophe95",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nigatsu-dō_at_Todaiji_1.jpg"
+  },
+  "castle": {
+    "title": "오사카성 공원",
+    "action": "해자 따라 성곽 산책",
+    "alt": "고쿠라쿠바시 너머의 천수각",
+    "author": "Sakai Yayoi",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Osaka_Castle_and_Gokurakubashi_Bridge.jpg"
+  },
+  "hall": {
+    "title": "나카노시마",
+    "action": "붉은 벽돌 공회당 보기",
+    "alt": "야간 조명을 받은 중앙공회당",
+    "author": "ttshr1970",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nakanoshima,_Osaka_City_Central_Public_Hall_-1_(September_2009)_-_panoramio.jpg",
+    "note": "야간 촬영"
+  },
+  "park": {
+    "title": "그랜드 그린",
+    "action": "도심 공원에서 쉬기",
+    "alt": "공원에서 본 우메다 스카이빌딩",
+    "author": "掬茶",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Umeda_Sky_Building_from_Grand_Green_Osaka_20250831.jpg"
+  },
+  "sky": {
+    "title": "우메다 전망대",
+    "action": "도시 불빛 내려다보기",
+    "alt": "공중정원에서 본 오사카 야경",
+    "author": "掬茶",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Night_view_from_Umeda_Sky_Building_(south_side)_20250830.jpg"
+  },
+  "station": {
+    "title": "오사카역",
+    "action": "큰 지붕 아래 광장 찾기",
+    "alt": "오사카역의 대형 지붕과 주변 건물",
+    "author": "Sakai Yayoi",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:JR_Osaka_Station_2026.jpg"
+  },
+  "escalator": {
+    "title": "스카이빌딩",
+    "action": "공중 에스컬레이터 타기",
+    "alt": "유리 터널에 둘러싸인 전망대 에스컬레이터",
+    "author": "Martin Falbisoner",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Umeda_Sky_Building,_Osaka,_November_2016_-02.jpg"
+  },
+  "market": {
+    "title": "구로몬 시장",
+    "action": "연말 장보기 구경",
+    "alt": "구로몬 시장의 길게 이어진 상점가",
+    "author": "SungMinSeung",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Osaka_market.jpg"
+  },
+  "rapit": {
+    "title": "난카이 난바역",
+    "action": "공항행 라피트 타기",
+    "alt": "남색 차체와 둥근 창문의 라피트",
+    "author": "Kansai explorer(talk / Contributions) at the Japanese Wikipedia",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nankai50000Series01.jpg",
+    "note": "차량 외관"
+  },
+  "kix": {
+    "title": "간사이공항역",
+    "action": "터미널 방향 확인하기",
+    "alt": "간사이공항역의 개찰구와 안내판",
+    "author": "663highland",
+    "license": "CC BY 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Kansai_Airport_Station02s3.jpg"
+  }
+};

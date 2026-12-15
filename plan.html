@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>상세계획 · 교토 1박 + 오사카 3박 (12/27~12/31)</title>
-<meta name="description" content="12/27 교토 ~ 12/31 오사카 날짜별 일정, 이동 방법, 연말 휴무 주의, 내 동선·찜 목록">
+<meta name="description" content="12/27 교토 ~ 12/31 오사카 날짜별 일정, 이동 방법, 오사카·고베·나라 추천 코스, 내 동선·찜 목록">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fbf8f3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#14120f" media="(prefers-color-scheme: dark)">
@@ -15,6 +15,7 @@
 <link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="assets/page.css">
+<link rel="stylesheet" href="assets/courses.css">
 <link rel="stylesheet" href="assets/nav.css">
 </head>
 <body>
@@ -25,11 +26,29 @@
   <div class="bar-row" id="dayRow"><div class="dpills" id="dpills" role="tablist" aria-label="날짜"></div></div>
 </div>
 <main id="main"></main>
-<p class="foot">📌 내 동선·찜·메모·체크·고른 끼니는 이 기기에만 저장돼요. <button type="button" class="linkbtn" id="saveTrip">여행용으로 저장</button> <span id="saveProg" aria-live="polite"></span> 일행과 맞추려면 맛집 지도 → 🧳 내 동선 → "일행에게 동선 보내기". 영업시간·휴무는 자주 바뀌어요(특히 연말).</p>
+<p class="foot">📌 선택한 코스·내 동선·찜·메모·체크·고른 끼니는 이 기기에만 저장돼요. <button type="button" class="linkbtn" id="saveTrip">여행용으로 저장</button> <span id="saveProg" aria-live="polite"></span> 일행과 맞추려면 맛집 지도 → 🧳 내 동선 → "일행에게 동선 보내기". 영업시간·휴무는 자주 바뀌어요(특히 연말).</p>
 <div class="toast" id="toast" role="status" hidden></div>
+<dialog class="trip-viewer" id="photoViewer" aria-labelledby="photoName">
+  <div>
+    <div class="photo-toolbar"><span class="photo-count"></span><button type="button" class="photo-close" aria-label="사진 닫기" autofocus>×</button></div>
+    <img alt="">
+    <div class="photo-navigation">
+      <button type="button" class="photo-prev" aria-label="이전 사진">‹</button>
+      <div aria-live="polite"><h2 id="photoName"></h2><p class="photo-activity"></p></div>
+      <button type="button" class="photo-next" aria-label="다음 사진">›</button>
+    </div>
+    <div class="photo-credit"><span class="photo-author"></span> · <a class="photo-source" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a class="photo-license" target="_blank" rel="noopener noreferrer"></a> · 웹용 축소본</div>
+  </div>
+</dialog>
 <script src="data/our_hotels.js"></script>
 <script src="data/trip_plan.js"></script>
 <script src="assets/trip-lib.js"></script>
+<script src="data/landmarks.js"></script>
+<script src="data/courses.js"></script>
+<script src="data/plan_photos.js"></script>
+<script src="assets/plan-photos.js"></script>
+<script src="assets/course-time.js"></script>
+<script src="assets/courses.js"></script>
 <script src="assets/plan.js"></script>
 <script>
   function loadScript(src) {
