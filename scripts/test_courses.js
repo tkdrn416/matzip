@@ -92,6 +92,11 @@ for (const course of courses) {
       assert.equal((view.match(/data-course-day=/g) || []).length,4);
       const buttons = [...view.matchAll(/data-course="(\w+)" data-course-option="(\d)" aria-pressed="(true|false)">([^<]+)/g)];
       assert.equal(buttons.length,day === course.days[1] ? 4 : 2);
+      const rows = [...view.matchAll(/data-compare="(\w+)" data-course="(\w+)" data-alt="(\d)" aria-pressed="(true|false)"/g)];
+      assert.deepEqual(rows.map(row=>row.slice(2)),buttons.map(button=>button.slice(1,4)));
+      assert.equal(rows.filter(row=>row[4]==="true")[0][1],d.id);
+      assert(d.match && view.includes(d.match));
+      assert.equal(new Set(rows.map(row=>row[1])).size,rows.length);
       assert.deepEqual(buttons.filter(b=>b[3]==="true").map(b=>b[4]),[d.label]);
       assert.equal((view.match(/data-stop="/g) || []).length,d.stops.length);
       assert.equal((view.match(/class="stop-photo"/g) || []).length,d.stops.filter(s=>s.shot).length);

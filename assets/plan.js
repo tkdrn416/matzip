@@ -17,6 +17,16 @@
     dataReady = (D.restaurants || []).length > 0;
   }
   indexPlaces();
+
+  function loadScript(src) {
+    return new Promise((resolve,reject) => {
+      const script = document.createElement("script");
+      script.src = src;
+      script.onload = resolve;
+      script.onerror = reject;
+      document.body.appendChild(script);
+    });
+  }
   const { esc, md, dLabel, dayStatus, icon, iconFor } = window.TripLib;
   const $ = (id) => document.getElementById(id);
   const ls = {
@@ -46,13 +56,33 @@
   }
   const courses = window.MATZIP_COURSES;
   const selectionKey = "matzip:course-days-v1";
-  const stored = ls.get(selectionKey, {});
-  const saved = stored && typeof stored === "object" && !Array.isArray(stored) ? stored : {};
+  function readSaved() {
+    const value = ls.get(selectionKey, {});
+    return value && typeof value === "object" && !Array.isArray(value) ? value : {};
+  }
+  let saved = readSaved();
   const { courseVariant, airportAdvice, timetable, clock } = window.CourseTime;
   const params = new URLSearchParams(location.hash.slice(1));
   const options = new Set();
-  const adjustments = {};
+  // 같은 탭에서 길찾기를 다녀오거나 새로고침해도 입력을 유지한다.
+  // 예행 연습 때 넣은 지연은 다음 날 일정에 반영하지 않는다.
+  const sessionKey = "matzip:course-tab-v1";
+  const adjustments = Object.create(null);
   const flight = {time:"", terminal:"2"};
+  try {
+    const view = JSON.parse(sessionStorage.getItem(sessionKey) || "{}");
+    if (/^([01]\d|2[0-3]):[0-5]\d$/.test(view.flight?.time)) flight.time = view.flight.time;
+    if (view.flight?.terminal === "1") flight.terminal = "1";
+    if (view.date === jst) {
+      for (const [id,value] of Object.entries(view.adjustments || {})) {
+        if (Number.isInteger(value?.from) && [30,60,90].includes(value.delay)) adjustments[id] = value;
+      }
+    }
+  } catch { /* 탭 저장소를 쓸 수 없으면 현재 화면에서만 유지 */ }
+  function saveView() {
+    try { sessionStorage.setItem(sessionKey,JSON.stringify({date:jst,flight,adjustments})); }
+    catch { /* 개인정보 보호 모드 */ }
+  }
   function selectCourse(id, date) {
     S.course = courses.find(c => c.id === id) || courses[0];
     S.courseDay = S.course.days.find(d => d.date === date) || S.course.days[1];
@@ -127,9 +157,41 @@
   const cityOf = (day) => (day.city === "kyoto" && day.sleep === "osaka" ? "move" : day.city);
   const cityKo = (day) => (cityOf(day) === "move" ? "교토 → 오사카" : day.sleep ? (HB[day.city] || {}).city : "귀국");
 
+  // 장소 데이터를 쓰는 화면에서만 읽는다. 로딩이 끝나도 사용 중인 메모와 시간표는 유지한다.
+  let placesLoading = false;
+  let placesFailed = false;
+  function needsPlaces() {
+    if (S.tab === "courses") return false;
+    if (S.tab === "fav") return fav.size > 0;
+    const picks = TripLib.loadPicks(localStorage);
+    if (S.tab === "prep") return Object.values(picks).some(Boolean);
+    return TripLib.chooseSlots().some(slot => slot.date === S.day &&
+      (picks[TripLib.slotKey(slot)] || (slot.meal === "dinner" && TripLib.loadCmp(localStorage,slot).length)));
+  }
+  async function loadPlacesIfNeeded() {
+    if (dataReady || placesLoading || !needsPlaces()) return;
+    placesLoading = true;
+    placesFailed = false;
+    try {
+      await loadScript("data/restaurants.js");
+      indexPlaces();
+    } catch {
+      placesFailed = true;
+      toast("저장한 가게를 불러오지 못했어요");
+    } finally {
+      placesLoading = false;
+    }
+    renderBar();
+    if (S.tab === "day") {
+      const day = P.days.find(d=>d.d===S.day);
+      $("dayMeals").innerHTML = renderChosen(day) + renderCompare(day);
+    } else if (S.tab === "fav") renderFav();
+    else if (S.tab === "prep") renderPrep();
+  }
+
   // ---------- 바
   function renderBar() {
-    const nf = [...fav].filter((id) => BY.has(id)).length;
+    const nf = dataReady ? [...fav].filter((id) => BY.has(id)).length : fav.size;
     $("tabs").innerHTML = [["day", "일정"], ["courses", "추천 코스"], ["fav", `찜${nf ? " " + nf : ""}`], ["prep", "준비"]].map(([k, t]) => `<button type="button" role="tab" data-tab="${k}" aria-selected="${S.tab === k}">${esc(t)}</button>`).join("");
     $("dayRow").hidden = S.tab !== "day";
     if (S.tab !== "day") return;
@@ -155,9 +217,25 @@
 
   // ---------- 그날 동선 미니 지도 (숙소 → 내 동선 → 숙소)
   let mini = null;
-  function drawMini(day, stops, courseMap = false) {
+  let mapScripts;
+  function loadMapScripts() {
+    const css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "assets/vendor/maplibre/maplibre-gl.css";
+    document.head.appendChild(css);
+    return Promise.all([
+      loadScript("assets/vendor/leaflet/leaflet.js"),
+      loadScript("assets/vendor/maplibre/maplibre-gl.js"),
+    ]).then(()=>loadScript("assets/vendor/maplibre/leaflet-maplibre-gl.js"));
+  }
+  async function drawMini(day, stops, courseMap = false) {
     if (mini) { mini.remove(); mini = null; }
-    const el = $("mini"); if (!el || !window.L) return;
+    const el = $("mini");
+    if (!el) return;
+    if (!mapScripts) mapScripts = loadMapScripts();
+    try { await mapScripts; } catch { mapScripts = null; }
+    if (el !== $("mini")) return;
+    if (!window.L) { el.hidden = true; return; }
     const hs = courseMap ? [] : [...new Set([day.city, day.sleep].filter(Boolean))].map((k) => HB[k]).filter(Boolean);
     const pins = stops.length ? [] : day.pins || [];
     const pts = [...hs.map((h) => ({ lat: h.lat, lng: h.lng, h })), ...stops, ...pins];
@@ -212,7 +290,7 @@
       const on = cur && TripLib.slotKey(cur) === TripLib.slotKey(slot) ? " on" : "";
       if (!r && id && !dataReady) {
         const saved = savedMealName(slot) || "고른 곳";
-        return `<div class="slot${on}"><div class="slot-h"><b>${esc(slot.label)}</b><span>${esc(saved)}</span></div><span class="slot-b">가게 목록을 받는 중</span></div>`;
+        return `<div class="slot${on}"><div class="slot-h"><b>${esc(slot.label)}</b><span>${esc(saved)}</span></div><span class="slot-b">${placesFailed ? "연결 후 일정을 다시 열어 주세요" : "가게 목록을 받는 중"}</span></div>`;
       }
       if (!r) return "";
       const card = TripLib.slotCard(r, h, slot);
@@ -267,8 +345,7 @@
       </section>
       ${shortcut(day.d)}
       ${PlanPhotos.gallery(picked && day.tbd ? picked.photos : day.photos, picked && day.tbd ? "동선 사진" : day.photoTitle || "사진으로 보는 일정")}
-      ${renderChosen(day)}
-      ${renderCompare(day)}
+      <div id="dayMeals">${renderChosen(day)}${renderCompare(day)}</div>
       ${showRoute ? `<section class="minicard card saved-route">
         <div class="mini-cap"><strong>${icon("route")} ${day.city === "kyoto" ? "오사카 저녁" : "저장한 코스"} · 주요 지점</strong><small>점선은 방문 순서예요</small></div>
         <div id="mini" class="mini" aria-hidden="true"></div>
@@ -294,6 +371,10 @@
 
   // ---------- 찜
   function renderFav() {
+    if (fav.size && !dataReady) {
+      $("main").innerHTML = `<p class="hint" role="status">${placesFailed ? "연결 후 찜을 다시 열어 주세요." : "찜한 가게를 불러오는 중…"}</p>`;
+      return;
+    }
     const list = [...fav].map((id) => BY.get(id)).filter(Boolean);
     if (!list.length) { $("main").innerHTML = `<div class="empty card" style="margin-top:10px">아직 찜한 가게가 없어요.<br>맛집 지도나 호텔 근처에서 ♡ 를 누르면 여기에 모여요.<div class="btnrow"><a class="btn sec sm" href="near.html">호텔 근처 보기</a><a class="btn sec sm" href="./">맛집 지도</a></div></div>`; return; }
     const regs = D.regions || {}, groups = {};
@@ -357,9 +438,11 @@
 
   function render(scrollTop) {
     document.body.classList.toggle("browsing-courses", S.tab === "courses");
+    loadPlacesIfNeeded();
     renderBar();
     if (S.tab !== "day" && mini) { mini.remove(); mini = null; }
     if (S.tab === "courses") {
+      setDay(S.courseDay.date);
       $("main").innerHTML = window.renderCourses(S.course,S.courseDay,options,flight,saved,adjustments);
       const hash = new URLSearchParams({courses:S.course.id,day:S.courseDay.date});
       for (const key of options) hash.set(key,"1");
@@ -372,14 +455,57 @@
     if (scrollTop) window.scrollTo({ top: Math.min(window.scrollY, document.querySelector(".cover").offsetHeight) });
   }
 
-  function toast(t) { const el = $("toast"); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { el.hidden = true; }, 1600); }
+  function toast(text, undo) {
+    const el = $("toast");
+    clearTimeout(toast.t);
+    el.textContent = text;
+    if (undo) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = "되돌리기";
+      button.onclick = undo;
+      el.append(button);
+    }
+    el.hidden = false;
+    toast.t = setTimeout(() => { el.hidden = true; }, undo ? 6000 : 1600);
+  }
+
+  function writeCourse(date, id) {
+    const next = readSaved();
+    if (id) next[date] = id; else delete next[date];
+    try { localStorage.setItem(selectionKey, JSON.stringify(next)); }
+    catch { toast("기기 저장 공간을 확인해 주세요."); return false; }
+    saved = next;
+    return true;
+  }
+
+  function toggleCourse(button) {
+    const day = courseVariant(S.courseDay, options);
+    const previous = readSaved()[day.date];
+    const next = previous === day.id ? undefined : day.id;
+    if (!writeCourse(day.date, next)) return;
+    setDay(day.date);
+    refreshCourse(button, "[data-save-course]");
+    if (!previous) {
+      toast(dLabel(day.date) + " · " + day.name + " 저장");
+      return;
+    }
+    toast(next ? day.name + " 코스로 변경" : "일정에서 뺐어요", () => {
+      if (readSaved()[day.date] !== next) { toast("이미 다른 코스를 저장했어요."); return; }
+      if (!writeCourse(day.date, previous)) return;
+      if (S.tab === "courses" && S.courseDay.date === day.date) openDayCourse(day.date);
+      render();
+      toast(dLabel(day.date) + " 일정을 되돌렸어요");
+    });
+  }
   function jump(id) {
     $(id).focus({preventScroll:true});
     $(id).scrollIntoView({block:"start"});
   }
   function changeDelay(field,value,control) {
     const day = courseVariant(S.courseDay, options);
-    adjustments[day.id] = {...adjustments[day.id],[field]:value};
+    adjustments[day.id] = {from:0,...adjustments[day.id],[field]:value};
+    saveView();
     refreshCourse(control, field === "from" ? "#adjustFrom" : `[data-delay="${value}"]`);
   }
   // 다시 그린 후에도 펼친 경로, 키보드 포커스와 화면 위치를 유지한다.
@@ -396,37 +522,40 @@
     if (!e.target.matches("#flightTime, #flightTerminal")) return;
     flight.time = $("flightTime").value;
     flight.terminal = $("flightTerminal").value;
+    saveView();
     $("flightAdvice").textContent = airportAdvice(flight.time, flight.terminal, options.has("market"));
   });
   $("main").addEventListener("change", e => {
     if (e.target.id === "adjustFrom") changeDelay("from",Number(e.target.value),e.target);
   });
   document.addEventListener("click", (e) => {
+    const review = e.target.closest(".course-review summary");
+    if (review) {
+      requestAnimationFrame(() => {
+        if (!review.parentElement?.open) return;
+        const rows = review.nextElementSibling;
+        const nav = document.querySelector(".gnav");
+        const bottom = getComputedStyle(nav).position === "fixed" ? nav.getBoundingClientRect().top : window.innerHeight;
+        if (rows.getBoundingClientRect().bottom > bottom) review.scrollIntoView({block:"start"});
+      });
+      return;
+    }
     const delay = e.target.closest("[data-delay]");
     if (delay) { changeDelay("delay", Number(delay.dataset.delay), delay); return; }
     if (e.target.closest("[data-timeline]")) { jump("courseTimeline"); return; }
-    if (e.target.closest("[data-save-course]")) {
-      const day = courseVariant(S.courseDay,options);
-      const remove = saved[day.date] === day.id;
-      const next = {...saved};
-      if (remove) delete next[day.date]; else next[day.date] = day.id;
-      try { localStorage.setItem(selectionKey,JSON.stringify(next)); }
-      catch { toast("기기 저장 공간을 확인해 주세요."); return; }
-      if (remove) delete saved[day.date]; else saved[day.date]=day.id;
-      setDay(day.date);
-      refreshCourse(e.target.closest("[data-save-course]"), "[data-save-course]");
-      toast(remove ? "일정에서 뺐어요" : dLabel(day.date) + " 기본 코스 저장");
-      return;
-    }
-    const option = e.target.closest("[data-course-option]");
+    const save = e.target.closest("[data-save-course]");
+    if (save) { toggleCourse(save); return; }
+    const option = e.target.closest("[data-course]");
     if (option) {
       selectCourse(option.dataset.course, S.courseDay.date);
       const key = S.courseDay.option;
       if (key) {
-        if (option.dataset.courseOption === "1") options.add(key); else options.delete(key);
+        if ((option.dataset.courseOption ?? option.dataset.alt) === "1") options.add(key); else options.delete(key);
       }
       render();
-      $("courseChoices").querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+      const active = $("courseChoices").querySelector('[aria-pressed="true"]');
+      active.focus({preventScroll:true});
+      if (option.hasAttribute("data-compare")) active.scrollIntoView({block:"start"});
       return;
     }
     const dayButton = e.target.closest("[data-course-day]");
@@ -523,7 +652,6 @@
   window.PlanPhotos.init($("photoViewer"));
   if ($("saveTrip")) $("saveTrip").addEventListener("click", saveForTrip);
   render();
-  window.planDataReady = function () { indexPlaces(); if (S.tab === "courses") renderBar(); else render(); };
   async function saveForTrip() {
     const prog = $("saveProg"), btn = $("saveTrip");
     if (!window.caches) { prog.textContent = "https로 열어야 이 기기에 저장됩니다."; return; }
@@ -567,7 +695,7 @@
     const need = new Set(TripLib.missingUrls(tileUrls.concat(styles, extras), have));
     const total = shell.length + styles.length + tiles.length + extras.length;
     let done = 0, tileMiss = 0, streetMiss = 0;
-    const app = await caches.open("matzip-v56");
+    const app = await caches.open("matzip-v57");
     const tick = () => { done += 1; prog.textContent = `저장 ${done}/${total} · 타일 상한 ${TripLib.TILE_CAP}`; };
     async function putFresh(url, cache) {
       try {

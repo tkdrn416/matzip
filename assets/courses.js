@@ -13,15 +13,29 @@
     return `<a class="course-directions" href="https://www.google.com/maps/dir/?${esc(p)}" target="_blank" rel="noopener noreferrer">
       ${icon(mode === "walking" ? "walk" : "train")}${esc(label || link.label)} ↗</a>`;
   }
-  function choices(course, selected, day) {
-    const options = selected.date === course.days[1].date ? courses : [course];
+  function dayOptions(course, selected) {
+    const cities = selected === course.days[1] ? courses : [course];
+    return cities.flatMap(c => {
+      const base = c.days.find(d=>d.date===selected.date);
+      return [base,base.alternate].filter(Boolean).map((day,alt)=>({day,alt,city:c.id}));
+    });
+  }
+
+  function choices(items, day) {
     return `<div id="courseChoices" class="course-options" role="group" aria-label="${dLabel(day.date)} 코스 선택">
-      ${options.map(c=>{
-        const base = c.days.find(d=>d.date===day.date);
-        return [base,base.alternate].filter(Boolean).map((d,i)=>
-          `<button type="button" data-course="${c.id}" data-course-option="${i}" aria-pressed="${d.id===day.id}">${esc(d.label)}</button>`
-        ).join("");
-      }).join("")}
+      ${items.map(({day:d,city,alt})=>`<button type="button" data-course="${city}" data-course-option="${alt}" aria-pressed="${d.id===day.id}">${esc(d.label)}</button>`).join("")}
+    </div>`;
+  }
+
+  function comparison(items, day, savedId) {
+    return `<div class="course-comparison" role="group" aria-label="기본 일정 비교">
+      ${items.map(({day:d,city,alt})=>`<button type="button" data-compare="${d.id}" data-course="${city}" data-alt="${alt}" aria-pressed="${d.id===day.id}">
+        <img loading="lazy" src="${PlanPhotos.url(d.hero)}" alt="">
+        <span><b>${esc(d.name)}${savedId===d.id ? '<em>저장됨</em>' : ""}</b>
+          <small>${esc(d.duration)}</small>
+          <span>${esc(d.match)}</span>
+        </span>
+      </button>`).join("")}
     </div>`;
   }
 
@@ -48,12 +62,14 @@
     </div>`;
   }
 
-  function review(day, t) {
-    const items = t && [["관광",t.visits],["식사",t.meals],["짐",t.luggage],["이동·여유",t.travel],["지연",t.delay]];
+  function review(day, t, itemsForDay, savedId) {
+    const budget = t && [["관광",t.visits],["식사",t.meals],["짐",t.luggage],["이동·여유",t.travel],["지연",t.delay]];
     return `<details class="course-review">
-      <summary><span>${icon("sparkle")} ${esc(day.verdict)}</span><small>장단점</small></summary>
+      <summary><span>${icon("sparkle")} ${esc(day.verdict)}</span><small>코스 비교</small></summary>
+      ${comparison(itemsForDay,day,savedId)}
+      <h3>${esc(day.name)} · 장단점</h3>
       <dl>
-        ${t ? `<dt>시간 배분</dt><dd>${items.filter(([,n])=>n).map(([label,n])=>label+" "+lengthText(n)).join(" · ")}</dd>` : ""}
+        ${t ? `<dt>시간 배분</dt><dd>${budget.filter(([,n])=>n).map(([label,n])=>label+" "+lengthText(n)).join(" · ")}</dd>` : ""}
         <dt>좋은 점</dt><dd>${esc(day.strength)}</dd>
         <dt>아쉬운 점</dt><dd>${esc(day.limit)}</dd>
         <dt>조정 팁</dt><dd>${esc(day.tip)}</dd>
@@ -68,7 +84,7 @@
       <label>터미널<select id="flightTerminal"><option value="2">2터미널 / 미정</option>
         <option value="1" ${flight.terminal === "1" ? "selected" : ""}>1터미널</option></select></label></div>
       <output id="flightAdvice" for="flightTime flightTerminal">${airportAdvice(flight.time,flight.terminal,day.id==="market")}</output>
-      <small>출국 수속 3시간과 이동 90분을 뺀 시각이에요. 터미널이 2번이거나 미정이면 셔틀 30분을 더 잡아요.</small>
+      <small>출국 수속 3시간과 이동 90분을 뺀 시각이에요. 2터미널과 미정은 셔틀 30분을 더 잡아요. 입력은 이 탭에서만 유지돼요.</small>
     </div>`;
   }
 
@@ -81,7 +97,7 @@
           ${day.stops.map((s,i)=>`<option value="${i}" ${i===t.from ? "selected" : ""}>${s.time} · ${esc(s.name)}</option>`).join("")}
         </select></label>
         <div role="group" aria-label="도착 지연">${[0,30,60,90].map(n=>`<button type="button" data-delay="${n}" aria-pressed="${t.delay===n}">${n ? "+"+n+"분" : "정시"}</button>`).join("")}</div>
-        <p>남은 관람 시간만 조정해요. 새로고침하면 원래대로 돌아와요.</p>
+        <p>오늘 이 탭에서만 유지돼요. 정시를 누르면 원래 시간표로 돌아가요.</p>
       </div>
     </details>`;
   }
@@ -151,12 +167,13 @@
     const day = courseVariant(selected, options);
     const t = timetable(day, adjustments[day.id]);
     const picked = saved[day.date] === day.id;
+    const items = dayOptions(course,selected);
     const duration = t ? clock(t.start)+" – "+clock(t.end) : day.duration;
     return `<section class="courses" data-city="${day.id}" data-album="${day.photos.join(" ")}">
       ${overview(course,selected,options,saved)}
       <div class="course-detail" id="courseDetail" aria-labelledby="courseTitle" tabindex="-1">
         <div class="course-preview">
-          ${choices(course,selected,day)}
+          ${choices(items,day)}
           <div class="card course-overview">
             ${feature(day)}
             <div class="course-facts">
@@ -168,7 +185,7 @@
               </button>
             </div>
             ${day.airport ? airportPanel(flight,day) : ""}
-            ${review(day,t)}
+            ${review(day,t,items,saved[day.date])}
           </div>
         </div>
         ${timeline(day,t)}

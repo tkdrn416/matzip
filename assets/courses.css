@@ -5,7 +5,9 @@ body { letter-spacing:-.018em; }
 .cv-in { display:flex; align-items:center; gap:10px; font-size:12px; color:var(--sub); font-variant-numeric:tabular-nums; }
 .cv-in h1 { margin:0 auto 0 0; letter-spacing:-.035em; font-size:17px; color:var(--ink); }
 .cv-in b { color:var(--accent); }
-.toast { width:max-content; }
+.toast { width:max-content; display:flex; align-items:center; gap:16px; }
+.toast:has(button) { padding-block:2px; }
+.toast button { color:#ffbd98; background:none; border:none; min-height:44px; font-size:14px; font-weight:700; flex:none; padding:0; }
 #tabs button { min-height:39px; }
 #dpills, .course-days { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); width:100%; padding:0; gap:4px; margin:0; }
 .dpill, .course-days button { display:grid; align-content:center; justify-items:center; gap:3px; min-width:0; font-size:13px; border:0; background:none; color:var(--sub); border-radius:11px; min-height:56px; padding:4px 1px; }
@@ -71,6 +73,16 @@ body { letter-spacing:-.018em; }
 .course-review .ic { color:var(--city); margin-right:3px; }
 .course-review summary small { margin-left:auto; color:var(--sub); font-size:12px; flex:none; font-weight:550; }
 .course-review summary::after { margin-left:0; }
+.course-comparison { display:grid; gap:5px; margin:0 -5px 16px; }
+.course-comparison button { display:flex; align-items:center; gap:10px; padding:9px; background:none; border:1px solid var(--line); border-radius:12px; text-align:left; }
+.course-comparison img { width:51px; height:51px; border-radius:9px; object-fit:cover; flex:none; }
+.course-comparison button > span { flex:1; display:flex; align-items:center; gap:2px 6px; flex-wrap:wrap; }
+.course-comparison em { margin-left:5px; font-size:11px; font-style:normal; color:var(--city); }
+.course-comparison small { margin-left:auto; font-size:12px; font-variant-numeric:tabular-nums; }
+.course-comparison span span { flex-basis:100%; font-size:12.5px; color:var(--sub); }
+.course-comparison button[aria-pressed=true] { background:var(--tint); border-color:var(--city); color:var(--city); }
+.course-review h3 { font-size:15px; margin:0 0 8px; }
+@media (hover:hover) { .course-comparison button:hover { border-color:var(--city); } }
 .course-review dl { display:grid; grid-template-columns:max-content 1fr; font-size:13.5px; gap:10px; padding:3px 0 15px; line-height:1.6; }
 .course-review dt { font-weight:700; color:var(--city); }
 .course-review dd { color:var(--sub); }
@@ -144,6 +156,8 @@ body { letter-spacing:-.018em; }
   .stop-name b { font-size:14px; }
   .course-review dl { display:block; }
   .course-review dd + dt { margin-top:10px; }
+  .course-comparison button { padding:7px; gap:7px; }
+  .course-comparison img { width:42px; height:46px; }
 }
 
 /* 실사 카드와 확대 화면 */
