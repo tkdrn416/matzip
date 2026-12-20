@@ -394,5 +394,89 @@ window.MATZIP_PLAN_PHOTOS = {
     "license": "CC BY-SA 4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Dotomborigawa_River_from_Dotomboribashi_Bridge_at_night_(east).jpg",
     "note": "과거 야경"
+  },
+  "doguyasuji": {
+    "title": "센니치마에 도구야스지",
+    "action": "간판과 모형, 그릇이 있는 골목 걷기",
+    "alt": "붉은 등과 생활 용품 상점이 늘어선 지붕 있는 골목",
+    "author": "BradBeattie",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Doguyasuji_South.jpg"
+  },
+  "kagetsu": {
+    "title": "난바 그랜드 카게츠",
+    "action": "요시모토 신키게키 무대 보기",
+    "alt": "거실을 재현한 무대에서 진행되는 일본 코미디 공연",
+    "author": "内閣官房内閣広報室",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:20190420osaka_03t.jpg",
+    "note": "2019년 공연 사진"
+  },
+  "sakishima": {
+    "title": "사키시마 항만",
+    "action": "항만 위에 솟은 전망대 찾기",
+    "alt": "오사카만 건너 높은 사키시마 코스모타워와 항만 풍경",
+    "author": "Sakai Yayoi",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Osaka_Sakishima_2026.jpg",
+    "note": "항만 건너에서 촬영"
+  },
+  "atc": {
+    "title": "오사카 난코 ATC",
+    "action": "부두와 바다 쪽 광장 둘러보기",
+    "alt": "물가에서 바라본 오사카 난코 ATC 건물과 부두",
+    "author": "kajikawa",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:ATC_-_panoramio.jpg"
+  },
+  "nagai-gate": {
+    "title": "나가이 식물원",
+    "action": "나무가 늘어선 길 따라 걷기",
+    "alt": "나무 사이로 넓게 뻗은 나가이 식물원 보행로",
+    "author": "Hyppolyte de Saint-Rambert",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nagai_Botanical_Garden_%28Osaka_Higashisumiyoshi-ku%29_Park_hdsr_S5_03.jpg",
+    "note": "낮 촬영"
+  },
+  "nagai-path": {
+    "title": "나가이 식물원 산책로",
+    "action": "밤 전시가 열리는 정원 둘러보기",
+    "alt": "겨울 나무와 낙엽이 길 양쪽에 늘어선 식물원 풍경",
+    "author": "Laitche",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Promenade_at_Nagai_Botanical_Garden,_January_2024_-9762.jpg",
+    "note": "낮 촬영 · 팀랩 전시 사진은 공식 안내에서 확인"
+  },
+  "sendan": {
+    "title": "센단노키바시",
+    "action": "도사보리강에 비친 도심 찍기",
+    "alt": "다리에서 본 강물에 높은 건물과 강변 가로수들이 비치는 풍경",
+    "author": "掬茶",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cityscapes_of_Nakanoshima,_Osaka_from_Sendannoki_Bridge_20250831.jpg"
+  },
+  "nakka": {
+    "title": "나카노시마 미술관",
+    "action": "검은 건물과 아래 열린 공간 보기",
+    "alt": "기둥 위로 살짝 떠 있는 것처럼 보이는 검은 미술관 건물",
+    "author": "Sakai Yayoi",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Nakanoshima_Museum_of_Art%2C_Osaka.jpg"
+  },
+  "nmao": {
+    "title": "국립국제미술관",
+    "action": "강철 구조를 여러 각도에서 보기",
+    "alt": "광장 바닥에서 크게 솟아오른 은색 강철 곡선 구조",
+    "author": "663highland",
+    "license": "CC BY 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:NMAO01s3200.jpg"
+  },
+  "fukushima": {
+    "title": "후쿠시마 쇼텐도리",
+    "action": "고가 주변 옛 점포 골목 걷기",
+    "alt": "낮은 가게들과 상점가 입구 간판이 보이는 후쿠시마 거리",
+    "author": "DVMG",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Fukushima_-_panoramio_%2812%29.jpg"
   }
 };

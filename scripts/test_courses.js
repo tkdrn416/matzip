@@ -93,7 +93,7 @@ for (const course of courses) {
       assert(d.photos.includes(d.hero),d.id + " 대표 사진");
       assert.equal((view.match(/data-course-day=/g) || []).length,4);
       const buttons = [...view.matchAll(/data-course="(\w+)" data-course-option="(\d)" aria-pressed="(true|false)">([^<]+)/g)];
-      assert.equal(buttons.length,[2,6,4,2][course.days.indexOf(day)]);
+      assert.equal(buttons.length,[2,8,6,2][course.days.indexOf(day)]);
       const rows = [...view.matchAll(/data-compare="(\w+)" data-course="(\w+)" data-alt="(\d)" aria-pressed="(true|false)"/g)];
       assert.deepEqual(rows.map(row=>row.slice(2)),buttons.map(button=>button.slice(1,4)));
       assert.equal(rows.filter(row=>row[4]==="true")[0][1],d.id);
@@ -127,7 +127,7 @@ for (const course of courses) {
   }
 }
 for (const d of variants.values()) checkTimes(d);
-assert.equal(variants.size,14);
+assert.equal(variants.size,18);
 for (const id of ["airport","market"]) {
   assert(variants.get(id).airport);
   assert.equal(variants.get(id).inbound.link.points.at(-1),"関西空港駅");
@@ -137,7 +137,7 @@ for (const t of dayVariants(tue)) for (const w of dayVariants(wed)) {
   const pair = new Set(["late",t.id,w.id,"market"]);
   assert.deepEqual([mon,tue,wed,thu].map(d=>courseVariant(d,pair).id),["late",t.id,w.id,"market"]);
 }
-for (const id of ["port","usj","east","west"]) {
+for (const id of ["port","usj","east","west","workshop","docks","garden","architecture"]) {
   const day = variants.get(id);
   assert.deepEqual(Array.from(day.stops.filter(s=>s.meal),s=>s.name),["점심","저녁"]);
   assert(day.inbound && day.outbound && day.pins.length >= 3);
@@ -163,6 +163,9 @@ assert.match(adjusted("port",3,60).warnings[0],/출항/);
 assert.match(adjusted("port",0,90).warnings[0],/입장권/);
 assert.match(adjusted("usj",3,30).warnings[0],/구역/);
 assert.match(adjusted("east",6,30).warnings[0],/일몰/);
+assert.match(adjusted("workshop",3,30).warnings[0],/공연/);
+assert.equal(adjusted("docks",0,60).stops[3].mins,0);
+assert.match(adjusted("garden",6,30).warnings[0],/팀랩/);
 assert.equal(adjusted("west",0,30).stops[5].mins,20);
 assert.match(adjusted("north",7,30).warnings[0],/일몰/);
 assert.match(adjusted("kobe",5,30).warnings[0],/일몰/);

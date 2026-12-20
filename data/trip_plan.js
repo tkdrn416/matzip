@@ -38,18 +38,18 @@ window.MATZIP_TRIP_PLAN = {
     },
     {
       d: "2026-12-29", city: "osaka", sleep: "osaka", title: "오사카 시내 또는 근교 하루", tbd: true,
-      photoTitle: "화요일 코스 후보", photos: ["tram","aquarium","tempozan","universal","harbor","deer"],
+      photoTitle: "화요일 코스 후보", photos: ["tram","aquarium","tempozan","universal","kagetsu","sakishima","harbor","deer"],
       items: [
         { i: "🚋", h: "즉흥적으로 움직이려면 시내 남쪽, 놀이기구를 종일 타려면 USJ를 골라요. 고베와 나라도 비교할 수 있어요." },
-        { i: "🌊", h: "가이유칸 오전권이 있다면 오후를 골라요. 신세카이에서 놀거나 항구에서 배를 타고 벤텐초 온천으로 가요." },
+        { i: "🌊", h: "강과 항구를 보고 싶으면 무료 도선과 사키시마 전망대, 비가 오면 모형 공방과 난바 공연을 골라요." },
       ],
     },
     {
       d: "2026-12-30", city: "osaka", sleep: "osaka", title: "오사카성과 전망대 또는 골목 탐방", tbd: true,
-      photoTitle: "수요일 코스 후보", photos: ["castle","sky","station","pagoda","amemura"],
+      photoTitle: "수요일 코스 후보", photos: ["castle","sky","station","pagoda","amemura","nagai-gate","nakka"],
       items: [
         { i: "🏯", h: "오사카성은 외관 위주로 봐요. 전날 남쪽에 갔다면 강변과 우메다를, 항구에 갔다면 시텐노지와 하루카스를 추천해요." },
-        { i: "🛍️", h: "늦게 출발할 땐 나카자키초와 호리에를 묶고, 비가 오면 우메다역 실내 위주로 돌아요." },
+        { i: "🛍️", h: "골목과 잡화, 강변 건축, 이쿠노와 팀랩 야간 전시도 고를 수 있어요. 비가 오면 우메다역 실내가 편해요." },
       ],
     },
     {
