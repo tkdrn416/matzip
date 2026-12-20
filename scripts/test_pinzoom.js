@@ -291,7 +291,4 @@ async function main() {
   console.log("pinzoom ok");
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+main().catch(require("./browser_test_failure"));
