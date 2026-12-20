@@ -31,12 +31,12 @@ body { letter-spacing:-.018em; }
 
 /* 날짜와 코스를 같은 위치에서 바꾼다. */
 .courses { font-size:14px; line-height:1.5; --city:#ac3c22; --tint:#fceee7; }
-.courses[data-city=kobe], .courses[data-city=bay] { --city:#11638b; --tint:#e5f3fb; }
-.courses[data-city=nara] { --city:#146648; --tint:#e1f2e6; }
+.courses:is([data-city=kobe],[data-city=bay],[data-city=port],[data-city=usj]) { --city:#11638b; --tint:#e5f3fb; }
+.courses:is([data-city=nara],[data-city=west]) { --city:#146648; --tint:#e1f2e6; }
 @media (prefers-color-scheme:dark) {
   .courses { --city:#ffae8d; --tint:#41241b; }
-  .courses[data-city=kobe], .courses[data-city=bay] { --city:#90d1fa; --tint:#123047; }
-  .courses[data-city=nara] { --city:#96e2bc; --tint:#14382a; }
+  .courses:is([data-city=kobe],[data-city=bay],[data-city=port],[data-city=usj]) { --city:#90d1fa; --tint:#123047; }
+  .courses:is([data-city=nara],[data-city=west]) { --city:#96e2bc; --tint:#14382a; }
 }
 .courses :is(h2,h3,p,dl,dd,ol) { margin:0; }
 .courses :is(h2,h3) { letter-spacing:-.035em; line-height:1.3; }
@@ -46,12 +46,15 @@ body { letter-spacing:-.018em; }
 .course-days i { font-size:10px; }
 .course-detail { margin-top:12px; display:grid; gap:14px; align-items:start; }
 .course-options { display:flex; gap:4px; padding:4px; border-radius:14px; margin-bottom:10px; background:var(--card); box-shadow:var(--shadow); }
+.course-options:has(button:nth-child(5)) { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
 .course-options button { flex:1; background:none; color:var(--sub); border:none; font-weight:700; font-size:14px; padding:6px 1px; border-radius:10px; min-height:40px; }
 .course-options [aria-pressed=true] { background:var(--tint); color:var(--city); }
 .course-overview { overflow:hidden; }
 .course-feature { isolation:isolate; position:relative; display:flex; align-items:flex-end; min-height:clamp(165px,46vw,245px); color:white; padding:54px 17px 17px; background:#293640; }
 .course-feature img, .course-feature::after, .feature-photos { position:absolute; inset:0; height:100%; width:100%; }
 .course-feature img { object-fit:cover; z-index:-2; }
+.courses[data-city=port] .course-feature img { object-position:50% 73%; }
+.courses[data-city=usj] .course-feature img { object-position:50% 100%; }
 .course-feature::after { content:""; z-index:-1; background:linear-gradient(180deg,#07121b05 10%,#07121b29 38%,#07121bdb 100%); }
 .course-feature h2 { font-size:clamp(20px,5.6vw,27px); text-shadow:0 1px 6px #0008; }
 .courses .course-feature p { margin-top:5px; font-size:13px; line-height:1.5; text-shadow:0 1px 3px #000; font-weight:550; }

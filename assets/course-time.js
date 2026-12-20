@@ -7,7 +7,9 @@
   };
   const clock = n => [Math.floor(n / 60), n % 60].map(v => String(v).padStart(2, "0")).join(":");
   const lengthText = n => [n >= 60 && Math.floor(n / 60) + "시간", n % 60 && n % 60 + "분"].filter(Boolean).join(" ") || "0분";
-  const courseVariant = (d, options) => options.has(d.option) ? { ...d, ...d.alternate } : d;
+  // 날짜만 공유한다. 다른 코스의 귀가 경로나 지도 지점이 섞이지 않게 한다.
+  const dayVariants = d => [d, ...(d.alternatives || []).map(v => ({date:d.date, ...v}))];
+  const courseVariant = (d, options) => dayVariants(d).find(v => options.has(v.id)) || d;
   const canAdjust = day => !day.airport && day.stops.some(s => s.min != null);
 
   function timetable(day, adjustment = {}) {
@@ -81,5 +83,5 @@
     const alert = market && leave < 690 ? "3시간 코스는 어려워요. " : "";
     return "숙소 출발 목표 " + (leave < 0 ? "전날 " + clock(leave + 1440) : clock(leave)) + " · " + alert + plan;
   }
-  window.CourseTime = { timetable, clock, lengthText, courseVariant, canAdjust, activeStop, airportAdvice };
+  window.CourseTime = { timetable, clock, lengthText, dayVariants, courseVariant, canAdjust, activeStop, airportAdvice };
 })();

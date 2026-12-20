@@ -37,16 +37,19 @@ window.MATZIP_TRIP_PLAN = {
       ],
     },
     {
-      d: "2026-12-29", city: "osaka", sleep: "osaka", title: "오사카 남쪽 또는 근교 하루", tbd: true,
-      photoTitle: "화요일 코스 후보", photos: ["tram","aquarium","harbor","deer"],
-      items: [{ i: "🚃", h: "시내는 한카이 노면전차 운행과 가이유칸 시간 지정권, 근교는 로프웨이 운행 또는 대불전 관람 시간을 확인하세요." }],
+      d: "2026-12-29", city: "osaka", sleep: "osaka", title: "오사카 시내 또는 근교 하루", tbd: true,
+      photoTitle: "화요일 코스 후보", photos: ["tram","aquarium","tempozan","universal","harbor","deer"],
+      items: [
+        { i: "🚋", h: "즉흥적으로 움직이려면 시내 남쪽, 놀이기구를 종일 타려면 USJ를 골라요. 고베와 나라도 비교할 수 있어요." },
+        { i: "🌊", h: "가이유칸 오전권이 있다면 오후를 골라요. 신세카이에서 놀거나 항구에서 배를 타고 벤텐초 온천으로 가요." },
+      ],
     },
     {
-      d: "2026-12-30", city: "osaka", sleep: "osaka", title: "오사카성에서 우메다 야경까지", tbd: true,
-      photoTitle: "가볼 곳 미리보기", photos: ["castle","hall","tenjin","sky"],
+      d: "2026-12-30", city: "osaka", sleep: "osaka", title: "오사카성과 전망대 또는 골목 탐방", tbd: true,
+      photoTitle: "수요일 코스 후보", photos: ["castle","sky","station","pagoda","amemura"],
       items: [
-        { i: "⚠️", h: "연말 휴관에 대비해 천수각은 외관과 공원 위주로 봐요." },
-        { i: "📸", t: "16:00", h: "일몰 전 전망대 도착이 목표예요. 14시에도 강변이면 덴마를 생략해요." },
+        { i: "🏯", h: "오사카성은 외관 위주로 봐요. 전날 남쪽에 갔다면 강변과 우메다를, 항구에 갔다면 시텐노지와 하루카스를 추천해요." },
+        { i: "🛍️", h: "늦게 출발할 땐 나카자키초와 호리에를 묶고, 비가 오면 우메다역 실내 위주로 돌아요." },
       ],
     },
     {

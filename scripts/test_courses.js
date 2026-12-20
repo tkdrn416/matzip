@@ -14,7 +14,7 @@ for (const file of scripts) {
   vm.runInContext(read(file).toString(),ctx,{filename:file});
 }
 const { MATZIP_TRIP_PLAN:plan,MATZIP_COURSES:courses,MATZIP_PLAN_PHOTOS:photos,CourseTime,TripLib,PlanPhotos } = ctx;
-const { timetable,canAdjust,courseVariant,airportAdvice,clock } = CourseTime;
+const { timetable,canAdjust,dayVariants,courseVariant,airportAdvice,clock } = CourseTime;
 const asMinutes = value => {
   assert.match(value,/^\d\d:\d\d$/);
   const [h,m] = value.split(":").map(Number);
@@ -82,16 +82,18 @@ function checkTimes(d) {
 for (const course of courses) {
   assert.deepEqual(course.days.map(d=>d.date),plan.days.slice(1).map(d=>d.d));
   for (const day of course.days) {
-    for (const alt of day.alternate ? [false,true] : [false]) {
-      const opts = new Set(alt ? [day.option] : []);
+    for (const variant of dayVariants(day)) {
+      const opts = new Set(variant === day ? [] : [variant.id]);
       const d = courseVariant(day,opts);
+      assert.equal(d.id,variant.id);
+      assert.equal(d.date,day.date);
       const view = ctx.renderCourses(course,day,opts,{}, {[day.date]:d.id});
       assert(view.includes(d.title) && view.includes("일정에서 빼기"));
       assert.doesNotMatch(view,/undefined|NaN|near\.html|data-fill|data-pick/);
       assert(d.photos.includes(d.hero),d.id + " 대표 사진");
       assert.equal((view.match(/data-course-day=/g) || []).length,4);
       const buttons = [...view.matchAll(/data-course="(\w+)" data-course-option="(\d)" aria-pressed="(true|false)">([^<]+)/g)];
-      assert.equal(buttons.length,day === course.days[1] ? 4 : 2);
+      assert.equal(buttons.length,[2,6,4,2][course.days.indexOf(day)]);
       const rows = [...view.matchAll(/data-compare="(\w+)" data-course="(\w+)" data-alt="(\d)" aria-pressed="(true|false)"/g)];
       assert.deepEqual(rows.map(row=>row.slice(2)),buttons.map(button=>button.slice(1,4)));
       assert.equal(rows.filter(row=>row[4]==="true")[0][1],d.id);
@@ -108,6 +110,10 @@ for (const course of courses) {
         for (const p of d.pins) assert(p.n && Number.isFinite(p.lat) && Number.isFinite(p.lng));
       }
       for (const s of d.stops) {
+        if (s.official) {
+          assert.equal(new URL(s.official).protocol,"https:");
+          assert(view.includes(s.official));
+        }
         if (s.shot) assert(d.photos.includes(s.shot),s.name + " 사진 순서");
         checkLinks(s.train);
         checkLinks(s.walk);
@@ -121,7 +127,22 @@ for (const course of courses) {
   }
 }
 for (const d of variants.values()) checkTimes(d);
-assert.equal(variants.size,10);
+assert.equal(variants.size,14);
+for (const id of ["airport","market"]) {
+  assert(variants.get(id).airport);
+  assert.equal(variants.get(id).inbound.link.points.at(-1),"関西空港駅");
+}
+const [mon,tue,wed,thu] = courses[0].days;
+for (const t of dayVariants(tue)) for (const w of dayVariants(wed)) {
+  const pair = new Set(["late",t.id,w.id,"market"]);
+  assert.deepEqual([mon,tue,wed,thu].map(d=>courseVariant(d,pair).id),["late",t.id,w.id,"market"]);
+}
+for (const id of ["port","usj","east","west"]) {
+  const day = variants.get(id);
+  assert.deepEqual(Array.from(day.stops.filter(s=>s.meal),s=>s.name),["점심","저녁"]);
+  assert(day.inbound && day.outbound && day.pins.length >= 3);
+  assert(timetable(day).end - timetable(day).start >= 10*60);
+}
 const adjusted = (id,from,delay) => timetable(variants.get(id),{from,delay});
 const south = adjusted("south",0,0);
 assert.equal(CourseTime.activeStop(south,479),null);
@@ -138,6 +159,11 @@ assert.equal(clock(late.end),"21:00");
 assert.match(adjusted("south",0,90).stops[7].name,/리듬 게임/);
 assert.equal(clock(adjusted("south",8,60).end),"21:25");
 assert.match(adjusted("bay",1,30).warnings[0],/입장권/);
+assert.match(adjusted("port",3,60).warnings[0],/출항/);
+assert.match(adjusted("port",0,90).warnings[0],/입장권/);
+assert.match(adjusted("usj",3,30).warnings[0],/구역/);
+assert.match(adjusted("east",6,30).warnings[0],/일몰/);
+assert.equal(adjusted("west",0,30).stops[5].mins,20);
 assert.match(adjusted("north",7,30).warnings[0],/일몰/);
 assert.match(adjusted("kobe",5,30).warnings[0],/일몰/);
 assert.match(airportAdvice("04:00","2"),/전날 23:00/);

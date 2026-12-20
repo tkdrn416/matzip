@@ -61,7 +61,7 @@
     return value && typeof value === "object" && !Array.isArray(value) ? value : {};
   }
   let saved = readSaved();
-  const { courseVariant, airportAdvice, timetable, clock } = window.CourseTime;
+  const { dayVariants, courseVariant, airportAdvice, timetable, clock } = window.CourseTime;
   const params = new URLSearchParams(location.hash.slice(1));
   const options = new Set();
   // 같은 탭에서 길찾기를 다녀오거나 새로고침해도 입력을 유지한다.
@@ -91,14 +91,21 @@
     for (const course of courses) {
       const d = course.days.find(d => d.date === date);
       if (!d) continue;
-      if (d.id === saved[date]) return {course, day:d, alt:false};
-      if (d.alternate && d.alternate.id === saved[date]) return {course, day:{...d,...d.alternate}, alt:true};
+      const day = dayVariants(d).find(v => v.id === saved[date]);
+      if (day) return {course, day};
+    }
+  }
+  // 하루에 한 코스만 선택한다. 다른 날짜의 선택은 공유 링크와 탭 이동 시에도 유지한다.
+  function selectVariant(date, id) {
+    const base = courses[0].days.find(d => d.date === date);
+    for (const v of base.alternatives || []) {
+      if (v.id === id) options.add(v.id); else options.delete(v.id);
     }
   }
   for (const d of courses[0].days) {
-    if (!d.option) continue;
-    const alt = params.has(d.option) ? params.get(d.option) === "1" : !params.get("courses") && savedDay(d.date)?.alt;
-    if (alt) options.add(d.option);
+    const variants = d.alternatives || [];
+    const fromLink = params.get("courses") || variants.some(v => params.has(v.id));
+    selectVariant(d.date, fromLink ? variants.find(v => params.get(v.id) === "1")?.id : saved[d.date]);
   }
   selectCourse(params.get("courses") || savedDay(courses[0].days[1].date)?.course.id, params.get("day") || jst);
 
@@ -106,9 +113,7 @@
     const choice = savedDay(date);
     const tuesday = date === courses[0].days[1].date;
     selectCourse(tuesday && choice ? choice.course.id : S.course.id, date);
-    if (choice?.day.option) {
-      if (choice.alt) options.add(choice.day.option); else options.delete(choice.day.option);
-    }
+    if (choice) selectVariant(date, choice.day.id);
   }
 
   function shortcut(date) {
@@ -548,10 +553,8 @@
     const option = e.target.closest("[data-course]");
     if (option) {
       selectCourse(option.dataset.course, S.courseDay.date);
-      const key = S.courseDay.option;
-      if (key) {
-        if ((option.dataset.courseOption ?? option.dataset.alt) === "1") options.add(key); else options.delete(key);
-      }
+      const index = Number(option.dataset.courseOption ?? option.dataset.alt);
+      selectVariant(S.courseDay.date, dayVariants(S.courseDay)[index].id);
       render();
       const active = $("courseChoices").querySelector('[aria-pressed="true"]');
       active.focus({preventScroll:true});
@@ -695,7 +698,7 @@
     const need = new Set(TripLib.missingUrls(tileUrls.concat(styles, extras), have));
     const total = shell.length + styles.length + tiles.length + extras.length;
     let done = 0, tileMiss = 0, streetMiss = 0;
-    const app = await caches.open("matzip-v57");
+    const app = await caches.open("matzip-v58");
     const tick = () => { done += 1; prog.textContent = `저장 ${done}/${total} · 타일 상한 ${TripLib.TILE_CAP}`; };
     async function putFresh(url, cache) {
       try {

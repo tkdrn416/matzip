@@ -303,5 +303,96 @@ window.MATZIP_PLAN_PHOTOS = {
     "author": "663highland",
     "license": "CC BY 2.5",
     "source": "https://commons.wikimedia.org/wiki/File:Kansai_Airport_Station02s3.jpg"
+  },
+  "tempozan": {
+    "title": "덴포잔",
+    "action": "관람차 너머 부두로 걷기",
+    "alt": "가이유칸 외벽 옆으로 대관람차가 보이는 덴포잔 계단",
+    "author": "Jan Eglinger",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Osaka_harbour_tempozan_view.jpg"
+  },
+  "universal": {
+    "title": "유니버설 스튜디오 재팬",
+    "action": "입구 지구본 앞에서 기념사진",
+    "alt": "푸른 하늘 아래 유니버설 로고가 둘러진 커다란 지구본",
+    "author": "Csiiiyu",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Universal_Studios_Japan_entrance.jpg"
+  },
+  "nintendo": {
+    "title": "슈퍼 닌텐도 월드",
+    "action": "성문과 움직이는 배경 찾기",
+    "alt": "초록 언덕과 붉은 지붕이 있는 파크 안 성문",
+    "author": "高砂の浦",
+    "license": "CC0",
+    "source": "https://commons.wikimedia.org/wiki/File:Peach'sCastle_at_Universal_Studios_Japan_20220814.jpg"
+  },
+  "wizard": {
+    "title": "해리 포터 구역",
+    "action": "호숫가에서 성 올려다보기",
+    "alt": "바위산 위 뾰족한 지붕과 높은 탑이 늘어선 성",
+    "author": "Csiiiyu",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Universal_Studios_Japan-Harry_Potter.jpg"
+  },
+  "citywalk": {
+    "title": "유니버설 시티워크",
+    "action": "입체 간판을 따라 역까지",
+    "alt": "아치형 간판과 커다란 조형물이 있는 시티워크 입구",
+    "author": "Terence Ong",
+    "license": "CC BY 2.5",
+    "source": "https://commons.wikimedia.org/wiki/File:Universal_CityWalk_Osaka_2.JPG",
+    "note": "과거 거리 모습"
+  },
+  "moat": {
+    "title": "오사카성 바깥 해자",
+    "action": "수면에 비친 성벽 담기",
+    "alt": "도심 건물과 각진 돌 성벽이 해자에 비치는 풍경",
+    "author": "Martin Falbisoner",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Osaka_Castle_Outer_Moat_and_Osaka_Business_Park,_November_2016.jpg"
+  },
+  "shitennoji": {
+    "title": "시텐노지",
+    "action": "오층탑과 회랑 둘러보기",
+    "alt": "경내 나무 사이로 보이는 오층탑과 붉은 기둥",
+    "author": "Hyppolyte de Saint-Rambert",
+    "license": "CC BY 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Shitennoji_Osaka_Tennoji-ku)_hdsr_S5_07.jpg"
+  },
+  "pagoda": {
+    "title": "오층탑과 하루카스",
+    "action": "낮에 본 탑과 빌딩 비교하기",
+    "alt": "밤하늘 아래 시텐노지 오층탑과 그 왼쪽 아베노 하루카스",
+    "author": "Laitche",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:View_of_Abeno_Harukas_and_Shitennō-ji_five-storied_pagoda_at_dusk,_January_2024_(clone_version)_-_9978.jpg",
+    "note": "전망대 밖에서 촬영"
+  },
+  "hep": {
+    "title": "우메다 동쪽",
+    "action": "빨간 관람차 찾기",
+    "alt": "HEP FIVE 건물 위로 솟은 빨간 대관람차",
+    "author": "Mc681",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:HEP-FIVE_in_201409_001.JPG"
+  },
+  "amemura": {
+    "title": "아메리카무라",
+    "action": "중고 레코드 숍 찾아보기",
+    "alt": "해질 무렵 전깃줄과 가게 불빛이 이어지는 아메리카무라 골목",
+    "author": "DVMG",
+    "license": "CC BY 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Amemura_-_panoramio_(2).jpg"
+  },
+  "canal": {
+    "title": "도톤보리바시",
+    "action": "운하를 따라 서쪽으로 걷기",
+    "alt": "도톤보리바시에서 동쪽으로 본 야간 네온과 다리",
+    "author": "そらみみ",
+    "license": "CC BY-SA 4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dotomborigawa_River_from_Dotomboribashi_Bridge_at_night_(east).jpg",
+    "note": "과거 야경"
   }
 };

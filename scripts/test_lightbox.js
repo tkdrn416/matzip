@@ -12,7 +12,7 @@ const ROOT = path.resolve(__dirname, "..");
 const sw = fs.readFileSync(path.join(ROOT, "sw.js"), "utf8");
 const plan = fs.readFileSync(path.join(ROOT, "assets/plan.js"), "utf8");
 const cache = sw.match(/const CACHE = "([^"]+)"/)[1];
-assert.strictEqual(cache, "matzip-v57");
+assert.strictEqual(cache, "matzip-v58");
 assert.ok(plan.includes('caches.open("' + cache + '")'), "plan.js cache");
 
 function which(bin) {

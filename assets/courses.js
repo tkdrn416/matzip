@@ -2,7 +2,7 @@
   "use strict";
   const { esc, dLabel, icon } = window.TripLib;
   const { PlanPhotos } = window;
-  const { timetable, clock, lengthText, courseVariant, canAdjust, airportAdvice } = window.CourseTime;
+  const { timetable, clock, lengthText, dayVariants, courseVariant, canAdjust, airportAdvice } = window.CourseTime;
   const courses = window.MATZIP_COURSES;
 
   function directions(link, label) {
@@ -17,7 +17,7 @@
     const cities = selected === course.days[1] ? courses : [course];
     return cities.flatMap(c => {
       const base = c.days.find(d=>d.date===selected.date);
-      return [base,base.alternate].filter(Boolean).map((day,alt)=>({day,alt,city:c.id}));
+      return dayVariants(base).map((day,alt)=>({day,alt,city:c.id}));
     });
   }
 
@@ -130,6 +130,7 @@
         <div class="stop-more">
           ${skip ? "<p>체류 없이 다음 일정으로 이동해요.</p>" : `<p>${esc(s.text)}</p>`}
           ${directions(s.train)}${directions(skip ? s.bypass : s.walk)}
+          ${s.official && !skip && s.name === day.stops[i].name ? `<a class="course-directions" href="${esc(s.official)}" target="_blank" rel="noopener noreferrer">공식 안내 ↗</a>` : ""}
           ${s.finish && !skip ? `<small>${s.finish} 종료${s.gap ? " · "+gap+" "+s.gap+"분" : ""}${s.min===0 ? " · 생략 가능" : ""}</small>` : ""}
         </div>
       </details>
