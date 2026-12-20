@@ -250,7 +250,7 @@
     const b = L.latLngBounds(pts.map((p) => [p.lat, p.lng]));
     pts.length === 1 ? mini.setView(b.getCenter(), 15) : mini.fitBounds(b, { padding:[18,18], maxZoom: 15 });
     const DARK = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const glOK = !!(window.maplibregl && L.maplibreGL && (!maplibregl.supported || maplibregl.supported()));
+    const glOK = window.TripLib.canUseVectorMap();
     if (glOK) {
       const gl = L.maplibreGL({ style: `https://tiles.openfreemap.org/styles/${DARK ? "dark" : "liberty"}`, interactive: false }).addTo(mini).getMaplibreMap();
       gl.on("styledata", () => { try { (gl.getStyle().layers || []).forEach((ly) => { if (ly.type === "symbol" && ly.layout && ly.layout["text-field"] && JSON.stringify(ly.layout["text-field"]).includes("name")) gl.setLayoutProperty(ly.id, "text-field", ["coalesce", ["get", "name:ko"], ["get", "name:ja"], ["get", "name"], ["get", "name:en"]]); }); } catch (e) { /* */ } });
@@ -698,7 +698,7 @@
     const need = new Set(TripLib.missingUrls(tileUrls.concat(styles, extras), have));
     const total = shell.length + styles.length + tiles.length + extras.length;
     let done = 0, tileMiss = 0, streetMiss = 0;
-    const app = await caches.open("matzip-v58");
+    const app = await caches.open("matzip-v59");
     const tick = () => { done += 1; prog.textContent = `저장 ${done}/${total} · 타일 상한 ${TripLib.TILE_CAP}`; };
     async function putFresh(url, cache) {
       try {

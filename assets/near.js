@@ -230,7 +230,7 @@
   function makeMap(el, opt) {
     const m = L.map(el, Object.assign({ zoomControl: true, tap: false }, opt)).setView([H.lat, H.lng], 15); // 위치 먼저 → 벡터 레이어
     const DARK = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const glOK = !!(window.maplibregl && L.maplibreGL && (!maplibregl.supported || maplibregl.supported()));
+    const glOK = window.TripLib.canUseVectorMap();
     if (glOK) {
       const gl = L.maplibreGL({ style: `https://tiles.openfreemap.org/styles/${DARK ? "dark" : "liberty"}`, interactive: false, attribution: '<a href="https://openfreemap.org" target="_blank">OpenFreeMap</a> · &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank">OSM</a>' }).addTo(m).getMaplibreMap();
       gl.on("styledata", () => { try { (gl.getStyle().layers || []).forEach((ly) => { if (ly.type === "symbol" && ly.layout && ly.layout["text-field"] && JSON.stringify(ly.layout["text-field"]).includes("name")) gl.setLayoutProperty(ly.id, "text-field", ["coalesce", ["get", "name:ko"], ["get", "name:en"], ["get", "name:latin"], ["get", "name"]]); }); } catch (e) { /* */ } });

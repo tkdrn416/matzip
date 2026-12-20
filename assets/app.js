@@ -65,7 +65,7 @@
     } catch (e) { /* 스타일 로딩 중 */ }
   }
   let koLayer = null;
-  const glOK = !!(window.maplibregl && L.maplibreGL && (!maplibregl.supported || maplibregl.supported()));
+  const glOK = window.TripLib.canUseVectorMap();
   if (glOK) {
     koLayer = L.maplibreGL({
       style: OFM(DARK.matches),

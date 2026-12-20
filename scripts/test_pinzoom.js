@@ -60,6 +60,8 @@ async function main() {
     args: ["--no-sandbox", "--disable-dev-shm-usage"],
   });
   const page = await browser.newPage();
+  const errors = [];
+  page.on("pageerror", err => errors.push(err.message));
   await page.setViewport({ width: 1400, height: 900, deviceScaleFactor: 1 });
   await page.evaluateOnNewDocument(() => {
     localStorage.setItem("matzip:helped", "1");
@@ -67,7 +69,8 @@ async function main() {
     if (navigator.serviceWorker) navigator.serviceWorker.register = () => new Promise(() => {});
   });
   await page.goto("http://127.0.0.1:" + port + "/index.html?pinzoom=1", { waitUntil: "domcontentloaded", timeout: 60000 });
-  await page.waitForFunction(() => window.MATZIP_MARKERS && document.querySelector(".leaflet-marker-icon.pin-wrap"), { timeout: 45000 });
+  await page.waitForFunction(() => window.MATZIP_MARKERS && document.querySelector(".leaflet-marker-icon.pin-wrap"), { timeout: 45000 })
+    .catch(err => { throw new Error(errors[0] || err.message); });
   await new Promise((r) => setTimeout(r, 600));
 
   const measure = () => page.evaluate(() => {
@@ -285,6 +288,24 @@ async function main() {
   assert.strictEqual(phone.font, 11, JSON.stringify(phone));
   assert.strictEqual(phone.blocked, 0, JSON.stringify(phone));
   console.log("phone labels", phone.visible, "font", phone.font, phone.sample);
+
+  // WebGL 2가 없는 기기에서도 저장한 시내 코스의 방문 순서가 지도에 표시되어야 한다.
+  await page.evaluateOnNewDocument(() => {
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function(type, ...args) {
+      return type === "webgl2" ? null : original.call(this, type, ...args);
+    };
+    localStorage.setItem("matzip:course-days-v1", JSON.stringify({"2026-12-30":"east"}));
+  });
+  await page.goto("http://127.0.0.1:" + port + "/plan.html#d=2026-12-30", { waitUntil:"domcontentloaded" });
+  await page.waitForSelector(".saved-route .ms", { timeout:10000 });
+  const route = await page.evaluate(() => ({
+    pins: document.querySelectorAll(".saved-route .ms").length,
+    raster: !!document.querySelector('.saved-route img.leaflet-tile[src*="openstreetmap.org"]'),
+  }));
+  assert.deepStrictEqual(route, {pins:4, raster:true});
+  assert.deepStrictEqual(errors, []);
+  console.log("saved course without WebGL ok");
 
   await browser.close();
   server.close();
