@@ -1,0 +1,22 @@
+name: 배포 확인
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-check
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: 올라간 파일이 저장소와 같은지
+        run: python3 scripts/check_live.py https://tkdrn416.github.io/matzip/
