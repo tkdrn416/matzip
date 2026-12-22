@@ -13,6 +13,14 @@ const box = {};
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, "data/itinerary.js"), "utf8"), { window: box });
 const IT = box.MATZIP_ITINERARY;
 const STOPS = IT.days.reduce((n, d) => n + d.stops.length, 0);
+// 한국어 벡터 지도(OpenFreeMap) 흉내: 스타일 → 벡터 소스 TileJSON → 날짜가 붙은 타일 주소
+const OFM = "https://tiles.openfreemap.org";
+function ofm(url) {
+  if (/\/styles\/(liberty|dark)$/.test(url)) return { type: "application/json", body: JSON.stringify({ version: 8, sources: { openmaptiles: { type: "vector", url: OFM + "/planet" } }, layers: [{ id: "bg", type: "background", paint: { "background-color": "#eee" } }] }) };
+  if (url === OFM + "/planet") return { type: "application/json", body: JSON.stringify({ tilejson: "3.0.0", tiles: [OFM + "/planet/20260101_001001_pt/{z}/{x}/{y}.pbf"], minzoom: 0, maxzoom: 14 }) };
+  if (/\/planet\/20260101_001001_pt\/\d+\/\d+\/\d+\.pbf$/.test(url)) return { type: "application/x-protobuf", body: "" };
+  return null;
+}
 // 날씨 예보 응답(Open-Meteo, 위치 다섯 곳). 12/29 14~15시만 비 70%
 function forecast() {
   const dates = IT.days.map((d) => d.d);
@@ -62,6 +70,7 @@ async function main() {
   const browser = await puppeteer.launch({ executablePath: CHROME, headless: "new", args: ["--no-sandbox", "--disable-dev-shm-usage"] });
   const errors = [];
   const weatherAsked = [];
+  const mapAsked = [];
   async function open(w, h, query, opt) {
     const page = await browser.newPage();
     page.on("pageerror", (err) => errors.push(String(err)));
@@ -75,7 +84,8 @@ async function main() {
     page.on("request", (r) => {
       if (r.url().startsWith(base)) r.continue();
       else if (r.url().startsWith("https://api.open-meteo.com/") && !(opt && opt.noWx)) { weatherAsked.push(r.url()); r.respond({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(forecast()) }); }
-      else r.abort();
+      else if (r.url().startsWith(OFM) && ofm(r.url())) { const o = ofm(r.url()); mapAsked.push(r.url()); r.respond({ status: 200, contentType: o.type, headers: { "access-control-allow-origin": "*" }, body: o.body }); }
+      else { if (/tile\.openstreetmap\.org/.test(r.url())) mapAsked.push(r.url()); r.abort(); }
     });
     await page.goto(base + "/trip.html" + query, { waitUntil: "domcontentloaded", timeout: 60000 });
     await page.waitForSelector(".day");
@@ -175,6 +185,17 @@ async function main() {
     await page.setGeolocation({ latitude: 34.6525, longitude: 135.5063 });
     await page.evaluate(() => document.querySelector('[data-map="2026-12-29"]').scrollIntoView());
     await page.waitForFunction(() => document.querySelectorAll('[data-map="2026-12-29"] .mk').length > 0, { timeout: 20000 });
+    // WebGL2가 되면 한국어 벡터 지도(오프라인 저장되는 타일), 안 되면 OSM 래스터
+    const gl2 = await page.evaluate(() => !!document.createElement("canvas").getContext("webgl2"));
+    await page.waitForFunction(() => document.querySelector('[data-map="2026-12-29"] .leaflet-control-attribution'), { timeout: 20000 });
+    if (gl2) {
+      await page.waitForFunction(() => !!window.maplibregl, { timeout: 20000 });
+      assert.ok(mapAsked.some((u) => u.endsWith("/styles/liberty")), "벡터 스타일 " + mapAsked.slice(0, 3));
+      assert.ok(!mapAsked.some((u) => /tile\.openstreetmap\.org/.test(u)), "래스터 타일을 받지 않는다");
+    } else assert.ok(mapAsked.some((u) => /tile\.openstreetmap\.org/.test(u)), "WebGL2 없으면 래스터");
+    console.log("map", gl2 ? "vector" : "raster");
+    await page.evaluate(() => document.querySelector('[data-map="2026-12-29"] [data-big]').scrollIntoView({ block: "center" }));
+    const yOpen = await page.evaluate(() => window.scrollY);
     await page.click('[data-map="2026-12-29"] [data-big]');
     await page.waitForSelector(".mapcard.is-big");
     const big = await page.evaluate(() => { const r = document.querySelector(".mapcard.is-big").getBoundingClientRect(); return [r.width, r.height, innerWidth, innerHeight]; });
@@ -202,6 +223,15 @@ async function main() {
     await shot(page, "trip-bigmap.png");
     await page.goBack();
     await page.waitForFunction(() => !document.querySelector(".mapcard.is-big"));
+    await new Promise((r) => setTimeout(r, 300));
+    assert.strictEqual(await page.evaluate(() => window.scrollY), yOpen, "닫으면 연 자리로");
+    await page.click('[data-map="2026-12-29"] [data-big]');
+    await page.waitForSelector(".mapcard.is-big");
+    await page.evaluate(() => [...document.querySelectorAll('[data-map="2026-12-29"] .mk')].find((m) => m.textContent === "10").click());
+    await page.waitForFunction(() => !document.querySelector(".mapcard.is-big") && document.querySelector("#s-2026-12-29-9.flash"), { timeout: 8000 });
+    await new Promise((r) => setTimeout(r, 900));
+    const seen = await page.evaluate(() => { const r = document.getElementById("s-2026-12-29-9").getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; });
+    assert.ok(seen, "큰 지도 핀을 누르면 그 일정이 화면에");
     // 핀을 누르면 그 일정으로
     await page.evaluate(() => document.querySelector('[data-map="2026-12-29"] .mk').click());
     await page.waitForSelector(".stop.flash");
@@ -220,6 +250,12 @@ async function main() {
     });
     assert.ok(kept.plan && kept.thumb && kept.n === kept.want, JSON.stringify(kept));
     assert.ok(kept.msg.includes("사진 " + kept.want + "장 저장 완료"), kept.msg);
+    const saveMore = await page.evaluate(async () => {
+      const keys = (await (await caches.open("matzip-tiles-v1")).keys()).map((r) => r.url);
+      return { planet: keys.filter((u) => u.includes("/planet/20260101_001001_pt/")).length, json: keys.some((u) => u.endsWith("/planet")), db: document.querySelectorAll('script[src="data/restaurants.js"]').length };
+    });
+    assert.ok(saveMore.planet > 100 && saveMore.json, "지도가 읽는 타일 주소로 저장 " + JSON.stringify(saveMore));
+    assert.strictEqual(saveMore.db, 1, "맛집 DB는 한 번만");
     await page.close();
 
     // 지금 띠: 다음까지 남은 시간과 가는 길. 정해진 출발이 있으면 출발 시각 기준
@@ -242,6 +278,13 @@ async function main() {
     assert.ok(t3.includes(`${dep.go} 출발 → `) && t3.includes("14분 뒤"), t3);
     await p3.close();
 
+    // 같은 시각에 시작하는 두 일정(12/30 08:00 정리권 신청·아침)은 둘 다 지금
+    const p4 = await open(390, 800, "?now=2026-12-30T08:05");
+    const same = await p4.evaluate(() => ({ t: document.querySelector(".now-bar .now-t").textContent, now: [...document.querySelectorAll(".stop.is-now")].map((e) => e.id) }));
+    assert.ok(same.t.includes("정리권 신청") && same.t.includes("아침"), same.t);
+    assert.deepStrictEqual(same.now, ["s-2026-12-30-0", "s-2026-12-30-1"]);
+    await p4.close();
+
     // 여행 전: 표지에 D-day, 지금 표시 없음
     const before = await open(390, 800, "?now=2026-12-22T21:00");
     const pre = await before.evaluate(() => ({ dday: document.querySelector(".dday").textContent, bar: !!document.querySelector(".now-bar") }));
@@ -261,6 +304,13 @@ async function main() {
     });
     assert.ok(side.right, "지도 오른쪽");
     assert.strictEqual(side.sticky, "sticky");
+    await pc.evaluate(() => document.querySelector('[data-map="2026-12-30"]').scrollIntoView());
+    await pc.waitForFunction(() => document.querySelectorAll('[data-map="2026-12-30"] .mk').length > 0, { timeout: 20000 });
+    await pc.click('[data-map="2026-12-30"] [data-big]');
+    await pc.waitForSelector(".mapcard.is-big");
+    const top = await pc.evaluate(() => [[640, 60], [200, 300], [900, 600]].every(([x, y]) => document.elementFromPoint(x, y).closest(".mapcard.is-big")));
+    assert.ok(top, "PC 큰 지도가 본문·탭 위에");
+    await pc.keyboard.press("Escape");
     await shot(pc, "trip-pc.png");
     await pc.close();
 

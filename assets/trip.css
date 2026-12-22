@@ -161,6 +161,8 @@ html:has(body.has-now) { scroll-padding-top: calc(var(--nowh, 41px) + 71px); }
 .mapcard.is-big .mapbox { flex: 1; height: auto; }
 .mapcard.is-big .map-tools { padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
 html:has(.mapcard.is-big) { overflow: hidden; }
+/* sticky 오른쪽 칸(PC)은 쌓임 맥락을 만들어 큰 지도가 본문 아래로 깔린다 → 큰 지도일 때 풀어 준다 */
+.day-side:has(.mapcard.is-big) { position: static; z-index: auto; }
 .mkw { display: flex; align-items: center; justify-content: center; }
 .mk { width: 26px; flex: none; white-space: nowrap; height: 26px; border-radius: 50%; background: var(--tone); color: #fff; font: 800 12px/22px var(--font); text-align: center; border: 2px solid #fff; box-shadow: 0 2px 6px #0005; font-variant-numeric: tabular-nums; }
 .mk.wide { width: auto; min-width: 26px; padding: 0 6px; border-radius: 13px; }

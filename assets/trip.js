@@ -85,11 +85,15 @@
     const day = IT.days.find((d) => d.d === now.date);
     if (!day) return { now, day: null };
     let cur = -1, next = -1;
+    const also = [];
     day.stops.forEach((s, i) => {
-      if (mins(s.t) <= now.min && now.min < stopEnd(day, i)) cur = i;
+      if (mins(s.t) <= now.min && now.min < stopEnd(day, i)) {
+        // 같은 시각에 시작하는 일정(예: 08:00 정리권 신청과 아침)은 앞의 것을 지금으로 두고 나머지도 함께 보여 준다
+        if (cur >= 0 && day.stops[cur].t === s.t) also.push(i); else { cur = i; also.length = 0; }
+      }
       if (next < 0 && mins(s.t) > now.min) next = i;
     });
-    return { now, day, cur, next };
+    return { now, day, cur, next, also };
   }
 
   // ---------- 표지
@@ -293,6 +297,7 @@
   }
   let restLoad = null;
   function loadRestaurants() {
+    if (restLoad) return restLoad;
     restLoad = Promise.allSettled([loadScript("data/restaurants.js"), loadScript("data/review_photos.js")]).then(() => {
       const list = (window.MATZIP && window.MATZIP.restaurants) || [];
       BY = new Map(list.map((r) => [r.id, r]));
@@ -396,7 +401,9 @@
       wet.forEach((h) => { const last = runs[runs.length - 1]; if (last && h === last[1] + 1) last[1] = h; else runs.push([h, h]); });
       const pick = (arr) => (arr && arr[k] != null ? arr[k] : null);
       if (pick(D.temperature_2m_max) == null || pick(D.temperature_2m_min) == null) return;
-      out[day.d] = { code: D.weather_code[k], hi: Math.round(D.temperature_2m_max[k]), lo: Math.round(D.temperature_2m_min[k]), pop: pick(D.precipitation_probability_max), hours,
+      const pop = pick(D.precipitation_probability_max);
+      Object.keys(hours).forEach((h) => { hours[h] = Math.round(Number(hours[h])) || 0; });
+      out[day.d] = { code: Number(D.weather_code[k]), hi: Math.round(D.temperature_2m_max[k]), lo: Math.round(D.temperature_2m_min[k]), pop: pop == null || isNaN(pop) ? null : Math.round(Number(pop)), hours,
         rain: runs.map(([a, b2]) => (a === b2 ? `${a}시` : `${a}~${b2 + 1}시`)).join(", ") };
     });
     return Object.keys(out).length ? out : null;
@@ -509,13 +516,16 @@
   // ---------- 지도
   let mapLib = null;
   const maps = new Map();
+  const nearCards = new Set(); // 화면 가까이(400px 안) 있는 지도 카드의 날짜
   function loadMapLib() {
     if (mapLib) return mapLib;
     const css = document.createElement("link");
     css.rel = "stylesheet"; css.href = "assets/vendor/maplibre/maplibre-gl.css";
     document.head.appendChild(css);
-    mapLib = loadScript("assets/vendor/leaflet/leaflet.js")
-      .then(() => (T.canUseVectorMap() ? loadScript("assets/vendor/maplibre/maplibre-gl.js").then(() => loadScript("assets/vendor/maplibre/leaflet-maplibre-gl.js")) : null))
+    // 한국어 벡터 지도(MapLibre)를 함께 받아야 canUseVectorMap()이 WebGL2를 판단한다(상세계획과 같은 순서).
+    // 벡터 지도 타일(OpenFreeMap)만 오프라인 저장·서비스 워커 캐시 대상이다.
+    mapLib = Promise.all([loadScript("assets/vendor/leaflet/leaflet.js"), loadScript("assets/vendor/maplibre/maplibre-gl.js").catch(() => null)])
+      .then(() => (window.maplibregl ? loadScript("assets/vendor/maplibre/leaflet-maplibre-gl.js").catch(() => null) : null))
       .catch(() => { mapLib = null; });
     return mapLib;
   }
@@ -563,8 +573,8 @@
         .addTo(m);
       mk.on("click", () => {
         const card = box.closest(".mapcard");
-        if (card.classList.contains("is-big")) closeBig();
-        goStop(day, g.items[0].i);
+        if (card.classList.contains("is-big")) closeBig(false, () => goStop(day, g.items[0].i));
+        else goStop(day, g.items[0].i);
       });
       markers.push({ mk, g });
     });
@@ -577,7 +587,7 @@
     const order = IT.days.map((d) => d.d);
     [...maps.keys()].forEach((k) => {
       const v = maps.get(k);
-      if (v && Math.abs(order.indexOf(k) - order.indexOf(day.d)) > 1) { v.m.remove(); v.box.innerHTML = '<div class="map"></div>'; maps.delete(k); }
+      if (v && !nearCards.has(k) && Math.abs(order.indexOf(k) - order.indexOf(day.d)) > 1) { v.m.remove(); v.box.innerHTML = '<div class="map"></div>'; maps.delete(k); }
     });
   }
   // 이름표는 다른 핀·이름표와 겹치지 않고 지도 안에 들어갈 때만 단다(일정 순서가 앞인 곳 먼저)
@@ -623,9 +633,13 @@
     const btn = card.querySelector("[data-big]");
     btn.innerHTML = `${ic("close")}<span>닫기</span>`;
     setTimeout(() => { v.m.invalidateSize(); fitArea(day, card.querySelector('[aria-pressed="true"]')?.dataset.area); }, 30);
+    // 큰 지도를 닫는 뒤로 가기가 스크롤을 되돌리지 않게(닫은 뒤 핀의 일정으로 가야 할 때)
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    bigY = window.scrollY;
     history.pushState({ bigMap: day.d }, "");
   }
-  function closeBig(fromPop) {
+  let afterClose = null, bigY = 0; // 큰 지도를 연 자리(닫으면 그 자리로)
+  function closeBig(fromPop, then) {
     const card = bigCard;
     if (!card) return;
     bigCard = null;
@@ -639,7 +653,8 @@
       setTimeout(() => { v.m.invalidateSize(); fitArea(day, card.querySelector('[aria-pressed="true"]')?.dataset.area); }, 30);
     }
     card.querySelector("[data-big]").innerHTML = `${ic("expand")}<span>크게</span>`;
-    if (!fromPop && history.state && history.state.bigMap) history.back();
+    if (!fromPop && history.state && history.state.bigMap) { afterClose = then || null; history.back(); }
+    else if (then) then();
   }
   function locate(card) {
     const v = maps.get(card.dataset.map);
@@ -690,11 +705,12 @@
       el.querySelector(".badges").insertAdjacentHTML("afterbegin", `<span class="badge ${cls}">${txt}</span>`);
     };
     mark(st.cur, "now", "지금");
+    (st.also || []).forEach((i) => mark(i, "now", "지금"));
     mark(st.next, "next", "다음");
     // 오늘 이미 지난 일정은 흐리게
     document.querySelectorAll(".past").forEach((el) => el.classList.remove("past"));
     day.stops.forEach((s, i) => {
-      const el = stopEnd(day, i) <= st.now.min && i !== st.cur && document.getElementById(stopId(day, i));
+      const el = stopEnd(day, i) <= st.now.min && i !== st.cur && !(st.also || []).includes(i) && document.getElementById(stopId(day, i));
       if (!el) return;
       el.classList.add("past");
       if (el.previousElementSibling && el.previousElementSibling.classList.contains("leg")) el.previousElementSibling.classList.add("past");
@@ -706,7 +722,7 @@
     const nxText = (s) => (s.go && s.go.t && mins(s.go.t) > st.now.min
       ? `${esc(s.go.t)} 출발 → ${esc(shortName(s))} · ${left(s.go.t)}`
       : `${esc(s.t)} ${esc(shortName(s))} · ${left(s.t)}`);
-    const text = cur ? `지금 <b>${esc(cur.n)}</b>${nx ? `<span class="nx">다음 ${nxText(nx)}</span>` : ""}`
+    const text = cur ? `지금 <b>${esc(cur.n)}</b>${(st.also || []).map((i) => ` · ${esc(day.stops[i].n)}`).join("")}${nx ? `<span class="nx">다음 ${nxText(nx)}</span>` : ""}`
       : nx ? `다음 <b>${nxText(nx)}</b>` : `오늘 일정 끝${IT.days[idx + 1] ? ` · 내일 ${esc(IT.days[idx + 1].stops[0].t)} ${esc(shortName(IT.days[idx + 1].stops[0]))}` : " · 조심히 들어가요"}`;
     const target = st.cur >= 0 ? st.cur : st.next;
     const href = target >= 0 ? "#" + stopId(day, target) : "#day-" + day.d;
@@ -728,7 +744,8 @@
     app.innerHTML = cover() + glance() + daynav() + `<div id="dayList">${IT.days.map(dayHtml).join("")}</div>` + prep();
     if (window.PlanPhotos) window.PlanPhotos.init(document.getElementById("photoViewer"));
     tick();
-    setInterval(tick, 60e3);
+    setTimeout(() => { tick(); setInterval(tick, 60e3); }, 60e3 - (Date.now() % 60e3) + 50);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); });
     // 날짜 탭: 보고 있는 날 표시
     const navs = new Map([...document.querySelectorAll("[data-nav]")].map((a) => [a.dataset.nav, a]));
     const seen = new IntersectionObserver((es) => es.forEach((e) => {
@@ -741,6 +758,7 @@
     document.querySelectorAll(".day, #prep").forEach((el) => seen.observe(el));
     // 지도는 화면 가까이 왔을 때 만든다
     const near = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) nearCards.add(e.target.dataset.map); else nearCards.delete(e.target.dataset.map);
       if (!e.isIntersecting) return;
       const day = IT.days.find((d) => d.d === e.target.dataset.map);
       if (day && !maps.has(day.d)) initMap(day);
@@ -789,7 +807,16 @@
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && bigCard) closeBig(); });
   window.addEventListener("resize", () => { const b = document.querySelector(".now-bar"); if (b) document.documentElement.style.setProperty("--nowh", b.offsetHeight + "px"); });
-  window.addEventListener("popstate", () => { if (bigCard) closeBig(true); });
+  window.addEventListener("popstate", () => {
+    const was = !!bigCard;
+    if (bigCard) closeBig(true);
+    const then = afterClose;
+    afterClose = null;
+    // 핀을 눌러 닫았으면 그 일정으로, 그냥 닫았으면 연 자리로
+    if (then) requestAnimationFrame(then);
+    else if (was) requestAnimationFrame(() => window.scrollTo(0, bigY));
+    if ("scrollRestoration" in history) setTimeout(() => { history.scrollRestoration = "auto"; }, 0);
+  });
   document.addEventListener("change", (e) => {
     const k = e.target.dataset && e.target.dataset.check;
     if (k == null) return;

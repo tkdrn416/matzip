@@ -21,7 +21,7 @@ const TILE_HOSTS = ["tiles.openfreemap.org", "cdn.jsdelivr.net"]; // 지도 타�
 const SHELL = [
   "./", "./index.html", "./list.html", "./manifest.webmanifest",
   "./assets/style.css", "./assets/app.js", "./assets/nomap.js", "./assets/early-card.js", "./assets/early-paint.js", "./data/commons.js", "./hotels.html", "./assets/hotels.js", "./assets/hotels.css", "./data/hotels.js", "./near.html", "./assets/near.js", "./plan.html", "./assets/plan.js",
-  "./trip.html", "./trip.webmanifest", "./assets/trip.css", "./assets/trip.js", "./data/itinerary.js",
+  "./trip.html", "./trip.webmanifest", "./assets/trip.css", "./assets/trip.js", "./data/itinerary.js", "./data/review_photos.js",
   "./data/courses.js", "./data/plan_photos.js", "./assets/plan-photos.js", "./assets/course-time.js", "./assets/courses.js", "./assets/courses.css",
   "./assets/page.css", "./assets/nav.css", "./assets/trip-lib.js", "./data/our_hotels.js", "./data/trip_plan.js", "./data/streets.js", "./assets/config.js", "./data/restaurants.js", "./data/landmarks.js",
   "./assets/icons/icon-192.png",
@@ -39,6 +39,8 @@ self.addEventListener("install", (e) => {
         return /\/((index|plan|trip)\.html)?$/.test(p);
       });
     } catch (err) { /* */ }
+    // 여행용으로 저장한 적이 있으면(저장 캐시가 있으면) 업데이트 때도 지도 라이브러리를 잃지 않게 담는다
+    if (!onMap) onMap = await caches.has(SAVED_CACHE).catch(() => false);
     if (onMap) await c.addAll(MAP_SHELL);
     await self.skipWaiting();
   })());

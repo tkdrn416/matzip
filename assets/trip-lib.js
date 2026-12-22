@@ -965,6 +965,10 @@
     (style.layers || []).forEach((ly) => walk(ly.layout && ly.layout["text-font"]));
     return [...fonts];
   }
+  // 스타일이 쓰는 벡터 타일 소스의 TileJSON 주소(예: https://tiles.openfreemap.org/planet)
+  function tileJsonUrls(style) {
+    return Object.values((style && style.sources) || {}).filter((src) => src && src.type === "vector" && typeof src.url === "string" && /^https:\/\//.test(src.url)).map((src) => src.url);
+  }
   function styleExtras(style, capLeft) {
     if (!style || !style.glyphs || !style.sprite) return { urls: [], streets: false };
     const sprite = String(style.sprite).replace(/\/$/, "");
@@ -984,29 +988,32 @@
   async function saveForTrip(opt) {
     const photos = [...new Set((opt && opt.photos) || [])];
     const onTick = (opt && opt.onTick) || (() => {});
-    let tpl = "";
     const tileCache = await caches.open("matzip-tiles-v1");
-    try {
-      const res = await fetch("https://tiles.openfreemap.org/backup_planet");
-      const copy = res.clone();
-      const js = await res.json();
-      tpl = (js.tiles && js.tiles[0]) || "";
-      if (res.ok) await tileCache.put("https://tiles.openfreemap.org/backup_planet", copy);
-    } catch (e) { /* 기본 주소로 타일만 */ }
-    const tiles = tripTiles({ template: tpl || undefined });
     const styles = ["https://tiles.openfreemap.org/styles/liberty", "https://tiles.openfreemap.org/styles/dark"];
-    let extras = [], streets = false;
+    // 지도가 실제로 읽는 타일 주소: 스타일의 벡터 소스 → 그 TileJSON 의 tiles 주소(날짜가 붙은 판). 못 받으면 예비 주소.
+    let style = null, tpl = "";
     try {
       const res = await fetch(styles[0]);
-      if (res.ok) {
+      if (res.ok) { const copy = res.clone(); style = await res.json(); await tileCache.put(styles[0], copy); }
+    } catch (e) { style = null; }
+    const tileJsons = style ? tileJsonUrls(style) : [];
+    for (const u of tileJsons.length ? tileJsons : ["https://tiles.openfreemap.org/backup_planet"]) {
+      try {
+        const res = await fetch(u);
+        if (!res.ok) continue;
         const copy = res.clone();
-        const style = await res.json();
-        await tileCache.put(styles[0], copy);
-        const pack = styleExtras(style, TILE_CAP - tiles.length);
-        extras = pack.urls;
-        streets = pack.streets;
-      }
-    } catch (e) { streets = false; }
+        const js = await res.json();
+        if (!tpl) tpl = (js.tiles && js.tiles[0]) || "";
+        await tileCache.put(u, copy);
+      } catch (e) { /* 다음 소스 */ }
+    }
+    const tiles = tripTiles({ template: tpl || undefined });
+    let extras = [], streets = false;
+    if (style) {
+      const pack = styleExtras(style, TILE_CAP - tiles.length);
+      extras = pack.urls;
+      streets = pack.streets;
+    }
     const tileUrls = tiles.map((t) => t.url);
     const have = [];
     for (const u of tileUrls.concat(styles, extras)) {
@@ -1062,7 +1069,7 @@
     return `지도 타일 ${saved}장${miss} · 호텔, 기온, 아라시야마, 난바, 덴포잔, 신세카이, 우메다.${road}`;
   }
 
-  window.TripLib = { esc, W, WK, canUseVectorMap, dist, walkMin, walkTxt, mTxt, md, dLabel, weekOf, closures, dayStatus, openNow, TRIP_DATES, CLOCK, MEAL_SLOTS, tripMarks, pointLine, pointJa, localPhone, yearEndUnconfirmed, mustBook, callTargets, callWhen, callSlot, callSentence, nextMeal, walkIn, openingCue, closedLabel, factsLine, chooseSlots, slotKey, slotByKey, slotOn, pickSlot, namedSlot, sweetShop, slotFocus, hereFilter, sectionKey, bestOpen, fillSlots, readMeal, writeMeal, activeMeal, ensureMeal, loadPicks, savePicks, sharePicks, applySharePicks, setPick, loadCmp, saveCmp, toggleCmp, cmpFull, commitCmp, priceBand, bookBand, slotCard, compareRows, placeMeal, orderStops, withMealStop, commitPick, legMinutes, tripTiles, missingUrls, styleExtras, saveLine, saveForTrip, saveSummary, APP_CACHE, SAVED_CACHE, SAVE_AREAS, SHORTLIST, TILE_CAP, MEAL_LS, PICK_LS, CMP_LS, slotClosed, dayNote, earlyCard, glance, glossBare, showMealListFirst, sagaWalk, sagaLunchTight, sagaNote, sagaLunchOrder, SAGA_TOROKKO };
+  window.TripLib = { esc, W, WK, canUseVectorMap, dist, walkMin, walkTxt, mTxt, md, dLabel, weekOf, closures, dayStatus, openNow, TRIP_DATES, CLOCK, MEAL_SLOTS, tripMarks, pointLine, pointJa, localPhone, yearEndUnconfirmed, mustBook, callTargets, callWhen, callSlot, callSentence, nextMeal, walkIn, openingCue, closedLabel, factsLine, chooseSlots, slotKey, slotByKey, slotOn, pickSlot, namedSlot, sweetShop, slotFocus, hereFilter, sectionKey, bestOpen, fillSlots, readMeal, writeMeal, activeMeal, ensureMeal, loadPicks, savePicks, sharePicks, applySharePicks, setPick, loadCmp, saveCmp, toggleCmp, cmpFull, commitCmp, priceBand, bookBand, slotCard, compareRows, placeMeal, orderStops, withMealStop, commitPick, legMinutes, tripTiles, missingUrls, styleExtras, saveLine, saveForTrip, saveSummary, tileJsonUrls, APP_CACHE, SAVED_CACHE, SAVE_AREAS, SHORTLIST, TILE_CAP, MEAL_LS, PICK_LS, CMP_LS, slotClosed, dayNote, earlyCard, glance, glossBare, showMealListFirst, sagaWalk, sagaLunchTight, sagaNote, sagaLunchOrder, SAGA_TOROKKO };
 })();
 
 /* 공통 선 아이콘 (24px, stroke). TripLib.icon("plane") → <svg> 문자열. 일정 데이터의 이모지는 iconFor 로 바꿈 */

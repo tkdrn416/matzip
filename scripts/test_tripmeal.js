@@ -339,6 +339,9 @@ const filled = T.commitPick(store, cleared.trip, naraSlot, naraLunch);
 assert.strictEqual(filled.picks[T.slotKey(naraSlot)], "nara-1");
 assert.strictEqual(T.commitPick(store, filled.trip, T.slotOn("2026-12-31", "dinner"), naraLunch).ok, false);
 
+// 여행용 저장은 스타일이 실제로 쓰는 벡터 소스의 TileJSON 에서 타일 주소를 읽는다
+assert.deepStrictEqual([...T.tileJsonUrls({ sources: { openmaptiles: { type: "vector", url: "https://tiles.openfreemap.org/planet" }, ne: { type: "raster", url: "https://x/y" } } })], ["https://tiles.openfreemap.org/planet"]);
+assert.deepStrictEqual([...T.tileJsonUrls({})], []);
 const tiles = T.tripTiles();
 assert.ok(tiles.length > 20 && tiles.length <= T.TILE_CAP);
 assert.strictEqual(T.tripTiles({ cap: 5 }).length, 5);
