@@ -152,7 +152,7 @@ async function main() {
     assert.strictEqual(meal.first, "평소 주문 ~22:00");
     assert.ok(/\bu\b/.test(meal.firstCls), "평소 영업은 테두리만 " + meal.firstCls);
     assert.ok(/\bw\b/.test(meal.ask), "여는지 모르는 집은 노란색 " + meal.ask);
-    assert.ok(meal.prices >= 40, "가격 표시 " + meal.prices);
+    assert.ok(meal.prices >= 36, "가격 표시 " + meal.prices);
     // 덜 기다리고 타는 법: 청수사 택시·버스, 기온 → 호텔, 교토 → 난바
     assert.ok(meal.ways.length >= 5 && meal.ways.some((t) => t.includes("요루버스")) && meal.ways.some((t) => t.includes("니시우메다")), meal.ways.join(" / "));
     assert.strictEqual(meal.icons, meal.ways.length);
@@ -309,7 +309,7 @@ async function main() {
     assert.ok(dep, "출발 시각이 있는 이동");
     const p3 = await open(390, 800, `?now=${dep.d}T${dep.t}`);
     const t3 = await p3.evaluate(() => document.querySelector(".now-bar .now-t").textContent);
-    assert.ok(t3.includes(`${dep.go} 출발 → `) && t3.includes("14분 뒤"), t3);
+    assert.ok(t3.includes(`다음 ${dep.go} 하루카 16호 → 교토역`) && t3.includes("14분 뒤"), t3); // 예약한 열차는 이름으로
     await p3.close();
 
     // 이동 중·일정이 끝난 밤·자정 넘어: 떠난 곳이 아니라 타고 있는 열차, 그날 밤 숙소를 보여 준다

@@ -141,7 +141,7 @@
   const preTrip = (c) => !/^12\/(2[789]|3\d)/.test(c.t);
   function todo() {
     const saved = ls.get(CHECK_LS, {});
-    return CHECKS.map((c, i) => ({ c, i })).filter(({ c, i }) => preTrip(c) && !(i in saved ? saved[i] : c.done));
+    return CHECKS.map((c, i) => ({ c, i })).filter(({ c, i }) => preTrip(c) && !c.opt && !(i in saved ? saved[i] : c.done));
   }
   function todoCard() {
     if (dayDiff(jstNow().date, IT.start) <= 0) return "";
@@ -390,10 +390,11 @@
       ${facts(day)}
       ${T.changedCourse(localStorage, day.d) ? `<p class="swapped">${icon("route")}<span>상세계획에서 이날 코스를 바꿔 뒀어요. 여기는 원래 일정이에요. <a href="plan.html#d-${day.d}">바꾼 코스 보기</a></span></p>` : ""}
       <p class="route-line">${icon("route")} ${esc(day.route)}</p>
+      ${day.notes && day.notes.length ? `<a class="jump" href="#note-${day.d}">${icon("warn")} 늦거나 비 오거나 지치면 ↓</a>` : ""}
       <div class="day-grid">
         <div class="day-main">
           <ol class="tl">${items}</ol>
-          ${day.notes && day.notes.length ? `<section class="card notes"><h3>${icon("warn")} 체크 포인트</h3><ul>${day.notes.map((n) => `<li>${rich(n)}</li>`).join("")}</ul></section>` : ""}
+          ${day.notes && day.notes.length ? `<section class="card notes" id="note-${day.d}"><h3>${icon("warn")} 일이 틀어지면</h3><ul>${day.notes.map((n) => `<li>${rich(n)}</li>`).join("")}</ul></section>` : ""}
           ${(day.boxes || []).map(boxHtml).join("")}
           ${day.links && day.links.length ? `<div class="links">${day.links.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)}</a>`).join("")}</div>` : ""}
         </div>
@@ -842,7 +843,7 @@
     // 걸어가거나 지하철로 가면 도착 시각이 아니라 지금 있는 곳에서 나설 시각을 센다
     const nxText = (s) => {
       if (s.go && s.go.t && s.go.leave && mins(s.go.leave) < mins(s.go.t) && mins(s.go.t) > st.now.min) return `${esc(s.go.t)} ${s.go.m === "ship" ? "배" : "열차"} → ${esc(shortName(s))} · ${mins(s.go.leave) > st.now.min ? `${esc(s.go.leave)}에는 나서요 · ${left(s.go.leave)}` : `나설 시간이에요 · ${left(s.go.t)} 출발`}`;
-      if (s.go && s.go.t && mins(s.go.t) > st.now.min) return `${esc(s.go.t)} 출발 → ${esc(shortName(s))} · ${left(s.go.t)}`;
+      if (s.go && s.go.t && mins(s.go.t) > st.now.min) return `${esc(s.go.t)} ${s.go.book ? esc(String(s.go.txt).split(" · ")[0].replace(/\*\*|\([^)]*\)/g, "")) : "출발"} → ${esc(shortName(s).replace(/ 도착$/, ""))} · ${left(s.go.t)}`;
       const lv = T.leaveAt(s), nm = s.go && s.go.m === "taxi" && s.go.why ? `${esc(s.go.why)} → ${esc(shortName(s))}` : `${esc(s.t)} ${esc(shortName(s))}${s.go && s.go.why ? ` (${esc(s.go.why)})` : ""}`;
       if (lv == null) return `${nm} · ${left(s.t)}`;
       return `${nm} · ${lv > st.now.min ? `<em${lv - st.now.min <= 20 ? ' class="hurry"' : ""}>${T.hm(lv)}에는 나서요 · ${left(T.hm(lv))}</em>` : '<em class="hurry">나설 시간이에요</em>'}`;

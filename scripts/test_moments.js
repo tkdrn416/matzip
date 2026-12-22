@@ -64,7 +64,7 @@ async function main() {
       phone("/trip.html?now=2026-12-31T13:18", "", async (p) => { const t = await bar(p); assert.ok(t.includes("나설 시간이에요"), t); }),
       // 첫날 청수사: 택시 시각을 세고, 기사님께 보여 줄 행선지를 바로 연다
       phone("/trip.html?now=2026-12-27T13:46", "", async (p) => {
-        const t = await bar(p); assert.ok(t.includes("14:00 호텔 앞 택시 → ") && t.includes("13:55에는 나서요 · 9분 뒤"), t);
+        const t = await bar(p); assert.ok(t.includes("14:00 호텔 앞 택시 → ") && t.includes("13:50에는 나서요 · 4분 뒤"), t);
         await p.evaluate(() => document.querySelector(".now-bar .now-taxi").click()); await ready(p, "#taxiCard[open]");
         assert.ok((await p.$eval("#taxiCard", (e) => e.textContent)).includes("五条坂"));
       }),

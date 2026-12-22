@@ -140,6 +140,9 @@ html:has(body.has-now) { scroll-padding-top: calc(var(--nowh, 41px) + 71px); }
 .facts .ic { width: 15px; height: 15px; color: var(--tone); }
 .route-line { margin: 10px 2px 0; font-size: 14px; color: var(--sub); }
 .route-line b { color: var(--ink); }
+.jump { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin: 4px 2px 0; font-size: 14px; color: var(--sub); }
+.jump .ic { color: var(--warn); }
+.notes { scroll-margin-top: 130px; }
 
 .day-grid { display: grid; gap: 16px; margin-top: 16px; }
 .day-side { order: -1; min-width: 0; }

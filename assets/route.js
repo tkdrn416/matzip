@@ -105,7 +105,7 @@
     const meal = !!s.meal, m = s.meal || s.eat, at = m ? m.at : s.t;
     const pick = pickFor(day, s), kind = s.meal ? s.meal.kind : s.eat ? "dinner" : "";
     // 이미 시작한 일정이면 지금 시각으로 보고, 끝난 집은 뒤로
-    const atNow = T.judgeMin(day, at, { date: todayJst, min: nowMin }), late = atNow > mins(at), shut = (r) => { const c = late && T.openChip(r, day.d, atNow); return !!c && (c.c === "x" || c.left < 30); };
+    const atNow = T.judgeMin(day, at, { date: todayJst, min: nowMin }), late = atNow > mins(at), shut = (r) => { const c = late && T.openChip(r, day.d, atNow); return !!c && (c.c === "x" || c.left < 30 || (c.left < 60 && r.wait && r.wait.level === 3)); };
     const opts = (m ? m.opts || [] : []).map((o) => ({ r: BY && BY.get(o.id), w: o.w })).filter((o) => o.r);
     if (pick && BY && BY.get(pick) && !opts.some((o) => o.r.id === pick)) opts.unshift({ r: BY.get(pick), w: "" });
     if (late) opts.sort((a, b) => (a.r.id !== pick && shut(a.r)) - (b.r.id !== pick && shut(b.r)));
