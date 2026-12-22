@@ -30,7 +30,7 @@
   const { esc, md, dLabel, dayStatus, icon, iconFor } = window.TripLib;
   const $ = (id) => document.getElementById(id);
   const ls = {
-    get(k, d) { try { const v = JSON.parse(localStorage.getItem(k) || "null"); return v == null ? d : v; } catch (e) { return d; } },
+    get(k, d) { try { const v = JSON.parse(localStorage.getItem(k) || "null"); const same = d == null || (typeof v === typeof d && Array.isArray(v) === Array.isArray(d)); return v == null || !same ? d : v; } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* 개인정보 보호 모드 */ } },
   };
   // 출발 전 체크 목록이 12/22 최종 일정으로 바뀌어 순번이 달라졌다. 예전 체크 상태는 새 목록에 맞지 않아 새 이름으로 저장한다.
@@ -41,8 +41,8 @@
   const first = P.days[0].d, last = P.days[P.days.length - 1].d;
   const WK = "일월화수목금토";
 
-  let trip = ls.get("matzip:trip", { days: [] });
-  let fav = new Set(ls.get("matzip:fav", []));
+  let trip = TripLib.readTrip(localStorage);
+  let fav = new Set(TripLib.readIds(localStorage, "matzip:fav"));
   const memo = ls.get(MEMO, {});
   // 체크 상태: 사용자가 바꾼 것만 저장, 나머지는 데이터의 done 값
   const ckSaved = ls.get(CHECK, {});
@@ -593,7 +593,7 @@
     if (tb || go) {
       const fromDay = S.tab === "day";
       S.tab = go ? "courses" : tb.dataset.tab;
-      if (S.tab === "fav") fav = new Set(ls.get("matzip:fav", []));
+      fav = new Set(TripLib.readIds(localStorage, "matzip:fav"));
       if (fromDay && S.tab === "courses" && S.course.days.some(d=>d.date===S.day)) openDayCourse(S.day);
       render(true);
       if (go) {
@@ -609,7 +609,7 @@
       const slot = TripLib.slotByKey(fill.dataset.slot);
       const r = BY.get(fill.dataset.fill);
       if (slot && r) {
-        const res = TripLib.commitPick(localStorage, trip, slot, { n: r.name_ko, lat: r.lat, lng: r.lng, id: r.id });
+        const res = TripLib.commitPick(localStorage, TripLib.readTrip(localStorage), slot, { n: r.name_ko, lat: r.lat, lng: r.lng, id: r.id });
         if (res.ok) { trip = res.trip; ls.set("matzip:trip", trip); TripLib.writeMeal(localStorage, slot); toast(`${slot.label} · ${r.name_ko}`); }
       }
       render(true); return;
@@ -618,7 +618,7 @@
     if (clr) {
       const slot = TripLib.slotByKey(clr.dataset.clear);
       if (slot) {
-        const res = TripLib.commitPick(localStorage, trip, slot, null);
+        const res = TripLib.commitPick(localStorage, TripLib.readTrip(localStorage), slot, null);
         if (res.ok) { trip = res.trip; ls.set("matzip:trip", trip); toast(`${slot.label}에서 뺐어요`); }
       }
       render(true); return;
@@ -631,6 +631,16 @@
     }
     const dy = e.target.closest("[data-day]"); if (dy && dy.dataset.day) { setDay(dy.dataset.day); render(true); }
   });
+  // 뒤로 가기로 되살아난 화면이거나 다른 탭에서 바꿨으면 찜·고른 끼니·체크를 다시 읽는다
+  function resync() {
+    trip = TripLib.readTrip(localStorage);
+    fav = new Set(TripLib.readIds(localStorage, "matzip:fav"));
+    const saved = ls.get(CHECK, {});
+    Object.keys(ckSaved).forEach((k) => delete ckSaved[k]); Object.assign(ckSaved, saved);
+    if (!/^(TEXTAREA|INPUT|SELECT)$/.test((document.activeElement || {}).tagName || "")) render();
+  }
+  window.addEventListener("pageshow", (e) => { if (e.persisted) resync(); });
+  window.addEventListener("storage", (e) => { if (!e.key || ["matzip:trip", "matzip:fav", "matzip:picks", CHECK].includes(e.key)) resync(); });
   let mT;
   document.addEventListener("input", (e) => {
     const k = e.target.dataset && e.target.dataset.memo;

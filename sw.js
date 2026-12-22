@@ -36,7 +36,7 @@ self.addEventListener("install", (e) => {
       const cs = await self.clients.matchAll({ includeUncontrolled: true, type: "window" });
       onMap = cs.some((cl) => {
         const p = new URL(cl.url).pathname;
-        return /\/((index|plan|trip)\.html)?$/.test(p);
+        return /\/((index|plan|trip|route|near)\.html)?$/.test(p);
       });
     } catch (err) { /* */ }
     // 여행용으로 저장한 적이 있으면(저장 캐시가 있으면) 업데이트 때도 지도 라이브러리를 잃지 않게 담는다

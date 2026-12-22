@@ -614,3 +614,23 @@ console.log("tripmeal ok", S.length, "streets", tiles.length, "tiles");
   assert.deepStrictEqual([g2.get(0).length, g2.get(1).length], [1, 1]);
   console.log("routeNear ok");
 }
+
+// 저녁 시각이 지나면 내일 점심이 아니라 '지금' — 1시간 반까지는 저녁 먹기로 한 곳, 그 뒤와 자정 넘어서는 숙소
+{
+  const none = { getItem: () => null, setItem: () => {} };
+  const at = (date, hm) => ({ date, min: +hm.slice(0, 2) * 60 + +hm.slice(3) });
+  assert.strictEqual(T.activeMeal(none, at("2026-12-29", "20:30")), null);
+  assert.strictEqual(T.hungryPlace(none, at("2026-12-29", "20:30")).n, "신세카이");
+  assert.ok(T.hungryPlace(none, at("2026-12-29", "21:30")).n.startsWith("오사카"));
+  assert.ok(T.hungryPlace(none, at("2026-12-28", "00:20")).n.startsWith("교토"));
+  assert.strictEqual(T.hungryPlace(none, at("2026-12-29", "19:45")).n, "신세카이"); // 정각에도 다음 날로 넘어가지 않는다
+  assert.strictEqual(T.activeMeal(none, at("2026-12-29", "19:44")).label, "12/29 저녁");
+  assert.strictEqual(T.hungryPlace(none, at("2026-12-29", "19:44")), null);
+  assert.strictEqual(T.activeMeal(none, at("2026-12-28", "15:30")).label, "12/28 저녁");
+  assert.strictEqual(T.hungryPlace({ getItem: () => '{"now":true}' }, at("2026-12-29", "20:30")), null);
+  // 깨진 저장값
+  assert.strictEqual(T.readTrip({ getItem: () => '{"days":[null,{"id":"a","stops":[null]}]}' }).days.length, 1);
+  assert.strictEqual(T.readTrip({ getItem: () => "5" }).days.length, 0);
+  assert.strictEqual(T.readIds({ getItem: () => "{}" }, "x").length, 0);
+  console.log("late meal ok");
+}

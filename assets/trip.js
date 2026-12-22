@@ -43,7 +43,7 @@
   const stopId = (day, i) => `s-${day.d}-${i}`;
   const hotelAt = (s) => Object.values(HOTELS).find((h) => h.name_ja && h.name_ja === s.ja);
   const ls = {
-    get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } },
+    get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); const same = d == null || (typeof v === typeof d && Array.isArray(v) === Array.isArray(d)); return v == null || !same ? d : v; } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* */ } },
   };
   function toast(msg) {
@@ -94,7 +94,16 @@
       }
       if (next < 0 && mins(s.t) > now.min) next = i;
     });
-    return { now, day, cur, next, also };
+    // 이동 중: 다음 일정의 정해진 출발 시각은 지났고 아직 도착 전이면, 떠나온 곳을 '지금'이라 하지 않는다
+    const g = next >= 0 && day.stops[next].go;
+    const riding = !!(g && g.t && g.m !== "walk" && mins(g.t) <= now.min);
+    if (riding) { cur = -1; also.length = 0; }
+    // 숙소로: 그날 일정이 끝난 뒤부터, 자정을 넘겨도 새벽 5시까지는 그날 밤 묵는 호텔
+    const idx = IT.days.indexOf(day), late = now.min < 300 && idx > 0;
+    const night = late ? IT.days[idx - 1] : cur < 0 && next < 0 ? day : null;
+    const bed = night && night.sleep && HOTELS[night.sleep] ? night.sleep : null;
+    if (bed && late) { cur = -1; also.length = 0; }
+    return { now, day, cur, next, also, riding, bed };
   }
 
   // ---------- 표지
@@ -269,9 +278,11 @@
   }
   function mealHtml(day, s) {
     const m = s.meal || s.eat;
-    let pickId = null;
-    if (s.meal && m.kind !== "breakfast") {
-      try { const slot = T.slotOn(day.d, m.kind); pickId = slot && T.loadPicks(localStorage)[T.slotKey(slot)]; } catch (e) { /* */ }
+    let pickId = null, early = null;
+    if (s.eat || m.kind !== "breakfast") {
+      try { const slot = T.slotOn(day.d, s.eat ? "dinner" : m.kind); pickId = slot && T.loadPicks(localStorage)[T.slotKey(slot)]; } catch (e) { /* */ }
+      early = T.eatStop(day, pickId); // 앞 일정에서 먼저 먹기로 한 곳은 그 카드에만 표시
+      if (s.eat ? early !== s : early) pickId = null;
     }
     const opts = m.opts || [];
     const extraPick = pickId && !opts.some((o) => o.id === pickId) && BY && BY.get(pickId);
@@ -283,17 +294,33 @@
     ].join("");
     if (s.eat) return `<div class="meal-h"><b>여기서 먼저 먹는다면</b><span>${esc(m.at)} 기준 영업${BY ? "" : " · 불러오는 중"}</span></div>
       ${m.w ? `<p class="eat-w">${rich(m.w)}</p>` : ""}<ul class="opts">${rows}</ul>`;
-    return `<div class="meal-h"><b>${KIND[m.kind]} 후보</b><span>${esc(m.at)} 기준 영업${BY ? "" : " · 불러오는 중"}</span></div>
+    const ate = early && early.eat.opts.find((o) => { try { return T.loadPicks(localStorage)[T.slotKey(T.slotOn(day.d, m.kind))] === o.id; } catch (e) { return false; } });
+    return `${ate ? `<p class="eat-w">저녁은 <b>${esc(early.eat.at)} ${esc(ate.n)}</b>로 골랐어요. 아래는 더 먹고 싶거나 못 들어갔을 때예요.</p>` : ""}<div class="meal-h"><b>${KIND[m.kind]} 후보</b><span>${esc(m.at)} 기준 영업${BY ? "" : " · 불러오는 중"}</span></div>
       <ul class="opts">${rows}</ul>
       ${m.avoid ? `<p class="avoid">${icon("warn")}<span>${rich(m.avoid)}</span></p>` : ""}
       ${moreHtml(day, s)}`;
   }
+  // 화면 맨 위쪽에 보이는 일정과 그 위치. 위쪽 카드 높이가 바뀌어도 보던 자리를 지키는 데 쓴다.
+  function anchorNow() {
+    const el = [...document.querySelectorAll(".stop, .day, #prep")].filter((x) => !x.querySelector(".stop") || x.id === "prep").find((x) => x.getBoundingClientRect().bottom > 130);
+    return window.scrollY > 200 && el && el.id ? { id: el.id, top: Math.round(el.getBoundingClientRect().top) } : null;
+  }
+  function toAnchor(a) {
+    const el = a && document.getElementById(a.id);
+    if (el) window.scrollBy({ top: el.getBoundingClientRect().top - a.top, behavior: "instant" });
+  }
+  const drawn = new WeakMap(); // 바뀐 끼니 칸만 다시 그린다(사진을 또 받지 않게)
   function refreshMeals() {
+    const at = anchorNow(), root = document.documentElement;
+    root.style.overflowAnchor = "none"; // 브라우저가 따로 맞추면 두 번 움직인다(사파리는 원래 안 맞춰 준다)
     document.querySelectorAll("[data-meal]").forEach((el) => {
       const [d, i] = el.dataset.meal.split("|");
       const day = IT.days.find((x) => x.d === d);
-      el.innerHTML = mealHtml(day, day.stops[+i]);
+      const html = mealHtml(day, day.stops[+i]);
+      if (drawn.get(el) !== html) { el.innerHTML = html; drawn.set(el, html); }
     });
+    toAnchor(at);
+    requestAnimationFrame(() => requestAnimationFrame(() => { root.style.overflowAnchor = ""; }));
   }
   function loadScript(src) {
     return new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
@@ -309,6 +336,7 @@
       if (settle) settle();
     });
   }
+  const SEAT = "matzip:trip-seat"; // 이 탭에서 마지막으로 보던 자리
   let settle = null; // 여행 중에 열었을 때 '지금' 일정으로 다시 맞추는 일
 
   function dayHtml(day, i) {
@@ -723,7 +751,7 @@
     };
     mark(st.cur, "now", "지금");
     (st.also || []).forEach((i) => mark(i, "now", "지금"));
-    mark(st.next, "next", "다음");
+    mark(st.next, "next", st.riding ? "가는 중" : "다음");
     // 오늘 이미 지난 일정은 흐리게
     document.querySelectorAll(".past").forEach((el) => el.classList.remove("past"));
     day.stops.forEach((s, i) => {
@@ -739,12 +767,16 @@
     const nxText = (s) => (s.go && s.go.t && mins(s.go.t) > st.now.min
       ? `${esc(s.go.t)} 출발 → ${esc(shortName(s))} · ${left(s.go.t)}`
       : `${esc(s.t)} ${esc(shortName(s))} · ${left(s.t)}`);
-    const text = cur ? `지금 <b>${esc(cur.n)}</b>${(st.also || []).map((i) => ` · ${esc(day.stops[i].n)}`).join("")}${nx ? `<span class="nx">다음 ${nxText(nx)}</span>` : ""}`
+    let text = cur ? `지금 <b>${esc(cur.n)}</b>${(st.also || []).map((i) => ` · ${esc(day.stops[i].n)}`).join("")}${nx ? `<span class="nx">다음 ${nxText(nx)}</span>` : ""}`
       : nx ? `다음 <b>${nxText(nx)}</b>` : `오늘 일정 끝${IT.days[idx + 1] ? ` · 내일 ${esc(IT.days[idx + 1].stops[0].t)} ${esc(shortName(IT.days[idx + 1].stops[0]))}` : " · 조심히 들어가요"}`;
+    const tm = st.bed && (st.next >= 0 ? { d: day, i: st.next } : IT.days[idx + 1] && { d: IT.days[idx + 1], i: 0 });
+    if (st.bed) text = `숙소로 <b>${esc(HOTELS[st.bed].short || HOTELS[st.bed].name)}</b>${tm ? `<span class="nx">${tm.d === day ? "오늘" : "내일"} ${esc(tm.d.stops[tm.i].t)} ${esc(shortName(tm.d.stops[tm.i]))}</span>` : ""}`;
+    else if (st.riding) text = `이동 중 <b>${esc(String(nx.go.txt).replace(/\*\*/g, ""))}</b><span class="nx">${esc(nx.t)} 도착 · ${esc(shortName(nx))}</span>`;
     const target = st.cur >= 0 ? st.cur : st.next;
-    const href = target >= 0 ? "#" + stopId(day, target) : "#day-" + day.d;
+    const href = tm ? "#" + stopId(tm.d, tm.i) : target >= 0 ? "#" + stopId(day, target) : "#day-" + day.d;
     // 가는 길: 다음 장소까지 지금 위치에서(구글 지도가 위치를 쓴다)
-    const go = nx && nx.ja ? `<a class="now-go" href="${esc(gmapTo(place(nx), (nx.go && nx.go.m) || "walk"))}" target="_blank" rel="noopener noreferrer">${icon("nav")}<span>가는 길</span></a>` : "";
+    const go = st.bed ? `<button type="button" class="now-taxi" data-taxi="${st.bed}" aria-label="택시에 보여 줄 호텔 주소">${ic("taxi")}<span>택시</span></button><a class="now-go" href="${esc(gmapTo(HOTELS[st.bed].name_ja, "transit"))}" target="_blank" rel="noopener noreferrer">${icon("nav")}<span>숙소로</span></a>`
+      : nx && nx.ja ? `<a class="now-go" href="${esc(gmapTo(place(nx), (nx.go && nx.go.m) || "walk"))}" target="_blank" rel="noopener noreferrer">${icon("nav")}<span>가는 길</span></a>` : "";
     if (!bar) {
       bar = document.createElement("aside");
       bar.className = "now-bar";
@@ -790,23 +822,30 @@
     // 맛집 DB(약 2MB)는 표지 사진을 다 받은 뒤에
     if (document.readyState === "complete") loadRestaurants(); else window.addEventListener("load", loadRestaurants, { once: true });
     loadWx();
-    // 여행 중에 주소 없이 열면 지금 일정으로
-    const st = nowState();
-    if (!location.hash && st.day) {
-      const i = st.cur >= 0 ? st.cur : st.next;
-      const el = document.getElementById(i >= 0 ? stopId(st.day, i) : "day-" + st.day.d);
-      // 맛집 카드가 채워지면 아래가 밀린다. 그사이 손대지 않았으면 한 번 더 맞춘다.
-      if (el) {
-        const go = () => el.scrollIntoView({ block: "start" });
-        let touched = false;
-        ["wheel", "touchstart", "keydown", "pointerdown"].forEach((t) => window.addEventListener(t, () => { touched = true; }, { once: true, passive: true }));
-        requestAnimationFrame(go);
-        settle = () => { if (!touched) requestAnimationFrame(go); };
-      }
-    } else if (location.hash) {
-      const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-      if (el) requestAnimationFrame(() => el.scrollIntoView());
+    // 처음 보여 줄 자리: 지도에서 뒤로 왔으면 보던 자리 > 주소의 #일정 > 여행 중이면 지금 일정
+    const st = nowState(), nav = (performance.getEntriesByType("navigation")[0] || {}).type;
+    let seat = null;
+    try { seat = nav === "back_forward" || nav === "reload" ? JSON.parse(sessionStorage.getItem(SEAT)) : null; } catch (e) { /* */ }
+    const hashEl = document.getElementById(T.hashText());
+    const home = st.day && (st.cur >= 0 || st.next >= 0 ? stopId(st.day, st.cur >= 0 ? st.cur : st.next) : stopId(st.day, st.day.stops.length - 1));
+    const el = hashEl || (!location.hash && home && document.getElementById(home));
+    const go = seat && document.getElementById(seat.id) ? () => toAnchor(seat) : el ? () => el.scrollIntoView({ block: "start", behavior: "instant" }) : null;
+    // 맛집 카드가 채워지면 아래가 밀린다. 그사이 손대지 않았으면 한 번 더 맞춘다.
+    if (go) {
+      let touched = false;
+      ["wheel", "touchstart", "keydown", "pointerdown"].forEach((t) => window.addEventListener(t, () => { touched = true; }, { once: true, passive: true }));
+      requestAnimationFrame(go);
+      settle = () => { if (!touched) requestAnimationFrame(go); };
     }
+    window.addEventListener("pagehide", () => { try { sessionStorage.setItem(SEAT, JSON.stringify(anchorNow())); } catch (e) { /* */ } });
+    // 뒤로 가기로 되살아난 화면이거나 다른 탭에서 바꿨으면 고른 가게·체크를 다시 그린다
+    const again = () => {
+      refreshMeals(); tick();
+      const saved = ls.get(CHECK_LS, {});
+      document.querySelectorAll("#prep input[data-check]").forEach((b) => { if (b.dataset.check in saved) b.checked = !!saved[b.dataset.check]; });
+    };
+    window.addEventListener("pageshow", (e) => { if (e.persisted) again(); });
+    window.addEventListener("storage", again);
   }
 
   document.addEventListener("click", (e) => {

@@ -20,9 +20,23 @@
   let walk = 10;
   try { const v = +localStorage.getItem(LS_WALK); if (WALKS.includes(v)) walk = v; } catch (e) { /* */ }
   // 날짜: 주소(#2026-12-29 또는 #2026-12-29/9) > 여행 중이면 오늘(일본 시각) > 첫날
-  const hashM = decodeURIComponent(location.hash.slice(1)).match(/^(\d{4}-\d{2}-\d{2})(?:\/(\d+))?$/);
-  const todayJst = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+  const hashM = T.hashText().match(/^(\d{4}-\d{2}-\d{2})(?:\/(\d+))?$/);
+  const nowQ = (new URLSearchParams(location.search).get("now") || "").match(/^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})$/); // 미리 보기: route.html?now=2026-12-29T18:30
+  const jst = new Date(Date.now() + 9 * 3600e3).toISOString();
+  const todayJst = nowQ ? nowQ[1] : jst.slice(0, 10), nowMin = mins(nowQ ? nowQ[2] : jst.slice(11, 16));
   let cur = (hashM && dayOf(hashM[1]) ? hashM[1] : dayOf(todayJst) ? todayJst : IT.days[0].d);
+  // 여행 중 그날 목록을 그냥 열면 지금(없으면 다음) 칸으로. 그날 일정이 다 끝났으면 마지막 칸.
+  function nowGroup() {
+    if (cur !== todayJst) return null;
+    const day = dayOf(cur), ids = [...app.querySelectorAll(".grp")].map((g) => +g.dataset.i);
+    const end = (i) => { const s = day.stops[i], nx = day.stops.slice(i + 1).find((x) => mins(x.t) > mins(s.t)); return mins(s.e || (nx ? nx.t : "23:59")); };
+    const i = ids.find((k) => end(k) > nowMin);
+    return i == null ? (ids.length ? ids[ids.length - 1] : null) : i;
+  }
+  // 가게를 보고 뒤로 왔을 때 누른 줄로 돌아가게(접힌 목록 안이었어도)
+  const SEAT = "matzip:route-seat", navType = (performance.getEntriesByType("navigation")[0] || {}).type;
+  let seat = null;
+  try { seat = navType === "back_forward" || navType === "reload" ? JSON.parse(sessionStorage.getItem(SEAT)) : null; } catch (e) { /* */ }
   let focusStop = hashM && hashM[1] === cur && hashM[2] != null ? +hashM[2] : null;
 
   let BY = null, LIST = [], REV = {};
@@ -37,8 +51,12 @@
 
   // ---------- 그리기
   function pickFor(day, s) {
-    if (!s.meal || s.meal.kind === "breakfast") return null;
-    try { const slot = T.slotOn(day.d, s.meal.kind); return slot ? T.loadPicks(localStorage)[T.slotKey(slot)] || null : null; } catch (e) { return null; }
+    if (!s.eat && (!s.meal || s.meal.kind === "breakfast")) return null;
+    try {
+      const slot = T.slotOn(day.d, s.eat ? "dinner" : s.meal.kind), id = slot && T.loadPicks(localStorage)[T.slotKey(slot)];
+      const early = T.eatStop(day, id); // 먼저 먹기로 한 곳은 그 칸에만 표시
+      return id && (s.eat ? early === s : !early) ? id : null;
+    } catch (e) { return null; }
   }
   // 고를 때 필요한 것: 가격대, 예약, 현금, 줄, 담배
   function flags(r) {
@@ -107,7 +125,7 @@
         <p>여행 일정의 각 장소에서 걸어서 갈 수 있고 <b>그 시각에 여는</b> 맛집이에요. 1만 엔 넘는 코스집은 뺐어요. 가게를 누르면 맛집 지도에서 자세히 보여요.</p></header>
       <div class="rt-bar"><div class="wrap"><div class="rt-days" role="tablist" aria-label="날짜">${tabsHtml()}</div>
         <div class="rt-ctrl"><span id="walkLbl">걸어서</span><div class="seg" role="group" aria-labelledby="walkLbl">${WALKS.map((w) => `<button type="button" data-walk="${w}" aria-pressed="${w === walk}">${w}분</button>`).join("")}</div>
-        <a class="to-trip" href="trip.html#day-${cur}">${icon("cal")}이날 일정</a></div></div></div>
+        <a class="to-trip" href="trip.html#${focusStop != null ? `s-${cur}-${focusStop}` : `day-${cur}`}">${icon("cal")}이날 일정</a></div></div></div>
       <div class="rt-grid wrap">
         <div class="rt-mapcol"><div class="rt-map card" id="rtMap" role="region" aria-label="${esc(label(cur))} 동선과 맛집 지도"></div>
           <p class="rt-legend"><span class="lg stop">1</span>일정 순서 <span class="lg food">🍜</span>맛집 · 핀을 누르면 목록으로</p>
@@ -115,6 +133,8 @@
         <div class="rt-list" id="rtList" role="tabpanel" aria-label="${esc(label(cur))} 동선 맛집">${dayHtml(day)}</div>
       </div>
       <footer class="rt-foot wrap"><p>걷는 시간은 직선거리로 어림했어요(직선 × 1.3, 1분에 80m). 닫기 직전이거나 주문이 곧 끝나는 곳은 뺐고, 일정에서 피하라고 한 가게도 뺐어요. ‘주문 ~20:45’는 마지막 주문 시각이에요. 줄 길이는 후기로 어림한 붐빌 때 기준이에요.</p></footer>`;
+    const g = nowGroup(), h = g != null && document.querySelector(`#g-${cur}-${g} h2 .cnt`);
+    if (h) h.insertAdjacentHTML("beforebegin", '<span class="nowb">지금</span>');
     drawMap(day);
   }
 
@@ -188,27 +208,29 @@
     const b = box.previousElementSibling;
     if (b) b.setAttribute("aria-expanded", String(!box.hidden));
   }
-  function goRow(id) {
+  function goRow(id, instant) {
     const li = document.getElementById("r-" + id);
     if (!li) return;
     const rest = li.closest(".rest");
     if (rest && rest.hidden) openFold(rest);
-    li.scrollIntoView({ block: "center", behavior: CALM ? "auto" : "smooth" });
+    li.scrollIntoView({ block: "center", behavior: instant || CALM ? "instant" : "smooth" });
     flash(li);
   }
   function goGroup(i, smooth) {
     const el = document.getElementById(`g-${cur}-${i}`);
     if (!el) return;
-    el.scrollIntoView({ block: "start", behavior: smooth === false || CALM ? "auto" : "smooth" });
+    el.scrollIntoView({ block: "start", behavior: smooth === false || CALM ? "instant" : "smooth" });
     flash(el);
   }
 
   // ---------- 조작
   app.addEventListener("click", (e) => {
+    const row = e.target.closest(".rows li[id] a");
+    if (row) { try { sessionStorage.setItem(SEAT, JSON.stringify({ d: cur, id: row.closest("li").id.slice(2) })); } catch (e2) { /* */ } return; }
     const t = e.target.closest("button");
     if (!t) return;
     if (t.dataset.day && t.dataset.day !== cur) {
-      cur = t.dataset.day;
+      cur = t.dataset.day; focusStop = null;
       history.replaceState(null, "", "#" + cur);
       render();
       const tab = app.querySelector(`[data-day="${cur}"]`);
@@ -246,6 +268,21 @@
     REV = window.MATZIP_REVIEW || {};
     groupsCache.clear();
     render();
-    if (focusStop != null) { const i = focusStop; focusStop = null; requestAnimationFrame(() => goGroup(i, false)); }
+    const back = seat && seat.d === cur && document.getElementById("r-" + seat.id);
+    const i = focusStop != null ? focusStop : hashM ? null : nowGroup();
+    focusStop = null;
+    if (back) requestAnimationFrame(() => goRow(seat.id, true));
+    else if (i != null) requestAnimationFrame(() => goGroup(i, false));
+  });
+  // 뒤로 가기로 되살아난 화면: 맛집지도에서 고른 가게가 바뀌었을 때만 다시 그리고, 누른 줄로 돌아간다
+  let picks = "";
+  const picksNow = () => { try { return localStorage.getItem("matzip:picks") || ""; } catch (e) { return ""; } };
+  window.addEventListener("pagehide", () => { picks = picksNow(); });
+  window.addEventListener("pageshow", (e) => {
+    if (!e.persisted || picks === picksNow()) return;
+    render();
+    let at = null;
+    try { at = JSON.parse(sessionStorage.getItem(SEAT)); } catch (e2) { /* */ }
+    if (at && at.d === cur) goRow(at.id, true);
   });
 })();

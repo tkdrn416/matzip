@@ -10,7 +10,7 @@
   const $ = (id) => document.getElementById(id);
   const { esc, dist, walkMin, mTxt, md, dLabel, dayStatus, openNow, icon } = window.TripLib;
   const FAV_LS = "matzip:fav";
-  const readFav = () => { try { return new Set(JSON.parse(localStorage.getItem(FAV_LS) || "[]")); } catch (e) { return new Set(); } };
+  const readFav = () => new Set(TripLib.readIds(localStorage, FAV_LS));
   let FAV = readFav();
   const NEAR_M = 1200;
   const nowJ = new Date(Date.now() + 9 * 3600e3);
@@ -25,7 +25,7 @@
     grid: SVG('<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>'),
   };
   const SEC_COLOR = { dinner: "#d1495b", ramen: "#c2410c", lunch: "#c2410c", morning: "#1a73e8", cafe: "#8a5a2b", bar: "#6a4fb0", rest: "#7a756c" };
-  const ORDER = hourJ < 10 ? ["morning", "ramen", "cafe"] : hourJ < 16 ? ["lunch", "ramen", "cafe"] : ["dinner", "bar", "ramen"];
+  const ORDER = hourJ < 5 ? ["bar", "ramen", "dinner"] : hourJ < 10 ? ["morning", "ramen", "cafe"] : hourJ < 16 ? ["lunch", "ramen", "cafe"] : ["dinner", "bar", "ramen"];
 
   const S = { hid: null, cat: "all", date: "", meal: null, walk: false, view: "list", lv: 0, sort: "rec" };
   // 정렬: 추천순(우리 순서) / 별점순(등급 → 타베로그) / 가까운순 / 타베로그 점수순
@@ -173,6 +173,7 @@
   function mealCat(h) {
     const has = (k) => h.sections.some((s) => s.k === k);
     if ((hourJ >= 16 || (jst < h.ci && /저녁/.test((h.days[0] || {}).t || ""))) && has("dinner")) return "dinner";
+    if (hourJ < 5) return has("bar") ? "bar" : has("ramen") ? "ramen" : "all";
     if (hourJ < 10 && has("morning")) return "morning";
     return "all";
   }
@@ -311,7 +312,7 @@
     const cmp = slot.meal === "dinner" ? `<button type="button" class="btn sec" data-cmp="${esc(r.id)}">${inCmp ? "비교에서 빼기" : "저녁 비교"}</button>` : "";
     return `<div class="cta2">${cmp}<button type="button" class="btn pri" data-pick="${esc(r.id)}">${on ? "이 끼니에서 빼기" : esc(slot.label) + "에 이걸로"}</button></div>`;
   }
-  function readTrip() { try { return JSON.parse(localStorage.getItem("matzip:trip") || "null") || { days: [] }; } catch (e) { return { days: [] }; } }
+  const readTrip = () => TripLib.readTrip(localStorage);
   function writeTrip(t) { try { localStorage.setItem("matzip:trip", JSON.stringify(t)); } catch (e) { /* */ } }
   function openSheet(id, fromHash) {
     const it = findItem(id); if (!it) return;
@@ -489,7 +490,7 @@
   window.addEventListener("scroll", () => $("bar").classList.toggle("scrolled", window.scrollY > 40), { passive: true });
 
   // ---------- 시작: #osaka, #osaka/osaka-030 → 없으면 일본 날짜로 (12/28~ 오사카, 12/31 체크아웃 날도 오사카)
-  const [want, wantId] = decodeURIComponent(location.hash.slice(1)).split("/");
+  const [want, wantId] = TripLib.hashText().split("/");
   const slot0 = TripLib.ensureMeal(localStorage, { date: jst, min: minJ });
   S.meal = slot0;
   const byDate = (HOTELS.find((h) => jst >= h.ci && jst < h.co) || HOTELS.filter((h) => h.ci > jst).sort((a, b) => a.ci < b.ci ? -1 : 1)[0] || HOTELS.find((h) => jst === h.co) || HOTELS[0]).id;
@@ -500,7 +501,7 @@
   render();
   if (wantId && findItem(wantId)) { history.replaceState(null, "", "#" + S.hid); openSheet(wantId); }
   window.addEventListener("hashchange", () => {
-    const [w, id] = decodeURIComponent(location.hash.slice(1)).split("/");
+    const [w, id] = TripLib.hashText().split("/");
     if (HOTELS.some((h) => h.id === w) && w !== S.hid) { prepare(w); render(); window.scrollTo({ top: 0 }); }
     if (!id && sheetOpen) closeSheet(true);
     if (id && findItem(id) && !sheetOpen) { history.replaceState(null, "", "#" + S.hid); openSheet(id); }

@@ -19,11 +19,17 @@
   const LS = { fav: "matzip:fav", vis: "matzip:visited" };
 
   const store = {
-    get(k) { try { return new Set(JSON.parse(localStorage.getItem(k) || "[]")); } catch (e) { return new Set(); } },
+    get(k) { return new Set(TripLib.readIds(localStorage, k)); },
     set(k, s) { try { localStorage.setItem(k, JSON.stringify([...s])); } catch (e) { /* private mode */ } },
   };
   const fav = store.get(LS.fav);
   const vis = store.get(LS.vis);
+  // 다른 탭이나 다른 페이지(호텔 근처·상세계획)에서 바뀐 찜을 지금 저장된 값으로 맞춘다. 바뀐 id를 돌려준다.
+  function syncSet(set, key) {
+    const now = store.get(key), diff = [...now].filter((x) => !set.has(x)).concat([...set].filter((x) => !now.has(x)));
+    if (diff.length) { set.clear(); now.forEach((x) => set.add(x)); }
+    return diff;
+  }
 
   const state = { q: "", region: "all", cats: new Set(), level: 0, prices: new Set(), books: new Set(), areas: new Set(), favOnly: false, hideVisited: false, openNow: false, easyWait: false, noSmoke: false, strong: false, me: null, sort: "level", tripDay: null, when: "", onlyIds: null, savory: false, walkM: 0, anchor: null, pinName: "", inView: true };
   const BOOK = Object.fromEntries((D.bookingTypes || []).map((b) => [b.name, b]));
@@ -2214,7 +2220,7 @@
   }
   let navLock = false;
   function hashPlace() {
-    const h = decodeURIComponent(location.hash.slice(1));
+    const h = TripLib.hashText();
     return markers.has(h) ? h : "";
   }
   function pushPlace(id) {
@@ -2223,7 +2229,7 @@
       if (!history.state || history.state.place !== id) history.replaceState({ place: id }, "", "#" + encodeURIComponent(id));
       return;
     }
-    history.pushState({ place: id }, "", "#" + encodeURIComponent(id));
+    history.pushState({ place: id, pushed: true }, "", "#" + encodeURIComponent(id));
   }
   function hideCard() { const card = $("pcard"); if (card) card.hidden = true; setSel(null); }
   function scrollAbovePill(el) {
@@ -2239,7 +2245,8 @@
     }
   }
   function closePlace() {
-    if (history.state && history.state.place) history.back();
+    // 링크로 바로 열린 카드(새 탭)는 돌아갈 화면이 없으니 그 자리에서 닫는다
+    if (history.state && history.state.pushed) history.back();
     else {
       hideCard();
       if (state.open) { state.open = null; renderList(current); }
@@ -2368,7 +2375,9 @@
   }
 
   function toggle(set, key, id) {
-    set.has(id) ? set.delete(id) : set.add(id);
+    const on = !set.has(id);
+    syncSet(set, key); // 예전에 읽어 둔 목록으로 덮어쓰면 그사이 다른 페이지에서 한 찜이 사라진다
+    on ? set.add(id) : set.delete(id);
     store.set(key, set);
     const r = R.find((x) => x.id === id);
     const m = markers.get(id);
@@ -2396,6 +2405,7 @@
     if (!slot || !r || !window.TripLib) { toast("끼니를 먼저 고르세요"); return; }
     const on = TripLib.loadPicks(localStorage)[TripLib.slotKey(slot)] === r.id;
     if (!on && TripLib.slotClosed(r, slot)) { toast(`${slot.label}에는 쉬어요`); return; }
+    syncTrip();
     const res = TripLib.commitPick(localStorage, trip, slot, on ? null : { n: r.name_ko, lat: r.lat, lng: r.lng, id: r.id });
     if (!res.ok) { toast("이 시각은 고르는 칸이 없어요"); return; }
     trip.days = res.trip.days;
@@ -2744,7 +2754,7 @@
   // ---- 길게 누르기(또는 오른쪽 클릭): 여기 기준 가까운순 / 숙소로 저장
   const HOTEL_LS = "matzip:hotel";
   let hotel = null, hotelMarker = null, refMarker = null;
-  try { hotel = JSON.parse(localStorage.getItem(HOTEL_LS) || "null"); } catch (e) { /* */ }
+  try { hotel = JSON.parse(localStorage.getItem(HOTEL_LS) || "null"); } catch (e) { /* */ } if (!hotel || !Number.isFinite(hotel.lat) || !Number.isFinite(hotel.lng)) hotel = null;
   function refHotelSort() { return state.sort === "hotel" && hotel ? L.latLng(hotel.lat, hotel.lng) : null; }
   function drawHotel() {
     if (hotelMarker) { map.removeLayer(hotelMarker); hotelMarker = null; }
@@ -2835,8 +2845,26 @@
   const TRIP_LS = "matzip:trip";
   let trip = { days: [], radius: 800, withHotel: true, sel: null };
   const mealLabel = (t) => (t === "12:30" ? "점심 12:30" : t === "19:00" ? "저녁 19:00" : t);
-  try { trip = Object.assign(trip, JSON.parse(localStorage.getItem(TRIP_LS) || "{}")); } catch (e) { /* */ }
-  const saveTrip = () => { try { localStorage.setItem(TRIP_LS, JSON.stringify(trip)); } catch (e) { /* */ } };
+  let tripRaw = localStorage.getItem(TRIP_LS);
+  trip = Object.assign(trip, TripLib.readTrip(localStorage));
+  const saveTrip = () => { try { tripRaw = JSON.stringify(trip); localStorage.setItem(TRIP_LS, tripRaw); } catch (e) { /* */ } };
+  // 다른 탭·다른 페이지에서 바뀐 동선을 다시 읽는다
+  function syncTrip() {
+    const raw = localStorage.getItem(TRIP_LS);
+    if (raw === tripRaw) return false;
+    tripRaw = raw;
+    trip = Object.assign({ days: [], radius: 800, withHotel: true, sel: null }, TripLib.readTrip(localStorage));
+    if (state.tripDay && !trip.days.some((d) => d.id === state.tripDay)) state.tripDay = null;
+    return true;
+  }
+  function resync() {
+    const ids = [...syncSet(fav, LS.fav), ...syncSet(vis, LS.vis)], moved = syncTrip();
+    if (!ids.length && !moved) return;
+    ids.forEach((id) => { const m = markers.get(id), r = R.find((x) => x.id === id); if (m && r) m.setIcon(pinIcon(r)); });
+    update();
+  }
+  window.addEventListener("pageshow", (e) => { if (e.persisted) { resync(); renderList(current); } }); // 뒤로 가기로 그대로 되살아난 화면
+  window.addEventListener("storage", (e) => { if (!e.key || [LS.fav, LS.vis, TRIP_LS].includes(e.key)) resync(); });
   const LM = window.MATZIP_LANDMARKS || [];
   const dm = (a, b) => { const dy = (a.lat - b.lat) * 111000, dx = (a.lng - b.lng) * 111000 * Math.cos((a.lat * Math.PI) / 180); return Math.hypot(dx, dy); };
   const dayById = (id) => trip.days.find((d) => d.id === id);
@@ -3230,6 +3258,12 @@
     state.onlyIds = null; state.savory = false; state.walkM = 0; state.anchor = null; state.pinName = "";
     if (!slot || !window.TripLib || !TripLib.hereFilter) {
       if (hadPin) { state.region = "all"; state.areas.clear(); }
+      // 저녁 시각이 지났는데 아직 못 먹었을 때: 지금 있는 동네에서 지금 여는 곳
+      const here = !link && window.TripLib && TripLib.hungryPlace(localStorage, jstNow());
+      if (here) {
+        state.openNow = true; state.region = here.region; state.areas.clear();
+        if (!NOMAP && here.lat != null) map.setView([here.lat, here.lng], 16, { animate: false });
+      }
       return;
     }
     const rule = TripLib.hereFilter(slot, jstNow());
@@ -3364,7 +3398,7 @@
   if (window.TripLib) { const meal = bootMeal(); applySlot(meal); applyHere(meal); }
   // 빈 칸에서 온 링크: 그 끼니와 그날의 동네(12/29 점심은 나라)만 보여 준다
   (() => {
-    const raw = decodeURIComponent(location.hash.replace(/^#/, ""));
+    const raw = TripLib.hashText();
     const m = raw.match(/^slot=(\d{4}-\d{2}-\d{2}\|\d{2}:\d{2})$/);
     if (!m || !window.TripLib) return;
     const slot = TripLib.slotByKey(m[1]);
@@ -3424,7 +3458,7 @@
     setTimeout(openTrip, 300);
   })();
   update(); if (state.tripDay) fitTrip();
-  const hash = decodeURIComponent(location.hash.slice(1));
+  const hash = TripLib.hashText();
   const linked = !!(hash && markers.has(hash));
   if (PHONE && !NOMAP && !linked) {
     const mealOn = window.TripLib && TripLib.readMeal(localStorage).kind === "slot";
@@ -3484,7 +3518,7 @@
   }
   if (linked) setTimeout(() => openLinkedPlace(hash), 100);
   window.addEventListener("hashchange", () => {
-    const h = decodeURIComponent(location.hash.slice(1));
+    const h = TripLib.hashText();
     if (!markers.has(h) || markers.get(h).isPopupOpen()) return;
     if (USE_CARD) openLinkedPlace(h);
     else openPlace(h, true);

@@ -299,6 +299,39 @@ async function main() {
     assert.ok(t3.includes(`${dep.go} 출발 → `) && t3.includes("14분 뒤"), t3);
     await p3.close();
 
+    // 이동 중·일정이 끝난 밤·자정 넘어: 떠난 곳이 아니라 타고 있는 열차, 그날 밤 숙소를 보여 준다
+    const barAt = async (at) => {
+      const p = await open(390, 800, "?now=" + at);
+      const v = await p.evaluate(() => ({ t: document.querySelector(".now-bar .now-t").textContent, href: document.querySelector(".now-main").getAttribute("href"), go: document.querySelector(".now-go")?.href || "", taxi: document.querySelector(".now-taxi")?.dataset.taxi || "" }));
+      await p.close();
+      return v;
+    };
+    const [ride, night, past0, bye] = await Promise.all(["2026-12-28T08:40", "2026-12-29T21:30", "2026-12-28T00:20", "2026-12-31T16:00"].map(barAt));
+    assert.ok(ride.t.startsWith("이동 중") && ride.t.includes("사가아라시야마") && ride.t.includes("09:10 도착") && ride.href === "#s-2026-12-28-2", JSON.stringify(ride));
+    assert.ok(night.t.startsWith("숙소로 그레이스리") && night.t.includes("내일 08:00") && night.taxi === "osaka" && night.href === "#s-2026-12-30-0" && night.go.includes("travelmode=transit"), JSON.stringify(night));
+    assert.ok(past0.t.startsWith("숙소로 다이와") && past0.t.includes("오늘 07:20") && past0.taxi === "kyoto", JSON.stringify(past0));
+    assert.ok(!bye.taxi && bye.t.includes("간사이공항"), JSON.stringify(bye));
+
+    // 지도에서 가게를 보고 뒤로 오면 보던 자리 그대로(맛집 카드가 나중에 채워져 길어져도)
+    const seat = await open(390, 800, "?now=2026-12-22T10:00");
+    const seen0 = () => seat.evaluate(() => { const e = [...document.querySelectorAll(".stop")].find((x) => x.getBoundingClientRect().bottom > 130); return [e.id, Math.round(e.getBoundingClientRect().top)]; });
+    await seat.waitForFunction(() => document.querySelectorAll(".opt .st").length >= 30, { timeout: 20000 });
+    await seat.evaluate(() => document.querySelector("#s-2026-12-30-11 .opt").scrollIntoView({ block: "center", behavior: "instant" }));
+    const from = await seen0();
+    await Promise.all([seat.waitForNavigation({ waitUntil: "domcontentloaded" }), seat.evaluate(() => document.querySelector("#s-2026-12-30-11 .opt a").click())]);
+    assert.ok(seat.url().includes("?at=2026-12-30T20:00&meal=dinner#"), seat.url());
+    await seat.goBack({ waitUntil: "domcontentloaded" });
+    await seat.waitForFunction(() => document.querySelectorAll(".opt .st").length >= 30, { timeout: 20000 });
+    await new Promise((r) => setTimeout(r, 500));
+    const to = await seen0();
+    assert.ok(from[0] === to[0] && Math.abs(from[1] - to[1]) <= 4, from + " → " + to);
+    // 저장값이 깨져 있어도 화면이 뜬다
+    await seat.evaluate(() => { localStorage.setItem("matzip:plan-check3", "5"); localStorage.setItem("matzip:picks", "[]"); });
+    await seat.reload({ waitUntil: "domcontentloaded" });
+    await seat.waitForSelector("#prep input");
+    await seat.evaluate(() => { localStorage.removeItem("matzip:plan-check3"); localStorage.removeItem("matzip:picks"); });
+    await seat.close();
+
     // 같은 시각에 시작하는 두 일정(12/30 08:00 정리권 신청·아침)은 둘 다 지금
     const p4 = await open(390, 800, "?now=2026-12-30T08:05");
     const same = await p4.evaluate(() => ({ t: document.querySelector(".now-bar .now-t").textContent, now: [...document.querySelectorAll(".stop.is-now")].map((e) => e.id) }));

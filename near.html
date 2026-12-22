@@ -39,7 +39,7 @@
 <script src="assets/near.js"></script>
 <script>
   if ("serviceWorker" in navigator && location.protocol === "https:" && window.top === window.self) {
-    let swOnce = false;
+    let swOnce = !navigator.serviceWorker.controller; // 첫 설치 때는 열어 둔 가게·시트를 새로고침하지 않는다
     navigator.serviceWorker.addEventListener("controllerchange", () => { if (swOnce) return; swOnce = true; location.reload(); });
     navigator.serviceWorker.register("sw.js").catch(() => {});
   }
