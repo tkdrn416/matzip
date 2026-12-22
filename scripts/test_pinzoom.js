@@ -295,7 +295,7 @@ async function main() {
     HTMLCanvasElement.prototype.getContext = function(type, ...args) {
       return type === "webgl2" ? null : original.call(this, type, ...args);
     };
-    localStorage.setItem("matzip:course-days-v1", JSON.stringify({"2026-12-30":"east"}));
+    localStorage.setItem("matzip:course-days-v2", JSON.stringify({"2026-12-30":"east"}));
   });
   await page.goto("http://127.0.0.1:" + port + "/plan.html#d=2026-12-30", { waitUntil:"domcontentloaded" });
   await page.waitForSelector(".saved-route .ms", { timeout:10000 });

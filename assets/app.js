@@ -25,7 +25,7 @@
   const fav = store.get(LS.fav);
   const vis = store.get(LS.vis);
 
-  const state = { q: "", region: "all", cats: new Set(), level: 0, prices: new Set(), books: new Set(), areas: new Set(), favOnly: false, hideVisited: false, openNow: false, easyWait: false, noSmoke: false, strong: false, me: null, sort: "level", tripDay: null, when: "", onlyIds: null, savory: false, walkM: 0, anchor: null, inView: true };
+  const state = { q: "", region: "all", cats: new Set(), level: 0, prices: new Set(), books: new Set(), areas: new Set(), favOnly: false, hideVisited: false, openNow: false, easyWait: false, noSmoke: false, strong: false, me: null, sort: "level", tripDay: null, when: "", onlyIds: null, savory: false, walkM: 0, anchor: null, pinName: "", inView: true };
   const BOOK = Object.fromEntries((D.bookingTypes || []).map((b) => [b.name, b]));
   const BOOK_SHORT = { "앱예약": "온라인 예약", "전화예약만": "전화 예약만", "원격줄서기": "원격 번호표", "현장방문": "예약 없이 방문" };
   const resLabel = (r) => (r.reservation === "필수" ? " · 예약 필수" + (/전날/.test(String(r.booking_note || "")) ? "(전날까지)" : "") : "");
@@ -1778,8 +1778,8 @@
     return B.join("") + '<button type="button" class="chip" data-unblock="all">모두 해제</button>';
   }
   function pinLabel() {
-    if (state.onlyIds && state.onlyIds.size) return "아라시야마 " + state.onlyIds.size + "곳";
-    if (state.savory && state.walkM) return "나라공원 1.2km";
+    if (state.onlyIds && state.onlyIds.size) return (state.pinName || "일정") + " " + state.onlyIds.size + "곳";
+    if (state.savory && state.walkM) return (state.pinName || "일정 장소") + " " + (state.walkM / 1000).toFixed(1) + "km";
     return "";
   }
   function clearPin() {
@@ -1787,6 +1787,7 @@
     state.savory = false;
     state.walkM = 0;
     state.anchor = null;
+    state.pinName = "";
   }
   function unblock(k) {
     if (k === "all") return clearFilters();
@@ -1799,7 +1800,7 @@
     update();
   }
   function clearFilters() {
-    Object.assign(state, { q: "", region: "all", level: 0, favOnly: false, hideVisited: false, openNow: false, easyWait: false, noSmoke: false, strong: false, tripDay: null, onlyIds: null, savory: false, walkM: 0, anchor: null });
+    Object.assign(state, { q: "", region: "all", level: 0, favOnly: false, hideVisited: false, openNow: false, easyWait: false, noSmoke: false, strong: false, tripDay: null, onlyIds: null, savory: false, walkM: 0, anchor: null, pinName: "" });
     state.cats.clear(); state.prices.clear(); state.books.clear(); state.areas.clear(); $("q").value = "";
     update(true);
   }
@@ -2557,7 +2558,7 @@
   setInterval(() => { if (state.openNow) update(); else renderList(current); refreshPins(); }, 5 * 60 * 1000); // 영업 상태 5분마다 갱신
   $("hideVisited").addEventListener("click", () => { state.hideVisited = !state.hideVisited; update(); });
   $("reset").addEventListener("click", () => {
-    Object.assign(state, { q: "", region: "all", level: 0, favOnly: false, hideVisited: false, openNow: false, easyWait: false, noSmoke: false, strong: false, me: null, sort: "level", tripDay: null, onlyIds: null, savory: false, walkM: 0, anchor: null });
+    Object.assign(state, { q: "", region: "all", level: 0, favOnly: false, hideVisited: false, openNow: false, easyWait: false, noSmoke: false, strong: false, me: null, sort: "level", tripDay: null, onlyIds: null, savory: false, walkM: 0, anchor: null, pinName: "" });
     $("sort").value = "level";
     state.cats.clear(); state.prices.clear(); state.books.clear(); state.areas.clear(); $("q").value = "";
     if (watchId !== null) stopLocate();
@@ -3208,7 +3209,7 @@
   $("gen").textContent = `데이터 기준일 ${D.generated}`;
   function applyHere(slot) {
     const hadPin = !!(state.onlyIds || state.savory || state.walkM);
-    state.onlyIds = null; state.savory = false; state.walkM = 0; state.anchor = null;
+    state.onlyIds = null; state.savory = false; state.walkM = 0; state.anchor = null; state.pinName = "";
     if (!slot || !window.TripLib || !TripLib.hereFilter) {
       if (hadPin) { state.region = "all"; state.areas.clear(); }
       return;
@@ -3221,6 +3222,7 @@
     state.openNow = !!rule.open;
     if (rule.ids && rule.ids.length) state.onlyIds = new Set(rule.ids);
     state.savory = !!rule.savory;
+    state.pinName = rule.label || "";
     if (rule.lat != null) state.anchor = { lat: rule.lat, lng: rule.lng };
     if (rule.meters) state.walkM = rule.meters;
     const focus = TripLib.slotFocus(slot);

@@ -21,16 +21,17 @@
   const dist = (a, b) => { const dy = (a.lat - b.lat) * 111000, dx = (a.lng - b.lng) * 111000 * Math.cos((a.lat * Math.PI) / 180); return Math.hypot(dx, dy); };
   // 골목길을 감안해 직선거리 × 1.3, 분당 80m
   const walkMin = (m) => Math.max(1, Math.round((m * 1.3) / 80));
-  // data/trip_plan.js 의 토롯코 사가 핀. 13:02 출발, 계획 점심은 11:30.
+  // data/trip_plan.js 의 토롯코 사가 핀. 사가노 10호가 13:56에 도착하고 점심은 14:00부터.
+  // 15:35 교토 호텔 짐 회수에 맞추려면 15:05쯤 JR 사가아라시야마역에서 타야 한다.
   const SAGA_TOROKKO = { lat: 35.01856, lng: 135.68076 };
-  const SAGA_DEPART = 13 * 60 + 2;
-  const SAGA_LUNCH_FROM = 11 * 60 + 30;
+  const SAGA_DEPART = 15 * 60 + 5;
+  const SAGA_LUNCH_FROM = 14 * 60;
   const SAGA_MEAL_MIN = 40;
   function sagaWalk(r) {
     if (!r || r.lat == null || r.lng == null) return null;
     return walkMin(dist(SAGA_TOROKKO, r));
   }
-  // 역까지 갔다가 먹고 13:02 전에 돌아오기. 왕복 + 식사 40분이 11:30–13:02(92분)를 넘으면 어렵다.
+  // 역에서 가게까지 갔다가 먹고 15:05 JR 전에 돌아오기. 왕복 + 식사 40분이 14:00–15:05(65분)를 넘으면 어렵다.
   function sagaLunchTight(r) {
     const w = sagaWalk(r);
     return w != null && w * 2 + SAGA_MEAL_MIN > SAGA_DEPART - SAGA_LUNCH_FROM;
@@ -38,10 +39,10 @@
   function sagaNote(r) {
     const w = sagaWalk(r);
     if (w == null) return "";
-    return `토롯코 사가 ${w}분` + (sagaLunchTight(r) ? " · 13:02 전 어려움" : "");
+    return `토롯코 사가 ${w}분` + (sagaLunchTight(r) ? " · 15시 JR 전 어려움" : "");
   }
   function sagaLunchOrder(r) {
-    const st = dayStatus(r, "2026-12-28", 12 * 60 + 30);
+    const st = dayStatus(r, "2026-12-28", SAGA_LUNCH_FROM);
     const tier = st.s === "o" ? 0 : st.s === "x" ? 2 : 1;
     const walk = sagaWalk(r);
     return {
@@ -198,19 +199,30 @@
     }
     return { s: "closed", t: "오늘 영업 끝" };
   }
-  // 12/27 저녁부터 12/31 저녁까지. 지도의 시각 메뉴와 다섯 칸이 같은 날짜를 쓴다.
+  // 12/27 점심부터 12/31 저녁까지. 지도의 시각 메뉴와 다섯 칸이 같은 날짜를 쓴다.
+  // time은 최종 일정(12/22)의 식사 시작 시각. key는 이 기기에 저장된 고른 끼니·후보·동선이 쓰는 이름이라
+  // 예전 시각 그대로 둔다. 시각이 바뀌어도 이미 고른 가게가 그 칸에 남는다.
   const TRIP_DATES = ["2026-12-27", "2026-12-28", "2026-12-29", "2026-12-30", "2026-12-31"];
   const MEAL_SLOTS = [
+    { date: "2026-12-27", time: "12:40", meal: "lunch", label: "12/27 점심", hotel: "kyoto" },
     { date: "2026-12-27", time: "19:00", meal: "dinner", label: "12/27 저녁", hotel: "kyoto" },
-    { date: "2026-12-28", time: "12:30", meal: "lunch", label: "12/28 점심", hotel: "kyoto" },
-    { date: "2026-12-28", time: "19:00", meal: "dinner", label: "12/28 저녁", hotel: "osaka" },
-    { date: "2026-12-29", time: "12:30", meal: "lunch", label: "12/29 점심", hotel: "osaka" },
-    { date: "2026-12-29", time: "19:00", meal: "dinner", label: "12/29 저녁", hotel: "osaka" },
-    { date: "2026-12-30", time: "12:30", meal: "lunch", label: "12/30 점심", hotel: "osaka" },
-    { date: "2026-12-30", time: "19:00", meal: "dinner", label: "12/30 저녁", hotel: "osaka" },
-    { date: "2026-12-31", time: "12:30", meal: "lunch", label: "12/31 점심", hotel: "osaka" },
+    { date: "2026-12-28", time: "14:00", key: "2026-12-28|12:30", meal: "lunch", label: "12/28 점심", hotel: "kyoto" },
+    { date: "2026-12-28", time: "19:40", key: "2026-12-28|19:00", meal: "dinner", label: "12/28 저녁", hotel: "osaka" },
+    { date: "2026-12-29", time: "12:45", key: "2026-12-29|12:30", meal: "lunch", label: "12/29 점심", hotel: "osaka" },
+    { date: "2026-12-29", time: "19:45", key: "2026-12-29|19:00", meal: "dinner", label: "12/29 저녁", hotel: "osaka" },
+    { date: "2026-12-30", time: "13:00", key: "2026-12-30|12:30", meal: "lunch", label: "12/30 점심", hotel: "osaka" },
+    { date: "2026-12-30", time: "20:00", key: "2026-12-30|19:00", meal: "dinner", label: "12/30 저녁", hotel: "osaka" },
+    { date: "2026-12-31", time: "11:45", key: "2026-12-31|12:30", meal: "lunch", label: "12/31 점심", hotel: "osaka" },
     { date: "2026-12-31", time: "19:00", meal: "dinner", label: "12/31 저녁", hotel: "osaka" },
   ];
+  // 숙소에서 먼 끼니는 그 시각 있을 곳을 기준으로 고른다. 나머지(12/28·12/30 저녁, 12/31 점심)는 난바 호텔 기준.
+  const SLOT_PLACES = {
+    "2026-12-27|dinner": { region: "kyoto", lat: 35.00385, lng: 135.77125, n: "가모가와·폰토초" },
+    "2026-12-29|lunch": { region: "osaka", lat: 34.65516, lng: 135.42939, n: "가이유칸·덴포잔" },
+    "2026-12-29|dinner": { region: "osaka", lat: 34.65254, lng: 135.50631, n: "신세카이" },
+    "2026-12-30|lunch": { region: "osaka", lat: 34.70251, lng: 135.49618, n: "오사카역" },
+  };
+  const PLACE_METERS = 1000;
   const CLOCK = MEAL_SLOTS.map((s) => [s.date, s.time, s.label]);
   const MEAL_LS = "matzip:meal";
   const PICK_LS = "matzip:picks";
@@ -221,7 +233,10 @@
     { n: "오사카 호텔", lat: 34.66573, lng: 135.497574 },
     { n: "기온", lat: 35.0037, lng: 135.7758 },
     { n: "난바", lat: 34.66616, lng: 135.50027 },
-    { n: "나라공원", lat: 34.6851, lng: 135.8430 },
+    { n: "아라시야마", lat: 35.0168, lng: 135.6760 },
+    { n: "덴포잔", lat: 34.65516, lng: 135.42939 },
+    { n: "신세카이", lat: 34.65, lng: 135.509 },
+    { n: "우메다", lat: 34.70251, lng: 135.49618 },
   ];
   const DAY_KO = { sun: "일", mon: "월", tue: "화", wed: "수", thu: "목", fri: "금", sat: "토" };
   const BOOK_KO = { "앱예약": "앱", "전화예약만": "전화", "원격줄서기": "번호표", "현장방문": "현장" };
@@ -350,12 +365,13 @@
     return closedLabel(r);
   }
 
-  // 고르는 칸은 12/27 저녁부터 12/31 점심까지. 12/31 저녁은 시계에만 있다.
+  // 고르는 칸은 12/27 점심부터 12/31 점심까지. 12/31 저녁은 시계에만 있다.
   function chooseSlots() {
     return MEAL_SLOTS.filter((s) => s.date < "2026-12-31" || s.meal !== "dinner");
   }
-  function slotKey(s) { return s ? s.date + "|" + s.time : ""; }
-  function slotByKey(k) { return MEAL_SLOTS.find((s) => slotKey(s) === k) || null; }
+  function slotKey(s) { return s ? s.key || s.date + "|" + s.time : ""; }
+  // 저장된 이름(key)과 지금 시각(date|time) 둘 다로 찾는다.
+  function slotByKey(k) { return MEAL_SLOTS.find((s) => slotKey(s) === k || s.date + "|" + s.time === k) || null; }
   function slotOn(date, meal) {
     const slots = MEAL_SLOTS.filter((s) => s.date === date);
     return slots.find((s) => s.meal === meal) || slots[0] || null;
@@ -378,14 +394,27 @@
     const choose = chooseSlots().filter((s) => s.date === date);
     return choose.find((s) => s.meal === meal) || choose[0] || null;
   }
-  // 시간표가 이미 이름을 적은 점심. 12/28은 13:02 토롯코 전 아라시야마(다이젠·시게츠·보루타).
+  // 시간표가 이미 이름을 적은 점심. 줄이 길거나 시간 안에 못 먹는 집은 뺐다.
+  // 12/27은 13:30 D1 버스 전 교토역 안, 12/28은 사가노 10호 도착(13:56) 뒤 토롯코 사가역 근처.
+  const NAMED = {
+    "2026-12-27": {
+      ids: ["kyoto-167", "kyoto-169", "kyoto-175", "kyoto-047", "kyoto-009", "kyoto-174"],
+      names: ["츠쿠모 우동", "모리타야(앱예약)", "도다이", "사이쿄야키 야마로쿠", "신푸쿠사이칸"],
+      region: "kyoto", lat: 34.98535, lng: 135.75877, n: "교토역",
+    },
+    "2026-12-28": {
+      ids: ["kyoto-059", "kyoto-179", "kyoto-185", "kyoto-181", "kyoto-180", "kyoto-183", "kyoto-177", "kyoto-178"],
+      names: ["아라시야마 다이젠", "사가 두부 이나", "나카무라야(크로켓)", "아라시야마 요시다", "아라시야마 우동 오즈루"],
+      region: "kyoto", lat: SAGA_TOROKKO.lat, lng: SAGA_TOROKKO.lng, n: "토롯코 사가",
+    },
+  };
   function namedSlot(slot) {
-    if (!slot || slot.date !== "2026-12-28" || slot.meal !== "lunch") return null;
-    return {
-      ids: ["kyoto-059", "kyoto-139", "kyoto-056", "kyoto-177", "kyoto-178", "kyoto-179", "kyoto-180", "kyoto-181", "kyoto-182", "kyoto-183", "kyoto-184", "kyoto-185", "kyoto-186", "kyoto-187", "kyoto-188", "kyoto-189", "kyoto-190", "kyoto-191"],
-      names: ["아라시야마 다이젠", "텐류지 시게츠", "보루타", "아라시야마 우동 오즈루", "소바시키 아라시야마 소혼텐", "교 스이란(예약 필수)"],
-      region: "kyoto", lat: 35.01287, lng: 135.67776, n: "아라시야마",
-    };
+    if (!slot || slot.meal !== "lunch" || !NAMED[slot.date]) return null;
+    const x = NAMED[slot.date];
+    return { ids: x.ids.slice(), names: x.names.slice(), region: x.region, lat: x.lat, lng: x.lng, n: x.n };
+  }
+  function slotPlace(slot) {
+    return (slot && SLOT_PLACES[slot.date + "|" + slot.meal]) || null;
   }
   function sweetShop(r) {
     return /화과자|디저트|카페|젤라또|빙수/.test(String((r && r.category) || ""));
@@ -394,22 +423,24 @@
     if (!slot) return null;
     const named = namedSlot(slot);
     if (named) return { region: named.region, lat: named.lat, lng: named.lng, n: named.n, hotel: slot.hotel, ids: named.ids };
-    if (slot.date === "2026-12-29" && slot.meal === "lunch") return { region: "nara", lat: 34.6851, lng: 135.843, n: "나라공원", hotel: slot.hotel };
+    const place = slotPlace(slot);
+    if (place) return { region: place.region, lat: place.lat, lng: place.lng, n: place.n, hotel: slot.hotel, place: true };
     const home = SAVE_AREAS.find((a) => a.n.indexOf(slot.hotel === "kyoto" ? "교토" : "오사카") === 0);
     return { region: slot.hotel === "kyoto" ? "kyoto" : "osaka", hotel: slot.hotel, lat: home && home.lat, lng: home && home.lng, n: home && home.n };
   }
-  // 그 칸의 목록. 시간표에 이름이 있으면 그 집만, 나라 점심은 공원 1.2km 안의 식사, 여행 당일은 15분 안.
+  // 그 칸의 목록. 시간표에 이름이 있으면 그 집만, 숙소에서 먼 끼니는 그곳 1km 안의 식사, 여행 당일은 15분 안.
   function hereFilter(slot, now) {
     if (!slot || slot.hour) return null;
     const named = namedSlot(slot);
     const onDay = !!(now && slot.date === now.date);
-    const naraLunch = slot.date === "2026-12-29" && slot.meal === "lunch";
-    if (named) return { open: true, meters: 0, lat: named.lat, lng: named.lng, ids: named.ids.slice(), savory: false };
-    if (!onDay && !naraLunch) return null;
+    const place = slotPlace(slot);
+    if (named) return { open: true, meters: 0, lat: named.lat, lng: named.lng, ids: named.ids.slice(), savory: false, label: named.n };
+    if (place) return { open: true, meters: PLACE_METERS, lat: place.lat, lng: place.lng, ids: null, savory: true, label: place.n };
+    if (!onDay) return null;
     const focus = slotFocus(slot);
-    return { open: true, meters: 1200, lat: focus && focus.lat, lng: focus && focus.lng, ids: null, savory: naraLunch };
+    return { open: true, meters: 1200, lat: focus && focus.lat, lng: focus && focus.lng, ids: null, savory: false, label: focus && focus.n };
   }
-  // 빈 칸을 열었을 때 호텔 근처가 고르는 종류. 나라 점심은 호텔 목록이 아니라 지도다.
+  // 빈 칸을 열었을 때 호텔 근처가 고르는 종류. 숙소에서 먼 끼니는 호텔 목록이 아니라 지도다.
   function sectionKey(slot, sections) {
     const has = (k) => (sections || []).some((s) => s.k === k);
     if (!slot) return "all";
@@ -421,7 +452,7 @@
   }
   function listedOpen(list, slot, taken, hotels) {
     const focus = slotFocus(slot);
-    if (!focus || focus.region === "nara") return null;
+    if (!focus || focus.place) return null;
     const h = (hotels || []).find((x) => x.id === (focus.hotel || slot.hotel));
     if (!h) return null;
     const key = sectionKey(slot, h.sections);
@@ -465,12 +496,12 @@
     if (listed) return listed;
     const focus = slotFocus(slot);
     if (!focus || focus.lat == null) return null;
-    if (hotels && hotels.length && focus.region !== "nara") return null;
+    if (hotels && hotels.length && !focus.place) return null;
     const origin = { lat: focus.lat, lng: focus.lng };
     const min = toMin(slot.time);
     const pool = (list || []).filter((r) => r && r.id && r.lat != null && !taken.has(r.id) && !bookedOut(r) && (!focus.region || r.region === focus.region) && dayStatus(r, slot.date, min).s === "o");
-    if (focus.region === "nara" && slot.meal === "lunch") {
-      const savory = pool.filter((r) => !sweetShop(r) && dist(origin, r) <= 1200);
+    if (focus.place) {
+      const savory = pool.filter((r) => !sweetShop(r) && dist(origin, r) <= PLACE_METERS);
       savory.sort((a, b) => walkRank(a) - walkRank(b) || dist(origin, a) - dist(origin, b));
       return savory[0] || null;
     }
@@ -794,7 +825,7 @@
   function bookBand(r) { return (r && (BOOK_KO[r.booking_type] || r.booking_type)) || ""; }
   function cardOrigin(hotel, slot) {
     const focus = slotFocus(slot);
-    if (focus && focus.lat != null && (namedSlot(slot) || focus.region === "nara")) return focus;
+    if (focus && focus.lat != null && (namedSlot(slot) || focus.place)) return focus;
     return hotel || null;
   }
   function slotCard(r, hotel, slot) {
@@ -948,7 +979,7 @@
   function saveLine(saved, missed, streets) {
     const miss = missed ? ` · ${missed}장 실패` : "";
     const road = streets ? "" : " 길은 온라인을 한 번 본 뒤에야 남습니다.";
-    return `지도 타일 ${saved}장${miss} · 호텔, 기온, 난바, 나라공원.${road}`;
+    return `지도 타일 ${saved}장${miss} · 호텔, 기온, 아라시야마, 난바, 덴포잔, 신세카이, 우메다.${road}`;
   }
 
   window.TripLib = { esc, W, WK, canUseVectorMap, dist, walkMin, walkTxt, mTxt, md, dLabel, weekOf, closures, dayStatus, openNow, TRIP_DATES, CLOCK, MEAL_SLOTS, tripMarks, pointLine, pointJa, localPhone, yearEndUnconfirmed, mustBook, callTargets, callWhen, callSlot, callSentence, nextMeal, walkIn, openingCue, closedLabel, factsLine, chooseSlots, slotKey, slotByKey, slotOn, pickSlot, namedSlot, sweetShop, slotFocus, hereFilter, sectionKey, bestOpen, fillSlots, readMeal, writeMeal, activeMeal, ensureMeal, loadPicks, savePicks, sharePicks, applySharePicks, setPick, loadCmp, saveCmp, toggleCmp, cmpFull, commitCmp, priceBand, bookBand, slotCard, compareRows, placeMeal, orderStops, withMealStop, commitPick, legMinutes, tripTiles, missingUrls, styleExtras, saveLine, SAVE_AREAS, SHORTLIST, TILE_CAP, MEAL_LS, PICK_LS, CMP_LS, slotClosed, dayNote, earlyCard, glance, glossBare, showMealListFirst, sagaWalk, sagaLunchTight, sagaNote, sagaLunchOrder, SAGA_TOROKKO };
@@ -986,7 +1017,7 @@
     route: '<circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8 18h7.5a3.5 3.5 0 0 0 0-7h-7a3.5 3.5 0 0 1 0-7H16"/>',
   };
   const icon = (n, cls) => `<svg class="ic${cls ? " " + cls : ""}" viewBox="0 0 24 24" aria-hidden="true">${P[n] || P.sparkle}</svg>`;
-  const EMO = { "✈️": "plane", "🏨": "bed", "🚶": "walk", "📸": "camera", "🚕": "taxi", "🍽": "food", "🌅": "sunrise", "⛩️": "torii", "🧳": "luggage", "🚃": "train", "🚆": "train", "🗺️": "map", "⚠️": "warn", "🕒": "clock", "🎍": "sparkle", "☕": "cup" };
+  const EMO = { "✈️": "plane", "🏨": "bed", "🚶": "walk", "📸": "camera", "🚕": "taxi", "🍽": "food", "🌅": "sunrise", "⛩️": "torii", "🧳": "luggage", "🚃": "train", "🚆": "train", "🗺️": "map", "⚠️": "warn", "🕒": "clock", "🎍": "sparkle", "☕": "cup", "🌃": "moon", "🛍️": "heart", "🚢": "nav", "🔗": "route" };
   const iconFor = (emo) => icon(EMO[emo] || "sparkle");
   window.TripLib = Object.assign(window.TripLib || {}, { icon, iconFor });
 })();

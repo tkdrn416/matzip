@@ -33,7 +33,8 @@
     get(k, d) { try { const v = JSON.parse(localStorage.getItem(k) || "null"); return v == null ? d : v; } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* 개인정보 보호 모드 */ } },
   };
-  const MEMO = "matzip:plan-memo", CHECK = "matzip:plan-check2";
+  // 출발 전 체크 목록이 12/22 최종 일정으로 바뀌어 순번이 달라졌다. 예전 체크 상태는 새 목록에 맞지 않아 새 이름으로 저장한다.
+  const MEMO = "matzip:plan-memo", CHECK = "matzip:plan-check3";
   const nowJ = new Date(Date.now() + 9 * 3600e3);
   const jst = nowJ.toISOString().slice(0, 10);
   const minNow = nowJ.getUTCHours() * 60 + nowJ.getUTCMinutes();
@@ -55,7 +56,8 @@
     S.day = date;
   }
   const courses = window.MATZIP_COURSES;
-  const selectionKey = "matzip:course-days-v1";
+  // v1은 최종 일정(12/22) 전에 고른 코스. 그대로 두면 최종 일정 대신 옛 코스가 보여서 새 이름으로 바꿨다.
+  const selectionKey = "matzip:course-days-v2";
   function readSaved() {
     const value = ls.get(selectionKey, {});
     return value && typeof value === "object" && !Array.isArray(value) ? value : {};
@@ -124,9 +126,13 @@
     const t = timetable(d,adjustments[d.id]);
     const duration = t ? clock(t.start)+" – "+clock(t.end) : d.duration;
     const title = d.airport ? "숙소 출발 시각 계산" : duration;
+    // 담은 코스가 없으면 아래 타임라인(최종 일정)이 그날 일정이다. 다른 경로를 내세우지 않고 비교로만 안내한다.
+    const head = choice ? `저장한 코스 · ${esc(title)}<b>${esc(d.route)}</b>`
+      : d.airport ? `공항 · ${esc(title)}<b>항공편 시각을 넣어 호텔 출발 시각 확인</b>`
+      : `다른 코스 비교<b>비 오거나 일정을 바꿀 때 · 추천 코스 탭</b>`;
     return `<section class="day-link card">
       <button type="button" class="course-shortcut" data-tab="courses">${icon("route")}
-        <span>${choice ? "저장한 코스" : "추천 코스"} · ${esc(title)}<b>${esc(d.route)}</b></span>
+        <span>${head}</span>
         <span class="live-stop" hidden></span><i aria-hidden="true">›</i></button>
       ${choice ? `<details class="day-schedule"><summary>${t?.delay ? "조정한 시간표 · +"+t.delay+"분" : "시간표 보기"}</summary>
         <ol>${(t?.stops || d.stops).map((s,i)=>`<li><button type="button" data-go-stop="${i}">
@@ -332,24 +338,26 @@
     const sleep = day.sleep ? HB[day.sleep] : null;
     const prev = P.days[idx - 1], next = P.days[idx + 1];
     const picked = savedDay(day.d)?.day;
+    // 12/28은 저녁 코스만 고른다. 다른 날은 추천 코스 탭에서 담은 코스가 그날 일정을 대신한다(비 오는 날 등).
+    const swap = !!(picked && day.city !== "kyoto");
     const showRoute = !stops.length && picked?.pins?.length;
     const showMap = stops.length || day.pins?.length;
     let notes = day.items.map(it => {
       if (picked && day.city === "kyoto" && it.i === "🗺️") return {...it,h:esc(picked.route)};
       return it;
     });
-    if (picked && day.tbd && !picked.airport) {
+    if (swap && !picked.airport) {
       notes = [{i:"⚠️",h:esc(picked.limit)},{i:"📸",h:esc(picked.tip)}];
     }
     if (picked?.id === "airport") notes = notes.filter(it => it.i !== "🎍");
     $("main").innerHTML = `
       <section class="dayhero ${cityOf(day)}">
         <div class="k">${idx + 1}일차 · ${dLabel(day.d)}${day.d === jst ? " · 오늘" : ""}</div>
-        <h2>${esc(picked && day.tbd ? picked.title : day.title)}</h2>
+        <h2>${esc(swap ? picked.title : day.title)}</h2>
         ${sleep ? `<span class="sl">${icon("bed")} ${esc(sleep.short)}</span>` : `<span class="sl">${icon("plane")} 귀국일</span>`}
       </section>
       ${shortcut(day.d)}
-      ${PlanPhotos.gallery(picked && day.tbd ? picked.photos : day.photos, picked && day.tbd ? "동선 사진" : day.photoTitle || "사진으로 보는 일정")}
+      ${PlanPhotos.gallery(swap ? picked.photos : day.photos, swap ? "동선 사진" : day.photoTitle || "사진으로 보는 일정")}
       <div id="dayMeals">${renderChosen(day)}${renderCompare(day)}</div>
       ${showRoute ? `<section class="minicard card saved-route">
         <div class="mini-cap"><strong>${icon("route")} ${day.city === "kyoto" ? "오사카 저녁" : "저장한 코스"} · 주요 지점</strong><small>점선은 방문 순서예요</small></div>
@@ -359,7 +367,7 @@
         <div id="mini" class="mini"></div>
         <div class="mini-cap"><span>${icon("route")} ${(stops.length ? stops : day.pins).map(s=>esc(s.n)).join(" → ")}</span><b>지도 보기 ›</b></div>
       </a>` : ""}
-      <div class="sec-h"><h2>${day.tbd ? "동선 팁" : "타임라인"}</h2></div>
+      <div class="sec-h"><h2>${swap && !picked.airport ? "동선 팁" : "타임라인"}</h2></div>
       <ol class="tl card">${notes.map((it) => `<li><span class="ti">${iconFor(it.i)}</span><div class="tc">${it.t ? `<span class="tt">${esc(it.t)}</span>` : ""}${it.h}</div></li>`).join("")}</ol>
       ${stops.length ? `<div class="sec-h"><h2>내 동선</h2><small>맛집 지도에서 추가한 장소</small></div>
         <div class="card pad">${stopsHtml(stops)}
@@ -698,7 +706,7 @@
     const need = new Set(TripLib.missingUrls(tileUrls.concat(styles, extras), have));
     const total = shell.length + styles.length + tiles.length + extras.length;
     let done = 0, tileMiss = 0, streetMiss = 0;
-    const app = await caches.open("matzip-v60");
+    const app = await caches.open("matzip-v61");
     const tick = () => { done += 1; prog.textContent = `저장 ${done}/${total} · 타일 상한 ${TripLib.TILE_CAP}`; };
     async function putFresh(url, cache) {
       try {
