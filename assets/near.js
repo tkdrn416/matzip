@@ -203,7 +203,7 @@
         <p class="acc">${esc(H.access)}<br>체크인 ${esc(H.checkin)} · 체크아웃 ${esc(H.checkout)}</p>
         <div class="acts">
           <a href="${esc(H.gmap)}" target="_blank" rel="noopener">${IC.nav}길찾기</a>
-          <button type="button" data-copy="${esc(H.name_ja + " " + H.address_ja)}">${IC.taxi}주소 복사</button>
+          <button type="button" data-taxi>${IC.taxi}택시·전화</button>
           <a href="./#near=${H.lat},${H.lng},${encodeURIComponent(H.short)}">${IC.pin}근처 전체</a>
           <button type="button" data-view="map">${IC.map}지도</button>
         </div></section>`;
@@ -449,11 +449,27 @@
   })();
 
   function toast(t) { const el = $("toast"); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { el.hidden = true; }, 2200); }
+  // 뒤로 가기로 되살아났거나 다른 탭에서 고르기·찜이 바뀌었으면 새로 그린다(열어 둔 가게는 주소에 남아 다시 열린다)
+  const kept = () => ["matzip:picks", "matzip:fav", "matzip:cmp", "matzip:meal"].map((k) => { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }).join("|");
+  let keptAt = "";
+  window.addEventListener("pagehide", () => { keptAt = kept(); });
+  window.addEventListener("pageshow", (e) => { if (e.persisted && keptAt !== kept()) location.reload(); });
+  window.addEventListener("storage", (e) => { if (!e.key || /^matzip:(picks|fav|cmp|meal)$/.test(e.key)) location.reload(); });
+  // 기사님께 보여 줄 큰 글씨 카드와 호텔 전화
+  function taxiCard() {
+    const d = document.createElement("dialog");
+    d.setAttribute("aria-label", "택시 기사님께 보여 줄 호텔 주소");
+    d.style.cssText = "width:min(92vw,420px);border:0;border-radius:18px;padding:22px;background:#fff;color:#111";
+    d.innerHTML = `<p lang="ja" style="margin:0 0 10px;font-size:19px;font-weight:700">このホテルまでお願いします。</p><p lang="ja" style="margin:0 0 8px;font-size:30px;line-height:1.3;font-weight:800">${esc(H.name_ja)}</p><p lang="ja" style="margin:0 0 14px;font-size:21px;font-weight:700">${esc(H.address_ja)}</p><a href="tel:${esc(H.tel)}" style="display:block;padding:14px;border-radius:12px;background:#f1ece4;color:#111;font-weight:700;text-align:center;text-decoration:none">호텔에 전화 ${esc(H.tel)}</a><button type="button" autofocus style="width:100%;margin-top:8px;padding:14px;border:0;border-radius:12px;background:#111;color:#fff;font:700 16px inherit">닫기</button>`;
+    d.addEventListener("click", (e) => { if (e.target === d || e.target.closest("button")) d.close(); });
+    d.addEventListener("close", () => d.remove());
+    document.body.appendChild(d); d.showModal();
+  }
   function toggleFav(btn) {
     FAV = readFav(); // 다른 탭·맛집 지도에서 바뀐 찜을 덮어쓰지 않게
     const id = btn.dataset.fav, on = !FAV.has(id);
     on ? FAV.add(id) : FAV.delete(id);
-    try { localStorage.setItem(FAV_LS, JSON.stringify([...FAV])); } catch (e) { /* */ }
+    try { localStorage.setItem(FAV_LS, JSON.stringify([...FAV])); } catch (e) { toast("저장하지 못했어요. 폰 저장 공간을 확인해 주세요"); return; }
     document.querySelectorAll(`[data-fav="${CSS.escape(id)}"]`).forEach((b) => { b.setAttribute("aria-pressed", String(on)); b.textContent = on ? "♥" : "♡"; });
     toast(on ? "찜했어요 — 상세계획·맛집 지도에서도 보여요" : "찜을 뺐어요");
   }
@@ -463,6 +479,7 @@
     const t = e.target;
     const fv = t.closest("[data-fav]"); if (fv) { e.stopPropagation(); toggleFav(fv); return; }
     if (t.closest("[data-close]") || t === $("scrim")) { closeSheet(); return; }
+    if (t.closest("[data-taxi]")) { taxiCard(); return; }
     const cp = t.closest("[data-copy]");
     if (cp) { const s = cp.dataset.copy; (navigator.clipboard ? navigator.clipboard.writeText(s) : Promise.reject()).then(() => toast("주소를 복사했어요 — 택시 기사님께 보여 주세요"), () => prompt("주소", s)); return; }
     const op = t.closest("[data-open]"); if (op) { openSheet(op.dataset.open); return; }
@@ -476,7 +493,7 @@
       if (r && slot) {
         const on = TripLib.loadPicks(localStorage)[TripLib.slotKey(slot)] === r.id;
         const res = TripLib.commitPick(localStorage, readTrip(), slot, on ? null : { n: r.name_ko, lat: r.lat, lng: r.lng, id: r.id });
-        if (!res.ok) toast("이 시각은 고르는 칸이 없어요");
+        if (!res.ok) toast(res.full ? "저장하지 못했어요. 폰 저장 공간을 확인해 주세요" : "이 시각은 고르는 칸이 없어요");
         else { writeTrip(res.trip); toast(on ? `${slot.label}에서 뺐어요` : `${slot.label} · ${r.name_ko}`); openSheet(r.id, true); }
       }
       return;

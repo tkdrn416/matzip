@@ -267,7 +267,7 @@ dialog.taxi::backdrop { background: rgb(0 0 0 / 70%); }
 .say [data-close] { position: sticky; bottom: 0; }
 .taxi button { justify-self: stretch; min-height: 48px; border: 0; border-radius: 12px; background: #111; color: #fff; font: 800 16px var(--font); cursor: pointer; }
 .stop.is-now .card { outline: 2px solid #ff6b5b; outline-offset: -1px; }
-.stop.is-now .dot { background: #ff6b5b; }
+.stop.is-now .dot { background: #d23a2a; }
 .stop.k-air .card, .stop.k-task .card { background: transparent; box-shadow: none; border-style: dashed; }
 .stop.flash .card { animation: flash 1.4s ease; }
 @keyframes flash { 0%, 40% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--tone) 45%, transparent), var(--shadow); } }
@@ -378,6 +378,8 @@ details.box > ol { padding: 0 16px 14px 36px; }
 .sos li a span { color: var(--info); font-weight: 700; white-space: nowrap; }
 .sos li small { display: block; margin-top: -4px; font-size: 12.5px; color: var(--sub); }
 .sos p { margin: 8px 0 0; font-size: 13px; color: var(--sub); }
+.sos .find { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.sos .find a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; border-radius: 10px; background: var(--soft); color: var(--ink); font-weight: 650; text-decoration: none; }
 .endnote { color: var(--sub); font-size: 13px; padding: 24px 0 40px; }
 .endnote a { color: var(--info); }
 
@@ -429,3 +431,5 @@ html:has(.trip-viewer[open]) { overflow: hidden; }
   .opt a, .opt > div { grid-template-columns: 48px minmax(0, 1fr); gap: 10px; }
   .opt .th { width: 48px; height: 48px; }
 }
+
+.tallbar .now-bar, .tallbar .daynav { position: static; }

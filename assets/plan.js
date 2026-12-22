@@ -31,7 +31,7 @@
   const $ = (id) => document.getElementById(id);
   const ls = {
     get(k, d) { try { const v = JSON.parse(localStorage.getItem(k) || "null"); const same = d == null || (typeof v === typeof d && Array.isArray(v) === Array.isArray(d)); return v == null || !same ? d : v; } catch (e) { return d; } },
-    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* 개인정보 보호 모드 */ } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } },
   };
   // 출발 전 체크 목록이 12/22 최종 일정으로 바뀌어 순번이 달라졌다. 예전 체크 상태는 새 목록에 맞지 않아 새 이름으로 저장한다.
   const MEMO = "matzip:plan-memo", CHECK = "matzip:plan-check3";
@@ -669,7 +669,7 @@
     const m = ls.get(MEMO, {});
     dirty.forEach((k) => { if (memo[k]) m[k] = memo[k]; else delete m[k]; });
     dirty.clear(); memo = m;
-    ls.set(MEMO, m); toast("메모 저장됨");
+    toast(ls.set(MEMO, m) ? "메모 저장됨" : "메모를 저장하지 못했어요. 폰 저장 공간을 확인해 주세요");
   }
   window.addEventListener("pagehide", saveMemo);
   document.addEventListener("input", (e) => {

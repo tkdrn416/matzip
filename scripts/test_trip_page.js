@@ -464,6 +464,12 @@ async function main() {
     assert.ok(n0 > 0 && n0 === li0 && top0 < 700, "떠나기 전 할 일 " + [n0, li0, top0]);
     await early.evaluate(() => [...document.querySelectorAll("#prep input[data-check]")].find((b) => !b.checked).click());
     assert.deepStrictEqual((await todo()).slice(0, 2), [n0 - 1, li0 - 1]);
+    // 위쪽 띠: 비행 중에는 '나서요'가 없고, 택시·열차 안에서는 이동 중, 열차 앞에는 나설 시각
+    for (const [t, want, no] of [["2026-12-27T08:00", "지금 인천", "나서요"], ["2026-12-27T14:10", "이동 중", "나설"], ["2026-12-28T08:05", "08:12에는 나서요", "이동 중"], ["2026-12-28T16:20", "이동 중", "나설"], ["2026-12-29T08:57", "지금 난바역", "이동 중"]]) {
+      const b = await open(390, 844, "?now=" + t), txt = await b.$eval(".now-bar", (e) => e.textContent);
+      assert.ok(txt.includes(want) && !txt.includes(no), t + " " + txt);
+      await b.close();
+    }
     // 끼니 추천 몇 곳만 보일 때 찾아도 전체에서 찾는다
     await early.close();
     const all = await open(390, 844, "?at=2026-12-27T12:40&meal=lunch", { path: "/index.html", sel: ".item" });

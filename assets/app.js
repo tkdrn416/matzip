@@ -2408,6 +2408,8 @@
     const td = state.tripDay && dayById(state.tripDay);
     if (td && td.date) $("cDate").value = td.date;
     if (td && td.meal) $("cTime").value = td.meal;
+    const sl = !td && mealNow();
+    if (sl) { $("cDate").value = sl.date; $("cTime").value = sl.at || sl.time; }
     $("dlgText").value = conciergeText(r); // 폼 값(기본 18:00·동선 날짜)으로 바로 채움
     ["cDate", "cTime", "cNum", "cName"].forEach((id) => $(id).addEventListener("input", () => { $("dlgText").value = conciergeText(r); }));
   }
@@ -2469,9 +2471,10 @@
     if (!slot || !r || !window.TripLib) { toast("끼니를 먼저 고르세요"); return; }
     const on = TripLib.loadPicks(localStorage)[TripLib.slotKey(slot)] === r.id;
     if (!on && TripLib.slotClosed(r, slot)) { toast(`${slot.label}에는 쉬어요`); return; }
+    if (!on && r.region !== slot.hotel && !confirm(`${slot.label}에는 ${slot.hotel === "osaka" ? "오사카" : "교토"}에 있어요. 다른 도시 가게인데 그래도 고를까요?`)) return;
     syncTrip();
     const res = TripLib.commitPick(localStorage, trip, slot, on ? null : { n: r.name_ko, lat: r.lat, lng: r.lng, id: r.id });
-    if (!res.ok) { toast("이 시각은 고르는 칸이 없어요"); return; }
+    if (!res.ok) { toast(res.full ? "저장하지 못했어요. 폰 저장 공간을 확인해 주세요" : "이 시각은 고르는 칸이 없어요"); return; }
     trip.days = res.trip.days;
     saveTrip();
     toast(on ? `${slot.label}에서 뺐어요` : `${slot.label}으로 골랐어요 · ${r.name_ko} (내 폰에만 저장)`);
@@ -2724,6 +2727,7 @@
     if (state.me && watchId !== null) { stopLocate(); return; }
     if (state.me && refMarker) { stopLocate(); return; }
     if (state.tripDay) { state.tripDay = null; toast("동선 필터를 끄고 내 위치 근처로 보여 드려요"); }
+    if (mealListShort()) { clearFilters(); state.openNow = true; toast("끼니 추천을 끄고 지금 여는 근처 가게를 보여 드려요"); }
     state.sort = "level"; $("sort").value = "level";
     if (listOnly() && !NOMAP) setListBig(false);
     toggleLocate(true);
@@ -3283,7 +3287,7 @@
   const b64d = (s) => decodeURIComponent(escape(atob(s.replace(/-/g, "+").replace(/_/g, "/"))));
   function shareTrip() {
     const data = { h: hotel ? [hotel.name || "숙소", +hotel.lat.toFixed(5), +hotel.lng.toFixed(5)] : null,
-      d: trip.days.map((d) => ({ t: d.date || "", m: d.meal || "", s: d.stops.map((s) => [s.n, +(+s.lat).toFixed(5), +(+s.lng).toFixed(5)]) })), r: trip.radius,
+      d: trip.days.map((d) => ({ t: d.date || "", m: d.meal || "", s: d.stops.filter((s) => s.kind !== "meal").map((s) => [s.n, +(+s.lat).toFixed(5), +(+s.lng).toFixed(5)]) })), r: trip.radius,
       p: window.TripLib ? TripLib.sharePicks(TripLib.loadPicks(localStorage)) : {} };
     const url = "https://tkdrn416.github.io/matzip/#trip=" + b64e(JSON.stringify(data));
     const lines = trip.days.map((d) => `${dayLabel(d)}: ${d.stops.map((s) => s.n).join(" → ") || "-"}`).join("\n");
@@ -3299,7 +3303,16 @@
       if ((trip.days.some((d) => d.stops.length) || hotel) && !confirm("일행이 보낸 동선을 불러올까요? (지금 저장된 동선은 바뀌어요)")) return true;
       trip.days = days; trip.sel = days[0] ? days[0].id : null; if (data.r) trip.radius = +data.r;
       if (data.h) { hotel = { name: data.h[0], lat: +data.h[1], lng: +data.h[2] }; saveHotel(); }
-      if (window.TripLib && data.p) TripLib.applySharePicks(localStorage, data);
+      if (window.TripLib && data.p) {
+        // 고른 끼니는 p 로만 받아 끼니 칸으로 넣는다. 예전 링크는 식당이 장소로도 들어 있어 그 이름을 뺀다
+        const P = TripLib.applySharePicks(localStorage, data);
+        TripLib.chooseSlots().forEach((slot) => {
+          const r = R.find((x) => x.id === P[TripLib.slotKey(slot)]);
+          if (!r) return;
+          trip.days.forEach((d) => { if (d.date === slot.date) d.stops = d.stops.filter((s) => s.kind === "meal" || s.n !== r.name_ko.slice(0, 40)); });
+          trip.days = TripLib.withMealStop(trip, slot, { n: r.name_ko, lat: r.lat, lng: r.lng, id: r.id }).days;
+        });
+      }
       saveTrip(); setTimeout(openTrip, 300); toast("동선을 불러왔어요");
     } catch (e) { toast("동선 링크를 읽지 못했어요"); }
     return true;

@@ -42,11 +42,17 @@
   const gmapDir = (from, to, mode) => "https://www.google.com/maps/dir/?" + new URLSearchParams({ api: "1", origin: from, destination: to, travelmode: TRAVEL[mode] || "transit" });
   // 구글 지도에 넘길 이름: 三年坂·中崎町처럼 다른 지역에도 있는 이름은 도시를 앞에 붙인다
   const place = (s) => (/京都|大阪|関西|なんば|難波|梅田|嵐山|嵯峨|亀岡|天保山|海遊館|ハルカス/.test(s.ja) || s.lat == null ? s.ja : (s.lat > 34.85 ? "京都 " : "大阪 ") + s.ja);
+  // 그 끼니에 고른 가게가 있으면 '가는 길'은 그 가게로
+  function pickedName(day, s) {
+    if (!s.meal || !BY) return "";
+    const slot = T.slotOn(day.d, s.meal.kind), r = slot && slot.meal === s.meal.kind && BY.get(T.loadPicks(localStorage)[T.slotKey(slot)]);
+    return r && r.name_ja && T.dist(r, s) < 2500 ? `${r.name_ja} ${r.address_ja || ""}`.trim() : "";
+  }
   const stopId = (day, i) => `s-${day.d}-${i}`;
   const hotelAt = (s) => Object.values(HOTELS).find((h) => h.name_ja && h.name_ja === s.ja);
   const ls = {
     get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); const same = d == null || (typeof v === typeof d && Array.isArray(v) === Array.isArray(d)); return v == null || !same ? d : v; } catch (e) { return d; } },
-    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* */ } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } },
   };
   function toast(msg) {
     const el = document.getElementById("toast");
@@ -98,7 +104,9 @@
     });
     // 이동 중: 다음 일정의 정해진 출발 시각은 지났고 아직 도착 전이면, 떠나온 곳을 '지금'이라 하지 않는다
     const g = next >= 0 && day.stops[next].go;
-    const riding = !!(g && g.t && g.m !== "walk" && mins(g.t) <= now.min);
+    const ride = g && g.m !== "walk" ? (g.t ? mins(g.t) : T.leaveAt(day.stops[next]) == null ? null : T.leaveAt(day.stops[next]) + 5) : null; // 열차 시각이 없으면 나설 시각 5분 뒤부터
+    const busy = !g || g.t || cur < 0 || !day.stops[cur].e ? false : mins(day.stops[cur].e) > now.min; // 아직 식사 중이면 그대로 '지금'
+    const riding = ride != null && ride <= now.min && !busy;
     if (riding) { cur = -1; also.length = 0; }
     // 숙소로: 그날 일정이 끝난 뒤부터, 자정을 넘겨도 새벽 5시까지는 그날 밤 묵는 호텔
     const idx = IT.days.indexOf(day), late = now.min < 300 && idx > 0;
@@ -289,7 +297,7 @@
     const thumb = file ? `<img class="th" src="${esc(file)}" alt="" loading="lazy">` : `<span class="th emo" aria-hidden="true">${emoji(r && r.category)}</span>`;
     return `<li class="opt${o.warn ? " warn" : ""}${mine ? " mine" : ""}"><a href="${esc(T.placeHref(o.id, day.d, T.hm(at), s.eat ? "dinner" : m.kind))}" title="맛집 지도에서 보기">${thumb}
       <span class="ot"><b>${esc(o.n)}</b><span class="oh"><span class="dish">${esc(dish)}</span>${chip ? `<span class="st ${chip.c}" title="${esc(chip.tt)}">${esc(chip.t)}</span>` : ""}</span>
-      <span class="meta">${mine ? '<span class="mine-tag">내가 고른 곳</span>' : ""}${walk != null ? `<span>${m.near ? esc(m.near) + "에서 " : "걸어서 "}${walk}분</span>` : ""}${price ? `<span>${esc(price)}</span>` : ""}${r && (r.tags || []).includes("현금만") ? '<span class="cash">현금만</span>' : ""}${r && r.smoking === "흡연가능" ? "<span>담배 피우는 곳</span>" : ""}</span>${o.w ? `<span class="why">${telNw(esc(o.w))}</span>` : ""}</span></a></li>`;
+      <span class="meta">${mine ? '<span class="mine-tag">내가 고른 곳</span>' : ""}${walk != null ? `<span>${walk > 60 ? "걸어가기엔 멀어요" : `${m.near ? esc(m.near) + "에서 " : "걸어서 "}${walk}분`}</span>` : ""}${price ? `<span>${esc(price)}</span>` : ""}${r && (r.tags || []).includes("현금만") ? '<span class="cash">현금만</span>' : ""}${r && r.smoking === "흡연가능" ? "<span>담배 피우는 곳</span>" : ""}</span>${o.w ? `<span class="why">${telNw(esc(o.w))}</span>` : ""}</span></a></li>`;
   }
   // 후보 밖의 근처 맛집은 '동선 맛집' 탭에서 — 여기엔 개수와 링크만 (같은 계산: TripLib.routeNear, 걸어서 10분)
   const nearCache = new Map();
@@ -298,7 +306,7 @@
     if (!nearCache.has(day.d)) nearCache.set(day.d, T.routeNear(day, [...BY.values()]));
     const i = day.stops.indexOf(s), n = (nearCache.get(day.d).get(i) || []).filter((x) => !x.book).length;
     const href = `route.html#${day.d}/${i}`;
-    return n ? `<a class="more-link" href="${href}">${icon("food")}<span>이 시각 근처 맛집 <b>${n}곳</b> 더 보기</span><span class="go">→</span></a>`
+    return n ? `<a class="more-link" href="${href}">${icon("food")}<span>${T.judgeMin(day, s.meal.at, jstNow()) > mins(s.meal.at) ? "지금 여는 근처 맛집 더 보기" : `이 시각 근처 맛집 <b>${n}곳</b> 더 보기`}</span><span class="go">→</span></a>`
       : `<p class="more-none">이 시각에 걸어서 10분 안에 영업하는 다른 가게를 못 찾았어요 · <a href="${href}">동선 맛집</a></p>`;
   }
   function mealHtml(day, s) {
@@ -427,8 +435,9 @@
   // ---------- 급할 때 전화
   function sosHtml() {
     if (!IT.sos) return "";
-    const rows = IT.sos.concat([...new Set(IT.days.map((d) => d.sleep).filter((k) => k && HOTELS[k] && HOTELS[k].tel))].map((k) => ({ n: `${HOTELS[k].city} 호텔`, tel: HOTELS[k].tel, w: HOTELS[k].short })));
-    return `<div class="card sos" id="sos"><h3>${icon("warn")} 급할 때 전화</h3><ul>${rows.map((x) => `<li><a href="tel:${esc(x.tel)}"><b>${esc(x.n)}</b><span>${esc(x.tel)}</span></a>${x.w ? `<small>${esc(x.w)}</small>` : ""}</li>`).join("")}</ul>${IT.sosNote ? `<p>${esc(IT.sosNote)}</p>` : ""}${IT.say ? `<div class="acts">${IT.say.all.map((g, k) => `<button type="button" data-say="${k}">${ic("talk")}일본어 한마디 · ${esc(g.n)}</button>`).join("")}</div>` : ""}</div>`;
+    const rows = IT.sos.concat([...new Set(IT.days.map((d) => d.sleep).filter((k) => k && HOTELS[k] && HOTELS[k].tel))].map((k) => ({ n: `${HOTELS[k].city} 호텔`, tel: HOTELS[k].tel, w: HOTELS[k].short, taxi: k })));
+    const FIND = [["화장실", "トイレ"], ["코인로커", "コインロッカー"], ["약국", "ドラッグストア"], ["편의점·ATM", "コンビニ"]];
+    return `<div class="card sos" id="sos"><h3>${icon("warn")} 급할 때 전화</h3><ul>${rows.map((x) => `<li><a href="tel:${esc(x.tel)}"><b>${esc(x.n)}</b><span>${esc(x.tel)}</span></a>${x.w ? `<small>${esc(x.w)}</small>` : ""}${x.taxi ? `<button type="button" class="linkbtn" data-taxi="${x.taxi}">택시에 보여 주기</button>` : ""}</li>`).join("")}</ul><p class="find">근처에서 찾기 ${FIND.map(([n, q]) => `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}" target="_blank" rel="noopener noreferrer">${n}</a>`).join("")}</p>${IT.sosNote ? `<p>${esc(IT.sosNote)}</p>` : ""}${IT.say ? `<div class="acts">${IT.say.all.map((g, k) => `<button type="button" data-say="${k}">${ic("talk")}일본어 한마디 · ${esc(g.n)}</button>`).join("")}</div>` : ""}</div>`;
   }
 
   // ---------- 날씨 (Open-Meteo 예보: 키 없음, 좌표만 보낸다. 받은 예보는 이 기기에 3시간 보관하고 로밍이 끊기면 마지막 예보를 쓴다)
@@ -832,6 +841,7 @@
     // 다음이 정해진 시각에 떠나는 열차·배면 도착 시각보다 출발 시각이 중요하다
     // 걸어가거나 지하철로 가면 도착 시각이 아니라 지금 있는 곳에서 나설 시각을 센다
     const nxText = (s) => {
+      if (s.go && s.go.t && s.go.leave && mins(s.go.leave) < mins(s.go.t) && mins(s.go.t) > st.now.min) return `${esc(s.go.t)} ${s.go.m === "ship" ? "배" : "열차"} → ${esc(shortName(s))} · ${mins(s.go.leave) > st.now.min ? `${esc(s.go.leave)}에는 나서요 · ${left(s.go.leave)}` : `나설 시간이에요 · ${left(s.go.t)} 출발`}`;
       if (s.go && s.go.t && mins(s.go.t) > st.now.min) return `${esc(s.go.t)} 출발 → ${esc(shortName(s))} · ${left(s.go.t)}`;
       const lv = T.leaveAt(s), nm = s.go && s.go.m === "taxi" && s.go.why ? `${esc(s.go.why)} → ${esc(shortName(s))}` : `${esc(s.t)} ${esc(shortName(s))}${s.go && s.go.why ? ` (${esc(s.go.why)})` : ""}`;
       if (lv == null) return `${nm} · ${left(s.t)}`;
@@ -841,14 +851,16 @@
       : nx ? `다음 <b>${nxText(nx)}</b>` : `오늘 일정 끝${IT.days[idx + 1] ? ` · 내일 ${esc(IT.days[idx + 1].stops[0].t)} ${esc(shortName(IT.days[idx + 1].stops[0]))}` : " · 조심히 들어가요"}`;
     const tm = st.bed && (st.next >= 0 ? { d: day, i: st.next } : IT.days[idx + 1] && { d: IT.days[idx + 1], i: 0 });
     if (st.bed) text = `숙소로 <b>${esc(HOTELS[st.bed].short || HOTELS[st.bed].name)}</b>${tm ? `<span class="nx">${tm.d === day ? "오늘" : "내일"} ${esc(tm.d.stops[tm.i].t)} ${esc(shortName(tm.d.stops[tm.i]))}</span>` : ""}`;
-    else if (st.riding) text = `이동 중 <b>${esc(String(nx.go.txt).replace(/\*\*|\([^)]*\)/g, ""))}</b><span class="nx">${esc(nx.t)} 도착 · ${esc(shortName(nx))}</span>`;
+    else if (st.riding) text = `이동 중 <b>${esc((nx.go.m === "taxi" ? nx.go.txt.split(" · ")[0] : String(nx.go.txt)).replace(/\*\*|\([^)]*\)/g, ""))}</b><span class="nx">${esc(nx.t)} 도착 · ${esc(shortName(nx))}</span>`;
     const target = st.cur >= 0 ? st.cur : st.next;
     const href = tm ? "#" + stopId(tm.d, tm.i) : target >= 0 ? "#" + stopId(day, target) : "#day-" + day.d;
     // 가는 길: 다음 장소까지 지금 위치에서(구글 지도가 위치를 쓴다)
     // 그날 마지막 일정(저녁)이면 다음 갈 곳은 숙소
     const inn = st.bed || (cur && !nx && day.sleep && HOTELS[day.sleep] ? day.sleep : null);
+    const nxInn = nx && st.now.min >= 1080 ? hotelAt(nx) : null; // 저녁에 호텔로 돌아갈 때
+    const card = nx && nx.taxi && nx.go && nx.go.m === "taxi" ? `${day.d}|${day.stops.indexOf(nx)}` : nxInn ? nxInn.id : "";
     const go = inn ? `<button type="button" class="now-taxi" data-taxi="${inn}" aria-label="택시 · 기사님께 보여 줄 호텔 주소">${ic("taxi")}<span>택시</span></button><a class="now-go" href="${esc(gmapTo(HOTELS[inn].name_ja, "transit"))}" target="_blank" rel="noopener noreferrer">${icon("nav")}<span>숙소로</span></a>`
-      : nx && nx.ja ? `${nx.taxi && nx.go && nx.go.m === "taxi" ? `<button type="button" class="now-taxi" data-taxi="${day.d}|${day.stops.indexOf(nx)}" aria-label="택시 · 기사님께 보여 줄 행선지">${ic("taxi")}<span>택시</span></button>` : ""}<a class="now-go" href="${esc(gmapTo(place(nx), (nx.go && nx.go.m) || "walk"))}" target="_blank" rel="noopener noreferrer">${icon("nav")}<span>가는 길</span></a>` : "";
+      : nx && nx.ja && !(nx.go && nx.go.dir === false) ? `${card ? `<button type="button" class="now-taxi" data-taxi="${card}" aria-label="택시 · 기사님께 보여 줄 행선지">${ic("taxi")}<span>택시</span></button>` : ""}<a class="now-go" href="${esc(gmapTo(pickedName(day, nx) || place(nx), (nx.go && nx.go.m) || "walk"))}" target="_blank" rel="noopener noreferrer">${icon("nav")}<span>가는 길</span></a>` : "";
     if (!bar) {
       bar = document.createElement("aside");
       bar.className = "now-bar";
@@ -863,7 +875,12 @@
       const back = had && bar.querySelector("." + had);
       if (back) back.focus({ preventScroll: true });
     }
-    document.documentElement.style.setProperty("--nowh", bar.offsetHeight + "px");
+    fitBar(bar);
+  }
+  function fitBar(bar) {
+    const root = document.documentElement, nav = document.querySelector(".daynav");
+    root.style.setProperty("--nowh", bar.offsetHeight + "px");
+    root.classList.toggle("tallbar", bar.offsetHeight + (nav ? nav.offsetHeight : 0) > innerHeight * 0.32);
   }
 
   // ---------- 그리기와 이벤트
@@ -871,8 +888,8 @@
     app.innerHTML = cover() + glance() + daynav() + `<div id="dayList">${IT.days.map(dayHtml).join("")}</div>` + prep();
     if (window.PlanPhotos) window.PlanPhotos.init(document.getElementById("photoViewer"));
     tick();
-    setTimeout(() => { tick(); setInterval(tick, 60e3); }, 60e3 - (Date.now() % 60e3) + 50);
-    document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); });
+    setTimeout(() => { tick(); setInterval(() => { if (!document.hidden) refreshMeals(); tick(); }, 60e3); }, 60e3 - (Date.now() % 60e3) + 50);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) { refreshMeals(); tick(); } });
     // 날짜 탭: 보고 있는 날 표시
     const navs = new Map([...document.querySelectorAll("[data-nav]")].map((a) => [a.dataset.nav, a]));
     const seen = new IntersectionObserver((es) => es.forEach((e) => {
@@ -953,7 +970,7 @@
     }
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && bigCard) closeBig(); });
-  window.addEventListener("resize", () => { const b = document.querySelector(".now-bar"); if (b) document.documentElement.style.setProperty("--nowh", b.offsetHeight + "px"); });
+  window.addEventListener("resize", () => { const b = document.querySelector(".now-bar"); if (b) fitBar(b); });
   window.addEventListener("popstate", () => {
     const was = !!bigCard;
     if (bigCard) closeBig(true);
@@ -969,7 +986,7 @@
     if (k == null) return;
     const saved = ls.get(CHECK_LS, {});
     saved[k] = e.target.checked;
-    ls.set(CHECK_LS, saved);
+    if (!ls.set(CHECK_LS, saved)) { e.target.checked = !e.target.checked; toast("저장하지 못했어요. 폰 저장 공간을 확인해 주세요"); return; }
     e.target.closest("li").classList.toggle("done", e.target.checked);
     const n = document.querySelectorAll("#prep input:checked").length;
     document.getElementById("prepN").textContent = `${n}/${CHECKS.length}`;

@@ -4,7 +4,7 @@
    window.MZ_SW: 각 페이지 <head>의 한 줄이 남긴 [열 때 워커가 있었나, 그 뒤 바뀐 횟수, 이 HTML의 버전]. 이 파일보다 먼저 바뀐 것도 알아야 옛 화면과 새 파일이 섞이지 않는다. */
 (function () {
   if (!("serviceWorker" in navigator) || location.protocol !== "https:" || window.top !== window.self) return;
-  var V = "matzip-f34020d0a3"; // stamp_sw.py 가 HTML과 함께 채운다
+  var V = "matzip-3fa2aef02c"; // stamp_sw.py 가 HTML과 함께 채운다
   var sw = navigator.serviceWorker, seen = window.MZ_SW || [!!sw.controller, 0], first = !seen[0], touched = false, wait = false;
   ["pointerdown", "keydown", "wheel", "touchmove"].forEach(function (k) { addEventListener(k, function () { touched = true; }, { passive: true, capture: true }); });
   function busy() {
@@ -12,6 +12,12 @@
       return !/^(checkbox|radio|button|submit|hidden|range)$/.test(e.type) && e.value !== e.defaultValue;
     });
   }
+  // 켜 둔 앱: 날이 바뀌었거나 30분 넘게 덮어 두었으면 다시 볼 때 새로 연다('오늘'·끼니·영업 표시가 옛것이 되지 않게)
+  var today = function () { return new Date(Date.now() + 324e5).toISOString().slice(0, 10); }, born = today(), hid = 0;
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) { hid = Date.now(); return; }
+    if (!busy() && (today() !== born || (hid && Date.now() - hid > 18e5))) again();
+  });
   function again() {
     try { // 어떤 까닭으로든 연달아 새로 고치지는 않는다
       if (Date.now() - (+sessionStorage.getItem("matzip:reloaded") || 0) < 10000) return;

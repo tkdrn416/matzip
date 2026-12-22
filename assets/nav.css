@@ -43,3 +43,5 @@
 }
 @media (prefers-color-scheme: dark) and (min-width: 861px) { .gnav { border-image: linear-gradient(#14120f calc(100% - 1px), #34302a 0) fill 0 // 0 100vw; } .gnav a:hover { background: #2a2621; } .gnav a[aria-current="page"] { background: #3a1a24; } }
 @media (prefers-color-scheme: dark) and (max-width: 860px) { .gnav { background: rgba(20, 18, 15, .9); border-top-color: rgba(255, 255, 255, .08); } }
+
+@media (max-width: 860px) { .gnav a span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; } }
