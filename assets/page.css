@@ -58,7 +58,7 @@ a { color: var(--blue); }
 /* ---------- 콘텐츠 ---------- */
 main { padding: 4px 14px 24px; }
 .sec-h { display: flex; align-items: baseline; gap: 8px; margin: 22px 4px 8px; }
-.sec-h h2 { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+.sec-h h2 { flex: none; max-width: 100%; margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
 .sec-h small { font-size: 13px; color: var(--muted); }
 .sec-h .more { margin-left: auto; font-size: 13.5px; font-weight: 700; text-decoration: none; }
 .card { background: var(--card); border-radius: var(--r); box-shadow: var(--shadow); }
@@ -117,6 +117,7 @@ main { padding: 4px 14px 24px; }
 .pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
 .pill { display: inline-flex; align-items: center; gap: 3px; border-radius: 7px; padding: 3px 8px; font-size: 12px; font-weight: 700; line-height: 1.35; }
 .pill.o { background: var(--ok); color: var(--ok-ink); }
+.pill.u { background: transparent; color: var(--sub); box-shadow: inset 0 0 0 1px var(--line); }
 .pill.x { background: var(--no); color: var(--no-ink); }
 .pill.w, .pill.q { background: var(--w); color: var(--w-ink); }
 .pill.w.ye { outline: 2px solid var(--w-ink); }
@@ -130,6 +131,7 @@ main { padding: 4px 14px 24px; }
 .row.compact { padding: 11px 12px 11px 14px; align-items: center; }
 .row.compact .av { width: 38px; height: 38px; font-size: 19px; border-radius: 11px; }
 .dd { display: inline-grid; place-items: center; width: 24px; height: 22px; border-radius: 5px; font-size: 11.5px; font-weight: 800; font-style: normal; background: var(--ok); color: var(--ok-ink); }
+.dd.u { background: transparent; color: var(--ok-ink); box-shadow: inset 0 0 0 1.5px var(--ok-ink); }
 .dd.x { background: var(--no); color: var(--no-ink); text-decoration: line-through; }
 .dd.w, .dd.q { background: var(--w); color: var(--w-ink); }
 .dds { display: flex; gap: 3px; flex: none; }
@@ -176,6 +178,7 @@ main { padding: 4px 14px 24px; }
 .dbox { border-radius: 10px; padding: 7px 10px; font-size: 13px; line-height: 1.35; }
 .dbox b { display: block; font-size: 12px; }
 .dbox.o { background: var(--ok); color: var(--ok-ink); }
+.dbox.u { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
 .dbox.x { background: var(--no); color: var(--no-ink); }
 .dbox.w, .dbox.q { background: var(--w); color: var(--w-ink); }
 .dbox.today { outline: 2px solid var(--accent); outline-offset: -2px; }
@@ -288,6 +291,7 @@ textarea.memo { width: 100%; min-height: 88px; margin-top: 8px; font: 15px/1.55 
 @media (prefers-color-scheme: dark) { .mpl { color: #f3efe8; text-shadow: 0 0 3px #000, 0 0 3px #000; } }
 /* 목록 위 지도 카드 */
 .emap { position: relative; margin-top: 12px; overflow: hidden; }
+.emap, .mapv { isolation: isolate; } /* 지도 버튼이 위쪽 붙박이 막대를 덮지 않게 */
 .emapc { height: 240px; background: var(--fill); }
 .emap-big { position: absolute; right: 10px; top: 10px; z-index: 500; border: none; border-radius: 999px; min-height: 36px; padding: 6px 13px; font-size: 13.5px; font-weight: 800; background: var(--card); color: var(--ink); box-shadow: 0 2px 8px rgba(0, 0, 0, .2); }
 .emap-cap { padding: 9px 14px; font-size: 12.5px; color: var(--muted); }
@@ -331,3 +335,10 @@ textarea.memo { width: 100%; min-height: 88px; margin-top: 8px; font: 15px/1.55 
 #saveTrip { font-weight: 800; min-height: 44px; }
 .slot .linkbtn, .slot-x { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; }
 #saveProg:not(:empty) { display: block; margin: 6px 0; font-weight: 800; }
+
+/* 문장 속 버튼(여행용으로 저장) */
+.linkbtn { border: 0; background: none; padding: 0; font: inherit; font-weight: 700; color: var(--ink); text-decoration: underline; cursor: pointer; }
+.slot .linkbtn { padding: 0 12px; }
+@media (forced-colors: active) { [aria-selected="true"], [aria-pressed="true"], [aria-current="true"] { outline: 2px solid Highlight; outline-offset: -2px; } }
+.course-note { margin: 10px 0 12px; padding: 10px 14px; border-radius: 14px; background: var(--fill); font-size: 13.5px; line-height: 1.55; }
+.course-note a { color: inherit; font-weight: 700; }

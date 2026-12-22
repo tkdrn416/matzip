@@ -141,19 +141,41 @@
     const closedSrc = noteTxt == null ? txt : txt;
     const a = noticeParts(noteTxt == null ? txt : closedSrc, true);
     const b = noteTxt == null ? { out: [], hours: [] } : noticeParts(note, false);
+    // generic: 날짜 없이 연말연시 휴무만 적힌 곳. 휴무 칸에 '연말연시'가 있거나, 메모에 '연말 … 휴무'가 있을 때('연말 휴무 미공지'는 아님).
     // 한 문자열만 넘기면 예전처럼 휴무 구절과, 휴무 단어 없는 구간(closed 칸)을 함께 본다.
     const src = noteTxt == null ? a : { out: a.out.concat(b.out), hours: a.hours.concat(b.hours) };
     const whole = normDates(noteTxt == null ? txt : `${txt || ""} | ${note || ""}`);
-    const generic = !src.out.length && !src.hours.length && /연말연시|연말[^|.]{0,10}(휴무|휴업)/.test(whole) && !/연말연시도 영업/.test(whole);
+    const generic = !src.out.length && !src.hours.length && (/연말연시/.test(noteTxt == null ? whole : txt || "") || /연말(연시)?[^|.(]{0,30}(휴무|휴업)(?!\s*(은|는|를|일정)?\s*(미공지|미확인|없음))/.test(whole)) && !/연말연시(도|는|에도)\s*(통상|정상)?\s*영업/.test(whole);
     return { out: src.out, hours: src.hours, generic };
   }
   const inRange = (n, [s, e]) => (s <= e ? n >= s && n <= e : n >= s || n <= e);
   function hourHit(hours, n) {
     return (hours || []).find((h) => inRange(n, [h.s, h.e]));
   }
+  // 12/29~1/3은 평소 요일표만으로 '영업'이라 할 수 없다. 이 날짜를 덮는 근거가 적혀 있을 때만 확인된 것으로 본다:
+  // 그날의 시간·운영 안내, '12/31까지 영업', 또는 날짜가 적힌 연말연시 휴무(그 구간 밖은 여는 날).
+  // '연중무휴'는 연말을 빼고 쓰는 가게가 많아 근거로 치지 않는다.
+  const inYearEnd = (n) => n >= 1229 || n <= 103;
+  const NOT_FOUND = /미공지|미확인|미정|못 찾|찾지 못|못 함|없음|없다|않음|모름|추정/;
+  function yearEndSure(cl, whole, n) {
+    if (hourHit(cl.hours, n)) return true;
+    // 여러 날 구간이거나 12/31·1/1을 짚은 휴무만. '12/30은 수요일 정기휴무' 같은 하루짜리나, 부정기 휴무 가게의 1/1 휴무는 연말 안내가 아니다.
+    const irregular = /부정기/.test(whole);
+    if (cl.out.some(([a, b]) => (a !== b ? [a, b].some((v) => v >= 1220 || v <= 107) : a === 1231 || (a === 101 && !irregular)))) return true;
+    if (/연말연시(도|는|에도)\s*(통상|정상)?\s*영업/.test(whole)) return true;
+    return whole.split(/[|｜\n;·]|\.\s+/).some((c) => {
+      if (NOT_FOUND.test(c) || !/영업|운영|오픈|까지/.test(c) || /휴무|휴업/.test(c)) return false;
+      if (rangesIn(c).some((rg) => inRange(n, rg))) return true;
+      return singlesIn(c).some(([d]) => d === n) || /12\/31[^|]{0,6}까지/.test(c) && n <= 1231 && n >= 1229;
+    });
+  }
   function dayStatus(r, ds, min) {
     if (ds === "2026-12-28" && r.open_1228_lunch === "closed") return { s: "x", t: "휴무", spans: [] };
-    if (ds === "2026-12-28" && r.open_1228_lunch === "unknown") return { s: "q", t: "확인", spans: [] };
+    if (ds === "2026-12-28" && r.open_1228_lunch === "unknown") {
+      const mon = (weekOf(r) || {}).mon || []; // 평소 월요일에도 안 여는 시각이면 물어볼 것도 없다
+      if (min != null && mon.length && !mon.some((p) => min >= toMin(p[0]) && min < toMin(p[1]))) return { s: "x", t: "이 시각 휴무", spans: mon };
+      return { s: "q", t: "여는지 모름", spans: [] };
+    }
     const x = md(ds), k = W[x.w], n = x.m * 100 + x.d;
     const note = [r.hours_note, r.notice].filter(Boolean).join(" | ");
     const cl = closures(r.closed || "", note);
@@ -162,7 +184,7 @@
     let sp = hit ? [[hit.o, hit.c]] : null;
     if (!sp) {
       if (cl.out.some((rg) => inRange(n, rg))) return { s: "x", t: "연말 휴무", spans: [] };
-      if (!hw) return { s: "q", t: "확인", spans: [] };
+      if (!hw) return { s: "q", t: "여는지 모름", spans: [] };
       sp = hw[k] || [];
       if (!sp.length && x.m === 12 && /12월(은|에는|도)?\s*영업/.test(note + (r.closed || ""))) sp = W.map((d) => hw[d] || []).find((v) => v.length) || [];
       if (!sp.length) return { s: "x", t: "휴무", spans: [] };
@@ -172,30 +194,39 @@
     const t = sp.map((p) => `${p[0]}~${p[1].replace(/^2([4-9])/, (m0, h) => "0" + (+h - 4))}`).join(", ");
     const inside = min == null || sp.some((p) => min >= toMin(p[0]) && min < toMin(p[1]));
     if (!inside) return { s: "x", t: "이 시각 휴무", spans: sp };
-    if (!hit && cl.generic && x.m === 12 && x.d >= 29) return { s: "w", t: "연말 확인", h: t, spans: sp };
+    if (!hit && cl.generic && x.m === 12 && x.d >= 29) return { s: "w", t: "연말 휴무일 수도", h: t, spans: sp };
     if (r.extra && /확인/.test(r.closed || "")) return { s: "w", t: t, h: t, spans: sp };
-    return { s: "o", t: t, spans: sp };
+    // u: 평소엔 여는 요일이지만 연말 영업을 확인한 근거는 없음
+    if (inYearEnd(n) && !yearEndSure(cl, normDates([r.closed, note].filter(Boolean).join(" | ")), n)) return { s: "o", t: t, spans: sp, u: true };
+    return { s: "o", t: t, spans: sp, hit: !!hit };
+  }
+  function prevDay(ds) {
+    const d = new Date(ds + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() - 1);
+    return d.toISOString().slice(0, 10);
   }
   function openNow(r, ds, min) {
-    const st = dayStatus(r, ds);
-    const o = openNow0(r, ds, min, st);
-    if (o && st.s === "w" && o.s !== "closed") o.t += " · ⚠ 연말 확인";
+    // 전날 밤 자정 넘어 이어지는 영업(예: 18:00-26:00)이 먼저 — 오늘이 휴무여도 새벽엔 아직 열려 있다
+    const y = dayStatus(r, prevDay(ds));
+    const late = y.s !== "x" && y.s !== "q" && (y.spans || []).find((p) => toMin(p[1]) > 1440 && min < toMin(p[1]) - 1440);
+    const st = late ? y : dayStatus(r, ds);
+    const o = late ? { s: "open", t: `영업 중 · ${hm(toMin(late[1]))}까지` } : openNow0(r, ds, min, st);
+    if (o && o.s !== "closed") {
+      if (st.s === "w") o.t += " · ⚠ 연말 휴무일 수도";
+      else if (st.u) o.t += " · 평소 시간";
+    }
     return o;
   }
   function openNow0(r, ds, min, st) {
     if (st.s === "x") return { s: "closed", t: "오늘 휴무" };
-    const hw = weekOf(r); if (!hw) return null;
+    if (!weekOf(r) || st.s === "q") return null;
     const k = W[md(ds).w];
-    // 전날 밤 자정 넘어 이어지는 영업(예: 18:00-26:00)도 확인
-    const pk = W[(md(ds).w + 6) % 7];
-    const prevLate = (hw[pk] || []).find((p) => toMin(p[1]) > 1440 && min < toMin(p[1]) - 1440);
-    if (prevLate) return { s: "open", t: `영업 중 · ${hm(toMin(prevLate[1]))}까지` };
-    const spans = (hw[k] || []).map((p, i) => ({ o: toMin(p[0]), c: toMin(p[1]), lo: ((r.lo_week || {})[k] || [])[i] }));
+    // 연말 특별 시간이 적힌 날은 그 시간으로 (평소 L.O.는 쓰지 않는다)
+    const spans = (st.spans || []).map((p, i) => ({ o: toMin(p[0]), c: toMin(p[1]), lo: st.hit ? null : ((r.lo_week || {})[k] || [])[i] }));
     if (!spans.length) return { s: "closed", t: "오늘 휴무" };
     for (const sp of spans) {
       const end = sp.lo ? toMin(sp.lo) : sp.c;
       if (min < sp.o) return { s: "later", t: `${hm(sp.o)} 오픈` };
-      if (min < end) return end - min <= 60 ? { s: "soon", t: `곧 마감 · ${sp.lo ? "L.O. " : ""}${hm(end)}` } : { s: "open", t: `영업 중 · ${sp.lo ? "L.O. " : ""}${hm(end)}까지` };
+      if (min < end) return end - min <= 60 ? { s: "soon", t: `${sp.lo ? "곧 주문 마감" : "곧 마감"} · ${hm(end)}` } : { s: "open", t: `영업 중 · ${sp.lo ? "주문 " : ""}${hm(end)}까지` };
     }
     return { s: "closed", t: "오늘 영업 끝" };
   }
@@ -245,8 +276,9 @@
     return TRIP_DATES.map((ds) => {
       const st = dayStatus(r, ds, min);
       const kind = st.s === "o" ? "open" : st.s === "x" ? "closed" : "check";
-      const word = kind === "closed" ? "휴무" : kind === "check" ? "확인" : "영업";
-      return { date: ds, day: md(ds).d, kind, t: st.t, name: `12/${md(ds).d} ${word}` };
+      const off = kind === "closed" && min != null && dayStatus(r, ds).s !== "x";
+      const word = off ? "그 시각엔 안 열어요" : kind === "closed" ? "휴무" : kind === "check" ? "여는지 확인 필요" : st.u ? "평소 영업 · 연말 공지 못 찾음" : "영업";
+      return { date: ds, day: md(ds).d, kind, u: !!st.u, t: st.t, name: `12/${md(ds).d} ${word}` };
     });
   }
   function jaSnippet(text) {
@@ -390,6 +422,16 @@
     const x = md(date);
     return { date, time: t, meal, label: `${x.m}/${x.d} ${meal === "lunch" ? "점심" : "저녁"} ${t}`, hotel: hotelOn(date, t), hour: true };
   }
+  // 일정·동선 맛집에서 가게로 가는 링크. 가게 카드가 '다음 끼니'가 아니라 그 일정의 날짜·시각으로 영업을 보고, 그 끼니에 담게 한다.
+  function placeHref(id, ds, at, kind) {
+    return `./?at=${ds}T${at}${kind === "lunch" || kind === "dinner" ? "&meal=" + kind : ""}#${encodeURIComponent(id)}`;
+  }
+  function linkAt(search) {
+    const q = new URLSearchParams(search || ""), m = (q.get("at") || "").match(/^(\d{4}-\d{2}-\d{2})T([01]\d|2[0-3]):([0-5]\d)$/);
+    if (!m || !TRIP_DATES.includes(m[1])) return null;
+    const kind = q.get("meal"), x = md(m[1]), time = m[2] + ":" + m[3];
+    return { date: m[1], time, label: `${x.m}/${x.d} ${time}`, slot: MEAL_SLOTS.find((s) => s.date === m[1] && s.meal === kind) || null };
+  }
   function pickSlot(date, meal) {
     const choose = chooseSlots().filter((s) => s.date === date);
     return choose.find((s) => s.meal === meal) || choose[0] || null;
@@ -398,8 +440,8 @@
   // 12/27은 13:30 D1 버스 전 교토역 안, 12/28은 사가노 10호 도착(13:56) 뒤 토롯코 사가역 근처.
   const NAMED = {
     "2026-12-27": {
-      ids: ["kyoto-167", "kyoto-169", "kyoto-175", "kyoto-047", "kyoto-009", "kyoto-174"],
-      names: ["츠쿠모 우동", "모리타야(앱예약)", "도다이", "사이쿄야키 야마로쿠", "신푸쿠사이칸"],
+      ids: ["kyoto-167", "kyoto-169", "kyoto-175", "kyoto-174"],
+      names: ["츠쿠모 우동", "모리타야(앱예약)", "도다이"],
       region: "kyoto", lat: 34.98535, lng: 135.75877, n: "교토역",
     },
     "2026-12-28": {
@@ -565,7 +607,7 @@
     ["히츠마부시", "장어덮밥"],
     ["샤부샤부", "육수에 데치는 얇은 고기"],
     ["와라비모치", "고사리 묵"],
-    ["도라야키", "팥소 구리빵"],
+    ["도라야키", "팥소 넣은 팬케이크빵"],
     ["다이후쿠", "팥소 찹쌀떡"],
     ["오차즈케", "밥에 차를 부은 요리"],
     ["오니기리", "주먹밥"],
@@ -579,7 +621,7 @@
     ["아카시야키", "작은 문어볼"],
     ["네기야키", "파 부침"],
     ["부타타마", "돼지고기와 계란 부침"],
-    ["도테야키", "문어 전골"],
+    ["도테야키", "소 힘줄 된장조림"],
     ["모츠나베", "내장 전골"],
     ["돈코츠", "돼지뼈 육수"],
     ["츠케멘", "국물에 찍어 먹는 면"],
@@ -822,6 +864,21 @@
   }
   const PRICE_KO = { 1: "¥", 2: "¥¥", 3: "¥¥¥", 4: "¥¥¥¥" };
   function priceBand(r) { return PRICE_KO[r && r.price_level] || ""; }
+  // 1인 가격 한 토막: 끼니에 맞는 구간(점심·저녁)을 골라 '3,000~4,000엔'으로. 구간이 없으면 가격대 이름
+  const PRICE_TXT = { 1: "~2,000엔", 2: "2,000~4,000엔", 3: "4,000~10,000엔", 4: "10,000엔~" };
+  function priceRange(r, kind) {
+    const segs = String((r && r.price_note) || "").split(/\s*[·\/]\s*|\)\s*,?\s*/);
+    if (kind === "breakfast") { // 아침 값이 따로 적혀 있으면 그것만 (점심·저녁 가격대로 겁주지 않게)
+      const one = segs.map((t) => t.match(/(?:아침|조식|朝)\D*?(\d[\d,]{2,})\s*엔/) || t.match(/(\d[\d,]{2,})\s*엔\s*\(아침/)).find(Boolean);
+      if (one) return `아침 ${one[1]}엔`;
+    }
+    const want = kind === "dinner" ? /저녁|디너/ : /점심|런치|낮/, other = kind === "dinner" ? /점심|런치|낮/ : /저녁|디너/;
+    const range = (t) => { const m = t.match(/(\d[\d,]*)\s*엔?\s*[~〜–-]\s*(\d[\d,]*)\s*엔/); return m && [m[1], m[2]].map((x) => +x.replace(/,/g, "")); };
+    const hit = kind && segs.find((t) => want.test(t) && range(t)) || segs.find((t) => range(t) && !(kind && other.test(t)));
+    const up = (n) => (n % 10 === 9 ? n + 1 : n).toLocaleString("en-US");
+    if (hit) { const [a, b] = range(hit); if (a >= 100 && b > a) return `${up(a)}~${up(b)}엔`; }
+    return PRICE_TXT[r && r.price_level] || "";
+  }
   function bookBand(r) { return (r && (BOOK_KO[r.booking_type] || r.booking_type)) || ""; }
   function cardOrigin(hotel, slot) {
     const focus = slotFocus(slot);
@@ -983,7 +1040,7 @@
   }
   // 여행용으로 저장: 사이트 파일은 앱 캐시에, 사진은 앱을 고쳐도 지우지 않는 저장 캐시에, 지도 타일은 타일 캐시에 담는다.
   // 상세계획과 여행 일정 두 페이지가 같이 쓴다. onTick(done, total) 로 진행을 알린다.
-  const APP_CACHE = "matzip-v62"; // sw.js 의 CACHE 와 같아야 한다
+  const APP_CACHE = "matzip-v63"; // sw.js 의 CACHE 와 같아야 한다
   const SAVED_CACHE = "matzip-saved-v1"; // sw.js 가 업데이트 때 지우지 않는다
   async function saveForTrip(opt) {
     const photos = [...new Set((opt && opt.photos) || [])];
@@ -1069,50 +1126,84 @@
     return `지도 타일 ${saved}장${miss} · 호텔, 기온, 아라시야마, 난바, 덴포잔, 신세카이, 우메다.${road}`;
   }
 
-  // 동선 맛집: 하루 일정의 각 장소(식사 칸은 식사 시각, 나머지는 도착 시각)에서 걸어서 walk분 안이고 그 시각에 여는 곳.
-  // 식사 칸은 칸마다 조건이 맞는 곳을 모두(아침·저녁에 같은 가게가 나올 수 있음). 둘러보는 장소에는 식사 칸에 없는 곳만,
-  // 가장 가까운 한 장소에. 일정에 적힌 식사 후보(opts)는 빼고 따로 보여 준다.
-  // 닫기까지 식사 칸은 50분, 둘러보는 장소는 30분 이상 남아야 넣는다. 영업 시각을 모르는 곳(q)은 맨 뒤.
+  // 동선 맛집: 하루 일정의 각 장소(식사 칸은 식사 시각, 나머지는 도착 시각)에서 걸어서 walk분 안이고 그 시각에 들어갈 수 있는 곳.
+  // 식사 칸: 밥집만(점심·저녁엔 카페·디저트를 빼되 나폴리탄처럼 식사가 되는 메뉴는 남김). 칸마다 모두 넣어 두 끼에 같은 가게가 나올 수 있다.
+  // 둘러보는 장소: 밥때가 아니므로 간식·카페가 하나라도 있을 때만. 밥집은 snack:false 로 뒤에 붙인다. 가게는 가장 가까운 한 장소에만.
+  // 일정에 적힌 후보(meal·eat의 opts)와 피하라고 적은 곳(avoidIds)은 뺀다.
+  // 닫기까지 식사 칸 50분·둘러보는 곳 30분, 주문 마감(L.O.)까지 30분·10분은 남아야 한다. 예약해야 하는 곳(book)은 맨 뒤.
+  const SNACK_CAT = /카페|킷사텐|디저트|화과자|베이커리|타코야키|시장|길거리/;
+  const SWEET_CAT = /카페|킷사텐|디저트|화과자|베이커리|시장|길거리/;
+  const MEAL_DISH = /나폴리탄|스파게|함바그|햄버그|카레|버거/;
+  const SET_START = /일괄 시작|일제\s*(히\s*)?시작|함께 시작/; // 정해진 시각에 다 같이 시작하는 코스
   function stopTime(s) { return s.meal ? s.meal.at : s.t; }
+  function stopOpts(s) { return ((s.meal || s.eat || {}).opts || []); }
+  // 그냥 가서는 어려운 곳: 예약 필수, 또는 예약을 받는 1만 엔대 이상 가게
+  function needBook(r) { return !!r && (r.reservation === "필수" || (r.price_level === 4 && r.reservation !== "불가")); }
+  // 그 시각이 들어 있는 영업 구간의 닫는 시각과 주문 마감. 연말 특별 시간이면 평소 L.O.는 쓰지 않는다.
+  function lastCall(r, ds, st, at) {
+    const spans = (st && st.spans) || [], n = spans.findIndex((p) => at >= toMin(p[0]) && at < toMin(p[1]));
+    if (n < 0) return null;
+    const lo = st.hit ? null : ((r.lo_week || {})[W[md(ds).w]] || [])[n];
+    return { open: spans[n][0], close: spans[n][1], lo: lo && toMin(lo) > toMin(spans[n][0]) ? lo : null };
+  }
+  // 1만 엔 넘는 집(price_level 4)은 동선 추천에서 뺀다. 저녁은 비싸도 점심이 5천 엔 아래로 적혀 있으면 점심에는 남긴다.
+  function pricey(r, kind) {
+    if (!r || r.price_level !== 4) return false;
+    const m = kind === "lunch" && /(점심|런치|낮)[^·/]*?[~〜–-]\s*(\d[\d,]*)\s*엔/.exec(String(r.price_note || ""));
+    return !(m && +m[2].replace(/,/g, "") <= 5000);
+  }
+  // 영업 칩: 일정 카드와 동선 맛집이 같이 쓴다. 주문 마감을 알면 그 시각, 모르면 닫는 시각. 45분 안이면 노랑, 연말 근거가 없으면 '평소'
+  function openChip(r, ds, at) {
+    const st = dayStatus(r, ds, at);
+    if (st.s === "q") return { t: "여는지 모름", c: "w", tt: "이날 여는지 알려진 게 없어요. 가기 전에 전화로 확인하세요" };
+    if (st.s === "w") return { t: "연말 휴무일 수도", c: "w", tt: "연말연시 휴무라고만 적혀 있어요. 가기 전에 전화로 확인하세요" };
+    if (st.s === "x") return { t: st.t, c: "x", tt: st.t };
+    const e = lastCall(r, ds, st, at);
+    if (!e) return { t: "영업", c: st.u ? "u" : "o", tt: st.t };
+    const end = toMin(e.lo || e.close), late = end >= 1440 ? "새벽 " + (Math.floor(end / 60) - 24) + "시" + (end % 60 ? " " + (end % 60) + "분" : "") : hm(end);
+    return { t: `${st.u ? "평소 " : ""}${e.lo ? "주문 " : ""}~${late}`, c: end - at <= 45 ? "w" : st.u ? "u" : "o",
+      tt: `${st.u ? "평소 영업 " : "영업 "}${st.t}${e.lo ? ` · 주문 마감 ${hm(toMin(e.lo))}` : ""}${st.u ? " · 연말 공지는 못 찾았어요" : ""}` };
+  }
   function routeNear(day, list, opt) {
     const walkMax = (opt && opt.walk) || 10;
-    const listed = new Set(day.stops.flatMap((s) => (s.meal && s.meal.opts ? s.meal.opts.map((o) => o.id) : [])));
+    const listed = new Set(day.stops.flatMap((s) => stopOpts(s).map((o) => o.id).concat((s.meal && s.meal.avoidIds) || [])));
     const groups = new Map(), inMeal = new Set(), best = new Map();
-    const fits = (s, r, at, left) => {
+    const fits = (s, r, at, left, order) => {
       const st = dayStatus(r, day.d, at);
       if (st.s === "x") return null;
-      let close = null;
-      if (st.s !== "q") {
-        const sp = (st.spans || []).find((p) => at >= toMin(p[0]) && at < toMin(p[1]));
-        if (!sp || toMin(sp[1]) - at < left) return null;
-        close = sp[1];
-      }
-      return { st, close };
+      const e = lastCall(r, day.d, st, at);
+      if (e && SET_START.test([r.hours, r.hours_note].join(" ")) && at - toMin(e.open) > 10) return null;
+      if (e ? toMin(e.close) - at < left || (e.lo && toMin(e.lo) - at < order) : st.s !== "q") return null;
+      return { st, close: e ? e.close : null, lo: e ? e.lo : null };
     };
     const stops = day.stops.map((s, i) => ({ s, i })).filter(({ s }) => s.lat != null && s.k !== "air" && stopTime(s));
     const near = (s) => (list || []).filter((r) => r.lat != null && !listed.has(r.id)).map((r) => ({ r, walk: walkMin(dist(s, r)) })).filter((x) => x.walk <= walkMax);
     stops.filter(({ s }) => s.meal).forEach(({ s, i }) => {
       const at = toMin(stopTime(s));
       near(s).forEach(({ r, walk }) => {
-        const f = fits(s, r, at, 50);
+        if (pricey(r, s.meal.kind)) return;
+        if (s.meal.kind !== "breakfast" && SWEET_CAT.test(r.category || "") && !MEAL_DISH.test([r.dish, r.signature].join(" "))) return;
+        const f = fits(s, r, at, 50, 30);
         if (!f) return;
         if (!groups.has(i)) groups.set(i, []);
-        groups.get(i).push({ r, st: f.st, walk, close: f.close, i, meal: true });
+        groups.get(i).push(Object.assign({ r, walk, i, meal: true, book: needBook(r) }, f));
         inMeal.add(r.id);
       });
     });
-    stops.filter(({ s }) => !s.meal).forEach(({ s, i }) => {
+    const beforeMeal = (at) => stops.some(({ s }) => s.meal && toMin(s.meal.at) - at > 0 && toMin(s.meal.at) - at <= 45);
+    stops.filter(({ s }) => !s.meal && !beforeMeal(toMin(s.t))).forEach(({ s, i }) => {
       const at = toMin(stopTime(s));
       near(s).forEach(({ r, walk }) => {
-        if (inMeal.has(r.id)) return;
+        if (inMeal.has(r.id) || pricey(r)) return;
         const cur = best.get(r.id);
         if (cur && cur.walk <= walk) return;
-        const f = fits(s, r, at, 30);
-        if (f) best.set(r.id, { r, st: f.st, walk, close: f.close, i, meal: false });
+        const f = fits(s, r, at, 30, 10);
+        if (f) best.set(r.id, Object.assign({ r, walk, i, meal: false, book: needBook(r), snack: SNACK_CAT.test(r.category || "") }, f));
       });
     });
     best.forEach((v) => { if (!groups.has(v.i)) groups.set(v.i, []); groups.get(v.i).push(v); });
-    const rank = (x) => (x.st.s === "o" ? 0 : x.st.s === "w" ? 1 : 2);
+    groups.forEach((g, i) => { if (!day.stops[i].meal && !day.stops[i].eat && !g.some((x) => x.snack)) groups.delete(i); });
+    const rank = (x) => (x.book ? 8 : 0) + (x.snack === false ? 4 : 0) + (x.r.price_level === 3 ? 2 : 0) + (x.st.s === "o" ? 0 : x.st.s === "w" ? 1 : 2);
     groups.forEach((g) => g.sort((a, b) => rank(a) - rank(b) || (b.r.legend_level || 0) - (a.r.legend_level || 0) || a.walk - b.walk));
     return groups;
   }
@@ -1128,7 +1219,7 @@
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19 }).addTo(m);
     return false;
   }
-  window.TripLib = { esc, W, WK, routeNear, stopTime, baseLayer, canUseVectorMap, dist, walkMin, walkTxt, mTxt, md, dLabel, weekOf, closures, dayStatus, openNow, TRIP_DATES, CLOCK, MEAL_SLOTS, tripMarks, pointLine, pointJa, localPhone, yearEndUnconfirmed, mustBook, callTargets, callWhen, callSlot, callSentence, nextMeal, walkIn, openingCue, closedLabel, factsLine, chooseSlots, slotKey, slotByKey, slotOn, pickSlot, namedSlot, sweetShop, slotFocus, hereFilter, sectionKey, bestOpen, fillSlots, readMeal, writeMeal, activeMeal, ensureMeal, loadPicks, savePicks, sharePicks, applySharePicks, setPick, loadCmp, saveCmp, toggleCmp, cmpFull, commitCmp, priceBand, bookBand, slotCard, compareRows, placeMeal, orderStops, withMealStop, commitPick, legMinutes, tripTiles, missingUrls, styleExtras, saveLine, saveForTrip, saveSummary, tileJsonUrls, APP_CACHE, SAVED_CACHE, SAVE_AREAS, SHORTLIST, TILE_CAP, MEAL_LS, PICK_LS, CMP_LS, slotClosed, dayNote, earlyCard, glance, glossBare, showMealListFirst, sagaWalk, sagaLunchTight, sagaNote, sagaLunchOrder, SAGA_TOROKKO };
+  window.TripLib = { esc, W, WK, routeNear, stopTime, stopOpts, placeHref, linkAt, needBook, pricey, openChip, priceRange, baseLayer, canUseVectorMap, dist, walkMin, walkTxt, mTxt, md, dLabel, weekOf, closures, dayStatus, openNow, TRIP_DATES, CLOCK, MEAL_SLOTS, tripMarks, pointLine, pointJa, localPhone, yearEndUnconfirmed, mustBook, callTargets, callWhen, callSlot, callSentence, nextMeal, walkIn, openingCue, closedLabel, factsLine, chooseSlots, slotKey, slotByKey, slotOn, pickSlot, namedSlot, sweetShop, slotFocus, hereFilter, sectionKey, bestOpen, fillSlots, readMeal, writeMeal, activeMeal, ensureMeal, loadPicks, savePicks, sharePicks, applySharePicks, setPick, loadCmp, saveCmp, toggleCmp, cmpFull, commitCmp, priceBand, bookBand, slotCard, compareRows, placeMeal, orderStops, withMealStop, commitPick, legMinutes, tripTiles, missingUrls, styleExtras, saveLine, saveForTrip, saveSummary, tileJsonUrls, APP_CACHE, SAVED_CACHE, SAVE_AREAS, SHORTLIST, TILE_CAP, MEAL_LS, PICK_LS, CMP_LS, slotClosed, dayNote, earlyCard, glance, glossBare, showMealListFirst, sagaWalk, sagaLunchTight, sagaNote, sagaLunchOrder, SAGA_TOROKKO };
 })();
 
 /* 공통 선 아이콘 (24px, stroke). TripLib.icon("plane") → <svg> 문자열. 일정 데이터의 이모지는 iconFor 로 바꿈 */

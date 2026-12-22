@@ -441,7 +441,11 @@ button, .chip, .cta, a { touch-action: manipulation; }
 .tdots i { font-style: normal; min-width: 18px; height: 18px; border-radius: 5px; display: grid; place-items: center; font-size: 10px; font-weight: 800; background: var(--chip); color: var(--muted); }
 .tdots i.open { background: #e3f3e8; color: #11682e; }
 .tdots i.closed { background: #eee; color: #3a342c; text-decoration: line-through; }
-.tdkey { margin-left: 4px; align-self: center; font-size: 11px; font-weight: 700; color: #3a342c; white-space: nowrap; }
+.tdkey { display: inline-flex; gap: 3px; margin-left: 4px; }
+/* 목록의 가게 이름은 누르면 펼쳐지는 버튼 */
+.nmb { border: 0; background: none; padding: 0; margin: 0; font: inherit; color: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
+.tdots .tdkey i { padding: 0 5px; min-width: 0; }
+.tdots i.open.u { background: none; box-shadow: inset 0 0 0 1px #7fb491; }
 .tdots i.check { background: #fff1dc; color: #8a4b00; }
 .arrive { margin-top: 3px; font-size: 12.5px; font-weight: 800; color: #8a4b00; }
 .dish .dja { display: block; font-size: 15px; font-weight: 800; letter-spacing: 0.01em; }
@@ -454,7 +458,7 @@ button, .chip, .cta, a { touch-action: manipulation; }
 @media (prefers-color-scheme: dark) {
   .tdots i.open { background: #15301d; color: #86d39b; }
   .tdots i.closed { background: #2a2724; color: #f4efe6; }
-  .tdkey { color: #f4efe6; }
+  .tdots i.open.u { background: none; box-shadow: inset 0 0 0 1px #3f6b4b; }
   .tdots i.check { background: #3a2a12; color: #ffd28a; }
   .arrive { color: #ffd28a; }
   .leaflet-marker-icon.ko-street span { color: #ffd28a; background: rgba(30,27,23,.82); }
@@ -770,7 +774,7 @@ details[open].moreinfo > summary::before, details[open].legend > summary::before
 @media (prefers-color-scheme: dark) { .favbar { background: #3a1822; color: #ffc2d0; } .favbar button { background: #1e1b17; color: #ffc2d0; border-color: #6b2b3a; } .badge.bk-walk { background: #17301c; color: #9fdcaa; } }
 .countbar .count { flex: none; white-space: nowrap; }
 .countbar .sort { flex: 1 1 0; }
-.countbar .sort.when { max-width: none; flex: 0.8 1 0; }
+.countbar .sort.when { max-width: none; flex: 1.4 1 0; }
 .badge.dish { background: #fff0e0; color: #8a3b00; font-weight: 800; }
 .badge.dish-C { background: #f3f1ee; color: #6b665e; font-weight: 600; }
 .dishlinks { margin: 8px 0 2px; padding: 8px 10px; background: #fff7ec; border-radius: 10px; font-size: 14px; }
@@ -841,8 +845,7 @@ body.hasnav .pcard { bottom: calc(var(--tabh, 64px) + 58px + env(safe-area-inset
   .pc-photo img.food { height: 88px; }
 }
 @media (max-width: 860px) {
-  body.hasnav:not(.mapbig) .app { height: calc(100dvh - var(--tabh) - 120px); }
-  body.hasnav.listbig .list { padding-bottom: 28px; }
+  body.hasnav.listbig .list { padding-bottom: 84px; }
   .chip, .row.quick .chip, .foodbar button, .foodhint, .viewseg button, .sort, .helpbtn2 { min-height: 44px; }
   .viewseg button { padding: 10px 16px; }
   .leaflet-control-zoom a { width: 44px !important; height: 44px !important; line-height: 44px !important; font-size: 18px; }
@@ -877,3 +880,12 @@ body.hasnav .pcard { bottom: calc(var(--tabh, 64px) + 58px + env(safe-area-inset
 html.lb-on, html.lb-on body { overflow: hidden; touch-action: none; }
 html.lb-on #map { pointer-events: none; touch-action: none; }
 .lb-ghost { position: fixed; z-index: 6000; margin: 0; padding: 0; border: 0; background: transparent; touch-action: none; pointer-events: auto; }
+
+/* PC: 필터를 다 펼쳐 두면 노트북 높이에서 목록이 10px만 남는다 → 접어 두고, 펼치면 왼쪽 칸이 통째로 스크롤 */
+@media (min-width: 861px) {
+  .chip.more { display: inline-block; }
+  .secondary { display: none; }
+  body.fopen .secondary { display: flex; }
+  body.fopen .panel { overflow-y: auto; }
+  body.fopen .panel .list { overflow: visible; flex: none; }
+}

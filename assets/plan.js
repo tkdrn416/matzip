@@ -258,16 +258,16 @@
     const DARK = window.matchMedia("(prefers-color-scheme: dark)").matches;
     const glOK = window.TripLib.canUseVectorMap();
     if (glOK) {
-      const gl = L.maplibreGL({ style: `https://tiles.openfreemap.org/styles/${DARK ? "dark" : "liberty"}`, interactive: false }).addTo(mini).getMaplibreMap();
+      const gl = L.maplibreGL({ style: `https://tiles.openfreemap.org/styles/${DARK ? "dark" : "liberty"}`, interactive: false, keyboard: false }).addTo(mini).getMaplibreMap();
       gl.on("styledata", () => { try { (gl.getStyle().layers || []).forEach((ly) => { if (ly.type === "symbol" && ly.layout && ly.layout["text-field"] && JSON.stringify(ly.layout["text-field"]).includes("name")) gl.setLayoutProperty(ly.id, "text-field", ["coalesce", ["get", "name:ko"], ["get", "name:ja"], ["get", "name"], ["get", "name:en"]]); }); } catch (e) { /* */ } });
     } else L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(mini);
     if (courseMap) {
       L.control.attribution({prefix:false}).addAttribution("© OpenStreetMap" + (glOK ? " · OpenFreeMap" : "")).addTo(mini);
     }
-    hs.forEach((h) => L.marker([h.lat, h.lng], { icon: L.divIcon({ className: "", html: `<div class="mh ${h.id}">${icon("bed")}</div>`, iconSize: [30, 30], iconAnchor: [15, 15] }), interactive: false }).addTo(mini));
-    pins.forEach((s) => L.marker([s.lat, s.lng], { icon: L.divIcon({ className: "", html: `<div class="mp"></div><span class="mpl">${esc(s.n)}</span>`, iconSize: [14, 14], iconAnchor: [7, 7] }), interactive: false }).addTo(mini));
+    hs.forEach((h) => L.marker([h.lat, h.lng], { icon: L.divIcon({ className: "", html: `<div class="mh ${h.id}">${icon("bed")}</div>`, iconSize: [30, 30], iconAnchor: [15, 15] }), interactive: false, keyboard: false }).addTo(mini));
+    pins.forEach((s) => L.marker([s.lat, s.lng], { icon: L.divIcon({ className: "", html: `<div class="mp"></div><span class="mpl">${esc(s.n)}</span>`, iconSize: [14, 14], iconAnchor: [7, 7] }), interactive: false, keyboard: false }).addTo(mini));
     if (pins.length > 1) L.polyline(pins.map((s) => [s.lat, s.lng]), { color: "#c23a4b", weight: 3, opacity: .6, dashArray: "2 6" }).addTo(mini);
-    stops.forEach((s, i) => L.marker([s.lat, s.lng], { icon: L.divIcon({ className: "", html: `<div class="ms">${i + 1}</div>`, iconSize: [24, 24], iconAnchor: [12, 12] }), interactive: false }).addTo(mini));
+    stops.forEach((s, i) => L.marker([s.lat, s.lng], { icon: L.divIcon({ className: "", html: `<div class="ms">${i + 1}</div>`, iconSize: [24, 24], iconAnchor: [12, 12] }), interactive: false, keyboard: false }).addTo(mini));
     const home = hs[hs.length - 1];
     if (stops.length) L.polyline([...(home ? [[home.lat, home.lng]] : []), ...stops.map((s) => [s.lat, s.lng]), ...(home ? [[home.lat, home.lng]] : [])], { color: "#1a5fd0", weight: 3, opacity: .75, dashArray: "6 7" }).addTo(mini);
     if (hs.length === 2 && !stops.length && !pins.length) L.polyline(hs.map((h) => [h.lat, h.lng]), { color: "#c23a4b", weight: 3, opacity: .7, dashArray: "6 7" }).addTo(mini);
@@ -364,7 +364,7 @@
         <div id="mini" class="mini" aria-hidden="true"></div>
         <ol>${picked.pins.map((p,i)=>`<li><b aria-hidden="true">${i+1}</b>${esc(p.n)}</li>`).join("")}</ol>
       </section>` : showMap ? `<a class="minicard card" href="./#plan-go=${day.d}" aria-label="지도에서 이날 동선 보기">
-        <div id="mini" class="mini"></div>
+        <div id="mini" class="mini" aria-hidden="true"></div>
         <div class="mini-cap"><span>${icon("route")} ${(stops.length ? stops : day.pins).map(s=>esc(s.n)).join(" → ")}</span><b>지도 보기 ›</b></div>
       </a>` : ""}
       <div class="sec-h"><h2>${swap && !picked.airport ? "동선 팁" : "타임라인"}</h2></div>
@@ -401,9 +401,9 @@
         const href = oh ? `near.html#${oh.id}/${encodeURIComponent(r.id)}` : `./#${encodeURIComponent(r.id)}`;
         return `<li><a class="row compact" href="${href}"><span class="av">${esc((CAT[r.category] || {}).emoji || "📍")}</span>
           <span class="rb"><span class="rt"><b>${esc(r.name_ko)}</b></span><span class="rm">${r.dish ? "🍴 " + esc(r.dish) : esc(r.category)}${r.area ? " · " + esc(r.area) : ""}${r.tabelog_score ? " · 🍽 " + r.tabelog_score.toFixed(2) : ""}</span></span>
-          <span class="dds">${days.map((d) => { const st = dayStatus(r, d.d); return `<i class="dd ${st.s}" title="${dLabel(d.d)} ${esc(st.t)}">${md(d.d).d}</i>`; }).join("")}</span></a></li>`;
+          <span class="dds">${days.map((d) => { const st = dayStatus(r, d.d); return `<i class="dd ${st.u ? "u" : st.s}" role="img" aria-label="${dLabel(d.d)} ${st.u ? "평소 " : ""}${esc(st.t)}" title="${dLabel(d.d)} ${st.u ? "평소 " : ""}${esc(st.t)}">${md(d.d).d}</i>`; }).join("")}</span></a></li>`;
       }).join("")}</ul>`;
-    }).join("") + '<p class="note-s">초록 = 영업 · 회색 줄 = 휴무 · 노랑 = 확인 필요. 누르면 호텔 근처(우리 추천 가게) 또는 맛집 지도에서 열려요.</p>';
+    }).join("") + '<p class="note-s">초록 = 영업 · 테두리만 = 평소엔 여는 날(연말 공지는 못 찾음) · 회색 줄 = 휴무 · 노랑 = 확인 필요. 누르면 호텔 근처(우리 추천 가게) 또는 맛집 지도에서 열려요.</p>';
   }
 
   // ---------- 준비
@@ -434,14 +434,14 @@
       <div class="hrow">${HOTELS.map(h=>`<div class="hc ${h.id}"><span>${esc(h.city)} · ${esc(h.when)}</span><b>${esc(h.name)}</b><em>체크아웃 ${esc(h.checkout)}</em></div>`).join("")}</div>
       <div class="sec-h"><h2>출발 전 체크</h2><small>${checks.filter(c => ckOn(c.key)).length}/${checks.length}</small></div>
       <ul class="list card ck">${checks.map(({key,text}) => `<li class="${ckOn(key) ? "done" : ""}"><label><input type="checkbox" data-check="${key}" ${ckOn(key) ? "checked" : ""}><span>${esc(text)}</span></label></li>`).join("")}</ul>
-      ${callGroups.length ? `<div class="sec-h"><h2>고른 칸에 걸 전화</h2><small>예약 필수 · 예약 권장 · 연말 확인</small></div>
-      <div class="card pad partyline"><label>인원 <select id="party" aria-label="인원">${[1, 2, 3, 4, 5, 6].map((n) => `<option value="${n}"${n === party ? " selected" : ""}>${n}</option>`).join("")}</select>명</label><span>문장은 그 집 영업 안의 시각과 인원을 넣은 일본어예요. 복사해서 전화 전에 읽으면 됩니다.</span></div>
+      ${callGroups.length ? `<div class="sec-h"><h2>고른 칸에 걸 전화</h2><small>예약 필수 · 예약 권장 · 연말에 여는지 확인</small></div>
+      <div class="card pad partyline"><label>인원 <select id="party" aria-label="인원">${[1, 2, 3, 4, 5, 6].map((n) => `<option value="${n}"${n === party ? " selected" : ""}>${n}</option>`).join("")}</select>명</label><span>문장은 그 집 영업 안의 시각과 인원을 넣은 일본어예요. 복사해서 전화할 때 읽거나, 호텔 프런트에 문장을 보여 주고 전화를 부탁해도 돼요.</span></div>
       ${callGroups.map((g) => `<div class="sec-h"><h2>${esc(g.slot.label)}</h2><small>${g.rows.length}곳</small></div><ul class="list card calls">${g.rows.map((r) => {
-        const why = r.reservation === "필수" ? "예약 필수" : r.reservation === "권장" ? "예약 권장" : "연말 확인";
+        const why = r.reservation === "필수" ? "예약 필수" : r.reservation === "권장" ? "예약 권장" : "연말에 여는지 확인";
         const pickedKey = Object.keys(picks).find((k) => picks[k] === r.id);
         const sent = window.TripLib.callSentence(r, party, pickedKey ? TripLib.slotByKey(pickedKey) : null);
         const ja = window.TripLib.pointJa(r);
-        return `<li><div class="call"><div><b>${esc(r.name_ko)}</b><span class="rm">${why}${r.dish ? " · 🍴 " + esc(r.dish) : ""}${ja ? " · " + esc(ja) : ""}</span><p class="sent">${esc(sent)}</p></div><a href="tel:${esc(String(r.phone).replace(/[^\d+]/g, ""))}">📞 ${esc(window.TripLib.localPhone(r.phone))}</a></div></li>`;
+        return `<li><div class="call"><div><b>${esc(r.name_ko)}</b><span class="rm">${why}${r.dish ? " · 🍴 " + esc(r.dish) : ""}${ja ? " · " + esc(ja) : ""}</span><p class="sent" lang="ja">${esc(sent)}</p></div><a href="tel:${esc(String(r.phone).replace(/[^\d+]/g, ""))}">📞 ${esc(window.TripLib.localPhone(r.phone))}</a></div></li>`;
       }).join("")}</ul>`).join("")}` : ""}
       <div class="sec-h"><h2>이동 요약</h2></div>
       <ul class="list card mv">${P.moves.map(([a, b]) => `<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join("")}</ul>
@@ -449,7 +449,14 @@
       <p class="note-s">숙소를 어떻게 골랐는지(권역 추천·가격 비교)는 <a href="hotels.html">숙소 비교 기록</a>에 남겨 뒀어요.</p>`;
   }
 
-  function render(scrollTop) {
+  function keepFocus(draw) {
+    const el = document.activeElement, d = el && el !== document.body && el.dataset;
+    const key = d && Object.keys(d)[0], sel = key && `[data-${key.replace(/[A-Z]/g, (c) => "-" + c.toLowerCase())}="${CSS.escape(d[key])}"]`;
+    draw();
+    if (sel && !el.isConnected) { const next = document.querySelector(sel); if (next) next.focus({ preventScroll: true }); }
+  }
+  function render(scrollTop) { keepFocus(() => paint(scrollTop)); }
+  function paint(scrollTop) {
     document.body.classList.toggle("browsing-courses", S.tab === "courses");
     loadPlacesIfNeeded();
     renderBar();
@@ -496,14 +503,15 @@
     const day = courseVariant(S.courseDay, options);
     const previous = readSaved()[day.date];
     const next = previous === day.id ? undefined : day.id;
+    if (next && button.dataset.fixed && !confirm(`${dLabel(day.date)}에는 ${button.dataset.fixed} 예약이 있어요.\n상세계획의 이날을 "${day.name}" 코스로 바꿀까요? (여행 일정 페이지는 그대로예요)`)) return;
     if (!writeCourse(day.date, next)) return;
     setDay(day.date);
     refreshCourse(button, "[data-save-course]");
     if (!previous) {
-      toast(dLabel(day.date) + " · " + day.name + " 저장");
+      toast(dLabel(day.date) + " · " + day.name + " 코스로 바꿨어요 (내 폰에만)");
       return;
     }
-    toast(next ? day.name + " 코스로 변경" : "일정에서 뺐어요", () => {
+    toast(next ? day.name + " 코스로 변경" : "원래 일정으로 돌렸어요", () => {
       if (readSaved()[day.date] !== next) { toast("이미 다른 코스를 저장했어요."); return; }
       if (!writeCourse(day.date, previous)) return;
       if (S.tab === "courses" && S.courseDay.date === day.date) openDayCourse(day.date);
@@ -636,7 +644,7 @@
     if (k == null) return;
     ckSaved[k] = e.target.checked; ls.set(CHECK, ckSaved);
     e.target.closest("li").classList.toggle("done", e.target.checked);
-    if (S.tab === "prep") renderPrep();
+    if (S.tab === "prep") { renderPrep(); const box = document.querySelector(`[data-check="${CSS.escape(k)}"]`); if (box) box.focus({ preventScroll: true }); }
   });
   // 일정: 옆으로 넘겨 날짜 이동
   (() => {

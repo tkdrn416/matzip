@@ -131,28 +131,38 @@ async function main() {
     const meal = await page.evaluate(() => {
       const opts = [...document.querySelectorAll("#s-2026-12-29-9 .opt")];
       return {
+        n: opts.length,
         first: opts[0].querySelector(".st").textContent,
         firstCls: opts[0].querySelector(".st").className,
-        last: opts[2].querySelector(".st").className,
+        ask: document.querySelectorAll("#s-2026-12-28-8 .opt")[1].querySelector(".st").className,
+        prices: [...document.querySelectorAll(".opt .meta")].filter((m) => /\d,\d{3}엔/.test(m.textContent)).length,
+        ways: [...document.querySelectorAll(".leg .ways li")].map((li) => li.textContent.trim()),
+        icons: [...document.querySelectorAll(".leg .ways li svg")].length,
         walk: opts[0].querySelector(".meta").textContent,
         thumbs: document.querySelectorAll(".opt img.th").length,
-        href: opts[2].querySelector("a").getAttribute("href"),
+        href: opts[0].querySelector("a").getAttribute("href"),
       };
     });
-    assert.strictEqual(meal.first, "~20:00");
-    assert.ok(/\bw\b/.test(meal.firstCls), "곧 닫는 집은 노란색 " + meal.firstCls);
-    assert.ok(/\bo\b/.test(meal.last), meal.last);
+    assert.strictEqual(meal.n, 2);
+    // 연말에 여는지 공지를 못 찾은 집은 초록이 아니라 '평소 …'로 (평소 영업시간일 뿐)
+    assert.strictEqual(meal.first, "평소 주문 ~22:00");
+    assert.ok(/\bu\b/.test(meal.firstCls), "평소 영업은 테두리만 " + meal.firstCls);
+    assert.ok(/\bw\b/.test(meal.ask), "여는지 모르는 집은 노란색 " + meal.ask);
+    assert.ok(meal.prices >= 40, "가격 표시 " + meal.prices);
+    // 덜 기다리고 타는 법: 청수사 택시·버스, 기온 → 호텔, 교토 → 난바
+    assert.ok(meal.ways.length >= 5 && meal.ways.some((t) => t.includes("요루버스")) && meal.ways.some((t) => t.includes("니시우메다")), meal.ways.join(" / "));
+    assert.strictEqual(meal.icons, meal.ways.length);
     // 노란 영업 칩은 글자 폭만큼(설명 줄과 클래스가 섞이지 않게)
     const chipW = await page.evaluate(() => { const o = document.querySelector("#s-2026-12-29-9 .opt"); return [o.querySelector(".st").getBoundingClientRect().width, o.querySelector(".ot").getBoundingClientRect().width]; });
-    assert.ok(chipW[0] < chipW[1] / 2, "칩 폭 " + chipW);
+    assert.ok(chipW[0] < chipW[1] * 0.8, "칩 폭 " + chipW);
     assert.ok(/걸어서 \d+분/.test(meal.walk), meal.walk);
     assert.ok(meal.thumbs >= 25, "사진 " + meal.thumbs);
-    assert.strictEqual(meal.href, "./#osaka-052");
+    assert.strictEqual(meal.href, "./?at=2026-12-29T19:45&meal=dinner#osaka-052"); // 지도에서도 그 시각 영업으로
     // 후보 밖 근처 맛집은 동선 맛집 탭으로: 개수는 그 탭과 같은 계산
     const more = await page.evaluate(() => {
       const a = document.querySelector("#s-2026-12-27-9 .more-link");
       const day = window.MATZIP_ITINERARY.days[0];
-      const g = window.TripLib.routeNear(day, window.MATZIP.restaurants).get(9) || [];
+      const g = (window.TripLib.routeNear(day, window.MATZIP.restaurants).get(9) || []).filter((x) => !x.book);
       return { href: a.getAttribute("href"), txt: a.textContent.replace(/\s+/g, " "), n: g.length };
     });
     assert.strictEqual(more.href, "route.html#2026-12-27/9");

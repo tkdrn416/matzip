@@ -54,6 +54,19 @@ IT.days.forEach((day) => {
       // 길찾기 버튼이 실제로 그려지도록: 앞 일정과 이 일정 모두 일본어 이름이 있어야 한다
       if (s.go.dir !== false) assert.ok(i > 0 && day.stops[i - 1].ja && s.ja, where(s) + " 길찾기 이름");
     }
+    if (s.eat) {
+      assert.ok(!s.meal && s.lat != null && mins(s.eat.at) >= mins(s.t) && mins(s.eat.at) <= mins(s.e || s.t), where(s) + " 먼저 먹기");
+      s.eat.opts.forEach((o) => {
+        const r = BY.get(o.id);
+        assert.ok(r && r.name_ko === o.n, o.id);
+        assert.ok(T.walkMin(T.dist(s, r)) <= 10, o.n + " 도보");
+        assert.notStrictEqual(T.dayStatus(r, day.d, mins(s.eat.at)).s, "x", o.n + " 휴무");
+      });
+    }
+    ((s.meal && s.meal.avoidIds) || []).forEach((id) => {
+      assert.ok(BY.get(id), where(s) + " 피할 곳 " + id);
+      assert.ok(!(s.meal.opts || []).some((o) => o.id === id), where(s) + " 피하라면서 후보에 넣음 " + id);
+    });
     if (s.meal) {
       const m = s.meal;
       assert.ok(["breakfast", "lunch", "dinner"].includes(m.kind), where(s));

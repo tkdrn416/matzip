@@ -204,7 +204,7 @@
       "dish_confidence": "high"
     },
     "osaka-283": {
-      "dish": "시오 라멘 · 노산인 츠케멘 (魯山人つけ麺)",
+      "dish": "시오 라멘 · 로산진 츠케멘 (魯山人つけ麺)",
       "dish_ja": "魯山人つけ麺",
       "dish_confidence": "high"
     },
@@ -272,7 +272,7 @@
       "dish_confidence": "high"
     },
     "kyoto-091": {
-      "dish": "후카히레 스가니 (フカヒレ姿煮)",
+      "dish": "상어지느러미 통찜 (フカヒレ姿煮)",
       "dish_ja": "フカヒレ姿煮",
       "dish_confidence": "medium"
     },
@@ -529,7 +529,7 @@
       "note": "타베로그 리뷰 제목이 鶏白湯ラーメン. 이 환경에서는 타베로그가 열리지 않아 인용문으로 반영. https://tabelog.com/osaka/A2701/A270104/27092793/"
     },
     "osaka-122": {
-      "dish": "소시구레니동 (牛しぐれ煮)",
+      "dish": "소고기 생강조림 (牛しぐれ煮)",
       "dish_ja": "牛しぐれ煮",
       "dish_confidence": "high",
       "note": "코스기가 명물을 「牛時雨煮」라고 한다. https://gourmet999.com/archives/2405inaya.html"
@@ -660,7 +660,7 @@
       "note": "코스기: 「ペルシュウ。cenciに来たらこれを食べずには帰れません」. https://ebisu-gourmet.blog.jp/archives/52027782.html"
     },
     "kyoto-110": {
-      "dish": "후카히레 스가니 (フカヒレ姿煮)",
+      "dish": "상어지느러미 통찜 (フカヒレ姿煮)",
       "dish_ja": "フカヒレ姿煮",
       "dish_confidence": "high",
       "note": "재개 공지에 「フカヒレ姿煮」가 있다. http://kyoseika.com/?p=604"
@@ -798,7 +798,7 @@
       "dish_ja": "熟成陳皮 漆黒酢牛"
     },
     "osaka-166": {
-      "dish": "후카히레 스가니 (フカヒレの姿煮)",
+      "dish": "상어지느러미 통찜 (フカヒレの姿煮)",
       "dish_confidence": "high",
       "note": "가게 페이지가 気仙沼産ふかひれ를 반드시 먹을 한 접시라고 한다. https://opusone.gorp.jp/",
       "dish_ja": "フカヒレの姿煮"
@@ -888,7 +888,7 @@
       "dish_ja": "カダイフ"
     },
     "kobe-002": {
-      "dish": "후카히레 스가니 (ふかひれの姿煮)",
+      "dish": "상어지느러미 통찜 (ふかひれの姿煮)",
       "dish_confidence": "high",
       "note": "고베코가 気仙沼産ふかひれの姿煮込み를 전통 간판이라고 한다. https://kobecco.hpg.co.jp/30338/",
       "dish_ja": "ふかひれの姿煮"
@@ -994,6 +994,25 @@
       "dish_ja": "宇治茶ラテ",
       "dish_confidence": "high",
       "serves": null
+    },
+    "osaka-292": {
+      "dish": "가스 우동 · 유부 우동",
+      "dish_ja": "油かすうどん・きつねうどん",
+      "dish_confidence": "high",
+      "note": "油かす는 소 곱창을 튀겨 기름을 뺀 것."
+    },
+    "osaka-097": {
+      "dish": "큰 문어 타코야키",
+      "dish_confidence": "high"
+    },
+    "osaka-258": {
+      "dish": "천엽 회 · 모츠나베",
+      "dish_confidence": "high",
+      "note": "타베로그 영어 메뉴의 omasum(센마이)을 음차했던 것을 고침."
+    },
+    "osaka-265": {
+      "dish": "참다랑어 · 스시 · 일본술",
+      "dish_confidence": "high"
     }
   }
 }

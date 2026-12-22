@@ -41,7 +41,7 @@
   let H = null, ITEMS = [], REST = [], SECS = [];
 
   // ---------- 판단 도우미
-  function bookKind(r) { if (r.extra) return null; if (r.reservation === "필수") return "must"; if (r.reservation === "권장") return "rec"; return "walk"; }
+  function bookKind(r) { if (r.extra) return null; if (r.reservation === "필수") return "must"; if (r.reservation === "권장" || TripLib.needBook(r)) return "rec"; return "walk"; }
   function bookPill(r) {
     const k = bookKind(r);
     if (!k) return "";
@@ -64,7 +64,10 @@
     return long.includes(short) && short.length >= long.length * 0.55;
   };
   const mins = (t) => { const [h, m] = String(t || "0:0").split(":").map((n) => +n || 0); return h * 60 + m; };
+  // 아침 추천은 점심·저녁 칸 시각이 아니라 08:00에 여는지로 본다
+  const MORNING = () => new Set(SECS.filter((s) => s.k === "morning").flatMap((s) => s.items.map((it) => it.id)));
   function statusAt(r, date) {
+    if (S.meal && S.meal.date === date && MORNING().has(r.id)) { const whole = dayStatus(r, date); return whole.s === "x" ? whole : (dayStatus(r, date, 480).s === "x" ? whole : dayStatus(r, date, 480)); }
     const min = S.meal && S.meal.date === date ? mins(S.meal.time) : null;
     return dayStatus(r, date, min);
   }
@@ -79,7 +82,7 @@
     if (S.date) {
       const st = sts.find((x) => x.d === S.date) || { s: "q", t: "확인" };
       const ye = st.s === "w";
-      return `<span class="pill ${st.s}${ye ? " ye" : ""}">${st.s === "o" ? "영업 " + esc(st.t) : st.s === "x" ? `${dLabel(S.date)} 휴무` : "⚠ " + esc(st.t)}</span>`;
+      return `<span class="pill ${st.u ? "u" : st.s}${ye ? " ye" : ""}">${st.s === "o" ? (st.u ? "평소 " : "영업 ") + esc(st.t) : st.s === "x" ? `${dLabel(S.date)} 휴무` : "⚠ " + esc(st.t)}</span>`;
     }
     const ex = sts.filter((x) => x.s !== "o"), ok = sts.filter((x) => x.s === "o");
     const out = [];
@@ -90,7 +93,7 @@
     }
     const xs = ex.filter((x) => x.s === "x"), ws = ex.filter((x) => x.s !== "x");
     if (xs.length) out.unshift(`<span class="pill x">${xs.map((x) => md(x.d).d).join("·")}일 휴무</span>`);
-    if (ws.length) out.push(`<span class="pill w">⚠ ${ws.map((x) => md(x.d).d).join("·")}일 확인</span>`);
+    if (ws.length) out.push(`<span class="pill w">⚠ ${ws.map((x) => md(x.d).d).join("·")}일 여는지 모름</span>`);
     return out.join("");
   }
   // 지도 영역: 사용자가 지도를 움직이면 그 안에 보이는 곳만 목록에 (S.bounds), 지도 위치는 S.mapView 로 유지
@@ -111,7 +114,7 @@
       ITEMS.push({ r: BY.get(it.id), note: it.note, sec: s.k, no, color: SEC_COLOR[s.k] || "#555" });
     }));
     REST = D.restaurants.filter((r) => r.region === H.region && !used.has(r.id) && r.lat && dist(H, r) <= NEAR_M)
-      .sort((a, b) => (b.legend_level || 0) - (a.legend_level || 0) || (b.tabelog_score || 0) - (a.tabelog_score || 0))
+      .sort((a, b) => (a.price_level === 4) - (b.price_level === 4) || (b.legend_level || 0) - (a.legend_level || 0) || (b.tabelog_score || 0) - (a.tabelog_score || 0))
       .map((r) => ({ r, note: "", sec: "rest", no: null, color: SEC_COLOR.rest }));
     S.bounds = null; S.mapView = null;
   }
@@ -143,7 +146,7 @@
       <span class="csep" aria-hidden="true"></span>
       ${SORTS.map(([k, t]) => `<button type="button" class="chip soc" data-sort="${k}" aria-pressed="${S.sort === k}">${t}</button>`).join("")}</div>
       ${S.lv ? '<p class="note-s">★★★ 필수 레전드(타베로그 3.80+·미쉐린 별·Tabelog Award) · ★★ 강력 추천(3.60+·백명점·빕구르망) · ★ 추천. 별이 없는 DB 밖 카페는 빠져요.</p>' : ""}
-      ${S.date && ITEMS.concat(REST).some((it) => visible(it.r) && statusAt(it.r, S.date).s === "w") ? '<p class="note-s ye-note">⚠ 연말 확인은 날짜 없이 ‘연말연시 휴무’만 적힌 곳입니다. 그날 목록에 남겨 두었으니 가기 전 전화로 확인하세요.</p>' : ""}`;
+      ${S.date && ITEMS.concat(REST).some((it) => visible(it.r) && statusAt(it.r, S.date).s === "w") ? '<p class="note-s ye-note">⚠ ‘연말 휴무일 수도’는 날짜 없이 ‘연말연시 휴무’만 적힌 곳입니다. 그날 목록에 남겨 두었으니 가기 전 전화로 확인하세요.</p>' : ""}`;
   }
   function renderBar() {
     $("city").innerHTML = HOTELS.map((h) => `<button type="button" role="tab" data-city="${esc(h.id)}" aria-selected="${h.id === S.hid}">${esc(h.city)}<small>${esc(h.when.replace(/\s*\d박$/, ""))}</small></button>`).join("");
@@ -255,7 +258,7 @@
       placed.push(ll); pts.push([ll.lat, ll.lng]);
       const html = it.no ? `<div class="npin" style="background:${it.color}">${it.no}</div>` : `<div class="npin sm">${esc((CAT[it.r.category] || { emoji: "📍" }).emoji)}</div>`;
       L.marker(ll, { icon: L.divIcon({ className: "", html, iconSize: it.no ? [28, 28] : [24, 24], iconAnchor: it.no ? [14, 14] : [12, 12] }), zIndexOffset: it.no ? 100 : 0, title: it.r.name_ko })
-        .on("click", () => openSheet(it.r.id)).addTo(g);
+        .on("click", () => openSheet(it.r.id)).on("keypress", (e) => { if (e.originalEvent && /^(Enter| )$/.test(e.originalEvent.key)) openSheet(it.r.id); }).addTo(g);
     });
     return pts;
   }
@@ -296,7 +299,8 @@
   function render() { renderBar(); S.view === "map" ? renderMap() : renderList(); }
 
   // ---------- 하단 시트
-  let sheetOpen = false;
+  let sheetOpen = false, opener = ""; // opener: 시트를 연 줄. 닫으면 그 줄로 초점을 돌려준다
+  function behind(on) { [$("main"), $("bar"), document.querySelector(".gnav")].forEach((el) => { if (el) el.inert = on; }); }
   function mealButtons(r) {
     const slot = S.meal;
     if (!slot || r.extra || !window.TripLib) return "";
@@ -347,7 +351,7 @@
       <div class="smap" id="smap" aria-label="호텔에서 가게까지"></div>
       <div class="cta2"><a class="btn pri" href="${esc(dirUrl(r))}" target="_blank" rel="noopener">🧭 길찾기</a>${second}</div>
       <div class="sh-lbl">우리 날짜</div>
-      <div class="dgrid">${sts.map((st) => `<div class="dbox ${st.s}${st.d === jst ? " today" : ""}"><b>${dLabel(st.d)}${st.d === jst ? " · 오늘" : ""}</b>${st.s === "x" ? "✖ " : st.s === "o" ? "" : "⚠ "}${esc(st.t)}</div>`).join("")}</div>
+      <div class="dgrid">${sts.map((st) => `<div class="dbox ${st.u ? "u" : st.s}${st.d === jst ? " today" : ""}"><b>${dLabel(st.d)}${st.d === jst ? " · 오늘" : ""}</b>${st.s === "x" ? "✖ " : st.u ? "평소 " : st.s === "o" ? "" : "⚠ "}${esc(st.t)}</div>`).join("")}</div>${sts.some((st) => st.u) ? '<p class="note-s">‘평소’는 평소 영업시간이에요. 연말에 쉬는지 적힌 곳을 못 찾았으니 가기 전에 전화해 보세요.</p>' : ""}
       <div class="sh-lbl">영업·위치</div>
       <div class="kv"><div>🕐 ${esc(r.hours || "영업시간 확인")}</div>${r.closed ? `<div>🚫 휴무: ${esc(r.closed)}</div>` : ""}${r.station ? `<div>🚉 ${esc(r.station)}</div>` : ""}<div>💴 ${esc(r.price_note && r.price_note.toLowerCase() !== "unknown" ? r.price_note : "확인 필요")}</div>${r.tips && !it.note ? `<div>💡 ${esc(r.tips)}</div>` : ""}</div>
       <div class="links">
@@ -357,7 +361,13 @@
         ${r.tabelog_url ? `<a href="${esc(r.tabelog_url.replace("tabelog.com/", "tabelog.com/kr/"))}" target="_blank" rel="noopener">타베로그 (한국어)</a>` : ""}
         ${r.src ? `<a href="${esc(r.src)}" target="_blank" rel="noopener">정보 출처</a>` : ""}
       </div>`;
+    if (!sheetOpen) opener = document.activeElement && document.activeElement.closest ? (document.activeElement.closest("[data-open]") || {}).dataset?.open || "" : "";
     $("scrim").hidden = false; $("sheet").hidden = false;
+    behind(true);
+    const head = $("sheetBody").querySelector("h3");
+    head.id = "sheetName"; head.tabIndex = -1;
+    $("sheet").setAttribute("aria-labelledby", "sheetName");
+    head.focus({ preventScroll: true });
     $("sheet").querySelector(".sc").scrollTop = 0;
     requestAnimationFrame(() => { $("scrim").classList.add("on"); $("sheet").classList.add("on"); });
     drawSheetMap(it);
@@ -393,6 +403,9 @@
   function closeSheet(viaPop) {
     if (!sheetOpen) return;
     sheetOpen = false;
+    behind(false);
+    const back = opener && document.querySelector(`[data-open="${CSS.escape(opener)}"]`);
+    if (back) back.focus({ preventScroll: true });
     $("scrim").classList.remove("on"); $("sheet").classList.remove("on"); $("sheet").style.transform = "";
     setTimeout(() => { if (!sheetOpen) { $("scrim").hidden = true; $("sheet").hidden = true; } }, 260);
     if (!viaPop && history.state && history.state.sheet) history.back();

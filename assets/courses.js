@@ -5,6 +5,7 @@
   const { timetable, clock, lengthText, dayVariants, courseVariant, canAdjust, airportAdvice } = window.CourseTime;
   const courses = window.MATZIP_COURSES;
 
+  const FIXED = { "2026-12-29": "가이유칸 10:15 입장", "2026-12-31": "라피트 14:05" };
   function directions(link, label) {
     if (!link) return "";
     const {points, mode} = link;
@@ -170,7 +171,9 @@
     const picked = saved[day.date] === day.id;
     const items = dayOptions(course,selected);
     const duration = t ? clock(t.start)+" – "+clock(t.end) : day.duration;
+    const fixed = FIXED[day.date];
     return `<section class="courses" data-city="${day.id}" data-album="${day.photos.join(" ")}">
+      <p class="course-note"><b>정해진 일정이 아니에요.</b> 날씨나 기분에 따라 바꾸고 싶을 때 볼 다른 코스예요. 우리 일정은 <a href="trip.html#day-${day.date}">여행 일정</a>에 있어요.</p>
       ${overview(course,selected,options,saved)}
       <div class="course-detail" id="courseDetail" aria-labelledby="courseTitle" tabindex="-1">
         <div class="course-preview">
@@ -181,8 +184,8 @@
               <button type="button" data-timeline aria-controls="courseTimeline" aria-label="시간표 보기 · ${esc(duration)}">
                 <b>${esc(duration)} ↓</b><span>${icon("walk")} ${esc(day.pace)}</span>
               </button>
-              <button type="button" data-save-course aria-pressed="${picked}" ${picked ? 'aria-label="저장됨 · 일정에서 빼기" title="일정에서 빼기"' : ""}>
-                ${picked ? icon("check")+" 저장됨" : saved[day.date] ? "일정 바꾸기" : "＋ 일정에 담기"}
+              <button type="button" data-save-course aria-pressed="${picked}" data-fixed="${esc(fixed || "")}">
+                ${picked ? "↩ 원래 일정으로" : "이 코스로 바꾸기"}
               </button>
             </div>
             ${day.airport ? airportPanel(flight,day) : ""}
@@ -195,5 +198,6 @@
       <p class="note-s">일본 현지 시각 기준 예상 일정입니다. 연말 운영 시간은 방문 전에 확인하세요.</p>
     </section>`;
   }
+  // 이미 예약한 것이 있는 날. 코스로 바꾸기 전에 알려 준다.
   window.renderCourses = renderCourses;
 })();

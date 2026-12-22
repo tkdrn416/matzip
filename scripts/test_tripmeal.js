@@ -3,7 +3,7 @@ const assert = require("assert");
 const fs = require("fs");
 const vm = require("vm");
 const window = {};
-vm.runInNewContext(fs.readFileSync("assets/trip-lib.js", "utf8"), { window, console });
+vm.runInNewContext(fs.readFileSync("assets/trip-lib.js", "utf8"), { window, console, URLSearchParams });
 const T = window.TripLib;
 
 const tueOff = {
@@ -60,7 +60,29 @@ assert.strictEqual(T.dayStatus(bare, "2026-12-30").s, "o");
 const stays = { hours_week: yearEnd.hours_week, hours_note: "무휴, 연말연시도 영업" };
 assert.strictEqual(T.dayStatus(stays, "2026-12-29").s, "o");
 assert.strictEqual(T.dayStatus(yearEnd, "2026-12-29").s, "w");
-assert.strictEqual(T.dayStatus(yearEnd, "2026-12-29").t, "연말 확인");
+assert.strictEqual(T.dayStatus(yearEnd, "2026-12-29").t, "연말 휴무일 수도");
+// 연말(12/29~)에 연다는 근거가 있을 때만 확인된 영업(u 없음), 아니면 '평소 시간'(u)
+{
+  const wk = Object.fromEntries(["mon", "tue", "wed", "thu", "fri", "sat", "sun"].map((k) => [k, [["11:00", "22:00"]]]));
+  const u = (x, d) => { const st = T.dayStatus(Object.assign({ hours_week: wk }, x), d); return st.s + (st.u ? "?" : ""); };
+  assert.strictEqual(u({}, "2026-12-28"), "o");
+  assert.strictEqual(u({}, "2026-12-29"), "o?");
+  assert.strictEqual(u({ closed: "연중무휴" }, "2026-12-30"), "o?");
+  assert.strictEqual(u({ closed: "1/1만 휴무" }, "2026-12-31"), "o");
+  assert.strictEqual(u({ closed: "부정기(1월 1일 휴무)" }, "2026-12-31"), "o?");
+  assert.strictEqual(u({ closed: "12/31~1/3" }, "2026-12-30"), "o");
+  assert.strictEqual(u({ closed: "12/31~1/3" }, "2026-12-31"), "x");
+  assert.strictEqual(u({ notice: "연말 영업 정보 없음 (12/27–12/31 공지를 찾지 못함)" }, "2026-12-29"), "o?");
+  assert.strictEqual(u({ notice: "12/30(수)은 정기휴무" }, "2026-12-31"), "o?");
+  assert.strictEqual(u({ notice: "12/31(목)까지 영업" }, "2026-12-29"), "o");
+  // openNow: 연말 특별 시간, 그리고 휴무일 새벽에도 전날 밤 영업이 이어지는 곳
+  const sp = { hours_week: wk, hours_note: "12/31 단축 영업 11:00~18:00" };
+  assert.strictEqual(T.openNow(sp, "2026-12-31", 17 * 60).t, "곧 마감 · 18:00");
+  assert.strictEqual(T.openNow(sp, "2026-12-31", 19 * 60).s, "closed");
+  const late = { hours_week: Object.assign({}, wk, { mon: [["18:00", "26:00"]], tue: [] }) };
+  assert.strictEqual(T.openNow(late, "2026-12-29", 60).s, "open");
+  assert.strictEqual(T.openNow(late, "2026-12-29", 180).s, "closed");
+}
 
 const lunchOnly = { hours_week: { sun: [["11:00", "15:00"]], mon: [["11:00", "15:00"]], tue: [["11:00", "15:00"]], wed: [["11:00", "15:00"]], thu: [["11:00", "15:00"]], fri: [["11:00", "15:00"]], sat: [["11:00", "15:00"]] } };
 assert.strictEqual(T.tripMarks(lunchOnly, 19 * 60).every((m) => m.kind === "closed"), true);
@@ -440,9 +462,9 @@ assert.ok(String(slimDaizen.price_note).includes("엔"));
   assert.strictEqual(T.earlyCard(slim, T.slotOn(when, "lunch")).when, T.earlyCard(full, T.slotOn(when, "lunch")).when, id);
 });
 assert.ok(T.earlyCard(loadPlace("kyoto-188"), T.slotOn("2026-12-28", "lunch")).when.includes("휴무"));
-assert.ok(T.earlyCard(loadPlace("kyoto-177"), T.slotOn("2026-12-28", "lunch")).when.includes("확인"));
-assert.ok(T.earlyCard(loadPlace("kyoto-185"), T.slotOn("2026-12-28", "lunch")).when.includes("확인"));
-assert.ok(T.earlyCard(loadPlace("kyoto-179"), T.slotOn("2026-12-28", "lunch")).when.includes("확인"));
+assert.ok(T.earlyCard(loadPlace("kyoto-177"), T.slotOn("2026-12-28", "lunch")).when.includes("여는지 모름"));
+assert.ok(T.earlyCard(loadPlace("kyoto-185"), T.slotOn("2026-12-28", "lunch")).when.includes("여는지 모름"));
+assert.ok(T.earlyCard(loadPlace("kyoto-179"), T.slotOn("2026-12-28", "lunch")).when.includes("여는지 모름"));
 assert.ok(!T.earlyCard(loadPlace("kyoto-179"), T.slotOn("2026-12-28", "lunch")).when.includes("연말 휴무"));
 const byId = (id) => fullBox.MATZIP.restaurants.find((r) => r.id === id);
 ["osaka-014", "kyoto-119", "kyoto-188"].forEach((id) => {
@@ -546,7 +568,43 @@ console.log("tripmeal ok", S.length, "streets", tiles.length, "tiles");
   ];
   const g = T.routeNear(day, list, { walk: 10 });
   assert.deepStrictEqual([...(g.get(2) || []).map((x) => x.r.id)], ["top", "near-open", "unknown"]);
-  assert.deepStrictEqual([...(g.get(1) || []).map((x) => x.r.id)], ["close-soon"]);
+  // 둘러보는 곳에 밥집뿐이면 칸을 만들지 않고, 간식이 하나라도 있으면 간식 먼저 + 밥집 뒤
+  assert.strictEqual(g.get(1), undefined);
+  const g1 = T.routeNear(day, list.concat(R("cafe", 0.002, all, { category: "카페·킷사텐", dish: "핫케이크" })), { walk: 10 });
+  assert.deepStrictEqual([...g1.get(1).map((x) => [x.r.id, x.snack].join())], ["cafe,true", "close-soon,false"]);
+  assert.ok(!g1.get(2).some((x) => x.r.id === "cafe"), "저녁 칸에 카페 없음");
+  // 저녁 칸: 식사가 되는 킷사는 남고, 예약제·1만 엔대는 맨 뒤(book), 주문 마감이 30분 안이면 빠지고, avoidIds도 빠진다
+  const lo = (t) => ({ lo_week: Object.fromEntries(Object.keys(all).map((k) => [k, [t]])) });
+  const rich = [
+    R("napolitan", 0.001, all, { category: "카페·킷사텐", dish: "나폴리탄" }),
+    R("omakase", 0.001, all, { legend_level: 3, reservation: "필수" }),
+    R("counter", 0.001, all, { legend_level: 3, price_level: 4, reservation: "가능" }),
+    R("lo-passed", 0.001, all, lo("20:00")),
+    R("lo-ok", 0.001, all, lo("21:30")),
+    R("skip-me", 0.001, all),
+  ];
+  const day2 = { d: day.d, stops: [Object.assign({}, day.stops[2], { meal: { at: "19:45", kind: "dinner", avoidIds: ["skip-me"] } })] };
+  const g3 = T.routeNear(day2, rich).get(0);
+  assert.deepStrictEqual([...g3.map((x) => x.r.id + (x.book ? "*" : ""))], ["napolitan", "lo-ok", "omakase*"]); // 1만 엔대 코스집(counter)은 아예 빠진다
+  assert.ok(T.pricey({ price_level: 4, price_note: "저녁 10,000~14,999엔 / 낮 2,000~2,999엔" }, "dinner"));
+  assert.ok(!T.pricey({ price_level: 4, price_note: "저녁 10,000~14,999엔 / 낮 2,000~2,999엔" }, "lunch"));
+  assert.ok(T.pricey({ price_level: 4, price_note: "점심 6,000~8,000엔 / 저녁 10,000~15,000엔" }, "lunch"));
+  assert.ok(!T.pricey({ price_level: 3 }, "dinner"));
+  // 가게 링크는 그 일정의 날짜·시각·끼니를 싣는다
+  assert.strictEqual(T.placeHref("osaka-055", "2026-12-29", "18:15", "dinner"), "./?at=2026-12-29T18:15&meal=dinner#osaka-055");
+  const lk = T.linkAt("?at=2026-12-29T18:15&meal=dinner");
+  assert.strictEqual(lk.label + " " + lk.slot.label, "12/29 18:15 12/29 저녁");
+  assert.strictEqual(T.linkAt("?at=2026-12-30T14:00").slot, null);
+  assert.strictEqual(T.linkAt("?at=2026-11-01T14:00"), null);
+  assert.strictEqual(T.linkAt("?at=2026-12-29T99:00"), null);
+  assert.strictEqual(g3[1].lo, "21:30");
+  assert.deepStrictEqual({ ...T.openChip(rich[4], "2026-12-28", 19 * 60 + 45) }.t, "주문 ~21:30");
+  assert.strictEqual(T.openChip(rich[4], "2026-12-29", 19 * 60 + 45).t, "평소 주문 ~21:30");
+  assert.strictEqual(T.openChip(rich[4], "2026-12-28", 21 * 60).c, "w");
+  // '연말 휴무 미공지'는 휴무가 아니다. 휴무 칸의 '연말연시'는 휴무다
+  assert.strictEqual(T.dayStatus({ hours_week: all, hours_note: "연말 휴무 미공지" }, "2026-12-30").s, "o");
+  assert.strictEqual(T.dayStatus({ hours_week: all, closed: "일요일·연말연시" }, "2026-12-30").s, "w");
+  assert.strictEqual(T.dayStatus({ hours_week: all, closed: "연말연시는 통상 영업" }, "2026-12-30").s, "o");
   assert.strictEqual(g.get(0), undefined);
   assert.strictEqual(T.routeNear(day, list, { walk: 2 }).get(2).length, 2);
   assert.strictEqual(T.stopTime(day.stops[2]), "19:45");

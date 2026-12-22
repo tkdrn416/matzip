@@ -8,7 +8,7 @@
     var slot = null;
     try {
       var meal = T.readMeal(localStorage);
-      if (meal.kind === "slot") slot = meal.slot;
+      slot = T.linkAt(location.search) || (meal.kind === "slot" ? meal.slot : null);
     } catch (e) { slot = null; }
     var card = T.earlyCard(r, slot);
     if (card && card.name) {

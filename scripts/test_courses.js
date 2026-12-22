@@ -88,7 +88,7 @@ for (const course of courses) {
       assert.equal(d.id,variant.id);
       assert.equal(d.date,day.date);
       const view = ctx.renderCourses(course,day,opts,{}, {[day.date]:d.id});
-      assert(view.includes(d.title) && view.includes("일정에서 빼기"));
+      assert(view.includes(d.title) && view.includes("원래 일정으로") && view.includes("정해진 일정이 아니에요"));
       assert.doesNotMatch(view,/undefined|NaN|near\.html|data-fill|data-pick/);
       assert(d.photos.includes(d.hero),d.id + " 대표 사진");
       assert.equal((view.match(/data-course-day=/g) || []).length,4);
