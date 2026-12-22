@@ -3906,7 +3906,7 @@ Tabelog Award Bronze 5회(2021~2023·2025·2026)와 일본요리 백명점 3회�
 - 🍴 사바즈시 (鯖寿司)
 - 사바즈시(고등어 봉초밥)·이나리즈시·마스즈시 등 교토식 테이크아웃/이트인 초밥
 - 가격: 점심 1,000~2,000엔 / 저녁 3,000~4,000엔
-- 영업 10:00-19:00 / 휴무 목요일
+- 영업 월~수 10:00-17:00 / 금~일 10:00-19:00 / 휴무 목요일
 - 💡 시모사가 버스정류장 바로 앞. 고등어 입하가 없는 날은 사바즈시가 없을 수 있음. 카드·IC·QR 결제 가능.
 - 🚃 란덴 사가역 약 300m (시모사가 버스정류장 도보 15초)
 - [구글 지도](https://maps.google.com/?cid=748064463898465650) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E5%B5%90%E5%B1%B1%20%E5%A4%A7%E5%96%84%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E4%BC%8A%E5%8B%A2%E3%83%8E%E4%B8%8A%E7%94%BA10-3) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260403/26022843/) · [유튜브](https://www.youtube.com/results?search_query=%EC%95%84%EB%9D%BC%EC%8B%9C%EC%95%BC%EB%A7%88%20%EB%8B%A4%EC%9D%B4%EC%A0%A0%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)

@@ -2854,7 +2854,7 @@ Tabelog Award Silver 5년 연속(2022~2026), 타베로그 4.46. 비장탄으로 
 - 🍴 부타만 (豚まん) · 슈마이 (焼売) · 교자 (餃子)
 - 부타만(豚まん, 고기 찐빵), 슈마이, 교자
 - 가격: 1,000~2,000엔
-- 영업 10:00-21:30 / 휴무 화
+- 영업 10:00-21:30 / 휴무 첫째·셋째 화요일, 12/31
 - 💡 에비스바시스지 상점가 안. 테이크아웃 줄은 회전이 빠르다. 화요일 휴무. 카드 가능.
 - 🚃 난바역 11번 출구 도보 1~2분
 - [구글 지도](https://maps.google.com/?cid=2120556066066794875) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=551%E8%93%AC%E8%8E%B1%20%E6%9C%AC%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A23-6-3) · [타베로그](https://tabelog.com/kr/osaka/A2701/A270202/27001312/) · [유튜브](https://www.youtube.com/results?search_query=551%20%ED%98%B8%EB%9D%BC%EC%9D%B4%20%EB%B3%B8%EC%A0%90%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91)
@@ -3563,7 +3563,7 @@ Tabelog Award Silver 4회(2019~2022)·Bronze 4회(2023~2026), 스시 百名店 3
 - 🍴 네기야키 (ねぎ焼き) · 부타타마 (豚玉)
 - 네기야키(파 오코노미야키), 부타타마
 - 가격: 1,000~3,000엔
-- 영업 월~금 17:00-23:30 / 토·일·공휴일 12:00-23:30 (LO 22:45) / 휴무 없음(타베로그 기준)
+- 영업 월~금 17:00-23:30 / 토·일·공휴일 12:00-23:30 (LO 22:30) / 휴무 정기 휴무 없음, 12/31~1/2 휴무(공식 공지)
 - 💡 평일은 17시 오픈(토·일·공휴일은 12시). 예약 불가라 저녁 피크엔 대기. 카드·Suica·PayPay 가능.
 - 🚃 긴테쓰 닛폰바시역 약 200m / 난바역 도보 5분
 - [구글 지도](https://maps.google.com/?cid=806559085317412531) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E7%A6%8F%E5%A4%AA%E9%83%8E%20%E6%9C%AC%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%8D%83%E6%97%A5%E5%89%8D2-3-17) · [타베로그](https://tabelog.com/kr/osaka/A2701/A270202/27002665/) · [유튜브](https://www.youtube.com/results?search_query=%ED%9B%84%EC%BF%A0%ED%83%80%EB%A1%9C%20%EB%B3%B8%EC%A0%90%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91)

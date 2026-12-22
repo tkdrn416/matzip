@@ -19,6 +19,27 @@ const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
 const MODES = new Set(["walk", "train", "metro", "bus", "boat", "air"]);
 const KINDS = new Set(["air", "station", "hotel", "sight", "walk", "shop", "meal", "boat", "task"]);
 
+// 같은 묶음에 같은 키를 두 번 쓰면 앞의 것이 조용히 사라진다(유람선 결항 안내가 그렇게 빠져 있었다)
+function dupKeys(src) {
+  const out = [], stack = [];
+  const re = /\/\/[^\n]*|\/\*[\s\S]*?\*\/|"(?:[^"\\]|\\.)*"|`(?:[^`\\]|\\.)*`|[{}[\]]|([A-Za-z_$][\w$]*)\s*:/g;
+  for (let m; (m = re.exec(src));) {
+    if (m[0] === "{" || m[0] === "[") stack.push(new Set());
+    else if (m[0] === "}" || m[0] === "]") stack.pop();
+    else if (m[1] && stack.length) {
+      const top = stack[stack.length - 1];
+      if (top.has(m[1])) out.push(`${m[1]} (${src.slice(0, m.index).split("\n").length}번째 줄)`);
+      top.add(m[1]);
+    }
+  }
+  return out;
+}
+assert.deepStrictEqual(dupKeys('({a:1, b:{a:2}, a:3})').length, 1);
+["data/itinerary.js", "data/our_hotels.js"].forEach((f) => assert.deepStrictEqual(dupKeys(fs.readFileSync(f, "utf8")), [], f + "에 겹친 키"));
+// 급할 때 전화: 번호 모양이 맞고, 묵는 호텔마다 전화가 있다
+IT.sos.forEach((x) => assert.match(x.tel, /^(11[09]|0\d{1,3}-\d{4}-\d{4}|0\d-\d{4}-\d{4})$/, x.n));
+box.MATZIP_OUR_HOTELS.forEach((h) => assert.match(h.tel || "", /^0\d{1,2}-\d{3,4}-\d{4}$/, h.id + " 전화"));
+
 // 날짜는 상세계획과 같다
 assert.deepStrictEqual([...IT.days.map((d) => d.d)], [...PLAN.days.map((d) => d.d)]);
 assert.strictEqual(IT.start, IT.days[0].d);

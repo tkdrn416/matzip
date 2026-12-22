@@ -143,7 +143,7 @@ async function main() {
         href: opts[0].querySelector("a").getAttribute("href"),
       };
     });
-    assert.strictEqual(meal.n, 2);
+    assert.strictEqual(meal.n, 3); // 후보 둘과 다 붐빌 때 갈 큰 가게
     // 연말에 여는지 공지를 못 찾은 집은 초록이 아니라 '평소 …'로 (평소 영업시간일 뿐)
     assert.strictEqual(meal.first, "평소 주문 ~22:00");
     assert.ok(/\bu\b/.test(meal.firstCls), "평소 영업은 테두리만 " + meal.firstCls);
@@ -312,6 +312,19 @@ async function main() {
     assert.ok(past0.t.startsWith("숙소로 다이와") && past0.t.includes("오늘 07:20") && past0.taxi === "kyoto", JSON.stringify(past0));
     assert.ok(!bye.taxi && bye.t.includes("간사이공항"), JSON.stringify(bye));
 
+    // 그날 마지막 저녁을 먹는 중에도 숙소로 가는 버튼이 있다
+    const supper = await barAt("2026-12-29T20:00");
+    assert.ok(supper.t.startsWith("지금 저녁") && supper.taxi === "osaka" && supper.go.includes("travelmode=transit"), JSON.stringify(supper));
+    // 떠나기 전에 열면 도착지 카드가 아니라 타는 곳·요금이 적힌 '가는 길'부터 보인다
+    const pLeg = await open(390, 800, "?now=2026-12-27T13:35");
+    await pLeg.waitForFunction(() => document.querySelectorAll(".opt .st").length >= 30, { timeout: 20000 });
+    await new Promise((r) => setTimeout(r, 400));
+    const leg = await pLeg.evaluate(() => { const r = document.getElementById("leg-2026-12-27-5").getBoundingClientRect(), h = Math.max(...[...document.querySelectorAll(".daynav, .now-bar")].map((x) => x.getBoundingClientRect().bottom)); return { top: r.top, h, tel: [...document.querySelectorAll("#sos a[href^='tel:']")].length, near: [...document.querySelectorAll('.info a[href^="near.html"]')].map((a) => a.getAttribute("href")) }; });
+    assert.ok(leg.top >= leg.h - 2 && leg.top < leg.h + 60, "가는 길이 가려짐 " + JSON.stringify(leg));
+    assert.ok(leg.tel >= 6, "급할 때 전화 " + leg.tel);
+    assert.deepStrictEqual(leg.near, ["near.html#kyoto", "near.html#osaka"]);
+    await pLeg.close();
+
     // 지도에서 가게를 보고 뒤로 오면 보던 자리 그대로(맛집 카드가 나중에 채워져 길어져도)
     const seat = await open(390, 800, "?now=2026-12-22T10:00");
     const seen0 = () => seat.evaluate(() => { const e = [...document.querySelectorAll(".stop")].find((x) => x.getBoundingClientRect().bottom > 130); return [e.id, Math.round(e.getBoundingClientRect().top)]; });
@@ -335,7 +348,7 @@ async function main() {
     // 같은 시각에 시작하는 두 일정(12/30 08:00 정리권 신청·아침)은 둘 다 지금
     const p4 = await open(390, 800, "?now=2026-12-30T08:05");
     const same = await p4.evaluate(() => ({ t: document.querySelector(".now-bar .now-t").textContent, now: [...document.querySelectorAll(".stop.is-now")].map((e) => e.id) }));
-    assert.ok(same.t.includes("정리권 신청") && same.t.includes("아침"), same.t);
+    assert.ok(same.t.includes("번호표(정리권)") && same.t.includes("아침"), same.t);
     assert.deepStrictEqual(same.now, ["s-2026-12-30-0", "s-2026-12-30-1"]);
     await p4.close();
 

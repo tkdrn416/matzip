@@ -76,12 +76,12 @@
   function airportAdvice(time, terminal, market = false) {
     if (!time) return "시각이 정해지기 전에는 공항 직행을 기준으로 보세요.";
     const leave = minutes(time) - (terminal === "1" ? 270 : 300);
-    const plan = leave >= 810 ? "신사와 시장을 보고 12:30까지 난바 시티를 둘러봐도 돼요. 출발 30분 전까지 숙소에 돌아오세요."
+    const plan = leave >= 810 ? "신사와 시장을 모두 보고 점심까지 먹을 수 있어요. 난바 시티는 12/31에 쉬어요. 출발 30분 전까지 숙소에 돌아오세요."
       : leave >= 690 ? "08:30~11:30에 신사와 시장을 모두 볼 수 있어요."
       : leave >= 570 ? "신사만 보고 09:20까지 돌아오세요. 시장은 생략해요."
       : "공항 직행을 권해요. 이른 비행이면 첫차나 전날 공항 이동을 확인하세요.";
     const alert = market && leave < 690 ? "3시간 코스는 어려워요. " : "";
-    return "숙소 출발 목표 " + (leave < 0 ? "전날 " + clock(leave + 1440) : clock(leave)) + " · " + alert + plan;
+    return "비행기 시각으로만 계산하면 숙소 출발 목표 " + (leave < 0 ? "전날 " + clock(leave + 1440) : clock(leave)) + " · " + alert + plan;
   }
   window.CourseTime = { timetable, clock, lengthText, dayVariants, courseVariant, canAdjust, activeStop, airportAdvice };
 })();

@@ -439,7 +439,7 @@ assert.strictEqual(slimDaizen.name_ko, fullDaizen.name_ko);
 assert.strictEqual(slimDaizen.dish, fullDaizen.dish);
 assert.strictEqual(T.dayStatus(slimDaizen, "2026-12-28", 12 * 60 + 30).t, T.dayStatus(fullDaizen, "2026-12-28", 12 * 60 + 30).t);
 assert.strictEqual(T.earlyCard(slimDaizen, T.slotOn("2026-12-28", "lunch")).name, "아라시야마 다이젠");
-assert.ok(T.earlyCard(slimDaizen, T.slotOn("2026-12-28", "lunch")).when.includes("10:00~19:00"));
+assert.ok(T.earlyCard(slimDaizen, T.slotOn("2026-12-28", "lunch")).when.includes("10:00~17:00"));
 const daizenGlance = T.glance(fullDaizen);
 assert.ok(daizenGlance.gloss.includes("고등어 봉초밥"), daizenGlance.gloss);
 assert.strictEqual(daizenGlance.gloss.split("고등어 봉초밥").length, 2);

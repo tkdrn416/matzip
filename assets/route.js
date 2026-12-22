@@ -85,14 +85,14 @@
     const opts = (m ? m.opts || [] : []).map((o) => ({ r: BY && BY.get(o.id), w: o.w })).filter((o) => o.r);
     if (pick && BY && BY.get(pick) && !opts.some((o) => o.r.id === pick)) opts.unshift({ r: BY.get(pick), w: "" });
     const optRows = opts.map(({ r, w }) => rowHtml(day, r, at, T.walkMin(T.dist(s, r)), kind, r.id === pick ? "내가 고른 곳" : "일정 후보", w));
-    const extra = meal ? (s.meal.extra || []).map((x) => `<li class="memo"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.ja || x.n)}" target="_blank" rel="noopener noreferrer"><span class="th emo" aria-hidden="true">🏮</span><span class="nm"><b>${esc(x.n)}</b><small>${esc(x.w || "")}</small><span class="meta"><span class="tag">지도에 없는 곳</span></span></span><span class="nr"><span>구글 지도 ↗</span></span></a></li>`) : [];
+    const extra = meal ? (s.meal.extra || []).map((x) => `<li class="memo"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.ja || x.n)}" target="_blank" rel="noopener noreferrer"><span class="th emo" aria-hidden="true">🏮</span><span class="nm"><b>${esc(x.n)}</b><small>${esc(x.w || "")}</small><span class="meta"><span class="tag">맛집 지도에 없는 곳</span></span></span><span class="nr"><span>구글 지도 ↗</span></span></a></li>`) : [];
     const others = list.filter((x) => x.r.id !== pick);
     const html = (xs) => xs.map((x) => rowHtml(day, x.r, at, x.walk, kind));
     const easy = others.filter((x) => !x.book && x.snack !== false), food = others.filter((x) => !x.book && x.snack === false), book = others.filter((x) => x.book);
     const shown = html(easy.slice(0, SHOW)), rest = html(easy.slice(SHOW));
     const n = optRows.length + easy.length;
     const sub = meal ? `${KIND[s.meal.kind]} ${esc(at)}에 들어갈 수 있는 곳` : s.eat ? "저녁을 여기서 먼저 먹는다면" : `${esc(at)}쯤 들르기 좋은 카페·간식`;
-    const empty = meal && !easy.length ? `<p class="none">${optRows.length ? "일정 후보 말고는 " : ""}이 시각에 걸어서 ${walk}분 안에 여는 곳을 찾지 못했어요.${walk < 15 ? ` <button type="button" class="linkbtn" data-walk="15">15분까지 넓히기</button>` : ""}</p>` : "";
+    const empty = meal && !easy.length ? `<p class="none">${optRows.length ? "일정 후보 말고는 " : ""}이 시각에 걸어서 ${walk}분 안에 영업하는 곳을 찾지 못했어요.${walk < 15 ? ` <button type="button" class="linkbtn" data-walk="15">15분까지 넓히기</button>` : ""}</p>` : "";
     return `<section class="grp${meal ? " meal" : ""}" id="g-${day.d}-${i}" data-i="${i}" aria-labelledby="h-${day.d}-${i}">
       <h2 id="h-${day.d}-${i}" tabindex="-1"><span class="no" aria-label="지도 ${stopNos(day).get(i)}번">${stopNos(day).get(i)}</span><span class="t">${esc(s.t)}</span><span class="nm">${esc(s.n)}</span><span class="cnt">${n}곳</span></h2>
       <p class="sub">${sub}</p>
@@ -112,7 +112,7 @@
       if (!s.meal && !s.eat && !list.length) return "";
       return groupHtml(day, s, i, list);
     }).join("");
-    return parts || `<p class="none">이날 동선 근처에 여는 곳을 못 찾았어요.</p>`;
+    return parts || `<p class="none">이날 동선 근처에 영업하는 곳을 못 찾았어요.</p>`;
   }
   function tabsHtml() {
     return IT.days.map((d) => `<button type="button" role="tab" aria-selected="${d.d === cur}" aria-controls="rtList" data-day="${d.d}" style="--t:${d.tone}"><b>${label(d.d)}</b><small>${BY ? total(d) + "곳" : esc(d.city)}</small></button>`).join("");
@@ -122,7 +122,7 @@
     app.style.setProperty("--tone", day.tone);
     app.innerHTML = `
       <header class="rt-head wrap"><h1>동선 맛집</h1>
-        <p>여행 일정의 각 장소에서 걸어서 갈 수 있고 <b>그 시각에 여는</b> 맛집이에요. 1만 엔 넘는 코스집은 뺐어요. 가게를 누르면 맛집 지도에서 자세히 보여요.</p></header>
+        <p>여행 일정의 각 장소에서 걸어서 갈 수 있고 <b>그 시각에 영업하는</b> 맛집이에요. 1만 엔 넘는 코스집은 뺐어요. 가게를 누르면 맛집 지도에서 자세히 보여요.</p></header>
       <div class="rt-bar"><div class="wrap"><div class="rt-days" role="tablist" aria-label="날짜">${tabsHtml()}</div>
         <div class="rt-ctrl"><span id="walkLbl">걸어서</span><div class="seg" role="group" aria-labelledby="walkLbl">${WALKS.map((w) => `<button type="button" data-walk="${w}" aria-pressed="${w === walk}">${w}분</button>`).join("")}</div>
         <a class="to-trip" href="trip.html#${focusStop != null ? `s-${cur}-${focusStop}` : `day-${cur}`}">${icon("cal")}이날 일정</a></div></div></div>

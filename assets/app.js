@@ -204,6 +204,7 @@
       b.type = "button"; b.title = "검색"; b.setAttribute("aria-label", "목록에서 검색"); b.textContent = "🔍";
       L.DomEvent.disableClickPropagation(b);
       L.DomEvent.on(b, "click", () => {
+        document.body.classList.add("searching"); // 끼니 추천만 보여 주던 짧은 목록에서는 검색창이 숨어 있다
         setViewMode("list");
         setTimeout(() => { const q = $("q"); if (q) q.focus(); }, 80);
       });
@@ -1999,7 +2000,8 @@
     const gyuNote = qNorm.includes("규카츠") && !rs.some((r) => lineHas(r, "규카츠"));
     $("count").innerHTML = esc(state.inView && !listOnly() ? `화면 안 ${rs.length}곳` : nearN != null ? `15분 안 ${nearN}곳` : `${rs.length}곳`)
       + (fav.size ? ` · <button type="button" class="favlink${state.favOnly ? " on" : ""}" data-act="favonly">♥ 찜 ${fav.size}${state.favOnly ? " ✓" : ""}</button>` : "")
-      + (vis.size ? ` · 가봄 ${vis.size}` : "");
+      + (vis.size ? ` · 가봄 ${vis.size}` : "")
+      + (mealNow() && activeFilters().length ? `<span class="mealwhy"> · ${esc(mealNow().label)}에 갈 만한 곳만 <button type="button" class="favlink" data-act="allplaces">전체 보기</button></span>` : "");
     if (!rs.length) {
       const q = state.q ? state.q + (state.region !== "all" ? " " + D.regions[state.region].ko : "") : "";
       const gyuEmpty = qNorm.includes("규카츠") ? "규카츠 전문점은 없고, 비프카츠가 있는 곳만 있어요.<br>" : "";
@@ -2448,6 +2450,7 @@
 
   // ------------------------------------------------------------------ events
   $("count").addEventListener("click", (e) => {
+    if (e.target.closest('[data-act="allplaces"]')) { clearFilters(); return; }
     if (!e.target.closest('[data-act="favonly"]')) return;
     state.favOnly = !state.favOnly;
     if (state.favOnly) toast("찜한 곳만 보여요 — 필터 ▾ 안에 '찜한 곳 구글맵 경로'·'찜 목록 공유'");
@@ -2688,10 +2691,11 @@
     return TripLib.showMealListFirst(current.length);
   }
   function syncMealCompact() {
-    const on = mealListShort() && curMode() === "list";
+    const on = mealListShort() && curMode() === "list" && !document.body.classList.contains("searching");
     document.body.classList.toggle("mealcompact", on);
   }
   function setViewMode(mode) {
+    if (mode !== "list") document.body.classList.remove("searching");
     document.body.classList.toggle("listbig", mode === "list");
     document.body.classList.toggle("mapbig", mode === "map");
     document.querySelectorAll("#viewSeg [data-view]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === mode)));

@@ -317,6 +317,7 @@ body.nomap .modenote2 { display: none; }
   body.mealcompact .item .arrive,
   body.mealcompact .item .badges,
   body.mealcompact .item .evc { display: none !important; }
+  body:not(.mealcompact) .mealwhy { display: none; }
   body.mealcompact .filters { padding: 4px 10px; gap: 0; }
   body.mealcompact .row.quick { flex-wrap: nowrap; overflow: visible; }
   body.mealcompact .item { padding: 8px 10px; margin-bottom: 6px; }

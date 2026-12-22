@@ -191,7 +191,7 @@
         <p class="acc">${esc(H.access)}<br>체크인 ${esc(H.checkin)} · 체크아웃 ${esc(H.checkout)}</p>
         <div class="acts">
           <a href="${esc(H.gmap)}" target="_blank" rel="noopener">${IC.nav}길찾기</a>
-          <button type="button" data-copy="${esc(H.name_ja + " " + H.address_ja)}">${IC.taxi}택시 주소</button>
+          <button type="button" data-copy="${esc(H.name_ja + " " + H.address_ja)}">${IC.taxi}주소 복사</button>
           <a href="./#near=${H.lat},${H.lng},${encodeURIComponent(H.short)}">${IC.pin}근처 전체</a>
           <button type="button" data-view="map">${IC.map}지도</button>
         </div></section>`;
@@ -317,7 +317,7 @@
     if (!choose) return "";
     const on = TripLib.loadPicks(localStorage)[TripLib.slotKey(slot)] === r.id;
     const inCmp = TripLib.loadCmp(localStorage, slot).includes(r.id);
-    const cmp = slot.meal === "dinner" ? `<button type="button" class="btn sec" data-cmp="${esc(r.id)}">${inCmp ? "비교에서 빼기" : "저녁 비교"}</button>` : "";
+    const cmp = slot.meal === "dinner" ? `<button type="button" class="btn sec" data-cmp="${esc(r.id)}">${inCmp ? "비교에서 빼기" : "저녁 비교에 담기"}</button>` : "";
     return `<div class="cta2">${cmp}<button type="button" class="btn pri" data-pick="${esc(r.id)}">${on ? "이 끼니에서 빼기" : esc(slot.label) + "에 이걸로"}</button></div>`;
   }
   const readTrip = () => TripLib.readTrip(localStorage);

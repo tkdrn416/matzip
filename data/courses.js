@@ -472,7 +472,7 @@
     match:"이른 비행이거나 짐을 맡기기 어려울 때",
     id:"airport",date:"2026-12-31",airport:true,
     title:"난바에서 간사이공항까지",route:"체크아웃 → 난카이 난바 → 공항",
-    photos:["rapit","kix"],duration:"출국일",pace:"짐 이동",verdict:"귀국편 미정이면 직행",
+    photos:["rapit","kix"],duration:"출국일",pace:"짐 이동",verdict:"18:00 비행기라 14:05 라피트로",
     strength:"체크아웃 후 다시 숙소에 들를 필요가 없어요.",limit:"늦은 비행이면 난바에서 보낼 시간이 남아요.",
     tip:"국제선은 출발 3시간 전 터미널 도착을 목표로 해요. 연말 열차와 터미널 셔틀 시간표를 확인하세요.",
     stops:[
