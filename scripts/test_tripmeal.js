@@ -550,5 +550,9 @@ console.log("tripmeal ok", S.length, "streets", tiles.length, "tiles");
   assert.strictEqual(g.get(0), undefined);
   assert.strictEqual(T.routeNear(day, list, { walk: 2 }).get(2).length, 2);
   assert.strictEqual(T.stopTime(day.stops[2]), "19:45");
+  // 식사 칸이 둘이면 둘 다에 나온다
+  const two = { d: "2026-12-29", stops: [day.stops[2], Object.assign({}, day.stops[2], { t: "12:00", meal: { at: "12:00", kind: "lunch" } })] };
+  const g2 = T.routeNear(two, [R("both", 0.001, all)]);
+  assert.deepStrictEqual([g2.get(0).length, g2.get(1).length], [1, 1]);
   console.log("routeNear ok");
 }

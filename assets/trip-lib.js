@@ -1070,34 +1070,47 @@
   }
 
   // 동선 맛집: 하루 일정의 각 장소(식사 칸은 식사 시각, 나머지는 도착 시각)에서 걸어서 walk분 안이고 그 시각에 여는 곳.
-  // 한 가게는 한 장소에만 — 식사 칸이 먼저, 그다음 가까운 장소. 일정에 적힌 식사 후보(opts)는 빼고 따로 보여 준다.
+  // 식사 칸은 칸마다 조건이 맞는 곳을 모두(아침·저녁에 같은 가게가 나올 수 있음). 둘러보는 장소에는 식사 칸에 없는 곳만,
+  // 가장 가까운 한 장소에. 일정에 적힌 식사 후보(opts)는 빼고 따로 보여 준다.
   // 닫기까지 식사 칸은 50분, 둘러보는 장소는 30분 이상 남아야 넣는다. 영업 시각을 모르는 곳(q)은 맨 뒤.
   function stopTime(s) { return s.meal ? s.meal.at : s.t; }
   function routeNear(day, list, opt) {
     const walkMax = (opt && opt.walk) || 10;
     const listed = new Set(day.stops.flatMap((s) => (s.meal && s.meal.opts ? s.meal.opts.map((o) => o.id) : [])));
-    const best = new Map();
-    day.stops.forEach((s, i) => {
-      if (s.lat == null || s.k === "air" || !stopTime(s)) return;
-      const at = toMin(stopTime(s)), meal = !!s.meal, left = meal ? 50 : 30;
-      (list || []).forEach((r) => {
-        if (r.lat == null || listed.has(r.id)) return;
-        const walk = walkMin(dist(s, r));
-        if (walk > walkMax) return;
-        const cur = best.get(r.id);
-        if (cur && (cur.meal && !meal || (cur.meal === meal && cur.walk <= walk))) return;
-        const st = dayStatus(r, day.d, at);
-        if (st.s === "x") return;
-        let close = null;
-        if (st.s !== "q") {
-          const sp = (st.spans || []).find((p) => at >= toMin(p[0]) && at < toMin(p[1]));
-          if (!sp || toMin(sp[1]) - at < left) return;
-          close = sp[1];
-        }
-        best.set(r.id, { r, st, walk, close, i, meal });
+    const groups = new Map(), inMeal = new Set(), best = new Map();
+    const fits = (s, r, at, left) => {
+      const st = dayStatus(r, day.d, at);
+      if (st.s === "x") return null;
+      let close = null;
+      if (st.s !== "q") {
+        const sp = (st.spans || []).find((p) => at >= toMin(p[0]) && at < toMin(p[1]));
+        if (!sp || toMin(sp[1]) - at < left) return null;
+        close = sp[1];
+      }
+      return { st, close };
+    };
+    const stops = day.stops.map((s, i) => ({ s, i })).filter(({ s }) => s.lat != null && s.k !== "air" && stopTime(s));
+    const near = (s) => (list || []).filter((r) => r.lat != null && !listed.has(r.id)).map((r) => ({ r, walk: walkMin(dist(s, r)) })).filter((x) => x.walk <= walkMax);
+    stops.filter(({ s }) => s.meal).forEach(({ s, i }) => {
+      const at = toMin(stopTime(s));
+      near(s).forEach(({ r, walk }) => {
+        const f = fits(s, r, at, 50);
+        if (!f) return;
+        if (!groups.has(i)) groups.set(i, []);
+        groups.get(i).push({ r, st: f.st, walk, close: f.close, i, meal: true });
+        inMeal.add(r.id);
       });
     });
-    const groups = new Map();
+    stops.filter(({ s }) => !s.meal).forEach(({ s, i }) => {
+      const at = toMin(stopTime(s));
+      near(s).forEach(({ r, walk }) => {
+        if (inMeal.has(r.id)) return;
+        const cur = best.get(r.id);
+        if (cur && cur.walk <= walk) return;
+        const f = fits(s, r, at, 30);
+        if (f) best.set(r.id, { r, st: f.st, walk, close: f.close, i, meal: false });
+      });
+    });
     best.forEach((v) => { if (!groups.has(v.i)) groups.set(v.i, []); groups.get(v.i).push(v); });
     const rank = (x) => (x.st.s === "o" ? 0 : x.st.s === "w" ? 1 : 2);
     groups.forEach((g) => g.sort((a, b) => rank(a) - rank(b) || (b.r.legend_level || 0) - (a.r.legend_level || 0) || a.walk - b.walk));

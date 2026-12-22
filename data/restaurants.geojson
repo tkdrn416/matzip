@@ -46603,6 +46603,1171 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          135.502487,
+          34.665314
+        ]
+      },
+      "properties": {
+        "id": "osaka-292",
+        "name_ko": "마쓰야 (난바 우동)",
+        "name_ja": "松屋",
+        "name_en": "Matsuya (udon, Namba)",
+        "region": "osaka",
+        "area": "난바",
+        "category": "우동·소바",
+        "signature": "유부 기름찌꺼기 우동(油かすうどん), 기쓰네 우동(きつねうどん), 가케 우동(かけうどん)",
+        "dish": "유부 기름찌꺼기 우동 (油かすうどん) · 기쓰네 우동 (きつねうどん) · 가케 우동 (かけうどん)",
+        "dish_ja": "油かすうどん · きつねうどん · かけうどん",
+        "dish_confidence": "high",
+        "serves": "유부 기름찌꺼기 우동(油かすうどん), 기쓰네 우동(きつねうどん), 가케 우동(かけうどん)",
+        "why": "새벽부터 여는 싸고 오래된 오사카식 우동집. 타베로그 3.54로 난바 쪽 아침 우동 중 점수가 높고 앉을 자리가 있다.",
+        "reasons": [
+          {
+            "type": "타베로그",
+            "detail": "타베로그 3.54 (리뷰 531건, 검색 결과 스니펫 기준)",
+            "url": "https://tabelog.com/osaka/A2701/A270202/27046600/dtlmap/"
+          },
+          {
+            "type": "현지평판",
+            "detail": "리뷰: 남해통(南海通り)에서 싸고 앉아서 먹을 수 있는 우동집, 국물 평이 좋음",
+            "url": "https://tabelog.com/osaka/A2701/A270202/27046600/dtlrvwlst/B142953414/"
+          }
+        ],
+        "tips": "식권 자판기 방식. 신용카드 불가, 교통계 IC(Suica 등) 가능. 카운터와 테이블 약 20석. 근처 도구야스지 입구에 같은 이름의 다른 '松屋' 우동집이 있으니 주소(難波3-1-17)로 확인.",
+        "address_ja": "大阪府大阪市中央区難波3-1-17",
+        "address_building": null,
+        "station": "난바역(난카이·오사카메트로) 도보 2~3분",
+        "phone": null,
+        "geo": "gsi:大阪府大阪市中央区難波三丁目１番１７号",
+        "price_level": 1,
+        "price_note": "油かすうどん 490엔 (2024년 기사), 가케 우동 170엔부터 (옛 리뷰)",
+        "hours": "매일 06:30–22:30 (macaroni 기사). 옛 타베로그 리뷰에는 06:00–23:00으로 적힘.",
+        "closed": "설날(정월)·오봉",
+        "hours_week": {
+          "mon": [
+            [
+              "06:30",
+              "22:30"
+            ]
+          ],
+          "tue": [
+            [
+              "06:30",
+              "22:30"
+            ]
+          ],
+          "wed": [
+            [
+              "06:30",
+              "22:30"
+            ]
+          ],
+          "thu": [
+            [
+              "06:30",
+              "22:30"
+            ]
+          ],
+          "fri": [
+            [
+              "06:30",
+              "22:30"
+            ]
+          ],
+          "sat": [
+            [
+              "06:30",
+              "22:30"
+            ]
+          ],
+          "sun": [
+            [
+              "06:30",
+              "22:30"
+            ]
+          ]
+        },
+        "hours_note": "영업시간은 제3자 기사(macaroni) 기준. 타베로그 본문 영업시간은 직접 열람하지 못함. · 점수·영업시간은 2026-12-22 검색 결과에 인용된 타베로그·공식 정보 기준(가게 페이지 직접 확인 못 함). 출발 전 확인",
+        "notice": "12/29~31 영업 공지는 못 찾음. 정기휴무는 설날(정월)·오봉뿐이라는 기사(macaro-ni.jp/160815) 기준으로 12월 말은 평소대로로 봄",
+        "reservation": "불가",
+        "booking_type": "현장방문",
+        "booking_apps": [],
+        "smoking": null,
+        "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27046600/",
+        "tabelog_score": 3.54,
+        "google_rating": null,
+        "google_reviews": null,
+        "awards": [],
+        "tags": [
+          "현지인맛집",
+          "아침식사",
+          "가성비",
+          "혼밥가능"
+        ],
+        "legend_level": 1,
+        "editor_level": 1,
+        "icon": false,
+        "evidence": [],
+        "sources": [
+          "https://tabelog.com/osaka/A2701/A270202/27046600/",
+          "https://tabelog.com/osaka/A2701/A270202/27046600/dtlmap/",
+          "https://ssl.tabelog.com/en/osaka/A2701/A270202/27046600/",
+          "https://tabelog.com/osaka/A2701/A270202/27046600/dtlrvwlst/B142953414/",
+          "https://tabelog.com/osaka/A2701/A270202/27046600/dtlrvwlst/B404297644/",
+          "https://tabelog.com/osaka/A2701/A270202/27046600/dtlrvwlst/B527430505/",
+          "https://macaro-ni.jp/160815"
+        ],
+        "verified_open": true,
+        "checked_at": "2026-12-22",
+        "links": {
+          "booking": [],
+          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E6%9D%BE%E5%B1%8B%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A23-1-17",
+          "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E6%9D%BE%E5%B1%8B%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A23-1-17",
+          "tabelog": "https://tabelog.com/kr/osaka/A2701/A270202/27046600/",
+          "tabelog_is_search": false,
+          "youtube": "https://www.youtube.com/results?search_query=%EB%A7%88%EC%93%B0%EC%95%BC%20%28%EB%82%9C%EB%B0%94%20%EC%9A%B0%EB%8F%99%29%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.496048,
+          34.674286
+        ]
+      },
+      "properties": {
+        "id": "osaka-293",
+        "name_ko": "몬디알 카페 328",
+        "name_ja": "モンディアルカフェ328",
+        "name_en": "MONDIAL KAFFEE 328",
+        "region": "osaka",
+        "area": "신사이바시·아메무라",
+        "category": "카페·킷사텐",
+        "signature": "라테(라테아트), 모닝 세트(モーニング), 몽블랑(モンブラン)",
+        "dish": "라테 · 모닝 세트 (モーニング) · 몽블랑 (モンブラン)",
+        "dish_ja": "モーニング · モンブラン",
+        "dish_confidence": "high",
+        "serves": "라테(라테아트), 모닝 세트(モーニング), 몽블랑(モンブラン)",
+        "why": "타베로그 카페 WEST 백명점 2025에 선정된 기타호리에 카페. 08:30에 열어 08:30–08:45 착석이 가능하다.",
+        "reasons": [
+          {
+            "type": "타베로그",
+            "detail": "타베로그 3.60~3.61 (검색 결과 스니펫 기준)",
+            "url": "https://tabelog.com/osaka/A2701/A270201/27082472/"
+          },
+          {
+            "type": "수상·백명점",
+            "detail": "食べログ カフェ WEST 百名店 2025 선정 (타베로그 페이지 헤더 표시)",
+            "url": "https://tabelog.com/osaka/A2701/A270201/27082472/dtlrvwlst/B418691753/"
+          }
+        ],
+        "tips": "요쓰바시역 4번 출구에서 도보 1분. 리뷰에 와이파이·콘센트가 있다고 함. 08:00에는 아직 닫혀 있음.",
+        "address_ja": "大阪府大阪市西区北堀江1-6-16",
+        "address_building": "フォレステージュ北堀江 1F",
+        "station": "요쓰바시역 4번 출구 도보 1분",
+        "phone": "+81-50-5571-5159",
+        "geo": "gsi:大阪府大阪市西区北堀江一丁目６番１６号",
+        "price_level": 1,
+        "price_note": "모닝 약 600엔 전후 (검색 요약 기준)",
+        "hours": "매일 08:30–21:00 (LO 20:30)",
+        "closed": "부정기 휴무",
+        "hours_week": {
+          "mon": [
+            [
+              "08:30",
+              "21:00"
+            ]
+          ],
+          "tue": [
+            [
+              "08:30",
+              "21:00"
+            ]
+          ],
+          "wed": [
+            [
+              "08:30",
+              "21:00"
+            ]
+          ],
+          "thu": [
+            [
+              "08:30",
+              "21:00"
+            ]
+          ],
+          "fri": [
+            [
+              "08:30",
+              "21:00"
+            ]
+          ],
+          "sat": [
+            [
+              "08:30",
+              "21:00"
+            ]
+          ],
+          "sun": [
+            [
+              "08:30",
+              "21:00"
+            ]
+          ]
+        },
+        "hours_note": "LO 20:30. 부정기 휴무. 영업시간은 타베로그 리뷰와 GLT Japan 기준. · 점수·영업시간은 2026-12-22 검색 결과에 인용된 타베로그·공식 정보 기준(가게 페이지 직접 확인 못 함). 출발 전 확인",
+        "notice": "연말 영업 정보 없음 (타베로그 스니펫·웹 검색에서 2026년 연말 공지 못 찾음, 인스타그램 확인 못 함)",
+        "reservation": null,
+        "booking_type": "현장방문",
+        "booking_apps": [],
+        "lo_week": {
+          "mon": [
+            "20:30"
+          ],
+          "tue": [
+            "20:30"
+          ],
+          "wed": [
+            "20:30"
+          ],
+          "thu": [
+            "20:30"
+          ],
+          "fri": [
+            "20:30"
+          ],
+          "sat": [
+            "20:30"
+          ],
+          "sun": [
+            "20:30"
+          ]
+        },
+        "smoking": null,
+        "tabelog_url": "https://tabelog.com/osaka/A2701/A270201/27082472/",
+        "tabelog_score": 3.6,
+        "google_rating": null,
+        "google_reviews": null,
+        "awards": [
+          "食べログ カフェ WEST 百名店 2025"
+        ],
+        "tags": [
+          "백명점",
+          "아침식사",
+          "혼밥가능"
+        ],
+        "legend_level": 2,
+        "editor_level": 2,
+        "icon": false,
+        "evidence": [
+          "타베로그 3.60",
+          "백명점"
+        ],
+        "sources": [
+          "https://tabelog.com/osaka/A2701/A270201/27082472/",
+          "https://s.tabelog.com/en/osaka/A2701/A270201/27082472/",
+          "https://tabelog.com/osaka/A2701/A270201/27082472/dtlrvwlst/B418691753/",
+          "https://tabelog.com/osaka/A2701/A270201/27082472/dtlrvwlst/B145828146/",
+          "https://www.gltjp.com/ja/directory/item/15444/",
+          "https://co-trip.jp/article/727419"
+        ],
+        "verified_open": true,
+        "checked_at": "2026-12-22",
+        "links": {
+          "booking": [],
+          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E3%83%A2%E3%83%B3%E3%83%87%E3%82%A3%E3%82%A2%E3%83%AB%E3%82%AB%E3%83%95%E3%82%A7328%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E8%A5%BF%E5%8C%BA%E5%8C%97%E5%A0%80%E6%B1%9F1-6-16",
+          "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%83%A2%E3%83%B3%E3%83%87%E3%82%A3%E3%82%A2%E3%83%AB%E3%82%AB%E3%83%95%E3%82%A7328%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E8%A5%BF%E5%8C%BA%E5%8C%97%E5%A0%80%E6%B1%9F1-6-16",
+          "tabelog": "https://tabelog.com/kr/osaka/A2701/A270201/27082472/",
+          "tabelog_is_search": false,
+          "youtube": "https://www.youtube.com/results?search_query=%EB%AA%AC%EB%94%94%EC%95%8C%20%EC%B9%B4%ED%8E%98%20328%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.500809,
+          34.657093
+        ]
+      },
+      "properties": {
+        "id": "osaka-294",
+        "name_ko": "기즈 우오이치 쇼쿠도",
+        "name_ja": "海鮮丼専門店 木津 魚市食堂",
+        "name_en": "Kizu Uoichi Shokudo",
+        "region": "osaka",
+        "area": "난바",
+        "category": "스시·해산물",
+        "signature": "시장 해산물덮밥(市場の海鮮丼, 절임·아라지루 포함), 참다랑어 주토로 뎃카동(本マグロの中トロ・鉄火丼)",
+        "dish": "시장 해산물덮밥 (市場の海鮮丼) · 참다랑어 주토로 뎃카동 (本マグロの中トロ・鉄火丼)",
+        "dish_ja": "市場の海鮮丼 · 本マグロの中トロ・鉄火丼",
+        "dish_confidence": "high",
+        "serves": "시장 해산물덮밥(市場の海鮮丼, 절임·아라지루 포함), 참다랑어 주토로 뎃카동(本マグロの中トロ・鉄火丼)",
+        "why": "기즈 도매시장 안의 해산물덮밥집으로 새벽 6시에 연다. 타베로그 3.54로 구로몬 시장 안 아침 가게들(3.4 미만)보다 점수가 높다.",
+        "reasons": [
+          {
+            "type": "타베로그",
+            "detail": "타베로그 3.54 (리뷰 205~233건, 검색 결과 스니펫 기준)",
+            "url": "https://tabelog.com/osaka/A2701/A270206/27103960/"
+          },
+          {
+            "type": "현지평판",
+            "detail": "리뷰: '早朝からやっている海鮮丼屋さん', 시장 견학 후 아침 식사로 자주 언급",
+            "url": "https://tabelog.com/osaka/A2701/A270206/27103960/dtlrvwlst/B442057937/"
+          }
+        ],
+        "tips": "테이블 5개 정도(약 12석)의 작은 가게라 붐빌 수 있음. 품절되면 일찍 닫음.",
+        "address_ja": "大阪府大阪市浪速区敷津東2-2-8",
+        "address_building": "大阪木津卸売市場内",
+        "station": "다이코쿠초역 도보 2~4분",
+        "phone": "+81-6-6632-1017",
+        "geo": "gsi:大阪府大阪市浪速区敷津東二丁目２番８号",
+        "price_level": 2,
+        "price_note": "시장 해산물덮밥 1,500엔, 주토로 뎃카동 2,800엔, 우니·이쿠라·토로동 2,600엔",
+        "hours": "월·화·목·금·토·일 06:00–13:00 (품절 시 종료)",
+        "closed": "수요일",
+        "hours_week": {
+          "mon": [
+            [
+              "06:00",
+              "13:00"
+            ]
+          ],
+          "tue": [
+            [
+              "06:00",
+              "13:00"
+            ]
+          ],
+          "wed": [],
+          "thu": [
+            [
+              "06:00",
+              "13:00"
+            ]
+          ],
+          "fri": [
+            [
+              "06:00",
+              "13:00"
+            ]
+          ],
+          "sat": [
+            [
+              "06:00",
+              "13:00"
+            ]
+          ],
+          "sun": [
+            [
+              "06:00",
+              "13:00"
+            ]
+          ]
+        },
+        "hours_note": "품절 시 조기 종료. 대만 여행 블로그에는 시장 자체가 수·일 휴무라고 적혀 있어 일요일 영업은 출처가 엇갈림. · 점수·영업시간은 2026-12-22 검색 결과에 인용된 타베로그·공식 정보 기준(가게 페이지 직접 확인 못 함). 출발 전 확인",
+        "notice": "연말 영업 정보 없음 (타베로그 스니펫·구루나비·시장 일정 검색에서 2026년 연말 공지 못 찾음). 12/30(수)은 정기휴무.",
+        "reservation": null,
+        "booking_type": "현장방문",
+        "booking_apps": [],
+        "smoking": null,
+        "tabelog_url": "https://tabelog.com/osaka/A2701/A270206/27103960/",
+        "tabelog_score": 3.54,
+        "google_rating": null,
+        "google_reviews": null,
+        "awards": [],
+        "tags": [
+          "현지인맛집",
+          "아침식사"
+        ],
+        "legend_level": 1,
+        "editor_level": 1,
+        "icon": false,
+        "evidence": [],
+        "sources": [
+          "https://tabelog.com/osaka/A2701/A270206/27103960/",
+          "https://tabelog.com/en/osaka/A2701/A270206/27103960/",
+          "https://tabelog.com/osaka/A2701/A270206/27103960/dtlrvwlst/B442057937/",
+          "https://tabelog.com/osaka/A2701/A270206/27103960/dtlrvwlst/B458957672/",
+          "https://tabelog.com/osaka/A2701/A270206/27103960/dtlrvwlst/B490538824/",
+          "https://r.gnavi.co.jp/5acgh5tj0000/",
+          "https://www.funtime.com.tw/blog/funtime/osaka-kizu-market",
+          "https://osaka-info.jp/experience/ja/osaka/spot/598"
+        ],
+        "verified_open": true,
+        "checked_at": "2026-12-22",
+        "links": {
+          "booking": [],
+          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E6%B5%B7%E9%AE%AE%E4%B8%BC%E5%B0%82%E9%96%80%E5%BA%97%20%E6%9C%A8%E6%B4%A5%20%E9%AD%9A%E5%B8%82%E9%A3%9F%E5%A0%82%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E6%95%B7%E6%B4%A5%E6%9D%B12-2-8",
+          "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E6%B5%B7%E9%AE%AE%E4%B8%BC%E5%B0%82%E9%96%80%E5%BA%97%20%E6%9C%A8%E6%B4%A5%20%E9%AD%9A%E5%B8%82%E9%A3%9F%E5%A0%82%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E6%95%B7%E6%B4%A5%E6%9D%B12-2-8",
+          "tabelog": "https://tabelog.com/kr/osaka/A2701/A270206/27103960/",
+          "tabelog_is_search": false,
+          "youtube": "https://www.youtube.com/results?search_query=%EA%B8%B0%EC%A6%88%20%EC%9A%B0%EC%98%A4%EC%9D%B4%EC%B9%98%20%EC%87%BC%EC%BF%A0%EB%8F%84%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.505524,
+          34.652657
+        ]
+      },
+      "properties": {
+        "id": "osaka-295",
+        "name_ko": "홍콩",
+        "name_ja": "香港",
+        "name_en": "Hong Kong (Honkon)",
+        "region": "osaka",
+        "area": "신세카이·덴노지",
+        "category": "중화·교자",
+        "signature": "돼지고기 가라아게(豚肉の唐揚げ), 텐신항(天津飯, 소스 단맛·매운맛 선택), 야키메시(焼飯), 옛날식 라멘(ラーメン)",
+        "dish": "돼지고기 가라아게 (豚肉の唐揚げ) · 텐신항 (天津飯) · 야키메시 (焼飯)",
+        "dish_ja": "豚肉の唐揚げ · 天津飯 · 焼飯",
+        "dish_confidence": "high",
+        "serves": "돼지고기 가라아게(豚肉の唐揚げ), 텐신항(天津飯, 소스 단맛·매운맛 선택), 야키메시(焼飯), 옛날식 라멘(ラーメン)",
+        "why": "신세카이 안에 있는 오래된 동네 중화요리집. 17:00–23:45 영업이라 19:45에 도착해도 여유가 있다.",
+        "reasons": [
+          {
+            "type": "타베로그",
+            "detail": "타베로그 3.55 (검색 스니펫 기준 3.53~3.56, 에비스·이마미야·아시하라 지역 종합 랭킹 12위)",
+            "url": "https://tabelog.com/osaka/A2701/A270206/27002727/"
+          },
+          {
+            "type": "노포·원조",
+            "detail": "쇼와 44년(1969) 창업 (Retty). 오사카츠신은 '창업 60년 이상'으로 소개",
+            "url": "https://retty.me/area/PRE27/ARE97/SUB9702/100000187978/"
+          },
+          {
+            "type": "언론·가이드",
+            "detail": "오사카츠신: 옛날식 라멘과 텐신항 소개 기사",
+            "url": "https://www.osaka2.jp/archives/17807374.html"
+          }
+        ],
+        "tips": "카운터 10석뿐이고 예약을 받지 않는다. 주인 혼자 운영해서 기다릴 수 있다. 벽에 메뉴가 빽빽하게 붙어 있다.",
+        "address_ja": "大阪府大阪市浪速区恵美須東1-19-12",
+        "address_building": null,
+        "station": "에비스초역 도보 3~6분 (출처마다 다름)",
+        "phone": "+81-6-6631-6327",
+        "geo": "gsi:大阪府大阪市浪速区恵美須東一丁目１９番１２号",
+        "price_level": 1,
+        "price_note": "1인 1,000~2,000엔",
+        "hours": "월~토 17:00–23:45",
+        "closed": "일요일, 셋째 주 월요일",
+        "hours_week": {
+          "mon": [
+            [
+              "17:00",
+              "23:45"
+            ]
+          ],
+          "tue": [
+            [
+              "17:00",
+              "23:45"
+            ]
+          ],
+          "wed": [
+            [
+              "17:00",
+              "23:45"
+            ]
+          ],
+          "thu": [
+            [
+              "17:00",
+              "23:45"
+            ]
+          ],
+          "fri": [
+            [
+              "17:00",
+              "23:45"
+            ]
+          ],
+          "sat": [
+            [
+              "17:00",
+              "23:45"
+            ]
+          ],
+          "sun": []
+        },
+        "hours_note": "Retty는 월·일 휴무로 표기 · LO 정보 없음. 에키텐은 23:30 마감, 구루나비는 0시까지로 표기. 셋째 주 월요일 휴무. · 점수·영업시간은 2026-12-22 검색 결과에 인용된 타베로그·공식 정보 기준(가게 페이지 직접 확인 못 함). 출발 전 확인",
+        "notice": "연말 영업 정보 없음 (타베로그·Retty·검색 결과에서 12/27–12/31 공지를 찾지 못함)",
+        "reservation": "불가",
+        "booking_type": "현장방문",
+        "booking_apps": [],
+        "closed_rule": {
+          "nth": [
+            [
+              3,
+              "mon"
+            ]
+          ]
+        },
+        "smoking": null,
+        "tabelog_url": "https://tabelog.com/osaka/A2701/A270206/27002727/",
+        "tabelog_score": 3.55,
+        "google_rating": null,
+        "google_reviews": null,
+        "awards": [],
+        "tags": [
+          "노포",
+          "현지인맛집",
+          "혼밥가능",
+          "가성비",
+          "심야영업"
+        ],
+        "legend_level": 1,
+        "editor_level": 1,
+        "icon": false,
+        "evidence": [
+          "노포·원조",
+          "언론·가이드"
+        ],
+        "sources": [
+          "https://tabelog.com/osaka/A2701/A270206/rank/",
+          "https://tabelog.com/osaka/A2701/A270206/27002727/dtlrvwlst/B110434257/",
+          "https://tabelog.com/osaka/A2701/A270206/27002727/dtlrvwlst/B482293559/",
+          "https://tabelog.com/en/osaka/A2701/A270206/27002727/",
+          "https://retty.me/area/PRE27/ARE97/SUB9702/100000187978/",
+          "https://www.osaka2.jp/archives/17807374.html",
+          "https://www.hotpepper.jp/strJ000866331/",
+          "https://www.ekiten.jp/shop_724987/",
+          "https://r.gnavi.co.jp/cdwrcpey0000/"
+        ],
+        "verified_open": true,
+        "checked_at": "2026-12-22",
+        "links": {
+          "booking": [],
+          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E9%A6%99%E6%B8%AF%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E6%81%B5%E7%BE%8E%E9%A0%88%E6%9D%B11-19-12",
+          "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E9%A6%99%E6%B8%AF%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E6%81%B5%E7%BE%8E%E9%A0%88%E6%9D%B11-19-12",
+          "tabelog": "https://tabelog.com/kr/osaka/A2701/A270206/27002727/",
+          "tabelog_is_search": false,
+          "youtube": "https://www.youtube.com/results?search_query=%ED%99%8D%EC%BD%A9%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.513947,
+          34.64867
+        ]
+      },
+      "properties": {
+        "id": "osaka-296",
+        "name_ko": "야키니쿠 우라텐노지 야스베에",
+        "name_ja": "焼肉 裏天王寺安兵衛",
+        "name_en": "Yakiniku Ura-Tennoji Yasubei",
+        "region": "osaka",
+        "area": "신세카이·덴노지",
+        "category": "야키니쿠·호르몬",
+        "signature": "하라미(絶品ハラミ), 유케(ユッケ), 시오 레바(塩レバー), 냉면(冷麺)",
+        "dish": "하라미 (絶品ハラミ) · 유케 (ユッケ) · 시오 레바 (塩レバー)",
+        "dish_ja": "絶品ハラミ · ユッケ · 塩レバー",
+        "dish_confidence": "high",
+        "serves": "하라미(絶品ハラミ), 유케(ユッケ), 시오 레바(塩レバー), 냉면(冷麺)",
+        "why": "덴노지역 북쪽 출구 바로 앞 골목(우라텐노지)의 와규 야키니쿠집. 하라미가 간판 메뉴이고, 화요일 16:00–23:00(LO 22:00)이라 늦은 저녁에 맞다.",
+        "reasons": [
+          {
+            "type": "타베로그",
+            "detail": "타베로그 3.53 (리뷰 174건, 2026-12-15 덴노지 야키니쿠 랭킹 페이지). 다른 목록에서는 3.55~3.57",
+            "url": "https://tabelog.com/osaka/A2701/A270203/27129096/"
+          },
+          {
+            "type": "현지평판",
+            "detail": "Yahoo!뉴스 엑스퍼트 기사: 두툼한 하라미를 적당한 가격에 먹을 수 있는 집으로 소개",
+            "url": "https://news.yahoo.co.jp/expert/articles/d2400417730c84fa03d34629f8104a2031736938"
+          }
+        ],
+        "tips": "인기가 많아 예약을 권한다. 타베로그·잇큐·핫페퍼에서 인터넷 예약 가능. 유케·하라미·냉면이 들어간 7,700엔 코스도 있다. 점내 금연, 가게 앞에 흡연 공간.",
+        "address_ja": "大阪府大阪市天王寺区堀越町13-10",
+        "address_building": null,
+        "station": "JR 덴노지역 도보 1분 (북쪽 출구)",
+        "phone": "+81-6-6777-8668",
+        "geo": "gsi:大阪府大阪市天王寺区堀越町１３番１０号",
+        "price_level": 3,
+        "price_note": "저녁 1인 5,000~6,000엔 (타베로그 예산), 코스 7,700엔",
+        "hours": "화~금 16:00–23:00 (LO 22:00) / 토·일·공휴일 12:00–23:00 (LO 22:00)",
+        "closed": "월요일 (공휴일이면 영업)",
+        "hours_week": {
+          "mon": [],
+          "tue": [
+            [
+              "16:00",
+              "23:00"
+            ]
+          ],
+          "wed": [
+            [
+              "16:00",
+              "23:00"
+            ]
+          ],
+          "thu": [
+            [
+              "16:00",
+              "23:00"
+            ]
+          ],
+          "fri": [
+            [
+              "16:00",
+              "23:00"
+            ]
+          ],
+          "sat": [
+            [
+              "12:00",
+              "23:00"
+            ]
+          ],
+          "sun": [
+            [
+              "12:00",
+              "23:00"
+            ]
+          ]
+        },
+        "hours_note": "일부 사이트는 부정기 휴무로 표기 · LO 22:00. 토·일·공휴일 시작 시간은 11:30/12:00/16:00으로 사이트마다 다름. · 점수·영업시간은 2026-12-22 검색 결과에 인용된 타베로그·공식 정보 기준(가게 페이지 직접 확인 못 함). 출발 전 확인",
+        "notice": "연말 영업 정보 없음 (구루나비·잇큐·검색 결과에서 12/29 공지를 찾지 못함)",
+        "reservation": "권장",
+        "booking_type": "앱예약",
+        "booking_apps": [
+          {
+            "app": "타베로그",
+            "url": "https://tabelog.com/osaka/A2701/A270203/27129096/"
+          },
+          {
+            "app": "잇큐",
+            "url": "https://restaurant.ikyu.com/150688"
+          }
+        ],
+        "lo_week": {
+          "mon": [],
+          "tue": [
+            "22:00"
+          ],
+          "wed": [
+            "22:00"
+          ],
+          "thu": [
+            "22:00"
+          ],
+          "fri": [
+            "22:00"
+          ],
+          "sat": [
+            "22:00"
+          ],
+          "sun": [
+            "22:00"
+          ]
+        },
+        "closed_rule": {
+          "hol": "open"
+        },
+        "smoking": "금연",
+        "tabelog_url": "https://tabelog.com/osaka/A2701/A270203/27129096/",
+        "tabelog_score": 3.53,
+        "google_rating": null,
+        "google_reviews": null,
+        "awards": [],
+        "tags": [
+          "현지인맛집"
+        ],
+        "legend_level": 1,
+        "editor_level": 1,
+        "icon": false,
+        "evidence": [],
+        "sources": [
+          "https://tabelog.com/yakiniku/osaka/A2701/A270203/rank/",
+          "https://tabelog.com/osaka/A2701/A270203/27129096/dtlrvwlst/?type=0",
+          "https://tabelog.com/en/osaka/A2701/A270203/27129096/",
+          "https://www.yakiniku-yasubee.com/shops/tennoji/",
+          "https://restaurant.ikyu.com/150688",
+          "https://restaurant.ikyu.com/150688/plan12650605/",
+          "https://r.gnavi.co.jp/5ff7e2yd0000/",
+          "https://www.hotpepper.jp/strJ004381801/",
+          "https://www.its-mo.com/poi/GRM_GNAVI-kea3700/",
+          "https://news.yahoo.co.jp/expert/articles/d2400417730c84fa03d34629f8104a2031736938"
+        ],
+        "verified_open": true,
+        "checked_at": "2026-12-22",
+        "links": {
+          "booking": [
+            {
+              "app": "타베로그",
+              "url": "https://tabelog.com/kr/osaka/A2701/A270203/27129096/"
+            },
+            {
+              "app": "잇큐",
+              "url": "https://restaurant.ikyu.com/150688"
+            }
+          ],
+          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E7%84%BC%E8%82%89%20%E8%A3%8F%E5%A4%A9%E7%8E%8B%E5%AF%BA%E5%AE%89%E5%85%B5%E8%A1%9B%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E5%A4%A9%E7%8E%8B%E5%AF%BA%E5%8C%BA%E5%A0%80%E8%B6%8A%E7%94%BA13-10",
+          "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E7%84%BC%E8%82%89%20%E8%A3%8F%E5%A4%A9%E7%8E%8B%E5%AF%BA%E5%AE%89%E5%85%B5%E8%A1%9B%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E5%A4%A9%E7%8E%8B%E5%AF%BA%E5%8C%BA%E5%A0%80%E8%B6%8A%E7%94%BA13-10",
+          "tabelog": "https://tabelog.com/kr/osaka/A2701/A270203/27129096/",
+          "tabelog_is_search": false,
+          "youtube": "https://www.youtube.com/results?search_query=%EC%95%BC%ED%82%A4%EB%8B%88%EC%BF%A0%20%EC%9A%B0%EB%9D%BC%ED%85%90%EB%85%B8%EC%A7%80%20%EC%95%BC%EC%8A%A4%EB%B2%A0%EC%97%90%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.503326,
+          34.64785
+        ]
+      },
+      "properties": {
+        "id": "osaka-297",
+        "name_ko": "마루후쿠",
+        "name_ja": "マルフク",
+        "name_en": "Marufuku",
+        "region": "osaka",
+        "area": "신세카이·덴노지",
+        "category": "야키니쿠·호르몬",
+        "signature": "호르몬 구이(ホルモン) — 싼 가격이 명물",
+        "dish": "호르몬 구이 (ホルモン)",
+        "dish_ja": "ホルモン",
+        "dish_confidence": "high",
+        "serves": "호르몬 구이(ホルモン) — 싼 가격이 명물",
+        "why": "동물원앞역 바로 옆, 니시나리의 오래된 호르몬 다치노미(서서 마시는 집). 매일 8:00–22:30(LO 22:00)이라 늦게 가도 된다. 점수는 3.49지만 이 시간대 통천각 남쪽에서 가장 현실적인 노포라 넣었다.",
+        "reasons": [
+          {
+            "type": "타베로그",
+            "detail": "타베로그 3.49",
+            "url": "https://tabelog.com/osaka/A2701/A270206/27042773/"
+          },
+          {
+            "type": "노포·원조",
+            "detail": "블로그 '니시나리의 노포 호르몬집'으로 소개",
+            "url": "https://yamadera.blog.jp/archives/51830820.html"
+          },
+          {
+            "type": "현지평판",
+            "detail": "타베로그 리뷰: '이제는 전국에서 손님이 오는 가게'",
+            "url": "https://tabelog.com/osaka/A2701/A270206/27042773/dtlrvwlst/B525096095/"
+          }
+        ],
+        "tips": "카드 불가(현금만). 카운터 20석의 서서 먹는 가게. 아침 8시부터 연다.",
+        "address_ja": "大阪府大阪市西成区太子1-6-16",
+        "address_building": null,
+        "station": "동물원앞역 도보 2분",
+        "phone": "+81-50-5890-9648",
+        "geo": "gsi:大阪府大阪市西成区太子一丁目６番１６号",
+        "price_level": 1,
+        "price_note": "저녁 예산 1인 약 1,000엔 이하",
+        "hours": "매일 08:00–22:30 (LO 22:00)",
+        "closed": "없음",
+        "hours_week": {
+          "mon": [
+            [
+              "08:00",
+              "22:30"
+            ]
+          ],
+          "tue": [
+            [
+              "08:00",
+              "22:30"
+            ]
+          ],
+          "wed": [
+            [
+              "08:00",
+              "22:30"
+            ]
+          ],
+          "thu": [
+            [
+              "08:00",
+              "22:30"
+            ]
+          ],
+          "fri": [
+            [
+              "08:00",
+              "22:30"
+            ]
+          ],
+          "sat": [
+            [
+              "08:00",
+              "22:30"
+            ]
+          ],
+          "sun": [
+            [
+              "08:00",
+              "22:30"
+            ]
+          ]
+        },
+        "hours_note": "타베로그 08:00–22:30 (LO 22:00). 핫페퍼·야후맵은 22:00 마감(LO 22:00)으로 표기. · 점수·영업시간은 2026-12-22 검색 결과에 인용된 타베로그·공식 정보 기준(가게 페이지 직접 확인 못 함). 출발 전 확인",
+        "notice": "연말 영업 정보 없음 (타베로그·핫페퍼 검색에서 12/27–12/31 공지를 찾지 못함)",
+        "reservation": null,
+        "booking_type": "현장방문",
+        "booking_apps": [],
+        "lo_week": {
+          "mon": [
+            "22:00"
+          ],
+          "tue": [
+            "22:00"
+          ],
+          "wed": [
+            "22:00"
+          ],
+          "thu": [
+            "22:00"
+          ],
+          "fri": [
+            "22:00"
+          ],
+          "sat": [
+            "22:00"
+          ],
+          "sun": [
+            "22:00"
+          ]
+        },
+        "smoking": null,
+        "tabelog_url": "https://tabelog.com/osaka/A2701/A270206/27042773/",
+        "tabelog_score": 3.49,
+        "google_rating": null,
+        "google_reviews": null,
+        "awards": [],
+        "tags": [
+          "노포",
+          "현지인맛집",
+          "현금만",
+          "혼밥가능",
+          "가성비"
+        ],
+        "legend_level": 1,
+        "editor_level": 1,
+        "icon": false,
+        "evidence": [
+          "노포·원조"
+        ],
+        "sources": [
+          "https://tabelog.com/osaka/A2701/A270206/27042773/",
+          "https://tabelog.com/osaka/A2701/A270206/27042773/dtlrvwlst/B525096095/",
+          "https://tabelog.com/osaka/A2701/A270206/27042773/dtlrvwlst/B494062615/",
+          "https://tabelog.com/osaka/A2701/A270206/27042773/dtlmenu/drink/",
+          "https://www.hotpepper.jp/strJ000828466/",
+          "https://map.yahoo.co.jp/v3/place/JzMECntbiv-",
+          "https://yamadera.blog.jp/archives/51830820.html",
+          "https://1000bero.net/restaurant-2306/"
+        ],
+        "verified_open": true,
+        "checked_at": "2026-12-22",
+        "links": {
+          "booking": [],
+          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E3%83%9E%E3%83%AB%E3%83%95%E3%82%AF%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E8%A5%BF%E6%88%90%E5%8C%BA%E5%A4%AA%E5%AD%901-6-16",
+          "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%83%9E%E3%83%AB%E3%83%95%E3%82%AF%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E8%A5%BF%E6%88%90%E5%8C%BA%E5%A4%AA%E5%AD%901-6-16",
+          "tabelog": "https://tabelog.com/kr/osaka/A2701/A270206/27042773/",
+          "tabelog_is_search": false,
+          "youtube": "https://www.youtube.com/results?search_query=%EB%A7%88%EB%A3%A8%ED%9B%84%EC%BF%A0%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.512222,
+          34.642769
+        ]
+      },
+      "properties": {
+        "id": "osaka-298",
+        "name_ko": "시마야 본점",
+        "name_ja": "嶋屋 本店",
+        "name_en": "Shimaya Honten",
+        "region": "osaka",
+        "area": "아베노",
+        "category": "화과자·디저트",
+        "signature": "아베노 포테토(あべのポテト, 꿀에 절인 대학고구마), 야키이모(焼き芋), 햐쿠니치 포테토(百日ぽてと, 가는 고구마 스틱)",
+        "dish": "아베노 포테토 (あべのポテト) · 야키이모 (焼き芋) · 햐쿠니치 포테토 (百日ぽてと)",
+        "dish_ja": "あべのポテト · 焼き芋 · 百日ぽてと",
+        "dish_confidence": "high",
+        "serves": "아베노 포테토(あべのポテト, 꿀에 절인 대학고구마), 야키이모(焼き芋), 햐쿠니치 포테토(百日ぽてと, 가는 고구마 스틱)",
+        "why": "전후부터 이어온 고구마 과자 전문점으로 타베로그 화과자·감미처 WEST 백명점. 아베노 하루카스에서 아베노스지를 따라 남쪽으로 몇 분이라 오후 간식으로 사 가기 좋다.",
+        "reasons": [
+          {
+            "type": "타베로그",
+            "detail": "타베로그 3.67 (리뷰 약 660건, 2026-12-01 덴노지 스위츠 랭킹 1위)",
+            "url": "https://tabelog.com/sweets/osaka/A2701/A270203/rank/"
+          },
+          {
+            "type": "수상·백명점",
+            "detail": "타베로그 화과자·감미처 WEST 백명점 2023, 2026",
+            "url": "https://tabelog.com/osaka/A2701/A270203/27002721/"
+          },
+          {
+            "type": "노포·원조",
+            "detail": "전후 창업, 70년 넘은 고구마 과자 전문점",
+            "url": "https://osakamania.jp/shop/oimo-sweets_01/"
+          }
+        ],
+        "tips": "포장 판매 가게(가게 안에서 먹는 자리는 확인 못 함). 아베노 포테토는 엿을 바르지 않고 꿀에 절여 겉이 부드럽다. 하루카스 근철본점 지하 2층에도 포장 전용 지점이 있다.",
+        "address_ja": "大阪府大阪市阿倍野区阿倍野筋2-4-37",
+        "address_building": null,
+        "station": "아베노역 도보 1~2분 / 덴노지역에서 아베노스지 따라 남쪽 약 300m (아베노 베르타 맞은편)",
+        "phone": null,
+        "geo": "gsi:大阪府大阪市阿倍野区阿倍野筋二丁目４番３７号",
+        "price_level": 1,
+        "price_note": "포장 과자 (가격은 현장 확인)",
+        "hours": "매일 09:30–20:00",
+        "closed": "없음 (연중무휴)",
+        "hours_week": {
+          "mon": [
+            [
+              "09:30",
+              "20:00"
+            ]
+          ],
+          "tue": [
+            [
+              "09:30",
+              "20:00"
+            ]
+          ],
+          "wed": [
+            [
+              "09:30",
+              "20:00"
+            ]
+          ],
+          "thu": [
+            [
+              "09:30",
+              "20:00"
+            ]
+          ],
+          "fri": [
+            [
+              "09:30",
+              "20:00"
+            ]
+          ],
+          "sat": [
+            [
+              "09:30",
+              "20:00"
+            ]
+          ],
+          "sun": [
+            [
+              "09:30",
+              "20:00"
+            ]
+          ]
+        },
+        "hours_note": "점수·영업시간은 2026-12-22 검색 결과에 인용된 타베로그·공식 정보 기준(가게 페이지 직접 확인 못 함). 출발 전 확인",
+        "notice": "연말 영업 정보 없음 (라쿠텐 공식숍·검색 결과에서 12/29 공지를 찾지 못함). 평소 '연중무휴' 안내.",
+        "reservation": null,
+        "booking_type": "현장방문",
+        "booking_apps": [],
+        "smoking": null,
+        "tabelog_url": "https://tabelog.com/osaka/A2701/A270203/27002721/",
+        "tabelog_score": 3.67,
+        "google_rating": null,
+        "google_reviews": null,
+        "awards": [
+          "食べログ 和菓子・甘味処 WEST 百名店 2023",
+          "食べログ 和菓子・甘味処 WEST 百名店 2026"
+        ],
+        "tags": [
+          "노포",
+          "현지인맛집",
+          "백명점",
+          "테이크아웃"
+        ],
+        "legend_level": 2,
+        "editor_level": 2,
+        "icon": false,
+        "evidence": [
+          "타베로그 3.67",
+          "백명점",
+          "노포·원조"
+        ],
+        "sources": [
+          "https://tabelog.com/sweets/osaka/A2701/A270203/rank/",
+          "https://tabelog.com/osaka/A2701/A270203/27002721/",
+          "https://tabelog.com/en/osaka/A2701/A270203/27002721/",
+          "https://tabelog.com/osaka/A2701/A270203/27002721/dtlrvwlst/B483268148/?type=0",
+          "https://tabelog.com/osaka/A2701/A270203/27002721/dtlrvwlst/B111538109/",
+          "https://osakamania.jp/shop/oimo-sweets_01/",
+          "https://rurubu.jp/andmore/spot/80028019",
+          "https://retty.me/area/PRE27/ARE97/SUB9701/100000035103/",
+          "https://www.ekiten.jp/shop_2961334/",
+          "https://www.pref.osaka.lg.jp/o120110/ryutai/meihin/shimaya.html",
+          "https://www.rakuten.co.jp/simaya/"
+        ],
+        "verified_open": true,
+        "checked_at": "2026-12-22",
+        "links": {
+          "booking": [],
+          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E5%B6%8B%E5%B1%8B%20%E6%9C%AC%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E9%98%BF%E5%80%8D%E9%87%8E%E5%8C%BA%E9%98%BF%E5%80%8D%E9%87%8E%E7%AD%8B2-4-37",
+          "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E5%B6%8B%E5%B1%8B%20%E6%9C%AC%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E9%98%BF%E5%80%8D%E9%87%8E%E5%8C%BA%E9%98%BF%E5%80%8D%E9%87%8E%E7%AD%8B2-4-37",
+          "tabelog": "https://tabelog.com/kr/osaka/A2701/A270203/27002721/",
+          "tabelog_is_search": false,
+          "youtube": "https://www.youtube.com/results?search_query=%EC%8B%9C%EB%A7%88%EC%95%BC%20%EB%B3%B8%EC%A0%90%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.512772,
+          34.646053
+        ]
+      },
+      "properties": {
+        "id": "osaka-299",
+        "name_ko": "메이지야",
+        "name_ja": "明治屋",
+        "name_en": "Meijiya",
+        "region": "osaka",
+        "area": "아베노",
+        "category": "이자카야·다치노미",
+        "signature": "키즈시(きずし, 초절임 고등어), 노란 슈마이(シュウマイ), 유도후(湯豆腐)",
+        "dish": "키즈시 (きずし) · 노란 슈마이 (シュウマイ) · 유도후 (湯豆腐)",
+        "dish_ja": "きずし · シュウマイ · 湯豆腐",
+        "dish_confidence": "high",
+        "serves": "키즈시(きずし, 초절임 고등어), 노란 슈마이(シュウマイ), 유도후(湯豆腐)",
+        "why": "1930년대에 창업한 아베노의 노포 이자카야. 오후 1시에 열어 16:00~17:30에 안주 한두 개와 한잔하기 좋다. 카페가 아니라 이른 술자리 옵션이다.",
+        "reasons": [
+          {
+            "type": "타베로그",
+            "detail": "타베로그 3.48 (리뷰 페이지마다 3.47~3.49)",
+            "url": "https://tabelog.com/osaka/A2701/A270203/27056385/"
+          },
+          {
+            "type": "노포·원조",
+            "detail": "1936년 또는 1938년 창업(출처마다 다름). 재개발로 2010년 옛 가게를 닫고 2011년 아베노 워크로 이전",
+            "url": "https://tabelog.com/osaka/A2701/A270203/27000546/dtlrvwlst/B116790918/"
+          },
+          {
+            "type": "언론·가이드",
+            "detail": "TBS '마츠코의 모르는 세계'(2026-07-07 방송)에서 노란 슈마이 가게로 소개",
+            "url": "https://www.activitv.com/entry/matsuko-sekai_260707_ippou/"
+          }
+        ],
+        "tips": "혼자 오는 손님이 많다. 키즈시는 품절될 때가 있다. 접객이 무뚝뚝하다는 리뷰도 있다.",
+        "address_ja": "大阪府大阪市阿倍野区阿倍野筋1-6-1",
+        "address_building": "ヴィアあべのウォーク 1F",
+        "station": "덴노지역 근처 (아베노 하루카스 남서쪽 아베노 워크 1층)",
+        "phone": "+81-6-6641-5280",
+        "geo": "gsi:大阪府大阪市阿倍野区阿倍野筋一丁目６番１号",
+        "price_level": 2,
+        "price_note": "키즈시 550~600엔 (리뷰 기준)",
+        "hours": "월~토 13:00–22:00",
+        "closed": "일요일",
+        "hours_week": {
+          "mon": null,
+          "tue": [
+            [
+              "13:00",
+              "22:00"
+            ]
+          ],
+          "wed": [
+            [
+              "13:00",
+              "22:00"
+            ]
+          ],
+          "thu": [
+            [
+              "13:00",
+              "22:00"
+            ]
+          ],
+          "fri": [
+            [
+              "13:00",
+              "22:00"
+            ]
+          ],
+          "sat": [
+            [
+              "13:00",
+              "22:00"
+            ]
+          ],
+          "sun": []
+        },
+        "hours_note": "일·공휴일 또는 일·월 휴무로 적은 곳도 있음 · LO 정보 없음. 월요일 휴무 여부가 출처마다 다름. · 점수·영업시간은 2026-12-22 검색 결과에 인용된 타베로그·공식 정보 기준(가게 페이지 직접 확인 못 함). 출발 전 확인",
+        "notice": "연말 영업 정보 없음 (검색 한도로 추가 확인 못 함)",
+        "reservation": null,
+        "booking_type": null,
+        "booking_apps": [],
+        "smoking": null,
+        "tabelog_url": "https://tabelog.com/osaka/A2701/A270203/27056385/",
+        "tabelog_score": 3.48,
+        "google_rating": null,
+        "google_reviews": null,
+        "awards": [],
+        "tags": [
+          "노포",
+          "현지인맛집",
+          "혼밥가능"
+        ],
+        "legend_level": 1,
+        "editor_level": 1,
+        "icon": false,
+        "evidence": [
+          "노포·원조",
+          "언론·가이드"
+        ],
+        "sources": [
+          "https://tabelog.com/osaka/A2701/A270203/27056385/dtlrvwlst/B207073919/?type=0",
+          "https://tabelog.com/osaka/A2701/A270203/27056385/dtlrvwlst/B509020439/",
+          "https://tabelog.com/osaka/A2701/A270203/27056385/dtlrvwlst/B28230088/",
+          "https://tabelog.com/osaka/A2701/A270203/27056385/dtlrvwlst/B482084189/",
+          "https://tabelog.com/osaka/A2701/A270203/27000546/dtlmap/?lid=rstdtl_top_map",
+          "https://tabelog.com/osaka/A2701/A270203/27000546/dtlrvwlst/B116790918/",
+          "https://www.activitv.com/entry/matsuko-sekai_260707_ippou/",
+          "https://www.asahi-net.or.jp/~mh7f-hnjy/shop/osaka01.html"
+        ],
+        "verified_open": true,
+        "checked_at": "2026-12-22",
+        "links": {
+          "booking": [],
+          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E6%98%8E%E6%B2%BB%E5%B1%8B%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E9%98%BF%E5%80%8D%E9%87%8E%E5%8C%BA%E9%98%BF%E5%80%8D%E9%87%8E%E7%AD%8B1-6-1",
+          "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E6%98%8E%E6%B2%BB%E5%B1%8B%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E9%98%BF%E5%80%8D%E9%87%8E%E5%8C%BA%E9%98%BF%E5%80%8D%E9%87%8E%E7%AD%8B1-6-1",
+          "tabelog": "https://tabelog.com/kr/osaka/A2701/A270203/27056385/",
+          "tabelog_is_search": false,
+          "youtube": "https://www.youtube.com/results?search_query=%EB%A9%94%EC%9D%B4%EC%A7%80%EC%95%BC%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           135.772543,
           35.012845
         ]
@@ -76946,6 +78111,851 @@
           "tabelog": "https://tabelog.com/kyoto/rstLst/?vs=1&sk=%E7%A6%8F%E5%AF%BF%E5%9C%92%20%E5%B5%90%E5%B1%B1%E8%8C%B6%E5%B1%8B",
           "tabelog_is_search": true,
           "youtube": "https://www.youtube.com/results?search_query=%ED%9B%84%EC%BF%A0%EC%A3%BC%EC%97%94%20%EC%95%84%EB%9D%BC%EC%8B%9C%EC%95%BC%EB%A7%88%20%EC%B0%A8%EC%95%BC%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.75868,
+          34.98575
+        ]
+      },
+      "properties": {
+        "id": "kyoto-192",
+        "name_ko": "와쇼쿠 우키하시 (호텔 그랑비아 교토)",
+        "name_ja": "和食 浮橋",
+        "name_en": "Washoku Ukihashi (Hotel Granvia Kyoto)",
+        "region": "kyoto",
+        "area": "교토역",
+        "category": "일식·카이세키",
+        "signature": "교토식 일본 아침 정식, 유도후 포함 (和朝食)",
+        "dish": "교토식 일본 아침 정식 · 유도후 (湯豆腐)",
+        "dish_ja": "湯豆腐",
+        "dish_confidence": "medium",
+        "serves": "교토식 일본 아침 정식, 유도후 포함 (和朝食)",
+        "why": "교토역 빌딩 안 호텔 그랑비아의 일식당. 역 근처에서 7시에 앉아서 밥·국 아침을 먹을 수 있는 곳 중 가장 현실적인 선택이다. 타베로그 3.42~3.47로 기준선 아래지만, 근처 킷사텐은 최고가 3.32라 대안이 없다.",
+        "reasons": [
+          {
+            "type": "타베로그",
+            "detail": "타베로그 3.47 (리뷰 207건, 영어판). 다른 시점 표시 3.42 (203~205건)",
+            "url": "https://tabelog.com/en/kyoto/A2601/A260101/26001871/"
+          },
+          {
+            "type": "언론·가이드",
+            "detail": "호텔 공식: 和朝食 7:00–10:00, 5,000엔",
+            "url": "https://jrwest-hotels.jp/en/granvia-kyoto/restaurant/ukihashi/"
+          }
+        ],
+        "tips": "아침은 7:00–10:00. 공식 요금 5,000엔. 비투숙객 이용 가능 여부와 예약 필요 여부는 확인 못 함 — 전날 전화로 확인 권장.",
+        "address_ja": "京都府京都市下京区烏丸通塩小路下ル東塩小路町901",
+        "address_building": "JR京都駅ビル内 ホテルグランヴィア京都 M3F",
+        "station": "JR 교토역 중앙 출구 직결 (역 빌딩 안). 다이와 로이넷 교토에키마에에서 약 350m",
+        "phone": "+81-75-342-5527",
+        "geo": "manual:京都駅ビル ホテルグランヴィア京都",
+        "price_level": 3,
+        "price_note": "和朝食 5,000엔 (호텔 공식)",
+        "hours": "매일 아침 7:00–10:00, 점심 11:30–15:00 (LO 14:00), 저녁 17:00–22:00 (LO 21:00)",
+        "closed": "없음",
+        "hours_week": {
+          "mon": [
+            [
+              "07:00",
+              "10:00"
+            ],
+            [
+              "11:30",
+              "15:00"
+            ],
+            [
+              "17:00",
+              "22:00"
+            ]
+          ],
+          "tue": [
+            [
+              "07:00",
+              "10:00"
+            ],
+            [
+              "11:30",
+              "15:00"
+            ],
+            [
+              "17:00",
+              "22:00"
+            ]
+          ],
+          "wed": [
+            [
+              "07:00",
+              "10:00"
+            ],
+            [
+              "11:30",
+              "15:00"
+            ],
+            [
+              "17:00",
+              "22:00"
+            ]
+          ],
+          "thu": [
+            [
+              "07:00",
+              "10:00"
+            ],
+            [
+              "11:30",
+              "15:00"
+            ],
+            [
+              "17:00",
+              "22:00"
+            ]
+          ],
+          "fri": [
+            [
+              "07:00",
+              "10:00"
+            ],
+            [
+              "11:30",
+              "15:00"
+            ],
+            [
+              "17:00",
+              "22:00"
+            ]
+          ],
+          "sat": [
+            [
+              "07:00",
+              "10:00"
+            ],
+            [
+              "11:30",
+              "15:00"
+            ],
+            [
+              "17:00",
+              "22:00"
+            ]
+          ],
+          "sun": [
+            [
+              "07:00",
+              "10:00"
+            ],
+            [
+              "11:30",
+              "15:00"
+            ],
+            [
+              "17:00",
+              "22:00"
+            ]
+          ]
+        },
+        "hours_note": "아침 LO 9:30 표기 있음(소개 글). 점심 LO 14:00, 저녁 LO 21:00 · 점수·영업시간은 2026-12-22 검색 결과에 인용된 타베로그·공식 정보 기준(가게 페이지 직접 확인 못 함). 출발 전 확인",
+        "notice": "호텔 공식 2026–27 연말연시 안내: 12/31은 점심만 + 22:30 이후 해넘이 소바, 12/31–1/2 특별 석식. 12/28 영업 변경 언급은 없음 (jrwest-hotels.jp 연말연시 레스토랑 안내).",
+        "reservation": null,
+        "booking_type": null,
+        "booking_apps": [],
+        "lo_week": {
+          "mon": [
+            "09:30",
+            "14:00",
+            "21:00"
+          ],
+          "tue": [
+            "09:30",
+            "14:00",
+            "21:00"
+          ],
+          "wed": [
+            "09:30",
+            "14:00",
+            "21:00"
+          ],
+          "thu": [
+            "09:30",
+            "14:00",
+            "21:00"
+          ],
+          "fri": [
+            "09:30",
+            "14:00",
+            "21:00"
+          ],
+          "sat": [
+            "09:30",
+            "14:00",
+            "21:00"
+          ],
+          "sun": [
+            "09:30",
+            "14:00",
+            "21:00"
+          ]
+        },
+        "smoking": null,
+        "tabelog_url": "https://tabelog.com/kyoto/A2601/A260101/26001871/",
+        "tabelog_score": 3.47,
+        "google_rating": null,
+        "google_reviews": null,
+        "awards": [],
+        "tags": [
+          "아침식사"
+        ],
+        "legend_level": 1,
+        "editor_level": 1,
+        "icon": false,
+        "evidence": [
+          "언론·가이드"
+        ],
+        "sources": [
+          "https://tabelog.com/en/kyoto/A2601/A260101/26001871/",
+          "https://tabelog.com/en/kyoto/A2601/A260101/26001871/dtlrvwlst/",
+          "https://jrwest-hotels.jp/en/granvia-kyoto/restaurant/ukihashi/",
+          "https://jrwest-hotels.jp/en/granvia-kyoto/stay/breakfast/",
+          "https://jrwest-hotels.jp/en/granvia-kyoto/event/1132/",
+          "https://www.granvia-kyoto.co.jp/event/920/",
+          "https://www.jtb.co.jp/kokunai-hotel/htl/6230047/restaurant/",
+          "https://www.jalan.net/yad319032/morning/",
+          "https://www.kyoto-np.co.jp/ud/tomatoclub_shops/5f76acd97765611817e30100",
+          "https://obabajournal.hatenablog.com/entry/2025/01/24/080000"
+        ],
+        "verified_open": true,
+        "checked_at": "2026-12-22",
+        "links": {
+          "booking": [],
+          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E5%92%8C%E9%A3%9F%20%E6%B5%AE%E6%A9%8B%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E7%83%8F%E4%B8%B8%E9%80%9A%E5%A1%A9%E5%B0%8F%E8%B7%AF%E4%B8%8B%E3%83%AB%E6%9D%B1%E5%A1%A9%E5%B0%8F%E8%B7%AF%E7%94%BA901",
+          "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E5%92%8C%E9%A3%9F%20%E6%B5%AE%E6%A9%8B%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E7%83%8F%E4%B8%B8%E9%80%9A%E5%A1%A9%E5%B0%8F%E8%B7%AF%E4%B8%8B%E3%83%AB%E6%9D%B1%E5%A1%A9%E5%B0%8F%E8%B7%AF%E7%94%BA901",
+          "tabelog": "https://tabelog.com/kr/kyoto/A2601/A260101/26001871/",
+          "tabelog_is_search": false,
+          "youtube": "https://www.youtube.com/results?search_query=%EC%99%80%EC%87%BC%EC%BF%A0%20%EC%9A%B0%ED%82%A4%ED%95%98%EC%8B%9C%20%28%ED%98%B8%ED%85%94%20%EA%B7%B8%EB%9E%91%EB%B9%84%EC%95%84%20%EA%B5%90%ED%86%A0%29%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.780441,
+          34.998562
+        ]
+      },
+      "properties": {
+        "id": "kyoto-193",
+        "name_ko": "카사기야",
+        "name_ja": "かさぎ屋",
+        "name_en": "Kasagiya",
+        "region": "kyoto",
+        "area": "기온·히가시야마",
+        "category": "화과자·디저트",
+        "signature": "삼색 오하기 (三色萩乃餅), 국물 없는 젠자이 '가메야마' (亀山)",
+        "dish": "삼색 오하기 (三色萩乃餅) · 가메야마",
+        "dish_ja": "三色萩乃餅",
+        "dish_confidence": "high",
+        "serves": "삼색 오하기 (三色萩乃餅), 국물 없는 젠자이 '가메야마' (亀山)",
+        "why": "1914년 창업한 니넨자카 계단 옆 단팥 디저트집. 타베로그 3.62, 2026 백명점. 동선 한가운데라 쉬어 가기 좋다.",
+        "reasons": [
+          {
+            "type": "타베로그",
+            "detail": "타베로그 3.62 (리뷰 472건)",
+            "url": "https://tabelog.com/en/kyoto/A2601/A260301/26000596/"
+          },
+          {
+            "type": "수상·백명점",
+            "detail": "食べログ 和菓子・甘味処 WEST 百名店 2026 (2023 선정 표기도 있음)",
+            "url": "https://tabelog.com/en/kyoto/A2601/A260301/26000596/"
+          },
+          {
+            "type": "노포·원조",
+            "detail": "1914년(大正3年) 창업",
+            "url": "https://kyoto-addict.com/kanmi-kasagiya/"
+          }
+        ],
+        "tips": "화요일 휴무. 줄이 자주 생기며, 평일 오후 간식 시간이 지나면 들어가기 쉬웠다는 리뷰가 있다. 주문 후 만들어서 시간이 걸린다. 가격은 三色萩乃餅 900엔, 亀山 1,100엔(교토관광 사이트 기준).",
+        "address_ja": "京都府京都市東山区桝屋町349",
+        "address_building": null,
+        "station": "니넨자카 계단 옆. 타베로그 최근접역은 게이한 기온시조역 (도보 시간 미확인)",
+        "phone": "+81-75-561-9562",
+        "geo": "gsi:京都府京都市東山区桝屋町３４９番地",
+        "price_level": 1,
+        "price_note": "三色萩乃餅 900엔, 亀山 1,100엔",
+        "hours": "월·수~일 10:00–17:30 (타베로그). 루루부는 10:00–17:00, LO 16:40",
+        "closed": "화요일 (공휴일이면 영업)",
+        "hours_week": {
+          "mon": [
+            [
+              "10:00",
+              "17:30"
+            ]
+          ],
+          "tue": [],
+          "wed": [
+            [
+              "10:00",
+              "17:30"
+            ]
+          ],
+          "thu": [
+            [
+              "10:00",
+              "17:30"
+            ]
+          ],
+          "fri": [
+            [
+              "10:00",
+              "17:30"
+            ]
+          ],
+          "sat": [
+            [
+              "10:00",
+              "17:30"
+            ]
+          ],
+          "sun": [
+            [
+              "10:00",
+              "17:30"
+            ]
+          ]
+        },
+        "hours_note": "폐점 시각이 출처마다 다름: 17:30(타베로그) vs 17:00·LO 16:40(루루부). 16:30 전에 들어가는 편이 안전. · 점수·영업시간은 2026-12-22 검색 결과에 인용된 타베로그·공식 정보 기준(가게 페이지 직접 확인 못 함). 출발 전 확인",
+        "notice": "연말 영업 정보 없음 (공식 사이트·SNS를 찾지 못했고, 검색에서도 연말 공지 없음).",
+        "reservation": null,
+        "booking_type": null,
+        "booking_apps": [],
+        "lo_week": {
+          "mon": [
+            "16:40"
+          ],
+          "tue": [],
+          "wed": [
+            "16:40"
+          ],
+          "thu": [
+            "16:40"
+          ],
+          "fri": [
+            "16:40"
+          ],
+          "sat": [
+            "16:40"
+          ],
+          "sun": [
+            "16:40"
+          ]
+        },
+        "closed_rule": {
+          "hol": "open"
+        },
+        "smoking": null,
+        "tabelog_url": "https://tabelog.com/kyoto/A2601/A260301/26000596/",
+        "tabelog_score": 3.62,
+        "google_rating": null,
+        "google_reviews": null,
+        "awards": [
+          "食べログ 和菓子・甘味処 WEST 百名店 2026",
+          "食べログ 百名店 2023"
+        ],
+        "tags": [
+          "노포",
+          "줄서는집",
+          "관광객인기"
+        ],
+        "legend_level": 2,
+        "editor_level": 2,
+        "icon": false,
+        "evidence": [
+          "타베로그 3.62",
+          "노포·원조"
+        ],
+        "sources": [
+          "https://tabelog.com/en/kyoto/A2601/A260301/26000596/",
+          "https://tabelog.com/kyoto/A2601/A260301/26000596/dtlrvwlst/B519410237/",
+          "https://tabelog.com/kyoto/A2601/A260301/26000596/dtlrvwlst/B522481344/",
+          "https://ssl.tabelog.com/en/kyoto/A2601/A260301/26000596/",
+          "https://rurubu.jp/andmore/spot/80026978",
+          "https://www.kyoto-kankou.or.jp/info_search/141",
+          "https://kyoto-addict.com/kanmi-kasagiya/",
+          "https://syukan-anko.hatenablog.jp/entry/2025/01/09/192805"
+        ],
+        "verified_open": true,
+        "checked_at": "2026-12-22",
+        "links": {
+          "booking": [],
+          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E3%81%8B%E3%81%95%E3%81%8E%E5%B1%8B%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E6%A1%9D%E5%B1%8B%E7%94%BA349",
+          "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%81%8B%E3%81%95%E3%81%8E%E5%B1%8B%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E6%A1%9D%E5%B1%8B%E7%94%BA349",
+          "tabelog": "https://tabelog.com/kr/kyoto/A2601/A260301/26000596/",
+          "tabelog_is_search": false,
+          "youtube": "https://www.youtube.com/results?search_query=%EC%B9%B4%EC%82%AC%EA%B8%B0%EC%95%BC%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.78067,
+          34.997559
+        ]
+      },
+      "properties": {
+        "id": "kyoto-194",
+        "name_ko": "우메조노 기요미즈점",
+        "name_ja": "梅園 清水店",
+        "name_en": "Umezono Kiyomizu",
+        "region": "kyoto",
+        "area": "기온·히가시야마",
+        "category": "화과자·디저트",
+        "signature": "구운 쌀경단 미타라시 당고 (みたらし団子), 와라비모치 (わらび餅)",
+        "dish": "쌀경단 미타라시 당고 · 와라비모치 (わらび餅)",
+        "dish_ja": "わらび餅",
+        "dish_confidence": "high",
+        "serves": "구운 쌀경단 미타라시 당고 (みたらし団子), 와라비모치 (わらび餅)",
+        "why": "1927년 창업한 교토 감미처 '우메조노'의 산넨자카 지점. 타베로그 3.50. 동선 위에 있고 연중무휴라 일요일 오후에 쓰기 편하다.",
+        "reasons": [
+          {
+            "type": "타베로그",
+            "detail": "타베로그 3.50 (리뷰 269건, 영어판). 다른 시점 3.48",
+            "url": "https://tabelog.com/en/kyoto/A2601/A260301/26001861/"
+          },
+          {
+            "type": "노포·원조",
+            "detail": "1927년(昭和2年) 창업 교토 감미처, 작은 가마니 모양 미타라시 당고가 명물",
+            "url": "https://umezono-kyoto.com/kiyomizu/"
+          }
+        ],
+        "tips": "가게 안 미타라시 당고 600엔, 당고+말차/흑당 와라비모치 세트 1,000엔, 와라비모치 920엔(공식 메뉴). 포장 당고 5개 580엔. 2층에 다다미 좌석이 있다(고토립).",
+        "address_ja": "京都府京都市東山区清水3丁目339-1",
+        "address_building": null,
+        "station": "산넨자카(産寧坂) 거리 위. 역에서 도보 시간 미확인 (타베로그 지역 표기는 기온시조)",
+        "phone": "+81-75-531-8538",
+        "geo": "gsi:京都府京都市東山区清水三丁目３３９番地",
+        "price_level": 1,
+        "price_note": "미타라시 당고 600엔, 세트 1,000엔 (공식 메뉴)",
+        "hours": "매일 11:00–18:30 (LO 18:00) — 공식. 타베로그 등은 11:00–18:00",
+        "closed": "없음 (연말연시 휴업은 있음)",
+        "hours_week": {
+          "mon": [
+            [
+              "11:00",
+              "18:30"
+            ]
+          ],
+          "tue": [
+            [
+              "11:00",
+              "18:30"
+            ]
+          ],
+          "wed": [
+            [
+              "11:00",
+              "18:30"
+            ]
+          ],
+          "thu": [
+            [
+              "11:00",
+              "18:30"
+            ]
+          ],
+          "fri": [
+            [
+              "11:00",
+              "18:30"
+            ]
+          ],
+          "sat": [
+            [
+              "11:00",
+              "18:30"
+            ]
+          ],
+          "sun": [
+            [
+              "11:00",
+              "18:30"
+            ]
+          ]
+        },
+        "hours_note": "LO 18:00. 계절에 따라 시간 변동 가능(루루부). · 점수·영업시간은 2026-12-22 검색 결과에 인용된 타베로그·공식 정보 기준(가게 페이지 직접 확인 못 함). 출발 전 확인",
+        "notice": "2026년 공지는 찾지 못함. 공식 사이트의 작년(2025) 안내: 연내 마지막 영업 12/30, 1/1은 청수점 11:00–18:30 단축 영업. 같은 패턴이면 12/27은 영업. (출처: umezono-kyoto.com 연말연시 안내)",
+        "reservation": null,
+        "booking_type": null,
+        "booking_apps": [],
+        "lo_week": {
+          "mon": [
+            "18:00"
+          ],
+          "tue": [
+            "18:00"
+          ],
+          "wed": [
+            "18:00"
+          ],
+          "thu": [
+            "18:00"
+          ],
+          "fri": [
+            "18:00"
+          ],
+          "sat": [
+            "18:00"
+          ],
+          "sun": [
+            "18:00"
+          ]
+        },
+        "smoking": null,
+        "tabelog_url": "https://tabelog.com/kyoto/A2601/A260301/26001861/",
+        "tabelog_score": 3.5,
+        "google_rating": null,
+        "google_reviews": null,
+        "awards": [],
+        "tags": [
+          "노포",
+          "관광객인기",
+          "테이크아웃"
+        ],
+        "legend_level": 1,
+        "editor_level": 1,
+        "icon": false,
+        "evidence": [
+          "노포·원조"
+        ],
+        "sources": [
+          "https://tabelog.com/en/kyoto/A2601/A260301/26001861/",
+          "https://tabelog.com/en/kyoto/A2601/A260301/26001861/dtlrvwlst/",
+          "https://umezono-kyoto.com/kiyomizu/",
+          "https://umezono-kyoto.com/kiyomizu/menu/",
+          "https://umezono-kyoto.com/kiyomizu/info/shop/",
+          "https://umezono-kyoto.com/info/%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E3%81%AE%E5%96%B6%E6%A5%AD%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/",
+          "https://co-trip.jp/spot/46515",
+          "https://rurubu.jp/andmore/spot/80026756",
+          "https://www.hotpepper.jp/strJ000108800/"
+        ],
+        "verified_open": true,
+        "checked_at": "2026-12-22",
+        "links": {
+          "booking": [],
+          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E6%A2%85%E5%9C%92%20%E6%B8%85%E6%B0%B4%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E6%B8%85%E6%B0%B43%E4%B8%81%E7%9B%AE339-1",
+          "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E6%A2%85%E5%9C%92%20%E6%B8%85%E6%B0%B4%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E6%B8%85%E6%B0%B43%E4%B8%81%E7%9B%AE339-1",
+          "tabelog": "https://tabelog.com/kr/kyoto/A2601/A260301/26001861/",
+          "tabelog_is_search": false,
+          "youtube": "https://www.youtube.com/results?search_query=%EC%9A%B0%EB%A9%94%EC%A1%B0%EB%85%B8%20%EA%B8%B0%EC%9A%94%EB%AF%B8%EC%A6%88%EC%A0%90%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.77935,
+          35.0009
+        ]
+      },
+      "properties": {
+        "id": "kyoto-195",
+        "name_ko": "가기젠 요시후사 고다이지점",
+        "name_ja": "鍵善良房 高台寺店",
+        "name_en": "Kagizen Yoshifusa Kodaiji",
+        "region": "kyoto",
+        "area": "기온·히가시야마",
+        "category": "화과자·디저트",
+        "signature": "칡 국수 구즈키리 흑밀 (くずきり), 대나무 통 양갱 간로치쿠 (甘露竹)",
+        "dish": "칡 국수 구즈키리 흑밀 (くずきり) · 대나무 통 양갱 간로치쿠 (甘露竹)",
+        "dish_ja": "くずきり · 甘露竹",
+        "dish_confidence": "high",
+        "serves": "칡 국수 구즈키리 흑밀 (くずきり), 대나무 통 양갱 간로치쿠 (甘露竹)",
+        "why": "약 300년 된 노포 가기젠의 고다이지 앞 지점. 네네노미치 바로 옆이고, 2026 연말 공지로 12/27 영업이 확인된다.",
+        "reasons": [
+          {
+            "type": "타베로그",
+            "detail": "타베로그 3.54 (리뷰 183건). 다른 시점 3.58",
+            "url": "https://tabelog.com/en/kyoto/A2601/A260301/26001349/"
+          },
+          {
+            "type": "노포·원조",
+            "detail": "창업 약 300년 화과자점의 지점",
+            "url": "https://www.kateigaho.com/article/detail/176723"
+          }
+        ],
+        "tips": "구즈키리는 주문 후 만들어서 시간이 걸린다(리뷰). 수요일 정기휴무.",
+        "address_ja": "京都府京都市東山区下河原通高台寺表門前上ル",
+        "address_building": null,
+        "station": "시버스 히가시야마야스이(東山安井) 정류장 도보 3분 (공식 안내)",
+        "phone": "+81-75-525-0011",
+        "geo": "manual:下河原通 高台寺表門前上ル (圓徳院 앞, 번지 미공개라 어림)",
+        "price_level": 1,
+        "price_note": "구즈키리 가격 미확인",
+        "hours": "목~화 10:00–18:00 (LO 17:30 또는 17:45, 출처별 차이). 9:00 개점 표기도 있음",
+        "closed": "수요일 (공휴일이면 다음 날)",
+        "hours_week": {
+          "mon": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "tue": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "wed": [],
+          "thu": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "fri": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "sat": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ],
+          "sun": [
+            [
+              "10:00",
+              "18:00"
+            ]
+          ]
+        },
+        "hours_note": "LO 17:30~17:45 (출처별 차이) · 점수·영업시간은 2026-12-22 검색 결과에 인용된 타베로그·공식 정보 기준(가게 페이지 직접 확인 못 함). 출발 전 확인",
+        "notice": "공식 '2026년 말~2027년 초 영업' 안내: 고다이지점은 12/31(목)까지 영업, 12/30(수)도 특별 영업, 1/3부터 재개, 영업시간 변동 없음. → 12/27(일) 영업. (출처: kagizen.co.jp 공지)",
+        "reservation": null,
+        "booking_type": null,
+        "booking_apps": [],
+        "lo_week": {
+          "mon": [
+            "17:30"
+          ],
+          "tue": [
+            "17:30"
+          ],
+          "wed": [],
+          "thu": [
+            "17:30"
+          ],
+          "fri": [
+            "17:30"
+          ],
+          "sat": [
+            "17:30"
+          ],
+          "sun": [
+            "17:30"
+          ]
+        },
+        "closed_rule": {
+          "hol": "open",
+          "after": true
+        },
+        "smoking": null,
+        "tabelog_url": "https://tabelog.com/kyoto/A2601/A260301/26001349/",
+        "tabelog_score": 3.54,
+        "google_rating": null,
+        "google_reviews": null,
+        "awards": [],
+        "tags": [
+          "노포",
+          "관광객인기"
+        ],
+        "legend_level": 1,
+        "editor_level": 1,
+        "icon": false,
+        "evidence": [
+          "노포·원조"
+        ],
+        "sources": [
+          "https://tabelog.com/en/kyoto/A2601/A260301/26001349/",
+          "https://tabelog.com/en/kyoto/A2601/A260301/26001349/dtlrvwlst/",
+          "https://tabelog.com/kyoto/A2601/A260301/26001349/dtlrvwlst/B248922526/?type=0",
+          "https://www.kagizen.co.jp/blogs/news/2026%E5%B9%B4%E6%9C%AB-2027%E5%B9%B4%E5%A7%8B%E3%81%AE%E5%96%B6%E6%A5%AD%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6",
+          "https://www.kagizen.co.jp/blogs/news/%E6%96%B0%E5%B9%B4-%E3%81%82%E3%81%91%E3%81%BE%E3%81%97%E3%81%A6%E3%81%8A%E3%82%81%E3%81%A7%E3%81%A8%E3%81%86%E3%81%94%E3%81%96%E3%81%84%E3%81%BE%E3%81%99",
+          "https://www.kateigaho.com/article/detail/176723",
+          "https://www.hotpepper.jp/strJ000108830/"
+        ],
+        "verified_open": true,
+        "checked_at": "2026-12-22",
+        "links": {
+          "booking": [],
+          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E9%8D%B5%E5%96%84%E8%89%AF%E6%88%BF%20%E9%AB%98%E5%8F%B0%E5%AF%BA%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E4%B8%8B%E6%B2%B3%E5%8E%9F%E9%80%9A%E9%AB%98%E5%8F%B0%E5%AF%BA%E8%A1%A8%E9%96%80%E5%89%8D%E4%B8%8A%E3%83%AB",
+          "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E9%8D%B5%E5%96%84%E8%89%AF%E6%88%BF%20%E9%AB%98%E5%8F%B0%E5%AF%BA%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E4%B8%8B%E6%B2%B3%E5%8E%9F%E9%80%9A%E9%AB%98%E5%8F%B0%E5%AF%BA%E8%A1%A8%E9%96%80%E5%89%8D%E4%B8%8A%E3%83%AB",
+          "tabelog": "https://tabelog.com/kr/kyoto/A2601/A260301/26001349/",
+          "tabelog_is_search": false,
+          "youtube": "https://www.youtube.com/results?search_query=%EA%B0%80%EA%B8%B0%EC%A0%A0%20%EC%9A%94%EC%8B%9C%ED%9B%84%EC%82%AC%20%EA%B3%A0%EB%8B%A4%EC%9D%B4%EC%A7%80%EC%A0%90%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.774077,
+          35.003657
+        ]
+      },
+      "properties": {
+        "id": "kyoto-196",
+        "name_ko": "기온 기나나 본점",
+        "name_ja": "祇園きなな 本店",
+        "name_en": "Gion Kinana Honten",
+        "region": "kyoto",
+        "area": "기온·히가시야마",
+        "category": "화과자·디저트",
+        "signature": "갓 만든 콩가루 아이스크림 (できたてきなな)",
+        "dish": "갓 만든 콩가루 아이스크림 (できたてきなな)",
+        "dish_ja": "できたてきなな",
+        "dish_confidence": "high",
+        "why": "콩가루(기나코) 아이스크림 전문점. 타베로그 3.68~3.70, 2026 백명점. 야사카 신사에서 하나미코지 쪽으로 몇 분 걸어 동선 끝에 들르기 좋다.",
+        "reasons": [
+          {
+            "type": "타베로그",
+            "detail": "타베로그 3.68 (다른 시점 3.70, 리뷰 1,000건대 후반~1,100건대)",
+            "url": "https://tabelog.com/kyoto/A2601/A260301/26002500/"
+          },
+          {
+            "type": "수상·백명점",
+            "detail": "食べログ 和菓子・甘味処 WEST 百名店 2026, スイーツ 百名店 2022",
+            "url": "https://tabelog.com/kyoto/A2601/A260301/26002500/"
+          }
+        ],
+        "tips": "캐시리스 결제만 가능(타베로그 표기). 붐빌 때 1시간 제한이 있다는 리뷰. 2층이 카페석. 공식 예약은 인스타그램 DM 우선제였으나 예약 접수 일시 중단 공지가 있었다.",
+        "address_ja": "京都府京都市東山区祇園町南側570-119",
+        "address_building": null,
+        "station": "게이한 기온시조역 9번 출구 도보 약 5분 (Yahoo 지도)",
+        "phone": "+81-75-525-8300",
+        "geo": "gsi:京都府京都市東山区祇園町南側５７０番地",
+        "price_level": 1,
+        "price_note": "예산 1,000~1,999엔 (타베로그)",
+        "hours": "12:00–18:00 (LO 17:30) — 공식",
+        "closed": "부정기 휴무 (다음 달 휴무일은 매월 20일경 인스타그램 공지)",
+        "hours_week": {
+          "mon": [
+            [
+              "12:00",
+              "18:00"
+            ]
+          ],
+          "tue": [
+            [
+              "12:00",
+              "18:00"
+            ]
+          ],
+          "wed": [
+            [
+              "12:00",
+              "18:00"
+            ]
+          ],
+          "thu": null,
+          "fri": [
+            [
+              "12:00",
+              "18:00"
+            ]
+          ],
+          "sat": [
+            [
+              "12:00",
+              "18:00"
+            ]
+          ],
+          "sun": [
+            [
+              "12:00",
+              "18:00"
+            ]
+          ]
+        },
+        "hours_note": "타베로그·핫페퍼는 목요일 휴무로 표기 · LO 17:30. 부정기 휴무라 요일별 영업은 인스타그램 공지 확인 필요. 다른 사이트엔 11:00 개점 표기도 있음(오래된 정보로 보임). · 점수·영업시간은 2026-12-22 검색 결과에 인용된 타베로그·공식 정보 기준(가게 페이지 직접 확인 못 함). 출발 전 확인",
+        "notice": "연말 영업 정보 없음 (12월 휴무일은 공식 인스타그램에 11월 20일경 공지된다고 하나 내용 확인 못 함).",
+        "reservation": null,
+        "booking_type": null,
+        "booking_apps": [],
+        "lo_week": {
+          "mon": [
+            "17:30"
+          ],
+          "tue": [
+            "17:30"
+          ],
+          "wed": [
+            "17:30"
+          ],
+          "thu": null,
+          "fri": [
+            "17:30"
+          ],
+          "sat": [
+            "17:30"
+          ],
+          "sun": [
+            "17:30"
+          ]
+        },
+        "smoking": null,
+        "tabelog_url": "https://tabelog.com/kyoto/A2601/A260301/26002500/",
+        "tabelog_score": 3.68,
+        "google_rating": null,
+        "google_reviews": null,
+        "awards": [
+          "食べログ 和菓子・甘味処 WEST 百名店 2026",
+          "食べログ スイーツ 百名店 2022"
+        ],
+        "tags": [
+          "줄서는집",
+          "관광객인기"
+        ],
+        "legend_level": 2,
+        "editor_level": 2,
+        "icon": false,
+        "evidence": [
+          "타베로그 3.68"
+        ],
+        "sources": [
+          "https://tabelog.com/kyoto/A2601/A260301/26002500/",
+          "https://tabelog.com/kyoto/A2601/A260301/26002500/dtlmap/",
+          "https://tabelog.com/kyoto/A2601/A260301/26002500/dtlrvwlst/B428019558/",
+          "https://kyo-kinana.com/",
+          "https://kyo-kinana.com/shop/",
+          "https://www.hotpepper.jp/strJ000109169/",
+          "https://map.yahoo.co.jp/v3/place/TaBwUd-VuQk",
+          "https://4travel.jp/dm_shisetsu/10192206"
+        ],
+        "verified_open": true,
+        "checked_at": "2026-12-22",
+        "links": {
+          "booking": [],
+          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E7%A5%87%E5%9C%92%E3%81%8D%E3%81%AA%E3%81%AA%20%E6%9C%AC%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E7%A5%87%E5%9C%92%E7%94%BA%E5%8D%97%E5%81%B4570-119",
+          "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E7%A5%87%E5%9C%92%E3%81%8D%E3%81%AA%E3%81%AA%20%E6%9C%AC%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E7%A5%87%E5%9C%92%E7%94%BA%E5%8D%97%E5%81%B4570-119",
+          "tabelog": "https://tabelog.com/kr/kyoto/A2601/A260301/26002500/",
+          "tabelog_is_search": false,
+          "youtube": "https://www.youtube.com/results?search_query=%EA%B8%B0%EC%98%A8%20%EA%B8%B0%EB%82%98%EB%82%98%20%EB%B3%B8%EC%A0%90%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91"
         }
       }
     },

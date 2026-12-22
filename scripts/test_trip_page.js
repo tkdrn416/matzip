@@ -351,7 +351,8 @@ async function main() {
         nav: [...document.querySelectorAll(".gnav a")].map((a) => a.textContent.trim()),
         cur: document.querySelector(".gnav a[aria-current=page]").textContent.trim(),
         tabs: [...document.querySelectorAll(".rt-days [role=tab]")].map((b) => b.getAttribute("aria-selected")),
-        bad, top: Math.round(box.top), ids: [...document.querySelectorAll(".rows li[id]")].map((li) => li.id),
+        bad, top: Math.round(box.top),
+        dupSight: (() => { const meal = new Set([...document.querySelectorAll(".grp.meal .rows li[id]")].map((li) => li.id)); const seen = new Set(), dup = []; document.querySelectorAll(".grp:not(.meal) .rows li[id]").forEach((li) => { if (meal.has(li.id) || seen.has(li.id)) dup.push(li.id); seen.add(li.id); }); return dup; })(),
         n10: document.querySelector('[data-day="2026-12-27"] small').textContent,
       };
     });
@@ -359,7 +360,7 @@ async function main() {
     assert.strictEqual(rtInfo.cur, "동선 맛집");
     assert.deepStrictEqual(rtInfo.tabs, ["true", "false", "false", "false", "false"]);
     assert.deepStrictEqual(rtInfo.bad, []);
-    assert.strictEqual(new Set(rtInfo.ids).size, rtInfo.ids.length, "한 가게는 한 칸에만");
+    assert.deepStrictEqual(rtInfo.dupSight, [], "둘러보는 곳 칸엔 식사 칸·다른 칸에 없는 가게만");
     assert.ok(rtInfo.top >= 0 && rtInfo.top < 400, "저녁 칸으로 " + rtInfo.top);
     // 지도의 맛집 핀을 누르면 목록의 그 줄로
     await rt.waitForFunction(() => document.querySelectorAll("#rtMap .fd").length > 20, { timeout: 20000 });

@@ -33,7 +33,7 @@
     if (!groupsCache.has(k)) groupsCache.set(k, T.routeNear(day, LIST, { walk }));
     return groupsCache.get(k);
   }
-  const total = (day) => [...groups(day).values()].reduce((n, g) => n + g.length, 0);
+  const total = (day) => new Set([...groups(day).values()].flatMap((g) => g.map((x) => x.r.id))).size;
 
   // ---------- 그리기
   function pickFor(day, s) {
@@ -71,7 +71,7 @@
       const st = T.dayStatus(r, day.d, mins(at));
       return rowHtml({ r, st, walk: T.walkMin(T.dist(s, r)), close: closeOf(st, mins(at)), at: mins(at) }, r.id === pick ? "내가 고른 곳" : "일정 후보");
     });
-    const extra = meal ? (s.meal.extra || []).map((x) => `<li><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.ja || x.n)}" target="_blank" rel="noopener noreferrer"><span class="th emo" aria-hidden="true">🏮</span><span class="nm"><b>${esc(x.n)}</b><small>${esc(x.w || "")}</small><span class="meta"><span class="tag">일정 메모</span></span></span><span class="nr"><span>구글 지도 ↗</span></span></a></li>`) : [];
+    const extra = meal ? (s.meal.extra || []).map((x) => `<li class="memo"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.ja || x.n)}" target="_blank" rel="noopener noreferrer"><span class="th emo" aria-hidden="true">🏮</span><span class="nm"><b>${esc(x.n)}</b><small>${esc(x.w || "")}</small><span class="meta"><span class="tag">일정 메모</span></span></span><span class="nr"><span>구글 지도 ↗</span></span></a></li>`) : [];
     const rows = list.map((x) => rowHtml({ ...x, at: mins(at) }, x.r.id === pick ? "내가 고른 곳" : ""));
     const shown = rows.slice(0, SHOW), rest = rows.slice(SHOW);
     const head = meal ? `${KIND[s.meal.kind]} ${esc(at)} 기준` : `${esc(at)} 도착 기준`;
