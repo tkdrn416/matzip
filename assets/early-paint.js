@@ -27,7 +27,10 @@
     var link = document.createElement("link");
     link.rel = "stylesheet";
     link.href = href;
-    if (href.indexOf("http") === 0) link.crossOrigin = "anonymous";
+    if (href.indexOf("http") === 0) { // 글꼴은 늦어도 화면을 막지 않게
+      link.crossOrigin = "anonymous"; link.media = "print";
+      link.onload = function () { link.media = "all"; };
+    }
     document.head.appendChild(link);
   });
   var srcs = ["assets/vendor/leaflet/leaflet.js", "assets/vendor/leaflet/leaflet.markercluster.js", "assets/vendor/maplibre/maplibre-gl.js", "assets/vendor/maplibre/leaflet-maplibre-gl.js", "data/commons.js", "data/restaurants.js", "data/landmarks.js", "data/our_hotels.js", "data/streets.js", "assets/config.js", "assets/app.js"];

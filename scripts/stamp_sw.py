@@ -14,8 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SW = ROOT / "sw.js"
-LIB = ROOT / "assets" / "trip-lib.js"
-NAME = re.compile(r'(const (?:APP_)?CACHE = ")matzip-[\w-]+(")')
+NAME = re.compile(r'"matzip-(?:[0-9a-f]{10}|0)"')  # 파일에 새긴 버전 이름. sw.js·trip-lib.js·pwa.js 와 각 페이지에 하나씩
 ENTRY = re.compile(r'"(\./[^"]*)": "([0-9a-f]*)"')
 
 
@@ -24,33 +23,39 @@ def digest(data: bytes, n: int = 12) -> str:
 
 
 def stamp():
-    sw, lib = SW.read_text("utf-8"), LIB.read_text("utf-8")
+    """버전 이름과, 바뀌어야 할 파일들 {경로: (지금, 새 내용)}"""
+    sw = SW.read_text("utf-8")
     keys = [m.group(1) for m in ENTRY.finditer(sw)]
     assert len(keys) == len(set(keys)) and len(keys) > 30, "SHELL 목록이 이상합니다"
-    read = lambda k: (ROOT / (k[2:] or "index.html")).read_bytes()
-    plain = NAME.sub(r"\1matzip-0\2", lib).encode("utf-8")  # trip-lib.js 는 캐시 이름을 품고 있어 이름을 뺀 내용으로 센다
-    body = {k: plain if k == "./assets/trip-lib.js" else read(k) for k in keys}
+    path = lambda k: ROOT / (k[2:] or "index.html")
+    text = {k: path(k).read_text("utf-8") for k in keys if re.search(r"\.(js|html)$|/$", k)}
+    named = {k: t for k, t in text.items() if NAME.search(t)}
+    must = {"./assets/trip-lib.js", "./assets/pwa.js"} | {k for k in keys if k.endswith((".html", "/"))}
+    assert set(named) == must, f"버전 이름이 있어야 할 파일이 다릅니다: {sorted(set(named) ^ must)}"
+    assert all(len(NAME.findall(t)) == 1 for t in [sw, *named.values()]), "버전 이름은 파일마다 하나여야 합니다"
+    # 이름을 품은 파일은 이름을 뺀 내용으로 센다
+    body = {k: NAME.sub('"matzip-0"', named[k]).encode("utf-8") if k in named else path(k).read_bytes() for k in keys}
     name = "matzip-" + digest("".join(k + digest(body[k], 64) for k in sorted(keys)).encode("utf-8"), 10)
-    lib2, n = NAME.subn(rf"\g<1>{name}\g<2>", lib)
-    assert n == 1, "trip-lib.js 의 APP_CACHE 를 찾지 못했습니다"
-    body["./assets/trip-lib.js"] = lib2.encode("utf-8")
-    sw2, n = NAME.subn(rf"\g<1>{name}\g<2>", sw)
-    assert n == 1, "sw.js 의 CACHE 를 찾지 못했습니다"
-    sw2 = ENTRY.sub(lambda m: f'"{m.group(1)}": "{digest(body[m.group(1)])}"', sw2)
-    return name, (sw, sw2), (lib, lib2)
+    out = {}
+    for k, t in named.items():
+        new = NAME.sub(f'"{name}"', t)
+        out[path(k)] = (t, new)
+        body[k] = new.encode("utf-8")
+    sw2 = ENTRY.sub(lambda m: f'"{m.group(1)}": "{digest(body[m.group(1)])}"', NAME.sub(f'"{name}"', sw))
+    out[SW] = (sw, sw2)
+    return name, out
 
 
 def main():
-    name, (sw, sw2), (lib, lib2) = stamp()
+    name, out = stamp()
+    stale = [p for p, (a, b) in out.items() if a != b]
     if "--check" in sys.argv:
-        if sw != sw2 or lib != lib2:
+        if stale:
             sys.exit("sw.js 버전이 파일과 다릅니다. python3 scripts/build.py --offline 을 다시 돌려 주세요.")
         print("sw.js 버전 확인", name)
         return
-    if lib != lib2:
-        LIB.write_text(lib2, "utf-8")
-    if sw != sw2:
-        SW.write_text(sw2, "utf-8")
+    for p in stale:
+        p.write_text(out[p][1], "utf-8")
     print("앱 캐시", name)
 
 

@@ -61,7 +61,10 @@ jobs:
 
       - name: 산출물 다시 만들기
         if: ${{ !inputs.dry_run }}
-        run: python3 scripts/build.py | tee -a google_places.log
+        run: |
+          set -o pipefail
+          python3 scripts/build.py | tee -a google_places.log
+          python3 scripts/stamp_sw.py --check
 
       - name: 변경 커밋
         if: ${{ !inputs.dry_run }}
@@ -70,7 +73,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data docs exports README.md worker/src/allowlist.js sw.js assets/trip-lib.js
+          git add data docs exports README.md worker/src/allowlist.js sw.js assets/trip-lib.js assets/pwa.js '*.html'
           if git diff --cached --quiet; then
             echo "변경 없음"
             exit 0

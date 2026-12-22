@@ -1109,7 +1109,7 @@
   }
   // 여행용으로 저장: 사이트 파일은 앱 캐시에, 사진은 앱을 고쳐도 지우지 않는 저장 캐시에, 지도 타일은 타일 캐시에 담는다.
   // 상세계획과 여행 일정 두 페이지가 같이 쓴다. onTick(done, total) 로 진행을 알린다.
-  const APP_CACHE = "matzip-3a5593e929"; // sw.js 의 CACHE 와 같아야 한다
+  const APP_CACHE = "matzip-21f023d201"; // sw.js 의 CACHE 와 같아야 한다
   const SAVED_CACHE = "matzip-saved-v1"; // sw.js 가 업데이트 때 지우지 않는다
   async function saveForTrip(opt) {
     const photos = [...new Set((opt && opt.photos) || [])];
@@ -1117,21 +1117,30 @@
     const tileCache = await caches.open("matzip-tiles-v1");
     const styles = ["https://tiles.openfreemap.org/styles/liberty", "https://tiles.openfreemap.org/styles/dark"];
     // 지도가 실제로 읽는 타일 주소: 스타일의 벡터 소스 → 그 TileJSON 의 tiles 주소(날짜가 붙은 판). 못 받으면 예비 주소.
-    let style = null, tpl = "";
+    let style = null, tpl = "", full = false, row = 0, late = 0, stop = false;
+    // 신호만 있고 데이터가 안 오면 한 파일에 20초까지만 기다리고, 잇달아 5번 실패하거나 6번 시간이 넘으면 멈춘다(수백 장을 하나씩 기다리지 않게)
+    const LIMIT = (opt && opt.timeout) || 20000;
+    const limit = (ms) => {
+      if (window.AbortSignal && AbortSignal.timeout) return AbortSignal.timeout(ms);
+      const c = new AbortController(); setTimeout(() => c.abort(), ms); return c.signal;
+    };
+    const get = (url, o, ms) => fetch(url, Object.assign({ signal: limit(ms || LIMIT) }, o));
+    const failed = (e) => { if (e && e.name === "QuotaExceededError") full = stop = true; else if (++row >= 5 || (e && /^(Timeout|Abort)Error$/.test(e.name) && ++late >= 6)) stop = true; };
     try {
-      const res = await fetch(styles[0]);
-      if (res.ok) { const copy = res.clone(); style = await res.json(); await tileCache.put(styles[0], copy); }
-    } catch (e) { style = null; }
+      const res = await get(styles[0], null, LIMIT / 2);
+      if (res.ok) { const copy = res.clone(); style = await res.json(); await tileCache.put(styles[0], copy); row = 0; }
+    } catch (e) { style = null; failed(e); }
     const tileJsons = style ? tileJsonUrls(style) : [];
     for (const u of tileJsons.length ? tileJsons : ["https://tiles.openfreemap.org/backup_planet"]) {
       try {
-        const res = await fetch(u);
+        const res = await get(u, null, LIMIT / 2);
         if (!res.ok) continue;
         const copy = res.clone();
         const js = await res.json();
         if (!tpl) tpl = (js.tiles && js.tiles[0]) || "";
         await tileCache.put(u, copy);
-      } catch (e) { /* 다음 소스 */ }
+        row = 0;
+      } catch (e) { failed(e); /* 다음 소스 */ }
     }
     const tiles = tripTiles({ template: tpl || undefined });
     let extras = [], streets = false;
@@ -1150,24 +1159,22 @@
     let done = 0, tileMiss = 0, streetMiss = 0;
     const app = await caches.open(APP_CACHE), saved = await caches.open(SAVED_CACHE);
     const tick = () => onTick(++done, total);
-    let full = false;
-    const get = (url, o) => fetch(url, Object.assign({}, o, window.AbortSignal && AbortSignal.timeout ? { signal: AbortSignal.timeout(20000) } : {}));
-    const failed = (e) => { if (e && e.name === "QuotaExceededError") full = true; };
     async function putFresh(url, cache) {
       try {
         // 앱 파일은 서비스 워커가 담아 둔 한 벌이 있으면 건드리지 않는다(새 파일과 섞이면 화면이 빈다)
-        if (cache !== app || !(await cache.match(url))) {
+        if (!stop && (cache !== app || !(await cache.match(url)))) {
           const res = await get(url, { cache: "no-cache" });
-          if (res && res.ok) await cache.put(url, res);
+          if (res && res.ok) { await cache.put(url, res); row = 0; }
         }
       } catch (e) { failed(e); /* 한 파일이 빠져도 나머지는 저장 */ }
       tick();
     }
     async function putCached(url, count) {
       if (!need.has(url)) { tick(); return; }
+      if (stop) { count(); tick(); return; }
       try {
         const res = await get(url);
-        if (res && res.ok) await tileCache.put(url, res);
+        if (res && res.ok) { await tileCache.put(url, res); row = 0; }
         else count();
       } catch (e) { failed(e); count(); }
       tick();
@@ -1188,10 +1195,11 @@
     await Promise.all([worker(), worker(), worker(), worker()]);
     const kept = (await Promise.all(photos.map((u) => saved.match(u)))).filter(Boolean).length;
     const gaps = (await Promise.all(SHORTLIST.map((u) => app.match(u)))).filter((r) => !r).length;
-    return { tiles: tiles.length, tileMiss, streets: streets && streetMiss === 0, photos: kept, photosTotal: photos.length, gaps, full };
+    return { tiles: tiles.length, tileMiss, streets: streets && streetMiss === 0, photos: kept, photosTotal: photos.length, gaps, full, stop };
   }
   function saveSummary(r, what) {
     if (r.full) return "저장 공간이 부족해서 다 담지 못했어요. 휴대폰에서 안 쓰는 앱이나 사진을 지운 뒤 다시 눌러 주세요.";
+    if (r.stop) return `신호가 약해서 중간에 멈췄어요. 와이파이처럼 잘 되는 곳에서 다시 누르면 이어서 저장해요. 지금까지 ${what} ${r.photos}/${r.photosTotal}장 · 지도 ${r.tiles - r.tileMiss}/${r.tiles}장.`;
     const warning = r.gaps ? "사이트 파일 " + r.gaps + "개 누락. 연결 후 다시 저장해 주세요. " : "";
     const pics = r.photos === r.photosTotal ? `${what} ${r.photos}장 저장 완료. ` : `${what} ${r.photos}/${r.photosTotal}장 저장. 연결 후 다시 저장해 주세요. `;
     return warning + pics + saveLine(r.tiles - r.tileMiss, r.tileMiss, r.streets);

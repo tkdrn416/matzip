@@ -720,7 +720,7 @@
     finally { btn.disabled = false; }
   }
   async function downloadTrip(prog) {
-    prog.textContent = "지도 주소를 확인하는 중";
+    prog.textContent = "준비하는 중 · 신호가 약하면 1분쯤 걸려요";
     const r = await TripLib.saveForTrip({ photos: window.PlanPhotos.files, onTick: (done, total) => { prog.textContent = `저장 ${done}/${total} · 타일 상한 ${TripLib.TILE_CAP}`; } });
     prog.textContent = TripLib.saveSummary(r, "일정 사진");
   }

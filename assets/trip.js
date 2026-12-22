@@ -527,7 +527,7 @@
     const btn = document.getElementById("tripSave"), prog = document.getElementById("tripSaveProg");
     if (!window.caches) { prog.textContent = "https로 열어야 이 기기에 저장돼요."; return; }
     btn.disabled = true;
-    prog.textContent = "준비하는 중";
+    prog.textContent = "준비하는 중 · 신호가 약하면 1분쯤 걸려요";
     try {
       if (!restLoad) loadRestaurants();
       await restLoad;

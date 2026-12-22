@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script>(function (s) { if (!s) return; var m = window.MZ_SW = [!!s.controller, 0, "matzip-21f023d201"]; s.addEventListener("controllerchange", function () { m[1]++; }); })(navigator.serviceWorker);</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>숙소 고르기 · 교토 1박 + 오사카 3박</title>
 <meta name="color-scheme" content="light dark">
@@ -9,7 +10,7 @@
 <meta name="theme-color" content="#14120f" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/icons/icon-192.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="assets/hotels.css">
 <link rel="stylesheet" href="assets/nav.css">
 </head>
@@ -40,5 +41,6 @@
 <div class="toast" id="toast" hidden></div>
 <script src="data/hotels.js"></script>
 <script src="assets/hotels.js"></script>
+<script src="assets/pwa.js"></script>
 </body>
 </html>

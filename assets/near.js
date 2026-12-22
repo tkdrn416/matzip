@@ -272,12 +272,15 @@
     });
     return pts;
   }
-  let map = null, emap = null;
+  let map = null, emap = null, libDone = false;
+  const NO_MAP = "지도를 불러오지 못했어요. 목록은 그대로 볼 수 있어요";
+  const mapWait = (el) => { if (el) el.innerHTML = `<p class="mapwait">${libDone ? NO_MAP : "지도를 불러오는 중…"}</p>`; };
   function renderMap() {
     $("main").innerHTML = filterBar() + `<div class="mapv"><div id="nmap" class="nmap" aria-label="호텔 근처 지도"></div>
       <div class="mlegend">${SECS.map((s) => `<span><i style="background:${SEC_COLOR[s.k]}"></i>${esc(s.t.split(" · ")[0].replace(/^\S+\s/, ""))}</span>`).join("")}</div></div>`;
-    if (!window.L) return;
+    if (!window.L) { mapWait($("nmap")); return; }
     if (map) { map.remove(); map = null; }
+    $("nmap").textContent = "";
     map = makeMap("nmap");
     const pts = plot(map, mapItems());
     setTimeout(() => { map.invalidateSize(); map.fitBounds(L.latLngBounds(pts).pad(0.1), { maxZoom: 16 }); }, 30);
@@ -285,7 +288,9 @@
   // 목록 위 지도 카드: 폰에선 페이지 스크롤을 막지 않게 끌기 끔(핀 누르기·확대 버튼은 됨)
   function drawEmbed() {
     if (emap) { emap.remove(); emap = null; }
-    const el = $("emap"); if (!el || !window.L) return;
+    const el = $("emap"); if (!el) return;
+    if (!window.L) { mapWait(el); return; }
+    el.textContent = "";
     emap = makeMap(el, { dragging: true, scrollWheelZoom: false, touchZoom: true }); // 한 손가락으로 끌기(페이지 스크롤은 지도 밖에서)
     const its = mapItems().filter((x) => x.no || S.cat === "rest");
     const pts = plot(emap, mapItems());
@@ -524,11 +529,14 @@
     const srcs = ["leaflet/leaflet.js", "maplibre/maplibre-gl.js", "maplibre/leaflet-maplibre-gl.js"];
     let left = srcs.length;
     const done = () => {
-      if (--left || !window.L) return;
+      if (--left) return;
+      libDone = true;
+      if (!window.L) { document.querySelectorAll(".mapwait").forEach((e) => { e.textContent = NO_MAP; }); return; }
       if (S.view === "map") renderMap(); else drawEmbed();
       if (sheetOpen && sheetItem) drawSheetMap(sheetItem);
     };
     srcs.forEach((u) => { const s = document.createElement("script"); s.async = false; s.src = "assets/vendor/" + u; s.onload = s.onerror = done; document.body.appendChild(s); });
   }
-  if (document.readyState === "complete") loadMapLib(); else window.addEventListener("load", loadMapLib);
+  // load 를 기다리면 글꼴 서버가 멈췄을 때 지도가 안 뜬다. 목록이 한 번 그려진 뒤 바로 받는다
+  requestAnimationFrame(() => setTimeout(loadMapLib, 0));
 })();
