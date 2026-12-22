@@ -320,7 +320,7 @@ async function main() {
     const supper = await barAt("2026-12-29T20:00");
     assert.ok(supper.t.startsWith("지금 저녁") && supper.taxi === "osaka" && supper.go.includes("travelmode=transit"), JSON.stringify(supper));
     // 떠나기 전에 열면 도착지 카드가 아니라 타는 곳·요금이 적힌 '가는 길'부터 보인다
-    const pLeg = await open(390, 800, "?now=2026-12-27T13:35");
+    const pLeg = await open(390, 800, "?now=2026-12-27T13:57");
     await pLeg.waitForFunction(() => document.querySelectorAll(".opt .st").length >= 30, { timeout: 20000 });
     await new Promise((r) => setTimeout(r, 400));
     const leg = await pLeg.evaluate(() => { const r = document.getElementById("leg-2026-12-27-5").getBoundingClientRect(), h = Math.max(...[...document.querySelectorAll(".daynav, .now-bar")].map((x) => x.getBoundingClientRect().bottom)); return { top: r.top, h, tel: [...document.querySelectorAll("#sos a[href^='tel:']")].length, near: [...document.querySelectorAll('.info a[href^="near.html"]')].map((a) => a.getAttribute("href")) }; });

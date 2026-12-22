@@ -36,8 +36,9 @@
   const shortName = (s) => s.n.split(" · ")[0];
   const pinName = (s) => { const [a, b] = s.n.split(" · "); return s.k === "meal" && b ? `${b} ${a}` : a; };
   const gmapSearch = (q) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
-  const gmapTo = (to, mode) => "https://www.google.com/maps/dir/?" + new URLSearchParams({ api: "1", destination: to, travelmode: mode === "walk" ? "walking" : "transit" });
-  const gmapDir = (from, to, mode) => "https://www.google.com/maps/dir/?" + new URLSearchParams({ api: "1", origin: from, destination: to, travelmode: mode === "walk" ? "walking" : "transit" });
+  const TRAVEL = { walk: "walking", taxi: "driving" };
+  const gmapTo = (to, mode) => "https://www.google.com/maps/dir/?" + new URLSearchParams({ api: "1", destination: to, travelmode: TRAVEL[mode] || "transit" });
+  const gmapDir = (from, to, mode) => "https://www.google.com/maps/dir/?" + new URLSearchParams({ api: "1", origin: from, destination: to, travelmode: TRAVEL[mode] || "transit" });
   // 구글 지도에 넘길 이름: 三年坂·中崎町처럼 다른 지역에도 있는 이름은 도시를 앞에 붙인다
   const place = (s) => (/京都|大阪|関西|なんば|難波|梅田|嵐山|嵯峨|亀岡|天保山|海遊館|ハルカス/.test(s.ja) || s.lat == null ? s.ja : (s.lat > 34.85 ? "京都 " : "大阪 ") + s.ja);
   const stopId = (day, i) => `s-${day.d}-${i}`;
@@ -172,7 +173,7 @@
   function facts(day) {
     const first = day.stops[0], last = day.stops[day.stops.length - 1];
     const booked = day.stops.filter((s) => s.book || (s.go && s.go.book)).length;
-    const rides = day.stops.filter((s) => s.go && /train|metro|bus|boat/.test(s.go.m)).length;
+    const rides = day.stops.filter((s) => s.go && /train|metro|bus|boat|taxi/.test(s.go.m)).length;
     const H = day.sleep && HOTELS[day.sleep];
     return `<ul class="facts">
       <li>${icon("clock")}<b>${esc(first.t)} – ${esc(last.e || last.t)}</b></li>
@@ -797,7 +798,7 @@
     // 걸어가거나 지하철로 가면 도착 시각이 아니라 지금 있는 곳에서 나설 시각을 센다
     const nxText = (s) => {
       if (s.go && s.go.t && mins(s.go.t) > st.now.min) return `${esc(s.go.t)} 출발 → ${esc(shortName(s))} · ${left(s.go.t)}`;
-      const lv = T.leaveAt(s), nm = `${esc(s.t)} ${esc(shortName(s))}${s.go && s.go.why ? ` (${esc(s.go.why)})` : ""}`;
+      const lv = T.leaveAt(s), nm = s.go && s.go.m === "taxi" && s.go.why ? `${esc(s.go.why)} → ${esc(shortName(s))}` : `${esc(s.t)} ${esc(shortName(s))}${s.go && s.go.why ? ` (${esc(s.go.why)})` : ""}`;
       if (lv == null) return `${nm} · ${left(s.t)}`;
       return `${nm} · ${lv > st.now.min ? `${T.hm(lv)}에는 나서요 · ${left(T.hm(lv))}` : "나설 시간이에요"}`;
     };
@@ -812,7 +813,7 @@
     // 그날 마지막 일정(저녁)이면 다음 갈 곳은 숙소
     const inn = st.bed || (cur && !nx && day.sleep && HOTELS[day.sleep] ? day.sleep : null);
     const go = inn ? `<button type="button" class="now-taxi" data-taxi="${inn}" aria-label="택시 · 기사님께 보여 줄 호텔 주소">${ic("taxi")}<span>택시</span></button><a class="now-go" href="${esc(gmapTo(HOTELS[inn].name_ja, "transit"))}" target="_blank" rel="noopener noreferrer">${icon("nav")}<span>숙소로</span></a>`
-      : nx && nx.ja ? `<a class="now-go" href="${esc(gmapTo(place(nx), (nx.go && nx.go.m) || "walk"))}" target="_blank" rel="noopener noreferrer">${icon("nav")}<span>가는 길</span></a>` : "";
+      : nx && nx.ja ? `${nx.taxi && nx.go && nx.go.m === "taxi" ? `<button type="button" class="now-taxi" data-taxi="${day.d}|${day.stops.indexOf(nx)}" aria-label="택시 · 기사님께 보여 줄 행선지">${ic("taxi")}<span>택시</span></button>` : ""}<a class="now-go" href="${esc(gmapTo(place(nx), (nx.go && nx.go.m) || "walk"))}" target="_blank" rel="noopener noreferrer">${icon("nav")}<span>가는 길</span></a>` : "";
     if (!bar) {
       bar = document.createElement("aside");
       bar.className = "now-bar";

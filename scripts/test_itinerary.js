@@ -16,7 +16,7 @@ const BY = new Map(box.MATZIP.restaurants.map((r) => [r.id, r]));
 const HOTELS = new Set(box.MATZIP_OUR_HOTELS.map((h) => h.id));
 const mins = (t) => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
-const MODES = new Set(["walk", "train", "metro", "bus", "boat", "air"]);
+const MODES = new Set(["walk", "train", "metro", "bus", "boat", "air", "taxi"]);
 const KINDS = new Set(["air", "station", "hotel", "sight", "walk", "shop", "meal", "boat", "task"]);
 
 // 같은 묶음에 같은 키를 두 번 쓰면 앞의 것이 조용히 사라진다(유람선 결항 안내가 그렇게 빠져 있었다)
@@ -127,7 +127,7 @@ assert.deepStrictEqual([...mealSlots].sort(), [...want].sort()); // vm 안 배�
 IT.days.forEach((day, i) => {
   const have = new Set();
   day.stops.forEach((s) => {
-    have.add(s.t); if (s.e) have.add(s.e); if (s.go && s.go.t) have.add(s.go.t);
+    have.add(s.t); if (s.e) have.add(s.e); if (s.go && s.go.t) have.add(s.go.t); if (s.go) (s.go.txt.match(/\d\d:\d\d/g) || []).forEach((t) => have.add(t));
     (String(s.book || "").match(/\d\d:\d\d/g) || []).forEach((t) => have.add(t));
   });
   PLAN.days[i].items.filter((it) => it.t).forEach((it) => assert.ok(have.has(it.t), `${day.d} ${it.t} 상세계획에만 있음`));
