@@ -242,6 +242,8 @@ data/
 exports/google-mymaps/  ← 구글 내 지도 가져오기용 CSV/KML (자동 생성)
 docs/LIST.md            ← 목록 문서 (자동 생성)
 scripts/build.py        ← 검증 + 대표 메뉴 이름 + 지오코딩 + 위 파일들 생성
+scripts/stamp_sw.py     ← sw.js 의 파일 해시와 캐시 이름을 채움(build.py 가 마지막에 부름). 화면 파일을 고친 뒤에는 build.py --offline 을 돌려야 폰에 새 버전이 간다
+scripts/plan_thumbs.py  ← 여행 일정 표지·섬네일용 작은 사진(data/plan-photos/s, g)
 scripts/google_photos.py ← Places 사진 중 음식 사진 주소를 photos.json 에 기록 (키 필요)
 index.html, assets/     ← 지도 웹앱 (Leaflet + OpenStreetMap)
 near.html               ← 우리 호텔 근처 추천 (assets/near.js, data/our_hotels.js)

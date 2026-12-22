@@ -31,13 +31,6 @@
     document.head.appendChild(link);
   });
   var srcs = ["assets/vendor/leaflet/leaflet.js", "assets/vendor/leaflet/leaflet.markercluster.js", "assets/vendor/maplibre/maplibre-gl.js", "assets/vendor/maplibre/leaflet-maplibre-gl.js", "data/commons.js", "data/restaurants.js", "data/landmarks.js", "data/our_hotels.js", "data/streets.js", "assets/config.js", "assets/app.js"];
-  function nextScript() {
-    if (!srcs.length) return;
-    var s = document.createElement("script");
-    s.src = srcs.shift();
-    s.onload = nextScript;
-    s.onerror = nextScript;
-    document.body.appendChild(s);
-  }
-  nextScript();
+  // 한꺼번에 받고 실행만 순서대로
+  srcs.forEach(function (src) { var s = document.createElement("script"); s.async = false; s.src = src; document.body.appendChild(s); });
 })();

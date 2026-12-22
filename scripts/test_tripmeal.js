@@ -285,7 +285,13 @@ const mealsFirst = [
 assert.deepStrictEqual(Array.from(T.orderStops(mealsFirst), (s) => s.n), ["나라공원(사슴)", "도다이지 대불전", "점심집", "가스가 타이샤", "니쿠쇼"]);
 const tinyStyle = { glyphs: "https://x/{fontstack}/{range}.pbf", sprite: "https://x/s", layers: [{ layout: { "text-font": ["Noto Sans Regular"] } }] };
 assert.strictEqual(T.styleExtras(tinyStyle, 1000).streets, true);
-assert.ok(T.styleExtras(tinyStyle, 1000).urls.some((u) => u.includes("44032-44287")));
+assert.ok(T.styleExtras(tinyStyle, 1000).urls.some((u) => u.includes("0-255")));
+assert.ok(!T.styleExtras(tinyStyle, 1000).urls.some((u) => u.includes("44032-44287")), "한글은 지도 라이브러리가 기기 글꼴로 그린다");
+{ // 넓은 배율부터 담고, 스타일 파일까지 넣어도 상한 안
+  const z = new Set(T.tripTiles().map((t) => t.z));
+  for (let k = 5; k <= 14; k++) assert.ok(z.has(k), "저장 배율 " + k);
+  assert.ok(T.tripTiles().length < T.TILE_CAP - 40, "타일 " + T.tripTiles().length);
+}
 assert.strictEqual(T.styleExtras(tinyStyle, 2).streets, false);
 assert.ok(T.SHORTLIST.some((u) => u.endsWith("maplibre-gl.js")));
 assert.ok(T.SHORTLIST.some((u) => u.endsWith("maplibre-gl.css")));

@@ -17,7 +17,7 @@
 <link rel="manifest" href="trip.webmanifest">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="assets/trip.css">
 <link rel="stylesheet" href="assets/route.css">
@@ -33,10 +33,6 @@
 <script src="data/itinerary.js"></script>
 <script src="assets/trip-lib.js"></script>
 <script src="assets/route.js"></script>
-<script>
-  if ("serviceWorker" in navigator && location.protocol === "https:" && window.top === window.self) {
-    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
-  }
-</script>
+<script src="assets/pwa.js"></script>
 </body>
 </html>

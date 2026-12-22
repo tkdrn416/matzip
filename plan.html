@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
 <link rel="stylesheet" href="assets/page.css">
 <link rel="stylesheet" href="assets/courses.css">
@@ -50,13 +50,6 @@
 <script src="assets/course-time.js"></script>
 <script src="assets/courses.js"></script>
 <script src="assets/plan.js"></script>
-<script>
-  if ("serviceWorker" in navigator && location.protocol === "https:" && window.top === window.self) {
-    // 첫 설치에서 열어 둔 시간표를 새로고침하지 않는다.
-    let swOnce = !navigator.serviceWorker.controller;
-    navigator.serviceWorker.addEventListener("controllerchange", () => { if (swOnce) return; swOnce = true; location.reload(); });
-    navigator.serviceWorker.register("sw.js").catch(() => {});
-  }
-</script>
+<script src="assets/pwa.js"></script>
 </body>
 </html>

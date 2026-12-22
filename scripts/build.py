@@ -1147,6 +1147,7 @@ def main() -> int:
         print(f"⚠️  경고 {len(warnings)}건:")
         for w in warnings:
             print("  -", w)
+    subprocess.run([sys.executable, str(Path(__file__).resolve().parent / "stamp_sw.py")], check=True)
     return 0
 
 

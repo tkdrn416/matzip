@@ -44,7 +44,7 @@ function mime(p) {
 }
 const server = http.createServer((req, res) => {
   const url = decodeURIComponent((req.url || "/").split("?")[0]);
-  const rel = url === "/" ? "/list.html" : url;
+  const rel = url === "/" ? "/index.html" : url;
   const file = path.normalize(path.join(ROOT, rel));
   if (!file.startsWith(ROOT) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
     res.writeHead(404); res.end("no"); return;

@@ -106,6 +106,8 @@
     return { now, day, cur, next, also, riding, bed };
   }
 
+  // 폰에서는 표지 띠(폭 80px 남짓)와 섬네일에 작은 사본을 쓴다(scripts/plan_thumbs.py)
+  const heroImg = (k, dir, alt) => `<picture><source media="(max-width: 700px)" srcset="data/plan-photos/${dir}/${k}.webp"><img src="${photoUrl(k)}" alt="${esc(alt)}"></picture>`;
   // ---------- 표지
   function cover() {
     const now = jstNow();
@@ -115,7 +117,7 @@
     const album = IT.days.map((d) => d.hero).join(" ");
     return `<header class="cover">
       <div class="cover-strip" data-album="${album}">${IT.days.map((d, i) => `<button type="button" data-shot="${d.hero}" aria-label="${dateParts(d.d).d} · ${esc(d.title)} 사진 크게 보기">
-        <img src="${photoUrl(d.hero)}" alt="${esc((PHOTOS[d.hero] || {}).alt || d.title)}"${i ? ' loading="lazy"' : ""}><span>${dateParts(d.d).d}</span></button>`).join("")}</div>
+        ${heroImg(d.hero, "s", (PHOTOS[d.hero] || {}).alt || d.title)}<span>${dateParts(d.d).d}</span></button>`).join("")}</div>
       <div class="cover-text"><div class="wrap">
         <p class="eyebrow">2026. ${s.m}. ${s.d} (${s.w}) – ${e.m}. ${e.d} (${e.w}) · ${IT.party}명</p>
         <h1>${esc(IT.title)}</h1>
@@ -130,7 +132,7 @@
     return `<section class="sec wrap" id="days" aria-labelledby="glanceH">
       <div class="sec-h"><h2 id="glanceH">한눈에 보기</h2><small>날짜를 누르면 그날 일정으로</small></div>
       <div class="glance">${IT.days.map((d, i) => `<a class="card${d.d === today ? " is-today" : ""}" href="#day-${d.d}" style="--t:${d.tone}">
-        <img src="${photoUrl(d.hero)}" alt="" loading="lazy">
+        ${heroImg(d.hero, "g", "")}
         <span><span class="no">DAY ${i + 1} · ${shortDay(d.d)} · ${esc(d.city)}</span><b>${esc(d.title)}</b><span class="hl">${d.highlights.map(esc).join(" · ")}</span></span>
         <i aria-hidden="true">›</i></a>`).join("")}</div>
       ${infoCards()}

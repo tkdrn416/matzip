@@ -110,6 +110,10 @@ async function main() {
       nav: [...document.querySelectorAll(".gnav a")].map((a) => a.textContent.trim()),
     }));
     assert.strictEqual(basic.days, IT.days.length);
+    // 표지 띠와 한눈에 보기 사진: 실제로 그려지고, 섬네일은 글 왼쪽에 있다
+    await page.waitForFunction(() => [...document.querySelectorAll(".cover-strip img, .glance img")].every((i) => i.complete && i.naturalWidth), { timeout: 10000 });
+    const pics = await page.evaluate(() => [...document.querySelectorAll(".glance > a")].map((a) => { const i = a.querySelector("img").getBoundingClientRect(), t = a.querySelector("b").getBoundingClientRect(); return i.width > 60 && i.height > 60 && i.right <= t.left; }).concat([...document.querySelectorAll(".cover-strip img")].map((i) => { const b = i.getBoundingClientRect(); return b.width > 40 && b.height > 300; })));
+    assert.ok(pics.length === IT.days.length * 2 && pics.every(Boolean), "표지·섬네일 사진 " + pics);
     assert.strictEqual(basic.stops, STOPS);
     assert.strictEqual(basic.now, "s-2026-12-29-9");
     assert.strictEqual(basic.next, 0, "마지막 일정 뒤엔 다음이 없다");

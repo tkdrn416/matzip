@@ -287,6 +287,7 @@
     { n: "덴포잔", lat: 34.65516, lng: 135.42939 },
     { n: "신세카이", lat: 34.65, lng: 135.509 },
     { n: "우메다", lat: 34.70251, lng: 135.49618 },
+    { n: "간사이공항", lat: 34.4347, lng: 135.244 },
   ];
   const DAY_KO = { sun: "일", mon: "월", tue: "화", wed: "수", thu: "목", fri: "금", sat: "토" };
   const BOOK_KO = { "앱예약": "앱", "전화예약만": "전화", "원격줄서기": "번호표", "현장방문": "현장" };
@@ -1014,9 +1015,11 @@
     const r = (+lat * Math.PI) / 180;
     return Math.floor(((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2) * 2 ** z);
   }
+  // 지도는 하루 동선 전체가 보이는 넓은 배율로 열린다. 그 배율(5~12)도 담아야 끊겼을 때 첫 화면이 비지 않는다
+  const ZOOMS = [5, 6].map((z) => ({ z, r: 0 })).concat([7, 8, 9, 10, 11, 12, 13].map((z) => ({ z, r: 1 })), [{ z: 14, r: 2 }]);
   function tripTiles(opt) {
     const areas = (opt && opt.areas) || SAVE_AREAS;
-    const bands = (opt && opt.bands) || [{ z: 13, r: 1 }, { z: 14, r: 2 }];
+    const bands = (opt && opt.bands) || ZOOMS;
     const cap = opt && opt.cap != null ? opt.cap : TILE_CAP;
     const tpl = (opt && opt.template) || "https://tiles.openfreemap.org/backup_planet/{z}/{x}/{y}.pbf";
     const seen = new Set();
@@ -1037,7 +1040,7 @@
     }
     return out;
   }
-  const SHORTLIST = ["./", "./index.html", "./list.html", "./near.html", "./plan.html", "./sw.js", "./assets/app.js", "./assets/plan.js",
+  const SHORTLIST = ["./", "./index.html", "./list.html", "./near.html", "./plan.html", "./assets/pwa.js", "./assets/app.js", "./assets/plan.js",
     "./trip.html", "./trip.webmanifest", "./assets/trip.js", "./assets/trip.css", "./data/itinerary.js", "./data/review_photos.js", "./route.html", "./assets/route.js", "./assets/route.css",
     "./data/courses.js", "./data/plan_photos.js", "./assets/plan-photos.js", "./assets/course-time.js", "./assets/courses.js", "./assets/courses.css",
     "./assets/near.js", "./assets/trip-lib.js", "./assets/early-card.js", "./assets/early-paint.js", "./assets/style.css", "./assets/page.css", "./assets/nav.css", "./assets/nomap.js", "./assets/vendor/leaflet/leaflet.css", "./assets/vendor/leaflet/leaflet.js",
@@ -1048,9 +1051,7 @@
     return (urls || []).filter((u) => !have.has(u));
   }
   function glyphRanges() {
-    const out = ["0-255"];
-    for (let u = 0xac00; u <= 0xd7ff; u += 256) out.push(u + "-" + (u + 255));
-    return out;
+    return ["0-255", "256-511", "8192-8447"]; // 한글·한자·가나는 지도 라이브러리가 기기 글꼴로 그린다
   }
   function fontStacks(style) {
     const fonts = new Set();
@@ -1083,7 +1084,7 @@
   }
   // 여행용으로 저장: 사이트 파일은 앱 캐시에, 사진은 앱을 고쳐도 지우지 않는 저장 캐시에, 지도 타일은 타일 캐시에 담는다.
   // 상세계획과 여행 일정 두 페이지가 같이 쓴다. onTick(done, total) 로 진행을 알린다.
-  const APP_CACHE = "matzip-v66"; // sw.js 의 CACHE 와 같아야 한다
+  const APP_CACHE = "matzip-90d984df68"; // sw.js 의 CACHE 와 같아야 한다
   const SAVED_CACHE = "matzip-saved-v1"; // sw.js 가 업데이트 때 지우지 않는다
   async function saveForTrip(opt) {
     const photos = [...new Set((opt && opt.photos) || [])];
@@ -1124,20 +1125,26 @@
     let done = 0, tileMiss = 0, streetMiss = 0;
     const app = await caches.open(APP_CACHE), saved = await caches.open(SAVED_CACHE);
     const tick = () => onTick(++done, total);
+    let full = false;
+    const get = (url, o) => fetch(url, Object.assign({}, o, window.AbortSignal && AbortSignal.timeout ? { signal: AbortSignal.timeout(20000) } : {}));
+    const failed = (e) => { if (e && e.name === "QuotaExceededError") full = true; };
     async function putFresh(url, cache) {
       try {
-        const res = await fetch(url, { cache: "no-cache" });
-        if (res && res.ok) await cache.put(url, res);
-      } catch (e) { /* 한 파일이 빠져도 나머지는 저장 */ }
+        // 앱 파일은 서비스 워커가 담아 둔 한 벌이 있으면 건드리지 않는다(새 파일과 섞이면 화면이 빈다)
+        if (cache !== app || !(await cache.match(url))) {
+          const res = await get(url, { cache: "no-cache" });
+          if (res && res.ok) await cache.put(url, res);
+        }
+      } catch (e) { failed(e); /* 한 파일이 빠져도 나머지는 저장 */ }
       tick();
     }
     async function putCached(url, count) {
       if (!need.has(url)) { tick(); return; }
       try {
-        const res = await fetch(url);
+        const res = await get(url);
         if (res && res.ok) await tileCache.put(url, res);
         else count();
-      } catch (e) { count(); }
+      } catch (e) { failed(e); count(); }
       tick();
     }
     for (const u of SHORTLIST) await putFresh(u, app);
@@ -1156,9 +1163,10 @@
     await Promise.all([worker(), worker(), worker(), worker()]);
     const kept = (await Promise.all(photos.map((u) => saved.match(u)))).filter(Boolean).length;
     const gaps = (await Promise.all(SHORTLIST.map((u) => app.match(u)))).filter((r) => !r).length;
-    return { tiles: tiles.length, tileMiss, streets: streets && streetMiss === 0, photos: kept, photosTotal: photos.length, gaps };
+    return { tiles: tiles.length, tileMiss, streets: streets && streetMiss === 0, photos: kept, photosTotal: photos.length, gaps, full };
   }
   function saveSummary(r, what) {
+    if (r.full) return "저장 공간이 부족해서 다 담지 못했어요. 휴대폰에서 안 쓰는 앱이나 사진을 지운 뒤 다시 눌러 주세요.";
     const warning = r.gaps ? "사이트 파일 " + r.gaps + "개 누락. 연결 후 다시 저장해 주세요. " : "";
     const pics = r.photos === r.photosTotal ? `${what} ${r.photos}장 저장 완료. ` : `${what} ${r.photos}/${r.photosTotal}장 저장. 연결 후 다시 저장해 주세요. `;
     return warning + pics + saveLine(r.tiles - r.tileMiss, r.tileMiss, r.streets);
@@ -1166,7 +1174,7 @@
   function saveLine(saved, missed, streets) {
     const miss = missed ? ` · ${missed}장 실패` : "";
     const road = streets ? "" : " 길은 온라인을 한 번 본 뒤에야 남습니다.";
-    return `지도 타일 ${saved}장${miss} · 호텔, 기온, 아라시야마, 난바, 덴포잔, 신세카이, 우메다.${road}`;
+    return `지도 타일 ${saved}장${miss} · 호텔, 기온, 아라시야마, 난바, 덴포잔, 신세카이, 우메다, 간사이공항.${road}`;
   }
 
   // 동선 맛집: 하루 일정의 각 장소(식사 칸은 식사 시각, 나머지는 도착 시각)에서 걸어서 walk분 안이고 그 시각에 들어갈 수 있는 곳.

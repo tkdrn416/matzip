@@ -473,7 +473,7 @@ button, .chip, .cta, a { touch-action: manipulation; }
   box-shadow: 0 2px 8px #0004; cursor: pointer; margin-bottom: 6px !important; }
 .locbtn[data-mode="on"] { color: #1a73e8; }
 .locbtn[data-mode="follow"] { color: #fff; background: #1a73e8; }
-.me-dot { width: 18px; height: 18px; border-radius: 50%; background: #1a73e8; border: 3px solid #fff; box-shadow: 0 0 0 0 #1a73e880; animation: mepulse 2s infinite; }
+.me-dot { width: 18px; height: 18px; border-radius: 50%; background: #1a73e8; border: 3px solid #fff; box-shadow: 0 0 0 0 #1a73e880; animation: mepulse 2s 3; }
 @keyframes mepulse { 0% { box-shadow: 0 0 0 0 #1a73e866; } 70% { box-shadow: 0 0 0 14px #1a73e800; } 100% { box-shadow: 0 0 0 0 #1a73e800; } }
 @media (prefers-reduced-motion: reduce) { .me-dot { animation: none; } }
 @media (max-width: 860px) {

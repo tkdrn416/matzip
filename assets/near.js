@@ -309,6 +309,7 @@
   function render() { renderBar(); S.view === "map" ? renderMap() : renderList(); }
 
   // ---------- 하단 시트
+  let sheetItem = null; // 시트에 연 가게. 지도 라이브러리가 늦게 오면 다시 그린다
   let sheetOpen = false, opener = ""; // opener: 시트를 연 줄. 닫으면 그 줄로 초점을 돌려준다
   function behind(on) { [$("main"), $("bar"), document.querySelector(".gnav")].forEach((el) => { if (el) el.inert = on; }); }
   function mealButtons(r) {
@@ -381,7 +382,7 @@
     head.focus({ preventScroll: true });
     $("sheet").querySelector(".sc").scrollTop = 0;
     requestAnimationFrame(() => { $("scrim").classList.add("on"); $("sheet").classList.add("on"); });
-    drawSheetMap(it);
+    sheetItem = it; drawSheetMap(it);
     if (!sheetOpen && !fromHash) history.pushState({ sheet: id }, "", `#${S.hid}/${id}`);
     sheetOpen = true;
   }
@@ -515,4 +516,16 @@
     if (!id && sheetOpen) closeSheet(true);
     if (id && findItem(id) && !sheetOpen) { history.replaceState(null, "", "#" + S.hid); openSheet(id); }
   });
+  // 지도 라이브러리(300KB)는 목록을 그린 다음에 받는다
+  function loadMapLib() {
+    const srcs = ["leaflet/leaflet.js", "maplibre/maplibre-gl.js", "maplibre/leaflet-maplibre-gl.js"];
+    let left = srcs.length;
+    const done = () => {
+      if (--left || !window.L) return;
+      if (S.view === "map") renderMap(); else drawEmbed();
+      if (sheetOpen && sheetItem) drawSheetMap(sheetItem);
+    };
+    srcs.forEach((u) => { const s = document.createElement("script"); s.async = false; s.src = "assets/vendor/" + u; s.onload = s.onerror = done; document.body.appendChild(s); });
+  }
+  if (document.readyState === "complete") loadMapLib(); else window.addEventListener("load", loadMapLib);
 })();

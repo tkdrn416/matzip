@@ -7,7 +7,7 @@
   <meta name="description" content="오사카·교토·고베·나라 레전드 맛집 DB와 지도 (타베로그 점수·미쉐린·노포 기준, 온라인 예약·웨이팅·영업시간)">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍜</text></svg>">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="assets/style.css">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#fbf8f3" media="(prefers-color-scheme: light)">
@@ -145,13 +145,6 @@
   <script src="data/our_hotels.js"></script>
   <script src="assets/trip-lib.js"></script>
   <script src="assets/app.js"></script>
-  <script>
-    // 오프라인 지원(https 에서만). 아티팩트·로컬 파일에선 건너뜀
-    if ("serviceWorker" in navigator && location.protocol === "https:" && window.top === window.self) {
-      let swOnce = !navigator.serviceWorker.controller; // 첫 설치 때는 열어 둔 가게·시트를 새로고침하지 않는다
-      navigator.serviceWorker.addEventListener("controllerchange", () => { if (swOnce) return; swOnce = true; location.reload(); });
-      navigator.serviceWorker.register("sw.js").catch(() => {});
-    }
-  </script>
+  <script src="assets/pwa.js"></script>
 </body>
 </html>
