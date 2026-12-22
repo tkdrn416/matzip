@@ -756,7 +756,14 @@
   function priceText(note) {
     const raw = String(note || "").trim();
     if (!raw || raw.toLowerCase() === "unknown") return "확인 필요";
-    return raw;
+    // 출처 표기와 999엔 단위를 걷어 낸다: '저녁 5,000~5,999엔 (타베로그), 후기 집계 10,000~14,999엔' → '저녁 5,000~6,000엔 · 후기 평균 10,000~15,000엔'
+    return raw
+      .replace(/[–〜～]/g, "~")
+      .replace(/(\d[\d,]*9)(?=엔)/g, (n) => { const v = +n.replace(/,/g, ""); return v % 1000 === 999 ? (v + 1).toLocaleString("en-US") : n; })
+      .replace(/(?:후기|리뷰) (?:집계|기준|평균)/g, "후기 평균")
+      .replace(/\s*\((?:타베로그|가게 기준)[^)\d]*\)/g, "").replace(/\s*\((?:후기 평균|공식 사이트|TableCheck|구루나비 기준)\)/g, "").replace(/, (?:TableCheck 기준|후기 평균)(?=\))/g, "").replace(/, TableCheck 기준(?= )/g, " ·")
+      .replace(/\s*\(타베로그, ?([^)]+)\)/g, " · $1").replace(/타베로그 (?:표기 )?(?=\d|후기 평균)|^가게 기준 /g, "")
+      .replace(/,\s*(?=후기 평균)/g, " · ").replace(/후기 평균(?:는|은)? /g, "후기 평균 ").replace(/\s{2,}/g, " ").trim();
   }
   function glance(r) {
     if (!r) return { gloss: "", yen: "" };
@@ -1076,7 +1083,7 @@
   }
   // 여행용으로 저장: 사이트 파일은 앱 캐시에, 사진은 앱을 고쳐도 지우지 않는 저장 캐시에, 지도 타일은 타일 캐시에 담는다.
   // 상세계획과 여행 일정 두 페이지가 같이 쓴다. onTick(done, total) 로 진행을 알린다.
-  const APP_CACHE = "matzip-v65"; // sw.js 의 CACHE 와 같아야 한다
+  const APP_CACHE = "matzip-v66"; // sw.js 의 CACHE 와 같아야 한다
   const SAVED_CACHE = "matzip-saved-v1"; // sw.js 가 업데이트 때 지우지 않는다
   async function saveForTrip(opt) {
     const photos = [...new Set((opt && opt.photos) || [])];
@@ -1255,7 +1262,7 @@
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19 }).addTo(m);
     return false;
   }
-  window.TripLib = { eatStop, hungryPlace, readIds, readTrip, hashText, esc, W, WK, routeNear, stopTime, stopOpts, placeHref, linkAt, needBook, pricey, openChip, priceRange, baseLayer, canUseVectorMap, dist, walkMin, walkTxt, mTxt, md, dLabel, weekOf, closures, dayStatus, openNow, TRIP_DATES, CLOCK, MEAL_SLOTS, tripMarks, pointLine, pointJa, localPhone, yearEndUnconfirmed, mustBook, callTargets, callWhen, callSlot, callSentence, nextMeal, walkIn, openingCue, closedLabel, factsLine, chooseSlots, slotKey, slotByKey, slotOn, pickSlot, namedSlot, sweetShop, slotFocus, hereFilter, sectionKey, bestOpen, fillSlots, readMeal, writeMeal, activeMeal, ensureMeal, loadPicks, savePicks, sharePicks, applySharePicks, setPick, loadCmp, saveCmp, toggleCmp, cmpFull, commitCmp, priceBand, bookBand, slotCard, compareRows, placeMeal, orderStops, withMealStop, commitPick, legMinutes, tripTiles, missingUrls, styleExtras, saveLine, saveForTrip, saveSummary, tileJsonUrls, APP_CACHE, SAVED_CACHE, SAVE_AREAS, SHORTLIST, TILE_CAP, MEAL_LS, PICK_LS, CMP_LS, slotClosed, dayNote, earlyCard, glance, glossBare, showMealListFirst, sagaWalk, sagaLunchTight, sagaNote, sagaLunchOrder, SAGA_TOROKKO };
+  window.TripLib = { eatStop, hungryPlace, readIds, readTrip, hashText, esc, W, WK, routeNear, stopTime, stopOpts, placeHref, linkAt, needBook, pricey, openChip, priceRange, baseLayer, canUseVectorMap, dist, walkMin, walkTxt, mTxt, md, dLabel, weekOf, closures, dayStatus, openNow, TRIP_DATES, CLOCK, MEAL_SLOTS, tripMarks, pointLine, pointJa, localPhone, yearEndUnconfirmed, mustBook, callTargets, callWhen, callSlot, callSentence, nextMeal, walkIn, openingCue, closedLabel, factsLine, chooseSlots, slotKey, slotByKey, slotOn, pickSlot, namedSlot, sweetShop, slotFocus, hereFilter, sectionKey, bestOpen, fillSlots, readMeal, writeMeal, activeMeal, ensureMeal, loadPicks, savePicks, sharePicks, applySharePicks, setPick, loadCmp, saveCmp, toggleCmp, cmpFull, commitCmp, priceBand, priceText, bookBand, slotCard, compareRows, placeMeal, orderStops, withMealStop, commitPick, legMinutes, tripTiles, missingUrls, styleExtras, saveLine, saveForTrip, saveSummary, tileJsonUrls, APP_CACHE, SAVED_CACHE, SAVE_AREAS, SHORTLIST, TILE_CAP, MEAL_LS, PICK_LS, CMP_LS, slotClosed, dayNote, earlyCard, glance, glossBare, showMealListFirst, sagaWalk, sagaLunchTight, sagaNote, sagaLunchOrder, SAGA_TOROKKO };
 })();
 
 /* 공통 선 아이콘 (24px, stroke). TripLib.icon("plane") → <svg> 문자열. 일정 데이터의 이모지는 iconFor 로 바꿈 */

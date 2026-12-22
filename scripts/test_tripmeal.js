@@ -417,7 +417,11 @@ const midRange = T.glance({
   price_note: "저녁 15,000~19,999엔 (타베로그) · 코스 12,000·14,000·15,000엔",
 });
 assert.ok(midRange.yen.includes("14,000"), midRange.yen);
-assert.ok(midRange.yen.includes("15,000~19,999"), midRange.yen);
+assert.ok(midRange.yen.includes("15,000~20,000"), midRange.yen);
+assert.strictEqual(T.priceText("저녁 5,000~5,999엔 (타베로그), 후기 집계 10,000~14,999엔"), "저녁 5,000~6,000엔 · 후기 평균 10,000~15,000엔");
+assert.strictEqual(T.priceText("~999엔 (가게 기준) · 시오소바 1,200엔"), "~1,000엔 · 시오소바 1,200엔");
+assert.strictEqual(T.priceText("저녁 6,000~7,999엔 (타베로그, 리뷰 집계 8,000~9,999엔)"), "저녁 6,000~8,000엔 · 후기 평균 8,000~10,000엔");
+assert.strictEqual(T.priceText("에비텐 우동 1,400엔 · 가케 우동 850엔"), "에비텐 우동 1,400엔 · 가케 우동 850엔");
 assert.ok(T.dayNote(T.slotOn("2026-12-31", "lunch")).includes("오미소카"));
 assert.strictEqual(T.dayNote(T.slotOn("2026-12-28", "lunch")), "");
 const hintCall = { id: "kyoto-152", phone: "075-746-5556", reservation: "권장", name_ko: "주라쿠다이" };

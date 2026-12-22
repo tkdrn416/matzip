@@ -364,7 +364,7 @@
       <div class="sh-lbl">우리 날짜</div>
       <div class="dgrid">${sts.map((st) => `<div class="dbox ${st.u ? "u" : st.s}${st.d === jst ? " today" : ""}"><b>${dLabel(st.d)}${st.d === jst ? " · 오늘" : ""}</b>${st.s === "x" ? "✖ " : st.u ? "평소 " : st.s === "o" ? "" : "⚠ "}${esc(st.t)}</div>`).join("")}</div>${sts.some((st) => st.u) ? '<p class="note-s">‘평소’는 평소 영업시간이에요. 연말에 쉬는지 적힌 곳을 못 찾았으니 가기 전에 전화해 보세요.</p>' : ""}
       <div class="sh-lbl">영업·위치</div>
-      <div class="kv"><div>🕐 ${esc(r.hours || "영업시간 확인")}</div>${r.closed ? `<div>🚫 휴무: ${esc(r.closed)}</div>` : ""}${r.station ? `<div>🚉 ${esc(r.station)}</div>` : ""}<div>💴 ${esc(r.price_note && r.price_note.toLowerCase() !== "unknown" ? r.price_note : "확인 필요")}</div>${r.tips && !it.note ? `<div>💡 ${esc(r.tips)}</div>` : ""}</div>
+      <div class="kv"><div>🕐 ${esc(r.hours || "영업시간 확인")}</div>${r.closed ? `<div>🚫 휴무: ${esc(r.closed)}</div>` : ""}${r.station ? `<div>🚉 ${esc(r.station)}</div>` : ""}<div>💴 ${esc(TripLib.priceText(r.price_note))}</div>${r.tips && !it.note ? `<div>💡 ${esc(r.tips)}</div>` : ""}</div>
       <div class="links">
         ${r.extra ? "" : `<a href="./#${encodeURIComponent(r.id)}">맛집 지도에서 보기</a>`}
         <a href="${esc(dirFromHotel(r))}" target="_blank" rel="noopener">호텔에서 출발 길찾기</a>

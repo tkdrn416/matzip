@@ -27,8 +27,9 @@ async function main() {
   const base = "http://127.0.0.1:" + server.address().port;
   const browser = await require("puppeteer-core").launch({ executablePath: CHROME, headless: "new", args: ["--no-sandbox", "--disable-dev-shm-usage"] });
   const errors = [];
-  async function open(ctx, w, h, url) {
+  async function open(ctx, w, h, url, at) {
     const page = await ctx.newPage();
+    if (at) await page.evaluateOnNewDocument((t) => { const D = Date, off = new D(t).getTime() - D.now(); window.Date = class extends D { constructor(...a) { if (a.length) super(...a); else super(D.now() + off); } static now() { return D.now() + off; } }; }, at);
     page.on("pageerror", (e) => errors.push(url + " " + e));
     await page.setViewport({ width: w, height: h, deviceScaleFactor: 1, hasTouch: w < 900, isMobile: w < 900 });
     await page.evaluateOnNewDocument(() => {
@@ -94,6 +95,14 @@ async function main() {
         const ctx = await browser.createBrowserContext();
         const p = await open(ctx, 390, 844, "/list.html#fav=osaka-026,kyoto-010");
         await p.waitForFunction(() => document.querySelectorAll(".item").length === 2, { timeout: 12000 }).catch(() => { throw new Error("찜 링크 가게 수"); });
+        await ctx.close();
+      })(),
+      (async () => { // 새벽 숙소 앞: 여는 곳이 없다고 알리고, 누르면 닫은 곳까지 보인다
+        const ctx = await browser.createBrowserContext();
+        const p = await open(ctx, 390, 844, "/", "2026-12-29T00:20:00+09:00");
+        await p.waitForFunction(() => { const b = document.getElementById("mapEmpty"); return b && !b.hidden; }, { timeout: 12000 }).catch(() => { throw new Error("빈 지도 안내 없음"); });
+        await p.evaluate(() => document.querySelector('#mapEmpty [data-me="open"]').click());
+        await p.waitForFunction(() => document.getElementById("mapEmpty").hidden && document.querySelectorAll(".leaflet-marker-icon").length > 5, { timeout: 5000 });
         await ctx.close();
       })(),
       (async () => { // 메모: 탭 두 개에서 적어도 둘 다 남는다

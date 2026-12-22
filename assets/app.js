@@ -1993,8 +1993,32 @@
     const note = TripLib.sagaNote(r);
     return note ? `<div class="tripd">${esc(note)}</div>` : "";
   }
+  // 지도에 가게가 하나도 없으면(새벽에 '영업 중'만 볼 때 등) 이유와 다음에 누를 것을 알려 준다
+  function mapEmpty(rs) {
+    if (NOMAP || listOnly()) return;
+    let box = $("mapEmpty");
+    const card = $("pcard"), b = map.getBounds();
+    const none = curMode() !== "list" && !(card && !card.hidden) && !rs.some((r) => b.contains([r.lat, r.lng]));
+    if (!none) { if (box) box.hidden = true; return; }
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "mapEmpty"; box.setAttribute("role", "status");
+      map.getContainer().parentElement.appendChild(box);
+      box.addEventListener("click", (e) => {
+        const t = e.target.closest("[data-me]");
+        if (!t) return;
+        if (t.dataset.me === "open") { unblock("openNow"); return; }
+        if (t.dataset.me === "clear") { clearFilters(); return; }
+        map.fitBounds(L.latLngBounds(current.map((r) => [r.lat, r.lng])).pad(0.2), { maxZoom: 16, animate: false });
+      });
+    }
+    const why = state.openNow ? (state.when ? "그 시각에 여는 곳이" : "지금 여는 곳이") : activeFilters().length ? "조건에 맞는 곳이" : "맛집이";
+    box.innerHTML = `<span>이 화면에는 ${why} 없어요</span>${rs.length ? `<button type="button" data-me="fit">${state.openNow ? "여는 " : ""}${rs.length}곳 보기</button>` : ""}${state.openNow ? '<button type="button" data-me="open">닫은 곳도 보기</button>' : !rs.length ? '<button type="button" data-me="clear">필터 해제</button>' : ""}`;
+    box.hidden = false;
+  }
   function renderList(rs) {
     const ol = $("list");
+    mapEmpty(rs);
     if (state.inView && !listOnly()) {
       const b = map.getBounds();
       rs = rs.filter((r) => b.contains([r.lat, r.lng]));
@@ -2214,6 +2238,7 @@
       <div class="pc-why">${esc(r.why)}</div>`;
     if (curMode() === "split") setViewMode("map"); // 작은 지도에선 카드가 잘림 → 지도 크게
     card.hidden = false;
+    if ($("mapEmpty")) $("mapEmpty").hidden = true;
     card.dataset.id = r.id;
     const early = $("shopEarly");
     if (early) early.hidden = true;
