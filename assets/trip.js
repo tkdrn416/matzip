@@ -32,9 +32,13 @@
   const dayLabel = (d) => { const p = dateParts(d); return `${p.m}월 ${p.d}일 ${p.w}요일`; };
   const shortDay = (d) => { const p = dateParts(d); return `${p.m}/${p.d} ${p.w}`; };
   const shortName = (s) => s.n.split(" · ")[0];
+  const pinName = (s) => { const [a, b] = s.n.split(" · "); return s.k === "meal" && b ? `${b} ${a}` : a; };
   const gmapSearch = (q) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
   const gmapDir = (from, to, mode) => "https://www.google.com/maps/dir/?" + new URLSearchParams({ api: "1", origin: from, destination: to, travelmode: mode === "walk" ? "walking" : "transit" });
+  // 구글 지도에 넘길 이름: 三年坂·中崎町처럼 다른 지역에도 있는 이름은 도시를 앞에 붙인다
+  const place = (s) => (/京都|大阪|関西|なんば|難波|梅田|嵐山|嵯峨|亀岡|天保山|海遊館|ハルカス/.test(s.ja) || s.lat == null ? s.ja : (s.lat > 34.85 ? "京都 " : "大阪 ") + s.ja);
   const stopId = (day, i) => `s-${day.d}-${i}`;
+  const hotelAt = (s) => Object.values(HOTELS).find((h) => h.name_ja && h.name_ja === s.ja);
   const ls = {
     get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* */ } },
@@ -127,16 +131,15 @@
     const hotelRows = hotels.map((h) => {
       const H = HOTELS[h.id] || {};
       const p = dateParts(h.from);
-      return `<li class="hotel"><span class="k">${p.m}/${p.d}~ ${h.n}박</span><span><b>${esc(H.name || h.id)}</b><small>체크인 ${esc(H.checkin || "")} · 체크아웃 ${esc(H.checkout || "")}</small>${H.gmap ? `<a href="${esc(H.gmap)}" target="_blank" rel="noopener noreferrer">구글 지도</a> · ` : ""}<a href="near.html">근처 맛집</a></span></li>`;
+      return `<li class="hotel"><span class="k">${p.m}/${p.d}~ ${h.n}박</span><span><b>${esc(H.name || h.id)}</b><small>체크인 ${esc(H.checkin || "")} · 체크아웃 ${esc(H.checkout || "")}</small>${H.gmap ? `<a href="${esc(H.gmap)}" target="_blank" rel="noopener noreferrer">구글 지도</a> · ` : ""}<a href="near.html">근처 맛집</a>${H.address_ja ? ` · <button type="button" class="linkbtn" data-taxi="${esc(h.id)}">택시에 보여 주기</button>` : ""}</span></li>`;
     }).join("");
     const booked = IT.booked.map((b) => `<li><span class="k">${shortDay(b.d)} ${esc(b.t)}</span><span><span class="chk">✓</span> <b>${esc(b.n)}</b><small>${esc(b.w)}</small></span></li>`).join("");
     const pending = IT.pending.map((p) => `<li><span class="todo">○</span><span>${esc(p)}</span></li>`).join("");
-    const weather = IT.days.filter((d) => d.weather).map((d) => `<li><span class="k">${shortDay(d.d)}</span><span>${esc(d.weather)}</span></li>`).join("");
     return `<div class="info">
       <div class="card"><h3>${icon("bed")} 숙소</h3><ul>${hotelRows}</ul></div>
       <div class="card"><h3>${icon("check")} 예약 완료</h3><ul>${booked}</ul></div>
       <div class="card"><h3>${icon("clock")} 아직 정할 것</h3><ul>${pending}</ul></div>
-      <div class="card"><h3>${icon("sparkle")} 날씨 예보</h3><ul>${weather}</ul><p>${esc(IT.weather.note)} ${IT.weather.links.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)}</a>`).join(" · ")}</p></div>
+      <div class="card"><h3>${icon("sparkle")} 날씨 예보</h3><ul id="wxList">${wxList()}</ul><p><span id="wxSrc">${esc(wxAge() || IT.weather.src)}</span> ${esc(IT.weather.tip)} ${IT.weather.links.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(t)}</a>`).join(" · ")}</p></div>
     </div>`;
   }
 
@@ -158,7 +161,7 @@
       ${booked ? `<li>${icon("check")}<span>예약 <b>${booked}</b></span></li>` : ""}
       <li>${icon("train")}<span>이동 <b>${rides}</b>번</span></li>
       <li>${icon("bed")}<b>${H ? esc(H.short || H.name) : "귀국"}</b></li>
-      ${day.weather ? `<li>${icon("sparkle")}${esc(day.weather)}</li>` : ""}
+      <li class="wx" data-wx="${day.d}"${wxChip(day) ? "" : " hidden"}>${wxChip(day)}</li>
     </ul>`;
   }
   function flow(day) {
@@ -186,7 +189,7 @@
     if (!g) return "";
     const [mi, ml] = MODE[g.m] || MODE.walk;
     const dir = g.dir !== false && prev && prev.ja && s.ja
-      ? `<a href="${esc(gmapDir(prev.ja, s.ja, g.m))}" target="_blank" rel="noopener noreferrer">길찾기</a>` : "";
+      ? `<a href="${esc(gmapDir(place(prev), place(s), g.m))}" target="_blank" rel="noopener noreferrer">길찾기</a>` : "";
     return `<li class="leg m-${esc(g.m)}"><div class="when">${g.t ? `<b>${esc(g.t)}</b>` : ""}</div>
       <div class="mv">${ic(mi)}<span><span class="sr">${ml} · </span>${rich(g.txt)}${g.min ? ` · <em>약 ${g.min}분</em>` : ""}${g.book ? '<span class="badge book">예약</span>' : ""}</span>${dir}</div></li>`;
   }
@@ -208,7 +211,8 @@
       s.cost ? `<span class="badge">${esc(s.cost)}</span>` : "",
     ].join("");
     const acts = [
-      s.ja ? `<a href="${esc(gmapSearch(s.ja))}" target="_blank" rel="noopener noreferrer">${icon("pin")}구글 지도</a>` : "",
+      s.ja ? `<a href="${esc(gmapSearch(place(s)))}" target="_blank" rel="noopener noreferrer">${icon("pin")}구글 지도</a>` : "",
+      s.k === "hotel" && hotelAt(s) ? `<button type="button" data-taxi="${hotelAt(s).id}">${ic("taxi")}택시에 보여 주기</button>` : "",
       s.link ? `<a href="${esc(s.link[1])}" target="_blank" rel="noopener noreferrer">${ic("ext")}${esc(s.link[0])}</a>` : "",
     ].join("");
     return `<li class="stop k-${esc(s.k)}" id="${stopId(day, i)}" data-i="${i}">
@@ -242,7 +246,7 @@
     const file = REV[o.id] && REV[o.id].files && REV[o.id].files[0];
     const thumb = file ? `<img class="th" src="${esc(file)}" alt="" loading="lazy">` : `<span class="th emo" aria-hidden="true">${emoji(r && r.category)}</span>`;
     // 영업 중이면 닫는 시각까지, 45분 안에 닫으면 노랗게
-    let stTxt = st ? st.t : "", stCls = st ? st.s : "";
+    let stTxt = st ? (st.s === "q" ? "영업 확인" : st.t) : "", stCls = st ? st.s : "";
     if (st && st.s === "o") {
       const at = mins(s.meal.at);
       const span = (st.spans || []).find((p) => at >= mins(p[0]) && at < mins(p[1]));
@@ -254,7 +258,7 @@
     }
     return `<li class="opt${o.warn ? " warn" : ""}${mine ? " mine" : ""}"><a href="./#${esc(o.id)}" title="맛집 지도에서 보기">${thumb}
       <span class="ot"><b>${esc(o.n)}</b>${r && r.dish ? `<span class="dish">${esc(r.dish)}</span>` : ""}
-      <span class="meta">${mine ? '<span class="mine-tag">내가 고른 곳</span>' : ""}${st ? `<span class="st ${esc(stCls)}" title="${esc(st.s === "o" ? "영업 " + st.t : st.t)}">${esc(stTxt)}</span>` : ""}${walk != null ? `<span>${s.meal.near ? esc(s.meal.near) + "에서 " : "걸어서 "}${walk}분</span>` : ""}${o.w ? `<span class="w">${esc(o.w)}</span>` : ""}</span></span></a></li>`;
+      <span class="meta">${mine ? '<span class="mine-tag">내가 고른 곳</span>' : ""}${st ? `<span class="st ${esc(stCls)}" title="${esc(st.s === "o" ? "영업 " + st.t : st.t)}">${esc(stTxt)}</span>` : ""}${walk != null ? `<span>${s.meal.near ? esc(s.meal.near) + "에서 " : "걸어서 "}${walk}분</span>` : ""}${o.w ? `<span class="why">${esc(o.w)}</span>` : ""}</span></span></a></li>`;
   }
   function mealHtml(day, s) {
     const m = s.meal;
@@ -267,7 +271,7 @@
     const rows = [
       extraPick ? optHtml(day, s, { id: pickId, n: extraPick.name_ko, w: "" }, true) : "",
       ...(m.extra || []).map((x) => `<li class="opt"><a href="${esc(gmapSearch(x.ja || x.n))}" target="_blank" rel="noopener noreferrer"><span class="th emo" aria-hidden="true">🏮</span>
-        <span class="ot"><b>${esc(x.n)}</b><span class="meta"><span class="w">${esc(x.w)}</span><span>구글 지도 ↗</span></span></span></a></li>`),
+        <span class="ot"><b>${esc(x.n)}</b><span class="meta"><span class="why">${esc(x.w)}</span><span>구글 지도 ↗</span></span></span></a></li>`),
       ...opts.map((o) => optHtml(day, s, o, o.id === pickId)),
     ].join("");
     return `<div class="meal-h"><b>${KIND[m.kind]} 후보</b><span>${esc(m.at)} 기준 영업${BY ? "" : " · 불러오는 중"}</span></div>
@@ -284,8 +288,9 @@
   function loadScript(src) {
     return new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
   }
+  let restLoad = null;
   function loadRestaurants() {
-    Promise.allSettled([loadScript("data/restaurants.js"), loadScript("data/review_photos.js")]).then(() => {
+    restLoad = Promise.allSettled([loadScript("data/restaurants.js"), loadScript("data/review_photos.js")]).then(() => {
       const list = (window.MATZIP && window.MATZIP.restaurants) || [];
       BY = new Map(list.map((r) => [r.id, r]));
       REV = window.MATZIP_REVIEW || {};
@@ -339,9 +344,159 @@
     return `<section class="sec wrap prep" id="prep" aria-labelledby="prepH">
       <div class="sec-h"><h2 id="prepH">출발 전 체크</h2><small id="prepN">${done}/${CHECKS.length}</small></div>
       <div class="card"><ul>${CHECKS.map((c, i) => `<li class="${on(i) ? "done" : ""}"><label><input type="checkbox" data-check="${i}"${on(i) ? " checked" : ""}><span>${esc(c.t)}</span></label></li>`).join("")}</ul></div>
-      <p class="endnote">체크는 이 기기에 저장되고 <a href="plan.html">상세계획</a> 준비 탭과 같이 바뀌어요. 지도 타일을 미리 받아 두려면 상세계획 아래 <b>여행용으로 저장</b>을 누르세요.<br>
+      <div class="card save"><h3>${icon("luggage")} 여행용으로 저장</h3>
+        <p>와이파이에서 한 번 눌러 두면 로밍이 끊겨도 이 일정, 사진, 식당 사진, 호텔·기온·아라시야마·난바·덴포잔·신세카이·우메다 지도가 열려요. 상세계획의 저장과 같은 저장이에요.</p>
+        <button type="button" class="save-btn" id="tripSave">${icon("check")}이 기기에 저장</button><p class="save-prog" id="tripSaveProg" aria-live="polite"></p></div>
+      <p class="endnote">체크는 이 기기에 저장되고 <a href="plan.html">상세계획</a> 준비 탭과 같이 바뀌어요.<br>
       식당 영업은 맛집 DB의 영업시간·휴무·연말 표기 기준이고, 걸어서 몇 분은 직선거리로 어림한 값이에요. 관광 사진은 Wikimedia Commons(사진을 누르면 촬영자와 라이선스), 지도는 © OpenStreetMap · OpenFreeMap.</p>
     </section>`;
+  }
+
+  // ---------- 날씨 (Open-Meteo 예보: 키 없음, 좌표만 보낸다. 받은 예보는 이 기기에 3시간 보관하고 로밍이 끊기면 마지막 예보를 쓴다)
+  const WX_LS = "matzip:trip-wx";
+  const WX_FRESH = 3 * 3600e3;
+  const OUTDOOR = new Set(["sight", "walk", "boat"]);
+  const WMO = [[[0], "☀️", "맑음"], [[1], "🌤️", "대체로 맑음"], [[2], "⛅", "구름 조금"], [[3], "☁️", "흐림"], [[45, 48], "🌫️", "안개"],
+    [[51, 53, 55, 56, 57], "🌦️", "이슬비"], [[61, 63, 65, 66, 67], "🌧️", "비"], [[71, 73, 75, 77, 85, 86], "🌨️", "눈"], [[80, 81, 82], "🌦️", "소나기"], [[95, 96, 99], "⛈️", "뇌우"]];
+  const wmo = (c) => WMO.find(([cs]) => cs.includes(c)) || [[], "🌡️", "예보"];
+  // 날마다 낮 일정(10~18시)이 있는 곳의 가운데 좌표
+  function wxPoint(day) {
+    const pts = day.stops.filter((s) => s.lat && s.k !== "air" && mins(s.t) >= 600 && mins(s.t) <= 1080);
+    const use = pts.length ? pts : day.stops.filter((s) => s.lat);
+    const avg = (k) => (use.reduce((a, s) => a + s[k], 0) / use.length).toFixed(2);
+    return [avg("lat"), avg("lng")];
+  }
+  function wxUrl() {
+    const pts = IT.days.map(wxPoint);
+    return "https://api.open-meteo.com/v1/forecast?" + new URLSearchParams({
+      latitude: pts.map((p) => p[0]).join(","), longitude: pts.map((p) => p[1]).join(","),
+      daily: "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max",
+      hourly: "precipitation_probability", timezone: "Asia/Tokyo", start_date: IT.start, end_date: IT.end,
+    });
+  }
+  // 응답(위치마다 하나)을 날짜별 요약으로: { d: { code, hi, lo, pop, hours: {8: 10, ...}, rain: "15~18시" } }
+  function wxParse(js) {
+    const list = Array.isArray(js) ? js : [js];
+    if (list.length !== IT.days.length) return null;
+    const out = {};
+    IT.days.forEach((day, i) => {
+      const r = list[i], D = r && r.daily, H = r && r.hourly;
+      if (!D || !D.time) return;
+      const k = D.time.indexOf(day.d);
+      if (k < 0 || D.weather_code[k] == null) return;
+      const hours = {};
+      (H && H.time || []).forEach((t, j) => { if (t.slice(0, 10) === day.d && H.precipitation_probability[j] != null) hours[+t.slice(11, 13)] = H.precipitation_probability[j]; });
+      // 낮(8~22시) 중 비 확률 50% 이상인 시간대를 묶는다
+      const wet = Object.keys(hours).map(Number).filter((h) => h >= 8 && h <= 22 && hours[h] >= 50).sort((x, y) => x - y);
+      const runs = [];
+      wet.forEach((h) => { const last = runs[runs.length - 1]; if (last && h === last[1] + 1) last[1] = h; else runs.push([h, h]); });
+      out[day.d] = { code: D.weather_code[k], hi: Math.round(D.temperature_2m_max[k]), lo: Math.round(D.temperature_2m_min[k]), pop: D.precipitation_probability_max[k], hours,
+        rain: runs.map(([a, b2]) => (a === b2 ? `${a}시` : `${a}~${b2 + 1}시`)).join(", ") };
+    });
+    return Object.keys(out).length ? out : null;
+  }
+  let WX = null, WX_AT = 0;
+  function wxChip(day) {
+    const w = WX && WX[day.d];
+    if (!w) return day.weather ? `${icon("sparkle")}${esc(day.weather)}` : "";
+    const [, e, t] = wmo(w.code);
+    return `<span class="wx-e" aria-hidden="true">${e}</span><span><b>${w.hi}°</b>/${w.lo}° ${t}${w.pop != null ? ` · 강수 ${w.pop}%` : ""}${w.rain ? ` · <b>☔ ${w.rain}</b>` : ""}</span>`;
+  }
+  function wxAge() {
+    if (!WX_AT) return "";
+    const h = Math.floor((Date.now() - WX_AT) / 3600e3);
+    const t = new Date(WX_AT + 9 * 3600e3);
+    return `Open-Meteo 예보 · ${t.getUTCMonth() + 1}/${t.getUTCDate()} ${String(t.getUTCHours()).padStart(2, "0")}:${String(t.getUTCMinutes()).padStart(2, "0")} 일본 시각 기준${h >= 6 ? ` (${h}시간 전, 연결되면 새로 받아요)` : ""}`;
+  }
+  function wxList() {
+    return IT.days.map((d) => {
+      const w = WX && WX[d.d];
+      if (!w) return d.weather ? `<li><span class="k">${shortDay(d.d)}</span><span>${esc(d.weather)}</span></li>` : "";
+      const [, e, t] = wmo(w.code);
+      return `<li><span class="k">${shortDay(d.d)}</span><span><span class="wx-e" aria-hidden="true">${e}</span> <b>${w.hi}° / ${w.lo}°</b> ${t}${w.pop != null ? ` · 강수 ${w.pop}%` : ""}${w.rain ? `<small>☔ ${w.rain} 비 올 확률 50% 이상</small>` : ""}</span></li>`;
+    }).join("");
+  }
+  function paintWx() {
+    document.querySelectorAll("[data-wx]").forEach((el) => {
+      const day = IT.days.find((d) => d.d === el.dataset.wx);
+      const html = wxChip(day);
+      el.innerHTML = html; el.hidden = !html;
+    });
+    const list = document.getElementById("wxList");
+    if (list) list.innerHTML = wxList();
+    const src = document.getElementById("wxSrc");
+    if (src) src.textContent = wxAge() || IT.weather.src;
+    // 비 올 확률이 높은 시간의 바깥 일정에 우산 표시
+    document.querySelectorAll(".badge.rain").forEach((el) => el.remove());
+    if (!WX) return;
+    IT.days.forEach((day) => {
+      const w = WX[day.d];
+      if (!w) return;
+      day.stops.forEach((s, i) => {
+        if (!OUTDOOR.has(s.k)) return;
+        const p = w.hours[Math.floor(mins(s.t) / 60)];
+        const el = p >= 50 && document.querySelector(`#${stopId(day, i)} .badges`);
+        if (el) el.insertAdjacentHTML("beforeend", `<span class="badge rain" title="이 시간 비 올 확률">☔ ${p}%</span>`);
+      });
+    });
+  }
+  async function loadWx() {
+    const now = jstNow();
+    if (now.date > IT.end) return; // 다녀온 뒤엔 평소 문구
+    const saved = ls.get(WX_LS, null);
+    const url = wxUrl();
+    if (saved && saved.url === url && saved.data) { WX = saved.data; WX_AT = saved.at; paintWx(); if (Date.now() - saved.at < WX_FRESH) return; }
+    try {
+      const res = await fetch(url);
+      if (!res.ok) return;
+      const data = wxParse(await res.json());
+      if (!data) return;
+      WX = data; WX_AT = Date.now();
+      ls.set(WX_LS, { url, at: WX_AT, data });
+      paintWx();
+    } catch (e) { /* 예보는 16일 앞까지만 나오고, 연결이 없으면 마지막 예보나 평소 문구 */ }
+  }
+
+  // ---------- 여행용으로 저장 (상세계획과 같은 TripLib.saveForTrip)
+  function tripPhotos() {
+    const plan = IT.days.flatMap((d) => [d.hero, ...d.stops.flatMap((s) => s.ph || [])]).filter((k) => PHOTOS[k]).map(photoUrl);
+    const ids = IT.days.flatMap((d) => d.stops.flatMap((s) => (s.meal && s.meal.opts || []).map((o) => o.id)));
+    const thumbs = ids.map((id) => REV[id] && REV[id].files && REV[id].files[0]).filter(Boolean);
+    return [...new Set(plan.concat(thumbs))];
+  }
+  async function saveOffline() {
+    const btn = document.getElementById("tripSave"), prog = document.getElementById("tripSaveProg");
+    if (!window.caches) { prog.textContent = "https로 열어야 이 기기에 저장돼요."; return; }
+    btn.disabled = true;
+    prog.textContent = "준비하는 중";
+    try {
+      if (restLoad) await restLoad;
+      const r = await T.saveForTrip({ photos: tripPhotos(), onTick: (done, total) => { prog.textContent = `저장 ${done}/${total}`; } });
+      prog.textContent = T.saveSummary(r, "사진");
+    } catch (e) { prog.textContent = "저장을 끝내지 못했어요. 저장 공간과 연결을 확인하고 다시 눌러 주세요."; }
+    finally { btn.disabled = false; }
+  }
+
+  // ---------- 택시에 보여 줄 일본어 카드
+  function taxiCard(id) {
+    const H = HOTELS[id];
+    if (!H) return;
+    let dlg = document.getElementById("taxiCard");
+    if (!dlg) {
+      dlg = document.createElement("dialog");
+      dlg.id = "taxiCard";
+      dlg.className = "taxi";
+      document.body.appendChild(dlg);
+      dlg.addEventListener("click", (e) => { if (e.target === dlg || e.target.closest("[data-close]")) dlg.close(); });
+    }
+    dlg.innerHTML = `<div class="taxi-in" lang="ja">
+      <p class="ask">このホテルまでお願いします。</p>
+      <p class="nm">${esc(H.name_ja)}</p>
+      <p class="ad">${esc(H.address_ja).replace(/([0-9０-９][0-9０-９\-－]*)$/, '<span class="nw">$1</span>')}</p>
+      <p class="ko" lang="ko">${esc(H.name)} · 기사님께 화면을 보여 주세요</p>
+      <button type="button" data-close lang="ko">닫기</button>
+    </div>`;
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
   }
 
   // ---------- 지도
@@ -397,7 +552,7 @@
       const hotel = g.items.every((p) => p.s.k === "hotel");
       const w = label.length > 2;
       const mk = L.marker([g.lat, g.lng], { icon: L.divIcon({ className: "mkw", html: `<div class="mk${w ? " wide" : ""}${hotel ? " hotel" : ""}">${label}</div>`, iconSize: [64, 26], iconAnchor: [32, 13] }), keyboard: false, riseOnHover: true })
-        .bindTooltip(esc([...new Set(g.items.map((p) => shortName(p.s)))].join(" · ")), { permanent: true, direction: "right", offset: [w ? 8 + label.length * 4 : 14, 0], className: "mkl" })
+        .bindTooltip(esc([...new Set(g.items.map((p) => pinName(p.s)))].join(" · ")), { permanent: true, direction: "right", offset: [w ? 8 + label.length * 4 : 14, 0], className: "mkl" })
         .addTo(m);
       mk.on("click", () => {
         const card = box.closest(".mapcard");
@@ -407,8 +562,7 @@
       markers.push({ mk, g });
     });
     maps.set(day.d, { m, markers, box });
-    // 큰 지도에서 충분히 확대했을 때만 이름표를 단다
-    m.on("zoomend", () => box.classList.toggle("labels", bigCard === box.closest(".mapcard") && m.getZoom() >= 13));
+    m.on("moveend", () => declutter(maps.get(day.d)));
     const st = nowState();
     const cur = st.day === day && st.cur >= 0 ? day.stops[st.cur] : null;
     fitArea(day, cur && cur.a ? cur.a : day.view);
@@ -419,15 +573,36 @@
       if (v && Math.abs(order.indexOf(k) - order.indexOf(day.d)) > 1) { v.m.remove(); v.box.innerHTML = '<div class="map"></div>'; maps.delete(k); }
     });
   }
+  // 이름표는 다른 핀·이름표와 겹치지 않고 지도 안에 들어갈 때만 단다(일정 순서가 앞인 곳 먼저)
+  function declutter(v) {
+    if (!v) return;
+    v.box.classList.add("labels");
+    const frame = v.box.getBoundingClientRect();
+    const pad = 3;
+    const pins = v.markers.map(({ mk }) => { const el = mk.getElement && mk.getElement(); return el ? el.firstChild.getBoundingClientRect() : null; });
+    const hit = (a, b) => !(a.right + pad < b.left || a.left - pad > b.right || a.bottom + pad < b.top || a.top - pad > b.bottom);
+    const placed = [];
+    v.markers.forEach(({ mk }, k) => {
+      const tt = mk.getTooltip && mk.getTooltip();
+      const el = tt && tt.getElement && tt.getElement();
+      if (!el) return;
+      el.classList.remove("off");
+      const r = el.getBoundingClientRect();
+      const out = r.left < frame.left || r.right > frame.right || r.top < frame.top || r.bottom > frame.bottom;
+      if (out || pins.some((p, j) => j !== k && p && hit(r, p)) || placed.some((p) => hit(r, p))) el.classList.add("off");
+      else placed.push(r);
+    });
+  }
   function fitArea(day, area) {
     const v = maps.get(day.d);
     if (!v) return;
     const pts = located(day).filter((p) => area === "all" || !area || p.s.a === area).map((p) => [p.s.lat, p.s.lng]);
     const use = pts.length ? pts : located(day).map((p) => [p.s.lat, p.s.lng]);
-    if (use.length === 1) v.m.setView(use[0], 15);
-    else v.m.fitBounds(L.latLngBounds(use), { padding: [34, 34], maxZoom: 16 });
+    if (use.length === 1) v.m.setView(use[0], 15, { animate: false });
+    else v.m.fitBounds(L.latLngBounds(use), { padding: [34, 34], maxZoom: 16, animate: false });
     const card = v.box.closest(".mapcard");
     card.querySelectorAll("[data-area]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.area === (area || "all"))));
+    declutter(v);
   }
   let bigCard = null;
   function openBig(card) {
@@ -451,7 +626,6 @@
     const v = maps.get(day.d);
     card.classList.remove("is-big");
     if (v) {
-      v.box.classList.remove("labels");
       if (COARSE) ["dragging", "touchZoom", "doubleClickZoom"].forEach((h) => v.m[h].disable());
       v.m.scrollWheelZoom.disable();
       if (v.zoom) { v.zoom.remove(); v.zoom = null; }
@@ -528,6 +702,7 @@
     }), { rootMargin: "400px 0px" });
     document.querySelectorAll(".mapcard").forEach((el) => near.observe(el));
     loadRestaurants();
+    loadWx();
     // 여행 중에 주소 없이 열면 지금 일정으로
     const st = nowState();
     if (!location.hash && st.day) {
@@ -547,6 +722,9 @@
       fitArea(IT.days.find((d) => d.d === card.dataset.map), area.dataset.area);
       return;
     }
+    if (e.target.closest("#tripSave")) { saveOffline(); return; }
+    const taxi = e.target.closest("[data-taxi]");
+    if (taxi) { taxiCard(taxi.dataset.taxi); return; }
     const big = e.target.closest("[data-big]");
     if (big) {
       const card = big.closest(".mapcard");
@@ -576,5 +754,5 @@
   });
 
   render();
-  window.TripPage = { nowState, located, pinGroups, stopEnd };
+  window.TripPage = { nowState, located, pinGroups, stopEnd, wxUrl, wxParse, place, tripPhotos };
 })();

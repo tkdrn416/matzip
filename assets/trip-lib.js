@@ -938,6 +938,7 @@
     return out;
   }
   const SHORTLIST = ["./", "./index.html", "./list.html", "./near.html", "./plan.html", "./sw.js", "./assets/app.js", "./assets/plan.js",
+    "./trip.html", "./trip.webmanifest", "./assets/trip.js", "./assets/trip.css", "./data/itinerary.js", "./data/review_photos.js",
     "./data/courses.js", "./data/plan_photos.js", "./assets/plan-photos.js", "./assets/course-time.js", "./assets/courses.js", "./assets/courses.css",
     "./assets/near.js", "./assets/trip-lib.js", "./assets/early-card.js", "./assets/early-paint.js", "./assets/style.css", "./assets/page.css", "./assets/nav.css", "./assets/nomap.js", "./assets/vendor/leaflet/leaflet.css", "./assets/vendor/leaflet/leaflet.js",
     "./assets/vendor/leaflet/MarkerCluster.css", "./assets/vendor/leaflet/MarkerCluster.Default.css", "./assets/vendor/leaflet/leaflet.markercluster.js",
@@ -976,13 +977,92 @@
     if (!urls.length || urls.length > capLeft) return { urls: [], streets: false };
     return { urls, streets: true };
   }
+  // 여행용으로 저장: 사이트 파일은 앱 캐시에, 사진은 앱을 고쳐도 지우지 않는 저장 캐시에, 지도 타일은 타일 캐시에 담는다.
+  // 상세계획과 여행 일정 두 페이지가 같이 쓴다. onTick(done, total) 로 진행을 알린다.
+  const APP_CACHE = "matzip-v62"; // sw.js 의 CACHE 와 같아야 한다
+  const SAVED_CACHE = "matzip-saved-v1"; // sw.js 가 업데이트 때 지우지 않는다
+  async function saveForTrip(opt) {
+    const photos = [...new Set((opt && opt.photos) || [])];
+    const onTick = (opt && opt.onTick) || (() => {});
+    let tpl = "";
+    const tileCache = await caches.open("matzip-tiles-v1");
+    try {
+      const res = await fetch("https://tiles.openfreemap.org/backup_planet");
+      const copy = res.clone();
+      const js = await res.json();
+      tpl = (js.tiles && js.tiles[0]) || "";
+      if (res.ok) await tileCache.put("https://tiles.openfreemap.org/backup_planet", copy);
+    } catch (e) { /* 기본 주소로 타일만 */ }
+    const tiles = tripTiles({ template: tpl || undefined });
+    const styles = ["https://tiles.openfreemap.org/styles/liberty", "https://tiles.openfreemap.org/styles/dark"];
+    let extras = [], streets = false;
+    try {
+      const res = await fetch(styles[0]);
+      if (res.ok) {
+        const copy = res.clone();
+        const style = await res.json();
+        await tileCache.put(styles[0], copy);
+        const pack = styleExtras(style, TILE_CAP - tiles.length);
+        extras = pack.urls;
+        streets = pack.streets;
+      }
+    } catch (e) { streets = false; }
+    const tileUrls = tiles.map((t) => t.url);
+    const have = [];
+    for (const u of tileUrls.concat(styles, extras)) {
+      if (await tileCache.match(u)) have.push(u);
+    }
+    const need = new Set(missingUrls(tileUrls.concat(styles, extras), have));
+    const total = SHORTLIST.length + photos.length + styles.length + tiles.length + extras.length;
+    let done = 0, tileMiss = 0, streetMiss = 0;
+    const app = await caches.open(APP_CACHE), saved = await caches.open(SAVED_CACHE);
+    const tick = () => onTick(++done, total);
+    async function putFresh(url, cache) {
+      try {
+        const res = await fetch(url, { cache: "no-cache" });
+        if (res && res.ok) await cache.put(url, res);
+      } catch (e) { /* 한 파일이 빠져도 나머지는 저장 */ }
+      tick();
+    }
+    async function putCached(url, count) {
+      if (!need.has(url)) { tick(); return; }
+      try {
+        const res = await fetch(url);
+        if (res && res.ok) await tileCache.put(url, res);
+        else count();
+      } catch (e) { count(); }
+      tick();
+    }
+    for (const u of SHORTLIST) await putFresh(u, app);
+    const queue = photos.slice();
+    const photoWorker = async () => { while (queue.length) await putFresh(queue.shift(), saved); };
+    await Promise.all([photoWorker(), photoWorker(), photoWorker()]);
+    for (const u of styles) await putCached(u, () => {});
+    const tq = tileUrls.concat(extras);
+    async function worker() {
+      while (tq.length) {
+        const url = tq.shift();
+        const street = extras.indexOf(url) >= 0;
+        await putCached(url, () => { if (street) streetMiss += 1; else tileMiss += 1; });
+      }
+    }
+    await Promise.all([worker(), worker(), worker(), worker()]);
+    const kept = (await Promise.all(photos.map((u) => saved.match(u)))).filter(Boolean).length;
+    const gaps = (await Promise.all(SHORTLIST.map((u) => app.match(u)))).filter((r) => !r).length;
+    return { tiles: tiles.length, tileMiss, streets: streets && streetMiss === 0, photos: kept, photosTotal: photos.length, gaps };
+  }
+  function saveSummary(r, what) {
+    const warning = r.gaps ? "사이트 파일 " + r.gaps + "개 누락. 연결 후 다시 저장해 주세요. " : "";
+    const pics = r.photos === r.photosTotal ? `${what} ${r.photos}장 저장 완료. ` : `${what} ${r.photos}/${r.photosTotal}장 저장. 연결 후 다시 저장해 주세요. `;
+    return warning + pics + saveLine(r.tiles - r.tileMiss, r.tileMiss, r.streets);
+  }
   function saveLine(saved, missed, streets) {
     const miss = missed ? ` · ${missed}장 실패` : "";
     const road = streets ? "" : " 길은 온라인을 한 번 본 뒤에야 남습니다.";
     return `지도 타일 ${saved}장${miss} · 호텔, 기온, 아라시야마, 난바, 덴포잔, 신세카이, 우메다.${road}`;
   }
 
-  window.TripLib = { esc, W, WK, canUseVectorMap, dist, walkMin, walkTxt, mTxt, md, dLabel, weekOf, closures, dayStatus, openNow, TRIP_DATES, CLOCK, MEAL_SLOTS, tripMarks, pointLine, pointJa, localPhone, yearEndUnconfirmed, mustBook, callTargets, callWhen, callSlot, callSentence, nextMeal, walkIn, openingCue, closedLabel, factsLine, chooseSlots, slotKey, slotByKey, slotOn, pickSlot, namedSlot, sweetShop, slotFocus, hereFilter, sectionKey, bestOpen, fillSlots, readMeal, writeMeal, activeMeal, ensureMeal, loadPicks, savePicks, sharePicks, applySharePicks, setPick, loadCmp, saveCmp, toggleCmp, cmpFull, commitCmp, priceBand, bookBand, slotCard, compareRows, placeMeal, orderStops, withMealStop, commitPick, legMinutes, tripTiles, missingUrls, styleExtras, saveLine, SAVE_AREAS, SHORTLIST, TILE_CAP, MEAL_LS, PICK_LS, CMP_LS, slotClosed, dayNote, earlyCard, glance, glossBare, showMealListFirst, sagaWalk, sagaLunchTight, sagaNote, sagaLunchOrder, SAGA_TOROKKO };
+  window.TripLib = { esc, W, WK, canUseVectorMap, dist, walkMin, walkTxt, mTxt, md, dLabel, weekOf, closures, dayStatus, openNow, TRIP_DATES, CLOCK, MEAL_SLOTS, tripMarks, pointLine, pointJa, localPhone, yearEndUnconfirmed, mustBook, callTargets, callWhen, callSlot, callSentence, nextMeal, walkIn, openingCue, closedLabel, factsLine, chooseSlots, slotKey, slotByKey, slotOn, pickSlot, namedSlot, sweetShop, slotFocus, hereFilter, sectionKey, bestOpen, fillSlots, readMeal, writeMeal, activeMeal, ensureMeal, loadPicks, savePicks, sharePicks, applySharePicks, setPick, loadCmp, saveCmp, toggleCmp, cmpFull, commitCmp, priceBand, bookBand, slotCard, compareRows, placeMeal, orderStops, withMealStop, commitPick, legMinutes, tripTiles, missingUrls, styleExtras, saveLine, saveForTrip, saveSummary, APP_CACHE, SAVED_CACHE, SAVE_AREAS, SHORTLIST, TILE_CAP, MEAL_LS, PICK_LS, CMP_LS, slotClosed, dayNote, earlyCard, glance, glossBare, showMealListFirst, sagaWalk, sagaLunchTight, sagaNote, sagaLunchOrder, SAGA_TOROKKO };
 })();
 
 /* 공통 선 아이콘 (24px, stroke). TripLib.icon("plane") → <svg> 문자열. 일정 데이터의 이모지는 iconFor 로 바꿈 */

@@ -10,10 +10,9 @@ const { execFileSync } = require("child_process");
 
 const ROOT = path.resolve(__dirname, "..");
 const sw = fs.readFileSync(path.join(ROOT, "sw.js"), "utf8");
-const plan = fs.readFileSync(path.join(ROOT, "assets/plan.js"), "utf8");
 const cache = sw.match(/const CACHE = "([^"]+)"/)[1];
 assert.strictEqual(cache, "matzip-v62");
-assert.ok(plan.includes('caches.open("' + cache + '")'), "plan.js cache");
+assert.ok(fs.readFileSync(path.join(ROOT, "assets/trip-lib.js"), "utf8").includes('const APP_CACHE = "' + cache + '"'), "trip-lib.js APP_CACHE");
 
 function which(bin) {
   try { return execFileSync("which", [bin], { encoding: "utf8" }).trim(); } catch (e) { return ""; }

@@ -673,71 +673,7 @@
   }
   async function downloadTrip(prog) {
     prog.textContent = "지도 주소를 확인하는 중";
-    let tpl = "";
-    const tileCache = await caches.open("matzip-tiles-v1");
-    try {
-      const res = await fetch("https://tiles.openfreemap.org/backup_planet");
-      const copy = res.clone();
-      const js = await res.json();
-      tpl = (js.tiles && js.tiles[0]) || "";
-      if (res.ok) await tileCache.put("https://tiles.openfreemap.org/backup_planet", copy);
-    } catch (e) { /* 기본 주소로 타일만 */ }
-    const tiles = TripLib.tripTiles({ template: tpl || undefined });
-    const photos = window.PlanPhotos.files;
-    const shell = TripLib.SHORTLIST.concat(photos);
-    const styles = ["https://tiles.openfreemap.org/styles/liberty", "https://tiles.openfreemap.org/styles/dark"];
-    let extras = [], streets = false;
-    try {
-      const res = await fetch(styles[0]);
-      if (res.ok) {
-        const copy = res.clone();
-        const style = await res.json();
-        await tileCache.put(styles[0], copy);
-        const pack = TripLib.styleExtras(style, TripLib.TILE_CAP - tiles.length);
-        extras = pack.urls;
-        streets = pack.streets;
-      }
-    } catch (e) { streets = false; }
-    const tileUrls = tiles.map((t) => t.url);
-    const have = [];
-    for (const u of tileUrls.concat(styles, extras)) {
-      if (await tileCache.match(u)) have.push(u);
-    }
-    const need = new Set(TripLib.missingUrls(tileUrls.concat(styles, extras), have));
-    const total = shell.length + styles.length + tiles.length + extras.length;
-    let done = 0, tileMiss = 0, streetMiss = 0;
-    const app = await caches.open("matzip-v62");
-    const tick = () => { done += 1; prog.textContent = `저장 ${done}/${total} · 타일 상한 ${TripLib.TILE_CAP}`; };
-    async function putFresh(url, cache) {
-      try {
-        const res = await fetch(url, { cache: "no-cache" });
-        if (res && res.ok) await cache.put(url, res);
-      } catch (e) { /* 한 파일이 빠져도 나머지는 저장 */ }
-      tick();
-    }
-    async function putCached(url, count) {
-      if (!need.has(url)) { tick(); return; }
-      try {
-        const res = await fetch(url);
-        if (res && res.ok) await tileCache.put(url, res);
-        else count();
-      } catch (e) { count(); }
-      tick();
-    }
-    for (const u of shell) await putFresh(u, app);
-    for (const u of styles) await putCached(u, () => {});
-    const queue = tiles.map((t) => t.url).concat(extras);
-    async function worker() {
-      while (queue.length) {
-        const url = queue.shift();
-        const street = extras.indexOf(url) >= 0;
-        await putCached(url, () => { if (street) streetMiss += 1; else tileMiss += 1; });
-      }
-    }
-    await Promise.all([worker(), worker(), worker(), worker()]);
-    const count = (await Promise.all(photos.map(url => app.match(url)))).filter(Boolean).length;
-    const gaps = (await Promise.all(TripLib.SHORTLIST.map(url => app.match(url)))).filter(res => !res).length;
-    const warning = gaps ? "사이트 파일 " + gaps + "개 누락. 연결 후 다시 저장해 주세요. " : "";
-    prog.textContent = warning + (count === photos.length ? `일정 사진 ${count}장 저장 완료. ` : `일정 사진 ${count}/${photos.length}장 저장. 연결 후 다시 저장해 주세요. `) + TripLib.saveLine(tiles.length - tileMiss, tileMiss, streets && streetMiss === 0);
+    const r = await TripLib.saveForTrip({ photos: window.PlanPhotos.files, onTick: (done, total) => { prog.textContent = `저장 ${done}/${total} · 타일 상한 ${TripLib.TILE_CAP}`; } });
+    prog.textContent = TripLib.saveSummary(r, "일정 사진");
   }
 })();

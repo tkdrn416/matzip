@@ -101,6 +101,9 @@ const rides = IT.booked.filter((b) => !/인천/.test(b.n));
 assert.strictEqual(rides.length, doneChecks.length);
 rides.forEach((b) => assert.ok(doneChecks.some((c) => c.t.includes(b.n.split(" ")[0])), b.n));
 
+// 날씨: 실시간 예보가 없을 때 보여 줄 출처·팁
+assert.ok(IT.weather.src && IT.weather.tip && IT.weather.links.length, "weather");
+
 // 공개 페이지: 항공편명·개인 노트 주소를 넣지 않는다
 const src = fs.readFileSync("data/itinerary.js", "utf8") + fs.readFileSync("assets/trip.js", "utf8") + fs.readFileSync("trip.html", "utf8");
 assert.ok(!/\b(RS|BX)\s?\d{3}\b/.test(src), "항공편명");

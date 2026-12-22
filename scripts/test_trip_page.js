@@ -13,6 +13,18 @@ const box = {};
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, "data/itinerary.js"), "utf8"), { window: box });
 const IT = box.MATZIP_ITINERARY;
 const STOPS = IT.days.reduce((n, d) => n + d.stops.length, 0);
+// 날씨 예보 응답(Open-Meteo, 위치 다섯 곳). 12/29 14~15시만 비 70%
+function forecast() {
+  const dates = IT.days.map((d) => d.d);
+  return IT.days.map((_, i) => ({
+    latitude: 35, longitude: 135.5, timezone: "Asia/Tokyo",
+    daily: { time: dates, weather_code: [3, 1, 61, 0, 2], temperature_2m_max: [8.4, 9, 10.6, 11, 12], temperature_2m_min: [0.6, 1, 4.2, 5, 6], precipitation_probability_max: [20, 10, 70, 0, 10] },
+    hourly: {
+      time: dates.flatMap((d) => Array.from({ length: 24 }, (_, h) => `${d}T${String(h).padStart(2, "0")}:00`)),
+      precipitation_probability: dates.flatMap((d) => Array.from({ length: 24 }, (_, h) => (d === "2026-12-29" && (h === 14 || h === 15) ? 70 : 10))),
+    },
+  }));
+}
 
 function which(bin) {
   try { return execFileSync("which", [bin], { encoding: "utf8" }).trim(); } catch (e) { return ""; }
@@ -49,6 +61,7 @@ async function main() {
   const puppeteer = require("puppeteer-core");
   const browser = await puppeteer.launch({ executablePath: CHROME, headless: "new", args: ["--no-sandbox", "--disable-dev-shm-usage"] });
   const errors = [];
+  const weatherAsked = [];
   async function open(w, h, query) {
     const page = await browser.newPage();
     page.on("pageerror", (err) => errors.push(String(err)));
@@ -58,7 +71,11 @@ async function main() {
     });
     // 바깥 주소(지도 타일·웹폰트)는 받지 않는다
     await page.setRequestInterception(true);
-    page.on("request", (r) => (r.url().startsWith(base) ? r.continue() : r.abort()));
+    page.on("request", (r) => {
+      if (r.url().startsWith(base)) r.continue();
+      else if (r.url().startsWith("https://api.open-meteo.com/")) { weatherAsked.push(r.url()); r.respond({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(forecast()) }); }
+      else r.abort();
+    });
     await page.goto(base + "/trip.html" + query, { waitUntil: "domcontentloaded", timeout: 60000 });
     await page.waitForSelector(".day");
     return page;
@@ -85,6 +102,14 @@ async function main() {
     assert.strictEqual(basic.next, 0, "마지막 일정 뒤엔 다음이 없다");
     assert.ok(basic.bar.includes("저녁 · 신세카이") && basic.bar.includes("19:50"), basic.bar);
     assert.ok(basic.overflow <= 0, "가로 넘침 " + basic.overflow);
+    // 좁은 폰에서도 시각 글자가 번호 동그라미에 가리지 않는다
+    const clip = await page.evaluate(() => [...document.querySelectorAll(".stop")].filter((li) => {
+      const b = li.querySelector(".when b"), d = li.querySelector(".dot");
+      if (!b || !d || getComputedStyle(d).display === "none") return false;
+      const r = document.createRange(); r.selectNodeContents(b);
+      return r.getBoundingClientRect().right > d.getBoundingClientRect().left - 4;
+    }).map((li) => li.id));
+    assert.deepStrictEqual(clip, []);
     assert.deepStrictEqual(basic.nav, ["맛집지도", "호텔 근처", "여행 일정", "상세계획"]);
     // 맛집 DB를 불러오면 영업 표시와 사진이 채워진다
     await page.waitForFunction(() => document.querySelectorAll(".opt .st").length >= 30, { timeout: 20000 });
@@ -102,9 +127,36 @@ async function main() {
     assert.strictEqual(meal.first, "~20:00");
     assert.ok(/\bw\b/.test(meal.firstCls), "곧 닫는 집은 노란색 " + meal.firstCls);
     assert.ok(/\bo\b/.test(meal.last), meal.last);
+    // 노란 영업 칩은 글자 폭만큼(설명 줄과 클래스가 섞이지 않게)
+    const chipW = await page.evaluate(() => { const o = document.querySelector("#s-2026-12-29-9 .opt"); return [o.querySelector(".st").getBoundingClientRect().width, o.querySelector(".ot").getBoundingClientRect().width]; });
+    assert.ok(chipW[0] < chipW[1] / 2, "칩 폭 " + chipW);
     assert.ok(/걸어서 \d+분/.test(meal.walk), meal.walk);
     assert.ok(meal.thumbs >= 25, "사진 " + meal.thumbs);
     assert.strictEqual(meal.href, "./#osaka-052");
+    // 실시간 예보: 날짜 요약·카드·비 올 때 바깥 일정
+    await page.waitForFunction(() => /11°/.test(document.querySelector('[data-wx="2026-12-29"]').textContent), { timeout: 8000 });
+    const wx = await page.evaluate(() => ({
+      chip: document.querySelector('[data-wx="2026-12-29"]').textContent,
+      list: document.getElementById("wxList").textContent,
+      src: document.getElementById("wxSrc").textContent,
+      rain: [...document.querySelectorAll(".badge.rain")].map((b) => b.closest(".stop").id + " " + b.textContent),
+      saved: !!localStorage.getItem("matzip:trip-wx"),
+    }));
+    assert.ok(wx.chip.includes("11°/4° 비 · 강수 70%") && wx.chip.includes("14~16시"), wx.chip);
+    assert.ok(wx.list.includes("8° / 1°") && wx.list.includes("14~16시"), wx.list);
+    assert.ok(wx.src.includes("Open-Meteo"), wx.src);
+    assert.deepStrictEqual(wx.rain, ["s-2026-12-29-5 ☔ 70%"]);
+    assert.ok(wx.saved);
+    assert.strictEqual(weatherAsked.length, 1);
+    assert.ok(/start_date=2026-12-27/.test(weatherAsked[0]) && /latitude=[\d.]+(%2C[\d.]+){4}/.test(weatherAsked[0]), weatherAsked[0]);
+    // 택시 카드
+    await page.evaluate(() => document.querySelector('#days [data-taxi="osaka"]').click());
+    const taxi = await page.evaluate(() => { const d = document.getElementById("taxiCard"); return { open: d.open, text: d.textContent }; });
+    assert.ok(taxi.open && taxi.text.includes("大阪府大阪市浪速区元町1-4-4") && taxi.text.includes("このホテルまでお願いします"), JSON.stringify(taxi));
+    await shot(page, "trip-taxi.png");
+    await page.click("#taxiCard [data-close]");
+    assert.strictEqual(await page.evaluate(() => document.getElementById("taxiCard").open), false);
+    assert.ok(await page.evaluate(() => document.querySelectorAll('.stop [data-taxi]').length) >= 4, "호텔 일정 택시 버튼");
     await shot(page, "trip-now.png");
     // 큰 지도: 열고 뒤로 가기로 닫는다
     await page.evaluate(() => document.querySelector('[data-map="2026-12-29"]').scrollIntoView());
@@ -114,6 +166,20 @@ async function main() {
     const big = await page.evaluate(() => { const r = document.querySelector(".mapcard.is-big").getBoundingClientRect(); return [r.width, r.height, innerWidth, innerHeight]; });
     assert.strictEqual(big[0], big[2]); assert.strictEqual(big[1], big[3]);
     await page.click('[data-map="2026-12-29"] [data-area="오사카항"]');
+    await new Promise((r) => setTimeout(r, 600));
+    // 이름표는 서로·다른 핀과 겹치지 않고 지도 안에만
+    const labels = await page.evaluate(() => {
+      const box = document.querySelector('[data-map="2026-12-29"] .mapbox').getBoundingClientRect();
+      const shown = [...document.querySelectorAll('[data-map="2026-12-29"] .leaflet-tooltip.mkl')].filter((el) => !el.classList.contains("off") && getComputedStyle(el).visibility === "visible").map((el) => el.getBoundingClientRect());
+      const pairs = shown.flatMap((a, i) => shown.slice(i + 1).filter((b) => !(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom)));
+      const names = [...document.querySelectorAll('[data-map="2026-12-29"] .leaflet-tooltip.mkl:not(.off)')].map((el) => el.textContent).join("|");
+      return { n: shown.length, names, overlap: pairs.length, outside: shown.filter((r) => r.left < box.left || r.right > box.right).length };
+    });
+    assert.ok(labels.n >= 2, "이름표 " + labels.n);
+    // 큰 지도를 열자마자 구역을 눌러도 그 구역으로 간다
+    assert.ok(labels.names.includes("가이유칸"), labels.names);
+    assert.strictEqual(labels.overlap, 0);
+    assert.strictEqual(labels.outside, 0);
     await shot(page, "trip-bigmap.png");
     await page.goBack();
     await page.waitForFunction(() => !document.querySelector(".mapcard.is-big"));
@@ -125,6 +191,16 @@ async function main() {
     await page.click('#prep input[data-check="5"]');
     const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("matzip:plan-check3"))["5"]);
     assert.strictEqual(saved, true);
+    // 여행용으로 저장: 사진은 앱을 고쳐도 남는 저장 캐시에
+    await page.click("#tripSave");
+    await page.waitForFunction(() => /저장 완료|저장\. 연결/.test(document.getElementById("tripSaveProg").textContent), { timeout: 120000 });
+    const kept = await page.evaluate(async () => {
+      const c = await caches.open("matzip-saved-v1");
+      const keys = (await c.keys()).map((r) => new URL(r.url).pathname);
+      return { n: keys.length, plan: keys.some((k) => k.includes("/data/plan-photos/aquarium.webp")), thumb: keys.some((k) => k.includes("/data/review-photos/")), want: window.TripPage.tripPhotos().length, msg: document.getElementById("tripSaveProg").textContent };
+    });
+    assert.ok(kept.plan && kept.thumb && kept.n === kept.want, JSON.stringify(kept));
+    assert.ok(kept.msg.includes("사진 " + kept.want + "장 저장 완료"), kept.msg);
     await page.close();
 
     // 여행 전: 표지에 D-day, 지금 표시 없음

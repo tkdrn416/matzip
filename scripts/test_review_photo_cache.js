@@ -11,8 +11,7 @@ const sw = fs.readFileSync(path.join(ROOT, "sw.js"), "utf8");
 const PHOTO_CACHE = sw.match(/const PHOTO_CACHE = "([^"]+)"/)[1];
 const SHELL_CACHE = sw.match(/const CACHE = "([^"]+)"/)[1];
 const PHOTO_MAX = +sw.match(/const PHOTO_MAX = (\d+)/)[1];
-const plan = fs.readFileSync(path.join(ROOT, "assets/plan.js"), "utf8");
-assert.ok(plan.includes('caches.open("' + SHELL_CACHE + '")'), "plan.js cache " + SHELL_CACHE);
+assert.ok(fs.readFileSync(path.join(ROOT, "assets/trip-lib.js"), "utf8").includes('const APP_CACHE = "' + SHELL_CACHE + '"'), "trip-lib.js APP_CACHE " + SHELL_CACHE);
 
 function which(bin) {
   try { return execFileSync("which", [bin], { encoding: "utf8" }).trim(); } catch (e) { return ""; }

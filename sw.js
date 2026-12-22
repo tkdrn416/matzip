@@ -14,6 +14,7 @@ const MAP_SHELL = [
 ];
 const TILE_CACHE = "matzip-tiles-v1";
 const PHOTO_CACHE = "matzip-review-photos-v1";
+const SAVED_CACHE = "matzip-saved-v1"; // '여행용으로 저장'으로 받은 사진. 앱을 고쳐도 지우지 않는다(TripLib.SAVED_CACHE)
 const PHOTO_MAX = 48;
 const TILE_MAX = 1500;
 const TILE_HOSTS = ["tiles.openfreemap.org", "cdn.jsdelivr.net"]; // 지도 타일 + 웹폰트(Pretendard)
@@ -43,7 +44,7 @@ self.addEventListener("install", (e) => {
   })());
 });
 self.addEventListener("activate", (e) => {
-  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE && k !== TILE_CACHE && k !== PHOTO_CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE && k !== TILE_CACHE && k !== PHOTO_CACHE && k !== SAVED_CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
 });
 let putCount = 0;
 async function trimTiles() {
@@ -79,7 +80,7 @@ function saveReviewPhoto(cache, req, res) {
   return job;
 }
 function reviewPhotoFetch(req) {
-  return caches.open(PHOTO_CACHE).then((cache) => cache.match(req).then((hit) => {
+  return caches.open(PHOTO_CACHE).then((cache) => cache.match(req).then((h) => h || caches.open(SAVED_CACHE).then((s) => s.match(req))).then((hit) => {
     const net = fetch(req).then(async (res) => {
       if (res && res.ok) await saveReviewPhoto(cache, req, res.clone()).catch(() => {});
       return res;

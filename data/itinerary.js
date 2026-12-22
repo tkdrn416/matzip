@@ -397,7 +397,7 @@ window.MATZIP_ITINERARY = {
     },
   ],
   weather: {
-    note: "12/22 17시 일본 기상청 발표 기준. 교토 아침과 유람선 갑판은 추우니 장갑·목도리. 출발 직전에 다시 확인해요.",
+    src: "12/22 17시 일본 기상청 발표 기준.", tip: "교토 아침과 유람선 갑판은 추우니 장갑·목도리. 출발 직전에 다시 확인해요.",
     links: [
       ["기상청 교토", "https://www.jma.go.jp/bosai/forecast/#area_type=offices&area_code=260000"],
       ["기상청 오사카", "https://www.jma.go.jp/bosai/forecast/#area_type=offices&area_code=270000"],
