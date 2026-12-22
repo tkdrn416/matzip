@@ -408,7 +408,7 @@
     const hw = weekOf(r);
     if (!hw) return "";
     const off = W.filter((k) => Array.isArray(hw[k]) && !hw[k].length);
-    if (!off.length) return "연중무휴";
+    if (!off.length) return "쉬는 요일 없음"; // 연중무휴라고 하면 바로 옆 연말 휴무 공지와 어긋난다
     if (off.length >= 4) return "";
     return "휴무 " + off.map((k) => DAY_KO[k]).join("·");
   }
@@ -1108,7 +1108,7 @@
   }
   // 여행용으로 저장: 사이트 파일은 앱 캐시에, 사진은 앱을 고쳐도 지우지 않는 저장 캐시에, 지도 타일은 타일 캐시에 담는다.
   // 상세계획과 여행 일정 두 페이지가 같이 쓴다. onTick(done, total) 로 진행을 알린다.
-  const APP_CACHE = "matzip-793d285f96"; // sw.js 의 CACHE 와 같아야 한다
+  const APP_CACHE = "matzip-a44f8b03de"; // sw.js 의 CACHE 와 같아야 한다
   const SAVED_CACHE = "matzip-saved-v1"; // sw.js 가 업데이트 때 지우지 않는다
   async function saveForTrip(opt) {
     const photos = [...new Set((opt && opt.photos) || [])];

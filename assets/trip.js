@@ -421,13 +421,15 @@
     const saved = ls.get(CHECK_LS, {});
     const on = (i) => (i in saved ? saved[i] : !!CHECKS[i].done);
     const done = CHECKS.filter((_, i) => on(i)).length;
+    const checks = `${[["떠나기 전에", preTrip], ["여행 중에 할 일", (c) => !preTrip(c)]].map(([h, f]) => `<div class="card"><h3>${h}</h3><ul>${CHECKS.map((c, i) => (f(c) ? `<li class="${on(i) ? "done" : ""}${c.done ? " pre" : ""}"><label><input type="checkbox" data-check="${i}"${on(i) ? " checked" : ""}><span>${esc(c.t)}</span></label></li>` : "")).join("")}</ul></div>`).join("")}`;
+    const save = `<div class="card save"><h3>${icon("luggage")} 여행용으로 저장</h3>
+        <p>와이파이에서 한 번 눌러 두면 로밍이 끊겨도 이 일정, 사진, 식당 사진, 호텔·기온·아라시야마·난바·덴포잔·신세카이·우메다 지도가 열려요. 상세계획의 저장과 같은 저장이에요.</p>
+        <button type="button" class="save-btn" id="tripSave">${icon("check")}이 기기에 저장</button><p class="save-prog" id="tripSaveProg" aria-live="polite"></p></div>`;
+    // 떠나기 전에는 와이파이에서 눌러 둘 저장과 할 일이 먼저, 여행 중에는 급할 때 전화가 먼저
+    const body = dayDiff(jstNow().date, IT.start) > 0 ? save + checks + sosHtml() : sosHtml() + checks + save;
     return `<section class="sec wrap prep" id="prep" aria-labelledby="prepH">
       <div class="sec-h"><h2 id="prepH">출발 전 체크</h2><small id="prepN">${done}/${CHECKS.length}</small></div>
-      ${sosHtml()}
-      ${[["떠나기 전에", preTrip], ["여행 중에 할 일", (c) => !preTrip(c)]].map(([h, f]) => `<div class="card"><h3>${h}</h3><ul>${CHECKS.map((c, i) => (f(c) ? `<li class="${on(i) ? "done" : ""}${c.done ? " pre" : ""}"><label><input type="checkbox" data-check="${i}"${on(i) ? " checked" : ""}><span>${esc(c.t)}</span></label></li>` : "")).join("")}</ul></div>`).join("")}
-      <div class="card save"><h3>${icon("luggage")} 여행용으로 저장</h3>
-        <p>와이파이에서 한 번 눌러 두면 로밍이 끊겨도 이 일정, 사진, 식당 사진, 호텔·기온·아라시야마·난바·덴포잔·신세카이·우메다 지도가 열려요. 상세계획의 저장과 같은 저장이에요.</p>
-        <button type="button" class="save-btn" id="tripSave">${icon("check")}이 기기에 저장</button><p class="save-prog" id="tripSaveProg" aria-live="polite"></p></div>
+      ${body}
       <p class="endnote">체크는 이 기기에 저장되고 <a href="plan.html">상세계획</a> 준비 탭과 같이 바뀌어요.<br>
       식당 영업은 맛집 DB의 영업시간·휴무·연말 표기 기준이고, 걸어서 몇 분은 직선거리로 어림한 값이에요. 관광 사진은 Wikimedia Commons(사진을 누르면 촬영자와 라이선스), 지도는 © OpenStreetMap · OpenFreeMap.</p>
     </section>`;

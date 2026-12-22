@@ -26,6 +26,7 @@ a { color: var(--blue); }
 /* ---------- 앱 바: 큰 제목(스크롤되면 사라짐) + 고정 바 ---------- */
 .lt { padding: calc(14px + env(safe-area-inset-top)) 18px 2px; }
 @media (min-width: 861px) { .lt { padding-top: 18px; } }
+@media (max-width: 860px) { .lt { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); } } /* 폰: 아래 탭이 이미 '호텔 근처'라 제목은 읽어 주는 용도로만 두고 목록을 올린다 */
 .lt h1 { margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.03em; }
 .lt p { margin: 4px 0 0; font-size: 13.5px; color: var(--muted); }
 .bar { position: sticky; top: 0; z-index: 900; background: color-mix(in srgb, var(--bg) 88%, transparent); -webkit-backdrop-filter: saturate(180%) blur(16px); backdrop-filter: saturate(180%) blur(16px);
@@ -298,7 +299,7 @@ textarea.memo { width: 100%; min-height: 88px; margin-top: 8px; font: 15px/1.55 
 .emap { position: relative; margin-top: 12px; overflow: hidden; }
 .emap, .mapv { isolation: isolate; } /* 지도 버튼이 위쪽 붙박이 막대를 덮지 않게 */
 .emapc { height: 240px; background: var(--fill); }
-@media (max-width: 860px) { .emapc { height: 170px; } .emap-cap { display: none; } .emap .leaflet-control-zoom { display: none; } }
+@media (max-width: 860px) { .emapc { height: 120px; } .emap-cap { display: none; } .emap .leaflet-control-zoom { display: none; } }
 .ravoid { margin-top: 4px; font-size: 13px; font-weight: 700; color: color-mix(in srgb, var(--no, #c0392b) 85%, #000); }
 @media (prefers-color-scheme: dark) { .ravoid { color: #ff9a8a; } }
 .mapwait { margin: 0; padding: 40px 20px; text-align: center; font-size: 14px; color: var(--sub); }

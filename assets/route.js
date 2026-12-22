@@ -116,7 +116,7 @@
     const easy = others.filter((x) => !x.book && x.snack !== false), food = others.filter((x) => !x.book && x.snack === false), book = others.filter((x) => x.book);
     const shown = html(easy.slice(0, SHOW)), rest = html(easy.slice(SHOW));
     const n = optRows.length + easy.length;
-    const sub = late ? `지금 ${T.hm(atNow)} 기준이에요. 영업이나 주문이 끝났거나 30분 안에 끝나는 곳은 뒤에 있어요` : meal ? `${KIND[s.meal.kind]} ${esc(at)}에 들어갈 수 있는 곳` : s.eat ? "저녁을 여기서 먼저 먹는다면" : `${esc(at)}쯤 들르기 좋은 카페·간식`;
+    const sub = late ? `지금 ${T.hm(atNow)} 기준 · 끝났거나 곧 끝나는 곳은 뒤에` : meal ? `${KIND[s.meal.kind]} ${esc(at)}에 들어갈 수 있는 곳` : s.eat ? "저녁을 여기서 먼저 먹는다면" : `${esc(at)}쯤 들르기 좋은 카페·간식`;
     const empty = meal && !easy.length ? `<p class="none">${optRows.length ? "일정 후보 말고는 " : ""}이 시각에 걸어서 ${walk}분 안에 영업하는 곳을 찾지 못했어요.${walk < 15 ? ` <button type="button" class="linkbtn" data-walk="15">15분까지 넓히기</button>` : ""}</p>` : "";
     return `<section class="grp${meal ? " meal" : ""}" id="g-${day.d}-${i}" data-i="${i}" aria-labelledby="h-${day.d}-${i}">
       <h2 id="h-${day.d}-${i}" tabindex="-1"><span class="no" aria-label="지도 ${stopNos(day).get(i)}번">${stopNos(day).get(i)}</span><span class="t">${esc(s.t)}</span><span class="nm">${esc(s.n)}</span><span class="cnt">${n}곳</span></h2>

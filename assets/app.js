@@ -1784,8 +1784,8 @@
     if (state.level) f.push(state.level === 3 ? "★★★" : "★★ 이상");
     if (state.prices.size) f.push(isCheap() ? "1만엔 이하" : [...state.prices].sort().map((x) => YEN[x]).join("·"));
     state.books.forEach((b) => f.push(BOOK_SHORT[b] || b));
-    if (state.when && !state.tripDay && WHEN[state.when]) f.push("🕐 " + (WHEN[state.when].label || WHEN[state.when][2]));
-    if (state.openNow) f.push(targetTime() ? targetTime().label + " 영업" : "지금 영업");
+    if (state.openNow) f.unshift(targetTime() ? targetTime().label + " 영업" : "지금 영업");
+    else if (state.when && !state.tripDay && WHEN[state.when]) f.unshift(WHEN[state.when].label || WHEN[state.when][2]);
     if (state.strong) f.push("근거 3+");
     if (state.noSmoke) f.push("금연·분연");
     if (state.easyWait) f.push("웨이팅 없이");
@@ -1847,7 +1847,7 @@
     if (!box) return;
     const f = activeFilters();
     box.hidden = !f.length;
-    if (f.length) box.querySelector(".fctl-t").innerHTML = `<b>필터 ${f.length}개</b> · ${current.length}곳 <span>${esc(f.join(", "))}</span>`;
+    if (f.length) box.querySelector(".fctl-t").innerHTML = `<b>${esc(f[0])}</b> · ${current.length}곳 <span>${esc(f.slice(1).join(", "))}</span>`;
   }
 
   let renderChips = function () {
@@ -1904,10 +1904,6 @@
     if (fb) {
       fb.hidden = false;
       fb.innerHTML = "";
-      const hint = document.createElement("span");
-      hint.className = "foodhint";
-      hint.textContent = "종류";
-      fb.append(hint);
       D.categories.forEach((c) => {
         const n = base.filter((r) => r.category === c.name).length;
         if (!n) return;
@@ -2029,12 +2025,14 @@
         const t = e.target.closest("[data-me]");
         if (!t) return;
         if (t.dataset.me === "open") { unblock("openNow"); return; }
+        if (t.dataset.me === "now") { const c = map.getCenter(), z = map.getZoom(); $("when").value = ""; $("when").dispatchEvent(new Event("change")); map.setView(c, z, { animate: false }); return; }
         if (t.dataset.me === "clear") { clearFilters(); return; }
         map.fitBounds(L.latLngBounds(current.map((r) => [r.lat, r.lng])).pad(0.2), { maxZoom: 16, animate: false });
       });
     }
-    const why = state.openNow ? (state.when ? "그 시각에 여는 곳이" : "지금 여는 곳이") : activeFilters().length ? "조건에 맞는 곳이" : "맛집이";
-    box.innerHTML = `<span>이 화면에는 ${why} 없어요</span>${rs.length ? `<button type="button" data-me="fit">${state.openNow ? "여는 " : ""}${rs.length}곳 보기</button>` : ""}${state.openNow ? '<button type="button" data-me="open">닫은 곳도 보기</button>' : !rs.length ? '<button type="button" data-me="clear">필터 해제</button>' : ""}`;
+    const tt = state.openNow && state.when && !state.tripDay && $("when") ? targetTime() : null; // 다른 끼니 기준으로 비었으면 '지금'으로 바꾸는 길을 준다
+    const why = state.openNow ? (tt ? `${esc(tt.label)}에 여는 곳이` : state.when ? "그 시각에 여는 곳이" : "지금 여는 곳이") : activeFilters().length ? "조건에 맞는 곳이" : "맛집이";
+    box.innerHTML = `<span>이 화면에는 ${why} 없어요</span>${rs.length ? `<button type="button" data-me="fit">${state.openNow ? "여는 " : ""}${rs.length}곳 보기</button>` : ""}${tt ? '<button type="button" data-me="now">지금 여는 곳</button>' : state.openNow ? '<button type="button" data-me="open">닫은 곳도 보기</button>' : !rs.length ? '<button type="button" data-me="clear">필터 해제</button>' : ""}`;
     box.hidden = false;
   }
   function renderList(rs) {
@@ -2477,7 +2475,7 @@
     if (!res.ok) { toast(res.full ? "저장하지 못했어요. 폰 저장 공간을 확인해 주세요" : "이 시각은 고르는 칸이 없어요"); return; }
     trip.days = res.trip.days;
     saveTrip();
-    toast(on ? `${slot.label}에서 뺐어요` : `${slot.label}으로 골랐어요 · ${r.name_ko} (내 폰에만 저장)`);
+    toast(on ? `${slot.label}에서 뺐어요` : `${slot.label}으로 골랐어요 · ${r.name_ko}`);
     update();
   }
   function compareThis(r) {
@@ -2862,7 +2860,7 @@
   const OURS = window.MATZIP_OUR_HOTELS || [];
   if (!NOMAP) OURS.forEach((h) => {
     L.marker([h.lat, h.lng], { keyboard: false, icon: L.divIcon({ className: "", html: `<div class="our-pin">🏨</div><span class="our-lbl">${esc(h.short)}</span>`, iconSize: [34, 34], iconAnchor: [17, 17] }), zIndexOffset: 1600, title: h.name })
-      .bindPopup(`<div class="ctx"><b>🏨 ${esc(h.name)}</b><div class="ctx-sub">${esc(h.when)} · 우리 숙소</div><a class="ctx-a" href="near.html#${esc(h.id)}">📖 호텔 근처 추천 보기</a><button data-ctx="ournear" data-h="${esc(h.id)}">🍽 여기서 가까운 맛집 (목록)</button></div>`, { className: "ctxpop", autoPanPaddingTopLeft: L.point(10, 70), autoPanPaddingBottomRight: L.point(10, 30) })
+      .bindPopup(`<div class="ctx"><b>🏨 ${esc(h.name)}</b><div class="ctx-sub">${esc(h.when)} · 우리 숙소</div><a class="ctx-a" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(h.name_ja || h.name)}&travelmode=transit" target="_blank" rel="noopener noreferrer">🧭 길찾기</a><button data-ctx="ournear" data-h="${esc(h.id)}">🍽 여기서 가까운 맛집 (목록)</button></div>`, { className: "ctxpop", autoPanPaddingTopLeft: L.point(10, 70), autoPanPaddingBottomRight: L.point(10, 30) })
       .addTo(map);
   });
   // 기준점(관광지·지도에서 고른 곳) 근처 추천
