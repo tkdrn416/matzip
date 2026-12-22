@@ -1,35 +1,35 @@
 // 오프라인 지원: 한 번 열어 두면 로밍이 끊겨도 목록·상세가 열리도록 앱 파일과 데이터를 저장.
 // 한국어 지도(OpenFreeMap) 타일은 본 적 있는 구역만 따로 저장(최대 TILE_MAX개) → 로밍이 끊겨도 가 본 동네 지도는 보임.
 // 구글 지도 타일과 Places 음식 사진(lh3.googleusercontent.com, 짧은 주소)은 약관상 저장하지 않음. GitHub Pages 등 https 에서만 동작.
-const CACHE = "matzip-a44f8b03de"; // 파일이 바뀌면 이름도 바뀐다. scripts/stamp_sw.py 가 채운다(TripLib.APP_CACHE 와 같음)
+const CACHE = "matzip-6374ca33ab"; // 파일이 바뀌면 이름도 바뀐다. scripts/stamp_sw.py 가 채운다(TripLib.APP_CACHE 와 같음)
 // 앱 파일과 내용 해시(stamp_sw.py 가 채운다). 이 목록의 파일은 늘 설치된 한 벌만 쓴다.
 const SHELL = {
-  "./": "3f733d470517",
-  "./index.html": "3f733d470517",
-  "./list.html": "1cd6d6815b13",
+  "./": "789a943b81d6",
+  "./index.html": "789a943b81d6",
+  "./list.html": "b35ea221bf8d",
   "./manifest.webmanifest": "008dfa8154aa",
   "./assets/style.css": "ab36a2db6708",
-  "./assets/app.js": "07ec9aac8025",
+  "./assets/app.js": "26fac185d221",
   "./assets/nomap.js": "72a7e5434ec8",
   "./assets/early-card.js": "a89d7b6b2b6a",
   "./assets/early-paint.js": "d44ff3a7e0b9",
   "./data/commons.js": "a1d5506cb520",
-  "./hotels.html": "4f66f77e8816",
+  "./hotels.html": "81df278d128b",
   "./assets/hotels.js": "a00453a751f9",
   "./assets/hotels.css": "1fcaf2b084f1",
   "./data/hotels.js": "4a38466ad5bb",
-  "./near.html": "7fc797d02945",
-  "./assets/near.js": "3247a36b29a4",
-  "./plan.html": "4c525495de97",
-  "./assets/plan.js": "5f742c3342ef",
-  "./trip.html": "25bf823e8e15",
+  "./near.html": "a9a0eba2a3ff",
+  "./assets/near.js": "acf1f0bfa261",
+  "./plan.html": "996e205933ab",
+  "./assets/plan.js": "f79f66d5acb9",
+  "./trip.html": "282cbf444c8f",
   "./trip.webmanifest": "a6794bcc7d12",
-  "./assets/trip.css": "11729bb9e126",
-  "./assets/trip.js": "df6913281380",
-  "./data/itinerary.js": "5f75cbfba2e0",
+  "./assets/trip.css": "f00cfb9492b0",
+  "./assets/trip.js": "ffeed344db69",
+  "./data/itinerary.js": "7767fb0190c5",
   "./data/review_photos.js": "e97a56afe74a",
-  "./route.html": "72418b551463",
-  "./assets/route.js": "7719b678037e",
+  "./route.html": "5720aa41ea9b",
+  "./assets/route.js": "5ddb0d4b7f4a",
   "./assets/route.css": "4a52ac6eae03",
   "./data/courses.js": "5cca64ca1cbe",
   "./data/plan_photos.js": "298e4de76438",
@@ -37,11 +37,11 @@ const SHELL = {
   "./assets/course-time.js": "e4d56504cf28",
   "./assets/courses.js": "d91e7df2da97",
   "./assets/courses.css": "21798ac1a2d0",
-  "./assets/page.css": "2cf03b8712fe",
+  "./assets/page.css": "80156b74941b",
   "./assets/nav.css": "14d841d5ba76",
-  "./assets/trip-lib.js": "b19b2f3ece6d",
+  "./assets/trip-lib.js": "51e4e03b8f6f",
   "./data/our_hotels.js": "94a730846b7b",
-  "./data/trip_plan.js": "2efb48e8a5a5",
+  "./data/trip_plan.js": "f08149782403",
   "./data/streets.js": "f4fb201424fc",
   "./assets/config.js": "252bae1f9254",
   "./data/restaurants.js": "1753670057f2",
@@ -55,7 +55,7 @@ const SHELL = {
   "./assets/vendor/maplibre/maplibre-gl.css": "ab1e70d59ec4",
   "./assets/vendor/maplibre/maplibre-gl.js": "a9c9e2aa36d4",
   "./assets/vendor/maplibre/leaflet-maplibre-gl.js": "98373197b41a",
-  "./assets/pwa.js": "197607a05b6b",
+  "./assets/pwa.js": "689cd7296c60",
   "./data/plan-photos/s/kiyomizu.webp": "8bc4cfb82247",
   "./data/plan-photos/s/bamboo.webp": "74f86aaf7de0",
   "./data/plan-photos/s/aquarium.webp": "afadcc082b00",
@@ -182,8 +182,13 @@ async function appFetch(e) {
   if (/\/data\/plan-photos\//.test(path)) { const p = await kept(); if (p) return p; }
   // 나머지는 네트워크 우선. 로밍처럼 느리면 3초 뒤 저장본을 먼저 보여 준다.
   // 가게 하나짜리 파일(data/place)은 없어도 전체 목록이 카드를 여니 3초만 기다린다.
+  // 여행 사진(장당 100~180KB)은 앱을 고쳐도 지우지 않는 저장 캐시에 둔다. 앱 캐시에 두면 새 버전마다 지워져, 본 사진도 신호가 끊기면 안 나온다
+  const into = /\/data\/plan-photos\//.test(path) ? SAVED_CACHE : CACHE;
   const net = fetch(req.url, { cache: "no-cache", credentials: "same-origin" }).then((res) => {
-    if (res && res.ok) { const copy = res.clone(); caches.has(CACHE).then((on) => on && caches.open(CACHE).then((c) => c.put(req, copy))).catch(() => {}); } // 새 버전이 지운 캐시를 되살리지 않게
+    if (res && res.ok) {
+      const copy = res.clone(), put = () => caches.open(into).then((c) => c.put(req, copy));
+      (into === CACHE ? caches.has(CACHE).then((on) => on && put()) : put()).catch(() => {}); // 새 버전이 지운 앱 캐시를 되살리지 않게
+    }
     return res;
   });
   e.waitUntil(net.catch(() => {}));

@@ -28,6 +28,7 @@
   const ORDER = hourJ < 5 ? ["bar", "ramen", "dinner"] : hourJ < 10 ? ["morning", "ramen", "cafe"] : hourJ < 16 ? ["lunch", "ramen", "cafe"] : ["dinner", "bar", "ramen"];
 
   const S = { hid: null, cat: "all", date: "", meal: null, walk: false, view: "list", lv: 0, sort: "rec" };
+  const KEEP = "matzip:near-keep"; let myCat = false; // 손으로 고른 분류인지(새로 열릴 때 그것만 되살린다)
   // 정렬: 추천순(우리 순서) / 별점순(등급 → 타베로그) / 가까운순 / 타베로그 점수순
   const SORTS = [["rec", "추천순"], ["lv", "별점순"], ["dist", "가까운순"], ["score", "타베로그순"]];
   const sc = (r) => r.tabelog_score || 0;
@@ -469,7 +470,7 @@
     FAV = readFav(); // 다른 탭·맛집 지도에서 바뀐 찜을 덮어쓰지 않게
     const id = btn.dataset.fav, on = !FAV.has(id);
     on ? FAV.add(id) : FAV.delete(id);
-    try { localStorage.setItem(FAV_LS, JSON.stringify([...FAV])); } catch (e) { toast("저장하지 못했어요. 폰 저장 공간을 확인해 주세요"); return; }
+    try { localStorage.setItem(FAV_LS, JSON.stringify([...FAV])); } catch (e) { on ? FAV.delete(id) : FAV.add(id); toast("저장하지 못했어요. 폰 저장 공간을 확인해 주세요"); return; }
     document.querySelectorAll(`[data-fav="${CSS.escape(id)}"]`).forEach((b) => { b.setAttribute("aria-pressed", String(on)); b.textContent = on ? "♥" : "♡"; });
     toast(on ? "찜했어요 — 상세계획·맛집 지도에서도 보여요" : "찜을 뺐어요");
   }
@@ -484,9 +485,9 @@
     if (cp) { const s = cp.dataset.copy; (navigator.clipboard ? navigator.clipboard.writeText(s) : Promise.reject()).then(() => toast("주소를 복사했어요 — 택시 기사님께 보여 주세요"), () => prompt("주소", s)); return; }
     const op = t.closest("[data-open]"); if (op) { openSheet(op.dataset.open); return; }
     const city = t.closest("[data-city]");
-    if (city) { prepare(city.dataset.city); useSlot(slotNow); S.cat = S.meal ? catForMeal(S.meal) : mealCat(H); history.replaceState(null, "", "#" + S.hid); render(); window.scrollTo({ top: 0 }); return; }
+    if (city) { prepare(city.dataset.city); useSlot(slotNow); myCat = false; S.cat = S.meal ? catForMeal(S.meal) : mealCat(H); history.replaceState(null, "", "#" + S.hid); render(); window.scrollTo({ top: 0 }); return; }
     const cat = t.closest("[data-cat]");
-    if (cat) { e.preventDefault(); S.cat = cat.dataset.cat; render(); const lt = document.querySelector(".lt"); window.scrollTo({ top: S.view === "list" && S.cat !== "all" ? lt.offsetHeight : 0 }); return; }
+    if (cat) { e.preventDefault(); S.cat = cat.dataset.cat; myCat = true; render(); const lt = document.querySelector(".lt"); window.scrollTo({ top: S.view === "list" && S.cat !== "all" ? lt.offsetHeight : 0 }); return; }
     const pk = t.closest("[data-pick]");
     if (pk) {
       const r = BY.get(pk.dataset.pick), slot = S.meal;
@@ -514,12 +515,12 @@
         if (slot.hotel !== S.hid) prepare(slot.hotel);
         useSlot(slot);
         S.date = slot.date;
-        S.cat = catForMeal(slot);
+        S.cat = catForMeal(slot); myCat = false;
       }
       render(); return;
     }
     if (t.closest("[data-walk]")) { S.walk = !S.walk; render(); return; }
-    if (t.closest("[data-reset]")) { S.date = ""; S.walk = false; S.lv = 0; S.cat = "all"; render(); return; }
+    if (t.closest("[data-reset]")) { S.date = ""; S.walk = false; S.lv = 0; S.cat = "all"; myCat = false; render(); return; }
     if (t.closest("[data-allarea]")) { S.bounds = null; S.mapView = null; render(); return; }
     const lv = t.closest("[data-lv]"); if (lv) { S.lv = +lv.dataset.lv; render(); return; }
     const so = t.closest("[data-sort]"); if (so) { S.sort = so.dataset.sort; render(); return; }
@@ -543,6 +544,18 @@
     && (!slot0 || TripLib.slotKey(slot0) === TripLib.slotKey(TripLib.nextMeal({ date: jst, min: minJ })));
   useSlot(dawn ? null : slot0);
   if (!wantId) S.cat = S.meal ? catForMeal(S.meal) : mealCat(H);
+  // 켜 둔 앱이 다시 볼 때 스스로 새로 열려도(pwa.js) 손으로 고른 조건은 남긴다. 날짜·끼니는 새로 계산한 것을 쓴다
+  const mealKey = () => (S.meal ? TripLib.slotKey(S.meal) : "");
+  try {
+    const k = JSON.parse(sessionStorage.getItem(KEEP) || "null"), nav = (performance.getEntriesByType("navigation")[0] || {}).type;
+    if (nav === "reload" && k && k.hid === S.hid) {
+      S.walk = !!k.walk; S.lv = +k.lv || 0;
+      if (SORTS.some(([s]) => s === k.sort)) S.sort = k.sort;
+      // 분류는 손으로 골랐거나 끼니가 그대로일 때만(끼니가 바뀌었으면 새 끼니의 분류로)
+      if ((k.my || k.meal === mealKey()) && (k.cat === "all" || k.cat === "rest" || SECS.some((s) => s.k === k.cat))) { S.cat = k.cat; myCat = !!k.my; }
+    }
+  } catch (e) { /* */ }
+  window.addEventListener("pagehide", () => { try { sessionStorage.setItem(KEEP, JSON.stringify({ hid: S.hid, cat: S.cat, my: myCat, meal: mealKey(), walk: S.walk, lv: S.lv, sort: S.sort })); } catch (e) { /* */ } });
   render();
   if (wantId && findItem(wantId)) { history.replaceState(null, "", "#" + S.hid); openSheet(wantId); }
   window.addEventListener("hashchange", () => {

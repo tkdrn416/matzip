@@ -300,8 +300,7 @@ textarea.memo { width: 100%; min-height: 88px; margin-top: 8px; font: 15px/1.55 
 .emap, .mapv { isolation: isolate; } /* 지도 버튼이 위쪽 붙박이 막대를 덮지 않게 */
 .emapc { height: 240px; background: var(--fill); }
 @media (max-width: 860px) { .emapc { height: 120px; } .emap-cap { display: none; } .emap .leaflet-control-zoom { display: none; } }
-.ravoid { margin-top: 4px; font-size: 13px; font-weight: 700; color: color-mix(in srgb, var(--no, #c0392b) 85%, #000); }
-@media (prefers-color-scheme: dark) { .ravoid { color: #ff9a8a; } }
+.ravoid { margin-top: 4px; font-size: 13px; font-weight: 700; color: var(--bad-ink); } /* --no 는 이 파일에서 옅은 회색 바탕이라 글자색으로 쓰면 안 보인다 */
 .mapwait { margin: 0; padding: 40px 20px; text-align: center; font-size: 14px; color: var(--sub); }
 .emap-big { position: absolute; right: 10px; top: 10px; z-index: 500; border: none; border-radius: 999px; min-height: 36px; padding: 6px 13px; font-size: 13.5px; font-weight: 800; background: var(--card); color: var(--ink); box-shadow: 0 2px 8px rgba(0, 0, 0, .2); }
 .emap-cap { padding: 9px 14px; font-size: 12.5px; color: var(--muted); }

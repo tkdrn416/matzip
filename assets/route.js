@@ -288,6 +288,8 @@
     if (b) { e.preventDefault(); b.click(); }
   });
   window.addEventListener("storage", (e) => { if (e.key && /pick/.test(e.key)) render(); });
+  // 가게 사진을 못 받았으면(신호가 끊김) 깨진 그림 대신 빈 칸
+  document.addEventListener("error", (e) => { const im = e.target; if (im && im.tagName === "IMG" && im.classList.contains("th")) { im.removeAttribute("src"); im.classList.add("emo"); } }, true);
 
   render();
   Promise.allSettled([loadScript("data/restaurants.js"), loadScript("data/review_photos.js")]).then(() => {

@@ -345,15 +345,33 @@
     if (el) window.scrollBy({ top: el.getBoundingClientRect().top - a.top, behavior: "instant" });
   }
   const drawn = new WeakMap(); // 바뀐 끼니 칸만 다시 그린다(사진을 또 받지 않게)
+  // 이미 시작한 끼니는 '지금 19:46 기준'과 링크의 시각이 1분마다 바뀐다. 그것만 다르면 칸을 새로 만들지 않고 글자와 주소만 고친다
+  // (칸을 통째로 바꾸면 그날 지난 끼니 칸이 모두 1분마다 새로 만들어져, 누르려던 링크와 초점이 사라진다)
+  const sansClock = (html) => html.replace(/지금 \d\d:\d\d 기준/g, "").replace(/([?&]at=[\d-]+T)\d\d:\d\d/g, "$1");
+  function patchClock(el, html) {
+    const box = document.createElement("template");
+    box.innerHTML = html;
+    const A = el.querySelectorAll("a[href]"), B = box.content.querySelectorAll("a[href]");
+    const h = el.querySelector(".meal-h span"), h2 = box.content.querySelector(".meal-h span");
+    if (A.length !== B.length || !h !== !h2) return false;
+    A.forEach((a, k) => { if (a.getAttribute("href") !== B[k].getAttribute("href")) a.setAttribute("href", B[k].getAttribute("href")); });
+    if (h) h.textContent = h2.textContent;
+    return true;
+  }
   function refreshMeals() {
-    const at = anchorNow(), root = document.documentElement;
-    root.style.overflowAnchor = "none"; // 브라우저가 따로 맞추면 두 번 움직인다(사파리는 원래 안 맞춰 준다)
+    const jobs = [];
     document.querySelectorAll("[data-meal]").forEach((el) => {
       const [d, i] = el.dataset.meal.split("|");
       const day = IT.days.find((x) => x.d === d);
-      const html = mealHtml(day, day.stops[+i]);
-      if (drawn.get(el) !== html) { el.innerHTML = html; drawn.set(el, html); }
+      const html = mealHtml(day, day.stops[+i]), was = drawn.get(el);
+      if (was === html) return;
+      drawn.set(el, html);
+      if (was == null || sansClock(was) !== sansClock(html) || !patchClock(el, html)) jobs.push([el, html]);
     });
+    if (!jobs.length) return; // 높이가 바뀌지 않았으면 자리도 건드리지 않는다
+    const at = anchorNow(), root = document.documentElement;
+    root.style.overflowAnchor = "none"; // 브라우저가 따로 맞추면 두 번 움직인다(사파리는 원래 안 맞춰 준다)
+    jobs.forEach(([el, html]) => { el.innerHTML = html; });
     toAnchor(at);
     requestAnimationFrame(() => requestAnimationFrame(() => { root.style.overflowAnchor = ""; }));
   }
@@ -368,6 +386,7 @@
       BY = new Map(list.map((r) => [r.id, r]));
       REV = window.MATZIP_REVIEW || {};
       refreshMeals();
+      tick(); // 고른 가게로 가는 길(pickedName)은 맛집 데이터가 있어야 나온다. 다음 1분을 기다리지 않는다
       if (settle) settle();
     });
   }
@@ -854,7 +873,7 @@
       : nx ? `다음 <b>${nxText(nx)}</b>` : `오늘 일정 끝${IT.days[idx + 1] ? ` · 내일 ${esc(IT.days[idx + 1].stops[0].t)} ${esc(shortName(IT.days[idx + 1].stops[0]))}` : " · 조심히 들어가요"}`;
     const tm = st.bed && (st.next >= 0 ? { d: day, i: st.next } : IT.days[idx + 1] && { d: IT.days[idx + 1], i: 0 });
     if (st.bed) text = `숙소로 <b>${esc(HOTELS[st.bed].short || HOTELS[st.bed].name)}</b>${tm ? `<span class="nx">${tm.d === day ? "오늘" : "내일"} ${esc(tm.d.stops[tm.i].t)} ${esc(shortName(tm.d.stops[tm.i]))}</span>` : ""}`;
-    else if (st.riding) text = `이동 중 <b>${esc((nx.go.m === "taxi" ? nx.go.txt.split(" · ")[0] : String(nx.go.txt)).replace(/\*\*|\([^)]*\)/g, ""))}</b><span class="nx">${esc(nx.t)} 도착 · ${esc(shortName(nx))}</span>`;
+    else if (st.riding) text = `이동 중 <b>${esc((nx.go.m === "taxi" ? nx.go.txt.split(" · ")[0] : String(nx.go.txt)).replace(/\*\*|\([^)]*\)| · \d\d:\d\d쯤 나서요/g, ""))}</b><span class="nx">${esc(nx.t)} 도착 · ${esc(shortName(nx))}</span>`;
     const target = st.cur >= 0 ? st.cur : st.next;
     const href = tm ? "#" + stopId(tm.d, tm.i) : target >= 0 ? "#" + stopId(day, target) : "#day-" + day.d;
     // 가는 길: 다음 장소까지 지금 위치에서(구글 지도가 위치를 쓴다)
@@ -890,6 +909,7 @@
   function render() {
     app.innerHTML = cover() + glance() + daynav() + `<div id="dayList">${IT.days.map(dayHtml).join("")}</div>` + prep();
     if (window.PlanPhotos) window.PlanPhotos.init(document.getElementById("photoViewer"));
+    window.MZ_LIVE = true; // pwa.js: 이 화면은 스스로 고쳐 그리니 30분 뒤 새로 열지 않는다
     tick();
     setTimeout(() => { tick(); setInterval(() => { if (!document.hidden) refreshMeals(); tick(); }, 60e3); }, 60e3 - (Date.now() % 60e3) + 50);
     document.addEventListener("visibilitychange", () => { if (!document.hidden) { refreshMeals(); tick(); } });
@@ -973,6 +993,20 @@
     }
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && bigCard) closeBig(); });
+  // 사진을 못 받았으면(저장하지 않았는데 신호가 끊김) 깨진 그림 대신: 식당 사진은 빈 칸, 일정 사진은 칸을 접는다
+  document.addEventListener("error", (e) => {
+    const im = e.target;
+    if (!im || im.tagName !== "IMG" || !im.closest("#app")) return;
+    if (im.classList.contains("th")) { im.removeAttribute("src"); im.classList.add("emo"); return; }
+    if (im.parentElement.classList.contains("day-hero")) { // 하루 머리 사진: 앱 파일로 저장된 작은 사본으로, 그것도 없으면 어두운 바탕만
+      if (!im.dataset.small) { im.dataset.small = "1"; im.src = im.getAttribute("src").replace(/plan-photos\/([^/]+)$/, "plan-photos/s/$1"); } else im.hidden = true;
+      return;
+    }
+    const shot = im.closest("[data-shot]"), box = im.closest(".ph");
+    if (!shot || !box) return;
+    shot.hidden = true;
+    if (box === shot || ![...box.querySelectorAll("[data-shot]")].some((x) => !x.hidden)) box.hidden = true;
+  }, true);
   window.addEventListener("resize", () => { const b = document.querySelector(".now-bar"); if (b) fitBar(b); });
   window.addEventListener("popstate", () => {
     const was = !!bigCard;

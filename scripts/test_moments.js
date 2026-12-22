@@ -100,6 +100,29 @@ async function main() {
         await p.evaluate(() => document.querySelector("[data-save-course]").click()); await wait(200);
         for (const u of ["/trip.html", "/route.html"]) { await p.goto(base + u, { waitUntil: "load" }); await ready(p, '.swapped a[href="plan.html#d-2026-12-30"]'); }
       }),
+      // 일정에서 온 끼니 추천 안에서 다른 집을 찾으면 조건을 풀고 찾는다
+      phone("/index.html?at=2026-12-29T19:45&meal=dinner", "2026-12-29T19:20:00+09:00", async (p) => {
+        await ready(p, "#list .item");
+        await p.evaluate(() => { const q = document.getElementById("q"); q.value = "아카가"; q.dispatchEvent(new Event("input", { bubbles: true })); });
+        await p.waitForFunction(() => { const x = document.querySelectorAll("#list .item"); return x.length >= 1 && x.length < 5 && /아카가/.test(x[0].textContent); }, { timeout: 8000 });
+      }),
+      // 고른 가게가 있으면 여는 즉시 그 가게로 길을 안내하고, 메뉴 이름은 잘리지 않는다
+      phone("/trip.html", "2026-12-29T19:20:00+09:00", async (p) => {
+        await p.evaluate(() => localStorage.setItem("matzip:picks", JSON.stringify({ "2026-12-29|19:00": "osaka-052" })));
+        await p.reload({ waitUntil: "load" });
+        await p.waitForFunction(() => { const a = document.querySelector(".now-bar .now-go"); return a && decodeURIComponent(a.href).includes("だるま"); }, { timeout: 8000 });
+        const cut = await p.evaluate(() => [...document.querySelectorAll(".opt .dish")].filter((e) => e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 2).map((e) => e.textContent));
+        assert.ok(cut.length <= 1, "잘린 메뉴 " + cut.join(" / "));
+      }),
+      // 사진을 못 받아도 깨진 그림을 보여 주지 않는다
+      phone("/trip.html", "2026-12-29T12:50:00+09:00", async (p) => {
+        await ready(p, ".stop .ph img");
+        await p.evaluate(() => {
+          window.gone = [document.querySelector(".stop .ph img"), document.querySelector(".day-hero img")];
+          window.gone.forEach((x) => { x.loading = "eager"; x.src = "data/plan-photos/none.webp"; });
+        });
+        await p.waitForFunction(() => window.gone.every((x) => x.isConnected && !x.offsetHeight), { timeout: 12000 });
+      }),
     ]);
     assert.deepStrictEqual(errors, []);
     console.log("moments ok");

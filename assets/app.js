@@ -20,7 +20,7 @@
 
   const store = {
     get(k) { return new Set(TripLib.readIds(localStorage, k)); },
-    set(k, s) { try { localStorage.setItem(k, JSON.stringify([...s])); } catch (e) { /* private mode */ } },
+    set(k, s) { try { localStorage.setItem(k, JSON.stringify([...s])); return true; } catch (e) { return false; } },
   };
   const fav = store.get(LS.fav);
   const vis = store.get(LS.vis);
@@ -2442,7 +2442,7 @@
     const on = !set.has(id);
     syncSet(set, key); // 예전에 읽어 둔 목록으로 덮어쓰면 그사이 다른 페이지에서 한 찜이 사라진다
     on ? set.add(id) : set.delete(id);
-    store.set(key, set);
+    if (!store.set(key, set)) { on ? set.delete(id) : set.add(id); toast("저장하지 못했어요. 폰 저장 공간을 확인해 주세요"); return false; } // '찜했어요'라고 하고 다음에 열면 없어지지 않게
     const r = R.find((x) => x.id === id);
     const m = markers.get(id);
     m.setIcon(pinIcon(r));
@@ -2450,6 +2450,7 @@
     if (state.favOnly || state.hideVisited) update(); // 목록 구성이 바뀌는 경우만 재필터
     else { renderChips(); renderList(current); }
     highlight(id);
+    return true;
   }
 
   function favBar(a) {
@@ -2481,7 +2482,8 @@
   function compareThis(r) {
     const slot = mealNow();
     if (!slot || slot.meal !== "dinner") { toast("저녁 칸에서 비교해요"); return; }
-    const res = TripLib.commitCmp(localStorage, r.id, slot);
+    let res;
+    try { res = TripLib.commitCmp(localStorage, r.id, slot); } catch (e) { toast("저장하지 못했어요. 폰 저장 공간을 확인해 주세요"); return; }
     if (!res.ok) { toast("저녁 비교는 3곳까지예요"); return; }
     toast(res.on ? "비교에 넣었어요. 상세계획에서 나란히 봐요" : "비교에서 뺐어요");
     update();
@@ -2501,7 +2503,7 @@
   }
   function handleAct(btn) {
     const id = btn.dataset.id, act = btn.dataset.act, r = R.find((x) => x.id === id);
-    if (act === "fav") { toggle(fav, LS.fav, id); toast(fav.has(id) ? `찜했어요 (♥ 찜 ${fav.size}) — 목록 위 '♥ 찜'을 누르면 모아 보기` : "찜을 뺐어요"); }
+    if (act === "fav") { if (toggle(fav, LS.fav, id)) toast(fav.has(id) ? `찜했어요 (♥ 찜 ${fav.size}) — 목록 위 '♥ 찜'을 누르면 모아 보기` : "찜을 뺐어요"); }
     else if (act === "vis") toggle(vis, LS.vis, id);
     else if (act === "share") shareOrCopy(r.name_ko, shareText(r));
     else if (act === "concierge") openConcierge(r);
@@ -2568,6 +2570,16 @@
         $("q").value = v; state.q = v.trim();
       }
       update();
+      if (state.q && !current.length) { // 끼니·지역·영업 조건 때문에 0곳인데 DB 에는 있는 집이면 조건을 풀어 보여 준다
+        const terms = norm(state.q).split(/\s+/).filter(Boolean);
+        if (R.some((r) => terms.every((t) => TEXT.get(r.id).includes(t)))) {
+          const v = e.target.value;
+          clearFilters();
+          $("q").value = v; state.q = v.trim();
+          update();
+          toast("조건을 풀고 찾았어요");
+        }
+      }
       if (!state.q || !current.length || NOMAP) return;
       const b = map.getBounds(); // 결과가 지도 화면에 없거나 결과가 적으면(80곳 이하) 결과로 이동
       if (current.length <= 80 || !current.some((r) => b.contains([r.lat, r.lng]))) map.fitBounds(L.latLngBounds(current.map((r) => [r.lat, r.lng])).pad(0.1), { maxZoom: 16 });
@@ -3301,9 +3313,11 @@
       if ((trip.days.some((d) => d.stops.length) || hotel) && !confirm("일행이 보낸 동선을 불러올까요? (지금 저장된 동선은 바뀌어요)")) return true;
       trip.days = days; trip.sel = days[0] ? days[0].id : null; if (data.r) trip.radius = +data.r;
       if (data.h) { hotel = { name: data.h[0], lat: +data.h[1], lng: +data.h[2] }; saveHotel(); }
-      if (window.TripLib && data.p) {
+      if (window.TripLib) {
         // 고른 끼니는 p 로만 받아 끼니 칸으로 넣는다. 예전 링크는 식당이 장소로도 들어 있어 그 이름을 뺀다
-        const P = TripLib.applySharePicks(localStorage, data);
+        // 링크에 고른 끼니가 없으면 이 폰에 고른 것이 그대로 남으니(여행 일정에 계속 보인다) 그것을 새 동선에 다시 넣는다
+        if (data.p) TripLib.applySharePicks(localStorage, data);
+        const P = TripLib.loadPicks(localStorage);
         TripLib.chooseSlots().forEach((slot) => {
           const r = R.find((x) => x.id === P[TripLib.slotKey(slot)]);
           if (!r) return;
@@ -3614,4 +3628,10 @@
     if (USE_CARD) openLinkedPlace(h);
     else openPlace(h, true);
   });
+  // 켜 둔 앱이 다시 볼 때 스스로 새로 열리면(pwa.js, 30분 넘게 덮어 둠) '내 위치'가 꺼진다. 켜 두었던 것은 다시 켠다
+  window.addEventListener("pagehide", () => { try { sessionStorage.setItem("matzip:loc", watchId !== null ? "1" : ""); } catch (e) { /* */ } });
+  try {
+    const nav = (performance.getEntriesByType("navigation")[0] || {}).type;
+    if (nav === "reload" && !linked && sessionStorage.getItem("matzip:loc") === "1") setTimeout(() => { if (watchId === null) $("locate").click(); }, 300);
+  } catch (e) { /* */ }
 })();

@@ -682,7 +682,9 @@
     if (e.target.id === "party") { ls.set("matzip:party", +e.target.value || 2); if (S.tab === "prep") renderPrep(); return; }
     const k = e.target.dataset && e.target.dataset.check;
     if (k == null) return;
-    ckSaved[k] = e.target.checked; ls.set(CHECK, ckSaved);
+    const before = ckSaved[k];
+    ckSaved[k] = e.target.checked;
+    if (!ls.set(CHECK, ckSaved)) { if (before === undefined) delete ckSaved[k]; else ckSaved[k] = before; e.target.checked = !e.target.checked; toast("저장하지 못했어요. 폰 저장 공간을 확인해 주세요"); return; }
     e.target.closest("li").classList.toggle("done", e.target.checked);
     if (S.tab === "prep") { renderPrep(); const box = document.querySelector(`[data-check="${CSS.escape(k)}"]`); if (box) box.focus({ preventScroll: true }); }
   });
