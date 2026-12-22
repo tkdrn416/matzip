@@ -270,6 +270,15 @@
     stops.forEach((s, i) => L.marker([s.lat, s.lng], { icon: L.divIcon({ className: "", html: `<div class="ms">${i + 1}</div>`, iconSize: [24, 24], iconAnchor: [12, 12] }), interactive: false, keyboard: false }).addTo(mini));
     const home = hs[hs.length - 1];
     if (stops.length) L.polyline([...(home ? [[home.lat, home.lng]] : []), ...stops.map((s) => [s.lat, s.lng]), ...(home ? [[home.lat, home.lng]] : [])], { color: "#1a5fd0", weight: 3, opacity: .75, dashArray: "6 7" }).addTo(mini);
+    // 이름표가 겹치면 왼쪽으로 옮겨 보고, 그래도 겹치면 숨긴다(이름은 아래 줄에 다 있다)
+    requestAnimationFrame(() => {
+      const box = el.getBoundingClientRect(), kept = [];
+      const bad = (l) => { const r = l.getBoundingClientRect(); return r.left < box.left || r.right > box.right || kept.some((k) => r.left < k.right && r.right > k.left && r.top < k.bottom && r.bottom > k.top); };
+      el.querySelectorAll(".mpl").forEach((l) => {
+        if (bad(l)) l.classList.add("left");
+        if (bad(l)) l.classList.add("off"); else kept.push(l.getBoundingClientRect());
+      });
+    });
     if (hs.length === 2 && !stops.length && !pins.length) L.polyline(hs.map((h) => [h.lat, h.lng]), { color: "#c23a4b", weight: 3, opacity: .7, dashArray: "6 7" }).addTo(mini);
   }
 

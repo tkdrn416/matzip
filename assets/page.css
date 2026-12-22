@@ -48,7 +48,7 @@ a { color: var(--blue); }
 .chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -14px; padding: 0 14px; scroll-padding: 0 14px; }
 #cats.more { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); }
 .chips::-webkit-scrollbar { display: none; }
-.chip { flex: none; border: none; background: var(--fill); color: var(--sub); border-radius: 999px; min-height: 36px; padding: 6px 13px; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.chip { flex: none; display: inline-flex; align-items: center; border: none; background: var(--fill); color: var(--sub); border-radius: 999px; min-height: 36px; padding: 6px 13px; font-size: 14px; font-weight: 600; white-space: nowrap; }
 @media (max-width: 860px) { .chip { min-height: 44px; } }
 .chip b { font-weight: 800; }
 .chip .n { font-size: 12px; opacity: .7; margin-left: 3px; font-weight: 600; }
@@ -111,7 +111,9 @@ main { padding: 4px 14px 24px; }
 .rt b { font-size: 16px; letter-spacing: -0.01em; line-height: 1.3; }
 .lv { color: #9a6b00; font-size: 12px; letter-spacing: -1px; flex: none; }
 @media (prefers-color-scheme: dark) { .lv { color: #e8b400; } }
-.rm { margin-top: 3px; font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 2px 8px; }
+.rm { margin-top: 3px; font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 2px 10px; }
+.rm > span { white-space: nowrap; }
+.mealnow { flex: none; align-self: center; padding-right: 4px; font-size: 13.5px; font-weight: 800; white-space: nowrap; }
 .rm .w { color: var(--ink); font-weight: 700; }
 .rn { margin-top: 6px; font-size: 13.5px; color: var(--sub); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
@@ -289,6 +291,8 @@ textarea.memo { width: 100%; min-height: 88px; margin-top: 8px; font: 15px/1.55 
 .mp { width: 14px; height: 14px; border-radius: 50%; background: #c23a4b; border: 2px solid #fff; box-shadow: 0 1px 4px #0006; }
 .mpl { position: absolute; left: 16px; top: -3px; white-space: nowrap; font-size: 11.5px; font-weight: 800; color: #1d1b18; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff; }
 @media (prefers-color-scheme: dark) { .mpl { color: #f3efe8; text-shadow: 0 0 3px #000, 0 0 3px #000; } }
+.mpl.left { left: auto; right: 16px; }
+.mpl.off { visibility: hidden; }
 /* 목록 위 지도 카드 */
 .emap { position: relative; margin-top: 12px; overflow: hidden; }
 .emap, .mapv { isolation: isolate; } /* 지도 버튼이 위쪽 붙박이 막대를 덮지 않게 */

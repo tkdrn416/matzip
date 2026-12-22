@@ -101,6 +101,13 @@
   const visible = (r) => !(S.date && statusAt(r, S.date).s === "x") && !(S.walk && bookKind(r) !== "walk") && !(S.lv && (r.legend_level || 0) < S.lv);
 
   // ---------- 데이터 준비
+  // 고른 끼니가 이 호텔에 묵는 날이 아니면(오사카 탭에서 12/27 교토 점심) 기준으로 쓰지 않는다
+  let slotNow = null;
+  function useSlot(slot) {
+    slotNow = slot;
+    S.meal = slot && H.days.some((d) => d.d === slot.date) && (!slot.hotel || slot.hotel === H.id) ? slot : null;
+    S.date = S.meal ? S.meal.date : "";
+  }
   function prepare(hid) {
     H = HOTELS.find((x) => x.id === hid) || HOTELS[0];
     S.hid = H.id;
@@ -123,7 +130,7 @@
   // ---------- 그리기
   function row(it) {
     const r = it.r, c = CAT[r.category] || { emoji: "📍" }, m = dist(H, r);
-    const meta = [`<span class="w">🚶 ${walkMin(m)}분</span>`, r.tabelog_score ? `🍽 ${r.tabelog_score.toFixed(2)}` : "", r.google_rating ? `⭐ ${r.google_rating}` : "", r.price_level ? "¥".repeat(r.price_level) : "", esc(r.category)].filter(Boolean).join("<span aria-hidden=\"true\">·</span>");
+    const meta = [`<span class="w">🚶 ${walkMin(m)}분</span>`, r.tabelog_score ? `🍽 ${r.tabelog_score.toFixed(2)}` : "", r.google_rating ? `⭐ ${r.google_rating}` : "", esc(TripLib.priceRange(r, S.meal ? S.meal.meal : "")), esc(r.category)].filter(Boolean).map((x) => (x[0] === "<" ? x : `<span>${x}</span>`)).join("");
     const note = it.note ? plain(it.note) : "";
     return `<li><div class="row" role="button" tabindex="0" data-open="${esc(r.id)}">
       <span class="av" style="background:${it.color}1f">${esc(c.emoji)}${it.no ? `<i style="background:${it.color}">${it.no}</i>` : ""}</span>
@@ -137,7 +144,7 @@
   }
   function filterBar() {
     return `<div class="chips" style="margin-top:14px" role="group" aria-label="날짜">
-      ${S.meal ? `<span class="chip" aria-current="true">${esc(S.meal.label)}</span>` : ""}
+      ${S.meal && S.date === S.meal.date ? `<span class="mealnow">${esc(S.meal.label)} ${esc(S.meal.time)} 기준</span>` : ""}
       <button type="button" class="chip" data-date="" aria-pressed="${!S.date}">모든 날짜</button>
       ${H.days.map((dd) => `<button type="button" class="chip${dd.d === jst ? " today" : ""}" data-date="${dd.d}" aria-pressed="${S.date === dd.d}">${dLabel(dd.d)}</button>`).join("")}
       <button type="button" class="chip" data-walk aria-pressed="${S.walk}">🚶 예약 없이</button></div>
@@ -196,6 +203,7 @@
       <button type="button" class="emap-big" data-view="map">⤢ 크게 보기</button>
       <div class="emap-cap">🏨 호텔 · 숫자 핀 = 아래 추천 번호${S.cat === "all" ? " · 작은 핀 = 그 밖에" : ""} · 핀을 누르면 상세</div></div>`;
     if (S.cat === "all") html += tips;
+    if (!S.lv) html += '<p class="note-s">★ 추천 · ★★ 강력 추천 · ★★★ 꼭 가 볼 집 · 🍽 타베로그 · ⭐ 구글 평점</p>';
     html += `<div id="lists">${listsHtml()}</div>`;
     $("main").innerHTML = html;
     drawEmbed();
@@ -441,7 +449,7 @@
     if (cp) { const s = cp.dataset.copy; (navigator.clipboard ? navigator.clipboard.writeText(s) : Promise.reject()).then(() => toast("주소를 복사했어요 — 택시 기사님께 보여 주세요"), () => prompt("주소", s)); return; }
     const op = t.closest("[data-open]"); if (op) { openSheet(op.dataset.open); return; }
     const city = t.closest("[data-city]");
-    if (city) { prepare(city.dataset.city); S.cat = S.meal ? catForMeal(S.meal) : mealCat(H); history.replaceState(null, "", "#" + S.hid); render(); window.scrollTo({ top: 0 }); return; }
+    if (city) { prepare(city.dataset.city); useSlot(slotNow); S.cat = S.meal ? catForMeal(S.meal) : mealCat(H); history.replaceState(null, "", "#" + S.hid); render(); window.scrollTo({ top: 0 }); return; }
     const cat = t.closest("[data-cat]");
     if (cat) { e.preventDefault(); S.cat = cat.dataset.cat; render(); const lt = document.querySelector(".lt"); window.scrollTo({ top: S.view === "list" && S.cat !== "all" ? lt.offsetHeight : 0 }); return; }
     const pk = t.closest("[data-pick]");
@@ -468,10 +476,10 @@
       const slot = TripLib.pickSlot(dt.dataset.date, S.meal && S.meal.meal);
       if (slot) {
         TripLib.writeMeal(localStorage, slot);
-        S.meal = slot;
         if (slot.hotel !== S.hid) prepare(slot.hotel);
-        S.cat = catForMeal(slot);
+        useSlot(slot);
         S.date = slot.date;
+        S.cat = catForMeal(slot);
       }
       render(); return;
     }
@@ -492,17 +500,16 @@
   // ---------- 시작: #osaka, #osaka/osaka-030 → 없으면 일본 날짜로 (12/28~ 오사카, 12/31 체크아웃 날도 오사카)
   const [want, wantId] = TripLib.hashText().split("/");
   const slot0 = TripLib.ensureMeal(localStorage, { date: jst, min: minJ });
-  S.meal = slot0;
   const byDate = (HOTELS.find((h) => jst >= h.ci && jst < h.co) || HOTELS.filter((h) => h.ci > jst).sort((a, b) => a.ci < b.ci ? -1 : 1)[0] || HOTELS.find((h) => jst === h.co) || HOTELS[0]).id;
   const hid = HOTELS.some((h) => h.id === want) ? want : (slot0 && HOTELS.some((h) => h.id === slot0.hotel) ? slot0.hotel : byDate);
   prepare(hid);
-  S.date = slot0 ? slot0.date : "";
+  useSlot(slot0);
   if (!wantId) S.cat = S.meal ? catForMeal(S.meal) : mealCat(H);
   render();
   if (wantId && findItem(wantId)) { history.replaceState(null, "", "#" + S.hid); openSheet(wantId); }
   window.addEventListener("hashchange", () => {
     const [w, id] = TripLib.hashText().split("/");
-    if (HOTELS.some((h) => h.id === w) && w !== S.hid) { prepare(w); render(); window.scrollTo({ top: 0 }); }
+    if (HOTELS.some((h) => h.id === w) && w !== S.hid) { prepare(w); useSlot(slotNow); render(); window.scrollTo({ top: 0 }); }
     if (!id && sheetOpen) closeSheet(true);
     if (id && findItem(id) && !sheetOpen) { history.replaceState(null, "", "#" + S.hid); openSheet(id); }
   });

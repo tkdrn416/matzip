@@ -9,7 +9,8 @@
 
 /* PC·태블릿: 위쪽 */
 @media (min-width: 861px) {
-  .gnav { position: relative; gap: 4px; padding: 6px 8px; background: #fbf8f3; border-bottom: 1px solid #e7e1d7; }
+  /* 페이지 폭이 달라도 탭은 늘 가운데 같은 자리. 바탕색만 화면 끝까지 */
+  .gnav { position: relative; gap: 4px; padding: 6px 8px; grid-auto-columns: 134px; justify-content: center; border-image: linear-gradient(#fbf8f3 calc(100% - 1px), #e7e1d7 0) fill 0 // 0 100vw; }
   .gnav a { height: 38px; border-radius: 10px; font-size: 14.5px; }
   .gnav a:hover { background: #f1ece4; }
   .gnav a[aria-current="page"] { background: #fdecee; }
@@ -40,5 +41,5 @@
   .gnav a { color: #a39e96; }
   .gnav a[aria-current="page"] { color: #ff8a9a; }
 }
-@media (prefers-color-scheme: dark) and (min-width: 861px) { .gnav { background: #14120f; border-bottom-color: #34302a; } .gnav a:hover { background: #2a2621; } .gnav a[aria-current="page"] { background: #3a1a24; } }
+@media (prefers-color-scheme: dark) and (min-width: 861px) { .gnav { border-image: linear-gradient(#14120f calc(100% - 1px), #34302a 0) fill 0 // 0 100vw; } .gnav a:hover { background: #2a2621; } .gnav a[aria-current="page"] { background: #3a1a24; } }
 @media (prefers-color-scheme: dark) and (max-width: 860px) { .gnav { background: rgba(20, 18, 15, .9); border-top-color: rgba(255, 255, 255, .08); } }

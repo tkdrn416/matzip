@@ -437,11 +437,11 @@ button, .chip, .cta, a { touch-action: manipulation; }
 .foodbar button[aria-pressed="true"] { background: #1f1d1a; color: #fff; }
 .foodend { flex: 0 0 36px; height: 1px; }
 .facts { margin-top: 3px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
-.tdots { display: flex; gap: 3px; margin-top: 4px; }
+.tdots { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 4px; }
 .tdots i { font-style: normal; min-width: 18px; height: 18px; border-radius: 5px; display: grid; place-items: center; font-size: 10px; font-weight: 800; background: var(--chip); color: var(--muted); }
 .tdots i.open { background: #e3f3e8; color: #11682e; }
 .tdots i.closed { background: #eee; color: #3a342c; text-decoration: line-through; }
-.tdkey { display: inline-flex; gap: 3px; margin-left: 4px; }
+.tdkey { display: inline-flex; flex: none; gap: 3px; margin-left: 4px; white-space: nowrap; }
 /* 목록의 가게 이름은 누르면 펼쳐지는 버튼 */
 .nmb { border: 0; background: none; padding: 0; margin: 0; font: inherit; color: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
 .tdots .tdkey i { padding: 0 5px; min-width: 0; }
