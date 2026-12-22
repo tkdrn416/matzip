@@ -161,7 +161,7 @@ async function main() {
     assert.ok(chipW[0] < chipW[1] * 0.8, "칩 폭 " + chipW);
     assert.ok(/걸어서 \d+분/.test(meal.walk), meal.walk);
     assert.ok(meal.thumbs >= 25, "사진 " + meal.thumbs);
-    assert.strictEqual(meal.href, "./?at=2026-12-29T19:45&meal=dinner#osaka-052"); // 지도에서도 그 시각 영업으로
+    assert.strictEqual(meal.href, "./?at=2026-12-29T19:50&meal=dinner#osaka-052"); // 지도에서도 그 시각 영업으로
     // 후보 밖 근처 맛집은 동선 맛집 탭으로: 개수는 그 탭과 같은 계산
     const more = await page.evaluate(() => {
       const a = document.querySelector("#s-2026-12-27-9 .more-link");

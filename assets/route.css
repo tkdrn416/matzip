@@ -32,7 +32,10 @@
 .grp.meal { border-color: color-mix(in srgb, var(--tone) 45%, var(--line)); }
 .grp h2 { display: flex; align-items: baseline; gap: 8px; margin: 0; font-size: 16px; line-height: 1.35; }
 .grp h2 .no { align-self: center; flex: none; display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 11px; background: var(--tone); color: #fff; font-size: 12px; font-weight: 800; font-variant-numeric: tabular-nums; }
-.grp h2 .t { color: var(--sub); font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.late-link { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; padding: 14px; color: inherit; text-decoration: none; font-size: 14.5px; line-height: 1.5; }
+.late-link .ic { flex: none; width: 20px; height: 20px; } .late-link b { display: block; text-decoration: underline; text-underline-offset: 3px; }
+.swapped { margin-top: 12px; margin-bottom: 0; font-size: 14px; line-height: 1.5; } .swapped a { font-weight: 700; color: inherit; }
+.grp h2 .t { white-space: nowrap; color: var(--sub); font-size: 13.5px; font-variant-numeric: tabular-nums; }
 .grp h2 .nm { min-width: 0; }
 .grp h2 .cnt { margin-left: auto; font-size: 13px; color: var(--sub); white-space: nowrap; }
 .grp .sub { margin: 2px 0 6px; font-size: 12.5px; color: var(--sub); }

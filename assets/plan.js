@@ -129,11 +129,13 @@
     // 담은 코스가 없으면 아래 타임라인(최종 일정)이 그날 일정이다. 다른 경로를 내세우지 않고 비교로만 안내한다.
     const head = choice ? `저장한 코스 · ${esc(title)}<b>${esc(d.route)}</b>`
       : d.airport ? `공항 · ${esc(title)}<b>항공편 시각을 넣어 호텔 출발 시각 확인</b>`
-      : `다른 코스 비교<b>비 오거나 일정을 바꿀 때 · 추천 코스 탭</b>`;
+      : `다른 코스 비교<b>일정을 바꾸고 싶을 때 · 추천 코스 탭</b>`;
+    const rain = !choice && (base.alternatives || []).find((v) => v.id === "indoor");
     return `<section class="day-link card">
       <button type="button" class="course-shortcut" data-tab="courses">${icon("route")}
         <span>${head}</span>
         <span class="live-stop" hidden></span><i aria-hidden="true">›</i></button>
+      ${rain ? `<button type="button" class="course-shortcut" data-tab="courses" data-variant="${rain.id}">${icon("warn")}<span>비가 오면<b>${esc(rain.route)}</b></span><i aria-hidden="true">›</i></button>` : ""}
       ${choice ? `<details class="day-schedule"><summary>${t?.delay ? "조정한 시간표 · +"+t.delay+"분" : "시간표 보기"}</summary>
         <ol>${(t?.stops || d.stops).map((s,i)=>`<li><button type="button" data-go-stop="${i}">
           <b>${esc(s.time)}</b>${t && !s.mins ? `<s>${esc(s.name)} 생략</s>` : esc(s.name)}<i aria-hidden="true">›</i>
@@ -239,7 +241,7 @@
       loadScript("assets/vendor/maplibre/maplibre-gl.js"),
     ]).then(()=>loadScript("assets/vendor/maplibre/leaflet-maplibre-gl.js"));
   }
-  async function drawMini(day, stops, courseMap = false) {
+  async function drawMini(day, stops, courseMap = false, meals = []) {
     if (mini) { mini.remove(); mini = null; }
     const el = $("mini");
     if (!el) return;
@@ -249,7 +251,7 @@
     if (!window.L) { el.hidden = true; return; }
     const hs = courseMap ? [] : [...new Set([day.city, day.sleep].filter(Boolean))].map((k) => HB[k]).filter(Boolean);
     const pins = stops.length ? [] : day.pins || [];
-    const pts = [...hs.map((h) => ({ lat: h.lat, lng: h.lng, h })), ...stops, ...pins];
+    const pts = [...hs.map((h) => ({ lat: h.lat, lng: h.lng, h })), ...stops, ...pins, ...meals];
     if (!pts.length) return;
     mini = L.map(el, { zoomControl: false, dragging: false, touchZoom: false, scrollWheelZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false, tap: false, attributionControl: false });
     // 지도 위치를 먼저 정해야 벡터 지도 레이어가 붙음
@@ -268,6 +270,7 @@
     pins.forEach((s) => L.marker([s.lat, s.lng], { icon: L.divIcon({ className: "", html: `<div class="mp"></div><span class="mpl">${esc(s.n)}</span>`, iconSize: [14, 14], iconAnchor: [7, 7] }), interactive: false, keyboard: false }).addTo(mini));
     if (pins.length > 1) L.polyline(pins.map((s) => [s.lat, s.lng]), { color: "#c23a4b", weight: 3, opacity: .6, dashArray: "2 6" }).addTo(mini);
     stops.forEach((s, i) => L.marker([s.lat, s.lng], { icon: L.divIcon({ className: "", html: `<div class="ms">${i + 1}</div>`, iconSize: [24, 24], iconAnchor: [12, 12] }), interactive: false, keyboard: false }).addTo(mini));
+    meals.forEach((s) => L.marker([s.lat, s.lng], { icon: L.divIcon({ className: "", html: '<div class="ms eat">🍽</div>', iconSize: [24, 24], iconAnchor: [12, 12] }), interactive: false, keyboard: false, zIndexOffset: 400 }).addTo(mini));
     const home = hs[hs.length - 1];
     if (stops.length) L.polyline([...(home ? [[home.lat, home.lng]] : []), ...stops.map((s) => [s.lat, s.lng]), ...(home ? [[home.lat, home.lng]] : [])], { color: "#1a5fd0", weight: 3, opacity: .75, dashArray: "6 7" }).addTo(mini);
     // 이름표가 겹치면 왼쪽으로 옮겨 보고, 그래도 겹치면 숨긴다(이름은 아래 줄에 다 있다)
@@ -283,8 +286,9 @@
   }
 
   function dotsHtml(marks) {
-    return `<span class="tdots">${(marks || []).map((m) => `<i class="td ${m.kind}" role="img" aria-label="${esc(m.name)}">${m.day}</i>`).join("")}</span>`;
+    return `<span class="tdots">${(marks || []).map((m) => `<i class="td ${m.kind}${m.u ? " u" : ""}" role="img" aria-label="${esc(m.name)}" title="${esc(m.name)}">${m.day}</i>`).join("")}</span>`;
   }
+  const dotsKey = '<p class="note-s">초록 = 영업 · 테두리만 = 평소엔 여는 날(연말 공지는 못 찾음) · 회색 줄 = 휴무 · 노랑 = 확인 필요</p>';
   function savedMealName(slot) {
     const key = TripLib.slotKey(slot);
     const days = (trip && trip.days) || [];
@@ -317,10 +321,10 @@
       const mustTxt = r.reservation === "필수" ? "예약 필수" + (/전날/.test(String(r.booking_note || "")) ? "(전날까지)" : "") : "";
       const reserve = mustTxt ? `<span class="rdish">${esc(mustTxt)}</span>` : r.reservation === "권장" ? `<span class="rdish">예약 권장</span>` : "";
       return `<div class="slot${on}"><button type="button" class="slot-h" data-slot="${esc(TripLib.slotKey(slot))}"><b>${esc(slot.label)}${mustTxt ? " · " + mustTxt : r.reservation === "권장" ? " · 예약 권장" : ""}</b><span>${esc(r.name_ko)}</span></button>
-        <a class="slot-b" href="./#${encodeURIComponent(r.id)}">${card.dish ? `<span class="rdish">🍴 ${esc(card.dish)}</span>` : ""}${reserve}${dotsHtml(card.marks)}</a>
+        <a class="slot-b" href="./#${encodeURIComponent(r.id)}">${card.dish ? `<span class="rdish">🍴 ${esc(card.dish)}</span>` : ""}${reserve}${dotsHtml(card.marks)}${(card.marks.find((m) => m.date === slot.date) || {}).u ? `<span class="rdish ye">이날 연말 공지는 못 찾았어요. 가기 전에 전화해 보세요${r.phone ? ` · ${esc(TripLib.localPhone(r.phone))}` : ""}</span>` : ""}</a>
         <button type="button" class="linkbtn slot-x" data-clear="${esc(TripLib.slotKey(slot))}">빼기</button></div>`;
     }).join("");
-    return cards ? `<div class="sec-h"><h2>내가 고른 식사</h2></div><div class="slots">${cards}</div>` : "";
+    return cards ? `<div class="sec-h"><h2>내가 고른 식사</h2></div><div class="slots">${cards}</div>${dataReady ? dotsKey : ""}` : "";
   }
   function renderCompare(day) {
     const slot = TripLib.chooseSlots().find((s) => s.date === day.d && s.meal === "dinner");
@@ -334,7 +338,7 @@
       ${dotsHtml(c.marks)}
       <div class="rdish">${c.dish ? "🍴 " + esc(c.dish) : ""}</div>
       <button type="button" class="btn pri sm" data-fill="${esc(c.id)}" data-slot="${esc(TripLib.slotKey(slot))}">이걸로</button>
-    </article>`).join("")}</div>`;
+    </article>`).join("")}</div>${dotsKey}`;
   }
   function stopsHtml(stops) {
     const legs = TripLib.legMinutes(stops);
@@ -343,7 +347,9 @@
   function renderDay() {
     const idx = P.days.findIndex((d) => d.d === S.day), day = P.days[idx];
     const tdays = (trip.days || []).filter((t) => t.date === day.d);
-    const stops = tdays.flatMap((t) => t.stops || []);
+    const mine = tdays.flatMap((t) => t.stops || []);
+    // 직접 넣은 장소가 있으면 내 동선, 고른 식사뿐이면 그날 일정 위에 식사를 얹는다
+    const own = mine.some((s) => s.kind !== "meal"), stops = own ? mine : [], meals = own ? [] : mine;
     const sleep = day.sleep ? HB[day.sleep] : null;
     const prev = P.days[idx - 1], next = P.days[idx + 1];
     const picked = savedDay(day.d)?.day;
@@ -374,12 +380,12 @@
         <ol>${picked.pins.map((p,i)=>`<li><b aria-hidden="true">${i+1}</b>${esc(p.n)}</li>`).join("")}</ol>
       </section>` : showMap ? `<a class="minicard card" href="./#plan-go=${day.d}" aria-label="지도에서 이날 동선 보기">
         <div id="mini" class="mini" aria-hidden="true"></div>
-        <div class="mini-cap"><span>${icon("route")} ${(stops.length ? stops : day.pins).map(s=>esc(s.n)).join(" → ")}</span><b>지도 보기 ›</b></div>
+        <div class="mini-cap"><span>${icon("route")} ${(stops.length ? stops : day.pins).map(s=>esc(s.n)).join(" → ")}${meals.length ? ` · 🍽 ${meals.map((s) => esc(s.n)).join(", ")}` : ""}</span><b>지도 보기 ›</b></div>
       </a>` : ""}
       <div class="sec-h"><h2>${swap && !picked.airport ? "동선 팁" : "타임라인"}</h2></div>
       <ol class="tl card">${notes.map((it) => `<li><span class="ti">${iconFor(it.i)}</span><div class="tc">${it.t ? `<span class="tt">${esc(it.t)}</span>` : ""}${it.h}</div></li>`).join("")}</ol>
-      ${stops.length ? `<div class="sec-h"><h2>내 동선</h2><small>맛집 지도에서 추가한 장소</small></div>
-        <div class="card pad">${stopsHtml(stops)}
+      ${mine.length ? `<div class="sec-h"><h2>내 동선</h2><small>맛집 지도에서 추가한 장소</small></div>
+        <div class="card pad">${stopsHtml(mine)}
           <div class="btnrow"><a class="btn sec sm" href="./#plan-trip=${day.d}">${icon("edit")} 편집</a><a class="btn pri sm" href="./#plan-go=${day.d}">${icon("map")} 지도 보기</a></div>
         </div>` : `<div class="btnrow"><a class="btn sec sm" href="./#plan-trip=${day.d}">${icon("map")} 지도에서 갈 곳 추가</a></div>`}
       <div class="sec-h"><h2>메모</h2><small>이 기기에 저장</small></div>
@@ -388,7 +394,7 @@
         <button type="button" data-day="${prev ? prev.d : ""}" ${prev ? "" : "disabled"}>‹ ${prev ? `${idx}일차 ${md(prev.d).m}/${md(prev.d).d}` : "처음"}</button>
         <button type="button" data-day="${next ? next.d : ""}" ${next ? "" : "disabled"}>${next ? `${idx + 2}일차 ${md(next.d).m}/${md(next.d).d}` : "마지막"} ›</button>
       </div>`;
-    drawMini(day, showRoute ? picked.pins : stops, !!showRoute);
+    drawMini(day, showRoute ? picked.pins : stops, !!showRoute, meals);
   }
 
   // ---------- 찜
@@ -517,7 +523,7 @@
     setDay(day.date);
     refreshCourse(button, "[data-save-course]");
     if (!previous) {
-      toast(dLabel(day.date) + " · " + day.name + " 코스로 바꿨어요 (내 폰에만)");
+      toast(dLabel(day.date) + " · " + day.name + " 코스로 바꿨어요. 이 폰의 상세계획에만 적용되고 여행 일정은 그대로예요");
       return;
     }
     toast(next ? day.name + " 코스로 변경" : "원래 일정으로 돌렸어요", () => {
@@ -603,7 +609,10 @@
       const fromDay = S.tab === "day";
       S.tab = go ? "courses" : tb.dataset.tab;
       fav = new Set(TripLib.readIds(localStorage, "matzip:fav"));
-      if (fromDay && S.tab === "courses" && S.course.days.some(d=>d.date===S.day)) openDayCourse(S.day);
+      if (fromDay && S.tab === "courses" && S.course.days.some(d=>d.date===S.day)) {
+        openDayCourse(S.day);
+        if (tb && tb.dataset.variant) selectVariant(S.day, tb.dataset.variant);
+      }
       render(true);
       if (go) {
         const stop = document.querySelector(`[data-stop="${go.dataset.goStop}"]`);

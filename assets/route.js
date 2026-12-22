@@ -43,6 +43,18 @@
     if (old) old.remove();
     if (h) h.insertAdjacentHTML("beforebegin", `<span class="nowb${t === "다음" ? " nx" : ""}">${t}</span>`);
   }
+  // 켜 둔 화면: 오늘 이미 시작한 일정의 영업 표시를 지금 시각으로 바꾼다(접어 둔 목록과 초점은 그대로)
+  function freshChips() {
+    if (cur !== todayJst || !BY) return;
+    const day = dayOf(cur), now = { date: todayJst, min: nowMin };
+    app.querySelectorAll("[data-chip]").forEach((a) => {
+      const [id, at, kind] = a.dataset.chip.split("|"), m = T.judgeMin(day, at, now), el = a.querySelector(".st");
+      if (m === mins(at) || !el) return;
+      const c = T.openChip(BY.get(id), cur, m);
+      el.className = "st " + c.c; el.textContent = c.t; el.title = c.tt;
+      a.href = T.placeHref(id, cur, T.hm(m), kind);
+    });
+  }
   // 가게를 보고 뒤로 왔을 때 누른 줄로 돌아가게(접힌 목록 안이었어도)
   const SEAT = "matzip:route-seat", navType = (performance.getEntriesByType("navigation")[0] || {}).type;
   let seat = null;
@@ -80,9 +92,9 @@
   function rowHtml(day, r, at, wk, kind, tag, w, gi) {
     const file = REV[r.id] && REV[r.id].files && REV[r.id].files[0];
     const th = file ? `<img class="th" src="${esc(file)}" alt="" loading="lazy">` : `<span class="th emo" aria-hidden="true">${emoji(r.category)}</span>`;
-    const c = T.openChip(r, day.d, mins(at));
+    const atNow = T.judgeMin(day, at, { date: todayJst, min: nowMin }), c = T.openChip(r, day.d, atNow);
     const meta = [T.priceRange(r, kind), r.tabelog_score ? "타베로그 " + r.tabelog_score.toFixed(2) : ""].filter(Boolean);
-    return `<li id="r-${gi}-${esc(r.id)}"${tag ? ' class="pick"' : ""}><a href="${esc(T.placeHref(r.id, day.d, at, kind))}">${th}<span class="nm"><b>${esc(r.name_ko)}</b><small>${esc(r.dish || r.category || "")}</small>
+    return `<li id="r-${gi}-${esc(r.id)}"${tag ? ' class="pick"' : ""}><a data-chip="${esc(r.id)}|${esc(at)}|${kind}" href="${esc(T.placeHref(r.id, day.d, T.hm(atNow), kind))}">${th}<span class="nm"><b>${esc(r.name_ko)}</b><small>${esc(r.dish || r.category || "")}</small>
       ${w ? `<small class="w">${esc(w)}</small>` : ""}<span class="meta">${tag ? `<span class="tag">${esc(tag)}</span>` : ""}${meta.map((x) => `<span>${esc(x)}</span>`).join("")}${flags(r).map((x) => `<span class="fl">${x}</span>`).join("")}</span></span>
       <span class="nr"><span class="st ${c.c}" title="${esc(c.tt)}">${esc(c.t)}</span><span>걸어서 ${wk}분</span></span></a></li>`;
   }
@@ -92,16 +104,19 @@
   function groupHtml(day, s, i, list) {
     const meal = !!s.meal, m = s.meal || s.eat, at = m ? m.at : s.t;
     const pick = pickFor(day, s), kind = s.meal ? s.meal.kind : s.eat ? "dinner" : "";
+    // 이미 시작한 일정이면 지금 시각으로 보고, 끝난 집은 뒤로
+    const atNow = T.judgeMin(day, at, { date: todayJst, min: nowMin }), late = atNow > mins(at), shut = (r) => late && T.openChip(r, day.d, atNow).c === "x";
     const opts = (m ? m.opts || [] : []).map((o) => ({ r: BY && BY.get(o.id), w: o.w })).filter((o) => o.r);
     if (pick && BY && BY.get(pick) && !opts.some((o) => o.r.id === pick)) opts.unshift({ r: BY.get(pick), w: "" });
+    if (late) opts.sort((a, b) => (a.r.id !== pick && shut(a.r)) - (b.r.id !== pick && shut(b.r)));
     const optRows = opts.map(({ r, w }) => rowHtml(day, r, at, T.walkMin(T.dist(s, r)), kind, r.id === pick ? "내가 고른 곳" : "일정 후보", w, i));
     const extra = meal ? (s.meal.extra || []).map((x) => `<li class="memo"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.ja || x.n)}" target="_blank" rel="noopener noreferrer"><span class="th emo" aria-hidden="true">🏮</span><span class="nm"><b>${esc(x.n)}</b><small>${esc(x.w || "")}</small><span class="meta"><span class="tag">맛집 지도에 없는 곳</span></span></span><span class="nr"><span>구글 지도 ↗</span></span></a></li>`) : [];
-    const others = list.filter((x) => x.r.id !== pick);
+    const others = list.filter((x) => x.r.id !== pick).map((x) => [shut(x.r) ? 1 : 0, x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
     const html = (xs) => xs.map((x) => rowHtml(day, x.r, at, x.walk, kind, "", "", i));
     const easy = others.filter((x) => !x.book && x.snack !== false), food = others.filter((x) => !x.book && x.snack === false), book = others.filter((x) => x.book);
     const shown = html(easy.slice(0, SHOW)), rest = html(easy.slice(SHOW));
     const n = optRows.length + easy.length;
-    const sub = meal ? `${KIND[s.meal.kind]} ${esc(at)}에 들어갈 수 있는 곳` : s.eat ? "저녁을 여기서 먼저 먹는다면" : `${esc(at)}쯤 들르기 좋은 카페·간식`;
+    const sub = late ? `지금 ${T.hm(atNow)} 기준이에요. 영업이나 주문이 끝난 곳은 뒤에 있어요` : meal ? `${KIND[s.meal.kind]} ${esc(at)}에 들어갈 수 있는 곳` : s.eat ? "저녁을 여기서 먼저 먹는다면" : `${esc(at)}쯤 들르기 좋은 카페·간식`;
     const empty = meal && !easy.length ? `<p class="none">${optRows.length ? "일정 후보 말고는 " : ""}이 시각에 걸어서 ${walk}분 안에 영업하는 곳을 찾지 못했어요.${walk < 15 ? ` <button type="button" class="linkbtn" data-walk="15">15분까지 넓히기</button>` : ""}</p>` : "";
     return `<section class="grp${meal ? " meal" : ""}" id="g-${day.d}-${i}" data-i="${i}" aria-labelledby="h-${day.d}-${i}">
       <h2 id="h-${day.d}-${i}" tabindex="-1"><span class="no" aria-label="지도 ${stopNos(day).get(i)}번">${stopNos(day).get(i)}</span><span class="t">${esc(s.t)}</span><span class="nm">${esc(s.n)}</span><span class="cnt">${n}곳</span></h2>
@@ -122,7 +137,10 @@
       if (!s.meal && !s.eat && !list.length) return "";
       return groupHtml(day, s, i, list);
     }).join("");
-    return parts || `<p class="none">이날 동선 근처에 영업하는 곳을 못 찾았어요.</p>`;
+    // 그날 마지막 식사 시간이 지났으면 늦게까지 하는 곳은 호텔 근처에서
+    const last = day.stops.filter((s) => s.meal).pop();
+    const over = day.sleep && day.d === todayJst && last && mins(last.e || last.t) <= nowMin;
+    return (over ? `<a class="late-link card" href="near.html">${icon("moon")}<span>오늘 식사 일정은 끝났어요. <b>호텔 근처에서 지금 여는 곳 보기</b></span></a>` : "") + parts || `<p class="none">이날 동선 근처에 영업하는 곳을 못 찾았어요.</p>`;
   }
   function tabsHtml() {
     return IT.days.map((d) => `<button type="button" role="tab" aria-selected="${d.d === cur}" aria-controls="rtList" data-day="${d.d}" style="--t:${d.tone}"><b>${label(d.d)}</b><small>${BY ? total(d) + "곳" : esc(d.city)}</small></button>`).join("");
@@ -136,6 +154,7 @@
       <div class="rt-bar"><div class="wrap"><div class="rt-days" role="tablist" aria-label="날짜">${tabsHtml()}</div>
         <div class="rt-ctrl"><span id="walkLbl">걸어서</span><div class="seg" role="group" aria-labelledby="walkLbl">${WALKS.map((w) => `<button type="button" data-walk="${w}" aria-pressed="${w === walk}">${w}분</button>`).join("")}</div>
         <a class="to-trip" href="trip.html#${focusStop != null ? `s-${cur}-${focusStop}` : `day-${cur}`}">${icon("cal")}이날 일정</a></div></div></div>
+      ${T.changedCourse(localStorage, cur) ? `<p class="swapped wrap">상세계획에서 이날 코스를 바꿔 뒀어요. 여기는 원래 일정 기준이에요. <a href="plan.html#d-${cur}">바꾼 코스 보기</a></p>` : ""}
       <div class="rt-grid wrap">
         <div class="rt-mapcol"><div class="rt-map card" id="rtMap" role="region" aria-label="${esc(label(cur))} 동선과 맛집 지도"></div>
           <p class="rt-legend"><span class="lg stop">1</span>일정 순서 <span class="lg food">🍜</span>맛집 · 핀을 누르면 목록으로</p>
@@ -278,13 +297,14 @@
     groupsCache.clear();
     render();
     const back = seat && seat.d === cur && document.getElementById("r-" + seat.id);
-    const i = focusStop != null ? focusStop : hashM ? null : nowGroup();
+    const i = focusStop != null ? focusStop : hashM || app.querySelector(".late-link") ? null : nowGroup(); // 식사 일정이 끝난 밤에는 맨 위 '호텔 근처' 안내부터
     focusStop = null;
     if (back) requestAnimationFrame(() => goRow(seat.id, true));
     else if (i != null) requestAnimationFrame(() => goGroup(i, false));
   });
-  setInterval(markNow, 60e3);
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) markNow(); });
+  const everyMin = () => { markNow(); freshChips(); };
+  setInterval(everyMin, 60e3);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) everyMin(); });
   // 뒤로 가기로 되살아난 화면: 맛집지도에서 고른 가게가 바뀌었을 때만 다시 그리고, 누른 줄로 돌아간다
   let picks = "";
   const picksNow = () => { try { return localStorage.getItem("matzip:picks") || ""; } catch (e) { return ""; } };

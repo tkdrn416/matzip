@@ -835,7 +835,7 @@
 
   function tbScore(r, withGoogle) {
     const g = withGoogle && r.google_rating ? `<i class="gsc" title="구글 지도 평점(리뷰 ${fmtN(r.google_reviews || 0)}개)">구글 ${r.google_rating}</i>` : "";
-    if (!r.tabelog_score) return `<span class="tbs none" title="타베로그 점수 미확인">타베로그<b>-</b>${g}</span>`;
+    if (!r.tabelog_score) return g ? `<span class="tbs none">${g}</span>` : ""; // 점수를 모르면 빈 상자를 두지 않는다
     const lvl = r.tabelog_score >= 4 ? "s4" : r.tabelog_score >= 3.7 ? "s3" : r.tabelog_score >= 3.5 ? "s2" : "s1";
     return `<span class="tbs ${lvl}" title="타베로그 점수">타베로그<b>${Number(r.tabelog_score).toFixed(2)}</b>${g}</span>`;
   }
@@ -1083,13 +1083,31 @@
     const c = CAT[r.category] || CAT["기타"];
     return `<div class="dish catfall">${c.emoji} ${esc(r.category)}</div>`;
   }
+  // 점심·저녁 값이 따로 적힌 집은 고른 끼니의 값을 보여 준다(전체 가격은 '자세히'에)
+  function yenOf(r, g) {
+    const s = window.TripLib && mealNow();
+    return (s && TripLib.mealPrice(r, s.meal)) || g.yen;
+  }
+  // 일정에서 이 끼니에 피하라고 한 까닭
+  function avoidHtml(r) {
+    const why = window.TripLib ? TripLib.avoidWhy(mealNow(), r.id) : "";
+    return why ? `<div class="avoidwhy">⚠ ${esc(mealNow().label)}에는 피하세요 · ${esc(why)}</div>` : "";
+  }
+  // 줄인 목록(끼니에 갈 만한 곳)에 남기는 한 줄: 그 시각 영업, 현금만, 예약
+  function shortState(r) {
+    const s = window.TripLib && mealNow();
+    if (!s) return "";
+    const c = TripLib.openChip(r, s.date, toMin(link && link.date === s.date ? link.time : s.time));
+    const cls = { o: "st-open", u: "st-open", w: "st-warn", x: "st-off" }[c.c];
+    return `<div class="cst"><span class="badge ${cls}" title="${esc(c.tt)}">${esc(c.t)}</span>${(r.tags || []).includes("현금만") ? '<span class="badge">💴 현금만</span>' : ""}${r.reservation === "필수" ? '<span class="badge st-warn">예약 필수</span>' : ""}</div>`;
+  }
   function foodText(r, withJa) {
     const g = window.TripLib ? TripLib.glance(r) : { gloss: "", yen: "" };
     const lead = String(r.dish || "").trim().split(/[(\/（]/)[0].trim();
     const leads = !!(g.gloss && lead && g.gloss.startsWith(lead));
     return (leads ? "" : dishLine(r, withJa))
       + (g.gloss ? `<div class="serves">${esc(g.gloss)}</div>` : "")
-      + (g.yen ? `<div class="yen">${esc(g.yen)}</div>` : "");
+      + (yenOf(r, g) ? `<div class="yen">${esc(yenOf(r, g))}</div>` : "");
   }
   function needTag(r) {
     return r && r.dish_unverified ? `<span class="needcheck">확인 필요</span>` : "";
@@ -1110,7 +1128,7 @@
       if (lead && gloss.startsWith(lead)) gloss = gloss.slice(lead.length);
     }
     gloss = gloss.replace(/^[（(]([^）)]+)[）)]/, "$1").replace(/^[\s·,，、.\-—:：]+/, "").trim();
-    const yen = g.yen ? `<span class="menuyen">${esc(g.yen)}</span>` : "";
+    const yen = yenOf(r, g) ? `<span class="menuyen">${esc(yenOf(r, g))}</span>` : "";
     let name = "";
     if (dish) {
       const ja = window.TripLib ? TripLib.pointJa(r) : "";
@@ -1127,7 +1145,7 @@
     if (!window.TripLib) return "";
     const tt = targetTime();
     const marks = TripLib.tripMarks(r); // 날짜 점은 그날 여는지만 본다. 고른 시각의 영업은 위 상태 줄에 있다.
-    return `<span class="tdots">${marks.map((m) => `<i class="td ${m.kind}${m.u ? " u" : ""}" role="img" aria-label="${esc(m.name)}" title="${esc(m.name)}">${m.day}</i>`).join("")}<span class="tdkey" aria-hidden="true"><i class="open">영업</i><i class="closed">휴무</i><i class="check">모름</i></span></span>`;
+    return `<span class="tdots">${marks.map((m) => `<i class="td ${m.kind}${m.u ? " u" : ""}" role="img" aria-label="${esc(m.name)}" title="${esc(m.name)}">${m.day}</i>`).join("")}<span class="tdkey" aria-hidden="true"><i class="open">영업</i>${marks.some((m) => m.u && m.kind === "open") ? '<i class="open u" title="평소엔 여는 날 · 연말 공지는 못 찾음">평소</i>' : ""}<i class="closed">휴무</i><i class="check">모름</i></span></span>`;
   }
   function factsHtml(r, withDots) {
     if (!window.TripLib) return "";
@@ -1674,6 +1692,8 @@
     tripRad = state.tripDay && dayById(state.tripDay) ? computeTripRad(dayById(state.tripDay)) : null;
     // 1만엔 이하만 볼 때도 점심이 싼 집, 이름으로 찾은 집, 찜, 일정 후보는 남긴다
     const mealKind = (mealNow() || {}).meal;
+    // '갈 만한 곳만' 볼 때는 일정에서 그 끼니에 피하라고 한 집을 뺀다(이름으로 찾거나 찜한 집은 까닭과 함께 보인다)
+    const skip = state.openNow && !state.favOnly && !terms.length ? mealNow() : null;
     const cheapOk = (r) => isCheap() && (!r.price_level || state.favOnly || (state.onlyIds && state.onlyIds.has(r.id)) || (window.TripLib && !TripLib.pricey(r, mealKind))
       || (terms.length && terms.every((t) => norm([r.name_ko, r.name_ja, r.name_en].filter(Boolean).join(" ")).includes(t))));
     let out = R.filter((r) => r.id === state.linked || // 링크로 연 가게는 필터에 걸려도 보인다
@@ -1688,6 +1708,7 @@
       (!state.savory || !(window.TripLib && TripLib.sweetShop(r))) &&
       (!state.walkM || metersFrom(r) <= state.walkM) &&
       (!state.openNow || (state.onlyIds && state.onlyIds.has(r.id)) || openOk(r)) &&
+      !(skip && window.TripLib && TripLib.avoidWhy(skip, r.id)) &&
       (!state.easyWait || easyWait(r)) &&
       (!state.noSmoke || noSmoke(r)) &&
       (!state.strong || (r.evidence || []).length >= 3) &&
@@ -2072,6 +2093,8 @@
           ${state.tripDay && r._trip ? `<div class="tripd">📍 ${esc(r._trip.n)}에서 ${walk(r._trip.d)}</div>` : ""}
           ${sagaRow(r)}
           ${foodText(r)}
+          ${shortState(r)}
+          ${avoidHtml(r)}
           ${factsHtml(r, false)}
           <div class="badges">${cardBadges(r)}</div>
         </div>
@@ -2232,6 +2255,7 @@
       ${photoBlock(r)}
       ${reach}
       ${factsHtml(r)}
+      ${avoidHtml(r)}
       ${pickBtns(r)}
       <div class="pc-btns">${act}<a class="cta nav" href="${esc(dirUrl(r))}" target="_blank" rel="noopener">🧭 길찾기</a><button class="cta more" data-pc="more">📖 자세히</button><button class="cta pc-fav ${fav.has(r.id) ? "on" : ""}" data-pc="fav" aria-label="찜">${fav.has(r.id) ? "♥ 찜함" : "♡ 찜"}</button></div>
       <div class="badges">${badgesHtml(r, 4)}</div>
@@ -3013,7 +3037,10 @@
       const ds = TripLib.dayStatus(r, tt.date, tt.time ? toMin(tt.time) : null);
       if (ds.s === "x") return { s: "off", t: `${md} ${ds.t}` };
       if (ds.s === "w" || ds.s === "q") return { s: "warn", t: `${md} ${ds.t}` };
-      return ds.u ? { s: "open", t: `${md} 평소 ${ds.t} · 연말 공지 못 찾음`, warn: true } : { s: "open", t: `${md} ${ds.t}` };
+      const at = tt.time ? toMin(tt.time) : null, e = at != null ? TripLib.lastCall(r, tt.date, ds, at) : null;
+      if (e && e.lo && toMin(e.lo) <= at) return { s: "off", t: `${md} 주문 끝 · 마지막 주문 ${e.lo}` };
+      const hrs = e ? `${e.open}~${fmtT(toMin(e.close))}${e.lo ? ` · 주문 ~${e.lo}` : ""}` : ds.t;
+      return ds.u ? { s: "open", t: `${md} · 평소 영업 ${hrs} · 연말 공지 못 찾음`, warn: true } : { s: "open", t: `${md} · 영업 ${hrs}` };
     }
     const di = dayInfo(r, tt.date);
     if (!di || di.ivs === null || di.ivs === undefined) return { s: "warn", t: `${md} 영업시간 확인 필요` };

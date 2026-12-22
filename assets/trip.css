@@ -285,6 +285,8 @@ dialog.taxi::backdrop { background: rgb(0 0 0 / 70%); }
 .st { font-weight: 750; font-size: 11.5px; padding: 2px 7px; border-radius: 999px; }
 .st.o { background: color-mix(in srgb, var(--ok) 15%, transparent); color: color-mix(in srgb, var(--ok) 72%, #000); }
 .st.u { background: transparent; color: var(--sub); box-shadow: inset 0 0 0 1px var(--line); }
+.swapped { display: flex; gap: 8px; align-items: flex-start; margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, var(--warn) 14%, transparent); font-size: 14px; line-height: 1.5; }
+.swapped .ic { flex: none; width: 18px; height: 18px; margin-top: 2px; } .swapped a { font-weight: 700; color: inherit; }
 .st.x { background: color-mix(in srgb, var(--no) 14%, transparent); color: var(--no); }
 .st.w, .st.q { background: color-mix(in srgb, var(--warn) 16%, transparent); color: color-mix(in srgb, var(--warn) 58%, #000); }
 @media (prefers-color-scheme: dark) { .st.o { color: var(--ok); } .st.w, .st.q { color: var(--warn); } }

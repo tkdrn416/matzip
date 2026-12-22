@@ -506,7 +506,10 @@
   const byDate = (HOTELS.find((h) => jst >= h.ci && jst < h.co) || HOTELS.filter((h) => h.ci > jst).sort((a, b) => a.ci < b.ci ? -1 : 1)[0] || HOTELS.find((h) => jst === h.co) || HOTELS[0]).id;
   const hid = HOTELS.some((h) => h.id === want) ? want : (slot0 && HOTELS.some((h) => h.id === slot0.hotel) ? slot0.hotel : byDate);
   prepare(hid);
-  useSlot(slot0);
+  // 아침(05~10시)에 그냥 열면 점심이 아니라 아침 목록을 지금 시각으로. 끼니를 직접 골라 두었으면 그대로
+  const dawn = minJ >= 300 && minJ < 600 && H.days.some((d) => d.d === jst) && H.sections.some((s) => s.k === "morning")
+    && (!slot0 || TripLib.slotKey(slot0) === TripLib.slotKey(TripLib.nextMeal({ date: jst, min: minJ })));
+  useSlot(dawn ? null : slot0);
   if (!wantId) S.cat = S.meal ? catForMeal(S.meal) : mealCat(H);
   render();
   if (wantId && findItem(wantId)) { history.replaceState(null, "", "#" + S.hid); openSheet(wantId); }

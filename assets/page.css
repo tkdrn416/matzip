@@ -257,6 +257,7 @@ textarea.memo { width: 100%; min-height: 88px; margin-top: 8px; font: 15px/1.55 
 .mh.osaka { background: #d9480f; }
 .mh .ic { width: 16px; height: 16px; }
 .ms { width: 24px; height: 24px; border-radius: 50%; background: #1a5fd0; color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 800; border: 2px solid #fff; box-shadow: 0 1px 4px #0006; }
+.ms.eat { background: #fff; color: #c23a4b; border: 1.5px solid #c23a4b; font-size: 13px; }
 
 /* ---------- 이날 먹을 곳 (가로 카드) ---------- */
 .meals { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; margin: 0 -14px; padding: 2px 14px 8px; }
@@ -329,10 +330,12 @@ textarea.memo { width: 100%; min-height: 88px; margin-top: 8px; font: 15px/1.55 
 .tdots { display: flex; gap: 3px; margin-top: 6px; flex-wrap: wrap; }
 .tdots i { font-style: normal; min-width: 22px; height: 22px; border-radius: 5px; display: grid; place-items: center; font-size: 11px; font-weight: 800; background: #eee; color: var(--muted); }
 .tdots i.open { background: #e3f3e8; color: #11682e; }
+.tdots i.open.u { background: none; box-shadow: inset 0 0 0 1px #7fb491; }
 .tdots i.closed { background: #eee; color: #3a342c; text-decoration: line-through; }
 .tdots i.check { background: #fff1dc; color: #8a4b00; }
 @media (prefers-color-scheme: dark) {
   .tdots i.open { background: #15301d; color: #86d39b; }
+  .tdots i.open.u { background: none; box-shadow: inset 0 0 0 1px #3f6b4b; }
   .tdots i.closed { background: #2a2724; color: #f4efe6; }
   .tdots i.check { background: #3a2a12; color: #ffd28a; }
 }

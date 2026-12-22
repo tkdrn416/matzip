@@ -84,6 +84,10 @@ IT.days.forEach((day) => {
         assert.notStrictEqual(T.dayStatus(r, day.d, mins(s.eat.at)).s, "x", o.n + " 휴무");
       });
     }
+    if (s.meal && s.meal.kind !== "breakfast") {
+      const why = T.AVOID[day.d + "|" + s.meal.kind] || {};
+      assert.deepStrictEqual(Object.keys(why).sort(), [...(s.meal.avoidIds || [])].sort(), "trip-lib AVOID 와 다름 " + day.d + " " + s.n);
+    }
     ((s.meal && s.meal.avoidIds) || []).forEach((id) => {
       assert.ok(BY.get(id), where(s) + " 피할 곳 " + id);
       assert.ok(!(s.meal.opts || []).some((o) => o.id === id), where(s) + " 피하라면서 후보에 넣음 " + id);

@@ -259,12 +259,12 @@
   function optHtml(day, s, o, mine) {
     const r = BY && BY.get(o.id);
     const m = s.meal || s.eat;
-    const chip = r && T.openChip(r, day.d, mins(m.at));
+    const at = T.judgeMin(day, m.at, jstNow()), chip = r && T.openChip(r, day.d, at);
     const walk = r && s.lat ? T.walkMin(T.dist(s, r)) : null;
     const price = r && T.priceRange(r, s.eat ? "dinner" : m.kind);
     const file = REV[o.id] && REV[o.id].files && REV[o.id].files[0];
     const thumb = file ? `<img class="th" src="${esc(file)}" alt="" loading="lazy">` : `<span class="th emo" aria-hidden="true">${emoji(r && r.category)}</span>`;
-    return `<li class="opt${o.warn ? " warn" : ""}${mine ? " mine" : ""}"><a href="${esc(T.placeHref(o.id, day.d, m.at, s.eat ? "dinner" : m.kind))}" title="맛집 지도에서 보기">${thumb}
+    return `<li class="opt${o.warn ? " warn" : ""}${mine ? " mine" : ""}"><a href="${esc(T.placeHref(o.id, day.d, T.hm(at), s.eat ? "dinner" : m.kind))}" title="맛집 지도에서 보기">${thumb}
       <span class="ot"><b>${esc(o.n)}</b>${r && r.dish ? `<span class="dish">${esc(r.dish)}</span>` : ""}
       <span class="meta">${mine ? '<span class="mine-tag">내가 고른 곳</span>' : ""}${chip ? `<span class="st ${chip.c}" title="${esc(chip.tt)}">${esc(chip.t)}</span>` : ""}${walk != null ? `<span>${m.near ? esc(m.near) + "에서 " : "걸어서 "}${walk}분</span>` : ""}${price ? `<span>${esc(price)}</span>` : ""}${r && (r.tags || []).includes("현금만") ? '<span class="cash">현금만</span>' : ""}${r && r.smoking === "흡연가능" ? "<span>담배 피우는 곳</span>" : ""}${o.w ? `<span class="why">${telNw(esc(o.w))}</span>` : ""}</span></span></a></li>`;
   }
@@ -294,10 +294,11 @@
       ...(m.extra || []).map((x) => `<li class="opt"><a href="${esc(gmapSearch(x.ja || x.n))}" target="_blank" rel="noopener noreferrer"><span class="th emo" aria-hidden="true">🏮</span>
         <span class="ot"><b>${esc(x.n)}</b><span class="meta"><span class="why">${esc(x.w)}</span><span>구글 지도 ↗</span></span></span></a></li>`),
     ].join("");
-    if (s.eat) return `<div class="meal-h"><b>여기서 먼저 먹는다면</b><span>${esc(m.at)} 기준 영업${BY ? "" : " · 불러오는 중"}</span></div>
+    const atTxt = T.hm(T.judgeMin(day, m.at, jstNow())), base = atTxt === m.at ? `${esc(m.at)} 기준 영업` : `지금 ${atTxt} 기준`;
+    if (s.eat) return `<div class="meal-h"><b>여기서 먼저 먹는다면</b><span>${base}${BY ? "" : " · 불러오는 중"}</span></div>
       ${m.w ? `<p class="eat-w">${rich(m.w)}</p>` : ""}<ul class="opts">${rows}</ul>`;
     const ate = early && early.eat.opts.find((o) => { try { return T.loadPicks(localStorage)[T.slotKey(T.slotOn(day.d, m.kind))] === o.id; } catch (e) { return false; } });
-    return `${ate ? `<p class="eat-w">저녁은 <b>${esc(early.eat.at)} ${esc(ate.n)}</b>로 골랐어요. 아래는 더 먹고 싶거나 못 들어갔을 때예요.</p>` : ""}<div class="meal-h"><b>${KIND[m.kind]} 후보</b><span>${esc(m.at)} 기준 영업${BY ? "" : " · 불러오는 중"}</span></div>
+    return `${ate ? `<p class="eat-w">저녁은 <b>${esc(early.eat.at)} ${esc(ate.n)}</b>로 골랐어요. 아래는 더 먹고 싶거나 못 들어갔을 때예요.</p>` : ""}<div class="meal-h"><b>${KIND[m.kind]} 후보</b><span>${base}${BY ? "" : " · 불러오는 중"}</span></div>
       <ul class="opts">${rows}</ul>
       ${day.stops.find((x) => x.meal) === s ? '<p class="st-key">‘~20:30’은 닫는 시각, ‘주문 ~20:30’은 마지막 주문이에요. ‘평소’가 붙으면 연말 영업 공지를 못 찾은 곳이니 가기 전에 전화해 봐요.</p>' : ""}
       ${m.avoid ? `<p class="avoid">${icon("warn")}<span>${rich(m.avoid)}</span></p>` : ""}
@@ -356,6 +357,7 @@
         <button type="button" class="credit" data-shot="${day.hero}" aria-label="사진 정보"></button>
       </header>
       ${facts(day)}
+      ${T.changedCourse(localStorage, day.d) ? `<p class="swapped">${icon("route")}<span>상세계획에서 이날 코스를 바꿔 뒀어요. 여기는 원래 일정이에요. <a href="plan.html#d-${day.d}">바꾼 코스 보기</a></span></p>` : ""}
       <p class="route-line">${icon("route")} ${esc(day.route)}</p>
       <div class="day-grid">
         <div class="day-main">
@@ -792,9 +794,13 @@
     const idx = IT.days.indexOf(day);
     const left = (t) => { const d = mins(t) - st.now.min; return d < 60 ? `${d}분 뒤` : `${Math.floor(d / 60)}시간${d % 60 ? ` ${d % 60}분` : ""} 뒤`; };
     // 다음이 정해진 시각에 떠나는 열차·배면 도착 시각보다 출발 시각이 중요하다
-    const nxText = (s) => (s.go && s.go.t && mins(s.go.t) > st.now.min
-      ? `${esc(s.go.t)} 출발 → ${esc(shortName(s))} · ${left(s.go.t)}`
-      : `${esc(s.t)} ${esc(shortName(s))} · ${left(s.t)}`);
+    // 걸어가거나 지하철로 가면 도착 시각이 아니라 지금 있는 곳에서 나설 시각을 센다
+    const nxText = (s) => {
+      if (s.go && s.go.t && mins(s.go.t) > st.now.min) return `${esc(s.go.t)} 출발 → ${esc(shortName(s))} · ${left(s.go.t)}`;
+      const lv = T.leaveAt(s), nm = `${esc(s.t)} ${esc(shortName(s))}${s.go && s.go.why ? ` (${esc(s.go.why)})` : ""}`;
+      if (lv == null) return `${nm} · ${left(s.t)}`;
+      return `${nm} · ${lv > st.now.min ? `${T.hm(lv)}에는 나서요 · ${left(T.hm(lv))}` : "나설 시간이에요"}`;
+    };
     let text = cur ? `지금 <b>${esc(cur.n)}</b>${(st.also || []).map((i) => ` · ${esc(day.stops[i].n)}`).join("")}${nx ? `<span class="nx">다음 ${nxText(nx)}</span>` : ""}`
       : nx ? `다음 <b>${nxText(nx)}</b>` : `오늘 일정 끝${IT.days[idx + 1] ? ` · 내일 ${esc(IT.days[idx + 1].stops[0].t)} ${esc(shortName(IT.days[idx + 1].stops[0]))}` : " · 조심히 들어가요"}`;
     const tm = st.bed && (st.next >= 0 ? { d: day, i: st.next } : IT.days[idx + 1] && { d: IT.days[idx + 1], i: 0 });

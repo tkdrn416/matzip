@@ -1,0 +1,105 @@
+/* 여행 중 순간 검사: 계획보다 늦거나 이른 시각에 열어도 지금 기준으로 맞게 보이는지.
+   주문이 끝난 집, 나설 시각, 아침의 호텔 근처, 일정에서 피하라고 한 집, 연말 공지가 없는 집, 고른 식사가 있는 날의 지도를 본다.
+   로컬 정적 서버와 크롬이 필요하다. CHROME_PATH 로 크롬을 지정한다. */
+const assert = require("assert");
+const http = require("http");
+const fs = require("fs");
+const path = require("path");
+const { execFileSync } = require("child_process");
+
+const ROOT = path.resolve(__dirname, "..");
+const which = (bin) => { try { return execFileSync("which", [bin], { encoding: "utf8" }).trim(); } catch (e) { return ""; } };
+const CHROME = process.env.CHROME_PATH || which("google-chrome") || which("google-chrome-stable") || which("chromium") || which("chromium-browser");
+if (!CHROME) { console.error("chrome not found"); process.exit(1); }
+const TYPES = { ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".html": "text/html; charset=utf-8", ".json": "application/json", ".png": "image/png", ".webp": "image/webp", ".jpg": "image/jpeg", ".svg": "image/svg+xml" };
+const server = http.createServer((req, res) => {
+  const url = decodeURIComponent((req.url || "/").split("?")[0]);
+  const file = path.normalize(path.join(ROOT, url === "/" ? "/index.html" : url));
+  if (!file.startsWith(ROOT) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); res.end("no"); return; }
+  res.writeHead(200, { "content-type": TYPES[path.extname(file)] || "application/octet-stream", "cache-control": "no-store" });
+  fs.createReadStream(file).pipe(res);
+});
+const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
+
+async function main() {
+  await new Promise((ok) => server.listen(0, "127.0.0.1", ok));
+  const base = "http://127.0.0.1:" + server.address().port;
+  const browser = await require("puppeteer-core").launch({ executablePath: CHROME, headless: "new", args: ["--no-sandbox", "--disable-dev-shm-usage"] });
+  const errors = [];
+  async function open(ctx, w, h, url, at) {
+    const page = await ctx.newPage();
+    if (at) await page.evaluateOnNewDocument((t) => { const D = Date, off = new D(t).getTime() - D.now(); window.Date = class extends D { constructor(...a) { if (a.length) super(...a); else super(D.now() + off); } static now() { return D.now() + off; } }; }, at);
+    page.on("pageerror", (e) => errors.push(url + " " + e));
+    await page.setViewport({ width: w, height: h, deviceScaleFactor: 1, hasTouch: w < 900, isMobile: w < 900 });
+    await page.evaluateOnNewDocument(() => {
+      if (navigator.serviceWorker) navigator.serviceWorker.register = () => new Promise(() => {});
+      localStorage.setItem("matzip:helped", "1");
+    });
+    await page.setRequestInterception(true);
+    page.on("request", (r) => (r.url().startsWith(base) ? r.continue() : r.abort()));
+    await page.goto(base + url, { waitUntil: "load", timeout: 60000 });
+    return page;
+  }
+  const on = async (w, url, at, fn) => { const ctx = await browser.createBrowserContext(); try { await fn(await open(ctx, w, 844, url, at)); } catch (e) { e.message = url + " " + (at || "") + ": " + e.message; throw e; } finally { await ctx.close(); } };
+  const ready = (p, sel) => p.waitForFunction((s) => document.querySelector(s), { timeout: 12000 }, sel);
+  const bar = (p) => ready(p, ".now-bar .now-t").then(() => p.$eval(".now-bar .now-t", (e) => e.textContent));
+  const phone = (url, at, fn) => on(390, url, at, fn);
+  try {
+    await Promise.all([
+      // 주문이 끝난 집은 '주문 끝'으로, 뒤에. 링크는 지금 시각으로
+      phone("/route.html?now=2026-12-27T20:10", "", async (p) => {
+        await ready(p, "#r-9-kyoto-003, [id$='-kyoto-003']");
+        const v = await p.evaluate(() => { const li = document.querySelector("[id$='-kyoto-003']"), g = li.closest(".grp"); return { t: li.querySelector(".st").textContent, href: li.querySelector("a").getAttribute("href"), sub: g.querySelector(".sub").textContent, opts: [...g.querySelectorAll(".rows")[0].children].filter((x) => /일정 후보/.test(x.textContent)).map((x) => x.querySelector(".st").className) }; });
+        assert.strictEqual(v.t, "주문 끝"); assert.ok(v.href.includes("T20:10&meal=dinner"), v.href); assert.ok(v.sub.includes("20:10"), v.sub);
+        assert.strictEqual(v.opts[v.opts.length - 1], "st x", v.opts.join());
+      }),
+      phone("/trip.html?now=2026-12-27T20:10", "", async (p) => {
+        await p.waitForFunction(() => [...document.querySelectorAll('.opt a[href*="kyoto-003"] .st')].some((e) => e.textContent === "주문 끝"), { timeout: 12000 });
+      }),
+      // 저녁까지 끝난 밤에는 호텔 근처로 안내
+      phone("/route.html?now=2026-12-28T21:30", "", async (p) => { await ready(p, "[id$='-osaka-026'] .st, .grp"); await ready(p, '.late-link[href="near.html"]'); }),
+      phone("/route.html?now=2026-12-28T19:50", "", async (p) => { await ready(p, ".grp .rows li[id]"); assert.strictEqual(await p.$(".late-link"), null); }),
+      // 위쪽 띠: 도착 시각이 아니라 나설 시각
+      phone("/trip.html?now=2026-12-31T13:05", "", async (p) => { const t = await bar(p); assert.ok(t.includes("13:15에는 나서요 · 10분 뒤") && t.includes("14:05 라피트"), t); }),
+      phone("/trip.html?now=2026-12-31T13:18", "", async (p) => { const t = await bar(p); assert.ok(t.includes("나설 시간이에요"), t); }),
+      phone("/trip.html?now=2026-12-29T13:32", "", async (p) => { const t = await bar(p); assert.ok(t.includes("13:35에는 나서요 · 3분 뒤"), t); }),
+      // 아침에 연 호텔 근처는 아침 목록, 끼니를 골라 두었으면 그 끼니
+      ...["2026-12-28T07:10:00+09:00", "2026-12-30T07:45:00+09:00"].map((at) => phone("/near.html", at, async (p) => {
+        await ready(p, "#cats [aria-pressed=true]");
+        assert.deepStrictEqual(await p.evaluate(() => [document.querySelector("#cats [aria-pressed=true]").dataset.cat, !!document.querySelector(".mealnow")]), ["morning", false]);
+      })),
+      // 지도: 일정에서 피하라고 한 집은 끼니 목록에서 빠지고, 카드에는 까닭이 나온다
+      phone("/#kyoto-005", "2026-12-27T18:40:00+09:00", async (p) => { await ready(p, "#pcard .avoidwhy"); }),
+      phone("/", "2026-12-27T18:40:00+09:00", async (p) => { await ready(p, "#list .item"); assert.strictEqual(await p.$('#list .item[data-id="kyoto-005"]'), null); assert.ok(await p.$('#list .item[data-id="kyoto-003"]')); }),
+      // 줄인 점심 목록에도 영업과 현금만이 보이고, 가이유칸 옆 푸드코트를 알려 준다
+      phone("/", "2026-12-29T12:40:00+09:00", async (p) => {
+        await ready(p, "#list .item"); await p.evaluate(() => document.querySelector('#viewSeg [data-view="list"]').click()); await wait(300);
+        const v = await p.evaluate(() => ({ note: document.querySelector("#list .note").textContent, cst: [...document.querySelectorAll("#list .cst")].map((e) => [e.offsetHeight > 0, e.textContent]) }));
+        assert.ok(v.note.includes("푸드코트") && v.cst.length && v.cst.every((x) => x[0]) && v.cst[0][1].includes("평소") && v.cst[0][1].includes("현금만"), JSON.stringify(v));
+      }),
+      // 고른 시각의 영업 구간과 마지막 주문, 그 끼니의 가격
+      phone("/?at=2026-12-27T12:40&meal=lunch#kyoto-169", "", async (p) => { await ready(p, "#pcard .menuyen"); const t = await p.$eval("#pcard", (e) => e.textContent); assert.ok(t.includes("점심 2,000~3,000엔") && t.includes("영업 11:00~22:00 · 주문 ~21:00") && !t.includes("15,000엔"), t); }),
+      // 연말 공지가 없는 점심을 고르면 상세계획에도 테두리 칩과 안내, 그날 관광지 지도는 그대로
+      phone("/?at=2026-12-31T11:45&meal=lunch#osaka-095", "2026-12-31T11:00:00+09:00", async (p) => {
+        await ready(p, "#pcard [data-act=pick]"); await p.evaluate(() => document.querySelector("#pcard [data-act=pick]").click()); await wait(200);
+        await p.goto(base + "/plan.html#d-2026-12-31", { waitUntil: "load" });
+        await ready(p, "#dayMeals .td"); await ready(p, "#mini .ms.eat");
+        const v = await p.evaluate(() => ({ u: [...document.querySelectorAll("#dayMeals .td.u")].map((e) => e.textContent).join(), t: document.getElementById("dayMeals").textContent, pins: document.querySelectorAll("#mini .mp").length }));
+        assert.strictEqual(v.u, "29,30,31"); assert.ok(v.t.includes("연말 공지는 못 찾았어요")); assert.ok(v.pins >= 3, "관광지 핀 " + v.pins);
+      }),
+      // 비 오는 날 링크는 실내 코스로, 바꾸면 여행 일정에 알린다
+      phone("/plan.html#d-2026-12-30", "2026-12-30T09:00:00+09:00", async (p) => {
+        await ready(p, "[data-variant=indoor]"); await p.evaluate(() => document.querySelector("[data-variant=indoor]").click());
+        await ready(p, "[data-save-course]"); assert.ok((await p.$eval(".course-overview", (e) => e.textContent)).includes("실내"));
+        await p.evaluate(() => document.querySelector("[data-save-course]").click()); await wait(200);
+        for (const u of ["/trip.html", "/route.html"]) { await p.goto(base + u, { waitUntil: "load" }); await ready(p, '.swapped a[href="plan.html#d-2026-12-30"]'); }
+      }),
+    ]);
+    assert.deepStrictEqual(errors, []);
+    console.log("moments ok");
+  } finally {
+    await browser.close();
+    server.close();
+  }
+}
+main().catch((e) => { console.error(e); process.exit(1); });

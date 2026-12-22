@@ -430,6 +430,29 @@ assert.strictEqual(T.priceText("저녁 6,000~7,999엔 (타베로그, 리뷰 집�
 assert.strictEqual(T.priceText("에비텐 우동 1,400엔 · 가케 우동 850엔"), "에비텐 우동 1,400엔 · 가케 우동 850엔");
 assert.ok(T.dayNote(T.slotOn("2026-12-31", "lunch")).includes("오미소카"));
 assert.strictEqual(T.dayNote(T.slotOn("2026-12-28", "lunch")), "");
+assert.ok(T.dayNote(T.slotOn("2026-12-29", "lunch")).includes("푸드코트"));
+{ // 가격: 구간이 없으면 적힌 메뉴 값에서, 고른 끼니 값이 따로 있으면 그것만
+  const p = (price_note, price_level, kind) => T.priceRange({ price_note, price_level }, kind);
+  assert.strictEqual(p("크로켓 250엔 · 멘치카츠 500엔 (2026년 3월)", 1, "lunch"), "250~500엔");
+  assert.strictEqual(p("1,000엔 이하", 1, "lunch"), "~1,000엔");
+  assert.strictEqual(p("~999엔 (가게 기준) · 시오소바 1,200엔, 특선 1,680엔", 1), "~1,680엔");
+  assert.strictEqual(p("1,000엔 안팎", 1), "약 1,000엔");
+  assert.strictEqual(p("세트 약 1,600엔대~", 2), "약 1,600엔~");
+  assert.strictEqual(p("22,000엔~ (코스)", 4, "dinner"), "10,000엔~");
+  assert.strictEqual(p("포장 과자 (가격은 현장 확인)", 1), "~2,000엔");
+  const two = { price_note: "점심 2,000~2,999엔 / 저녁 10,000~14,999엔", price_level: 4 };
+  assert.strictEqual(T.mealPrice(two, "lunch"), "점심 2,000~3,000엔");
+  assert.strictEqual(T.mealPrice(two, "dinner"), "저녁 10,000~15,000엔");
+  assert.strictEqual(T.mealPrice({ price_note: "1,000~1,999엔", price_level: 1 }, "lunch"), "");
+}
+{ // 나설 시각과 '지금' 기준 영업
+  assert.strictEqual(T.leaveAt({ t: "13:40", go: { m: "walk", min: 10, leave: "13:15" } }), 795);
+  assert.strictEqual(T.leaveAt({ t: "13:40", go: { m: "walk", min: 10 } }), 810);
+  assert.strictEqual(T.leaveAt({ t: "13:40", go: { m: "train", t: "13:05", min: 35 } }), null);
+  assert.strictEqual(T.judgeMin({ d: "2026-12-27" }, "19:00", { date: "2026-12-27", min: 1210 }), 1210);
+  assert.strictEqual(T.judgeMin({ d: "2026-12-27" }, "19:00", { date: "2026-12-27", min: 600 }), 1140);
+  assert.strictEqual(T.judgeMin({ d: "2026-12-28" }, "19:00", { date: "2026-12-27", min: 1210 }), 1140);
+}
 const hintCall = { id: "kyoto-152", phone: "075-746-5556", reservation: "권장", name_ko: "주라쿠다이" };
 assert.strictEqual(Array.from(T.callTargets([kobeCall, hintCall], { chosen: true, saved: ["kyoto-152"] }), (r) => r.id).join(","), "kyoto-152");
 assert.strictEqual(T.callTargets([hintCall]).length, 0);
@@ -611,6 +634,7 @@ console.log("tripmeal ok", S.length, "streets", tiles.length, "tiles");
   assert.deepStrictEqual({ ...T.openChip(rich[4], "2026-12-28", 19 * 60 + 45) }.t, "주문 ~21:30");
   assert.strictEqual(T.openChip(rich[4], "2026-12-29", 19 * 60 + 45).t, "평소 주문 ~21:30");
   assert.strictEqual(T.openChip(rich[4], "2026-12-28", 21 * 60).c, "w");
+  assert.deepStrictEqual([T.openChip(rich[4], "2026-12-28", 21 * 60 + 30).t, T.openChip(rich[4], "2026-12-28", 21 * 60 + 30).c], ["주문 끝", "x"]);
   // '연말 휴무 미공지'는 휴무가 아니다. 휴무 칸의 '연말연시'는 휴무다
   assert.strictEqual(T.dayStatus({ hours_week: all, hours_note: "연말 휴무 미공지" }, "2026-12-30").s, "o");
   assert.strictEqual(T.dayStatus({ hours_week: all, closed: "일요일·연말연시" }, "2026-12-30").s, "w");
