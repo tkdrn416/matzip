@@ -160,6 +160,15 @@ async function main() {
     assert.strictEqual(await page.evaluate(() => document.getElementById("taxiCard").open), false);
     assert.ok(await page.evaluate(() => document.querySelectorAll('.stop [data-taxi]').length) >= 4, "호텔 일정 택시 버튼");
     await shot(page, "trip-now.png");
+    // 접근성(axe-core): 라이트·다크 모두 위반 없음
+    async function axeRun(pg) {
+      await pg.addScriptTag({ path: require.resolve("axe-core/axe.min.js") });
+      return pg.evaluate(async () => (await window.axe.run(document, { resultTypes: ["violations"] })).violations.map((v) => `${v.id} ${v.nodes.length} ${v.nodes[0].target.join(" ")}`));
+    }
+    assert.deepStrictEqual(await axeRun(page), [], "axe light");
+    await page.emulateMediaFeatures([{ name: "prefers-color-scheme", value: "dark" }]);
+    assert.deepStrictEqual(await axeRun(page), [], "axe dark");
+    await page.emulateMediaFeatures([{ name: "prefers-color-scheme", value: "light" }]);
     // 큰 지도: 열고 뒤로 가기로 닫는다
     await page.browserContext().overridePermissions(base, ["geolocation"]);
     await page.setGeolocation({ latitude: 34.6525, longitude: 135.5063 });

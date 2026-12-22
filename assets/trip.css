@@ -65,14 +65,14 @@ html:has(body.has-now) { scroll-padding-top: calc(var(--nowh, 41px) + 71px); }
 .glance { display: grid; gap: 10px; }
 .glance a { display: grid; grid-template-columns: 84px 1fr auto; gap: 14px; align-items: center; padding: 10px 14px 10px 10px; text-decoration: none; }
 .glance img { width: 84px; height: 84px; object-fit: cover; border-radius: 12px; display: block; background: var(--soft); }
-.glance .no { font-size: 12px; font-weight: 800; color: var(--t); letter-spacing: .04em; }
+.glance .no { font-size: 12px; font-weight: 800; color: color-mix(in srgb, var(--t) 78%, #000); letter-spacing: .04em; }
 .glance b { display: block; font-size: 17px; letter-spacing: -0.03em; line-height: 1.3; margin: 1px 0 3px; }
 .glance .hl { color: var(--sub); font-size: 13px; }
 .glance i { font-style: normal; color: var(--faint); font-size: 22px; }
 .glance a.is-today { outline: 2px solid var(--t); outline-offset: -2px; }
 @media (min-width: 900px) {
   .glance { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
-  .glance a { grid-template-columns: 1fr; padding: 8px 8px 14px; align-items: start; gap: 10px; }
+  .glance a { grid-template-columns: 1fr; padding: 8px 8px 14px; align-items: start; align-content: start; gap: 10px; }
   .glance img { width: 100%; height: auto; aspect-ratio: 4 / 3; }
   .glance a > span { padding: 0 6px; }
   .glance i { display: none; }
@@ -115,6 +115,7 @@ html:has(body.has-now) { scroll-padding-top: calc(var(--nowh, 41px) + 71px); }
 .day-hero h2 { margin: 10px 0 4px; font-size: clamp(28px, 7.5vw, 40px); line-height: 1.08; letter-spacing: -0.04em; font-weight: 850; }
 .day-hero .date { margin: 0; font-size: 14.5px; opacity: .92; }
 .day-hero .credit { position: absolute; right: 10px; top: 10px; z-index: 2; border: 0; background: #0006; color: #fff; width: 30px; height: 30px; border-radius: 50%; font-size: 14px; cursor: pointer; }
+.day-hero .credit::before { content: "i"; }
 @media (min-width: 720px) { .day-hero { min-height: 340px; } }
 
 .facts { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
@@ -162,7 +163,7 @@ html:has(.mapcard.is-big) { overflow: hidden; }
 .mkw { display: flex; align-items: center; justify-content: center; }
 .mk { width: 26px; flex: none; white-space: nowrap; height: 26px; border-radius: 50%; background: var(--tone); color: #fff; font: 800 12px/22px var(--font); text-align: center; border: 2px solid #fff; box-shadow: 0 2px 6px #0005; font-variant-numeric: tabular-nums; }
 .mk.wide { width: auto; min-width: 26px; padding: 0 6px; border-radius: 13px; }
-.mk.hotel { background: #fff; color: var(--tone); border-color: var(--tone); }
+.mk.hotel { background: #fff; color: color-mix(in srgb, var(--tone) 78%, #000); border-color: var(--tone); }
 .mk.on { transform: scale(1.25); box-shadow: 0 0 0 4px color-mix(in srgb, var(--tone) 35%, transparent), 0 2px 6px #0005; }
 .leaflet-tooltip.mkl { background: var(--card); color: var(--ink); border: 0; box-shadow: 0 1px 4px #0003; font: 600 11.5px/1.2 var(--font); padding: 3px 6px; border-radius: 6px; }
 .leaflet-tooltip.mkl::before { display: none; }
@@ -175,7 +176,7 @@ html:has(.mapcard.is-big) { overflow: hidden; }
 .flow li { flex: none; display: flex; align-items: center; gap: 4px; }
 .flow a { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px 6px 6px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); text-decoration: none; font-size: 13px; white-space: nowrap; }
 .flow a span { width: 20px; height: 20px; border-radius: 50%; background: var(--tone); color: #fff; font: 800 11px/20px var(--font); text-align: center; }
-.flow .via { color: var(--faint); font-size: 11.5px; display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; }
+.flow .via { color: var(--sub); font-size: 11.5px; display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; }
 .flow .via .ic { width: 14px; height: 14px; }
 
 /* ---------- 타임라인 */
@@ -187,7 +188,7 @@ html:has(.mapcard.is-big) { overflow: hidden; }
 .when small { color: var(--sub); font-size: 12px; }
 .dot { position: absolute; left: 56px; top: 14px; width: 24px; height: 24px; border-radius: 50%; background: var(--tone); color: #fff; font: 800 11.5px/24px var(--font); text-align: center; box-shadow: 0 0 0 4px var(--bg); z-index: 1; }
 .dot.plain { width: 14px; height: 14px; left: 61px; top: 19px; background: var(--card); border: 3px solid var(--tone); }
-.dot.hotel { background: var(--card); color: var(--tone); border: 2px solid var(--tone); line-height: 20px; }
+.dot.hotel { background: var(--card); color: color-mix(in srgb, var(--tone) 78%, #000); border: 2px solid var(--tone); line-height: 20px; }
 .stop { margin: 8px 0; }
 .stop .body { min-width: 0; }
 .stop .card { overflow: hidden; }
@@ -272,7 +273,7 @@ dialog.taxi::backdrop { background: rgb(0 0 0 / 70%); }
 .st.w, .st.q { background: color-mix(in srgb, var(--warn) 16%, transparent); color: var(--warn); }
 .opt.warn a { background: color-mix(in srgb, var(--warn) 10%, var(--soft)); }
 .opt.mine a { outline: 2px solid var(--tone); outline-offset: -2px; }
-.opt .mine-tag { color: var(--tone); font-weight: 800; }
+.opt .mine-tag { color: color-mix(in srgb, var(--tone) 78%, #000); font-weight: 800; }
 .avoid { margin: 10px 0 0; font-size: 13px; color: var(--sub); display: flex; gap: 7px; }
 .avoid .ic { color: var(--warn); width: 16px; height: 16px; margin-top: 2px; }
 .skel { height: 74px; border-radius: 14px; background: linear-gradient(90deg, var(--soft), color-mix(in srgb, var(--soft) 60%, var(--card)), var(--soft)); background-size: 200% 100%; animation: sk 1.2s infinite linear; }
@@ -288,7 +289,12 @@ dialog.taxi::backdrop { background: rgb(0 0 0 / 70%); }
 .box th, .box td { padding: 7px 4px; border-bottom: 1px solid var(--line); text-align: right; }
 .box th:first-child, .box td:first-child { text-align: left; color: var(--sub); }
 .box tr:last-child td { border-bottom: 0; font-weight: 800; }
-.box tr:last-child td:nth-child(2) { color: var(--tone); }
+.box tr:last-child td:nth-child(2) { color: color-mix(in srgb, var(--tone) 78%, #000); }
+/* 다크 모드: 날짜 색 글자는 밝게 섞어 읽히게 */
+@media (prefers-color-scheme: dark) {
+  .glance .no { color: color-mix(in srgb, var(--t) 50%, #fff); }
+  .dot.hotel, .opt .mine-tag, .box tr:last-child td:nth-child(2) { color: color-mix(in srgb, var(--tone) 50%, #fff); }
+}
 .box .foot { margin: 8px 0 0; font-size: 12.5px; color: var(--sub); }
 .links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
 .links a { font-size: 13px; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); text-decoration: none; color: var(--sub); }
@@ -305,7 +311,7 @@ dialog.taxi::backdrop { background: rgb(0 0 0 / 70%); }
 .prep li + li { border-top: 1px solid var(--line); }
 .prep label { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; cursor: pointer; font-size: 14.5px; }
 .prep input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--ok); flex: none; }
-.prep li.done span { color: var(--faint); text-decoration: line-through; }
+.prep li.done span { color: var(--sub); text-decoration: line-through; }
 .endnote { color: var(--sub); font-size: 13px; padding: 24px 0 40px; }
 .endnote a { color: var(--info); }
 

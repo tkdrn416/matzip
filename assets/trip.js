@@ -100,7 +100,7 @@
     const s = dateParts(IT.start), e = dateParts(IT.end);
     const album = IT.days.map((d) => d.hero).join(" ");
     return `<header class="cover">
-      <div class="cover-strip" data-album="${album}">${IT.days.map((d, i) => `<button type="button" data-shot="${d.hero}" aria-label="${esc(d.title)} 사진 크게 보기">
+      <div class="cover-strip" data-album="${album}">${IT.days.map((d, i) => `<button type="button" data-shot="${d.hero}" aria-label="${dateParts(d.d).d} · ${esc(d.title)} 사진 크게 보기">
         <img src="${photoUrl(d.hero)}" alt="${esc((PHOTOS[d.hero] || {}).alt || d.title)}"${i ? ' loading="lazy"' : ""}><span>${dateParts(d.d).d}</span></button>`).join("")}</div>
       <div class="cover-text"><div class="wrap">
         <p class="eyebrow">2026. ${s.m}. ${s.d} (${s.w}) – ${e.m}. ${e.d} (${e.w}) · ${IT.party}명</p>
@@ -201,7 +201,7 @@
     if (!ph.length) return "";
     if (ph.length === 1) {
       const p = PHOTOS[ph[0]];
-      return `<button type="button" class="ph" data-shot="${ph[0]}" aria-label="${esc(p.title)} 사진 크게 보기"><img src="${photoUrl(ph[0])}" alt="${esc(p.alt)}" loading="lazy"><span class="cap">${esc(p.action)}</span></button>`;
+      return `<button type="button" class="ph" data-shot="${ph[0]}" aria-label="${esc(p.action)} · ${esc(p.title)} 사진 크게 보기"><img src="${photoUrl(ph[0])}" alt="${esc(p.alt)}" loading="lazy"><span class="cap">${esc(p.action)}</span></button>`;
     }
     return `<div class="ph duo">${ph.slice(0, 2).map((k) => `<button type="button" data-shot="${k}" aria-label="${esc(PHOTOS[k].title)} 사진 크게 보기"><img src="${photoUrl(k)}" alt="${esc(PHOTOS[k].alt)}" loading="lazy"></button>`).join("")}</div>`;
   }
@@ -312,7 +312,7 @@
       <header class="day-hero">
         <img src="${photoUrl(day.hero)}" alt="${esc(hero.alt || "")}" loading="lazy">
         <div class="txt"><span class="day-no">DAY ${i + 1}</span><h2 id="h-${day.d}">${esc(day.title)}</h2><p class="date">${dayLabel(day.d)} · ${esc(day.city)}</p></div>
-        <button type="button" class="credit" data-shot="${day.hero}" aria-label="사진 정보">i</button>
+        <button type="button" class="credit" data-shot="${day.hero}" aria-label="사진 정보"></button>
       </header>
       ${facts(day)}
       <p class="route-line">${icon("route")} ${esc(day.route)}</p>
@@ -325,7 +325,7 @@
         </div>
         <aside class="day-side">${mapCard(day)}${flow(day)}</aside>
       </div>
-      <nav class="day-foot" aria-label="다른 날">
+      <nav class="day-foot" aria-label="${shortDay(day.d)} 앞뒤 날">
         ${prev ? `<a href="#day-${prev.d}">‹ ${shortDay(prev.d)}<b>${esc(prev.title)}</b></a>` : ""}
         ${next ? `<a class="next" href="#day-${next.d}">${shortDay(next.d)} ›<b>${esc(next.title)}</b></a>` : `<a class="next" href="#prep">준비 ›<b>출발 전 체크</b></a>`}
       </nav>
@@ -709,8 +709,9 @@
     // 가는 길: 다음 장소까지 지금 위치에서(구글 지도가 위치를 쓴다)
     const go = nx && nx.ja ? `<a class="now-go" href="${esc(gmapTo(place(nx), (nx.go && nx.go.m) || "walk"))}" target="_blank" rel="noopener noreferrer">${icon("nav")}<span>가는 길</span></a>` : "";
     if (!bar) {
-      bar = document.createElement("div");
+      bar = document.createElement("aside");
       bar.className = "now-bar";
+      bar.setAttribute("aria-label", "지금 일정");
       document.body.insertBefore(bar, app);
       document.body.classList.add("has-now");
     }
