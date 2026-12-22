@@ -388,12 +388,15 @@
       const k = D.time.indexOf(day.d);
       if (k < 0 || D.weather_code[k] == null) return;
       const hours = {};
-      (H && H.time || []).forEach((t, j) => { if (t.slice(0, 10) === day.d && H.precipitation_probability[j] != null) hours[+t.slice(11, 13)] = H.precipitation_probability[j]; });
+      const pp = (H && H.precipitation_probability) || [];
+      ((H && H.time) || []).forEach((t, j) => { if (t.slice(0, 10) === day.d && pp[j] != null) hours[+t.slice(11, 13)] = pp[j]; });
       // 낮(8~22시) 중 비 확률 50% 이상인 시간대를 묶는다
       const wet = Object.keys(hours).map(Number).filter((h) => h >= 8 && h <= 22 && hours[h] >= 50).sort((x, y) => x - y);
       const runs = [];
       wet.forEach((h) => { const last = runs[runs.length - 1]; if (last && h === last[1] + 1) last[1] = h; else runs.push([h, h]); });
-      out[day.d] = { code: D.weather_code[k], hi: Math.round(D.temperature_2m_max[k]), lo: Math.round(D.temperature_2m_min[k]), pop: D.precipitation_probability_max[k], hours,
+      const pick = (arr) => (arr && arr[k] != null ? arr[k] : null);
+      if (pick(D.temperature_2m_max) == null || pick(D.temperature_2m_min) == null) return;
+      out[day.d] = { code: D.weather_code[k], hi: Math.round(D.temperature_2m_max[k]), lo: Math.round(D.temperature_2m_min[k]), pop: pick(D.precipitation_probability_max), hours,
         rain: runs.map(([a, b2]) => (a === b2 ? `${a}시` : `${a}~${b2 + 1}시`)).join(", ") };
     });
     return Object.keys(out).length ? out : null;
@@ -473,7 +476,8 @@
     btn.disabled = true;
     prog.textContent = "준비하는 중";
     try {
-      if (restLoad) await restLoad;
+      if (!restLoad) loadRestaurants();
+      await restLoad;
       const r = await T.saveForTrip({ photos: tripPhotos(), onTick: (done, total) => { prog.textContent = `저장 ${done}/${total}`; } });
       prog.textContent = T.saveSummary(r, "사진");
     } catch (e) { prog.textContent = "저장을 끝내지 못했어요. 저장 공간과 연결을 확인하고 다시 눌러 주세요."; }
@@ -742,7 +746,8 @@
       if (day && !maps.has(day.d)) initMap(day);
     }), { rootMargin: "400px 0px" });
     document.querySelectorAll(".mapcard").forEach((el) => near.observe(el));
-    loadRestaurants();
+    // 맛집 DB(약 2MB)는 표지 사진을 다 받은 뒤에
+    if (document.readyState === "complete") loadRestaurants(); else window.addEventListener("load", loadRestaurants, { once: true });
     loadWx();
     // 여행 중에 주소 없이 열면 지금 일정으로
     const st = nowState();

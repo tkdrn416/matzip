@@ -52,8 +52,9 @@
 <script src="assets/plan-photos.js"></script>
 <script src="assets/trip.js"></script>
 <script>
+  // 첫 화면(표지 사진)을 먼저 받고 나서 오프라인 저장을 시작한다
   if ("serviceWorker" in navigator && location.protocol === "https:" && window.top === window.self) {
-    navigator.serviceWorker.register("sw.js").catch(() => {});
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
   }
 </script>
 </body>

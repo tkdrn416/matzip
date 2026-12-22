@@ -62,7 +62,7 @@ async function main() {
   const browser = await puppeteer.launch({ executablePath: CHROME, headless: "new", args: ["--no-sandbox", "--disable-dev-shm-usage"] });
   const errors = [];
   const weatherAsked = [];
-  async function open(w, h, query) {
+  async function open(w, h, query, opt) {
     const page = await browser.newPage();
     page.on("pageerror", (err) => errors.push(String(err)));
     await page.setViewport({ width: w, height: h, deviceScaleFactor: 1, hasTouch: w < 900, isMobile: w < 900 });
@@ -70,10 +70,11 @@ async function main() {
       if (navigator.serviceWorker) navigator.serviceWorker.register = () => new Promise(() => {});
     });
     // 바깥 주소(지도 타일·웹폰트)는 받지 않는다
+    if (opt && opt.noWx) await page.evaluateOnNewDocument(() => localStorage.removeItem("matzip:trip-wx"));
     await page.setRequestInterception(true);
     page.on("request", (r) => {
       if (r.url().startsWith(base)) r.continue();
-      else if (r.url().startsWith("https://api.open-meteo.com/")) { weatherAsked.push(r.url()); r.respond({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(forecast()) }); }
+      else if (r.url().startsWith("https://api.open-meteo.com/") && !(opt && opt.noWx)) { weatherAsked.push(r.url()); r.respond({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify(forecast()) }); }
       else r.abort();
     });
     await page.goto(base + "/trip.html" + query, { waitUntil: "domcontentloaded", timeout: 60000 });
@@ -249,7 +250,10 @@ async function main() {
     await before.close();
 
     // PC: 지도는 오른쪽에 붙어 있다
-    const pc = await open(1280, 900, "#day-2026-12-30");
+    const pc = await open(1280, 900, "#day-2026-12-30", { noWx: true });
+    // 예보를 못 받으면 기상청 문구가 있는 날만 날씨 칸, 없는 날은 빈 칸 없이
+    const wxOff = await pc.evaluate(() => [...document.querySelectorAll(".facts li.wx")].map((li) => getComputedStyle(li).display === "none" ? "-" : li.textContent.trim()));
+    assert.deepStrictEqual(wxOff.map((t) => (t === "-" ? "-" : "on")), ["on", "on", "on", "-", "-"], JSON.stringify(wxOff));
     const side = await pc.evaluate(() => {
       const d = document.querySelector("#day-2026-12-30");
       const main = d.querySelector(".day-main").getBoundingClientRect(), aside = d.querySelector(".day-side").getBoundingClientRect();
