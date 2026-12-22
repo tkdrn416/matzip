@@ -43,7 +43,7 @@
 
   let trip = TripLib.readTrip(localStorage);
   let fav = new Set(TripLib.readIds(localStorage, "matzip:fav"));
-  const memo = ls.get(MEMO, {});
+  let memo = ls.get(MEMO, {});
   // 체크 상태: 사용자가 바꾼 것만 저장, 나머지는 데이터의 done 값
   const ckSaved = ls.get(CHECK, {});
   const ckOn = (i) => (i in ckSaved ? ckSaved[i] : !!(P.checks[i] && P.checks[i].done));
@@ -644,18 +644,30 @@
   function resync() {
     trip = TripLib.readTrip(localStorage);
     fav = new Set(TripLib.readIds(localStorage, "matzip:fav"));
+    const mine = {}; dirty.forEach((k) => { mine[k] = memo[k] || ""; });
+    memo = Object.assign(ls.get(MEMO, {}), mine);
     const saved = ls.get(CHECK, {});
     Object.keys(ckSaved).forEach((k) => delete ckSaved[k]); Object.assign(ckSaved, saved);
     if (!/^(TEXTAREA|INPUT|SELECT)$/.test((document.activeElement || {}).tagName || "")) render();
   }
   window.addEventListener("pageshow", (e) => { if (e.persisted) resync(); });
-  window.addEventListener("storage", (e) => { if (!e.key || ["matzip:trip", "matzip:fav", "matzip:picks", CHECK].includes(e.key)) resync(); });
+  window.addEventListener("storage", (e) => { if (!e.key || ["matzip:trip", "matzip:fav", "matzip:picks", CHECK, MEMO].includes(e.key)) resync(); });
   let mT;
+  const dirty = new Set(); // 이 탭에서 고친 날짜만 저장한다. 다른 탭에서 적은 메모를 덮어쓰지 않게
+  function saveMemo() {
+    clearTimeout(mT);
+    if (!dirty.size) return;
+    const m = ls.get(MEMO, {});
+    dirty.forEach((k) => { if (memo[k]) m[k] = memo[k]; else delete m[k]; });
+    dirty.clear(); memo = m;
+    ls.set(MEMO, m); toast("메모 저장됨");
+  }
+  window.addEventListener("pagehide", saveMemo);
   document.addEventListener("input", (e) => {
     const k = e.target.dataset && e.target.dataset.memo;
     if (!k) return;
-    memo[k] = e.target.value; if (!memo[k]) delete memo[k];
-    clearTimeout(mT); mT = setTimeout(() => { ls.set(MEMO, memo); toast("메모 저장됨"); }, 600);
+    memo[k] = e.target.value; if (!memo[k]) delete memo[k]; dirty.add(k);
+    clearTimeout(mT); mT = setTimeout(saveMemo, 600);
   });
   document.addEventListener("change", (e) => {
     if (e.target.id === "party") { ls.set("matzip:party", +e.target.value || 2); if (S.tab === "prep") renderPrep(); return; }

@@ -106,7 +106,8 @@
   function useSlot(slot) {
     slotNow = slot;
     S.meal = slot && H.days.some((d) => d.d === slot.date) && (!slot.hotel || slot.hotel === H.id) ? slot : null;
-    S.date = S.meal ? S.meal.date : "";
+    // 끼니 시각이 지난 밤에는 끼니 대신 오늘 날짜로(지금 여는지 보이게)
+    S.date = S.meal ? S.meal.date : !slot && H.days.some((d) => d.d === jst) ? jst : "";
   }
   function prepare(hid) {
     H = HOTELS.find((x) => x.id === hid) || HOTELS[0];
@@ -316,6 +317,7 @@
     const choose = TripLib.chooseSlots().some((s) => TripLib.slotKey(s) === TripLib.slotKey(slot));
     if (!choose) return "";
     const on = TripLib.loadPicks(localStorage)[TripLib.slotKey(slot)] === r.id;
+    if (!on && TripLib.slotClosed(r, slot)) return `<p class="note-s">${esc(slot.label)}(${esc(slot.time)})에는 문을 안 열어서 고를 수 없어요.</p>`;
     const inCmp = TripLib.loadCmp(localStorage, slot).includes(r.id);
     const cmp = slot.meal === "dinner" ? `<button type="button" class="btn sec" data-cmp="${esc(r.id)}">${inCmp ? "비교에서 빼기" : "저녁 비교에 담기"}</button>` : "";
     return `<div class="cta2">${cmp}<button type="button" class="btn pri" data-pick="${esc(r.id)}">${on ? "이 끼니에서 빼기" : esc(slot.label) + "에 이걸로"}</button></div>`;

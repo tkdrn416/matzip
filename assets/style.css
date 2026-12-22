@@ -846,6 +846,21 @@ body.hasnav .pcard { bottom: calc(var(--tabh, 64px) + 58px + env(safe-area-inset
   .pc-photo img.food { height: 88px; }
 }
 @media (max-width: 860px) {
+  /* 카드가 지도를 덜 가리게: 아이콘 칸을 빼 이름을 넓히고, 버튼과 배지는 한 줄로 */
+  .pc-h { grid-template-columns: 1fr auto; gap: 8px; align-items: start; }
+  .pc-em { display: none; }
+  .pcard .pstrip { margin-top: 6px; }
+  .pcard .menuyen { font-size: 14.5px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .pcard .pickrow { display: flex; flex-wrap: nowrap; gap: 8px; margin: 8px 0 0; }
+  .pcard .pickrow .cta { flex: 0 1 auto; width: auto; margin: 0; padding: 8px 14px; font-size: 14.5px; }
+  .pcard .pickrow .cta.pick { flex: 1 1 auto; }
+  .pcard .pc-btns { margin-top: 8px; gap: 6px; }
+  .pcard .pc-btns .cta { padding: 8px 6px; font-size: 14px; }
+  .pcard .pc-btns a.cta.nav { flex: 1 1 0; min-height: 44px; font-size: 14px; color: var(--ink); }
+  .pcard .badges { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .pcard .badges > * { flex: none; }
+}
+@media (max-width: 860px) {
   body.hasnav.listbig .list { padding-bottom: 84px; }
   .chip, .row.quick .chip, .foodbar button, .foodhint, .viewseg button, .sort, .helpbtn2 { min-height: 44px; }
   .viewseg button { padding: 10px 16px; }

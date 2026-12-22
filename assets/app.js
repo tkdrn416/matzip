@@ -1672,12 +1672,16 @@
     const terms = norm(state.q).split(/\s+/).filter(Boolean);
     tripClosedN = 0; tripMealN = 0;
     tripRad = state.tripDay && dayById(state.tripDay) ? computeTripRad(dayById(state.tripDay)) : null;
-    let out = R.filter((r) =>
+    // 1만엔 이하만 볼 때도 점심이 싼 집, 이름으로 찾은 집, 찜, 일정 후보는 남긴다
+    const mealKind = (mealNow() || {}).meal;
+    const cheapOk = (r) => isCheap() && (!r.price_level || state.favOnly || (state.onlyIds && state.onlyIds.has(r.id)) || (window.TripLib && !TripLib.pricey(r, mealKind))
+      || (terms.length && terms.every((t) => norm([r.name_ko, r.name_ja, r.name_en].filter(Boolean).join(" ")).includes(t))));
+    let out = R.filter((r) => r.id === state.linked || // 링크로 연 가게는 필터에 걸려도 보인다
       (state.region === "all" || r.region === state.region) &&
       (!state.areas.size || state.areas.has(r.area)) &&
       (!state.cats.size || state.cats.has(r.category)) &&
       (!state.level || r.legend_level >= state.level) &&
-      (!state.prices.size || state.prices.has(r.price_level) || (isCheap() && !r.price_level)) &&
+      (!state.prices.size || state.prices.has(r.price_level) || cheapOk(r)) &&
       (!state.books.size || state.books.has(r.booking_type || "미확인")) &&
       (!state.favOnly || fav.has(r.id)) &&
       (!state.onlyIds || state.onlyIds.has(r.id)) &&
@@ -2001,7 +2005,7 @@
     $("count").innerHTML = esc(state.inView && !listOnly() ? `화면 안 ${rs.length}곳` : nearN != null ? `15분 안 ${nearN}곳` : `${rs.length}곳`)
       + (fav.size ? ` · <button type="button" class="favlink${state.favOnly ? " on" : ""}" data-act="favonly">♥ 찜 ${fav.size}${state.favOnly ? " ✓" : ""}</button>` : "")
       + (vis.size ? ` · 가봄 ${vis.size}` : "")
-      + (mealNow() && activeFilters().length ? `<span class="mealwhy"> · ${esc(mealNow().label)}에 갈 만한 곳만 <button type="button" class="favlink" data-act="allplaces">전체 보기</button></span>` : "");
+      + (mealNow() && activeFilters().length && !state.favOnly && !state.q ? `<span class="mealwhy"> · ${esc(mealNow().label)}에 갈 만한 곳만 <button type="button" class="favlink" data-act="allplaces">전체 보기</button></span>` : "");
     if (!rs.length) {
       const q = state.q ? state.q + (state.region !== "all" ? " " + D.regions[state.region].ko : "") : "";
       const gyuEmpty = qNorm.includes("규카츠") ? "규카츠 전문점은 없고, 비프카츠가 있는 곳만 있어요.<br>" : "";
@@ -2066,7 +2070,7 @@
   const FLT_LS = "matzip:filters";
   let restoring = true;
   function saveFilters() {
-    if (restoring) return;
+    if (restoring || link) return; // 일정에서 온 링크가 건 필터는 다음에 열 때까지 남기지 않는다
     try {
       localStorage.setItem(FLT_LS, JSON.stringify({ t: Date.now(), region: state.region, areas: [...state.areas], cats: [...state.cats], prices: [...state.prices], books: [...state.books],
         level: state.level, openNow: state.openNow, easyWait: state.easyWait, noSmoke: state.noSmoke, strong: state.strong, favOnly: state.favOnly, hideVisited: state.hideVisited, tripDay: state.tripDay, sort: state.sort, when: state.when }));
@@ -2128,8 +2132,11 @@
     if (!r || !markers.has(id)) return;
     const early = $("shopEarly");
     if (early) early.hidden = true;
+    state.linked = id;
+    if (!current.some((x) => x.id === id)) update(false);
     if (USE_CARD) {
       if (curMode() !== "map") setViewMode("map");
+      if (!NOMAP) map.setView([r.lat, r.lng], Math.max(map.getZoom(), 16), { animate: false }); // 카드 뒤 지도가 간사이 전체를 보고 있지 않게
       showCard(r);
       return;
     }
@@ -2211,7 +2218,7 @@
     const early = $("shopEarly");
     if (early) early.hidden = true;
     setTimeout(() => { // 핀이 카드에 가리지 않게
-      const pt = map.latLngToContainerPoint(markers.get(r.id).getLatLng()), h = map.getSize().y, top = h - card.offsetHeight - 24;
+      const pt = map.latLngToContainerPoint(markers.get(r.id).getLatLng()), top = card.getBoundingClientRect().top - map.getContainer().getBoundingClientRect().top - 24;
       if (pt.y > top || pt.y < 70) map.panBy([0, pt.y - Math.max(90, top / 2)]);
     }, 140);
     setSel(r.id);
@@ -2231,6 +2238,8 @@
       if (!history.state || history.state.place !== id) history.replaceState({ place: id }, "", "#" + encodeURIComponent(id));
       return;
     }
+    // 카드를 연 채 다른 가게를 누르면 기록을 쌓지 않고 바꾼다. ✕ 한 번에 닫히게
+    if (history.state && history.state.place) { history.replaceState({ place: id, pushed: history.state.pushed }, "", "#" + encodeURIComponent(id)); return; }
     history.pushState({ place: id, pushed: true }, "", "#" + encodeURIComponent(id));
   }
   function hideCard() { const card = $("pcard"); if (card) card.hidden = true; setSel(null); }
@@ -2247,6 +2256,7 @@
     }
   }
   function closePlace() {
+    state.linked = null;
     // 링크로 바로 열린 카드(새 탭)는 돌아갈 화면이 없으니 그 자리에서 닫는다
     if (history.state && history.state.pushed) history.back();
     else {
@@ -2302,6 +2312,9 @@
       setViewMode("split");
       hideCard(); // 상세는 목록에서 펼쳐 보여 주므로 카드는 닫기
       state.open = id; renderList(current);
+      // 지도가 반으로 줄어 그 가게가 화면 밖이 되면 목록에서도 빠진다. 줄어든 크기로 다시 가운데에
+      const r0 = R.find((x) => x.id === id);
+      if (r0 && !NOMAP) setTimeout(() => { map.invalidateSize(); map.setView([r0.lat, r0.lng], Math.max(map.getZoom(), 16), { animate: false }); renderList(current); }, 80);
       setTimeout(() => scrollAbovePill(document.querySelector(`.item[data-id="${id}"] .more`) || document.querySelector(`.item[data-id="${id}"]`)), 140);
     }
   });
@@ -2473,7 +2486,10 @@
     if (e.target.closest(".nmb")) setTimeout(() => { const b = document.querySelector(`.item[data-id="${id}"] .nmb`); if (b && document.activeElement === document.body) b.focus({ preventScroll: true }); }, 120);
     if (state.open === id) {
       state.open = null; map.closePopup(); renderList(current);
-      if (history.state && history.state.place === id) history.back();
+      state.linked = null;
+      // 링크로 바로 열린 가게를 접을 때 뒤로 가면 이 페이지를 떠나 버린다
+      if (history.state && history.state.pushed) history.back();
+      else if (location.hash) history.replaceState(null, "", location.pathname + location.search);
       return;
     }
     state.open = id;
@@ -3375,6 +3391,7 @@
   let vT;
   map.on("moveend", () => { clearTimeout(vT); vT = setTimeout(() => { try { const c = map.getCenter(); localStorage.setItem(VIEW_LS, JSON.stringify({ lat: +c.lat.toFixed(5), lng: +c.lng.toFixed(5), z: map.getZoom(), t: Date.now() })); } catch (e) { /* */ } }, 500); });
   importTripFromHash();
+  let favLink = false;
   (() => { // 일행이 보낸 찜 목록(#fav=id,id…) 불러오기
     const m = location.hash.match(/^#fav=([\w,-]+)/);
     if (!m) return;
@@ -3383,7 +3400,7 @@
     if (!ids.length) return;
     const before = fav.size;
     ids.forEach((id) => fav.add(id)); store.set(LS.fav, fav);
-    state.favOnly = true;
+    favLink = true;
     setTimeout(() => toast(`일행이 보낸 찜 ${ids.length}곳을 내 찜에 넣었어요 (새로 ${fav.size - before}곳)`), 600);
   })();
   // 숙소 고르기 페이지의 '근처 맛집'(#near=위도,경도,이름) → 그 숙소 기준 가까운 좋은 곳 먼저
@@ -3400,6 +3417,7 @@
     if (today) { state.tripDay = today.id; setTimeout(() => toast(`오늘(${dayLabel(today)}) 동선 근처로 보여 드려요 — 끄려면 ✕ 해제`), 800); }
   }
   if (window.TripLib) { const meal = bootMeal(); applySlot(meal); applyHere(meal); }
+  if (favLink) { clearFilters(); state.favOnly = true; update(true); } // 예전 필터나 끼니 필터에 가리지 않고 받은 찜만
   // 빈 칸에서 온 링크: 그 끼니와 그날의 동네(12/29 점심은 나라)만 보여 준다
   (() => {
     const raw = TripLib.hashText();

@@ -398,7 +398,7 @@ async function main() {
         const s = day.stops[+g.dataset.i], at = T.stopTime(s).split(":").map(Number);
         g.querySelectorAll(".rows li[id]").forEach((li) => {
           if (li.querySelector(".tag")) return; // 일정 후보·내가 고른 곳은 일정 카드와 같은 목록
-          const r = by.get(li.id.slice(2));
+          const r = by.get(li.id.replace(/^r-\d+-/, ""));
           if (!r || T.walkMin(T.dist(s, r)) > 10 || T.dayStatus(r, day.d, at[0] * 60 + at[1]).s === "x") bad.push(li.id);
         });
       });
@@ -408,7 +408,7 @@ async function main() {
         cur: document.querySelector(".gnav a[aria-current=page]").textContent.trim(),
         tabs: [...document.querySelectorAll(".rt-days [role=tab]")].map((b) => b.getAttribute("aria-selected")),
         bad, top: Math.round(box.top),
-        dupSight: (() => { const meal = new Set([...document.querySelectorAll(".grp.meal .rows li[id]")].map((li) => li.id)); const seen = new Set(), dup = []; document.querySelectorAll(".grp:not(.meal) .rows li[id]").forEach((li) => { if (meal.has(li.id) || seen.has(li.id)) dup.push(li.id); seen.add(li.id); }); return dup; })(),
+        dupSight: (() => { const meal = new Set([...document.querySelectorAll(".grp.meal .rows li[id]")].map((li) => li.id.replace(/^r-\d+-/, ""))); const seen = new Set(), dup = []; document.querySelectorAll(".grp:not(.meal) .rows li[id]").forEach((li) => { const id = li.id.replace(/^r-\d+-/, ""); if (meal.has(id) || seen.has(id)) dup.push(id); seen.add(id); }); return dup; })(),
         n10: document.querySelector('[data-day="2026-12-27"] small').textContent,
       };
     });

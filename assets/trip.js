@@ -208,7 +208,7 @@
       ? `<a href="${esc(gmapDir(place(prev), place(s), g.m))}" target="_blank" rel="noopener noreferrer" aria-label="${esc(prev.n)}에서 ${esc(s.n)}까지 길찾기">길찾기</a>` : "";
     const ways = (g.ways || []).map((w) => `<li>${ic((MODE[w.m] || MODE.walk)[0])}<span><b>${esc(w.t)}</b>${rich(w.w)}</span></li>`).join("");
     return `<li class="leg m-${esc(g.m)}" id="leg-${day.d}-${i}"><div class="when">${g.t ? `<b>${esc(g.t)}</b>` : ""}</div>
-      <div class="mv">${ic(mi)}<span><span class="sr">${ml} · </span>${rich(g.txt)}${g.min ? ` · <em>약 ${g.min}분</em>` : ""}${g.book ? '<span class="badge book">예약</span>' : ""}</span>${dir}</div>${ways ? `<ul class="ways" aria-label="덜 기다리고 타는 법">${ways}</ul>` : ""}</li>`;
+      <div class="mv">${ic(mi)}<span><span class="sr">${ml} · </span>${rich(g.txt)}${g.min ? ` · <em>약 ${g.min}분</em>` : ""}${g.book ? '<span class="badge book">예약 완료</span>' : ""}</span>${dir}</div>${ways ? `<ul class="ways" aria-label="덜 기다리고 타는 법">${ways}</ul>` : ""}</li>`;
   }
   function photosHtml(s) {
     const ph = (s.ph || []).filter((k) => PHOTOS[k]);
@@ -264,7 +264,7 @@
     const thumb = file ? `<img class="th" src="${esc(file)}" alt="" loading="lazy">` : `<span class="th emo" aria-hidden="true">${emoji(r && r.category)}</span>`;
     return `<li class="opt${o.warn ? " warn" : ""}${mine ? " mine" : ""}"><a href="${esc(T.placeHref(o.id, day.d, m.at, s.eat ? "dinner" : m.kind))}" title="맛집 지도에서 보기">${thumb}
       <span class="ot"><b>${esc(o.n)}</b>${r && r.dish ? `<span class="dish">${esc(r.dish)}</span>` : ""}
-      <span class="meta">${mine ? '<span class="mine-tag">내가 고른 곳</span>' : ""}${chip ? `<span class="st ${chip.c}" title="${esc(chip.tt)}">${esc(chip.t)}</span>` : ""}${walk != null ? `<span>${m.near ? esc(m.near) + "에서 " : "걸어서 "}${walk}분</span>` : ""}${price ? `<span>${esc(price)}</span>` : ""}${r && (r.tags || []).includes("현금만") ? '<span class="cash">현금만</span>' : ""}${o.w ? `<span class="why">${telNw(esc(o.w))}</span>` : ""}</span></span></a></li>`;
+      <span class="meta">${mine ? '<span class="mine-tag">내가 고른 곳</span>' : ""}${chip ? `<span class="st ${chip.c}" title="${esc(chip.tt)}">${esc(chip.t)}</span>` : ""}${walk != null ? `<span>${m.near ? esc(m.near) + "에서 " : "걸어서 "}${walk}분</span>` : ""}${price ? `<span>${esc(price)}</span>` : ""}${r && (r.tags || []).includes("현금만") ? '<span class="cash">현금만</span>' : ""}${r && r.smoking === "흡연가능" ? "<span>담배 피우는 곳</span>" : ""}${o.w ? `<span class="why">${telNw(esc(o.w))}</span>` : ""}</span></span></a></li>`;
   }
   // 후보 밖의 근처 맛집은 '동선 맛집' 탭에서 — 여기엔 개수와 링크만 (같은 계산: TripLib.routeNear, 걸어서 10분)
   const nearCache = new Map();
@@ -752,8 +752,18 @@
   }
 
   // ---------- 지금·다음 표시
+  let shownDate = null;
   function tick() {
     const st = nowState();
+    // 켜 둔 채 자정이 지나면 표지의 '여행 N일차'와 오늘 표시도 바꾼다
+    if (shownDate && shownDate !== st.now.date) {
+      const box = document.createElement("div");
+      box.innerHTML = cover();
+      const a = document.querySelector(".dday"), b = box.querySelector(".dday");
+      if (a && b) a.replaceWith(b);
+      document.querySelectorAll(".glance > a").forEach((x) => x.classList.toggle("is-today", x.getAttribute("href") === "#day-" + st.now.date));
+    }
+    shownDate = st.now.date;
     document.querySelectorAll(".stop.is-now, .stop.is-next").forEach((el) => el.classList.remove("is-now", "is-next"));
     document.querySelectorAll(".badge.now, .badge.next").forEach((el) => el.remove());
     let bar = document.querySelector(".now-bar");
@@ -860,7 +870,9 @@
     const again = () => {
       refreshMeals(); tick();
       const saved = ls.get(CHECK_LS, {});
-      document.querySelectorAll("#prep input[data-check]").forEach((b) => { if (b.dataset.check in saved) b.checked = !!saved[b.dataset.check]; });
+      const boxes = [...document.querySelectorAll("#prep input[data-check]")];
+      boxes.forEach((b) => { if (b.dataset.check in saved) b.checked = !!saved[b.dataset.check]; b.closest("li").classList.toggle("done", b.checked); });
+      document.getElementById("prepN").textContent = `${boxes.filter((b) => b.checked).length}/${CHECKS.length}`;
     };
     window.addEventListener("pageshow", (e) => { if (e.persisted) again(); });
     window.addEventListener("storage", again);

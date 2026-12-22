@@ -23,7 +23,7 @@
   const hashM = T.hashText().match(/^(\d{4}-\d{2}-\d{2})(?:\/(\d+))?$/);
   const nowQ = (new URLSearchParams(location.search).get("now") || "").match(/^(\d{4}-\d{2}-\d{2})T(\d{2}:\d{2})$/); // 미리 보기: route.html?now=2026-12-29T18:30
   const jst = new Date(Date.now() + 9 * 3600e3).toISOString();
-  const todayJst = nowQ ? nowQ[1] : jst.slice(0, 10), nowMin = mins(nowQ ? nowQ[2] : jst.slice(11, 16));
+  let todayJst = nowQ ? nowQ[1] : jst.slice(0, 10), nowMin = mins(nowQ ? nowQ[2] : jst.slice(11, 16));
   let cur = (hashM && dayOf(hashM[1]) ? hashM[1] : dayOf(todayJst) ? todayJst : IT.days[0].d);
   // 여행 중 그날 목록을 그냥 열면 지금(없으면 다음) 칸으로. 그날 일정이 다 끝났으면 마지막 칸.
   function nowGroup() {
@@ -32,6 +32,16 @@
     const end = (i) => { const s = day.stops[i], nx = day.stops.slice(i + 1).find((x) => mins(x.t) > mins(s.t)); return mins(s.e || (nx ? nx.t : "23:59")); };
     const i = ids.find((k) => end(k) > nowMin);
     return i == null ? (ids.length ? ids[ids.length - 1] : null) : i;
+  }
+  // '지금'은 그 일정 시간 안일 때만, 아직이면 '다음', 다 끝났으면 표시하지 않는다. 켜 둔 화면에서도 1분마다 맞춘다
+  function markNow() {
+    if (!nowQ) { const j = new Date(Date.now() + 9 * 3600e3).toISOString(); todayJst = j.slice(0, 10); nowMin = mins(j.slice(11, 16)); }
+    const g = nowGroup(), s = g != null && dayOf(cur).stops[g], end = s && (s.e || ((dayOf(cur).stops.slice(g + 1).find((x) => mins(x.t) > mins(s.t)) || {}).t || "23:59"));
+    const t = !s || mins(end) <= nowMin ? "" : mins(s.t) <= nowMin ? "지금" : "다음";
+    const old = app.querySelector(".nowb"), h = t && document.querySelector(`#g-${cur}-${g} h2 .cnt`);
+    if (old && h && old.nextElementSibling === h && old.textContent === t) return;
+    if (old) old.remove();
+    if (h) h.insertAdjacentHTML("beforebegin", `<span class="nowb${t === "다음" ? " nx" : ""}">${t}</span>`);
   }
   // 가게를 보고 뒤로 왔을 때 누른 줄로 돌아가게(접힌 목록 안이었어도)
   const SEAT = "matzip:route-seat", navType = (performance.getEntriesByType("navigation")[0] || {}).type;
@@ -67,12 +77,12 @@
     if (r.smoking === "흡연가능") f.push("담배 피우는 곳");
     return f;
   }
-  function rowHtml(day, r, at, wk, kind, tag, w) {
+  function rowHtml(day, r, at, wk, kind, tag, w, gi) {
     const file = REV[r.id] && REV[r.id].files && REV[r.id].files[0];
     const th = file ? `<img class="th" src="${esc(file)}" alt="" loading="lazy">` : `<span class="th emo" aria-hidden="true">${emoji(r.category)}</span>`;
     const c = T.openChip(r, day.d, mins(at));
     const meta = [T.priceRange(r, kind), r.tabelog_score ? "타베로그 " + r.tabelog_score.toFixed(2) : ""].filter(Boolean);
-    return `<li id="r-${esc(r.id)}"${tag ? ' class="pick"' : ""}><a href="${esc(T.placeHref(r.id, day.d, at, kind))}">${th}<span class="nm"><b>${esc(r.name_ko)}</b><small>${esc(r.dish || r.category || "")}</small>
+    return `<li id="r-${gi}-${esc(r.id)}"${tag ? ' class="pick"' : ""}><a href="${esc(T.placeHref(r.id, day.d, at, kind))}">${th}<span class="nm"><b>${esc(r.name_ko)}</b><small>${esc(r.dish || r.category || "")}</small>
       ${w ? `<small class="w">${esc(w)}</small>` : ""}<span class="meta">${tag ? `<span class="tag">${esc(tag)}</span>` : ""}${meta.map((x) => `<span>${esc(x)}</span>`).join("")}${flags(r).map((x) => `<span class="fl">${x}</span>`).join("")}</span></span>
       <span class="nr"><span class="st ${c.c}" title="${esc(c.tt)}">${esc(c.t)}</span><span>걸어서 ${wk}분</span></span></a></li>`;
   }
@@ -84,10 +94,10 @@
     const pick = pickFor(day, s), kind = s.meal ? s.meal.kind : s.eat ? "dinner" : "";
     const opts = (m ? m.opts || [] : []).map((o) => ({ r: BY && BY.get(o.id), w: o.w })).filter((o) => o.r);
     if (pick && BY && BY.get(pick) && !opts.some((o) => o.r.id === pick)) opts.unshift({ r: BY.get(pick), w: "" });
-    const optRows = opts.map(({ r, w }) => rowHtml(day, r, at, T.walkMin(T.dist(s, r)), kind, r.id === pick ? "내가 고른 곳" : "일정 후보", w));
+    const optRows = opts.map(({ r, w }) => rowHtml(day, r, at, T.walkMin(T.dist(s, r)), kind, r.id === pick ? "내가 고른 곳" : "일정 후보", w, i));
     const extra = meal ? (s.meal.extra || []).map((x) => `<li class="memo"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.ja || x.n)}" target="_blank" rel="noopener noreferrer"><span class="th emo" aria-hidden="true">🏮</span><span class="nm"><b>${esc(x.n)}</b><small>${esc(x.w || "")}</small><span class="meta"><span class="tag">맛집 지도에 없는 곳</span></span></span><span class="nr"><span>구글 지도 ↗</span></span></a></li>`) : [];
     const others = list.filter((x) => x.r.id !== pick);
-    const html = (xs) => xs.map((x) => rowHtml(day, x.r, at, x.walk, kind));
+    const html = (xs) => xs.map((x) => rowHtml(day, x.r, at, x.walk, kind, "", "", i));
     const easy = others.filter((x) => !x.book && x.snack !== false), food = others.filter((x) => !x.book && x.snack === false), book = others.filter((x) => x.book);
     const shown = html(easy.slice(0, SHOW)), rest = html(easy.slice(SHOW));
     const n = optRows.length + easy.length;
@@ -133,8 +143,7 @@
         <div class="rt-list" id="rtList" role="tabpanel" aria-label="${esc(label(cur))} 동선 맛집">${dayHtml(day)}</div>
       </div>
       <footer class="rt-foot wrap"><p>걷는 시간은 직선거리로 어림했어요(직선 × 1.3, 1분에 80m). 닫기 직전이거나 주문이 곧 끝나는 곳은 뺐고, 일정에서 피하라고 한 가게도 뺐어요. ‘주문 ~20:45’는 마지막 주문 시각이에요. 줄 길이는 후기로 어림한 붐빌 때 기준이에요.</p></footer>`;
-    const g = nowGroup(), h = g != null && document.querySelector(`#g-${cur}-${g} h2 .cnt`);
-    if (h) h.insertAdjacentHTML("beforebegin", '<span class="nowb">지금</span>');
+    markNow();
     drawMap(day);
   }
 
@@ -170,9 +179,9 @@
       const line = stops.filter(({ s }, j) => !j || Math.abs(s.lat - stops[j - 1].s.lat) + Math.abs(s.lng - stops[j - 1].s.lng) > 1e-4).map(({ s }) => [s.lat, s.lng]);
       if (line.length > 1) L.polyline(line, { color: day.tone, weight: 3, opacity: 0.55, dashArray: "6 7" }).addTo(layer);
       const g = BY ? groups(day) : new Map();
-      g.forEach((list) => list.forEach(({ r }) => {
+      g.forEach((list, gi) => list.forEach(({ r }) => {
         L.marker([r.lat, r.lng], { icon: L.divIcon({ className: "fdw", html: `<div class="fd">${emoji(r.category)}</div>`, iconSize: [26, 26], iconAnchor: [13, 13] }), title: r.name_ko, alt: r.name_ko, keyboard: false })
-          .on("click", () => goRow(r.id)).addTo(layer);
+          .on("click", () => goRow(`${gi}-${r.id}`)).addTo(layer);
         pts.push([r.lat, r.lng]);
       }));
       const seen = new Map();
@@ -274,6 +283,8 @@
     if (back) requestAnimationFrame(() => goRow(seat.id, true));
     else if (i != null) requestAnimationFrame(() => goGroup(i, false));
   });
+  setInterval(markNow, 60e3);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) markNow(); });
   // 뒤로 가기로 되살아난 화면: 맛집지도에서 고른 가게가 바뀌었을 때만 다시 그리고, 누른 줄로 돌아간다
   let picks = "";
   const picksNow = () => { try { return localStorage.getItem("matzip:picks") || ""; } catch (e) { return ""; } };

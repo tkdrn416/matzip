@@ -218,7 +218,7 @@ html:has(.mapcard.is-big) { overflow: hidden; }
 .tips li { padding-left: 18px; position: relative; }
 .tips li::before { content: ""; position: absolute; left: 3px; top: .6em; width: 7px; height: 7px; border-radius: 2px; background: color-mix(in srgb, var(--tone) 55%, transparent); }
 .acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
-.acts a, .acts button { display: inline-flex; align-items: center; gap: 5px; font: 650 13px/1.3 var(--font); color: inherit; padding: 6px 11px; min-height: 32px; border: 0; border-radius: 10px; background: var(--soft); text-decoration: none; cursor: pointer; }
+.acts a, .acts button { display: inline-flex; align-items: center; gap: 5px; font: 650 13px/1.3 var(--font); color: inherit; padding: 6px 12px; min-height: 40px; border: 0; border-radius: 10px; background: var(--soft); text-decoration: none; cursor: pointer; }
 .acts a .ic, .acts button .ic { width: 15px; height: 15px; }
 .acts button[data-taxi] { background: #f5c518; color: #1f1c18; }
 .prep .save { padding: 16px; margin-top: 12px; }
@@ -228,7 +228,7 @@ html:has(.mapcard.is-big) { overflow: hidden; }
 .save-btn:disabled { opacity: .55; cursor: progress; }
 .prep .save .save-prog { margin: 10px 0 0; font-weight: 700; color: var(--ink); }
 .prep .save .save-prog:empty { display: none; }
-.linkbtn { font: inherit; color: var(--info); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+.linkbtn { font: inherit; color: var(--info); background: none; border: 0; padding: 8px 4px; margin: -8px -4px; text-decoration: underline; cursor: pointer; }
 .badge.rain { background: color-mix(in srgb, var(--info) 16%, transparent); color: var(--info); }
 .wx-e { font-size: 15px; line-height: 1; }
 .facts li.wx { color: var(--ink); }
