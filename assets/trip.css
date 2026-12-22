@@ -49,6 +49,10 @@ html:has(body.has-now) { scroll-padding-top: calc(var(--nowh, 41px) + 71px); }
 .now-bar .now-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 9px 12px 9px 16px; }
 .now-bar .now-t { min-width: 0; line-height: 1.35; }
 .now-bar .nx { display: block; font-size: 12.5px; opacity: .8; }
+.now-bar em { font-style: normal; }
+.now-bar .nx:has(.hurry) { opacity: 1; }
+.now-bar .hurry { display: inline-block; font-size: 15px; font-weight: 800; color: #ffd479; }
+@media (prefers-color-scheme: dark) { .now-bar .hurry { color: #a5230f; } }
 .now-bar .now-go { flex: none; display: flex; align-items: center; gap: 4px; padding: 0 14px; font-weight: 800; font-size: 13px; background: #ff6b5b; color: #1f1c18; }
 .now-bar .now-go .ic, .now-bar .now-taxi .ic { width: 16px; height: 16px; }
 .now-bar .now-taxi { flex: none; display: flex; align-items: center; gap: 4px; padding: 0 12px; border: 0; font: inherit; font-weight: 800; font-size: 13px; background: #f5c518; color: #1f1c18; cursor: pointer; }
@@ -67,6 +71,13 @@ html:has(body.has-now) { scroll-padding-top: calc(var(--nowh, 41px) + 71px); }
 
 /* 한눈에 보기 */
 .glance { display: grid; gap: 10px; }
+.todo { padding: 14px 16px 12px; margin-bottom: 22px; border-color: color-mix(in srgb, var(--warn) 45%, var(--line)); }
+.todo h2 { margin: 0 0 8px; font-size: 17px; letter-spacing: -0.03em; }
+.todo ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; font-size: 14.5px; }
+.todo li { padding-left: 22px; position: relative; }
+.todo li::before { content: ""; position: absolute; left: 1px; top: .36em; width: 10px; height: 10px; border: 1.8px solid var(--warn); border-radius: 3px; }
+.todo p { margin: 8px 0 0; font-size: 14px; color: var(--sub); }
+.todo p a { display: inline-block; padding: 8px 0; margin: -4px 0; color: var(--info); font-weight: 700; }
 .glance a { display: grid; grid-template-columns: 84px 1fr auto; gap: 14px; align-items: center; padding: 10px 14px 10px 10px; text-decoration: none; }
 .glance img { width: 84px; height: 84px; object-fit: cover; border-radius: 12px; display: block; background: var(--soft); }
 .glance .no { font-size: 12px; font-weight: 800; color: color-mix(in srgb, var(--t) 78%, #000); letter-spacing: .04em; }
@@ -209,6 +220,9 @@ html:has(.mapcard.is-big) { overflow: hidden; }
 .ph figcaption, .ph .cap { position: absolute; left: 10px; bottom: 8px; color: #fff; font-size: 12px; font-weight: 600; text-shadow: 0 1px 4px #000a; }
 .inner { padding: 14px 16px 15px; }
 .inner h3 { margin: 0; font-size: 18px; letter-spacing: -0.03em; line-height: 1.3; }
+.hd { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.hd .gm { flex: none; display: inline-flex; align-items: center; gap: 3px; margin: -9px -10px -9px 0; padding: 10px; font-size: 13px; line-height: 1.3; font-weight: 650; color: var(--info); text-decoration: none; }
+.hd .gm .ic { width: 15px; height: 15px; }
 .inner p { margin: 6px 0 0; }
 .badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
 .badge { font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: var(--soft); color: var(--sub); display: inline-flex; gap: 4px; align-items: center; }
@@ -222,6 +236,7 @@ html:has(.mapcard.is-big) { overflow: hidden; }
 .acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 .acts a, .acts button { display: inline-flex; align-items: center; gap: 5px; font: 650 13px/1.3 var(--font); color: inherit; padding: 6px 12px; min-height: 40px; border: 0; border-radius: 10px; background: var(--soft); text-decoration: none; cursor: pointer; }
 .acts a .ic, .acts button .ic { width: 15px; height: 15px; }
+.acts .mini { background: transparent; color: var(--sub); padding: 6px 8px; }
 .acts button[data-taxi] { background: #f5c518; color: #1f1c18; }
 .prep .save { padding: 16px; margin-top: 12px; }
 .prep .save h3 { margin: 0 0 6px; font-size: 15px; display: flex; gap: 7px; align-items: center; }
@@ -244,6 +259,12 @@ dialog.taxi::backdrop { background: rgb(0 0 0 / 70%); }
 .taxi .nm { font-size: 30px; font-weight: 900; line-height: 1.25; word-break: keep-all; }
 .taxi .ad { font-size: 21px; font-weight: 700; line-height: 1.4; }
 .taxi .ko { font-size: 13px; color: #666; }
+.say ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.say li { display: grid; gap: 3px; }
+.say b { font-size: 23px; font-weight: 800; line-height: 1.4; white-space: pre-line; }
+.say span { font-size: 14px; color: #333; }
+.say small { font-size: 13px; color: #666; }
+.say [data-close] { position: sticky; bottom: 0; }
 .taxi button { justify-self: stretch; min-height: 48px; border: 0; border-radius: 12px; background: #111; color: #fff; font: 800 16px var(--font); cursor: pointer; }
 .stop.is-now .card { outline: 2px solid #ff6b5b; outline-offset: -1px; }
 .stop.is-now .dot { background: #ff6b5b; }
@@ -255,7 +276,7 @@ dialog.taxi::backdrop { background: rgb(0 0 0 / 70%); }
 .leg { margin: 0; }
 .leg .when { padding-top: 7px; }
 .leg .when b { font-size: 13px; color: var(--sub); font-weight: 650; }
-.leg .mv { display: flex; gap: 9px; align-items: flex-start; padding: 7px 0 7px 2px; color: var(--sub); font-size: 13.5px; }
+.leg .mv { display: flex; gap: 9px; align-items: flex-start; padding: 7px 0 7px 8px; color: var(--sub); font-size: 13.5px; }
 .leg .mv > .ic { color: var(--tone); margin-top: 1px; }
 .leg .mv span { flex: 1; min-width: 0; }
 .leg .mv em { font-style: normal; font-weight: 700; color: var(--ink); white-space: nowrap; }
@@ -274,14 +295,18 @@ dialog.taxi::backdrop { background: rgb(0 0 0 / 70%); }
 .meal-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 14px 0 8px; font-size: 13px; color: var(--sub); }
 .meal-h b { color: var(--ink); font-size: 14px; }
 .opts { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.opt a, .opt > div { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 12px; align-items: center; padding: 8px 10px 8px 8px; border-radius: 14px; background: var(--soft); text-decoration: none; }
-.opt .th { width: 58px; height: 58px; border-radius: 10px; object-fit: cover; display: block; background: color-mix(in srgb, var(--tone) 14%, var(--card)); }
-.opt .th.emo { display: grid; place-items: center; font-size: 24px; }
-.opt b { display: block; font-size: 14.5px; line-height: 1.3; }
-.opt .dish { display: block; font-size: 12.5px; color: var(--sub); line-height: 1.35; margin-top: 1px; }
-.opt .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 8px; margin-top: 5px; font-size: 12.5px; color: var(--sub); }
+.opt a, .opt > div { display: grid; grid-template-columns: 50px minmax(0, 1fr); gap: 11px; align-items: start; padding: 10px 11px 10px 10px; border-radius: 14px; background: var(--soft); text-decoration: none; }
+.opt .th { width: 50px; height: 50px; border-radius: 9px; object-fit: cover; display: block; background: color-mix(in srgb, var(--tone) 14%, var(--card)); }
+.opt .th.emo { display: grid; place-items: center; font-size: 22px; }
+.opt .ot { min-width: 0; font-size: 13px; line-height: 1.45; color: var(--sub); }
+.opt b { display: block; color: var(--ink); font-size: 15px; line-height: 1.35; }
+.opt .oh { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.opt .oh .st { flex: none; }
+.opt .dish { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.opt .ext { color: var(--sub); white-space: nowrap; }
+.opt .meta { display: flex; flex-wrap: wrap; gap: 0 8px; }
 .opt .meta > span { white-space: nowrap; }
-.opt .meta .why { white-space: normal; color: var(--ink); opacity: .85; flex-basis: 100%; }
+.opt .why { display: block; color: var(--ink); }
 .st { font-weight: 750; font-size: 11.5px; padding: 2px 7px; border-radius: 999px; }
 .st.o { background: color-mix(in srgb, var(--ok) 15%, transparent); color: color-mix(in srgb, var(--ok) 72%, #000); }
 .st.u { background: transparent; color: var(--sub); box-shadow: inset 0 0 0 1px var(--line); }
@@ -311,6 +336,10 @@ dialog.taxi::backdrop { background: rgb(0 0 0 / 70%); }
 .notes h3 .ic { color: var(--warn); }
 .notes ul, .box ol { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: 14px; }
 .box { margin-top: 12px; padding: 14px 16px; }
+details.box { padding: 0; }
+details.box > summary { padding: 13px 16px; font-size: 15px; font-weight: 700; letter-spacing: -0.02em; cursor: pointer; }
+details.box[open] > summary { padding-bottom: 6px; }
+details.box > ol { padding: 0 16px 14px 36px; }
 .box table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
 .box th, .box td { padding: 7px 4px; border-bottom: 1px solid var(--line); text-align: right; }
 .box th:first-child, .box td:first-child { text-align: left; color: var(--sub); }
@@ -339,6 +368,8 @@ dialog.taxi::backdrop { background: rgb(0 0 0 / 70%); }
 .prep li + li { border-top: 1px solid var(--line); }
 .prep label { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; cursor: pointer; font-size: 14.5px; }
 .prep input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--ok); flex: none; }
+.prep ul { display: flex; flex-direction: column; }
+.prep li.pre { order: 1; border-top: 1px solid var(--line); }
 .prep li.done span { color: var(--sub); text-decoration: line-through; }
 .st-key { margin: 8px 0 0; font-size: 12.5px; line-height: 1.5; color: var(--sub); }
 .sos ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 0 20px; }
@@ -373,15 +404,28 @@ html:has(.trip-viewer[open]) { overflow: hidden; }
 @media (forced-colors: active) { [aria-selected="true"], [aria-pressed="true"], [aria-current="true"] { outline: 2px solid Highlight; outline-offset: -2px; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 
+/* 폰: 시각 칸을 줄여 카드를 넓히고, 하루 머리와 표지를 낮춘다 */
+@media (max-width: 700px) {
+  .cover-strip { height: clamp(310px, 40vh, 420px); }
+  .cover-text { padding-bottom: 20px; }
+  .sec { padding-top: 20px; }
+  .day-hero { min-height: 190px; border-radius: 18px; }
+  .day-hero .txt { padding: 16px; }
+  .route-line { display: none; }
+  .mapbox { height: 210px; }
+  .tl > li { grid-template-columns: 42px 1fr; gap: 0 18px; }
+  .tl::before { left: 59px; }
+  .dot { left: 48px; }
+  .dot.plain { left: 53px; }
+  .ph img { aspect-ratio: 2 / 1; }
+  .inner { padding: 12px 14px 13px 18px; }
+  .acts { margin-top: 10px; }
+}
+
 /* 좁은 폰(360px 안팎): 시간 칸·간격·식당 사진을 줄여 카드 글줄을 넓힌다 */
 @media (max-width: 380px) {
   .wrap { padding-inline: 12px; }
-  .tl::before { left: 59px; }
-  .tl > li { grid-template-columns: 46px 1fr; gap: 0 28px; }
-  .when { padding-right: 4px; }
   .when b { font-size: 14px; }
-  .dot { left: 48px; }
-  .dot.plain { left: 53px; }
   .opt a, .opt > div { grid-template-columns: 48px minmax(0, 1fr); gap: 10px; }
   .opt .th { width: 48px; height: 48px; }
 }

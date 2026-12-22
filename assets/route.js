@@ -150,7 +150,7 @@
     app.style.setProperty("--tone", day.tone);
     app.innerHTML = `
       <header class="rt-head wrap"><h1>동선 맛집</h1>
-        <p>여행 일정의 각 장소에서 걸어서 갈 수 있고 <b>그 시각에 영업하는</b> 맛집이에요. 1만 엔 넘는 코스집은 뺐어요. 가게를 누르면 맛집 지도에서 자세히 보여요.</p></header>
+        <p>일정의 장소마다 <b>그 시각에 여는</b> 걸어갈 만한 맛집이에요.</p></header>
       <div class="rt-bar"><div class="wrap"><div class="rt-days" role="tablist" aria-label="날짜">${tabsHtml()}</div>
         <div class="rt-ctrl"><span id="walkLbl">걸어서</span><div class="seg" role="group" aria-labelledby="walkLbl">${WALKS.map((w) => `<button type="button" data-walk="${w}" aria-pressed="${w === walk}">${w}분</button>`).join("")}</div>
         <a class="to-trip" href="trip.html#${focusStop != null ? `s-${cur}-${focusStop}` : `day-${cur}`}">${icon("cal")}이날 일정</a></div></div></div>
@@ -161,7 +161,7 @@
           ${cur >= "2026-12-29" ? '<p class="rt-ye"><span class="st o">~22:00</span> 연말에도 연다고 확인한 곳 · <span class="st u">평소 ~22:00</span> 평소 영업시간이에요. 연말 공지는 못 찾았으니 가기 전에 전화해 보세요.</p>' : ""}</div>
         <div class="rt-list" id="rtList" role="tabpanel" aria-label="${esc(label(cur))} 동선 맛집">${dayHtml(day)}</div>
       </div>
-      <footer class="rt-foot wrap"><p>걷는 시간은 직선거리로 어림했어요(직선 × 1.3, 1분에 80m). 닫기 직전이거나 주문이 곧 끝나는 곳은 뺐고, 일정에서 피하라고 한 가게도 뺐어요. ‘주문 ~20:45’는 마지막 주문 시각이에요. 줄 길이는 후기로 어림한 붐빌 때 기준이에요.</p></footer>`;
+      <footer class="rt-foot wrap"><p>걷는 시간은 직선거리로 어림했어요(직선 × 1.3, 1분에 80m). 닫기 직전이거나 주문이 곧 끝나는 곳, 1만 엔 넘는 코스집은 뺐고, 일정에서 피하라고 한 가게도 뺐어요. ‘주문 ~20:45’는 마지막 주문 시각이에요. 줄 길이는 후기로 어림한 붐빌 때 기준이에요.</p></footer>`;
     markNow();
     if (BY) drawMap(day); // 목록이 먼저 뜨게, 지도는 맛집 데이터 다음에
   }

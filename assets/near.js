@@ -79,6 +79,10 @@
       const on = openNow(r, jst, minJ);
       if (on) return `<span class="pill live ${on.s}">${on.s === "open" ? '<i class="dot"></i>' : ""}${esc(on.t)}</span>`;
     }
+    if (S.date && S.meal && S.meal.date === S.date && !MORNING().has(r.id)) { // 끼니 시각이 정해졌으면 다른 탭과 같은 표시(마지막 주문 시각)
+      const c = TripLib.openChip(r, S.date, mins(S.meal.time));
+      return `<span class="pill ${c.c}${c.t === "연말 휴무일 수도" ? " ye" : ""}">${c.c === "w" && !c.t.includes("~") ? "⚠ " : ""}${esc(c.t)}</span>`;
+    }
     if (S.date) {
       const st = sts.find((x) => x.d === S.date) || { s: "q", t: "확인" };
       const ye = st.s === "w";
@@ -129,15 +133,17 @@
   const findItem = (id) => ITEMS.find((x) => x.r.id === id) || REST.find((x) => x.r.id === id);
 
   // ---------- 그리기
+  const avoid = (r) => (S.meal && S.date === S.meal.date ? TripLib.avoidWhy(S.meal, r.id) : "");
   function row(it) {
     const r = it.r, c = CAT[r.category] || { emoji: "📍" }, m = dist(H, r);
-    const meta = [`<span class="w">🚶 ${walkMin(m)}분</span>`, r.tabelog_score ? `🍽 ${r.tabelog_score.toFixed(2)}` : "", r.google_rating ? `⭐ ${r.google_rating}` : "", esc(TripLib.priceRange(r, S.meal ? S.meal.meal : "")), esc(r.category)].filter(Boolean).map((x) => (x[0] === "<" ? x : `<span>${x}</span>`)).join("");
+    const meta = [`<span class="w">🚶 ${walkMin(m)}분</span>`, r.tabelog_score ? `타베로그 ${r.tabelog_score.toFixed(2)}` : "", r.google_rating ? `구글 ${r.google_rating}` : "", esc(TripLib.priceRange(r, S.meal ? S.meal.meal : ""))].filter(Boolean).map((x) => (x[0] === "<" ? x : `<span>${x}</span>`)).join("");
     const note = it.note ? plain(it.note) : "";
     return `<li><div class="row" role="button" tabindex="0" data-open="${esc(r.id)}">
       <span class="av" style="background:${it.color}1f">${esc(c.emoji)}${it.no ? `<i style="background:${it.color}">${it.no}</i>` : ""}</span>
       <div class="rb"><div class="rt"><b>${esc(r.name_ko)}</b>${stars(r.legend_level)}</div>
         ${r.dish ? `<div class="rdish">🍴 ${esc(r.dish)}</div>` : `<div class="rdish catfall">${esc(c.emoji)} ${esc(r.category || "")}</div>`}
         <div class="rm">${meta}</div>
+        ${avoid(r) ? `<div class="ravoid">이 끼니엔 피해요 · ${esc(avoid(r))}</div>` : ""}
         <div class="pills">${statusPill(r)}${bookPill(r)}${r.extra ? '<span class="pill ex">DB 밖 카페</span>' : ""}${r.smoking === "흡연가능" ? '<span class="pill smoke">🚬 흡연</span>' : ""}</div>
         ${note ? `<div class="rn">${esc(note)}</div>` : ""}</div>
       ${r.extra ? "" : `<button type="button" class="fav" data-fav="${esc(r.id)}" aria-pressed="${FAV.has(r.id)}" aria-label="찜">${FAV.has(r.id) ? "♥" : "♡"}</button>`}
@@ -148,13 +154,18 @@
       ${S.meal && S.date === S.meal.date ? `<span class="mealnow">${esc(S.meal.label)} ${esc(S.meal.time)} 기준</span>` : ""}
       <button type="button" class="chip" data-date="" aria-pressed="${!S.date}">모든 날짜</button>
       ${H.days.map((dd) => `<button type="button" class="chip${dd.d === jst ? " today" : ""}" data-date="${dd.d}" aria-pressed="${S.date === dd.d}">${dLabel(dd.d)}</button>`).join("")}
-      <button type="button" class="chip" data-walk aria-pressed="${S.walk}">🚶 예약 없이</button></div>
-      <div class="chips frow2" role="group" aria-label="등급·정렬">
+      <button type="button" class="chip" data-walk aria-pressed="${S.walk}">🚶 예약 없이</button></div>`;
+  }
+  function sortBar() {
+    return `<div class="chips frow2" role="group" aria-label="등급·정렬">
       ${[[3, "★★★만"], [2, "★★ 이상"]].map(([v, t]) => `<button type="button" class="chip lvc" data-lv="${S.lv === v ? 0 : v}" aria-pressed="${S.lv === v}">${t}</button>`).join("")}
       <span class="csep" aria-hidden="true"></span>
       ${SORTS.map(([k, t]) => `<button type="button" class="chip soc" data-sort="${k}" aria-pressed="${S.sort === k}">${t}</button>`).join("")}</div>
-      ${S.lv ? '<p class="note-s">★★★ 필수 레전드(타베로그 3.80+·미쉐린 별·Tabelog Award) · ★★ 강력 추천(3.60+·백명점·빕구르망) · ★ 추천. 별이 없는 DB 밖 카페는 빠져요.</p>' : ""}
-      ${S.date && ITEMS.concat(REST).some((it) => visible(it.r) && statusAt(it.r, S.date).s === "w") ? '<p class="note-s ye-note">⚠ ‘연말 휴무일 수도’는 날짜 없이 ‘연말연시 휴무’만 적힌 곳입니다. 그날 목록에 남겨 두었으니 가기 전 전화로 확인하세요.</p>' : ""}`;
+      ${S.lv ? '<p class="note-s">★★★ 필수 레전드(타베로그 3.80+·미쉐린 별·Tabelog Award) · ★★ 강력 추천(3.60+·백명점·빕구르망) · ★ 추천. 별이 없는 DB 밖 카페는 빠져요.</p>' : ""}`;
+  }
+  function footNotes() {
+    return `<p class="note-s">★ 추천 · ★★ 강력 추천 · ★★★ 꼭 가 볼 집</p>
+      ${S.date && ITEMS.concat(REST).some((it) => visible(it.r) && statusAt(it.r, S.date).s === "w") ? '<p class="note-s ye-note">‘연말 휴무일 수도’는 쉬는 날짜를 못 찾은 곳이에요. 가기 전에 전화해 봐요.</p>' : ""}`;
   }
   function renderBar() {
     $("city").innerHTML = HOTELS.map((h) => `<button type="button" role="tab" data-city="${esc(h.id)}" aria-selected="${h.id === S.hid}">${esc(h.city)}<small>${esc(h.when.replace(/\s*\d박$/, ""))}</small></button>`).join("");
@@ -204,8 +215,7 @@
       <button type="button" class="emap-big" data-view="map">⤢ 크게 보기</button>
       <div class="emap-cap">🏨 호텔 · 숫자 핀 = 아래 추천 번호${S.cat === "all" ? " · 작은 핀 = 그 밖에" : ""} · 핀을 누르면 상세</div></div>`;
     if (S.cat === "all") html += tips;
-    if (!S.lv) html += '<p class="note-s">★ 추천 · ★★ 강력 추천 · ★★★ 꼭 가 볼 집 · 🍽 타베로그 · ⭐ 구글 평점</p>';
-    html += `<div id="lists">${listsHtml()}</div>`;
+    html += sortBar() + `<div id="lists">${listsHtml()}</div>` + footNotes();
     $("main").innerHTML = html;
     drawEmbed();
   }
@@ -222,7 +232,7 @@
       const its = ITEMS.filter((x) => x.sec === s.k && ok(x.r));
       if (!its.length) return;
       shown += its.length;
-      html += `<div class="sec-h"><h2>${esc(s.t.split(" · ")[0])}</h2><small>${esc(s.sub || "")}</small></div><ul class="list card">${sortIts(its).map(row).join("")}</ul>`;
+      html += `<div class="sec-h"><h2>${esc(s.t.split(" · ")[0])}</h2><small>${esc(s.sub || "")}</small></div><ul class="list card">${sortIts(its).sort((a, b) => !!avoid(a.r) - !!avoid(b.r)).map(row).join("")}</ul>`;
     });
     if (S.cat === "rest" || S.cat === "all") {
       const rs = sortIts(REST.filter((x) => ok(x.r)));
@@ -276,7 +286,7 @@
   const NO_MAP = "지도를 불러오지 못했어요. 목록은 그대로 볼 수 있어요";
   const mapWait = (el) => { if (el) el.innerHTML = `<p class="mapwait">${libDone ? NO_MAP : "지도를 불러오는 중…"}</p>`; };
   function renderMap() {
-    $("main").innerHTML = filterBar() + `<div class="mapv"><div id="nmap" class="nmap" aria-label="호텔 근처 지도"></div>
+    $("main").innerHTML = filterBar() + sortBar() + `<div class="mapv"><div id="nmap" class="nmap" aria-label="호텔 근처 지도"></div>
       <div class="mlegend">${SECS.map((s) => `<span><i style="background:${SEC_COLOR[s.k]}"></i>${esc(s.t.split(" · ")[0].replace(/^\S+\s/, ""))}</span>`).join("")}</div></div>`;
     if (!window.L) { mapWait($("nmap")); return; }
     if (map) { map.remove(); map = null; }

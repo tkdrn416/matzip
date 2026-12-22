@@ -2392,10 +2392,10 @@
     const date = v("cDate"), time = v("cTime"), n = v("cNum") || "2", nm = v("cName");
     const d = date ? new Date(date + "T00:00:00") : null;
     const dj = d ? `${d.getMonth() + 1}月${d.getDate()}日(${"日月火水木金土"[d.getDay()]})` : "◯月◯日";
-    return `【お願い】こちらのお店に電話で予約をしていただけますか。\n` +
-      `店名：${r.name_ja}\n電話：${r.phone || "（食べログ参照）"}\n日時：${dj} ${time || "◯◯:◯◯"}\n人数：${n}名\n` +
-      `名前：${nm || "（ローマ字）"}\n※満席の場合は前後の時間でも大丈夫です。\n\n` +
-      `[직접 전화할 때]\nもしもし、予約をお願いしたいのですが、${dj}の${time || "◯◯時"}に${n}名で空いていますか？名前は${nm || "◯◯"}です。`;
+    return `【お願い】日本語が話せません。このお店に電話で予約をしていただけますか。\n` +
+      `店名：${r.name_ja}\n電話：${r.phone ? telLocal(r.phone) : "（食べログ参照）"}\n日時：${dj} ${time || "◯◯:◯◯"}\n人数：大人${n}名\n` +
+      `名前：${nm || "（ローマ字）"}\n連絡先：このホテル（部屋番号　　　）\n※満席の場合は、前後1時間でも大丈夫です。\n` +
+      `結果：□ 予約できた（　　時　　分）　□ 満席　□ 休み`;
   }
   function openConcierge(r) {
     const extra = `<div class="cform">
@@ -2554,12 +2554,18 @@
     if (btn) handleAct(btn);
   });
 
-  let qTimer;
+  let qTimer, mealFree = false;
   $("q").addEventListener("input", (e) => {
     clearTimeout(qTimer);
     qTimer = setTimeout(() => {
       state.q = e.target.value.trim();
       if (state.q && landmarkSearch(state.q)) return;
+      if (state.q && !mealFree && mealListShort()) { // 끼니 추천 5곳 안에서만 찾으면 DB 에 있는 집도 '0곳'이 된다 → 처음 찾을 때 한 번 조건을 푼다
+        mealFree = true;
+        const v = e.target.value;
+        clearFilters();
+        $("q").value = v; state.q = v.trim();
+      }
       update();
       if (!state.q || !current.length || NOMAP) return;
       const b = map.getBounds(); // 결과가 지도 화면에 없거나 결과가 적으면(80곳 이하) 결과로 이동

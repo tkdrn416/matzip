@@ -90,7 +90,7 @@ async function main() {
     });
     const path = (opt && opt.path) || "/trip.html";
     await page.goto(base + path + query, { waitUntil: "domcontentloaded", timeout: 60000 });
-    await page.waitForSelector(path === "/trip.html" ? ".day" : ".grp");
+    await page.waitForSelector((opt && opt.sel) || (path === "/trip.html" ? ".day" : ".grp"));
     return page;
   }
   async function shot(page, name) {
@@ -147,7 +147,7 @@ async function main() {
         href: opts[0].querySelector("a").getAttribute("href"),
       };
     });
-    assert.strictEqual(meal.n, 3); // 후보 둘과 다 붐빌 때 갈 큰 가게
+    assert.strictEqual(meal.n, 4); // 후보 둘, 다 붐빌 때 갈 큰 가게, 비 올 때 하루카스 식당가
     // 연말에 여는지 공지를 못 찾은 집은 초록이 아니라 '평소 …'로 (평소 영업시간일 뿐)
     assert.strictEqual(meal.first, "평소 주문 ~22:00");
     assert.ok(/\bu\b/.test(meal.firstCls), "평소 영업은 테두리만 " + meal.firstCls);
@@ -195,6 +195,15 @@ async function main() {
     await page.click("#taxiCard [data-close]");
     assert.strictEqual(await page.evaluate(() => document.getElementById("taxiCard").open), false);
     assert.ok(await page.evaluate(() => document.querySelectorAll('.stop [data-taxi]').length) >= 4, "호텔 일정 택시 버튼");
+    assert.ok(taxi.text.includes("四つ橋線なんば駅32番出口"), "호텔 택시 카드에 위치 설명");
+    // 일본어로 보여 주기: 일정 카드와 준비·전화 탭
+    await page.evaluate(() => document.querySelector('.stop [data-say="2026-12-29|12:35"]').click());
+    const said = await page.evaluate(() => { const d = document.getElementById("taxiCard"); return { open: d.open, text: d.textContent, w: d.scrollWidth <= d.clientWidth }; });
+    assert.ok(said.open && said.w && said.text.includes("サンタマリアは出航しますか") && said.text.includes("오늘 14시"), JSON.stringify(said));
+    await page.click("#taxiCard [data-close]");
+    await page.evaluate(() => document.querySelector('#sos [data-say="1"]').click());
+    assert.ok((await page.$eval("#taxiCard", (d) => d.open && d.textContent)).includes("救急車を呼んでください"));
+    await page.click("#taxiCard [data-close]");
     await shot(page, "trip-now.png");
     // 접근성(axe-core): 라이트·다크 모두 위반 없음
     async function axeRun(pg) {
@@ -447,6 +456,26 @@ async function main() {
     assert.deepStrictEqual(await axeRun(rt), [], "axe route dark");
     await shot(rt, "route-phone.png");
     await rt.close();
+
+    // 떠나기 전: 첫 화면에 할 일이 보이고, 체크하면 줄어든다
+    const early = await open(390, 844, "?now=2026-12-24T10:00");
+    const todo = () => early.evaluate(() => [+document.getElementById("todoN").textContent, document.querySelectorAll("#todo li").length, document.getElementById("todo").getBoundingClientRect().top + scrollY]);
+    const [n0, li0, top0] = await todo();
+    assert.ok(n0 > 0 && n0 === li0 && top0 < 700, "떠나기 전 할 일 " + [n0, li0, top0]);
+    await early.evaluate(() => [...document.querySelectorAll("#prep input[data-check]")].find((b) => !b.checked).click());
+    assert.deepStrictEqual((await todo()).slice(0, 2), [n0 - 1, li0 - 1]);
+    // 끼니 추천 몇 곳만 보일 때 찾아도 전체에서 찾는다
+    await early.close();
+    const all = await open(390, 844, "?at=2026-12-27T12:40&meal=lunch", { path: "/index.html", sel: ".item" });
+    const few = await all.$$eval(".item", (x) => x.length);
+    await all.evaluate(() => { const q = document.getElementById("q"); q.value = "텐동"; q.dispatchEvent(new Event("input", { bubbles: true })); });
+    await all.waitForFunction(() => /텐동|누마타/.test((document.querySelector(".item") || {}).textContent || ""), { timeout: 8000 });
+    assert.ok(few <= 12, "끼니 추천 " + few);
+    // 호텔 근처: 그 끼니에 피하라고 한 집은 첫 줄에 오지 않는다
+    await all.close();
+    const nr = await open(390, 844, "?at=2026-12-27T12:40", { path: "/near.html", sel: "#lists .row" });
+    assert.ok(await nr.evaluate(() => [...document.querySelectorAll("#lists ul")].every((u) => u.children.length < 2 || !u.children[0].querySelector(".ravoid"))), "피할 집이 맨 위");
+    await nr.close();
 
     assert.deepStrictEqual(errors, []);
     console.log("trip page ok");

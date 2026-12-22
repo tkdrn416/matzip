@@ -137,7 +137,15 @@ IT.days.forEach((day, i) => {
 const doneChecks = PLAN.checks.filter((c) => c.done);
 const rides = IT.booked.filter((b) => !/인천/.test(b.n));
 assert.strictEqual(rides.length, doneChecks.length);
+// 체크 상태는 순서 번호로 폰에 저장된다. 중간에 넣거나 빼면 이미 한 체크가 다른 항목으로 밀리니, 새 항목은 맨 뒤에만 붙인다
+const CHECK_ORDER = ["하루카", "사가노 9호", "가이유칸", "라피트", "터미널", "교토 호텔", "모리타야", "토롯코 왕복 QR", "다이젠", "지하철 1일권", "루쿠아", "섣달그믐", "면세품", "택시 앱 GO", "일기예보", "현금 준비", "예비 택시 앱", "입국 QR", "보조배터리", "숙박세"];
+CHECK_ORDER.forEach((w, i) => assert.ok(PLAN.checks[i] && PLAN.checks[i].t.includes(w), `준비 체크 ${i}번 순서가 바뀜: ${w}`));
 rides.forEach((b) => assert.ok(doneChecks.some((c) => c.t.includes(b.n.split(" ")[0])), b.n));
+
+// 일본어 한마디: 있는 일정에만 붙고, 보여 줄 글과 뜻이 있다
+const at = new Set(IT.days.flatMap((d) => d.stops.map((s) => d.d + "|" + s.t)));
+Object.keys(IT.say.at).forEach((k) => assert.ok(at.has(k), "일본어 한마디가 붙을 일정 없음 " + k));
+Object.values(IT.say.at).concat(IT.say.all.map((g) => g.items)).flat().forEach((p) => assert.ok(p.ja && p.ko && /[\u3040-\u30ff\u4e00-\u9fff]/.test(p.ja), "일본어 한마디 " + p.ko));
 
 // 날씨: 실시간 예보가 없을 때 보여 줄 출처·팁
 assert.ok(IT.weather.src && IT.weather.tip && IT.weather.links.length, "weather");

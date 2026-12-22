@@ -1,4 +1,4 @@
-# 교토 레전드 맛집 (196곳)
+# 교토 레전드 맛집 (195곳)
 
 > 데이터 기준일 2026-12-22 · [← 목록](../LIST.md) · [거점별 치트시트](../CHEATSHEET.md)
 > 등급 ★★★ 타베로그 3.80 이상 · 미쉐린 별 · Tabelog Award 수상 · ★★ 타베로그 3.60 이상 · 타베로그 백명점 · 미쉐린 빕구르망 · 🏯 지역 상징
@@ -191,14 +191,13 @@
 - ★ **3.47** [단푸린](#kyoto-184) · 🍡 화과자·디저트 · 마츠오 · ❔
 - ★ **3.47** [와쇼쿠 우키하시 (호텔 그랑비아 교토)](#kyoto-192) · 🍱 일식·카이세키 · 교토역 · ❔
 - ★ **3.46** [다시토 고메 MUKU 아라시야마](#kyoto-189) · 🍱 일식·카이세키 · 아라시야마 · ❔
-- ★ **3.45** [사가 두부 이나 기타점](#kyoto-179) · 🥢 두부·쇼진요리 · 아라시야마 · ❔
+- ★ **3.45** [사가 토후 이네 기타점](#kyoto-179) · 🥢 두부·쇼진요리 · 아라시야마 · ❔
 - ★ **3.33** [교료리 토리요네](#kyoto-188) · 🍱 일식·카이세키 · 마츠오 · ❔
 - ★ **3.32** [호잔](#kyoto-182) · 🍲 우동·소바 · 아라시야마 · ❔
 - ★ **3.28** [소바시키 아라시야마 소혼텐](#kyoto-183) · 🍲 우동·소바 · 아라시야마 · ❔
 - ★ **3.25** [교료리 유게츠](#kyoto-187) · 🍱 일식·카이세키 · 아라시야마 · ❔
 - ★ **3.09** [아라시야마 요시다](#kyoto-181) · 🍲 우동·소바 · 아라시야마 · ❔
 - ★ **-** [아라시야마 우동 오즈루](#kyoto-180) · 🍲 우동·소바 · 아라시야마 · ❔
-- ★ **-** [나카무라야 소혼텐](#kyoto-185) · 🍤 튀김·돈카츠·규카츠 · 아라시야마 · ❔
 - ★ **-** [교 스이란](#kyoto-186) · 🍱 일식·카이세키 · 아라시야마 · ✅ 가능
 - ★ **-** [오코치 산소](#kyoto-190) · ☕ 카페·킷사텐 · 아라시야마 · ❔
 - ★ **-** [후쿠주엔 아라시야마 차야](#kyoto-191) · ☕ 카페·킷사텐 · 아라시야마 · ❔
@@ -2159,7 +2158,7 @@ JR 교토역 지하 동쪽 출구의 이른 아침 우동집. 타베로그 3.60�
 - 🍴 니신소바 (にしんそば)
 - 니신소바 (달짝지근하게 조린 청어를 올린 소바)
 - 가격: 니신소바 1,870엔
-- 영업 10:30-20:30 / 휴무 수요일
+- 영업 10:30-21:00 (L.O. 20:30) / 휴무 수요일
 - 💡 수요일 휴무, 예약 불가라 식사 시간대엔 대기. 카드·전자머니 가능.
 - 🚃 게이한 기온시조역 도보 1분
 - [구글 지도](https://maps.google.com/?cid=16376875927891201901) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E7%B7%8F%E6%9C%AC%E5%AE%B6%E3%81%AB%E3%81%97%E3%82%93%E3%81%9D%E3%81%B0%20%E6%9D%BE%E8%91%89%20%E6%9C%AC%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E5%B7%9D%E7%AB%AF%E7%94%BA192) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260301/26001629/) · [유튜브](https://www.youtube.com/results?search_query=%EB%A7%88%EC%B8%A0%EB%B0%94%20%EB%B3%B8%EC%A0%90%20%28%EB%8B%88%EC%8B%A0%EC%86%8C%EB%B0%94%29%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
@@ -3814,19 +3813,6 @@ Tabelog Award Bronze 5회(2021~2023·2025·2026)와 일본요리 백명점 3회�
 - 🚃 京福・阪急嵐山駅 徒歩約5分
 - [구글 지도](https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E6%96%99%E7%90%86%20%E9%81%8A%E6%9C%88%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E4%B8%AD%E3%83%8E%E5%B3%B6%E7%94%BA%E5%AE%98%E6%9C%89%E5%9C%B0) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E4%BA%AC%E6%96%99%E7%90%86%20%E9%81%8A%E6%9C%88%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E4%B8%AD%E3%83%8E%E5%B3%B6%E7%94%BA%E5%AE%98%E6%9C%89%E5%9C%B0) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260403/26002718/) · [유튜브](https://www.youtube.com/results?search_query=%EA%B5%90%EB%A3%8C%EB%A6%AC%20%EC%9C%A0%EA%B2%8C%EC%B8%A0%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
-<a id="kyoto-185"></a>
-#### ★ 나카무라야 소혼텐 (中村屋総本店) — 🍤 튀김·돈카츠·규카츠 · 타베로그 -
-
-사가 류몬초의 정육점. 크로켓과 멘치카츠 같은 튀김을 팔고, 안에 먹는 자리도 있다.
-
-- **온라인 예약: ❔ 미확인**
-- 📞 [075-861-1888](tel:0758611888)
-- 🍴 크로켓 (コロッケ)
-- 대표 메뉴: 정육점 튀김인 크로켓과 멘치카츠
-- 가격: 크로켓 250엔 · 멘치카츠 500엔 (2026년 3월)
-- 영업 9:00–19:00 / 휴무 수요일
-- [구글 지도](https://www.google.com/maps/search/?api=1&query=%E4%B8%AD%E6%9D%91%E5%B1%8B%E7%B7%8F%E6%9C%AC%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E9%BE%8D%E9%96%80%E7%94%BA20) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E4%B8%AD%E6%9D%91%E5%B1%8B%E7%B7%8F%E6%9C%AC%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E9%BE%8D%E9%96%80%E7%94%BA20) · [타베로그](https://tabelog.com/kyoto/rstLst/?vs=1&sk=%E4%B8%AD%E6%9D%91%E5%B1%8B%E7%B7%8F%E6%9C%AC%E5%BA%97) · [유튜브](https://www.youtube.com/results?search_query=%EB%82%98%EC%B9%B4%EB%AC%B4%EB%9D%BC%EC%95%BC%20%EC%86%8C%ED%98%BC%ED%85%90%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
-
 <a id="kyoto-189"></a>
 #### ★ 다시토 고메 MUKU 아라시야마 (出汁と米 MUKU ARASHIYAMA) — 🍱 일식·카이세키 · 타베로그 3.46
 
@@ -3859,7 +3845,7 @@ Tabelog Award Bronze 5회(2021~2023·2025·2026)와 일본요리 백명점 3회�
 - [구글 지도](https://www.google.com/maps/search/?api=1&query=%E3%81%A8%E3%81%86%E3%81%B5%E3%81%A8%E6%B9%AF%E8%91%89%20%E6%9D%BE%E3%83%B6%E6%9E%9D%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E8%8A%92%E3%83%8E%E9%A6%AC%E5%A0%B4%E7%94%BA3) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%81%A8%E3%81%86%E3%81%B5%E3%81%A8%E6%B9%AF%E8%91%89%20%E6%9D%BE%E3%83%B6%E6%9E%9D%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E8%8A%92%E3%83%8E%E9%A6%AC%E5%A0%B4%E7%94%BA3) · [타베로그](https://tabelog.com/kyoto/rstLst/?vs=1&sk=%E3%81%A8%E3%81%86%E3%81%B5%E3%81%A8%E6%B9%AF%E8%91%89%20%E6%9D%BE%E3%83%B6%E6%9E%9D) · [유튜브](https://www.youtube.com/results?search_query=%EB%91%90%EB%B6%80%ED%86%A0%20%EC%9C%A0%EB%B0%94%20%EB%A7%88%EC%B8%A0%EA%B0%80%EC%97%90%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
 <a id="kyoto-179"></a>
-#### ★ 사가 두부 이나 기타점 (嵯峨とうふ 稲 北店) — 🥢 두부·쇼진요리 · 타베로그 3.45
+#### ★ 사가 토후 이네 기타점 (嵯峨とうふ 稲 北店) — 🥢 두부·쇼진요리 · 타베로그 3.45
 
 장어집 히로카와 옆의 유두부·유바 정식집. 채식 정식도 있다.
 
@@ -3870,7 +3856,7 @@ Tabelog Award Bronze 5회(2021~2023·2025·2026)와 일본요리 백명점 3회�
 - 대표 메뉴: 유두부가 메인인 사가고젠. 와라비모치도 있음
 - 가격: 2,000~2,999엔 (타베로그)
 - 영업 11:00–19:00 (L.O.). 성수기 연장 있음 / 휴무 연중무휴라고 적혀 있음. 2026-12-28을 적은 달력은 없음
-- [구글 지도](https://www.google.com/maps/search/?api=1&query=%E5%B5%AF%E5%B3%A8%E3%81%A8%E3%81%86%E3%81%B5%20%E7%A8%B2%20%E5%8C%97%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E5%8C%97%E9%80%A0%E8%B7%AF%E7%94%BA46-2) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E5%B5%AF%E5%B3%A8%E3%81%A8%E3%81%86%E3%81%B5%20%E7%A8%B2%20%E5%8C%97%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E5%8C%97%E9%80%A0%E8%B7%AF%E7%94%BA46-2) · [타베로그](https://tabelog.com/kyoto/rstLst/?vs=1&sk=%E5%B5%AF%E5%B3%A8%E3%81%A8%E3%81%86%E3%81%B5%20%E7%A8%B2%20%E5%8C%97%E5%BA%97) · [유튜브](https://www.youtube.com/results?search_query=%EC%82%AC%EA%B0%80%20%EB%91%90%EB%B6%80%20%EC%9D%B4%EB%82%98%20%EA%B8%B0%ED%83%80%EC%A0%90%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
+- [구글 지도](https://www.google.com/maps/search/?api=1&query=%E5%B5%AF%E5%B3%A8%E3%81%A8%E3%81%86%E3%81%B5%20%E7%A8%B2%20%E5%8C%97%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E5%8C%97%E9%80%A0%E8%B7%AF%E7%94%BA46-2) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E5%B5%AF%E5%B3%A8%E3%81%A8%E3%81%86%E3%81%B5%20%E7%A8%B2%20%E5%8C%97%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E5%8C%97%E9%80%A0%E8%B7%AF%E7%94%BA46-2) · [타베로그](https://tabelog.com/kyoto/rstLst/?vs=1&sk=%E5%B5%AF%E5%B3%A8%E3%81%A8%E3%81%86%E3%81%B5%20%E7%A8%B2%20%E5%8C%97%E5%BA%97) · [유튜브](https://www.youtube.com/results?search_query=%EC%82%AC%EA%B0%80%20%ED%86%A0%ED%9B%84%20%EC%9D%B4%EB%84%A4%20%EA%B8%B0%ED%83%80%EC%A0%90%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
 <a id="kyoto-183"></a>
 #### ★ 소바시키 아라시야마 소혼텐 (手打ちそば そばしき 嵐山総本店) — 🍲 우동·소바 · 타베로그 3.28

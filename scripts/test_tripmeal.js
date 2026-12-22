@@ -92,7 +92,7 @@ assert.strictEqual(T.tripMarks(tueOff).find((m) => m.date === "2026-12-29").name
 const breakfast = { hours_week: { sun: [["07:30", "14:00"]], mon: [["07:30", "14:00"]], tue: [["07:30", "14:00"]], wed: [["07:30", "14:00"]], thu: [["07:30", "14:00"]], fri: [["07:30", "14:00"]], sat: [["07:30", "14:00"]] }, reservation: "필수", phone: "+81-75-525-8500", dish: "모닝", dish_ja: "モーニング" };
 assert.ok(!T.callSentence(breakfast, 2).includes("19時"));
 assert.ok(T.callSentence(breakfast, 2).includes("7時30分"));
-assert.ok(T.callSentence(breakfast, 2).includes("モーニングの予約"));
+assert.ok(T.callSentence(breakfast, 2).includes("予約"));
 assert.strictEqual(T.localPhone("+81-75-525-8500"), "075-525-8500");
 assert.strictEqual(T.localPhone("+81-742-27-6868"), "0742-27-6868");
 assert.strictEqual(T.localPhone("06-6211-0000"), "06-6211-0000");
@@ -203,8 +203,8 @@ const namedFill = T.fillSlots([ramen, daizen, boruta, shigetsu], {}, hotels).cho
 assert.strictEqual(namedFill.place.id, "kyoto-059");
 const monOff = { sun: [["10:00", "19:00"]], mon: [], tue: [["10:00", "19:00"]], wed: [["10:00", "19:00"]], thu: [["10:00", "19:00"]], fri: [["10:00", "19:00"]], sat: [["10:00", "19:00"]] };
 const closedDaizen = { ...daizen, hours_week: monOff };
-// 14시 점심이라 시게츠(14시 마감)·보루타(점심 14시까지)는 이름 목록에도 없다. 다음은 사가 두부 이나.
-const ina = { id: "kyoto-179", name_ko: "사가 두부 이나", region: "kyoto", lat: 35.0187, lng: 135.6788, hours_week: "all:11:00-19:00", reservation: "가능" };
+// 14시 점심이라 시게츠(14시 마감)·보루타(점심 14시까지)는 이름 목록에도 없다. 다음은 사가 토후 이네.
+const ina = { id: "kyoto-179", name_ko: "사가 토후 이네", region: "kyoto", lat: 35.0187, lng: 135.6788, hours_week: "all:11:00-19:00", reservation: "가능" };
 const nextNamed = T.fillSlots([closedDaizen, shigetsu, boruta, ina, ramen], {}, hotels).chosen.find((c) => c.slot.date === "2026-12-28" && c.slot.meal === "lunch");
 assert.strictEqual(nextNamed.place.id, "kyoto-179");
 assert.strictEqual(T.fillSlots([closedDaizen, shigetsu, boruta, ramen], {}, hotels).chosen.find((c) => c.slot.date === "2026-12-28" && c.slot.meal === "lunch"), undefined);
@@ -271,7 +271,7 @@ assert.strictEqual(gionRule.meters, 1000);
 assert.strictEqual(gionRule.label, "가모가와·폰토초");
 assert.strictEqual(T.hereFilter(T.slotOn("2026-12-28", "dinner"), { date: "2026-11-30", min: 0 }), null);
 assert.strictEqual(T.hereFilter(T.slotOn("2026-12-28", "dinner"), { date: "2026-12-28", min: 18 * 60 }).meters, 1200);
-assert.strictEqual(T.hereFilter(T.slotOn("2026-12-28", "lunch"), { date: "2026-11-30", min: 0 }).ids.join(","), "kyoto-059,kyoto-179,kyoto-185,kyoto-181,kyoto-180,kyoto-183,kyoto-177,kyoto-178");
+assert.strictEqual(T.hereFilter(T.slotOn("2026-12-28", "lunch"), { date: "2026-11-30", min: 0 }).ids.join(","), "kyoto-059,kyoto-179,kyoto-181,kyoto-180,kyoto-183,kyoto-177,kyoto-178");
 assert.strictEqual(T.hereFilter(T.slotOn("2026-12-27", "lunch"), { date: "2026-11-30", min: 0 }).label, "교토역");
 assert.ok(!T.hereFilter(T.slotOn("2026-12-27", "lunch"), { date: "2026-11-30", min: 0 }).ids.includes("kyoto-010"));
 assert.strictEqual(T.chooseSlots().some((s) => s.date === "2026-12-31" && s.meal === "dinner"), false);
@@ -390,7 +390,7 @@ const clock29 = T.hereFilter(T.slotOn("2026-12-29", "lunch"), { date: "2026-12-2
 assert.ok(clock28.ids.indexOf("kyoto-059") >= 0);
 assert.strictEqual(clock29.ids, null);
 assert.strictEqual(clock29.savory, true);
-assert.strictEqual(T.namedSlot(T.slotOn("2026-12-28", "lunch")).names.join(" · "), "아라시야마 다이젠 · 사가 두부 이나 · 나카무라야(크로켓) · 아라시야마 요시다 · 아라시야마 우동 오즈루");
+assert.strictEqual(T.namedSlot(T.slotOn("2026-12-28", "lunch")).names.join(" · "), "아라시야마 다이젠 · 사가 토후 이네 · 아라시야마 요시다 · 아라시야마 우동 오즈루");
 assert.strictEqual(T.namedSlot(T.slotOn("2026-12-27", "lunch")).names[0], "츠쿠모 우동");
 assert.strictEqual(T.namedSlot(T.slotOn("2026-12-27", "dinner")), null);
 assert.strictEqual(T.dayStatus({ hours_week: { mon: [["11:00", "16:00"]] }, open_1228_lunch: "unknown" }, "2026-12-28", 12 * 60).s, "q");
@@ -486,7 +486,7 @@ assert.strictEqual(slimCard.dish, "");
 assert.strictEqual(slimCard.gloss.split("사바즈시").length, 2);
 assert.ok(slimDaizen.gloss.includes("고등어 봉초밥"), slimDaizen.gloss);
 assert.ok(String(slimDaizen.price_note).includes("엔"));
-["kyoto-177", "kyoto-179", "kyoto-185", "kyoto-188"].forEach((id) => {
+["kyoto-177", "kyoto-179", "kyoto-188"].forEach((id) => {
   const slim = loadPlace(id);
   const full = fullBox.MATZIP.restaurants.find((r) => r.id === id);
   const when = "2026-12-28";
@@ -496,7 +496,6 @@ assert.ok(String(slimDaizen.price_note).includes("엔"));
 });
 assert.ok(T.earlyCard(loadPlace("kyoto-188"), T.slotOn("2026-12-28", "lunch")).when.includes("휴무"));
 assert.ok(T.earlyCard(loadPlace("kyoto-177"), T.slotOn("2026-12-28", "lunch")).when.includes("여는지 모름"));
-assert.ok(T.earlyCard(loadPlace("kyoto-185"), T.slotOn("2026-12-28", "lunch")).when.includes("여는지 모름"));
 assert.ok(T.earlyCard(loadPlace("kyoto-179"), T.slotOn("2026-12-28", "lunch")).when.includes("여는지 모름"));
 assert.ok(!T.earlyCard(loadPlace("kyoto-179"), T.slotOn("2026-12-28", "lunch")).when.includes("연말 휴무"));
 const byId = (id) => fullBox.MATZIP.restaurants.find((r) => r.id === id);

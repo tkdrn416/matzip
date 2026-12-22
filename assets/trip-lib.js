@@ -376,10 +376,9 @@
     const n = party || 2;
     const use = slot && slot.date && dayStatus(r, slot.date, slot.time ? toMin(slot.time) : null).s !== "x" ? slot : callSlot(r);
     const x = md(use.date);
-    const when = use.time ? `${x.m}月${x.d}日 ${jaClock(use.time)}` : `${x.m}月${x.d}日`;
-    const dish = pointJa(r);
-    if (mustBook(r) || (r && r.reservation === "권장")) return `${when}、${n}名で${dish ? dish + "の予約" : "予約"}をお願いします。`;
-    return `${when}、${n}名で${dish ? dish + "、" : ""}行きたいです。営業していますか。`;
+    const when = `${x.m}月${x.d}日（${"日月火水木金土"[x.w]}）` + (use.time ? ` ${jaClock(use.time)}` : "");
+    if (mustBook(r) || (r && r.reservation === "권장")) return `${when}、${n}名で予約をお願いしたいのですが、空いていますか。`;
+    return `${when}、${n}名で伺いたいのですが、営業していますか。`;
   }
   function nextMeal(now) {
     const date = (now && now.date) || "2026-11-30";
@@ -465,8 +464,8 @@
       region: "kyoto", lat: 34.98535, lng: 135.75877, n: "교토역",
     },
     "2026-12-28": {
-      ids: ["kyoto-059", "kyoto-179", "kyoto-185", "kyoto-181", "kyoto-180", "kyoto-183", "kyoto-177", "kyoto-178"],
-      names: ["아라시야마 다이젠", "사가 두부 이나", "나카무라야(크로켓)", "아라시야마 요시다", "아라시야마 우동 오즈루"],
+      ids: ["kyoto-059", "kyoto-179", "kyoto-181", "kyoto-180", "kyoto-183", "kyoto-177", "kyoto-178"],
+      names: ["아라시야마 다이젠", "사가 토후 이네", "아라시야마 요시다", "아라시야마 우동 오즈루"],
       region: "kyoto", lat: SAGA_TOROKKO.lat, lng: SAGA_TOROKKO.lng, n: "토롯코 사가",
     },
   };
@@ -1109,7 +1108,7 @@
   }
   // 여행용으로 저장: 사이트 파일은 앱 캐시에, 사진은 앱을 고쳐도 지우지 않는 저장 캐시에, 지도 타일은 타일 캐시에 담는다.
   // 상세계획과 여행 일정 두 페이지가 같이 쓴다. onTick(done, total) 로 진행을 알린다.
-  const APP_CACHE = "matzip-7fb7310dab"; // sw.js 의 CACHE 와 같아야 한다
+  const APP_CACHE = "matzip-f34020d0a3"; // sw.js 의 CACHE 와 같아야 한다
   const SAVED_CACHE = "matzip-saved-v1"; // sw.js 가 업데이트 때 지우지 않는다
   async function saveForTrip(opt) {
     const photos = [...new Set((opt && opt.photos) || [])];

@@ -450,7 +450,7 @@
       <div class="sec-h"><h2>출발 전 체크</h2><small>${checks.filter(c => ckOn(c.key)).length}/${checks.length}</small></div>
       <ul class="list card ck">${checks.map(({key,text}) => `<li class="${ckOn(key) ? "done" : ""}"><label><input type="checkbox" data-check="${key}" ${ckOn(key) ? "checked" : ""}><span>${esc(text)}</span></label></li>`).join("")}</ul>
       ${callGroups.length ? `<div class="sec-h"><h2>고른 칸에 걸 전화</h2><small>예약 필수 · 예약 권장 · 연말에 여는지 확인</small></div>
-      <div class="card pad partyline"><label>인원 <select id="party" aria-label="인원">${[1, 2, 3, 4, 5, 6].map((n) => `<option value="${n}"${n === party ? " selected" : ""}>${n}</option>`).join("")}</select>명</label><span>문장은 그 집 영업 안의 시각과 인원을 넣은 일본어예요. 복사해서 전화할 때 읽거나, 호텔 프런트에 문장을 보여 주고 전화를 부탁해도 돼요.</span></div>
+      <div class="card pad partyline"><label>인원 <select id="party" aria-label="인원">${[1, 2, 3, 4, 5, 6].map((n) => `<option value="${n}"${n === party ? " selected" : ""}>${n}</option>`).join("")}</select>명</label><span>호텔 프런트에 이 화면을 보여 주고 전화를 부탁하는 게 가장 확실해요. 문장에는 그 집이 여는 시각과 인원이 들어 있어요.</span></div>
       ${callGroups.map((g) => `<div class="sec-h"><h2>${esc(g.slot.label)}</h2><small>${g.rows.length}곳</small></div><ul class="list card calls">${g.rows.map((r) => {
         const why = r.reservation === "필수" ? "예약 필수" : r.reservation === "권장" ? "예약 권장" : "연말에 여는지 확인";
         const pickedKey = Object.keys(picks).find((k) => picks[k] === r.id);
