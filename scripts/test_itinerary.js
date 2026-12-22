@@ -113,6 +113,9 @@ assert.ok(!/chatgpt\.site/.test(src), "개인 노트 주소");
 const sw = fs.readFileSync("sw.js", "utf8");
 ["./trip.html", "./trip.webmanifest", "./assets/trip.css", "./assets/trip.js", "./data/itinerary.js"].forEach((f) => assert.ok(sw.includes(`"${f}"`), "sw " + f));
 JSON.parse(fs.readFileSync("trip.webmanifest", "utf8"));
+// 링크 미리보기 그림이 있고 주소가 맞다
+const og = (fs.readFileSync("trip.html", "utf8").match(/og:image" content="https:\/\/tkdrn416\.github\.io\/matzip\/([^"]+)"/) || [])[1];
+assert.ok(og && fs.existsSync(og), "og:image " + og);
 // 모든 페이지 하단 탭에 여행 일정이 있다
 ["index.html", "near.html", "plan.html", "list.html", "hotels.html", "trip.html"].forEach((f) => assert.ok(fs.readFileSync(f, "utf8").includes('href="trip.html" class="gn-trip"'), f));
 

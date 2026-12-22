@@ -100,6 +100,8 @@ async function main() {
     assert.strictEqual(basic.stops, STOPS);
     assert.strictEqual(basic.now, "s-2026-12-29-9");
     assert.strictEqual(basic.next, 0, "마지막 일정 뒤엔 다음이 없다");
+    assert.strictEqual(await page.evaluate(() => document.querySelectorAll("#day-2026-12-29 .stop.past").length), 9, "지난 일정 흐리게");
+    assert.strictEqual(await page.evaluate(() => document.querySelectorAll(".stop.past").length), 9, "다른 날은 그대로");
     assert.ok(basic.bar.includes("저녁 · 신세카이") && basic.bar.includes("19:50"), basic.bar);
     assert.ok(basic.overflow <= 0, "가로 넘침 " + basic.overflow);
     // 좁은 폰에서도 시각 글자가 번호 동그라미에 가리지 않는다
@@ -159,12 +161,19 @@ async function main() {
     assert.ok(await page.evaluate(() => document.querySelectorAll('.stop [data-taxi]').length) >= 4, "호텔 일정 택시 버튼");
     await shot(page, "trip-now.png");
     // 큰 지도: 열고 뒤로 가기로 닫는다
+    await page.browserContext().overridePermissions(base, ["geolocation"]);
+    await page.setGeolocation({ latitude: 34.6525, longitude: 135.5063 });
     await page.evaluate(() => document.querySelector('[data-map="2026-12-29"]').scrollIntoView());
     await page.waitForFunction(() => document.querySelectorAll('[data-map="2026-12-29"] .mk').length > 0, { timeout: 20000 });
     await page.click('[data-map="2026-12-29"] [data-big]');
     await page.waitForSelector(".mapcard.is-big");
     const big = await page.evaluate(() => { const r = document.querySelector(".mapcard.is-big").getBoundingClientRect(); return [r.width, r.height, innerWidth, innerHeight]; });
     assert.strictEqual(big[0], big[2]); assert.strictEqual(big[1], big[3]);
+    // 내 위치: 누르면 파란 점과 정확도 원
+    const paths = () => page.evaluate(() => document.querySelectorAll('[data-map="2026-12-29"] .leaflet-overlay-pane path').length);
+    const pathsBefore = await paths();
+    await page.click('[data-map="2026-12-29"] [data-locate]');
+    await page.waitForFunction((n) => document.querySelectorAll('[data-map="2026-12-29"] .leaflet-overlay-pane path').length === n + 2, { timeout: 8000 }, pathsBefore);
     await page.click('[data-map="2026-12-29"] [data-area="오사카항"]');
     await new Promise((r) => setTimeout(r, 600));
     // 이름표는 서로·다른 핀과 겹치지 않고 지도 안에만
@@ -202,6 +211,26 @@ async function main() {
     assert.ok(kept.plan && kept.thumb && kept.n === kept.want, JSON.stringify(kept));
     assert.ok(kept.msg.includes("사진 " + kept.want + "장 저장 완료"), kept.msg);
     await page.close();
+
+    // 지금 띠: 다음까지 남은 시간과 가는 길. 정해진 출발이 있으면 출발 시각 기준
+    const p2 = await open(390, 800, "?now=2026-12-28T10:00");
+    const bar2 = await p2.evaluate(() => ({ t: document.querySelector(".now-bar .now-t").textContent, go: document.querySelector(".now-bar .now-go")?.href || "", top: getComputedStyle(document.querySelector(".daynav")).top, h: document.querySelector(".now-bar").offsetHeight }));
+    assert.ok(bar2.t.startsWith("지금 텐류지") && bar2.t.includes("다음 10:50 대나무숲 · 50분 뒤"), bar2.t);
+    assert.ok(bar2.go.includes("destination=") && bar2.go.includes("travelmode=walking") && !bar2.go.includes("origin="), bar2.go);
+    assert.strictEqual(bar2.top, bar2.h + "px", "날짜 탭이 지금 띠 바로 아래");
+    await p2.close();
+    let dep = null;
+    IT.days.forEach((d) => d.stops.forEach((s, i) => {
+      if (dep || !s.go || !s.go.t || !i) return;
+      const m = (t) => +t.slice(0, 2) * 60 + +t.slice(3);
+      const at = m(s.go.t) - 14;
+      if (m(d.stops[i - 1].t) <= at && at >= 0) dep = { d: d.d, t: `${String(Math.floor(at / 60)).padStart(2, "0")}:${String(at % 60).padStart(2, "0")}`, go: s.go.t };
+    }));
+    assert.ok(dep, "출발 시각이 있는 이동");
+    const p3 = await open(390, 800, `?now=${dep.d}T${dep.t}`);
+    const t3 = await p3.evaluate(() => document.querySelector(".now-bar .now-t").textContent);
+    assert.ok(t3.includes(`${dep.go} 출발 → `) && t3.includes("14분 뒤"), t3);
+    await p3.close();
 
     // 여행 전: 표지에 D-day, 지금 표시 없음
     const before = await open(390, 800, "?now=2026-12-22T21:00");

@@ -1,6 +1,7 @@
 /* 여행 일정(trip.html) — data/itinerary.js 를 날짜별 사진·동선 지도·타임라인으로 그린다.
    식당 정보(이름 외 메뉴·사진·그날 영업)는 첫 화면 뒤에 맛집 DB를 불러와 채운다.
-   여행 중에는 일본 시각으로 지금·다음 일정을 표시한다. ?now=2026-12-29T10:30 으로 미리 볼 수 있다. 위치는 쓰지 않는다. */
+   여행 중에는 일본 시각으로 지금·다음 일정을 표시한다. ?now=2026-12-29T10:30 으로 미리 볼 수 있다.
+   위치는 큰 지도에서 '내 위치'를 누를 때만 그 자리에서 쓰고, 저장하거나 보내지 않는다. */
 (function () {
   "use strict";
   const IT = window.MATZIP_ITINERARY;
@@ -34,6 +35,7 @@
   const shortName = (s) => s.n.split(" · ")[0];
   const pinName = (s) => { const [a, b] = s.n.split(" · "); return s.k === "meal" && b ? `${b} ${a}` : a; };
   const gmapSearch = (q) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q);
+  const gmapTo = (to, mode) => "https://www.google.com/maps/dir/?" + new URLSearchParams({ api: "1", destination: to, travelmode: mode === "walk" ? "walking" : "transit" });
   const gmapDir = (from, to, mode) => "https://www.google.com/maps/dir/?" + new URLSearchParams({ api: "1", origin: from, destination: to, travelmode: mode === "walk" ? "walking" : "transit" });
   // 구글 지도에 넘길 이름: 三年坂·中崎町처럼 다른 지역에도 있는 이름은 도시를 앞에 붙인다
   const place = (s) => (/京都|大阪|関西|なんば|難波|梅田|嵐山|嵯峨|亀岡|天保山|海遊館|ハルカス/.test(s.ja) || s.lat == null ? s.ja : (s.lat > 34.85 ? "京都 " : "大阪 ") + s.ja);
@@ -179,6 +181,7 @@
       <div class="map-tools" role="group" aria-label="지도 구역">
         <button type="button" data-area="all">전체</button>
         ${areas.map((a) => `<button type="button" data-area="${esc(a)}">${esc(a)}</button>`).join("")}
+        <button type="button" class="locate" data-locate>${icon("nav")}<span>내 위치</span></button>
         <button type="button" class="big" data-big>${ic("expand")}<span>크게</span></button>
       </div>
       <div class="legend"><span><i></i>전철·버스</span><span><i class="w"></i>걷기</span><span>번호 = 아래 일정</span></div>
@@ -634,6 +637,27 @@
     card.querySelector("[data-big]").innerHTML = `${ic("expand")}<span>크게</span>`;
     if (!fromPop && history.state && history.state.bigMap) history.back();
   }
+  function locate(card) {
+    const v = maps.get(card.dataset.map);
+    if (!v || !navigator.geolocation) { toast("이 기기에서는 위치를 쓸 수 없어요"); return; }
+    const btn = card.querySelector("[data-locate]");
+    btn.disabled = true;
+    navigator.geolocation.getCurrentPosition((pos) => {
+      btn.disabled = false;
+      const ll = [pos.coords.latitude, pos.coords.longitude];
+      if (v.me) v.me.forEach((l) => l.remove());
+      v.me = [
+        L.circle(ll, { radius: Math.min(pos.coords.accuracy || 0, 300), color: "#1a73e8", weight: 1, fillOpacity: 0.12, interactive: false }).addTo(v.m),
+        L.circleMarker(ll, { radius: 7, color: "#fff", weight: 3, fillColor: "#1a73e8", fillOpacity: 1, interactive: false }).addTo(v.m),
+      ];
+      // 오늘 동선과 함께 보이게, 너무 멀면(다른 도시) 내 위치만
+      const day = IT.days.find((d) => d.d === card.dataset.map);
+      const pts = located(day).map((p) => [p.s.lat, p.s.lng]);
+      const near = pts.some((p) => T.dist({ lat: p[0], lng: p[1] }, { lat: ll[0], lng: ll[1] }) < 3000);
+      if (near) v.m.fitBounds(L.latLngBounds(pts.filter((p) => T.dist({ lat: p[0], lng: p[1] }, { lat: ll[0], lng: ll[1] }) < 3000).concat([ll])), { padding: [40, 40], maxZoom: 16, animate: false });
+      else v.m.setView(ll, 15, { animate: false });
+    }, () => { btn.disabled = false; toast("위치를 받지 못했어요. 위치 권한을 확인해 주세요"); }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 30000 });
+  }
   function markPin(day, i) {
     const v = maps.get(day.d);
     if (!v) return;
@@ -653,7 +677,7 @@
     document.querySelectorAll(".stop.is-now, .stop.is-next").forEach((el) => el.classList.remove("is-now", "is-next"));
     document.querySelectorAll(".badge.now, .badge.next").forEach((el) => el.remove());
     let bar = document.querySelector(".now-bar");
-    if (!st.day) { if (bar) bar.remove(); document.body.classList.remove("has-now"); return; }
+    if (!st.day) { if (bar) bar.remove(); document.body.classList.remove("has-now"); document.querySelectorAll(".past").forEach((el) => el.classList.remove("past")); return; }
     const day = st.day;
     const mark = (i, cls, txt) => {
       const el = i >= 0 && document.getElementById(stopId(day, i));
@@ -663,19 +687,35 @@
     };
     mark(st.cur, "now", "지금");
     mark(st.next, "next", "다음");
+    // 오늘 이미 지난 일정은 흐리게
+    document.querySelectorAll(".past").forEach((el) => el.classList.remove("past"));
+    day.stops.forEach((s, i) => {
+      const el = stopEnd(day, i) <= st.now.min && i !== st.cur && document.getElementById(stopId(day, i));
+      if (!el) return;
+      el.classList.add("past");
+      if (el.previousElementSibling && el.previousElementSibling.classList.contains("leg")) el.previousElementSibling.classList.add("past");
+    });
     const cur = day.stops[st.cur], nx = day.stops[st.next];
     const idx = IT.days.indexOf(day);
-    const text = cur ? `지금 <b>${esc(cur.n)}</b>${nx ? ` · 다음 ${esc(nx.t)} ${esc(shortName(nx))}` : ""}`
-      : nx ? `다음 <b>${esc(nx.t)} ${esc(shortName(nx))}</b>` : `오늘 일정 끝${IT.days[idx + 1] ? ` · 내일 ${esc(IT.days[idx + 1].stops[0].t)} ${esc(shortName(IT.days[idx + 1].stops[0]))}` : " · 조심히 들어가요"}`;
+    const left = (t) => { const d = mins(t) - st.now.min; return d < 60 ? `${d}분 뒤` : `${Math.floor(d / 60)}시간${d % 60 ? ` ${d % 60}분` : ""} 뒤`; };
+    // 다음이 정해진 시각에 떠나는 열차·배면 도착 시각보다 출발 시각이 중요하다
+    const nxText = (s) => (s.go && s.go.t && mins(s.go.t) > st.now.min
+      ? `${esc(s.go.t)} 출발 → ${esc(shortName(s))} · ${left(s.go.t)}`
+      : `${esc(s.t)} ${esc(shortName(s))} · ${left(s.t)}`);
+    const text = cur ? `지금 <b>${esc(cur.n)}</b>${nx ? `<span class="nx">다음 ${nxText(nx)}</span>` : ""}`
+      : nx ? `다음 <b>${nxText(nx)}</b>` : `오늘 일정 끝${IT.days[idx + 1] ? ` · 내일 ${esc(IT.days[idx + 1].stops[0].t)} ${esc(shortName(IT.days[idx + 1].stops[0]))}` : " · 조심히 들어가요"}`;
     const target = st.cur >= 0 ? st.cur : st.next;
     const href = target >= 0 ? "#" + stopId(day, target) : "#day-" + day.d;
+    // 가는 길: 다음 장소까지 지금 위치에서(구글 지도가 위치를 쓴다)
+    const go = nx && nx.ja ? `<a class="now-go" href="${esc(gmapTo(place(nx), (nx.go && nx.go.m) || "walk"))}" target="_blank" rel="noopener noreferrer">${icon("nav")}<span>가는 길</span></a>` : "";
     if (!bar) {
       bar = document.createElement("div");
       bar.className = "now-bar";
       document.body.insertBefore(bar, app);
       document.body.classList.add("has-now");
     }
-    bar.innerHTML = `<a href="${href}"><span class="pulse" aria-hidden="true"></span><span>${text}</span><small>DAY ${idx + 1} · ${String(Math.floor(st.now.min / 60)).padStart(2, "0")}:${String(st.now.min % 60).padStart(2, "0")} 일본</small></a>`;
+    bar.innerHTML = `<div class="now-in"><a class="now-main" href="${href}"><span class="pulse" aria-hidden="true"></span><span class="now-t">${text}</span><small>DAY ${idx + 1} · ${String(Math.floor(st.now.min / 60)).padStart(2, "0")}:${String(st.now.min % 60).padStart(2, "0")} 일본</small></a>${go}</div>`;
+    document.documentElement.style.setProperty("--nowh", bar.offsetHeight + "px");
   }
 
   // ---------- 그리기와 이벤트
@@ -723,6 +763,8 @@
       return;
     }
     if (e.target.closest("#tripSave")) { saveOffline(); return; }
+    const loc = e.target.closest("[data-locate]");
+    if (loc) { locate(loc.closest(".mapcard")); return; }
     const taxi = e.target.closest("[data-taxi]");
     if (taxi) { taxiCard(taxi.dataset.taxi); return; }
     const big = e.target.closest("[data-big]");
@@ -740,6 +782,7 @@
     }
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && bigCard) closeBig(); });
+  window.addEventListener("resize", () => { const b = document.querySelector(".now-bar"); if (b) document.documentElement.style.setProperty("--nowh", b.offsetHeight + "px"); });
   window.addEventListener("popstate", () => { if (bigCard) closeBig(true); });
   document.addEventListener("change", (e) => {
     const k = e.target.dataset && e.target.dataset.check;

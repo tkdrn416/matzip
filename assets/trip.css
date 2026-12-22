@@ -18,7 +18,7 @@ img { max-width: 100%; }
 button { font: inherit; color: inherit; }
 .nojs { padding: 40px 20px; text-align: center; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-html:has(body.has-now) { scroll-padding-top: 112px; }
+html:has(body.has-now) { scroll-padding-top: calc(var(--nowh, 41px) + 71px); }
 .ic { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; vertical-align: -3px; }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
 .toast { position: fixed; left: 50%; bottom: calc(var(--tabh, 0px) + 18px); transform: translateX(-50%); background: #1d1b18; color: #fff; padding: 10px 16px; border-radius: 12px; font-size: 14px; z-index: 4000; box-shadow: 0 6px 20px #0005; max-width: 90vw; }
@@ -42,9 +42,16 @@ html:has(body.has-now) { scroll-padding-top: 112px; }
 
 /* ---------- 지금 */
 .now-bar { position: sticky; top: 0; z-index: 1200; background: var(--ink); color: var(--bg); }
-.now-bar a { display: flex; align-items: center; gap: 10px; padding: 10px 16px; text-decoration: none; max-width: 1120px; margin: 0 auto; }
+.now-bar .now-in { display: flex; align-items: stretch; max-width: 1120px; margin: 0 auto; }
+.now-bar a { color: inherit; text-decoration: none; }
+.now-bar .now-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 9px 12px 9px 16px; }
+.now-bar .now-t { min-width: 0; line-height: 1.35; }
+.now-bar .nx { display: block; font-size: 12.5px; opacity: .8; }
+.now-bar .now-go { flex: none; display: flex; align-items: center; gap: 4px; padding: 0 14px; font-weight: 800; font-size: 13px; background: #ff6b5b; color: #fff; }
+.now-bar .now-go .ic { width: 16px; height: 16px; }
 .now-bar .pulse { width: 9px; height: 9px; border-radius: 50%; background: #ff6b5b; box-shadow: 0 0 0 0 #ff6b5b88; animation: pulse 1.8s infinite; flex: none; }
 .now-bar small { opacity: .7; margin-left: auto; white-space: nowrap; }
+@media (max-width: 480px) { .now-bar small { display: none; } }
 @keyframes pulse { 70% { box-shadow: 0 0 0 9px #ff6b5b00; } 100% { box-shadow: 0 0 0 0 #ff6b5b00; } }
 
 /* ---------- 섹션 공통 */
@@ -88,7 +95,7 @@ html:has(body.has-now) { scroll-padding-top: 112px; }
 
 /* ---------- 날짜 탭 */
 .daynav { position: sticky; top: 0; z-index: 1100; background: color-mix(in srgb, var(--bg) 88%, transparent); -webkit-backdrop-filter: saturate(160%) blur(14px); backdrop-filter: saturate(160%) blur(14px); border-bottom: 1px solid var(--line); }
-.has-now .daynav { top: 41px; }
+.has-now .daynav { top: var(--nowh, 41px); }
 .daynav .wrap { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-top: 8px; padding-bottom: 8px; }
 .daynav .wrap::-webkit-scrollbar { display: none; }
 .daynav a { flex: 1 0 auto; display: flex; flex-direction: column; align-items: center; padding: 5px 12px; border-radius: 12px; text-decoration: none; color: var(--sub); min-width: 60px; }
@@ -138,6 +145,13 @@ html:has(body.has-now) { scroll-padding-top: 112px; }
 .map-tools button { border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 6px 12px; font-size: 13px; white-space: nowrap; cursor: pointer; }
 .map-tools button[aria-pressed="true"] { background: var(--tone); border-color: var(--tone); color: #fff; font-weight: 700; }
 .map-tools .big { margin-left: auto; display: inline-flex; gap: 4px; align-items: center; }
+.map-tools .locate { display: none; gap: 4px; align-items: center; }
+.mapcard.is-big .map-tools .locate { display: inline-flex; margin-left: auto; }
+.mapcard.is-big .map-tools .locate + .big { margin-left: 0; }
+.map-tools .ic { width: 15px; height: 15px; }
+.stop.past .card { opacity: .6; }
+.leg.past { opacity: .5; }
+.stop.past .dot { filter: grayscale(.7); opacity: .7; }
 .legend { display: flex; gap: 12px; flex-wrap: wrap; padding: 0 12px 10px; font-size: 12px; color: var(--sub); }
 .legend i { display: inline-block; width: 22px; height: 0; border-top: 3px solid var(--tone); vertical-align: middle; margin-right: 5px; }
 .legend i.w { border-top-style: dashed; }
