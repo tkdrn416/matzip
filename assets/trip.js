@@ -545,11 +545,17 @@
     const el = box.querySelector(".map");
     const m = L.map(el, { zoomControl: false, attributionControl: false, scrollWheelZoom: false, dragging: !COARSE, touchZoom: !COARSE, doubleClickZoom: !COARSE, boxZoom: false, keyboard: false, tap: false });
     m.setView([day.stops.find((s) => s.lat).lat, day.stops.find((s) => s.lat).lng], 13);
-    L.control.attribution({ prefix: false }).addAttribution("© OpenStreetMap" + (window.maplibregl ? " · OpenFreeMap" : "")).addTo(m);
-    if (window.maplibregl && L.maplibreGL) {
-      const gl = L.maplibreGL({ style: `https://tiles.openfreemap.org/styles/${DARK ? "dark" : "liberty"}`, interactive: false }).addTo(m).getMaplibreMap();
-      gl.on("styledata", () => { try { (gl.getStyle().layers || []).forEach((ly) => { if (ly.type === "symbol" && ly.layout && ly.layout["text-field"] && JSON.stringify(ly.layout["text-field"]).includes("name")) gl.setLayoutProperty(ly.id, "text-field", ["coalesce", ["get", "name:ko"], ["get", "name:ja"], ["get", "name"], ["get", "name:en"]]); }); } catch (e) { /* */ } });
-    } else L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19 }).addTo(m);
+    // WebGL2가 되면 한국어 벡터 지도, 안 되거나 만들다 실패하면 OSM 래스터(핀·선은 어느 쪽이든 그린다)
+    let vector = false;
+    if (T.canUseVectorMap()) {
+      try {
+        const gl = L.maplibreGL({ style: `https://tiles.openfreemap.org/styles/${DARK ? "dark" : "liberty"}`, interactive: false }).addTo(m).getMaplibreMap();
+        gl.on("styledata", () => { try { (gl.getStyle().layers || []).forEach((ly) => { if (ly.type === "symbol" && ly.layout && ly.layout["text-field"] && JSON.stringify(ly.layout["text-field"]).includes("name")) gl.setLayoutProperty(ly.id, "text-field", ["coalesce", ["get", "name:ko"], ["get", "name:ja"], ["get", "name"], ["get", "name:en"]]); }); } catch (e) { /* */ } });
+        vector = true;
+      } catch (e) { vector = false; }
+    }
+    if (!vector) L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19 }).addTo(m);
+    L.control.attribution({ prefix: false }).addAttribution("© OpenStreetMap" + (vector ? " · OpenFreeMap" : "")).addTo(m);
     // 이동 선: 전철·버스는 흰 테두리 곡선, 걷기는 점선
     const pts = located(day);
     pts.forEach((p, k) => {

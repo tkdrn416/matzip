@@ -80,6 +80,7 @@ async function main() {
     });
     // 바깥 주소(지도 타일·웹폰트)는 받지 않는다
     if (opt && opt.noWx) await page.evaluateOnNewDocument(() => localStorage.removeItem("matzip:trip-wx"));
+    if (opt && opt.noGL) await page.evaluateOnNewDocument(() => { const get = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (k, o) { return /webgl/.test(k) ? null : get.call(this, k, o); }; });
     await page.setRequestInterception(true);
     page.on("request", (r) => {
       if (r.url().startsWith(base)) r.continue();
@@ -285,6 +286,12 @@ async function main() {
     assert.deepStrictEqual(same.now, ["s-2026-12-30-0", "s-2026-12-30-1"]);
     await p4.close();
 
+    // WebGL2가 없는 기기: 래스터 지도로 핀이 그려진다
+    const nogl = await open(390, 800, "#day-2026-12-28", { noGL: true });
+    await nogl.evaluate(() => document.querySelector('[data-map="2026-12-28"]').scrollIntoView());
+    await nogl.waitForFunction(() => document.querySelectorAll('[data-map="2026-12-28"] .mk').length > 0 && document.querySelector('[data-map="2026-12-28"] .leaflet-tile-pane img, [data-map="2026-12-28"] .leaflet-tile'), { timeout: 20000 });
+    await nogl.close();
+
     // 여행 전: 표지에 D-day, 지금 표시 없음
     const before = await open(390, 800, "?now=2026-12-22T21:00");
     const pre = await before.evaluate(() => ({ dday: document.querySelector(".dday").textContent, bar: !!document.querySelector(".now-bar") }));
@@ -316,6 +323,9 @@ async function main() {
 
     assert.deepStrictEqual(errors, []);
     console.log("trip page ok");
+  } catch (e) {
+    console.error("page errors", errors);
+    throw e;
   } finally {
     await browser.close();
     server.close();
