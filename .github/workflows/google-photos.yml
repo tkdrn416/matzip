@@ -33,6 +33,7 @@ jobs:
         run: |
           node scripts/test_tripmeal.js
           node scripts/test_courses.js
+          node scripts/test_itinerary.js
           python3 scripts/test_dishes.py
           python3 scripts/test_google_photos.py
           python3 scripts/test_place_ids.py
@@ -54,6 +55,8 @@ jobs:
         run: NODE_PATH=/tmp/pinzoom/node_modules node scripts/test_review_photo_cache.js
       - name: 사진 확대
         run: NODE_PATH=/tmp/pinzoom/node_modules node scripts/test_lightbox.js
+      - name: 여행 일정
+        run: NODE_PATH=/tmp/pinzoom/node_modules node scripts/test_trip_page.js
       - name: 워커 채점 검사
         working-directory: worker
         run: |

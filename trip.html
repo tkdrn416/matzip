@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>여행 일정 · 교토·오사카 4박 5일 (12/27~12/31)</title>
+<meta name="description" content="12/27~12/31 교토 1박 + 오사카 3박 일정. 날짜별 사진, 동선 지도, 이동 방법, 끼니별 맛집 후보.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f2eb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/icons/icon-192.png">
+<link rel="manifest" href="trip.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="preload" as="image" href="data/plan-photos/kiyomizu.webp">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="assets/trip.css">
+<link rel="stylesheet" href="assets/nav.css">
+</head>
+<body>
+<nav class="gnav" aria-label="페이지"><a href="./" class="gn-map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 3.5 6.6v13l5.5-2.1 6 2.1 5.5-2.1v-13L15 6.6z"/><path d="M9 4.5v13M15 6.6v13"/></svg><span>맛집지도</span></a><a href="near.html" class="gn-near"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><path d="M9.5 12.5V8.2h5v4.3M9.5 10h5"/></svg><span>호텔 근처</span></a><a href="trip.html" class="gn-trip" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5c2.7-1 5.3-1 8 .8 2.7-1.8 5.3-1.8 8-.8v13c-2.7-1-5.3-1-8 .8-2.7-1.8-5.3-1.8-8-.8z"/><path d="M12 6.3v13"/></svg><span>여행 일정</span></a><a href="plan.html" class="gn-plan"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M7.5 14h3M7.5 17h6"/></svg><span>상세계획</span></a></nav>
+<main id="app" class="app-trip">
+  <noscript><p class="nojs">이 페이지는 자바스크립트가 필요해요. 일정 표는 <a href="plan.html">상세계획</a>에서 볼 수 있어요.</p></noscript>
+</main>
+<div class="toast" id="toast" role="status" hidden></div>
+<dialog class="trip-viewer" id="photoViewer" aria-labelledby="photoName">
+  <div>
+    <div class="photo-toolbar"><span class="photo-count"></span><button type="button" class="photo-close" aria-label="사진 닫기" autofocus>×</button></div>
+    <img alt="">
+    <div class="photo-navigation">
+      <button type="button" class="photo-prev" aria-label="이전 사진">‹</button>
+      <div aria-live="polite"><h2 id="photoName"></h2><p class="photo-activity"></p></div>
+      <button type="button" class="photo-next" aria-label="다음 사진">›</button>
+    </div>
+    <div class="photo-credit"><span class="photo-author"></span> · <a class="photo-source" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a class="photo-license" target="_blank" rel="noopener noreferrer"></a> · 웹용 축소본</div>
+  </div>
+</dialog>
+<script src="data/our_hotels.js"></script>
+<script src="data/trip_plan.js"></script>
+<script src="data/itinerary.js"></script>
+<script src="assets/trip-lib.js"></script>
+<script src="data/plan_photos.js"></script>
+<script src="assets/plan-photos.js"></script>
+<script src="assets/trip.js"></script>
+<script>
+  if ("serviceWorker" in navigator && location.protocol === "https:" && window.top === window.self) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
+</script>
+</body>
+</html>

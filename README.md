@@ -25,14 +25,15 @@
 대표 메뉴: 구체 260곳 · 종류 수준 57곳 · 이름 없음 253곳 · 음식 사진은 워커가 열 때 받음(저장 0곳)
 <!-- STATS:END -->
 
-## 페이지 3개
+## 페이지 4개
 
-모든 페이지 맨 위 탭으로 오가요.
+모든 페이지 탭(폰은 아래, PC는 위)으로 오가요.
 
 | 탭 | 파일 | 내용 |
 |---|---|---|
 | 🗺 맛집지도 | `index.html` | 간사이 맛집 527곳 지도·목록·필터·예약·내 동선. 우리 호텔 두 곳은 🏨 핀 |
 | 🏨 호텔근처 | `near.html` | 교토 다이와 로이넷 에키마에 · 오사카 그레이스리 난바 기준 상황별 맛집·카페 추천, 우리 날짜 영업 여부 |
+| 📖 여행 일정 | `trip.html` | 최종 일정을 날짜별 사진·동선 지도·이동 방법·끼니별 맛집 후보로 보는 페이지. 여행 중엔 지금·다음 일정 표시 |
 | 📅 상세계획 | `plan.html` | 12/27~31 날짜별 일정, 오사카·고베·나라 추천 코스와 사진, 지연 계산, 내 동선·찜·메모·출발 전 체크 |
 
 ## 바로 쓰기
@@ -120,6 +121,18 @@
 - 맨 아래 **그 밖에 걸어서 갈 수 있는 곳**: 맛집 DB에서 직선 1.2km 안 나머지를 자동으로.
 - 맛집 지도(`index.html`)에도 두 호텔이 🏨 핀으로 항상 보이고, 핀을 누르면 이 페이지 · 그 호텔 기준 가까운 맛집 · 내 동선 숙소로 설정.
 - 고치기: `data/our_hotels.js` — 숙소·브리핑·추천 목록(id = `restaurants.json`의 id) · 맛집 DB 밖 카페(`MATZIP_OUR_EXTRAS`: Kurasu·가이카도 카페·월든 우즈·나카무라 토키치·LiLo, 영업시간은 공식·여행 사이트 표기). 빌드 필요 없음.
+
+## 📖 여행 일정 (`trip.html`)
+
+https://tkdrn416.github.io/matzip/trip.html
+
+- 표지에 다섯 날의 대표 사진과 출발까지 남은 날(D-day), **한눈에 보기**(날짜별 하이라이트), 숙소·예약 완료·아직 정할 것·날씨 예보를 모았어요.
+- 날짜마다 대표 사진, 시간대·예약·이동 횟수·숙소 요약, **동선 지도**(번호 = 아래 일정, 전철·버스는 곡선, 걷기는 점선)와 구역 버튼(예: 아라시야마·난바), **크게** 보기가 있어요. 핀을 누르면 그 일정으로 내려가요.
+- 타임라인은 장소 카드(사진·설명·팁·요금·구글 지도)와 이동 구간(교통편·걸리는 시간·구글 길찾기)이 번갈아 나와요. 예약한 열차·입장은 **예약** 표시.
+- 끼니마다 그 자리에서 걸어갈 수 있는 맛집 후보를 사진, 대표 메뉴, **그 시각 영업 여부와 닫는 시각**(45분 안에 닫으면 노란색), 걸어서 몇 분과 함께 보여 줘요. 누르면 맛집지도의 그 가게로 가요. 맛집지도에서 그 끼니에 고른 가게가 있으면 **내가 고른 곳**으로 표시해요.
+- 여행 중(일본 시각)에는 위쪽 띠에 **지금·다음 일정**이 뜨고, 주소 없이 열면 지금 일정으로 바로 내려가요. 미리 보려면 `trip.html?now=2026-12-29T19:50`.
+- 맨 아래 **출발 전 체크**는 상세계획 준비 탭과 같은 저장 칸이라 어느 쪽에서 체크해도 같아요. 홈 화면에 추가하면 일정 페이지가 따로 열려요(`trip.webmanifest`).
+- 고치기: `data/itinerary.js`(장소 좌표·사진·이동·식당 후보). 상세계획 `data/trip_plan.js`와 시각·식사 칸·예약이 어긋나면 `node scripts/test_itinerary.js`가 알려 줘요. 화면 검사는 `scripts/test_trip_page.js`.
 
 ## 📅 상세계획 (`plan.html`)
 
@@ -209,10 +222,11 @@ scripts/build.py        ← 검증 + 대표 메뉴 이름 + 지오코딩 + 위 �
 scripts/google_photos.py ← Places 사진 중 음식 사진 주소를 photos.json 에 기록 (키 필요)
 index.html, assets/     ← 지도 웹앱 (Leaflet + OpenStreetMap)
 near.html               ← 우리 호텔 근처 추천 (assets/near.js, data/our_hotels.js)
+trip.html               ← 여행 일정 (assets/trip.js·css, data/itinerary.js, trip.webmanifest)
 plan.html               ← 일정과 준비 (assets/plan.js, data/trip_plan.js)
 data/courses.js         ← 날짜별 추천 코스 (assets/courses.js, assets/course-time.js)
 data/plan_photos.js     ← 관광 사진 설명·출처 (data/plan-photos/, assets/plan-photos.js)
-assets/nav.css          ← 세 페이지 공통 상단 탭 · page.css = 호텔근처·상세계획 공통 스타일, trip-lib.js = 거리·휴무 계산
+assets/nav.css          ← 네 페이지 공통 탭 · page.css = 호텔근처·상세계획 공통 스타일, trip-lib.js = 거리·휴무 계산
 hotels.html             ← 숙소 고르기 (assets/hotels.js·css, data/hotels.js)
 data/hotels_prices.json ← 구글 호텔 조회 결과 (scripts/hotel_prices.js)
 scripts/build_hotels.py ← 숙소 페이지 데이터 생성(권역 추천·고른 기준)

@@ -1,7 +1,7 @@
 // 오프라인 지원: 한 번 열어 두면 로밍이 끊겨도 목록·상세가 열리도록 앱 파일과 데이터를 저장.
 // 한국어 지도(OpenFreeMap) 타일은 본 적 있는 구역만 따로 저장(최대 TILE_MAX개) → 로밍이 끊겨도 가 본 동네 지도는 보임.
 // 구글 지도 타일과 Places 음식 사진(lh3.googleusercontent.com, 짧은 주소)은 약관상 저장하지 않음. GitHub Pages 등 https 에서만 동작.
-const CACHE = "matzip-v61";
+const CACHE = "matzip-v62";
 const MAP_SHELL = [
   "./assets/vendor/leaflet/leaflet.css",
   "./assets/vendor/leaflet/MarkerCluster.css",
@@ -20,6 +20,7 @@ const TILE_HOSTS = ["tiles.openfreemap.org", "cdn.jsdelivr.net"]; // 지도 타�
 const SHELL = [
   "./", "./index.html", "./list.html", "./manifest.webmanifest",
   "./assets/style.css", "./assets/app.js", "./assets/nomap.js", "./assets/early-card.js", "./assets/early-paint.js", "./data/commons.js", "./hotels.html", "./assets/hotels.js", "./assets/hotels.css", "./data/hotels.js", "./near.html", "./assets/near.js", "./plan.html", "./assets/plan.js",
+  "./trip.html", "./trip.webmanifest", "./assets/trip.css", "./assets/trip.js", "./data/itinerary.js",
   "./data/courses.js", "./data/plan_photos.js", "./assets/plan-photos.js", "./assets/course-time.js", "./assets/courses.js", "./assets/courses.css",
   "./assets/page.css", "./assets/nav.css", "./assets/trip-lib.js", "./data/our_hotels.js", "./data/trip_plan.js", "./data/streets.js", "./assets/config.js", "./data/restaurants.js", "./data/landmarks.js",
   "./assets/icons/icon-192.png",
@@ -34,7 +35,7 @@ self.addEventListener("install", (e) => {
       const cs = await self.clients.matchAll({ includeUncontrolled: true, type: "window" });
       onMap = cs.some((cl) => {
         const p = new URL(cl.url).pathname;
-        return /\/((index|plan)\.html)?$/.test(p);
+        return /\/((index|plan|trip)\.html)?$/.test(p);
       });
     } catch (err) { /* */ }
     if (onMap) await c.addAll(MAP_SHELL);

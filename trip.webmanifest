@@ -1,0 +1,17 @@
+{
+  "id": "./trip.html",
+  "name": "교토·오사카 4박 5일 여행 일정",
+  "short_name": "여행 일정",
+  "description": "12/27~12/31 교토 1박 + 오사카 3박 날짜별 사진, 동선 지도, 끼니별 맛집 후보",
+  "lang": "ko",
+  "start_url": "./trip.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f2eb",
+  "theme_color": "#c2452d",
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
