@@ -88,8 +88,9 @@ async function main() {
       else if (r.url().startsWith(OFM) && ofm(r.url())) { const o = ofm(r.url()); mapAsked.push(r.url()); r.respond({ status: 200, contentType: o.type, headers: { "access-control-allow-origin": "*" }, body: o.body }); }
       else { if (/tile\.openstreetmap\.org/.test(r.url())) mapAsked.push(r.url()); r.abort(); }
     });
-    await page.goto(base + "/trip.html" + query, { waitUntil: "domcontentloaded", timeout: 60000 });
-    await page.waitForSelector(".day");
+    const path = (opt && opt.path) || "/trip.html";
+    await page.goto(base + path + query, { waitUntil: "domcontentloaded", timeout: 60000 });
+    await page.waitForSelector(path === "/trip.html" ? ".day" : ".grp");
     return page;
   }
   async function shot(page, name) {
@@ -124,7 +125,7 @@ async function main() {
       return r.getBoundingClientRect().right > d.getBoundingClientRect().left - 4;
     }).map((li) => li.id));
     assert.deepStrictEqual(clip, []);
-    assert.deepStrictEqual(basic.nav, ["맛집지도", "호텔 근처", "여행 일정", "상세계획"]);
+    assert.deepStrictEqual(basic.nav, ["맛집지도", "동선 맛집", "호텔 근처", "여행 일정", "상세계획"]);
     // 맛집 DB를 불러오면 영업 표시와 사진이 채워진다
     await page.waitForFunction(() => document.querySelectorAll(".opt .st").length >= 30, { timeout: 20000 });
     const meal = await page.evaluate(() => {
@@ -147,6 +148,15 @@ async function main() {
     assert.ok(/걸어서 \d+분/.test(meal.walk), meal.walk);
     assert.ok(meal.thumbs >= 25, "사진 " + meal.thumbs);
     assert.strictEqual(meal.href, "./#osaka-052");
+    // 후보 밖 근처 맛집은 동선 맛집 탭으로: 개수는 그 탭과 같은 계산
+    const more = await page.evaluate(() => {
+      const a = document.querySelector("#s-2026-12-27-9 .more-link");
+      const day = window.MATZIP_ITINERARY.days[0];
+      const g = window.TripLib.routeNear(day, window.MATZIP.restaurants).get(9) || [];
+      return { href: a.getAttribute("href"), txt: a.textContent.replace(/\s+/g, " "), n: g.length };
+    });
+    assert.strictEqual(more.href, "route.html#2026-12-27/9");
+    assert.ok(more.n >= 3 && more.txt.includes(`${more.n}곳`), more.txt + " " + more.n);
     // 실시간 예보: 날짜 요약·카드·비 올 때 바깥 일정
     await page.waitForFunction(() => /11°/.test(document.querySelector('[data-wx="2026-12-29"]').textContent), { timeout: 8000 });
     const wx = await page.evaluate(() => ({
@@ -320,6 +330,62 @@ async function main() {
     await pc.keyboard.press("Escape");
     await shot(pc, "trip-pc.png");
     await pc.close();
+
+    // 동선 맛집 탭: 일정 카드 링크(#날짜/일정 번호)로 들어오면 그 칸으로, 목록은 걸어서 N분 안·그 시각 영업
+    const rt = await open(390, 844, "#2026-12-27/9", { path: "/route.html" });
+    await rt.waitForFunction(() => document.querySelectorAll(".grp .rows li").length > 20 && window.scrollY > 300, { timeout: 20000 });
+    const rtInfo = await rt.evaluate(() => {
+      const T = window.TripLib, by = new Map(window.MATZIP.restaurants.map((r) => [r.id, r]));
+      const day = window.MATZIP_ITINERARY.days[0];
+      const bad = [];
+      document.querySelectorAll(".grp").forEach((g) => {
+        const s = day.stops[+g.dataset.i], at = T.stopTime(s).split(":").map(Number);
+        g.querySelectorAll(".rows li[id]").forEach((li) => {
+          if (li.querySelector(".tag")) return; // 일정 후보·내가 고른 곳은 일정 카드와 같은 목록
+          const r = by.get(li.id.slice(2));
+          if (!r || T.walkMin(T.dist(s, r)) > 10 || T.dayStatus(r, day.d, at[0] * 60 + at[1]).s === "x") bad.push(li.id);
+        });
+      });
+      const box = document.getElementById("g-2026-12-27-9").getBoundingClientRect();
+      return {
+        nav: [...document.querySelectorAll(".gnav a")].map((a) => a.textContent.trim()),
+        cur: document.querySelector(".gnav a[aria-current=page]").textContent.trim(),
+        tabs: [...document.querySelectorAll(".rt-days [role=tab]")].map((b) => b.getAttribute("aria-selected")),
+        bad, top: Math.round(box.top), ids: [...document.querySelectorAll(".rows li[id]")].map((li) => li.id),
+        n10: document.querySelector('[data-day="2026-12-27"] small').textContent,
+      };
+    });
+    assert.deepStrictEqual(rtInfo.nav, basic.nav);
+    assert.strictEqual(rtInfo.cur, "동선 맛집");
+    assert.deepStrictEqual(rtInfo.tabs, ["true", "false", "false", "false", "false"]);
+    assert.deepStrictEqual(rtInfo.bad, []);
+    assert.strictEqual(new Set(rtInfo.ids).size, rtInfo.ids.length, "한 가게는 한 칸에만");
+    assert.ok(rtInfo.top >= 0 && rtInfo.top < 400, "저녁 칸으로 " + rtInfo.top);
+    // 지도의 맛집 핀을 누르면 목록의 그 줄로
+    await rt.waitForFunction(() => document.querySelectorAll("#rtMap .fd").length > 20, { timeout: 20000 });
+    await rt.evaluate(() => scrollTo(0, 0));
+    const pinTo = await rt.evaluate(() => { const m = document.querySelectorAll("#rtMap .fdw")[5]; return m.title || m.getAttribute("title"); });
+    await rt.evaluate(() => document.querySelectorAll("#rtMap .fdw")[5].dispatchEvent(new MouseEvent("click", { bubbles: true })));
+    await rt.waitForFunction(() => document.querySelector(".rows li.flash"), { timeout: 5000 });
+    await new Promise((r) => setTimeout(r, 900));
+    const flashed = await rt.evaluate(() => { const li = document.querySelector(".rows li.flash"); const b = li.getBoundingClientRect(); return { name: li.querySelector("b").textContent, inView: b.top > 0 && b.bottom < innerHeight }; });
+    assert.ok(flashed.inView, "핀 → 목록 줄 " + JSON.stringify(flashed));
+    assert.ok(!pinTo || pinTo === flashed.name, pinTo + " / " + flashed.name);
+    // 걸어서 15분: 더 많아지고 이 기기에 기억, 날짜 탭 바꾸기
+    await rt.click('.seg [data-walk="15"]');
+    const n15 = await rt.evaluate(() => [document.querySelector('[data-day="2026-12-27"] small').textContent, localStorage.getItem("matzip:route-walk")]);
+    assert.ok(parseInt(n15[0], 10) > parseInt(rtInfo.n10, 10), n15[0] + " > " + rtInfo.n10);
+    assert.strictEqual(n15[1], "15");
+    await rt.click('.seg [data-walk="10"]');
+    await rt.click('[data-day="2026-12-30"]');
+    const d30 = await rt.evaluate(() => [location.hash, document.querySelector('[aria-selected="true"]').dataset.day, document.querySelectorAll(".grp").length]);
+    assert.deepStrictEqual(d30.slice(0, 2), ["#2026-12-30", "2026-12-30"]);
+    assert.ok(d30[2] >= 3, "12/30 칸 " + d30[2]);
+    assert.deepStrictEqual(await axeRun(rt), [], "axe route light");
+    await rt.emulateMediaFeatures([{ name: "prefers-color-scheme", value: "dark" }]);
+    assert.deepStrictEqual(await axeRun(rt), [], "axe route dark");
+    await shot(rt, "route-phone.png");
+    await rt.close();
 
     assert.deepStrictEqual(errors, []);
     console.log("trip page ok");

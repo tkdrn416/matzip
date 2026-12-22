@@ -278,6 +278,11 @@ dialog.taxi::backdrop { background: rgb(0 0 0 / 70%); }
 .opt.mine a { outline: 2px solid var(--tone); outline-offset: -2px; }
 .opt .mine-tag { color: color-mix(in srgb, var(--tone) 78%, #000); font-weight: 800; }
 .avoid { margin: 10px 0 0; font-size: 13px; color: var(--sub); display: flex; gap: 7px; }
+/* 후보 밖 근처 맛집 → 동선 맛집 탭 */
+.more-link { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--line); text-decoration: none; font-size: 13.5px; }
+.more-link .ic { color: var(--sub); width: 17px; height: 17px; }
+.more-link .go { margin-left: auto; font-weight: 750; white-space: nowrap; color: color-mix(in srgb, var(--tone) 78%, #000); }
+.more-none { margin: 10px 0 0; font-size: 12.5px; color: var(--sub); }
 .avoid .ic { color: var(--warn); width: 16px; height: 16px; margin-top: 2px; }
 .skel { height: 74px; border-radius: 14px; background: linear-gradient(90deg, var(--soft), color-mix(in srgb, var(--soft) 60%, var(--card)), var(--soft)); background-size: 200% 100%; animation: sk 1.2s infinite linear; }
 @keyframes sk { to { background-position: -200% 0; } }
@@ -296,7 +301,7 @@ dialog.taxi::backdrop { background: rgb(0 0 0 / 70%); }
 /* 다크 모드: 날짜 색 글자는 밝게 섞어 읽히게 */
 @media (prefers-color-scheme: dark) {
   .glance .no { color: color-mix(in srgb, var(--t) 50%, #fff); }
-  .dot.hotel, .opt .mine-tag, .box tr:last-child td:nth-child(2) { color: color-mix(in srgb, var(--tone) 50%, #fff); }
+  .dot.hotel, .opt .mine-tag, .more-link .go, .box tr:last-child td:nth-child(2) { color: color-mix(in srgb, var(--tone) 50%, #fff); }
 }
 .box .foot { margin: 8px 0 0; font-size: 12.5px; color: var(--sub); }
 .links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }

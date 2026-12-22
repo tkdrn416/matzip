@@ -525,3 +525,30 @@ assert.ok(T.SHORTLIST.some((u) => u.endsWith("early-card.js")));
 assert.ok(T.SHORTLIST.some((u) => u.endsWith("restaurants.js")));
 
 console.log("tripmeal ok", S.length, "streets", tiles.length, "tiles");
+
+// 동선 맛집(routeNear): 식사 칸 먼저, 걸어서 N분 안, 그 시각 영업·닫기까지 여유, 일정 후보는 빼기
+{
+  const all = { sun: [["11:00", "23:00"]], mon: [["11:00", "23:00"]], tue: [["11:00", "23:00"]], wed: [["11:00", "23:00"]], thu: [["11:00", "23:00"]], fri: [["11:00", "23:00"]], sat: [["11:00", "23:00"]] };
+  const day = { d: "2026-12-29", stops: [
+    { t: "09:00", k: "air", n: "공항", lat: 34.43, lng: 135.23 },
+    { t: "17:00", k: "sight", n: "통천각", lat: 34.6525, lng: 135.5063 },
+    { t: "19:45", k: "meal", n: "저녁", lat: 34.6527, lng: 135.5065, meal: { at: "19:45", kind: "dinner", opts: [{ id: "x-opt" }] } },
+  ] };
+  const R = (id, dLat, hw, extra) => Object.assign({ id, lat: 34.6525 + dLat, lng: 135.5063, legend_level: 1, hours_week: hw }, extra);
+  const list = [
+    R("near-open", 0.001, all), // 걸어서 2분 → 식사 칸으로
+    R("x-opt", 0.001, all), // 일정 후보 → 빠짐
+    R("far", 0.02, all), // 30분 넘게
+    R("close-soon", 0.001, Object.fromEntries(Object.keys(all).map((k) => [k, [["11:00", "20:15"]]]))), // 저녁엔 30분 남음 → 저녁 칸 X, 17시 칸 O
+    R("lunch-only", 0.001, Object.fromEntries(Object.keys(all).map((k) => [k, [["11:00", "15:00"]]]))), // 둘 다 닫힘
+    R("unknown", 0.001, null, { legend_level: 3 }), // 시간 모름 → 맨 뒤
+    R("top", 0.003, all, { legend_level: 3 }),
+  ];
+  const g = T.routeNear(day, list, { walk: 10 });
+  assert.deepStrictEqual([...(g.get(2) || []).map((x) => x.r.id)], ["top", "near-open", "unknown"]);
+  assert.deepStrictEqual([...(g.get(1) || []).map((x) => x.r.id)], ["close-soon"]);
+  assert.strictEqual(g.get(0), undefined);
+  assert.strictEqual(T.routeNear(day, list, { walk: 2 }).get(2).length, 2);
+  assert.strictEqual(T.stopTime(day.stops[2]), "19:45");
+  console.log("routeNear ok");
+}

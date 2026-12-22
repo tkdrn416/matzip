@@ -267,6 +267,16 @@
       <span class="ot"><b>${esc(o.n)}</b>${r && r.dish ? `<span class="dish">${esc(r.dish)}</span>` : ""}
       <span class="meta">${mine ? '<span class="mine-tag">내가 고른 곳</span>' : ""}${st ? `<span class="st ${esc(stCls)}" title="${esc(st.s === "o" ? "영업 " + st.t : st.t)}">${esc(stTxt)}</span>` : ""}${walk != null ? `<span>${s.meal.near ? esc(s.meal.near) + "에서 " : "걸어서 "}${walk}분</span>` : ""}${o.w ? `<span class="why">${esc(o.w)}</span>` : ""}</span></span></a></li>`;
   }
+  // 후보 밖의 근처 맛집은 '동선 맛집' 탭에서 — 여기엔 개수와 링크만 (같은 계산: TripLib.routeNear, 걸어서 10분)
+  const nearCache = new Map();
+  function moreHtml(day, s) {
+    if (!BY) return "";
+    if (!nearCache.has(day.d)) nearCache.set(day.d, T.routeNear(day, [...BY.values()]));
+    const i = day.stops.indexOf(s), n = (nearCache.get(day.d).get(i) || []).length;
+    const href = `route.html#${day.d}/${i}`;
+    return n ? `<a class="more-link" href="${href}">${icon("food")}<span>근처 다른 맛집 <b>${n}곳</b> · ${esc(s.meal.at)}에 영업</span><span class="go">동선 맛집 →</span></a>`
+      : `<p class="more-none">이 시각에 걸어서 10분 안에 여는 다른 곳은 DB에 없어요 · <a href="${href}">동선 맛집</a></p>`;
+  }
   function mealHtml(day, s) {
     const m = s.meal;
     let pickId = null;
@@ -283,7 +293,8 @@
     ].join("");
     return `<div class="meal-h"><b>${KIND[m.kind]} 후보</b><span>${esc(m.at)} 기준 영업${BY ? "" : " · 불러오는 중"}</span></div>
       <ul class="opts">${rows}</ul>
-      ${m.avoid ? `<p class="avoid">${icon("warn")}<span>${rich(m.avoid)}</span></p>` : ""}`;
+      ${m.avoid ? `<p class="avoid">${icon("warn")}<span>${rich(m.avoid)}</span></p>` : ""}
+      ${moreHtml(day, s)}`;
   }
   function refreshMeals() {
     document.querySelectorAll("[data-meal]").forEach((el) => {
@@ -545,16 +556,8 @@
     const el = box.querySelector(".map");
     const m = L.map(el, { zoomControl: false, attributionControl: false, scrollWheelZoom: false, dragging: !COARSE, touchZoom: !COARSE, doubleClickZoom: !COARSE, boxZoom: false, keyboard: false, tap: false });
     m.setView([day.stops.find((s) => s.lat).lat, day.stops.find((s) => s.lat).lng], 13);
-    // WebGL2가 되면 한국어 벡터 지도, 안 되거나 만들다 실패하면 OSM 래스터(핀·선은 어느 쪽이든 그린다)
-    let vector = false;
-    if (T.canUseVectorMap()) {
-      try {
-        const gl = L.maplibreGL({ style: `https://tiles.openfreemap.org/styles/${DARK ? "dark" : "liberty"}`, interactive: false }).addTo(m).getMaplibreMap();
-        gl.on("styledata", () => { try { (gl.getStyle().layers || []).forEach((ly) => { if (ly.type === "symbol" && ly.layout && ly.layout["text-field"] && JSON.stringify(ly.layout["text-field"]).includes("name")) gl.setLayoutProperty(ly.id, "text-field", ["coalesce", ["get", "name:ko"], ["get", "name:ja"], ["get", "name"], ["get", "name:en"]]); }); } catch (e) { /* */ } });
-        vector = true;
-      } catch (e) { vector = false; }
-    }
-    if (!vector) L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19 }).addTo(m);
+    // 한국어 벡터 지도, 안 되면 OSM 래스터(핀·선은 어느 쪽이든 그린다)
+    const vector = T.baseLayer(L, m, DARK);
     L.control.attribution({ prefix: false }).addAttribution("© OpenStreetMap" + (vector ? " · OpenFreeMap" : "")).addTo(m);
     // 이동 선: 전철·버스는 흰 테두리 곡선, 걷기는 점선
     const pts = located(day);

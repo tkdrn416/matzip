@@ -21,7 +21,7 @@ const TILE_HOSTS = ["tiles.openfreemap.org", "cdn.jsdelivr.net"]; // 지도 타�
 const SHELL = [
   "./", "./index.html", "./list.html", "./manifest.webmanifest",
   "./assets/style.css", "./assets/app.js", "./assets/nomap.js", "./assets/early-card.js", "./assets/early-paint.js", "./data/commons.js", "./hotels.html", "./assets/hotels.js", "./assets/hotels.css", "./data/hotels.js", "./near.html", "./assets/near.js", "./plan.html", "./assets/plan.js",
-  "./trip.html", "./trip.webmanifest", "./assets/trip.css", "./assets/trip.js", "./data/itinerary.js", "./data/review_photos.js",
+  "./trip.html", "./trip.webmanifest", "./assets/trip.css", "./assets/trip.js", "./data/itinerary.js", "./data/review_photos.js", "./route.html", "./assets/route.js", "./assets/route.css",
   "./data/courses.js", "./data/plan_photos.js", "./assets/plan-photos.js", "./assets/course-time.js", "./assets/courses.js", "./assets/courses.css",
   "./assets/page.css", "./assets/nav.css", "./assets/trip-lib.js", "./data/our_hotels.js", "./data/trip_plan.js", "./data/streets.js", "./assets/config.js", "./data/restaurants.js", "./data/landmarks.js",
   "./assets/icons/icon-192.png",

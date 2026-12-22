@@ -938,7 +938,7 @@
     return out;
   }
   const SHORTLIST = ["./", "./index.html", "./list.html", "./near.html", "./plan.html", "./sw.js", "./assets/app.js", "./assets/plan.js",
-    "./trip.html", "./trip.webmanifest", "./assets/trip.js", "./assets/trip.css", "./data/itinerary.js", "./data/review_photos.js",
+    "./trip.html", "./trip.webmanifest", "./assets/trip.js", "./assets/trip.css", "./data/itinerary.js", "./data/review_photos.js", "./route.html", "./assets/route.js", "./assets/route.css",
     "./data/courses.js", "./data/plan_photos.js", "./assets/plan-photos.js", "./assets/course-time.js", "./assets/courses.js", "./assets/courses.css",
     "./assets/near.js", "./assets/trip-lib.js", "./assets/early-card.js", "./assets/early-paint.js", "./assets/style.css", "./assets/page.css", "./assets/nav.css", "./assets/nomap.js", "./assets/vendor/leaflet/leaflet.css", "./assets/vendor/leaflet/leaflet.js",
     "./assets/vendor/leaflet/MarkerCluster.css", "./assets/vendor/leaflet/MarkerCluster.Default.css", "./assets/vendor/leaflet/leaflet.markercluster.js",
@@ -1069,7 +1069,53 @@
     return `지도 타일 ${saved}장${miss} · 호텔, 기온, 아라시야마, 난바, 덴포잔, 신세카이, 우메다.${road}`;
   }
 
-  window.TripLib = { esc, W, WK, canUseVectorMap, dist, walkMin, walkTxt, mTxt, md, dLabel, weekOf, closures, dayStatus, openNow, TRIP_DATES, CLOCK, MEAL_SLOTS, tripMarks, pointLine, pointJa, localPhone, yearEndUnconfirmed, mustBook, callTargets, callWhen, callSlot, callSentence, nextMeal, walkIn, openingCue, closedLabel, factsLine, chooseSlots, slotKey, slotByKey, slotOn, pickSlot, namedSlot, sweetShop, slotFocus, hereFilter, sectionKey, bestOpen, fillSlots, readMeal, writeMeal, activeMeal, ensureMeal, loadPicks, savePicks, sharePicks, applySharePicks, setPick, loadCmp, saveCmp, toggleCmp, cmpFull, commitCmp, priceBand, bookBand, slotCard, compareRows, placeMeal, orderStops, withMealStop, commitPick, legMinutes, tripTiles, missingUrls, styleExtras, saveLine, saveForTrip, saveSummary, tileJsonUrls, APP_CACHE, SAVED_CACHE, SAVE_AREAS, SHORTLIST, TILE_CAP, MEAL_LS, PICK_LS, CMP_LS, slotClosed, dayNote, earlyCard, glance, glossBare, showMealListFirst, sagaWalk, sagaLunchTight, sagaNote, sagaLunchOrder, SAGA_TOROKKO };
+  // 동선 맛집: 하루 일정의 각 장소(식사 칸은 식사 시각, 나머지는 도착 시각)에서 걸어서 walk분 안이고 그 시각에 여는 곳.
+  // 한 가게는 한 장소에만 — 식사 칸이 먼저, 그다음 가까운 장소. 일정에 적힌 식사 후보(opts)는 빼고 따로 보여 준다.
+  // 닫기까지 식사 칸은 50분, 둘러보는 장소는 30분 이상 남아야 넣는다. 영업 시각을 모르는 곳(q)은 맨 뒤.
+  function stopTime(s) { return s.meal ? s.meal.at : s.t; }
+  function routeNear(day, list, opt) {
+    const walkMax = (opt && opt.walk) || 10;
+    const listed = new Set(day.stops.flatMap((s) => (s.meal && s.meal.opts ? s.meal.opts.map((o) => o.id) : [])));
+    const best = new Map();
+    day.stops.forEach((s, i) => {
+      if (s.lat == null || s.k === "air" || !stopTime(s)) return;
+      const at = toMin(stopTime(s)), meal = !!s.meal, left = meal ? 50 : 30;
+      (list || []).forEach((r) => {
+        if (r.lat == null || listed.has(r.id)) return;
+        const walk = walkMin(dist(s, r));
+        if (walk > walkMax) return;
+        const cur = best.get(r.id);
+        if (cur && (cur.meal && !meal || (cur.meal === meal && cur.walk <= walk))) return;
+        const st = dayStatus(r, day.d, at);
+        if (st.s === "x") return;
+        let close = null;
+        if (st.s !== "q") {
+          const sp = (st.spans || []).find((p) => at >= toMin(p[0]) && at < toMin(p[1]));
+          if (!sp || toMin(sp[1]) - at < left) return;
+          close = sp[1];
+        }
+        best.set(r.id, { r, st, walk, close, i, meal });
+      });
+    });
+    const groups = new Map();
+    best.forEach((v) => { if (!groups.has(v.i)) groups.set(v.i, []); groups.get(v.i).push(v); });
+    const rank = (x) => (x.st.s === "o" ? 0 : x.st.s === "w" ? 1 : 2);
+    groups.forEach((g) => g.sort((a, b) => rank(a) - rank(b) || (b.r.legend_level || 0) - (a.r.legend_level || 0) || a.walk - b.walk));
+    return groups;
+  }
+  // 지도 바탕: WebGL2가 되면 한국어 이름표 벡터 지도(OpenFreeMap), 안 되거나 만들다 실패하면 OSM 래스터. 벡터면 true
+  function baseLayer(L, m, dark) {
+    if (canUseVectorMap()) {
+      try {
+        const gl = L.maplibreGL({ style: `https://tiles.openfreemap.org/styles/${dark ? "dark" : "liberty"}`, interactive: false }).addTo(m).getMaplibreMap();
+        gl.on("styledata", () => { try { (gl.getStyle().layers || []).forEach((ly) => { if (ly.type === "symbol" && ly.layout && ly.layout["text-field"] && JSON.stringify(ly.layout["text-field"]).includes("name")) gl.setLayoutProperty(ly.id, "text-field", ["coalesce", ["get", "name:ko"], ["get", "name:ja"], ["get", "name"], ["get", "name:en"]]); }); } catch (e) { /* */ } });
+        return true;
+      } catch (e) { /* 아래 래스터로 */ }
+    }
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19 }).addTo(m);
+    return false;
+  }
+  window.TripLib = { esc, W, WK, routeNear, stopTime, baseLayer, canUseVectorMap, dist, walkMin, walkTxt, mTxt, md, dLabel, weekOf, closures, dayStatus, openNow, TRIP_DATES, CLOCK, MEAL_SLOTS, tripMarks, pointLine, pointJa, localPhone, yearEndUnconfirmed, mustBook, callTargets, callWhen, callSlot, callSentence, nextMeal, walkIn, openingCue, closedLabel, factsLine, chooseSlots, slotKey, slotByKey, slotOn, pickSlot, namedSlot, sweetShop, slotFocus, hereFilter, sectionKey, bestOpen, fillSlots, readMeal, writeMeal, activeMeal, ensureMeal, loadPicks, savePicks, sharePicks, applySharePicks, setPick, loadCmp, saveCmp, toggleCmp, cmpFull, commitCmp, priceBand, bookBand, slotCard, compareRows, placeMeal, orderStops, withMealStop, commitPick, legMinutes, tripTiles, missingUrls, styleExtras, saveLine, saveForTrip, saveSummary, tileJsonUrls, APP_CACHE, SAVED_CACHE, SAVE_AREAS, SHORTLIST, TILE_CAP, MEAL_LS, PICK_LS, CMP_LS, slotClosed, dayNote, earlyCard, glance, glossBare, showMealListFirst, sagaWalk, sagaLunchTight, sagaNote, sagaLunchOrder, SAGA_TOROKKO };
 })();
 
 /* 공통 선 아이콘 (24px, stroke). TripLib.icon("plane") → <svg> 문자열. 일정 데이터의 이모지는 iconFor 로 바꿈 */
