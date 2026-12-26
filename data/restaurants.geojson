@@ -124178,6 +124178,2320 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          135.504751,
+          34.663439
+        ]
+      },
+      "properties": {
+        "id": "osaka-778",
+        "name_ko": "나미이치",
+        "name_ja": "なみ一",
+        "name_en": "Namiichi",
+        "region": "osaka",
+        "area": "센니치마에·우라난바",
+        "category": "우동·소바",
+        "signature": "오리 나미이치 소바(なみ一そば), 구운 오리 냉소바, 오리 덮밥 세트",
+        "dish": "오리 나미이치 소바 (なみ一そば) · 오리 냉소바 · 오리 덮밥 세트",
+        "dish_ja": "なみ一そば",
+        "dish_confidence": "high",
+        "serves": "오리 나미이치 소바(なみ一そば), 구운 오리 냉소바, 오리 덮밥 세트",
+        "why": "우라난바 골목의 작은 소바집이에요. 오리 기름이 녹은 진한 국물이 특징이고, 낮에는 솥밥이 딸린 정식으로 팔아요.",
+        "reasons": [
+          {
+            "type": "타베로그",
+            "detail": "타베로그 3.46 (리뷰 169건, 2026-12-26)",
+            "url": "https://tabelog.com/osaka/A2701/A270202/27017830/"
+          }
+        ],
+        "tips": "솥밥이 딸린 정식은 1,800엔부터예요. 카운터 9석이에요. 저녁에는 소바집으로 열어요(금·토). 카드·QR 돼요.",
+        "address_ja": "大阪府大阪市中央区難波千日前7-4",
+        "address_building": null,
+        "station": "난바역에서 270m",
+        "phone": null,
+        "geo": "tabelog:pin",
+        "price_level": 1,
+        "price_note": "1,000~1,999엔(후기)",
+        "hours": "월·화·목 10:30-15:00 / 금·토 10:30-20:00 / 일 10:30-17:00",
+        "closed": "수요일",
+        "hours_week": {
+          "mon": [
+            [
+              "10:30",
+              "15:00"
+            ]
+          ],
+          "tue": [
+            [
+              "10:30",
+              "15:00"
+            ]
+          ],
+          "thu": [
+            [
+              "10:30",
+              "15:00"
+            ]
+          ],
+          "fri": [
+            [
+              "10:30",
+              "20:00"
+            ]
+          ],
+          "sat": [
+            [
+              "10:30",
+              "20:00"
+            ]
+          ],
+          "sun": [
+            [
+              "10:30",
+              "17:00"
+            ]
+          ],
+          "wed": []
+        },
+        "hours_note": null,
+        "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+        "reservation": "가능",
+        "booking_type": null,
+        "booking_apps": [],
+        "wait": {
+          "level": 1,
+          "estimate": "일요일 점심은 줄을 섰고, 15시쯤에는 바로 앉았어요",
+          "best_time": "문 열 때나 14시 이후",
+          "basis": "후기",
+          "source": "타베로그 후기 2026-04~11"
+        },
+        "smoking": "금연",
+        "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27017830/",
+        "tabelog_score": 3.46,
+        "google_rating": null,
+        "google_reviews": null,
+        "awards": [],
+        "youtube": [],
+        "tags": [],
+        "legend_level": 1,
+        "editor_level": 1,
+        "icon": false,
+        "evidence": [],
+        "sources": [
+          "https://tabelog.com/osaka/A2701/A270202/27017830/",
+          "https://tabelog.com/kr/osaka/A2701/A270202/27017830/"
+        ],
+        "verified_open": true,
+        "checked_at": "2026-12-26",
+        "links": {
+          "booking": [],
+          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E3%81%AA%E3%81%BF%E4%B8%80%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A2%E5%8D%83%E6%97%A5%E5%89%8D7-4",
+          "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%81%AA%E3%81%BF%E4%B8%80%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A2%E5%8D%83%E6%97%A5%E5%89%8D7-4",
+          "tabelog": "https://tabelog.com/kr/osaka/A2701/A270202/27017830/",
+          "tabelog_is_search": false,
+          "youtube": "https://www.youtube.com/results?search_query=%EB%82%98%EB%AF%B8%EC%9D%B4%EC%B9%98%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.502858,
+          34.663911
+        ]
+      },
+      "properties": {
+        "id": "osaka-779",
+        "name_ko": "소바미치 우라난바점",
+        "name_ja": "そば道 裏なんば店",
+        "name_en": "Sobamichi Ura-Namba",
+        "region": "osaka",
+        "area": "센니치마에·우라난바",
+        "category": "우동·소바",
+        "signature": "새우 텐동과 소바 세트(海老天丼セット), 자루소바(ざるそば), 오늘의 덮밥 세트",
+        "dish": "새우 텐동과 소바 세트 (海老天丼セット) · 자루소바 (ざるそば) · 오늘의 덮밥 세트",
+        "dish_ja": "海老天丼セット · ざるそば",
+        "dish_confidence": "high",
+        "serves": "새우 텐동과 소바 세트(海老天丼セット), 자루소바(ざるそば), 오늘의 덮밥 세트",
+        "why": "난바역에서 가까운 소바 이자카야예요. 텐동과 소바를 같이 먹는 점심이 평일 1,090엔이라 값이 좋아요.",
+        "reasons": [
+          {
+            "type": "타베로그",
+            "detail": "타베로그 3.46 (리뷰 420건, 2026-12-26)",
+            "url": "https://tabelog.com/osaka/A2701/A270202/27135046/"
+          }
+        ],
+        "tips": "주말 점심 세트는 반찬이 더 나오고 1,590엔이에요. 밤에는 술안주도 많아요. 50석이에요. 카드·교통카드·QR 돼요.",
+        "address_ja": "大阪府大阪市中央区難波千日前15-22",
+        "address_building": "大秀ビル 1F・2F",
+        "station": "난바역에서 103m",
+        "phone": "+81-6-4395-5869",
+        "geo": "tabelog:pin",
+        "price_level": 2,
+        "price_note": "점심 1,000~1,999엔 · 저녁 4,000~4,999엔(타베로그)",
+        "hours": "월~금 11:00-14:30 (L.O. 14:00), 17:00-23:30 (L.O. 22:30) / 토 11:00-23:30 (L.O. 22:30) / 일 11:00-23:00 (L.O. 22:00)",
+        "closed": "정해진 쉬는 날을 찾지 못했어요",
+        "hours_week": {
+          "mon": [
+            [
+              "11:00",
+              "14:30"
+            ],
+            [
+              "17:00",
+              "23:30"
+            ]
+          ],
+          "tue": [
+            [
+              "11:00",
+              "14:30"
+            ],
+            [
+              "17:00",
+              "23:30"
+            ]
+          ],
+          "wed": [
+            [
+              "11:00",
+              "14:30"
+            ],
+            [
+              "17:00",
+              "23:30"
+            ]
+          ],
+          "thu": [
+            [
+              "11:00",
+              "14:30"
+            ],
+            [
+              "17:00",
+              "23:30"
+            ]
+          ],
+          "fri": [
+            [
+              "11:00",
+              "14:30"
+            ],
+            [
+              "17:00",
+              "23:30"
+            ]
+          ],
+          "sat": [
+            [
+              "11:00",
+              "23:30"
+            ]
+          ],
+          "sun": [
+            [
+              "11:00",
+              "23:00"
+            ]
+          ]
+        },
+        "hours_note": null,
+        "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+        "reservation": "가능",
+        "booking_type": "앱예약",
+        "booking_apps": [],
+        "lo_by_day": {
+          "mon": [
+            "14:00",
+            "22:30"
+          ],
+          "tue": [
+            "14:00",
+            "22:30"
+          ],
+          "wed": [
+            "14:00",
+            "22:30"
+          ],
+          "thu": [
+            "14:00",
+            "22:30"
+          ],
+          "fri": [
+            "14:00",
+            "22:30"
+          ],
+          "sat": [
+            "22:30"
+          ],
+          "sun": [
+            "22:00"
+          ]
+        },
+        "lo_week": {
+          "mon": [
+            "14:00",
+            "22:30"
+          ],
+          "tue": [
+            "14:00",
+            "22:30"
+          ],
+          "wed": [
+            "14:00",
+            "22:30"
+          ],
+          "thu": [
+            "14:00",
+            "22:30"
+          ],
+          "fri": [
+            "14:00",
+            "22:30"
+          ],
+          "sat": [
+            "22:30"
+          ],
+          "sun": [
+            "22:00"
+          ]
+        },
+        "wait": {
+          "level": 1,
+          "estimate": "월요일 12시 전에 자리가 꽤 차 있었지만 바로 앉았어요",
+          "basis": "후기",
+          "source": "타베로그 후기 2026-10~12"
+        },
+        "smoking": "금연",
+        "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27135046/",
+        "tabelog_score": 3.46,
+        "google_rating": null,
+        "google_reviews": null,
+        "awards": [],
+        "youtube": [],
+        "tags": [
+          "가성비"
+        ],
+        "legend_level": 1,
+        "editor_level": 1,
+        "icon": false,
+        "evidence": [],
+        "sources": [
+          "https://tabelog.com/osaka/A2701/A270202/27135046/",
+          "https://tabelog.com/kr/osaka/A2701/A270202/27135046/"
+        ],
+        "verified_open": true,
+        "checked_at": "2026-12-26",
+        "links": {
+          "booking": [],
+          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E3%81%9D%E3%81%B0%E9%81%93%20%E8%A3%8F%E3%81%AA%E3%82%93%E3%81%B0%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A2%E5%8D%83%E6%97%A5%E5%89%8D15-22",
+          "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%81%9D%E3%81%B0%E9%81%93%20%E8%A3%8F%E3%81%AA%E3%82%93%E3%81%B0%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A2%E5%8D%83%E6%97%A5%E5%89%8D15-22",
+          "tabelog": "https://tabelog.com/kr/osaka/A2701/A270202/27135046/",
+          "tabelog_is_search": false,
+          "youtube": "https://www.youtube.com/results?search_query=%EC%86%8C%EB%B0%94%EB%AF%B8%EC%B9%98%20%EC%9A%B0%EB%9D%BC%EB%82%9C%EB%B0%94%EC%A0%90%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.5009,
+          34.662623
+        ]
+      },
+      "properties": {
+        "id": "osaka-780",
+        "name_ko": "니쿠주교자 난바노신짱",
+        "name_ja": "肉汁餃子と190円レモンサワー 難波のしんちゃん",
+        "name_en": "Namba no Shinchan",
+        "region": "osaka",
+        "area": "난바",
+        "category": "중화·교자",
+        "signature": "육즙 교자(肉汁餃子), 레몬 사워(レモンサワー)",
+        "dish": "육즙 교자 (肉汁餃子) · 레몬 사워 (レモンサワー)",
+        "dish_ja": "肉汁餃子 · レモンサワー",
+        "dish_confidence": "high",
+        "serves": "육즙 교자(肉汁餃子), 레몬 사워(レモンサワー)",
+        "why": "육즙이 많은 군만두와 190엔 레몬 사워로 가볍게 마시는 집이에요. 주말에는 낮 12시부터, 평일에는 14시부터 새벽까지 열어요.",
+        "reasons": [
+          {
+            "type": "타베로그",
+            "detail": "타베로그 3.46 (리뷰 281건, 2026-12-26)",
+            "url": "https://tabelog.com/osaka/A2701/A270202/27097288/"
+          }
+        ],
+        "tips": "만두는 무즙 폰즈에 찍어도 맛있어요. 두 사람은 카운터 자리로 안내할 수 있어요. 71석이에요. 카드·QR 돼요.",
+        "address_ja": "大阪府大阪市浪速区難波中2-8-98",
+        "address_building": null,
+        "station": "난바역에서 133m",
+        "phone": "+81-6-6649-0310",
+        "geo": "tabelog:pin",
+        "price_level": 2,
+        "price_note": "2,000~2,999엔(타베로그)",
+        "hours": "월~목 14:00-25:00 (L.O. 24:00) / 금 14:00-26:00 (L.O. 25:00) / 토 12:00-26:00 (L.O. 25:00) / 일 12:00-25:00 (L.O. 24:00)",
+        "closed": "정해진 쉬는 날을 찾지 못했어요",
+        "hours_week": {
+          "mon": [
+            [
+              "14:00",
+              "25:00"
+            ]
+          ],
+          "tue": [
+            [
+              "14:00",
+              "25:00"
+            ]
+          ],
+          "wed": [
+            [
+              "14:00",
+              "25:00"
+            ]
+          ],
+          "thu": [
+            [
+              "14:00",
+              "25:00"
+            ]
+          ],
+          "fri": [
+            [
+              "14:00",
+              "26:00"
+            ]
+          ],
+          "sat": [
+            [
+              "12:00",
+              "26:00"
+            ]
+          ],
+          "sun": [
+            [
+              "12:00",
+              "25:00"
+            ]
+          ]
+        },
+        "hours_note": null,
+        "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+        "reservation": "가능",
+        "booking_type": "앱예약",
+        "booking_apps": [],
+        "lo_by_day": {
+          "mon": [
+            "24:00"
+          ],
+          "tue": [
+            "24:00"
+          ],
+          "wed": [
+            "24:00"
+          ],
+          "thu": [
+            "24:00"
+          ],
+          "fri": [
+            "25:00"
+          ],
+          "sat": [
+            "25:00"
+          ],
+          "sun": [
+            "24:00"
+          ]
+        },
+        "lo_week": {
+          "mon": [
+            "24:00"
+          ],
+          "tue": [
+            "24:00"
+          ],
+          "wed": [
+            "24:00"
+          ],
+          "thu": [
+            "24:00"
+          ],
+          "fri": [
+            "25:00"
+          ],
+          "sat": [
+            "25:00"
+          ],
+          "sun": [
+            "24:00"
+          ]
+        },
+        "wait": {
+          "level": 0,
+          "estimate": "목요일 저녁에 예약 없이 들어갔어요",
+          "basis": "후기",
+          "source": "타베로그 후기 2026-08~10"
+        },
+        "smoking": "금연",
+        "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27097288/",
+        "tabelog_score": 3.46,
+        "google_rating": null,
+        "google_reviews": null,
+        "awards": [],
+        "youtube": [],
+        "tags": [
+          "심야영업",
+          "가성비"
+        ],
+        "legend_level": 1,
+        "editor_level": 1,
+        "icon": false,
+        "evidence": [],
+        "sources": [
+          "https://tabelog.com/osaka/A2701/A270202/27097288/",
+          "https://tabelog.com/kr/osaka/A2701/A270202/27097288/"
+        ],
+        "verified_open": true,
+        "checked_at": "2026-12-26",
+        "links": {
+          "booking": [],
+          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E8%82%89%E6%B1%81%E9%A4%83%E5%AD%90%E3%81%A8190%E5%86%86%E3%83%AC%E3%83%A2%E3%83%B3%E3%82%B5%E3%83%AF%E3%83%BC%20%E9%9B%A3%E6%B3%A2%E3%81%AE%E3%81%97%E3%82%93%E3%81%A1%E3%82%83%E3%82%93%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E9%9B%A3%E6%B3%A2%E4%B8%AD2-8-98",
+          "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E8%82%89%E6%B1%81%E9%A4%83%E5%AD%90%E3%81%A8190%E5%86%86%E3%83%AC%E3%83%A2%E3%83%B3%E3%82%B5%E3%83%AF%E3%83%BC%20%E9%9B%A3%E6%B3%A2%E3%81%AE%E3%81%97%E3%82%93%E3%81%A1%E3%82%83%E3%82%93%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E9%9B%A3%E6%B3%A2%E4%B8%AD2-8-98",
+          "tabelog": "https://tabelog.com/kr/osaka/A2701/A270202/27097288/",
+          "tabelog_is_search": false,
+          "youtube": "https://www.youtube.com/results?search_query=%EB%8B%88%EC%BF%A0%EC%A3%BC%EA%B5%90%EC%9E%90%20%EB%82%9C%EB%B0%94%EB%85%B8%EC%8B%A0%EC%A7%B1%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.500878,
+          34.662616
+        ]
+      },
+      "properties": {
+        "id": "osaka-781",
+        "name_ko": "타이완 야키쇼롱포 리키",
+        "name_ja": "台湾名物 焼き小籠包 李記",
+        "name_en": "Riki Taiwan Grilled Xiaolongbao",
+        "region": "osaka",
+        "area": "난바",
+        "category": "중화·교자",
+        "signature": "구운 샤오룽바오(焼き小籠包), 산라탕(酸辣湯)",
+        "dish": "샤오룽바오 · 산라탕 (酸辣湯)",
+        "dish_ja": "酸辣湯",
+        "dish_confidence": "high",
+        "serves": "구운 샤오룽바오(焼き小籠包), 산라탕(酸辣湯)",
+        "why": "바닥을 바삭하게 구운 타이완식 샤오룽바오 가게예요. 아침 8시 반부터 열어서 난바에서 따뜻한 아침을 먹기 좋아요.",
+        "reasons": [
+          {
+            "type": "타베로그",
+            "detail": "타베로그 3.46 (리뷰 181건, 2026-12-26)",
+            "url": "https://tabelog.com/osaka/A2701/A270202/27087440/"
+          }
+        ],
+        "tips": "구운 샤오룽바오는 500엔이에요. 안의 국물이 아주 뜨거우니 젓가락으로 구멍을 내고 먹어요. 다 팔리면 일찍 닫아요. 26석이에요. 카드는 안 되고 QR 결제는 돼요.",
+        "address_ja": "大阪府大阪市浪速区難波中2-8-98",
+        "address_building": "難波しょうやビル 1F",
+        "station": "난바역에서 135m",
+        "phone": "+81-6-6636-6588",
+        "geo": "tabelog:pin",
+        "price_level": 2,
+        "price_note": "점심 1,000~1,999엔 · 저녁 2,000~2,999엔(타베로그)",
+        "hours": "월·화·수·금·토·일 08:30-22:00 (L.O. 21:30)",
+        "closed": "목요일",
+        "hours_week": {
+          "mon": [
+            [
+              "08:30",
+              "22:00"
+            ]
+          ],
+          "tue": [
+            [
+              "08:30",
+              "22:00"
+            ]
+          ],
+          "wed": [
+            [
+              "08:30",
+              "22:00"
+            ]
+          ],
+          "fri": [
+            [
+              "08:30",
+              "22:00"
+            ]
+          ],
+          "sat": [
+            [
+              "08:30",
+              "22:00"
+            ]
+          ],
+          "sun": [
+            [
+              "08:30",
+              "22:00"
+            ]
+          ],
+          "thu": []
+        },
+        "hours_note": null,
+        "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+        "reservation": "가능",
+        "booking_type": "전화예약만",
+        "booking_apps": [],
+        "lo_by_day": {
+          "mon": [
+            "21:30"
+          ],
+          "tue": [
+            "21:30"
+          ],
+          "wed": [
+            "21:30"
+          ],
+          "fri": [
+            "21:30"
+          ],
+          "sat": [
+            "21:30"
+          ],
+          "sun": [
+            "21:30"
+          ],
+          "thu": []
+        },
+        "lo_week": {
+          "mon": [
+            "21:30"
+          ],
+          "tue": [
+            "21:30"
+          ],
+          "wed": [
+            "21:30"
+          ],
+          "fri": [
+            "21:30"
+          ],
+          "sat": [
+            "21:30"
+          ],
+          "sun": [
+            "21:30"
+          ],
+          "thu": []
+        },
+        "wait": {
+          "level": 1,
+          "estimate": "늘 손님이 많아요. 일요일 13시 반에는 예약하고 갔어요",
+          "best_time": "아침",
+          "basis": "후기",
+          "source": "타베로그 후기 2026-09~12"
+        },
+        "smoking": "분연",
+        "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27087440/",
+        "tabelog_score": 3.46,
+        "google_rating": null,
+        "google_reviews": null,
+        "awards": [],
+        "youtube": [],
+        "tags": [
+          "아침식사",
+          "테이크아웃"
+        ],
+        "legend_level": 1,
+        "editor_level": 1,
+        "icon": false,
+        "evidence": [],
+        "sources": [
+          "https://tabelog.com/osaka/A2701/A270202/27087440/",
+          "https://tabelog.com/kr/osaka/A2701/A270202/27087440/"
+        ],
+        "verified_open": true,
+        "checked_at": "2026-12-26",
+        "links": {
+          "booking": [],
+          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E6%B9%BE%E5%90%8D%E7%89%A9%20%E7%84%BC%E3%81%8D%E5%B0%8F%E7%B1%A0%E5%8C%85%20%E6%9D%8E%E8%A8%98%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E9%9B%A3%E6%B3%A2%E4%B8%AD2-8-98",
+          "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E5%8F%B0%E6%B9%BE%E5%90%8D%E7%89%A9%20%E7%84%BC%E3%81%8D%E5%B0%8F%E7%B1%A0%E5%8C%85%20%E6%9D%8E%E8%A8%98%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E9%9B%A3%E6%B3%A2%E4%B8%AD2-8-98",
+          "tabelog": "https://tabelog.com/kr/osaka/A2701/A270202/27087440/",
+          "tabelog_is_search": false,
+          "youtube": "https://www.youtube.com/results?search_query=%ED%83%80%EC%9D%B4%EC%99%84%20%EC%95%BC%ED%82%A4%EC%87%BC%EB%A1%B1%ED%8F%AC%20%EB%A6%AC%ED%82%A4%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.504892,
+          34.663516
+        ]
+      },
+      "properties": {
+        "id": "osaka-782",
+        "name_ko": "마보카리 난바 본점",
+        "name_ja": "痺辛カレー専門店 マボカリ 難波本店",
+        "name_en": "Mabocurry Namba",
+        "region": "osaka",
+        "area": "센니치마에·우라난바",
+        "category": "카레",
+        "signature": "마파두부 카레(麻婆カレー), 극 시비카라 마보카리(極シビカラ)",
+        "dish": "마파두부 카레 (麻婆カレー) · 극 시비카라 마보카리 (極シビカラ)",
+        "dish_ja": "麻婆カレー · 極シビカラ",
+        "dish_confidence": "high",
+        "serves": "마파두부 카레(麻婆カレー), 극 시비카라 마보카리(極シビカラ)",
+        "why": "얼얼한 마파두부와 카레를 합친 오사카의 카레집이에요. 매운 음식을 좋아하면 가 볼 만해요.",
+        "reasons": [
+          {
+            "type": "타베로그",
+            "detail": "타베로그 3.44 (리뷰 285건, 2026-12-26)",
+            "url": "https://tabelog.com/osaka/A2701/A270202/27116538/"
+          }
+        ],
+        "tips": "매운 정도를 고를 수 있고, 산초기름과 고춧가루가 자리에 있어요. 가장 매운 단계는 꽤 세요. 카운터 8석이에요. 카드·교통카드·QR 돼요.",
+        "address_ja": "大阪府大阪市中央区難波千日前6-12",
+        "address_building": "旭光荘 1F",
+        "station": "난바역에서 282m",
+        "phone": "+81-6-6556-6686",
+        "geo": "tabelog:pin",
+        "price_level": 1,
+        "price_note": "1,000~1,999엔(타베로그)",
+        "hours": "월~금 11:30-15:00 (L.O. 14:45), 17:00-24:00 (L.O. 23:45) / 토·일 11:30-15:00 (L.O. 14:45), 17:00-21:00 (L.O. 20:45)",
+        "closed": "정해진 쉬는 날을 찾지 못했어요",
+        "hours_week": {
+          "mon": [
+            [
+              "11:30",
+              "15:00"
+            ],
+            [
+              "17:00",
+              "24:00"
+            ]
+          ],
+          "tue": [
+            [
+              "11:30",
+              "15:00"
+            ],
+            [
+              "17:00",
+              "24:00"
+            ]
+          ],
+          "wed": [
+            [
+              "11:30",
+              "15:00"
+            ],
+            [
+              "17:00",
+              "24:00"
+            ]
+          ],
+          "thu": [
+            [
+              "11:30",
+              "15:00"
+            ],
+            [
+              "17:00",
+              "24:00"
+            ]
+          ],
+          "fri": [
+            [
+              "11:30",
+              "15:00"
+            ],
+            [
+              "17:00",
+              "24:00"
+            ]
+          ],
+          "sat": [
+            [
+              "11:30",
+              "15:00"
+            ],
+            [
+              "17:00",
+              "21:00"
+            ]
+          ],
+          "sun": [
+            [
+              "11:30",
+              "15:00"
+            ],
+            [
+              "17:00",
+              "21:00"
+            ]
+          ]
+        },
+        "hours_note": null,
+        "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+        "reservation": "불가",
+        "booking_type": "현장방문",
+        "booking_apps": [],
+        "lo_by_day": {
+          "mon": [
+            "14:45",
+            "23:45"
+          ],
+          "tue": [
+            "14:45",
+            "23:45"
+          ],
+          "wed": [
+            "14:45",
+            "23:45"
+          ],
+          "thu": [
+            "14:45",
+            "23:45"
+          ],
+          "fri": [
+            "14:45",
+            "23:45"
+          ],
+          "sat": [
+            "14:45",
+            "20:45"
+          ],
+          "sun": [
+            "14:45",
+            "20:45"
+          ]
+        },
+        "lo_week": {
+          "mon": [
+            "14:45",
+            "23:45"
+          ],
+          "tue": [
+            "14:45",
+            "23:45"
+          ],
+          "wed": [
+            "14:45",
+            "23:45"
+          ],
+          "thu": [
+            "14:45",
+            "23:45"
+          ],
+          "fri": [
+            "14:45",
+            "23:45"
+          ],
+          "sat": [
+            "14:45",
+            "20:45"
+          ],
+          "sun": [
+            "14:45",
+            "20:45"
+          ]
+        },
+        "wait": {
+          "level": 0,
+          "estimate": "월요일 11시 40분에는 기다리지 않았어요",
+          "basis": "후기",
+          "source": "타베로그 후기 2026-11"
+        },
+        "smoking": "금연",
+        "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27116538/",
+        "tabelog_score": 3.44,
+        "google_rating": null,
+        "google_reviews": null,
+        "awards": [],
+        "youtube": [],
+        "tags": [
+          "혼밥가능"
+        ],
+        "legend_level": 1,
+        "editor_level": 1,
+        "icon": false,
+        "evidence": [],
+        "sources": [
+          "https://tabelog.com/osaka/A2701/A270202/27116538/",
+          "https://tabelog.com/kr/osaka/A2701/A270202/27116538/"
+        ],
+        "verified_open": true,
+        "checked_at": "2026-12-26",
+        "links": {
+          "booking": [],
+          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E7%97%BA%E8%BE%9B%E3%82%AB%E3%83%AC%E3%83%BC%E5%B0%82%E9%96%80%E5%BA%97%20%E3%83%9E%E3%83%9C%E3%82%AB%E3%83%AA%20%E9%9B%A3%E6%B3%A2%E6%9C%AC%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A2%E5%8D%83%E6%97%A5%E5%89%8D6-12",
+          "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E7%97%BA%E8%BE%9B%E3%82%AB%E3%83%AC%E3%83%BC%E5%B0%82%E9%96%80%E5%BA%97%20%E3%83%9E%E3%83%9C%E3%82%AB%E3%83%AA%20%E9%9B%A3%E6%B3%A2%E6%9C%AC%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A2%E5%8D%83%E6%97%A5%E5%89%8D6-12",
+          "tabelog": "https://tabelog.com/kr/osaka/A2701/A270202/27116538/",
+          "tabelog_is_search": false,
+          "youtube": "https://www.youtube.com/results?search_query=%EB%A7%88%EB%B3%B4%EC%B9%B4%EB%A6%AC%20%EB%82%9C%EB%B0%94%20%EB%B3%B8%EC%A0%90%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.503053,
+          34.660725
+        ]
+      },
+      "properties": {
+        "id": "osaka-783",
+        "name_ko": "모모주 난바 코메지루시점",
+        "name_ja": "百十 なんばこめじるし店",
+        "name_en": "Momoju Namba",
+        "region": "osaka",
+        "area": "난바",
+        "category": "오코노미야키",
+        "signature": "명란·떡·치즈 몬자야키(明太もちチーズもんじゃ), 모모주 스페셜(百十スペシャル), 돈페이야키(とんぺい焼き)",
+        "dish": "명란·떡·치즈 몬자야키 (明太もちチーズもんじゃ) · 모모주 스페셜 (百十スペシャル) · 돈페이야키 (とんぺい焼き)",
+        "dish_ja": "明太もちチーズもんじゃ · 百十スペシャル · とんぺい焼き",
+        "dish_confidence": "high",
+        "serves": "명란·떡·치즈 몬자야키(明太もちチーズもんじゃ), 모모주 스페셜(百十スペシャル), 돈페이야키(とんぺい焼き)",
+        "why": "철판에 눌러 먹는 몬자야키 집이에요. 난바 시티 옆 식당가 난바 코메지루시에 있고, 저녁에는 줄이 서기도 해요.",
+        "reasons": [
+          {
+            "type": "타베로그",
+            "detail": "타베로그 3.46 (리뷰 247건, 2026-12-26)",
+            "url": "https://tabelog.com/osaka/A2701/A270202/27011683/"
+          }
+        ],
+        "tips": "오후 3시부터 5시까지는 쉬어요. 쉬는 날은 인스타그램에 올라와요. 40석이에요. 카드·교통카드·QR 돼요.",
+        "address_ja": "大阪府大阪市浪速区難波中2-10-25",
+        "address_building": "なんばCITY なんばこめじるし",
+        "station": "난바역에서 335m",
+        "phone": "+81-6-6644-2937",
+        "geo": "tabelog:pin",
+        "price_level": 1,
+        "price_note": "점심 ~999엔 · 저녁 1,000~1,999엔(타베로그)",
+        "hours": "매일 11:30-15:00 (L.O. 14:03), 17:00-22:30 (L.O. 21:30)",
+        "closed": "부정기",
+        "hours_week": {
+          "mon": [
+            [
+              "11:30",
+              "15:00"
+            ],
+            [
+              "17:00",
+              "22:30"
+            ]
+          ],
+          "tue": [
+            [
+              "11:30",
+              "15:00"
+            ],
+            [
+              "17:00",
+              "22:30"
+            ]
+          ],
+          "wed": [
+            [
+              "11:30",
+              "15:00"
+            ],
+            [
+              "17:00",
+              "22:30"
+            ]
+          ],
+          "thu": [
+            [
+              "11:30",
+              "15:00"
+            ],
+            [
+              "17:00",
+              "22:30"
+            ]
+          ],
+          "fri": [
+            [
+              "11:30",
+              "15:00"
+            ],
+            [
+              "17:00",
+              "22:30"
+            ]
+          ],
+          "sat": [
+            [
+              "11:30",
+              "15:00"
+            ],
+            [
+              "17:00",
+              "22:30"
+            ]
+          ],
+          "sun": [
+            [
+              "11:30",
+              "15:00"
+            ],
+            [
+              "17:00",
+              "22:30"
+            ]
+          ]
+        },
+        "hours_note": null,
+        "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+        "reservation": "불가",
+        "booking_type": "현장방문",
+        "booking_apps": [],
+        "lo_by_day": {
+          "mon": [
+            "14:03",
+            "21:30"
+          ],
+          "tue": [
+            "14:03",
+            "21:30"
+          ],
+          "wed": [
+            "14:03",
+            "21:30"
+          ],
+          "thu": [
+            "14:03",
+            "21:30"
+          ],
+          "fri": [
+            "14:03",
+            "21:30"
+          ],
+          "sat": [
+            "14:03",
+            "21:30"
+          ],
+          "sun": [
+            "14:03",
+            "21:30"
+          ]
+        },
+        "lo_week": {
+          "mon": [
+            "14:03",
+            "21:30"
+          ],
+          "tue": [
+            "14:03",
+            "21:30"
+          ],
+          "wed": [
+            "14:03",
+            "21:30"
+          ],
+          "thu": [
+            "14:03",
+            "21:30"
+          ],
+          "fri": [
+            "14:03",
+            "21:30"
+          ],
+          "sat": [
+            "14:03",
+            "21:30"
+          ],
+          "sun": [
+            "14:03",
+            "21:30"
+          ]
+        },
+        "wait": {
+          "level": 1,
+          "estimate": "평일 18시쯤에는 바로 들어갔고, 조금 지나면 줄이 생겨요",
+          "best_time": "17시 문 열 때",
+          "basis": "후기",
+          "source": "타베로그 후기 2026-08~11"
+        },
+        "smoking": "금연",
+        "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27011683/",
+        "tabelog_score": 3.46,
+        "google_rating": null,
+        "google_reviews": null,
+        "awards": [],
+        "youtube": [],
+        "tags": [],
+        "legend_level": 1,
+        "editor_level": 1,
+        "icon": false,
+        "evidence": [],
+        "sources": [
+          "https://tabelog.com/osaka/A2701/A270202/27011683/",
+          "https://tabelog.com/kr/osaka/A2701/A270202/27011683/"
+        ],
+        "verified_open": true,
+        "checked_at": "2026-12-26",
+        "links": {
+          "booking": [],
+          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E7%99%BE%E5%8D%81%20%E3%81%AA%E3%82%93%E3%81%B0%E3%81%93%E3%82%81%E3%81%98%E3%82%8B%E3%81%97%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E9%9B%A3%E6%B3%A2%E4%B8%AD2-10-25",
+          "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E7%99%BE%E5%8D%81%20%E3%81%AA%E3%82%93%E3%81%B0%E3%81%93%E3%82%81%E3%81%98%E3%82%8B%E3%81%97%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E9%9B%A3%E6%B3%A2%E4%B8%AD2-10-25",
+          "tabelog": "https://tabelog.com/kr/osaka/A2701/A270202/27011683/",
+          "tabelog_is_search": false,
+          "youtube": "https://www.youtube.com/results?search_query=%EB%AA%A8%EB%AA%A8%EC%A3%BC%20%EB%82%9C%EB%B0%94%20%EC%BD%94%EB%A9%94%EC%A7%80%EB%A3%A8%EC%8B%9C%EC%A0%90%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.50437,
+          34.668531
+        ]
+      },
+      "properties": {
+        "id": "osaka-784",
+        "name_ko": "사케도코로 다이키치 도톤보리점",
+        "name_ja": "酒処 大吉 道頓堀店",
+        "name_en": "Daikichi Dotonbori",
+        "region": "osaka",
+        "area": "도톤보리·난바",
+        "category": "이자카야·다치노미",
+        "signature": "도테야키(どて焼き), 쿠시카츠 10종 모둠(串カツ盛り合わせ), 돈페이야키(とんぺい焼き)",
+        "dish": "도테야키 (どて焼き) · 쿠시카츠 10종 모둠 (串カツ盛り合わせ) · 돈페이야키 (とんぺい焼き)",
+        "dish_ja": "どて焼き · 串カツ盛り合わせ · とんぺい焼き",
+        "dish_confidence": "high",
+        "serves": "도테야키(どて焼き), 쿠시카츠 10종 모둠(串カツ盛り合わせ), 돈페이야키(とんぺい焼き)",
+        "why": "24시간 여는 대중 술집이에요. 아침이나 한밤중에도 도테야키와 쿠시카츠를 싸게 먹을 수 있어요.",
+        "reasons": [
+          {
+            "type": "타베로그",
+            "detail": "타베로그 3.44 (리뷰 217건, 2026-12-26)",
+            "url": "https://tabelog.com/osaka/A2701/A270202/27069638/"
+          }
+        ],
+        "tips": "도테야키는 280엔, 하이볼은 290엔이에요. 가게 안에서 담배를 피울 수 있어요. 24석이에요. 카드는 안 되고 QR 결제는 돼요.",
+        "address_ja": "大阪府大阪市中央区道頓堀1-3-14",
+        "address_building": "道頓堀パークビル 1F",
+        "station": "닛폰바시역에서 231m",
+        "phone": "+81-6-6213-1020",
+        "geo": "tabelog:pin",
+        "price_level": 1,
+        "price_note": "점심 ~999엔 · 저녁 1,000~1,999엔(타베로그)",
+        "hours": "매일 00:00-24:00",
+        "closed": "둘째·넷째 화요일",
+        "hours_week": {
+          "mon": [
+            [
+              "00:00",
+              "24:00"
+            ]
+          ],
+          "tue": [
+            [
+              "00:00",
+              "24:00"
+            ]
+          ],
+          "wed": [
+            [
+              "00:00",
+              "24:00"
+            ]
+          ],
+          "thu": [
+            [
+              "00:00",
+              "24:00"
+            ]
+          ],
+          "fri": [
+            [
+              "00:00",
+              "24:00"
+            ]
+          ],
+          "sat": [
+            [
+              "00:00",
+              "24:00"
+            ]
+          ],
+          "sun": [
+            [
+              "00:00",
+              "24:00"
+            ]
+          ]
+        },
+        "hours_note": null,
+        "notice": "12/31 00:00-19:00 영업. 1/1과 1/2는 휴무예요(타베로그 가게 안내).",
+        "reservation": "불가",
+        "booking_type": "현장방문",
+        "booking_apps": [],
+        "closed_rule": {
+          "nth": [
+            [
+              2,
+              "tue"
+            ],
+            [
+              4,
+              "tue"
+            ]
+          ]
+        },
+        "wait": {
+          "level": 1,
+          "estimate": "아침 9시에는 바로, 19시 반에는 두 번째로 기다렸다가 금방 앉았어요",
+          "best_time": "아침 10시쯤",
+          "basis": "후기",
+          "source": "타베로그 후기 2026-08~12"
+        },
+        "smoking": "흡연가능",
+        "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27069638/",
+        "tabelog_score": 3.44,
+        "google_rating": null,
+        "google_reviews": null,
+        "awards": [],
+        "youtube": [],
+        "tags": [
+          "심야영업",
+          "아침식사",
+          "가성비"
+        ],
+        "legend_level": 1,
+        "editor_level": 1,
+        "icon": false,
+        "evidence": [],
+        "sources": [
+          "https://tabelog.com/osaka/A2701/A270202/27069638/",
+          "https://tabelog.com/kr/osaka/A2701/A270202/27069638/"
+        ],
+        "verified_open": true,
+        "checked_at": "2026-12-26",
+        "links": {
+          "booking": [],
+          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E9%85%92%E5%87%A6%20%E5%A4%A7%E5%90%89%20%E9%81%93%E9%A0%93%E5%A0%80%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%81%93%E9%A0%93%E5%A0%801-3-14",
+          "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E9%85%92%E5%87%A6%20%E5%A4%A7%E5%90%89%20%E9%81%93%E9%A0%93%E5%A0%80%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%81%93%E9%A0%93%E5%A0%801-3-14",
+          "tabelog": "https://tabelog.com/kr/osaka/A2701/A270202/27069638/",
+          "tabelog_is_search": false,
+          "youtube": "https://www.youtube.com/results?search_query=%EC%82%AC%EC%BC%80%EB%8F%84%EC%BD%94%EB%A1%9C%20%EB%8B%A4%EC%9D%B4%ED%82%A4%EC%B9%98%20%EB%8F%84%ED%86%A4%EB%B3%B4%EB%A6%AC%EC%A0%90%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.501625,
+          34.672691
+        ]
+      },
+      "properties": {
+        "id": "osaka-785",
+        "name_ko": "무켄",
+        "name_ja": "MooKEN",
+        "name_en": "MooKEN",
+        "region": "osaka",
+        "area": "신사이바시·아메무라",
+        "category": "화과자·디저트",
+        "signature": "한입 크기 슈크림(シュークリーム)",
+        "dish": "한입 크기 슈크림 (シュークリーム)",
+        "dish_ja": "シュークリーム",
+        "dish_confidence": "high",
+        "serves": "한입 크기 슈크림(シュークリーム)",
+        "why": "한입에 들어가는 바삭한 슈크림만 파는 가게예요. 느끼하지 않은 커스터드로 이름나서 늘 줄이 서요.",
+        "reasons": [
+          {
+            "type": "타베로그",
+            "detail": "타베로그 3.48 (리뷰 194건, 2026-12-26)",
+            "url": "https://tabelog.com/osaka/A2701/A270201/27133885/"
+          }
+        ],
+        "tips": "가게 앞에서 번호표를 먼저 받아요. 다 팔리면 끝나니 일찍 가세요. 포장만 해요. 카드·교통카드·QR 돼요.",
+        "address_ja": "大阪府大阪市中央区心斎橋筋1-5-26",
+        "address_building": "リップル興屋ビル",
+        "station": "신사이바시역에서 292m",
+        "phone": "+81-6-7223-8396",
+        "geo": "tabelog:pin",
+        "price_level": null,
+        "price_note": "후기 평균 ~999엔",
+        "hours": "수~일 11:00-15:00",
+        "closed": "월요일·화요일",
+        "hours_week": {
+          "wed": [
+            [
+              "11:00",
+              "15:00"
+            ]
+          ],
+          "thu": [
+            [
+              "11:00",
+              "15:00"
+            ]
+          ],
+          "fri": [
+            [
+              "11:00",
+              "15:00"
+            ]
+          ],
+          "sat": [
+            [
+              "11:00",
+              "15:00"
+            ]
+          ],
+          "sun": [
+            [
+              "11:00",
+              "15:00"
+            ]
+          ],
+          "mon": [],
+          "tue": []
+        },
+        "hours_note": null,
+        "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+        "reservation": "불가",
+        "booking_type": "현장방문",
+        "booking_apps": [],
+        "wait": {
+          "level": 2,
+          "estimate": "금요일 14시쯤 15팀이 있었고 15분쯤 기다렸어요",
+          "best_time": "문 열 때",
+          "queue_system": "번호표",
+          "sellout": "다 팔리면 끝나요",
+          "basis": "후기",
+          "source": "타베로그 후기 2026-10~12"
+        },
+        "smoking": "금연",
+        "tabelog_url": "https://tabelog.com/osaka/A2701/A270201/27133885/",
+        "tabelog_score": 3.48,
+        "google_rating": null,
+        "google_reviews": null,
+        "awards": [],
+        "youtube": [],
+        "tags": [
+          "테이크아웃",
+          "줄서는집"
+        ],
+        "legend_level": 1,
+        "editor_level": 1,
+        "icon": false,
+        "evidence": [],
+        "sources": [
+          "https://tabelog.com/osaka/A2701/A270201/27133885/",
+          "https://tabelog.com/kr/osaka/A2701/A270201/27133885/"
+        ],
+        "verified_open": true,
+        "checked_at": "2026-12-26",
+        "links": {
+          "booking": [],
+          "google_maps": "https://www.google.com/maps/search/?api=1&query=MooKEN%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%BF%83%E6%96%8E%E6%A9%8B%E7%AD%8B1-5-26",
+          "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=MooKEN%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%BF%83%E6%96%8E%E6%A9%8B%E7%AD%8B1-5-26",
+          "tabelog": "https://tabelog.com/kr/osaka/A2701/A270201/27133885/",
+          "tabelog_is_search": false,
+          "youtube": "https://www.youtube.com/results?search_query=%EB%AC%B4%EC%BC%84%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.503935,
+          34.662741
+        ]
+      },
+      "properties": {
+        "id": "osaka-786",
+        "name_ko": "긴토운 난바점",
+        "name_ja": "キントウン 難波店",
+        "name_en": "Kintoun Namba",
+        "region": "osaka",
+        "area": "난바",
+        "category": "중화·교자",
+        "signature": "오므라이스풍 볶음밥(オムライス炒飯), 차슈 에그 정식(チャーシューエッグ定食)",
+        "dish": "오므라이스풍 볶음밥 (オムライス炒飯) · 차슈 에그 정식 (チャーシューエッグ定食)",
+        "dish_ja": "オムライス炒飯 · チャーシューエッグ定食",
+        "dish_confidence": "medium",
+        "serves": "오므라이스풍 볶음밥(オムライス炒飯), 차슈 에그 정식(チャーシューエッグ定食)",
+        "why": "달걀을 덮은 볶음밥이 명물인 중국집이에요. 11시 반부터 23시까지 쉬는 시간이 없어요.",
+        "reasons": [
+          {
+            "type": "타베로그",
+            "detail": "타베로그 3.44 (리뷰 219건, 2026-12-26)",
+            "url": "https://tabelog.com/osaka/A2701/A270202/27120639/"
+          }
+        ],
+        "tips": "차슈 에그 정식은 1,300엔이고 달걀이 네 개라 양이 많아요. 자리에서 QR로 주문해요. 33석이에요. 카드·교통카드·QR 돼요.",
+        "address_ja": "大阪府大阪市浪速区難波中2-3-1",
+        "address_building": "籠本ビル 1F",
+        "station": "난바역에서 215m",
+        "phone": "+81-6-6648-8553",
+        "geo": "tabelog:pin",
+        "price_level": 1,
+        "price_note": "1,000~1,999엔(타베로그)",
+        "hours": "매일 11:30-23:00 (L.O. 22:30)",
+        "closed": "정해진 쉬는 날을 찾지 못했어요",
+        "hours_week": {
+          "mon": [
+            [
+              "11:30",
+              "23:00"
+            ]
+          ],
+          "tue": [
+            [
+              "11:30",
+              "23:00"
+            ]
+          ],
+          "wed": [
+            [
+              "11:30",
+              "23:00"
+            ]
+          ],
+          "thu": [
+            [
+              "11:30",
+              "23:00"
+            ]
+          ],
+          "fri": [
+            [
+              "11:30",
+              "23:00"
+            ]
+          ],
+          "sat": [
+            [
+              "11:30",
+              "23:00"
+            ]
+          ],
+          "sun": [
+            [
+              "11:30",
+              "23:00"
+            ]
+          ]
+        },
+        "hours_note": null,
+        "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+        "reservation": "불가",
+        "booking_type": "현장방문",
+        "booking_apps": [],
+        "lo_by_day": {
+          "mon": [
+            "22:30"
+          ],
+          "tue": [
+            "22:30"
+          ],
+          "wed": [
+            "22:30"
+          ],
+          "thu": [
+            "22:30"
+          ],
+          "fri": [
+            "22:30"
+          ],
+          "sat": [
+            "22:30"
+          ],
+          "sun": [
+            "22:30"
+          ]
+        },
+        "lo_week": {
+          "mon": [
+            "22:30"
+          ],
+          "tue": [
+            "22:30"
+          ],
+          "wed": [
+            "22:30"
+          ],
+          "thu": [
+            "22:30"
+          ],
+          "fri": [
+            "22:30"
+          ],
+          "sat": [
+            "22:30"
+          ],
+          "sun": [
+            "22:30"
+          ]
+        },
+        "wait": {
+          "level": 0,
+          "estimate": "토요일 12시 45분과 평일 12시에도 바로 앉았어요",
+          "basis": "후기",
+          "source": "타베로그 후기 2026-08~12"
+        },
+        "smoking": "금연",
+        "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27120639/",
+        "tabelog_score": 3.44,
+        "google_rating": null,
+        "google_reviews": null,
+        "awards": [],
+        "youtube": [],
+        "tags": [
+          "혼밥가능"
+        ],
+        "legend_level": 1,
+        "editor_level": 1,
+        "icon": false,
+        "evidence": [],
+        "sources": [
+          "https://tabelog.com/osaka/A2701/A270202/27120639/",
+          "https://tabelog.com/kr/osaka/A2701/A270202/27120639/"
+        ],
+        "verified_open": true,
+        "checked_at": "2026-12-26",
+        "links": {
+          "booking": [],
+          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E3%82%AD%E3%83%B3%E3%83%88%E3%82%A6%E3%83%B3%20%E9%9B%A3%E6%B3%A2%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E9%9B%A3%E6%B3%A2%E4%B8%AD2-3-1",
+          "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%82%AD%E3%83%B3%E3%83%88%E3%82%A6%E3%83%B3%20%E9%9B%A3%E6%B3%A2%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E9%9B%A3%E6%B3%A2%E4%B8%AD2-3-1",
+          "tabelog": "https://tabelog.com/kr/osaka/A2701/A270202/27120639/",
+          "tabelog_is_search": false,
+          "youtube": "https://www.youtube.com/results?search_query=%EA%B8%B4%ED%86%A0%EC%9A%B4%20%EB%82%9C%EB%B0%94%EC%A0%90%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.504217,
+          34.662723
+        ]
+      },
+      "properties": {
+        "id": "osaka-787",
+        "name_ko": "오사카 카오만가이 키친",
+        "name_ja": "大阪カオマンガイキッチン",
+        "name_en": "Osaka Khao Man Gai Kitchen",
+        "region": "osaka",
+        "area": "난바",
+        "category": "기타",
+        "signature": "찐 닭·튀긴 닭 반반 카오만가이(カオマンガイ ハーフ&ハーフ), 그린 카레, 팟타이",
+        "dish": "찐 닭 · 튀긴 닭 반반 카오만가이 (カオマンガイハーフハーフ) · 그린 카레",
+        "dish_ja": "カオマンガイハーフハーフ",
+        "dish_confidence": "high",
+        "serves": "찐 닭·튀긴 닭 반반 카오만가이(カオマンガイ ハーフ&ハーフ), 그린 카레, 팟타이",
+        "why": "타이식 닭고기밥을 먹는 집이에요. 난카이 난바역에서 가깝고, 일본 음식이 물릴 때 가볍게 먹기 좋아요.",
+        "reasons": [
+          {
+            "type": "타베로그",
+            "detail": "타베로그 3.48 (리뷰 413건, 2026-12-26)",
+            "url": "https://tabelog.com/osaka/A2701/A270202/27074938/"
+          }
+        ],
+        "tips": "카오만가이는 1,180엔부터예요. 먼저 계산하고 앉아요. 점심에는 음료가 딸려요. 46석이에요. 카드·교통카드·QR 돼요.",
+        "address_ja": "大阪府大阪市浪速区難波中2-4-14",
+        "address_building": null,
+        "station": "난바역에서 239m",
+        "phone": "+81-6-6636-5177",
+        "geo": "tabelog:pin",
+        "price_level": 2,
+        "price_note": "점심 1,000~1,999엔 · 저녁 2,000~2,999엔(타베로그)",
+        "hours": "매일 11:30-14:45, 17:00-22:00 (L.O. 21:30)",
+        "closed": "정해진 쉬는 날을 찾지 못했어요",
+        "hours_week": {
+          "mon": [
+            [
+              "11:30",
+              "14:45"
+            ],
+            [
+              "17:00",
+              "22:00"
+            ]
+          ],
+          "tue": [
+            [
+              "11:30",
+              "14:45"
+            ],
+            [
+              "17:00",
+              "22:00"
+            ]
+          ],
+          "wed": [
+            [
+              "11:30",
+              "14:45"
+            ],
+            [
+              "17:00",
+              "22:00"
+            ]
+          ],
+          "thu": [
+            [
+              "11:30",
+              "14:45"
+            ],
+            [
+              "17:00",
+              "22:00"
+            ]
+          ],
+          "fri": [
+            [
+              "11:30",
+              "14:45"
+            ],
+            [
+              "17:00",
+              "22:00"
+            ]
+          ],
+          "sat": [
+            [
+              "11:30",
+              "14:45"
+            ],
+            [
+              "17:00",
+              "22:00"
+            ]
+          ],
+          "sun": [
+            [
+              "11:30",
+              "14:45"
+            ],
+            [
+              "17:00",
+              "22:00"
+            ]
+          ]
+        },
+        "hours_note": null,
+        "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+        "reservation": "가능",
+        "booking_type": "전화예약만",
+        "booking_apps": [],
+        "lo_by_day": {
+          "mon": [
+            null,
+            "21:30"
+          ],
+          "tue": [
+            null,
+            "21:30"
+          ],
+          "wed": [
+            null,
+            "21:30"
+          ],
+          "thu": [
+            null,
+            "21:30"
+          ],
+          "fri": [
+            null,
+            "21:30"
+          ],
+          "sat": [
+            null,
+            "21:30"
+          ],
+          "sun": [
+            null,
+            "21:30"
+          ]
+        },
+        "lo_week": {
+          "mon": [
+            null,
+            "21:30"
+          ],
+          "tue": [
+            null,
+            "21:30"
+          ],
+          "wed": [
+            null,
+            "21:30"
+          ],
+          "thu": [
+            null,
+            "21:30"
+          ],
+          "fri": [
+            null,
+            "21:30"
+          ],
+          "sat": [
+            null,
+            "21:30"
+          ],
+          "sun": [
+            null,
+            "21:30"
+          ]
+        },
+        "wait": {
+          "level": 0,
+          "estimate": "평일 14시 전에는 손님이 없었어요",
+          "basis": "후기",
+          "source": "타베로그 후기 2026-10~12"
+        },
+        "smoking": "금연",
+        "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27074938/",
+        "tabelog_score": 3.48,
+        "google_rating": null,
+        "google_reviews": null,
+        "awards": [],
+        "youtube": [],
+        "tags": [
+          "혼밥가능"
+        ],
+        "legend_level": 1,
+        "editor_level": 1,
+        "icon": false,
+        "evidence": [],
+        "sources": [
+          "https://tabelog.com/osaka/A2701/A270202/27074938/",
+          "https://tabelog.com/kr/osaka/A2701/A270202/27074938/"
+        ],
+        "verified_open": true,
+        "checked_at": "2026-12-26",
+        "links": {
+          "booking": [],
+          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E3%82%AB%E3%82%AA%E3%83%9E%E3%83%B3%E3%82%AC%E3%82%A4%E3%82%AD%E3%83%83%E3%83%81%E3%83%B3%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E9%9B%A3%E6%B3%A2%E4%B8%AD2-4-14",
+          "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E5%A4%A7%E9%98%AA%E3%82%AB%E3%82%AA%E3%83%9E%E3%83%B3%E3%82%AC%E3%82%A4%E3%82%AD%E3%83%83%E3%83%81%E3%83%B3%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E9%9B%A3%E6%B3%A2%E4%B8%AD2-4-14",
+          "tabelog": "https://tabelog.com/kr/osaka/A2701/A270202/27074938/",
+          "tabelog_is_search": false,
+          "youtube": "https://www.youtube.com/results?search_query=%EC%98%A4%EC%82%AC%EC%B9%B4%20%EC%B9%B4%EC%98%A4%EB%A7%8C%EA%B0%80%EC%9D%B4%20%ED%82%A4%EC%B9%9C%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.503978,
+          34.664573
+        ]
+      },
+      "properties": {
+        "id": "osaka-788",
+        "name_ko": "샹피뇽",
+        "name_ja": "シャンピニオン",
+        "name_en": "Champignon",
+        "region": "osaka",
+        "area": "센니치마에·우라난바",
+        "category": "베이커리",
+        "signature": "카눌레(カヌレ), 비스트로 카레빵(ビストロカレーパン), 달걀 샌드위치(玉子サンド)",
+        "dish": "카눌레 (カヌレ) · 비스트로 카레빵 (ビストロカレーパン) · 달걀 샌드위치 (玉子サンド)",
+        "dish_ja": "カヌレ · ビストロカレーパン · 玉子サンド",
+        "dish_confidence": "high",
+        "serves": "카눌레(カヌレ), 비스트로 카레빵(ビストロカレーパン), 달걀 샌드위치(玉子サンド)",
+        "why": "난바역에서 걸어서 3분쯤 걸리는 동네 빵집이에요. 카눌레와 크림빵이 인기이고 값이 싸요.",
+        "reasons": [
+          {
+            "type": "타베로그",
+            "detail": "타베로그 3.43 (리뷰 153건, 2026-12-26)",
+            "url": "https://tabelog.com/osaka/A2701/A270202/27015811/"
+          }
+        ],
+        "tips": "카눌레는 300엔, 크림빵은 240엔이에요. 9시에 열고 일요일과 월요일은 쉬어요. 포장만 해요. 현금만 받아요.",
+        "address_ja": "大阪府大阪市中央区難波千日前10-16",
+        "address_building": null,
+        "station": "난바역에서 228m",
+        "phone": "+81-6-6641-0141",
+        "geo": "tabelog:pin",
+        "price_level": 1,
+        "price_note": "후기 평균 ~999엔",
+        "hours": "화~토 09:00-19:00",
+        "closed": "월요일·일요일",
+        "hours_week": {
+          "tue": [
+            [
+              "09:00",
+              "19:00"
+            ]
+          ],
+          "wed": [
+            [
+              "09:00",
+              "19:00"
+            ]
+          ],
+          "thu": [
+            [
+              "09:00",
+              "19:00"
+            ]
+          ],
+          "fri": [
+            [
+              "09:00",
+              "19:00"
+            ]
+          ],
+          "sat": [
+            [
+              "09:00",
+              "19:00"
+            ]
+          ],
+          "mon": [],
+          "sun": []
+        },
+        "hours_note": null,
+        "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+        "reservation": "불가",
+        "booking_type": "현장방문",
+        "booking_apps": [],
+        "wait": {
+          "level": 0,
+          "estimate": "15시쯤 바로 샀지만 다 팔린 빵도 있었어요",
+          "best_time": "오전",
+          "basis": "후기",
+          "source": "타베로그 후기 2026-09~10"
+        },
+        "smoking": "흡연가능",
+        "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27015811/",
+        "tabelog_score": 3.43,
+        "google_rating": null,
+        "google_reviews": null,
+        "awards": [],
+        "youtube": [],
+        "tags": [
+          "테이크아웃",
+          "가성비",
+          "현금만"
+        ],
+        "legend_level": 1,
+        "editor_level": 1,
+        "icon": false,
+        "evidence": [],
+        "sources": [
+          "https://tabelog.com/osaka/A2701/A270202/27015811/",
+          "https://tabelog.com/kr/osaka/A2701/A270202/27015811/"
+        ],
+        "verified_open": true,
+        "checked_at": "2026-12-26",
+        "links": {
+          "booking": [],
+          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E3%82%B7%E3%83%A3%E3%83%B3%E3%83%94%E3%83%8B%E3%82%AA%E3%83%B3%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A2%E5%8D%83%E6%97%A5%E5%89%8D10-16",
+          "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%82%B7%E3%83%A3%E3%83%B3%E3%83%94%E3%83%8B%E3%82%AA%E3%83%B3%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A2%E5%8D%83%E6%97%A5%E5%89%8D10-16",
+          "tabelog": "https://tabelog.com/kr/osaka/A2701/A270202/27015811/",
+          "tabelog_is_search": false,
+          "youtube": "https://www.youtube.com/results?search_query=%EC%83%B9%ED%94%BC%EB%87%BD%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.495385,
+          34.667076
+        ]
+      },
+      "properties": {
+        "id": "osaka-789",
+        "name_ko": "히시메키야 난바 OCAT점",
+        "name_ja": "洋食レストラン 犇屋 なんばOCAT店",
+        "name_en": "Hishimekiya Namba OCAT",
+        "region": "osaka",
+        "area": "미나토마치·JR난바",
+        "category": "경양식·오므라이스",
+        "signature": "오늘의 점심 A(日替わりランチA), 달걀 올린 함바그(ハンバーグ), 소고기 버터구이(牛バター焼き)",
+        "dish": "오늘의 점심 A (日替わりランチ) · 함바그 · 소고기 버터구이 (牛バター焼き)",
+        "dish_ja": "日替わりランチ · 牛バター焼き",
+        "dish_confidence": "high",
+        "serves": "오늘의 점심 A(日替わりランチA), 달걀 올린 함바그(ハンバーグ), 소고기 버터구이(牛バター焼き)",
+        "why": "JR난바역 건물 1층의 소고기 양식집이에요. 공항버스가 서는 OCAT이라 짐이 있을 때도 들르기 좋아요.",
+        "reasons": [
+          {
+            "type": "타베로그",
+            "detail": "타베로그 3.46 (리뷰 303건, 2026-12-26)",
+            "url": "https://tabelog.com/osaka/A2701/A270202/27063801/"
+          }
+        ],
+        "tips": "오늘의 점심은 메뉴에 따라 1,300~1,400엔이에요. 주말은 쉬는 시간이 없어요. 53석이에요. 카드·교통카드·QR 돼요.",
+        "address_ja": "大阪府大阪市浪速区湊町1-4-1",
+        "address_building": "OCATモール 1F",
+        "station": "JR 난바역에서 63m",
+        "phone": "+81-6-6537-9629",
+        "geo": "tabelog:pin",
+        "price_level": 1,
+        "price_note": "1,000~1,999엔(타베로그)",
+        "hours": "월~금 11:00-15:00 (L.O. 14:30), 17:00-21:00 (L.O. 20:00) / 토·일 11:00-21:00 (L.O. 20:00)",
+        "closed": "부정기",
+        "hours_week": {
+          "mon": [
+            [
+              "11:00",
+              "15:00"
+            ],
+            [
+              "17:00",
+              "21:00"
+            ]
+          ],
+          "tue": [
+            [
+              "11:00",
+              "15:00"
+            ],
+            [
+              "17:00",
+              "21:00"
+            ]
+          ],
+          "wed": [
+            [
+              "11:00",
+              "15:00"
+            ],
+            [
+              "17:00",
+              "21:00"
+            ]
+          ],
+          "thu": [
+            [
+              "11:00",
+              "15:00"
+            ],
+            [
+              "17:00",
+              "21:00"
+            ]
+          ],
+          "fri": [
+            [
+              "11:00",
+              "15:00"
+            ],
+            [
+              "17:00",
+              "21:00"
+            ]
+          ],
+          "sat": [
+            [
+              "11:00",
+              "21:00"
+            ]
+          ],
+          "sun": [
+            [
+              "11:00",
+              "21:00"
+            ]
+          ]
+        },
+        "hours_note": null,
+        "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+        "reservation": "가능",
+        "booking_type": "앱예약",
+        "booking_apps": [],
+        "lo_by_day": {
+          "mon": [
+            "14:30",
+            "20:00"
+          ],
+          "tue": [
+            "14:30",
+            "20:00"
+          ],
+          "wed": [
+            "14:30",
+            "20:00"
+          ],
+          "thu": [
+            "14:30",
+            "20:00"
+          ],
+          "fri": [
+            "14:30",
+            "20:00"
+          ],
+          "sat": [
+            "20:00"
+          ],
+          "sun": [
+            "20:00"
+          ]
+        },
+        "lo_week": {
+          "mon": [
+            "14:30",
+            "20:00"
+          ],
+          "tue": [
+            "14:30",
+            "20:00"
+          ],
+          "wed": [
+            "14:30",
+            "20:00"
+          ],
+          "thu": [
+            "14:30",
+            "20:00"
+          ],
+          "fri": [
+            "14:30",
+            "20:00"
+          ],
+          "sat": [
+            "20:00"
+          ],
+          "sun": [
+            "20:00"
+          ]
+        },
+        "wait": {
+          "level": 1,
+          "estimate": "점심에는 거의 만석이지만 줄은 없었어요",
+          "basis": "후기",
+          "source": "타베로그 후기 2026-11~12"
+        },
+        "smoking": "금연",
+        "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27063801/",
+        "tabelog_score": 3.46,
+        "google_rating": null,
+        "google_reviews": null,
+        "awards": [],
+        "youtube": [],
+        "tags": [],
+        "legend_level": 1,
+        "editor_level": 1,
+        "icon": false,
+        "evidence": [],
+        "sources": [
+          "https://tabelog.com/osaka/A2701/A270202/27063801/",
+          "https://tabelog.com/kr/osaka/A2701/A270202/27063801/"
+        ],
+        "verified_open": true,
+        "checked_at": "2026-12-26",
+        "links": {
+          "booking": [],
+          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E6%B4%8B%E9%A3%9F%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3%20%E7%8A%87%E5%B1%8B%20%E3%81%AA%E3%82%93%E3%81%B0OCAT%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E6%B9%8A%E7%94%BA1-4-1",
+          "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E6%B4%8B%E9%A3%9F%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3%20%E7%8A%87%E5%B1%8B%20%E3%81%AA%E3%82%93%E3%81%B0OCAT%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E6%B9%8A%E7%94%BA1-4-1",
+          "tabelog": "https://tabelog.com/kr/osaka/A2701/A270202/27063801/",
+          "tabelog_is_search": false,
+          "youtube": "https://www.youtube.com/results?search_query=%ED%9E%88%EC%8B%9C%EB%A9%94%ED%82%A4%EC%95%BC%20%EB%82%9C%EB%B0%94%20OCAT%EC%A0%90%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.504192,
+          34.667709
+        ]
+      },
+      "properties": {
+        "id": "osaka-790",
+        "name_ko": "구와야키 다코보",
+        "name_ja": "くわ焼 たこ坊",
+        "name_en": "Kuwayaki Takobo",
+        "region": "osaka",
+        "area": "센니치마에·우라난바",
+        "category": "야키토리·닭요리",
+        "signature": "구와야키(くわ焼き), 꼬치튀김, 센베로 세트",
+        "dish": "구와야키 (くわ焼き) · 꼬치튀김 · 센베로 세트",
+        "dish_ja": "くわ焼き",
+        "dish_confidence": "high",
+        "serves": "구와야키(くわ焼き), 꼬치튀김, 센베로 세트",
+        "why": "철판에 꼬치를 눌러 굽는 오사카 명물 구와야키를 75년째 하는 술집이에요. 다른 데서 보기 어려운 메뉴예요.",
+        "reasons": [
+          {
+            "type": "타베로그",
+            "detail": "타베로그 3.45 (리뷰 192건, 2026-12-26)",
+            "url": "https://tabelog.com/osaka/A2701/A270202/27008055/"
+          }
+        ],
+        "tips": "한 종류에 두 개씩 주문해요. 꼬치가 작아 여러 개 시키게 돼요. 가게 안에서 담배를 피울 수 있어요. 39석이에요. 카드·교통카드·QR 돼요.",
+        "address_ja": "大阪府大阪市中央区千日前1-8-3",
+        "address_building": null,
+        "station": "닛폰바시역에서 192m",
+        "phone": "+81-6-6211-4704",
+        "geo": "tabelog:pin",
+        "price_level": 2,
+        "price_note": "저녁 3,000~3,999엔(타베로그)",
+        "hours": "수~토 16:30-22:00 (L.O. 21:30) / 일 16:00-21:30 (L.O. 21:00)",
+        "closed": "월요일·화요일",
+        "hours_week": {
+          "wed": [
+            [
+              "16:30",
+              "22:00"
+            ]
+          ],
+          "thu": [
+            [
+              "16:30",
+              "22:00"
+            ]
+          ],
+          "fri": [
+            [
+              "16:30",
+              "22:00"
+            ]
+          ],
+          "sat": [
+            [
+              "16:30",
+              "22:00"
+            ]
+          ],
+          "sun": [
+            [
+              "16:00",
+              "21:30"
+            ]
+          ],
+          "mon": [],
+          "tue": []
+        },
+        "hours_note": null,
+        "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+        "reservation": "가능",
+        "booking_type": "앱예약",
+        "booking_apps": [],
+        "lo_by_day": {
+          "wed": [
+            "21:30"
+          ],
+          "thu": [
+            "21:30"
+          ],
+          "fri": [
+            "21:30"
+          ],
+          "sat": [
+            "21:30"
+          ],
+          "sun": [
+            "21:00"
+          ],
+          "mon": [],
+          "tue": []
+        },
+        "lo_week": {
+          "wed": [
+            "21:30"
+          ],
+          "thu": [
+            "21:30"
+          ],
+          "fri": [
+            "21:30"
+          ],
+          "sat": [
+            "21:30"
+          ],
+          "sun": [
+            "21:00"
+          ],
+          "mon": [],
+          "tue": []
+        },
+        "wait": {
+          "level": 0,
+          "estimate": "낮에 문 열 때 바로 들어갔어요",
+          "basis": "후기",
+          "source": "타베로그 후기 2026-07"
+        },
+        "smoking": "흡연가능",
+        "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27008055/",
+        "tabelog_score": 3.45,
+        "google_rating": null,
+        "google_reviews": null,
+        "awards": [],
+        "youtube": [],
+        "tags": [
+          "노포"
+        ],
+        "legend_level": 1,
+        "editor_level": 1,
+        "icon": false,
+        "evidence": [],
+        "sources": [
+          "https://tabelog.com/osaka/A2701/A270202/27008055/",
+          "https://tabelog.com/kr/osaka/A2701/A270202/27008055/"
+        ],
+        "verified_open": true,
+        "checked_at": "2026-12-26",
+        "links": {
+          "booking": [],
+          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E3%81%8F%E3%82%8F%E7%84%BC%20%E3%81%9F%E3%81%93%E5%9D%8A%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%8D%83%E6%97%A5%E5%89%8D1-8-3",
+          "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%81%8F%E3%82%8F%E7%84%BC%20%E3%81%9F%E3%81%93%E5%9D%8A%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%8D%83%E6%97%A5%E5%89%8D1-8-3",
+          "tabelog": "https://tabelog.com/kr/osaka/A2701/A270202/27008055/",
+          "tabelog_is_search": false,
+          "youtube": "https://www.youtube.com/results?search_query=%EA%B5%AC%EC%99%80%EC%95%BC%ED%82%A4%20%EB%8B%A4%EC%BD%94%EB%B3%B4%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.50093,
+          34.666816
+        ]
+      },
+      "properties": {
+        "id": "osaka-791",
+        "name_ko": "햐쿠반",
+        "name_ja": "ひゃくばん",
+        "name_en": "Hyakuban",
+        "region": "osaka",
+        "area": "난바",
+        "category": "이자카야·다치노미",
+        "signature": "치킨난반 정식(チキン南蛮定食), 이로도리 정식(彩り定食)",
+        "dish": "치킨난반 정식 (チキン南蛮定食) · 이로도리 정식 (彩り定食)",
+        "dish_ja": "チキン南蛮定食 · 彩り定食",
+        "dish_confidence": "medium",
+        "serves": "치킨난반 정식(チキン南蛮定食), 이로도리 정식(彩り定食)",
+        "why": "난바역 근처 지하의 큰 이자카야예요. 1,000엔짜리 점심 정식이 여섯 가지쯤 있고 양이 많아요.",
+        "reasons": [
+          {
+            "type": "타베로그",
+            "detail": "타베로그 3.42 (리뷰 97건, 2026-12-26)",
+            "url": "https://tabelog.com/osaka/A2701/A270202/27005868/"
+          }
+        ],
+        "tips": "저녁에는 자릿세가 300엔이에요. 110석이라 자리를 잡기 쉬워요. 카드·교통카드·QR 돼요.",
+        "address_ja": "大阪府大阪市中央区難波3-5-17",
+        "address_building": "北極星ビル B1F",
+        "station": "난바역에서 67m",
+        "phone": "+81-6-6643-0100",
+        "geo": "tabelog:pin",
+        "price_level": 2,
+        "price_note": "점심 1,000~1,999엔 · 저녁 3,000~3,999엔(타베로그)",
+        "hours": "화~일 11:00-23:00",
+        "closed": "월요일",
+        "hours_week": {
+          "tue": [
+            [
+              "11:00",
+              "23:00"
+            ]
+          ],
+          "wed": [
+            [
+              "11:00",
+              "23:00"
+            ]
+          ],
+          "thu": [
+            [
+              "11:00",
+              "23:00"
+            ]
+          ],
+          "fri": [
+            [
+              "11:00",
+              "23:00"
+            ]
+          ],
+          "sat": [
+            [
+              "11:00",
+              "23:00"
+            ]
+          ],
+          "sun": [
+            [
+              "11:00",
+              "23:00"
+            ]
+          ],
+          "mon": []
+        },
+        "hours_note": null,
+        "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+        "reservation": "가능",
+        "booking_type": "앱예약",
+        "booking_apps": [],
+        "wait": {
+          "level": 1,
+          "estimate": "점심에 손님이 많지만 자리가 넓어요",
+          "basis": "후기",
+          "source": "타베로그 후기 2026-11~12"
+        },
+        "smoking": "분연",
+        "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27005868/",
+        "tabelog_score": 3.42,
+        "google_rating": null,
+        "google_reviews": null,
+        "awards": [],
+        "youtube": [],
+        "tags": [
+          "가성비"
+        ],
+        "legend_level": 1,
+        "editor_level": 1,
+        "icon": false,
+        "evidence": [],
+        "sources": [
+          "https://tabelog.com/osaka/A2701/A270202/27005868/",
+          "https://tabelog.com/kr/osaka/A2701/A270202/27005868/"
+        ],
+        "verified_open": true,
+        "checked_at": "2026-12-26",
+        "links": {
+          "booking": [],
+          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E3%81%B2%E3%82%83%E3%81%8F%E3%81%B0%E3%82%93%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A23-5-17",
+          "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%81%B2%E3%82%83%E3%81%8F%E3%81%B0%E3%82%93%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A23-5-17",
+          "tabelog": "https://tabelog.com/kr/osaka/A2701/A270202/27005868/",
+          "tabelog_is_search": false,
+          "youtube": "https://www.youtube.com/results?search_query=%ED%96%90%EC%BF%A0%EB%B0%98%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           135.772543,
           35.012845
         ]
@@ -196238,6 +198552,291 @@
           "tabelog": "https://tabelog.com/kr/kyoto/A2601/A260201/26034554/",
           "tabelog_is_search": false,
           "youtube": "https://www.youtube.com/results?search_query=%EB%A1%9C%EC%A7%80%EC%98%A4%EC%BF%A0%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.769327,
+          35.008723
+        ]
+      },
+      "properties": {
+        "id": "kyoto-463",
+        "name_ko": "혼케 다이이치아사히 산조가와라마치점",
+        "name_ja": "本家第一旭 三条河原町店",
+        "name_en": "Honke Daiichi Asahi Sanjo-Kawaramachi",
+        "region": "kyoto",
+        "area": "가와라마치·기야마치",
+        "category": "라멘",
+        "signature": "특제 라멘(特製ラーメン), 미니 라멘(ミニラーメン)",
+        "dish": "특제 라멘 (特製ラーメン) · 미니 라멘 (ミニラーメン)",
+        "dish_ja": "特製ラーメン · ミニラーメン",
+        "dish_confidence": "high",
+        "serves": "특제 라멘(特製ラーメン), 미니 라멘(ミニラーメン)",
+        "why": "교토역 앞에서 늘 줄이 긴 간장 라멘집의 시내 가게예요. 본점보다 훨씬 덜 기다리고 새벽 1시 반까지 열어요.",
+        "reasons": [
+          {
+            "type": "타베로그",
+            "detail": "타베로그 3.44 (리뷰 165건, 2026-12-26)",
+            "url": "https://tabelog.com/kyoto/A2601/A260301/26044297/"
+          }
+        ],
+        "tips": "미니 라멘은 840엔이에요. 목요일에 쉬어요. 30석이에요. 카드·교통카드·QR 돼요.",
+        "address_ja": "京都府京都市中京区河原町通大黒町三条下ル37",
+        "address_building": "文明堂京都ビル 1F",
+        "station": "교토시야쿠쇼마에역에서 255m",
+        "phone": "+81-75-585-4453",
+        "geo": "tabelog:pin",
+        "price_level": 1,
+        "price_note": "1,000~1,999엔(타베로그)",
+        "hours": "월·화·수·금·토·일 11:00-25:30 (L.O. 25:00)",
+        "closed": "목요일, 부정기",
+        "hours_week": {
+          "mon": [
+            [
+              "11:00",
+              "25:30"
+            ]
+          ],
+          "tue": [
+            [
+              "11:00",
+              "25:30"
+            ]
+          ],
+          "wed": [
+            [
+              "11:00",
+              "25:30"
+            ]
+          ],
+          "fri": [
+            [
+              "11:00",
+              "25:30"
+            ]
+          ],
+          "sat": [
+            [
+              "11:00",
+              "25:30"
+            ]
+          ],
+          "sun": [
+            [
+              "11:00",
+              "25:30"
+            ]
+          ],
+          "thu": []
+        },
+        "hours_note": null,
+        "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+        "reservation": "불가",
+        "booking_type": "현장방문",
+        "booking_apps": [],
+        "lo_by_day": {
+          "mon": [
+            "25:00"
+          ],
+          "tue": [
+            "25:00"
+          ],
+          "wed": [
+            "25:00"
+          ],
+          "fri": [
+            "25:00"
+          ],
+          "sat": [
+            "25:00"
+          ],
+          "sun": [
+            "25:00"
+          ],
+          "thu": []
+        },
+        "lo_week": {
+          "mon": [
+            "25:00"
+          ],
+          "tue": [
+            "25:00"
+          ],
+          "wed": [
+            "25:00"
+          ],
+          "fri": [
+            "25:00"
+          ],
+          "sat": [
+            "25:00"
+          ],
+          "sun": [
+            "25:00"
+          ],
+          "thu": []
+        },
+        "wait": {
+          "level": 1,
+          "estimate": "11시 반까지는 한산하고, 연휴 12시 반에는 3팀 뒤로 10분 기다렸어요",
+          "best_time": "문 열 때나 늦은 밤",
+          "basis": "후기",
+          "source": "타베로그 후기 2026-11~12"
+        },
+        "smoking": "금연",
+        "tabelog_url": "https://tabelog.com/kyoto/A2601/A260301/26044297/",
+        "tabelog_score": 3.44,
+        "google_rating": null,
+        "google_reviews": null,
+        "awards": [],
+        "youtube": [],
+        "tags": [
+          "심야영업",
+          "혼밥가능"
+        ],
+        "legend_level": 1,
+        "editor_level": 1,
+        "icon": false,
+        "evidence": [],
+        "sources": [
+          "https://tabelog.com/kyoto/A2601/A260301/26044297/",
+          "https://tabelog.com/kr/kyoto/A2601/A260301/26044297/"
+        ],
+        "verified_open": true,
+        "checked_at": "2026-12-26",
+        "links": {
+          "booking": [],
+          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E6%9C%AC%E5%AE%B6%E7%AC%AC%E4%B8%80%E6%97%AD%20%E4%B8%89%E6%9D%A1%E6%B2%B3%E5%8E%9F%E7%94%BA%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E6%B2%B3%E5%8E%9F%E7%94%BA%E9%80%9A%E5%A4%A7%E9%BB%92%E7%94%BA%E4%B8%89%E6%9D%A1%E4%B8%8B%E3%83%AB37",
+          "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E6%9C%AC%E5%AE%B6%E7%AC%AC%E4%B8%80%E6%97%AD%20%E4%B8%89%E6%9D%A1%E6%B2%B3%E5%8E%9F%E7%94%BA%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E6%B2%B3%E5%8E%9F%E7%94%BA%E9%80%9A%E5%A4%A7%E9%BB%92%E7%94%BA%E4%B8%89%E6%9D%A1%E4%B8%8B%E3%83%AB37",
+          "tabelog": "https://tabelog.com/kr/kyoto/A2601/A260301/26044297/",
+          "tabelog_is_search": false,
+          "youtube": "https://www.youtube.com/results?search_query=%ED%98%BC%EC%BC%80%20%EB%8B%A4%EC%9D%B4%EC%9D%B4%EC%B9%98%EC%95%84%EC%82%AC%ED%9E%88%20%EC%82%B0%EC%A1%B0%EA%B0%80%EC%99%80%EB%9D%BC%EB%A7%88%EC%B9%98%EC%A0%90%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.770903,
+          35.006641
+        ]
+      },
+      "properties": {
+        "id": "kyoto-464",
+        "name_ko": "가와미치야 긴카",
+        "name_ja": "河道屋銀華",
+        "name_en": "Kawamichiya Ginka",
+        "region": "kyoto",
+        "area": "가와라마치·기야마치",
+        "category": "우동·소바",
+        "signature": "청어 소바(にしんそば), 오리 난반 소바(鴨なんばん), 튀김 자루소바(天ざる)",
+        "dish": "청어 소바 (にしんそば) · 오리 난반 소바 (鴨なんばん) · 튀김 자루소바 (天ざる)",
+        "dish_ja": "にしんそば · 鴨なんばん · 天ざる",
+        "dish_confidence": "high",
+        "serves": "청어 소바(にしんそば), 오리 난반 소바(鴨なんばん), 튀김 자루소바(天ざる)",
+        "why": "폰토초 공원 앞의 오래된 소바집이에요. 자정까지 열어서 밤늦게 따뜻한 소바를 먹기 좋아요.",
+        "reasons": [
+          {
+            "type": "타베로그",
+            "detail": "타베로그 3.41 (리뷰 109건, 2026-12-26)",
+            "url": "https://tabelog.com/kyoto/A2601/A260301/26000214/"
+          }
+        ],
+        "tips": "따뜻한 소바는 880엔부터, 튀김 자루소바는 2,000엔이에요. 카드로 내면 5%가 더 붙어요. 가게 안에서 담배를 피울 수 있어요. 20석이에요. 카드·QR 돼요.",
+        "address_ja": "京都府京都市中京区下樵木町192-3",
+        "address_building": null,
+        "station": "산조역에서 305m",
+        "phone": "+81-75-231-7523",
+        "geo": "tabelog:pin",
+        "price_level": 1,
+        "price_note": "점심 1,000~1,999엔(타베로그)",
+        "hours": "월·화·목·금·토·일 11:30-24:00",
+        "closed": "수요일",
+        "hours_week": {
+          "mon": [
+            [
+              "11:30",
+              "24:00"
+            ]
+          ],
+          "tue": [
+            [
+              "11:30",
+              "24:00"
+            ]
+          ],
+          "thu": [
+            [
+              "11:30",
+              "24:00"
+            ]
+          ],
+          "fri": [
+            [
+              "11:30",
+              "24:00"
+            ]
+          ],
+          "sat": [
+            [
+              "11:30",
+              "24:00"
+            ]
+          ],
+          "sun": [
+            [
+              "11:30",
+              "24:00"
+            ]
+          ],
+          "wed": []
+        },
+        "hours_note": null,
+        "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+        "reservation": "불가",
+        "booking_type": "현장방문",
+        "booking_apps": [],
+        "wait": {
+          "level": 0,
+          "estimate": "20시쯤에는 기다리지 않았어요",
+          "basis": "후기",
+          "source": "타베로그 후기 2026-01"
+        },
+        "smoking": "흡연가능",
+        "tabelog_url": "https://tabelog.com/kyoto/A2601/A260301/26000214/",
+        "tabelog_score": 3.41,
+        "google_rating": null,
+        "google_reviews": null,
+        "awards": [],
+        "youtube": [],
+        "tags": [
+          "노포",
+          "심야영업"
+        ],
+        "legend_level": 1,
+        "editor_level": 1,
+        "icon": false,
+        "evidence": [],
+        "sources": [
+          "https://tabelog.com/kyoto/A2601/A260301/26000214/",
+          "https://tabelog.com/kr/kyoto/A2601/A260301/26000214/"
+        ],
+        "verified_open": true,
+        "checked_at": "2026-12-26",
+        "links": {
+          "booking": [],
+          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E6%B2%B3%E9%81%93%E5%B1%8B%E9%8A%80%E8%8F%AF%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E4%B8%8B%E6%A8%B5%E6%9C%A8%E7%94%BA192-3",
+          "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E6%B2%B3%E9%81%93%E5%B1%8B%E9%8A%80%E8%8F%AF%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E4%B8%8B%E6%A8%B5%E6%9C%A8%E7%94%BA192-3",
+          "tabelog": "https://tabelog.com/kr/kyoto/A2601/A260301/26000214/",
+          "tabelog_is_search": false,
+          "youtube": "https://www.youtube.com/results?search_query=%EA%B0%80%EC%99%80%EB%AF%B8%EC%B9%98%EC%95%BC%20%EA%B8%B4%EC%B9%B4%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91"
         }
       }
     },
