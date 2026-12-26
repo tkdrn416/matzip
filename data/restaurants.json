@@ -742,7 +742,7 @@
       "sun": []
     },
     "hours_note": "일·공휴일 휴무",
-    "reservation": "가능",
+    "reservation": "권장",
     "booking_type": "전화예약만",
     "booking_apps": [],
     "booking_note": "전화(06-6346-5107)로 예약해요. 타베로그 인터넷 예약은 없어요.",
@@ -12203,7 +12203,7 @@
       "sun": []
     },
     "hours_note": "족발이 매진되면 일찍 닫아요",
-    "reservation": "가능",
+    "reservation": "권장",
     "booking_type": "전화예약만",
     "booking_apps": [],
     "booking_note": "인터넷 예약은 없고 전화로 예약해요. 번호는 +81-6-6211-6114예요.",
@@ -12329,7 +12329,7 @@
     },
     "hours_note": "L.O. 요리 22:30·음료 23:00. 공휴일 영업, 여름휴가·설 연휴 휴무",
     "notice": "새해에 쉰다고만 적혀 있고 날짜는 없어요. 12월 말에 여는지 예약할 때 확인하세요.",
-    "reservation": "가능",
+    "reservation": "권장",
     "booking_type": "전화예약만",
     "booking_apps": [],
     "booking_note": "전화로 예약해요. 가게를 통째로 빌리는 것도 전화로 상담해요.",
@@ -18706,7 +18706,7 @@
     },
     "hours_note": null,
     "notice": null,
-    "reservation": "가능",
+    "reservation": "권장",
     "booking_type": "전화예약만",
     "booking_apps": [],
     "booking_note": null,
@@ -19346,7 +19346,7 @@
     },
     "hours_note": "L.O. 21:00 / 공휴일은 부정기 휴무라 가게에 확인 필요",
     "notice": null,
-    "reservation": "가능",
+    "reservation": "권장",
     "booking_type": "앱예약",
     "booking_apps": [
       {
@@ -23925,7 +23925,7 @@
     },
     "hours_note": null,
     "notice": null,
-    "reservation": "가능",
+    "reservation": "권장",
     "booking_type": "전화예약만",
     "booking_apps": [],
     "booking_note": null,
@@ -44512,6 +44512,7 @@
     "booking_type": "전화예약만",
     "booking_apps": [],
     "booking_note": "과자를 미리 주문해 둘 수 있어요. 예약 없이 가서 사도 돼요.",
+    "gone_by": "17:00",
     "smoking": "금연",
     "tabelog_url": "https://tabelog.com/osaka/A2701/A270201/27013829/",
     "tabelog_score": 3.67,
@@ -45706,6 +45707,7 @@
     "reservation": "불가",
     "booking_type": "현장방문",
     "booking_apps": [],
+    "gone_by": "14:00",
     "wait": {
       "level": 2,
       "estimate": "점심에는 줄과 조리까지 약 30분",
@@ -48121,6 +48123,7 @@
     "reservation": "가능",
     "booking_type": "전화예약만",
     "booking_apps": [],
+    "gone_by": "15:30",
     "wait": {
       "level": 1,
       "estimate": "토요일 10시 40분 앞에 1명인데 10분쯤 · 주말 13시쯤엔 바로 들어갔어요",
@@ -52129,7 +52132,7 @@
     },
     "hours_note": "점심 끝나는 시각은 가게 안내에 없어 14:00은 어림값이에요. 저녁은 주문 마감이 21:30이에요.",
     "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
-    "reservation": "가능",
+    "reservation": "권장",
     "booking_type": "전화예약만",
     "booking_apps": [],
     "wait": {
@@ -61251,7 +61254,7 @@
     },
     "hours_note": null,
     "notice": "12/31~1/2 휴무(타베로그 가게 안내)",
-    "reservation": "가능",
+    "reservation": "권장",
     "booking_type": "앱예약",
     "booking_apps": [],
     "booking_note": "타베로그에서 인터넷 예약을 할 수 있어요.",
@@ -61541,7 +61544,7 @@
     },
     "hours_note": null,
     "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
-    "reservation": "가능",
+    "reservation": "권장",
     "booking_type": "앱예약",
     "booking_apps": [],
     "booking_note": "타베로그에서 인터넷 예약을 할 수 있어요.",
@@ -64423,7 +64426,7 @@
     },
     "hours_note": null,
     "notice": "12/30~1/3에는 500엔을 더 받는다고 안내해서, 연말에도 여는 것으로 보여요. 여는 날은 SNS에서 확인하세요.",
-    "reservation": "가능",
+    "reservation": "권장",
     "booking_type": "전화예약만",
     "booking_apps": [],
     "lo_by_day": {
@@ -71692,7 +71695,7 @@
     },
     "hours_note": null,
     "notice": "1/1~1/2 휴무(타베로그 가게 안내)",
-    "reservation": "가능",
+    "reservation": "권장",
     "booking_type": "전화예약만",
     "booking_apps": [],
     "lo_by_day": {
@@ -75839,6 +75842,7 @@
     "reservation": "불가",
     "booking_type": "현장방문",
     "booking_apps": [],
+    "gone_by": "14:00",
     "wait": {
       "level": 0,
       "estimate": "후기 한 건: 점심시간에 손님이 많았지만 줄 없이 들어갔어요",
@@ -76193,7 +76197,7 @@
     },
     "hours_note": null,
     "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
-    "reservation": "가능",
+    "reservation": "권장",
     "booking_type": "전화예약만",
     "booking_apps": [],
     "wait": {
@@ -77882,7 +77886,7 @@
     },
     "hours_note": null,
     "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
-    "reservation": "가능",
+    "reservation": "권장",
     "booking_type": "전화예약만",
     "booking_apps": [],
     "lo_by_day": {
@@ -79421,7 +79425,7 @@
     },
     "hours_note": null,
     "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
-    "reservation": "가능",
+    "reservation": "권장",
     "booking_type": "전화예약만",
     "booking_apps": [],
     "lo_by_day": {
@@ -87004,7 +87008,7 @@
     },
     "hours_note": null,
     "notice": "12/28 17시부터 1/3까지 연말연시 봉사료 10%가 붙어요(타베로그 가게 안내).",
-    "reservation": "가능",
+    "reservation": "권장",
     "booking_type": "전화예약만",
     "booking_apps": [],
     "lo_by_day": {
@@ -89823,7 +89827,7 @@
     },
     "hours_note": null,
     "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
-    "reservation": "가능",
+    "reservation": "권장",
     "booking_type": "앱예약",
     "booking_apps": [],
     "booking_note": "타베로그에서 인터넷 예약을 할 수 있어요. 점심은 예약을 안 받아요.",
@@ -90355,7 +90359,7 @@
     },
     "hours_note": null,
     "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
-    "reservation": "가능",
+    "reservation": "권장",
     "booking_type": "앱예약",
     "booking_apps": [],
     "booking_note": "전날까지는 인스타그램 DM으로, 당일은 전화로 예약해요.",
@@ -126511,7 +126515,7 @@
     },
     "hours_note": null,
     "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
-    "reservation": "가능",
+    "reservation": "권장",
     "booking_type": "전화예약만",
     "booking_apps": [],
     "booking_note": "인터넷 예약은 없고 전화(일본어)로 예약해요. 자리 잡기가 어렵다는 후기가 많으니 일찍 전화해요.",
@@ -131874,7 +131878,7 @@
     },
     "hours_note": null,
     "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
-    "reservation": "가능",
+    "reservation": "권장",
     "booking_type": "앱예약",
     "booking_apps": [
       {
@@ -132150,50 +132154,74 @@
     "geo": "google:和食晴ル",
     "price_level": 3,
     "price_note": "저녁 5,000~5,999엔 (타베로그, 후기 집계 10,000~14,999엔) · 현재 점심 영업 없음",
-    "hours": "18:00-22:00 (20:00 교대 2부제)",
+    "hours": "18:00·20:00에 함께 시작 (2부제, 한 회 2시간)",
     "closed": "월요일",
     "hours_week": {
       "mon": [],
       "tue": [
         [
           "18:00",
+          "20:00"
+        ],
+        [
+          "20:00",
           "22:00"
         ]
       ],
       "wed": [
         [
           "18:00",
+          "20:00"
+        ],
+        [
+          "20:00",
           "22:00"
         ]
       ],
       "thu": [
         [
           "18:00",
+          "20:00"
+        ],
+        [
+          "20:00",
           "22:00"
         ]
       ],
       "fri": [
         [
           "18:00",
+          "20:00"
+        ],
+        [
+          "20:00",
           "22:00"
         ]
       ],
       "sat": [
         [
           "18:00",
+          "20:00"
+        ],
+        [
+          "20:00",
           "22:00"
         ]
       ],
       "sun": [
         [
           "18:00",
+          "20:00"
+        ],
+        [
+          "20:00",
           "22:00"
         ]
       ]
     },
     "hours_note": "20:00에 손님이 바뀌는 2부제예요. 지금은 점심 영업을 하지 않아요",
     "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
-    "reservation": "가능",
+    "reservation": "권장",
     "booking_type": "앱예약",
     "booking_apps": [
       {
@@ -132206,6 +132234,7 @@
       "타베로그"
     ],
     "phone_booking": true,
+    "lo_by_day": null,
     "wait": {
       "estimate": "평일에도 18시·20시 모두 만석이래요 · 20시 예약은 앞 손님이 나갈 때까지 밖에서 기다려요",
       "best_time": "20시 자리(전날·3일 전에 예약한 후기)",
@@ -132729,7 +132758,7 @@
     },
     "hours_note": null,
     "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
-    "reservation": "가능",
+    "reservation": "권장",
     "booking_type": "전화예약만",
     "booking_apps": [],
     "booking_note": null,
@@ -135299,7 +135328,7 @@
     },
     "hours_note": null,
     "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
-    "reservation": "가능",
+    "reservation": "권장",
     "booking_type": "전화예약만",
     "booking_apps": [],
     "booking_note": "전화로만 예약하고, 다른 사람이 대신 예약할 수는 없어요. 영업시간(13~21시)에는 당일 예약과 빈자리 문의만 받아요.",
@@ -136379,7 +136408,7 @@
     },
     "hours_note": "주 2~3일 부정기 휴무라 가기 전에 인스타그램을 확인해요. 15·16시 예약은 2시간 반쯤 앉을 수 있어요",
     "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
-    "reservation": "가능",
+    "reservation": "권장",
     "booking_type": "전화예약만",
     "booking_apps": [],
     "booking_note": "해외 손님이 전날까지 미리 한 예약은 자동으로 취소돼요. 가는 날 숙소 컨시어지에게 부탁해 물어보세요. 인터넷에 자리가 없어도 전화(090-6734-8956)로 물으면 들어갈 때가 있어요. 연락 없이 15분 넘게 늦으면 취소될 수 있어요.",
@@ -137461,7 +137490,7 @@
     },
     "hours_note": "여름·겨울철에는 부정기 휴무가 있을 수 있어요",
     "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
-    "reservation": "가능",
+    "reservation": "권장",
     "booking_type": "전화예약만",
     "booking_apps": [],
     "booking_note": "인터넷 예약은 없고 전화로 예약해요. 일본어로 받아요.",
@@ -137583,7 +137612,7 @@
     },
     "hours_note": "요리 L.O. 22:00, 음료 L.O. 22:30. 코스 예약은 18시부터, 마지막 입장 21:30",
     "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
-    "reservation": "가능",
+    "reservation": "권장",
     "booking_type": "앱예약",
     "booking_apps": [
       {
@@ -155443,6 +155472,7 @@
     "reservation": "불가",
     "booking_type": "현장방문",
     "booking_apps": [],
+    "gone_by": "18:00",
     "wait": {
       "level": 0,
       "estimate": "일요일 18시에 붐비지 않았어요 · 대신 늦게 가면 빵이 거의 없어요",
@@ -160165,6 +160195,7 @@
     "reservation": "가능",
     "booking_type": "전화예약만",
     "booking_apps": [],
+    "gone_by": "15:00",
     "wait": {
       "level": 1,
       "estimate": "점심 지나 만석이면 15분쯤 · 일요일 15시 반 1팀 · 11시 반엔 줄이 길었어요",
@@ -162604,6 +162635,7 @@
     "reservation": "불가",
     "booking_type": "현장방문",
     "booking_apps": [],
+    "gone_by": "13:00",
     "wait": {
       "level": 1,
       "estimate": "일요일 아침엔 조금 줄 서요 · 오후엔 쉽게 들어가지만 빵이 거의 없어요",
@@ -165148,7 +165180,7 @@
     },
     "hours_note": null,
     "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
-    "reservation": "가능",
+    "reservation": "권장",
     "booking_type": "전화예약만",
     "booking_apps": [],
     "lo_by_day": {
@@ -165952,6 +165984,7 @@
     "reservation": "가능",
     "booking_type": "전화예약만",
     "booking_apps": [],
+    "gone_by": "13:00",
     "wait": {
       "level": 0,
       "estimate": "후기 한 건: 평일 8시 조금 지나 앞 손님 한 명, 바로 들어갔어요",
@@ -167700,6 +167733,7 @@
     "reservation": "불가",
     "booking_type": "현장방문",
     "booking_apps": [],
+    "gone_by": "16:00",
     "wait": {
       "level": 1,
       "estimate": "아침엔 줄이 길다는 말도 · 휴일 11시 지나, 15시 지나선 바로",

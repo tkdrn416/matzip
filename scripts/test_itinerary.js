@@ -101,6 +101,10 @@ IT.days.forEach((day) => {
     if (s.meal && s.meal.kind !== "breakfast") {
       const why = T.AVOID[day.d + "|" + s.meal.kind] || {};
       assert.deepStrictEqual(Object.keys(why).sort(), [...(s.meal.avoidIds || [])].sort(), "trip-lib AVOID 와 다름 " + day.d + " " + s.n);
+      const listed = [...new Set([...(s.meal.opts || []), ...(s.meal.extra || [])].map((o) => o.id).filter(Boolean))].sort();
+      assert.deepStrictEqual([...(T.PLANNED[day.d + "|" + s.meal.kind] || [])].sort(), listed, "trip-lib PLANNED 와 다름 " + day.d + " " + s.n);
+      const spot = T.spotAt(day.d, +s.meal.at.slice(0, 2) * 60 + +s.meal.at.slice(3));
+      assert.ok(spot && T.dist(spot, s) < 1200, "trip-lib SPOTS 가 일정과 멀다 " + day.d + " " + s.n);
     }
     ((s.meal && s.meal.avoidIds) || []).forEach((id) => {
       assert.ok(BY.get(id), where(s) + " 피할 곳 " + id);

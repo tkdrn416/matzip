@@ -118,7 +118,8 @@ async function main() {
       ...[["2026-12-27T15:50:00+09:00", "청수사", "kyoto-194"], ["2026-12-29T18:20:00+09:00", "잔잔요코초", ""], ["2026-12-30T14:20:00+09:00", "루쿠아 사우스", ""], ["2026-12-28T14:10:00+09:00", "토롯코역", ""]].map(([at, word, id]) => phone("/", at, async (p) => {
         await ready(p, "#list .item"); await wait(500);
         await p.evaluate((w) => { const q = document.getElementById("q"); q.value = w; q.dispatchEvent(new Event("input", { bubbles: true })); q.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true })); q.dispatchEvent(new Event("change", { bubbles: true })); }, word);
-        await p.waitForFunction(() => /근처 추천순/.test(document.querySelector("#sort option").textContent), { timeout: 8000 });
+        // 첫 화면 이름도 '○○ 근처 추천순'이라 옮긴 표시(📍 핀)까지 기다린다
+        await p.waitForFunction(() => document.querySelector(".ref-pin") && /근처 추천순/.test(document.querySelector("#sort option").textContent), { timeout: 8000 });
         const v = await p.evaluate(() => ({ n: document.querySelectorAll("#list .item").length, ids: [...document.querySelectorAll("#list .item")].slice(0, 40).map((e) => e.dataset.id), sort: document.querySelector("#sort option").textContent, first: (document.querySelector("#list .item") || {}).textContent, when: document.getElementById("when").value }));
         assert.ok(v.n >= 5 && v.sort.includes("근처 추천순"), word + JSON.stringify(v));
         if (id) assert.ok(v.ids.includes(id) && v.when === "", word + v.ids.join());

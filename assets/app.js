@@ -616,10 +616,16 @@
     return b.join("");
   }
 
+  // 기준점 이름을 카드에 넣을 만큼 짧게: '점심 · 교토역' → 교토역, '산넨자카 → 니넨자카' → 산넨자카, '루쿠아 사우스 10~13층' → 루쿠아 사우스
+  function refShort(name) {
+    const t = String(name || "").replace(/^(아침|점심|저녁|간식)\s*·\s*/, "").replace(/\s*[(→].*$/, "").replace(/\s*\d+~\d+층$/, "").trim();
+    const first = t.replace(/\s*·.*$/, "");
+    return first.length >= 3 ? first : t;
+  }
   // 목록 카드용 배지: 지금 상태 · 웨이팅 · 예약 방식만 (나머지는 펼치면)
   function cardBadges(r) {
     const b = [];
-    const from = refHotelSort() ? "숙소에서 " : state.me && watchId === null && refName ? refName.replace(/\s*[(·].*$/, "").slice(0, 10) + "에서 " : "";
+    const from = refHotelSort() ? "숙소에서 " : state.me && watchId === null && refName ? refShort(refName) + "에서 " : "";
     const dist = (state.me || refHotelSort()) && r._d != null ? `<span class="badge nearw">${esc(from)}${walk(r._d).replace(/\s*·.*$/, "")}</span>` : ""; // 폰에서는 거리를 배지 줄에 넣어 본문 폭을 넓힌다
     const qt = norm(state.q).split(/\s+/).filter(Boolean);
     const dish = qt.length ? dishFor(r, qt) : null;
@@ -634,7 +640,8 @@
     if (r.booking_type && BOOK[r.booking_type]) b.push(`<span class="badge bk bk-${esc(r.booking_type)}${r.booking_type === "전화예약만" && walkInOk(r) ? " bk-walk" : ""}">${r.booking_type === "전화예약만" && walkInOk(r) ? "🚶" : BOOK[r.booking_type].emoji} ${esc(bookShort(r).replace("예약 없이 OK · 전화 예약 가능", "예약 없이 OK"))}${resLabel(r)}</span>`);
     const pay = window.TripLib && TripLib.payBrief ? TripLib.payBrief(r) : "";
     const gate = window.TripLib && TripLib.insideGate && TripLib.insideGate(r) ? `<span class="badge pay">🎫 개찰구 안</span>` : "";
-    return dist + b.slice(0, 3).join("") + gate + (pay ? `<span class="badge pay">💴 ${esc(pay)}</span>` : "");
+    const v = window.TripLib && TripLib.planned ? viewTime() : null, plan = v && TripLib.planned(TripLib.slotNear(v.date, v.min), r.id) ? `<span class="badge plan">📌 일정 후보</span>` : "";
+    return dist + plan + b.slice(0, 3).join("") + gate + (pay ? `<span class="badge pay">💴 ${esc(pay)}</span>` : "");
   }
   const telHref = (p) => "tel:" + String(p).replace(/[^+\d]/g, "");
   // 길찾기: 내 위치가 1.5km 안이면 도보, 아니면 대중교통
@@ -1116,7 +1123,7 @@
       + (yenOf(r, g) ? `<div class="yen">${esc(yenOf(r, g))}</div>` : "");
   }
   function needTag(r) {
-    return r && r.dish_unverified ? `<span class="needcheck">확인 필요</span>` : "";
+    return r && r.dish_unverified ? ` <span class="needcheck">메뉴 확인 필요</span>` : "";
   }
   function dishSourceHtml(r) {
     const u = String((r && r.dish_source) || "");
@@ -1629,7 +1636,7 @@
   // 검색 표기 흔들림 보정: 타코야끼/타코야키, 쿠시카쯔/쿠시카츠, 돈까스/돈카츠, 라면/라멘 …
   const ALIAS = [[/나포리탄|나폴리타|napolitan|ナポリタン|케[첩찹]\s*스파게티/gi, "나폴리탄"], [/선술집|술집|대중주점|居酒屋|大衆酒場|izakaya/gi, "이자카야"], [/立ち飲み|立呑み|스탠딩\s*바|서서\s*마시는/g, "다치노미"], [/오무라이스|오무라이수|オムライス/g, "오므라이스"],
     [/함바그|햄버그|함바구|햄버거\s*스테이크|ハンバーグ/g, "함박"], [/푸린|プリン/g, "푸딩"], [/타마고\s*산도|계란\s*샌드|에그\s*샌드|玉子サンド|たまごサンド/g, "타마고산도"],
-    [/규카츠|규까츠|牛カツ/g, "규카츠"], [/ビーフカツ|비프카츠|비후카츠/g, "비프카츠"], [/텐동|天丼/g, "덴동"], [/가이세키|카이세끼/g, "카이세키"], [/오꼬노미|오꼬노미/g, "오코노미"], [/돈가스|돈까스/g, "돈카츠"], [/라면/g, "라멘"], [/초밥/g, "스시"], [/우나기|장어덮밥/g, "장어"], [/고베규|소고기|쇠고기/g, "와규"]];
+    [/규카츠|규까츠|牛カツ/g, "규카츠"], [/ビーフカツ|비프카츠|비후카츠/g, "비프카츠"], [/텐동|天丼/g, "덴동"], [/가이세키|카이세끼/g, "카이세키"], [/오꼬노미|오꼬노미/g, "오코노미"], [/돈가스|돈까스/g, "돈카츠"], [/라면/g, "라멘"], [/[타다]코야[키끼]|たこ焼き?|タコ焼き?/g, "타코야키"], [/초밥/g, "스시"], [/우나기|장어덮밥/g, "장어"], [/고베규|소고기|쇠고기/g, "와규"]];
   const norm = (x) => {
     let t = String(x || "").toLowerCase();
     ALIAS.forEach(([re, to]) => { t = t.replace(re, to); });
@@ -1675,12 +1682,13 @@
     if (t) return t + 1;
     const n = jstNow(), tt = targetTime();
     if (tt && !tt.time) return 0;
+    const setGone = (ds, m) => TripLib.setLate(r, ds, m); // 다 같이 시작하는 코스가 이미 시작했으면 뒤로
     if (tt) {
       const at = tt.date === n.date ? Math.max(toMin(tt.time), n.min) : toMin(tt.time);
-      if (TripLib.tooLate(r, tt.date, at, 0) || TripLib.avoidWhy(TripLib.slotNear(tt.date, at), r.id)) return 2;
+      if (TripLib.tooLate(r, tt.date, at, 0) || setGone(tt.date, at) || TripLib.avoidWhy(TripLib.slotNear(tt.date, at), r.id)) return 2;
       return TripLib.mealHour(at, tt.date) && TripLib.snackShop(r) && !state.q && !state.cats.size ? 1 : 0;
     }
-    if (TripLib.tooLate(r, n.date, n.min, state.me ? r._d : 0)) return 2;
+    if (TripLib.tooLate(r, n.date, n.min, state.me ? r._d : 0) || setGone(n.date, n.min)) return 2;
     if (TripLib.avoidWhy(TripLib.slotNear(n.date, n.min), r.id)) return 2;
     return TripLib.mealHour(n.min, n.date) && TripLib.snackShop(r) && !state.q && ![...state.cats].some((c) => TripLib.snackShop({ category: c })) ? 1 : 0;
   }
@@ -1706,6 +1714,20 @@
   const RELATED = { 규카츠: ["비프카츠"] };
   function lineHas(r, t) {
     return norm([r.dish, r.dish_ja].filter(Boolean).join(" ")).includes(t);
+  }
+  // 보고 있는 날짜와 시각(고른 시각이 오늘이면 지금보다 이르지 않게)
+  function viewTime() {
+    const n = jstNow(), tt = targetTime();
+    return tt && tt.time ? { date: tt.date, min: tt.date === n.date ? Math.max(toMin(tt.time), n.min) : toMin(tt.time) } : tt ? null : n;
+  }
+  // 가까운 순위 점수 + 일정에 적어 둔 그 끼니 후보면 가점
+  function nearPts(r, meters) {
+    const v = viewTime() || targetTime() || jstNow();
+    return TripLib.nearScore(r, meters, v.date) + (v.min != null && TripLib.planned(TripLib.slotNear(v.date, v.min), r.id) ? 3 : 0);
+  }
+  function planSpot() {
+    const v = window.TripLib && TripLib.spotAt ? viewTime() : null, s = v && TripLib.spotAt(v.date, v.min);
+    return s && !NOMAP && !state.me && state.sort === "level" && !state.areas.size && !state.tripDay && (state.region === "all" || state.region === s.region) ? s : null;
   }
   function matchRank(r, terms) {
     const nm = norm(r.name_ko + " " + r.name_ja);
@@ -1775,7 +1797,10 @@
       const late = new Map(out.map((r) => [r.id, nowTier(r) >= 2 ? 1 : 0]));
       const last = (targetTime() || jstNow()).date; // 12/31~1/3은 여는 근거가 있는 집을 먼저
       const shaky = new Map(out.map((r) => [r.id, last >= "2026-12-31" && window.TripLib && TripLib.unsureOn(r, last) ? 1 : 0]));
-      out.sort((a, b) => late.get(a.id) - late.get(b.id) || shaky.get(a.id) - shaky.get(b.id) || (walkInOk(a) ? 0 : 1) - (walkInOk(b) ? 0 : 1) || a._d - b._d);
+      // 찾는 말이 있으면 그 말에 맞는 집부터. 없으면 일정에 적어 둔 후보 → 점수(등급·근거·타베로그 − 거리·줄)
+      const rel = new Map(out.map((r) => [r.id, terms.length ? matchRank(r, terms) : 0]));
+      const pts = new Map(out.map((r) => [r.id, nearPts(r, r._d)]));
+      out.sort((a, b) => late.get(a.id) - late.get(b.id) || rel.get(b.id) - rel.get(a.id) || shaky.get(a.id) - shaky.get(b.id) || (walkInOk(a) ? 0 : 1) - (walkInOk(b) ? 0 : 1) || pts.get(b.id) - pts.get(a.id) || a._d - b._d);
       return out;
     }
     const hotel = refHotelSort();
@@ -1789,8 +1814,7 @@
       // 근처 추천: 걸어서 약 15분(1.2km) 안은 '지금 갈 수 있는 곳 → 좋은 곳' 순, 그 밖은 가까운 순
       const tier = new Map(out.map((r) => [r.id, nowTier(r)]));
       const nearB = (r) => (r._d <= 1200 ? 0 : 1);
-      const ds = (targetTime() || jstNow()).date;
-      const pts = new Map(window.TripLib && TripLib.nearScore ? out.filter((r) => !nearB(r)).map((r) => [r.id, TripLib.nearScore(r, r._d, ds)]) : []);
+      const pts = new Map(window.TripLib && TripLib.nearScore ? out.filter((r) => !nearB(r)).map((r) => [r.id, nearPts(r, r._d)]) : []);
       out.sort((a, b) => nearB(a) - nearB(b) || (nearB(a) === 0 ? tier.get(a.id) - tier.get(b.id) || (pts.get(b.id) || 0) - (pts.get(a.id) || 0) || quality(a, b) : a._d - b._d));
       if (!terms.length && !state.cats.size) spread(out, tier, pts, nearB);
     } else if (state.tripDay) {
@@ -1805,7 +1829,13 @@
       const rel = new Map(out.map((r) => [r.id, terms.length ? matchRank(r, terms) : 0]));
       const ds = (targetTime() || jstNow()).date; // 12/31~1/3은 여는 근거가 있는 집을 먼저
       const unsure = new Map(out.map((r) => [r.id, ds >= "2026-12-31" && window.TripLib && TripLib.unsureOn(r, ds) ? 1 : 0]));
-      out.sort((a, b) => rel.get(b.id) - rel.get(a.id) || tier.get(a.id) - tier.get(b.id) || unsure.get(a.id) - unsure.get(b.id) || order.indexOf(a.region) - order.indexOf(b.region) || quality(a, b));
+      // 위치를 켜지 않은 여행 날: 일정에서 그 시각에 있을 동네의 걸어서 15분 안을 먼저
+      const spot = !terms.length && !state.favOnly ? planSpot() : null;
+      const away = new Map(spot ? out.map((r) => [r.id, map.distance([spot.lat, spot.lng], [r.lat, r.lng])]) : []);
+      const nearB = (r) => (spot && away.get(r.id) <= 1200 ? 0 : 1);
+      const pts = new Map(spot ? out.filter((r) => !nearB(r)).map((r) => [r.id, nearPts(r, away.get(r.id))]) : []);
+      if (spot) out.sort((a, b) => nearB(a) - nearB(b) || tier.get(a.id) - tier.get(b.id) || (nearB(a) ? 0 : (walkInOk(a) ? 0 : 1) - (walkInOk(b) ? 0 : 1) || pts.get(b.id) - pts.get(a.id)) || order.indexOf(a.region) - order.indexOf(b.region) || quality(a, b));
+      else out.sort((a, b) => rel.get(b.id) - rel.get(a.id) || tier.get(a.id) - tier.get(b.id) || unsure.get(a.id) - unsure.get(b.id) || order.indexOf(a.region) - order.indexOf(b.region) || quality(a, b));
     }
     return out;
   }
@@ -1883,10 +1913,12 @@
     else state[k] = false;
     update();
   }
-  function clearFilters() {
+  let relaxed = null; // 찾느라 잠깐 풀어 둔 조건
+  function clearFilters(still) {
+    relaxed = null;
     Object.assign(state, { q: "", region: "all", level: 0, favOnly: false, hideVisited: false, openNow: false, easyWait: false, noSmoke: false, strong: false, tripDay: null, onlyIds: null, savory: false, walkM: 0, anchor: null, pinName: "" });
     state.cats.clear(); state.prices.clear(); state.books.clear(); state.areas.clear(); $("q").value = "";
-    update(true);
+    if (still) update(); else update(true); // still: 바로 뒤에 지도를 옮길 때. 전체 보기 애니메이션이 늦게 덮어쓰면 엉뚱한 곳을 보여 준다
   }
   function syncFilterCtl() {
     const box = document.querySelector(".fctl");
@@ -2148,7 +2180,7 @@
         <div class="side">
           ${tbScore(r, true)}
           <button class="iconbtn ${fav.has(r.id) ? "on" : ""}" data-act="fav" data-id="${r.id}" aria-label="찜">${fav.has(r.id) ? "♥" : "♡"}</button>
-          ${(state.me || refHotelSort()) && r._d != null ? `<span class="dist"><small>${refHotelSort() ? "숙소에서" : watchId === null && refName ? esc(refName.replace(/\s*[(·].*$/, "").slice(0, 10)) + "에서" : "내 위치에서"}</small>${walk(r._d)}</span>` : ""}
+          ${(state.me || refHotelSort()) && r._d != null ? `<span class="dist"><small>${refHotelSort() ? "숙소에서" : watchId === null && refName ? esc(refShort(refName)) + "에서" : "내 위치에서"}</small>${walk(r._d)}</span>` : ""}
         </div>
         <div class="badges">${cardBadges(r)}</div>
         ${state.open === r.id ? `<div class="more pp">${photoBlock(r)}${detailHtml(r)}</div>` : ""}
@@ -2203,6 +2235,7 @@
   let current = [];
   function update(fit, animate) {
     current = filtered();
+    if (!state.me) { const sp = !state.q && !state.onlyIds && !state.walkM && !state.favOnly ? planSpot() : null; $("sort").options[0].text = sp ? `${sp.n} 근처 추천순` : "추천순"; }
     renderChips();
     renderList(current);
     cluster.clearLayers();
@@ -2620,27 +2653,35 @@
     if (btn) handleAct(btn);
   });
 
-  let qTimer, lmTimer, mealFree = false;
+  let qTimer, lmTimer;
+  // 조건을 풀고 찾기 전에 지금 조건을 적어 두었다가, 찾을 말을 지우면 되돌린다
+  const freeFor = (v) => {
+    const was = relaxed || { ...state, prices: [...state.prices], areas: [...state.areas], cats: [...state.cats], books: [...state.books] }, keep = [...state.prices];
+    clearFilters();
+    relaxed = was;
+    $("q").value = v; state.q = v.trim(); keep.forEach((x) => state.prices.add(x));
+  };
+  const unfree = () => {
+    const { region, openNow, easyWait, noSmoke, strong, level, favOnly, hideVisited, onlyIds, savory, walkM, anchor, pinName, tripDay } = relaxed;
+    Object.assign(state, { region, openNow, easyWait, noSmoke, strong, level, favOnly, hideVisited, onlyIds, savory, walkM, anchor, pinName, tripDay });
+    ["prices", "areas", "cats", "books"].forEach((k) => { state[k].clear(); relaxed[k].forEach((x) => state[k].add(x)); });
+    relaxed = null;
+  };
   $("q").addEventListener("input", (e) => {
     clearTimeout(qTimer); clearTimeout(lmTimer);
     // 장소로 옮기면 검색칸을 비우므로, 이름을 다 칠 때까지(0.9초) 기다린다
     lmTimer = setTimeout(() => { const v = e.target.value.trim(); if (v) landmarkSearch(v); }, 900);
     qTimer = setTimeout(() => {
       state.q = e.target.value.trim();
-      if (state.q && !mealFree && mealListShort()) { // 끼니 추천 5곳 안에서만 찾으면 DB 에 있는 집도 '0곳'이 된다 → 처음 찾을 때 한 번 조건을 푼다
-        mealFree = true;
-        const v = e.target.value;
-        clearFilters();
-        $("q").value = v; state.q = v.trim();
-      }
+      if (!state.q && relaxed) unfree();
+      if (state.q && !relaxed && mealListShort()) freeFor(e.target.value); // 끼니 추천 5곳 안에서만 찾으면 DB 에 있는 집도 '0곳'이 된다
       update();
       if (state.q && !current.length) { // 끼니·지역·영업 조건 때문에 0곳인데 DB 에는 있는 집이면 조건을 풀어 보여 준다
         const terms = norm(state.q).split(/\s+/).filter(Boolean);
         if (R.some((r) => terms.every((t) => TEXT.get(r.id).includes(t)))) {
-          const v = e.target.value;
-          clearFilters();
-          $("q").value = v; state.q = v.trim();
+          freeFor(e.target.value);
           update();
+          if (!current.length) { state.prices.clear(); update(); } // 고른 값에 맞는 집이 없을 때만 값 조건까지 푼다
           toast("조건을 풀고 찾았어요");
         }
       }
@@ -2972,13 +3013,13 @@
   // 기준점(관광지·지도에서 고른 곳) 근처 추천
   let refName = "";
   function setRefPoint(ll, label, planned) {
-    if (mealListShort()) clearFilters(); // 처음에 켜진 끼니 추천(호텔 둘레 5곳)이 남으면 어디를 골라도 그 5곳만 나온다
+    if (mealListShort()) { const keep = [...state.prices]; clearFilters(true); keep.forEach((x) => state.prices.add(x)); } // 처음에 켜진 끼니 추천(호텔 둘레 5곳)이 남으면 어디를 골라도 그 5곳만 나온다
     if (watchId !== null) stopLocate();
     useNow(planned); searchRef = false;
     refName = label;
     if (refMarker) map.removeLayer(refMarker);
     if (!NOMAP) refMarker = L.marker(ll, { icon: L.divIcon({ className: "", html: `<div class="ref-pin">📍</div><span class="stop-lbl">${esc(label)}</span>`, iconSize: [30, 30], iconAnchor: [15, 28] }), zIndexOffset: 1500 }).addTo(map);
-    state.me = ll; state.tripDay = null; state.sort = "level"; $("sort").value = "level"; $("sort").options[0].text = `${label} 근처 추천순`;
+    state.me = ll; state.tripDay = null; state.sort = "level"; $("sort").value = "level"; $("sort").options[0].text = `${refShort(label).replace(/\s*근처$/, "")} 근처 추천순`;
     update();
     let n = current.filter((r) => r._d <= 1200).length;
     if (!n && state.openNow) { state.openNow = false; update(); n = current.filter((r) => r._d <= 1200).length; } // 밤에 관광지를 찾으면 다 닫혀 있다 → 닫은 곳도 보여 준다
@@ -2986,7 +3027,7 @@
     if (USE_CARD && curMode() === "map") setViewMode("split");
     if (!NOMAP) { const z = nearZoom(ll, 15); if (z < 15) map.setView(ll, z, { animate: false }); }
     if (state.inView && !NOMAP) renderList(current); // 목록은 '화면 안' 가게만 그린다 → 옮긴 화면으로 바로 다시
-    toast(`📍 ${label} 근처: 걸어서 15분 안 ${n}곳 (좋은 곳 먼저) — 다시 누르면 📍 해제`);
+    toast(`📍 ${/근처$/.test(label) ? label : label + " 근처"}: 걸어서 15분 안 ${n}곳 (좋은 곳 먼저) — 다시 누르면 📍 해제`);
   }
   map.on("contextmenu", (e) => {
     L.popup({ closeButton: true, className: "ctxpop" }).setLatLng(e.latlng)
@@ -3169,8 +3210,8 @@
       if (ds.s === "x") return { s: "off", t: `${md} ${ds.t}` };
       if (ds.s === "w" || ds.s === "q") return { s: "warn", t: `${md} ${ds.t}` };
       const at = tt.time ? toMin(tt.time) : null, e = at != null ? TripLib.lastCall(r, tt.date, ds, at) : null;
-      if (e && e.lo && toMin(e.lo) <= at) return { s: "off", t: `${md} 주문 끝 · 마지막 주문 ${e.lo}` };
-      const hrs = e ? `${e.open}~${fmtT(toMin(e.close))}${e.lo ? ` · 주문 ~${e.lo}` : ""}` : ds.t;
+      if (e && e.lo && toMin(e.lo) <= at) return { s: "off", t: `${md} 주문 끝 · 마지막 주문 ${fmtT(toMin(e.lo))}` };
+      const hrs = e ? `${e.open}~${fmtT(toMin(e.close))}${e.lo ? ` · 주문 ~${fmtT(toMin(e.lo))}` : ""}` : ds.t;
       return ds.u ? { s: "open", t: `${md} · 평소 영업 ${hrs} · 연말 공지 못 찾음`, warn: true } : { s: "open", t: `${md} · 영업 ${hrs}` };
     }
     const di = dayInfo(r, tt.date);
@@ -3633,7 +3674,7 @@
     history.replaceState(null, "", location.pathname + location.search);
     let nm = "고른 곳"; try { nm = decodeURIComponent(nearM[3] || "") || nm; } catch (e) { /* */ }
     // 예전에 걸어 둔 필터(지금 영업 등)가 남아 있으면 숙소 근처가 덜 보이므로 풀고 시작
-    setTimeout(() => { if (activeFilters().length) { const keep = [...state.prices]; clearFilters(); keep.forEach((x) => state.prices.add(x)); } if (link) state.openNow = true; setRefPoint(L.latLng(+nearM[1], +nearM[2]), nm.slice(0, 30), true); }, 350);
+    setTimeout(() => { if (activeFilters().length) { const keep = [...state.prices]; clearFilters(true); keep.forEach((x) => state.prices.add(x)); } if (link) state.openNow = true; setRefPoint(L.latLng(+nearM[1], +nearM[2]), nm.slice(0, 30), true); }, 350);
   }
   // 필터 기억 (12시간): 폰이 백그라운드 탭을 새로 고쳐도 그대로. 없으면 오늘 날짜의 동선 일차를 자동 선택
   const loaded = loadFilters();

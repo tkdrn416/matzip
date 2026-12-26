@@ -112,7 +112,7 @@ FIELD_ORDER = [
     "dish", "dish_ja", "dish_confidence", "dish_unverified", "dish_locked", "serves", "why", "reasons", "tips",
     "address_ja", "address_building", "station", "phone", "lat", "lng", "geo",
     "price_level", "price_note", "hours", "closed", "hours_week", "hours_note", "notice", "reservation",
-    "booking_type", "booking_apps", "booking_note", "booking_checked", "phone_booking", "lo_by_day", "lo_week", "closed_rule", "wait", "smoking", "smoking_note",
+    "booking_type", "booking_apps", "booking_note", "booking_checked", "phone_booking", "lo_by_day", "lo_week", "gone_by", "closed_rule", "wait", "smoking", "smoking_note",
     "tabelog_url", "tabelog_score", "google_place_id", "google_rating", "google_reviews", "google_maps_uri", "google_reservable",
     "google_status", "google_checked_at", "awards", "youtube", "tags", "legend_level", "editor_level", "icon", "evidence",
     "sources", "verified_open", "checked_at",
