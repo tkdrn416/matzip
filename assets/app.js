@@ -2877,6 +2877,7 @@
   });
   // 기준점(관광지·지도에서 고른 곳) 근처 추천
   function setRefPoint(ll, label) {
+    if (mealListShort()) clearFilters(); // 처음에 켜진 끼니 추천(호텔 둘레 5곳)이 남으면 어디를 골라도 그 5곳만 나온다
     if (watchId !== null) stopLocate();
     if (refMarker) map.removeLayer(refMarker);
     if (!NOMAP) refMarker = L.marker(ll, { icon: L.divIcon({ className: "", html: `<div class="ref-pin">📍</div><span class="stop-lbl">${esc(label)}</span>`, iconSize: [30, 30], iconAnchor: [15, 28] }), zIndexOffset: 1500 }).addTo(map);
@@ -3332,17 +3333,28 @@
   if ($("tripBtn")) $("tripBtn").addEventListener("click", openTrip);
 
   // 관광지 이름으로 검색하면 그 근처 맛집 (식당 이름에 안 걸릴 때만)
-  const LM_ALIAS = { 청수사: "기요미즈데라", 키요미즈: "기요미즈데라", 동대사: "도다이지", 대불: "도다이지", 춘일대사: "가스가", 이나리: "후시미 이나리", 복견도하: "후시미 이나리", 천본도리이: "후시미 이나리",
+  const LM_ALIAS = { 청수사: "기요미즈데라", 텐포잔: "가이유칸", 덴포잔: "가이유칸", 덴노지: "덴노지역", 텐노지: "덴노지역", 코리아타운: "쓰루하시역", 츠루하시: "쓰루하시역", 사천왕사: "시텐노지", 건인사: "겐닌지", 지온원: "지온인", 남선사: "난젠지", 용안사: "료안지", 인화사: "닌나지", 동복사: "도후쿠지", 토후쿠지: "도후쿠지", 북야천만궁: "기타노 텐만구", 하압신사: "시모가모 신사", 이조성: "니조성", 교토타워: "교토역", 산쥬산겐도: "산주산겐도", 삼십삼간당: "산주산겐도", 철도박물관: "교토 철도박물관", 천룡사: "텐류지", 덴류지: "텐류지", 귀선신사: "기후네 신사", 키부네: "기후네 신사", 동사: "도지", 키타하마: "기타하마역", 쿄바시: "교바시역", 텐마: "덴마역", 키요미즈: "기요미즈데라", 동대사: "도다이지", 대불: "도다이지", 춘일대사: "가스가", 이나리: "후시미 이나리", 복견도하: "후시미 이나리", 천본도리이: "후시미 이나리",
     "오사카 성": "오사카성", 천수각: "오사카성", 글리코: "도톤보리", 통천각: "신세카이", 츠텐카쿠: "신세카이", 하루카스: "아베노 하루카스", 유니버설: "유니버설", usj: "유니버설", 해유관: "가이유칸",
     대나무숲: "대나무숲", 치쿠린: "대나무숲", 도월교: "도게츠교", 금각: "금각사", 은각: "은각사", 니조: "니조성", 이진칸: "기타노 이진칸", 차이나타운: "난킨마치", 사슴: "나라공원", 고쇼: "교토 고쇼", 평등원: "뵤도인", 하나미코지: "하나미코지" };
   function landmarkSearch(q) {
     const LMs = window.MATZIP_LANDMARKS || [];
     const nq = norm(q).replace(/\s+/g, "");
     if (nq.length < 2) return false;
+    const flat = (s) => norm(s).replace(/\s+/g, "");
+    // 관광지·역 이름을 그대로 쳤으면(오사카성·니조성·난젠지…) 설명에 그 말이 든 가게가 아니라 그 자리에서 가까운 가게를 보여 준다.
+    // 도톤보리·기온·우메다처럼 동네 이름은 가게가 많아 글자 검색이 더 낫다
+    const nameKey = Object.keys(LM_ALIAS).find((k) => flat(k) === nq);
+    const exact = LMs.find((x) => x.ja === q.trim() || x.n.split(/[()·]/).some((p) => flat(p) === nq || flat(p) === nq + "역" || (nameKey && flat(p) === flat(LM_ALIAS[nameKey]))));
+    const areaWord = R.filter((r) => flat(r.area).includes(nq)).length >= 15;
+    if (exact && !areaWord) {
+      state.q = ""; $("q").value = "";
+      setRefPoint(L.latLng(exact.lat, exact.lng), exact.n);
+      return true;
+    }
     const textHits = R.filter((r) => TEXT.get(r.id).includes(norm(q))).length;
     if (textHits >= 3) return false;
-    const key = Object.keys(LM_ALIAS).find((k) => nq.includes(norm(k).replace(/\s+/g, "")));
-    const want = key ? norm(LM_ALIAS[key]).replace(/\s+/g, "") : nq;
+    const key = Object.keys(LM_ALIAS).find((k) => nq.includes(flat(k)));
+    const want = key ? flat(LM_ALIAS[key]) : nq;
     const lm = LMs.find((x) => norm(x.n).replace(/\s+/g, "").includes(want) || x.ja === q.trim() || (nq.length >= 3 && want.includes(norm(x.n).replace(/[\s()·]+/g, "").slice(0, 4))));
     if (!lm) return false;
     state.q = ""; $("q").value = "";
