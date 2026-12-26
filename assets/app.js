@@ -2696,8 +2696,17 @@
   const locCtl = new LocateCtl().addTo(map);
   const setLocBtn = (mode) => { locCtl._b.dataset.mode = mode; }; // off | on | follow
   map.on("dragstart", () => { if (follow) { follow = false; setLocBtn("on"); } });
+  // 가게가 드문 곳(금각사·후시미 이나리)에서도 가까운 8곳은 화면에 들어오게 배율을 고른다
+  function nearZoom(ll, max) {
+    const ds = current.map((r) => map.distance(ll, [r.lat, r.lng])).sort((a, b) => a - b);
+    if (!ds.length) return max;
+    const want = ds[Math.min(7, ds.length - 1)], sz = map.getSize(), half = Math.max(60, Math.min(sz.x, sz.y) / 2 - 24);
+    let z = max;
+    while (z > 13 && want / (156543 * Math.cos((ll.lat * Math.PI) / 180) / 2 ** z) > half) z--;
+    return z;
+  }
   function onPos(pos) {
-    const ll = L.latLng(pos.coords.latitude, pos.coords.longitude), acc = pos.coords.accuracy || 50;
+    const ll = L.latLng(pos.coords.latitude, pos.coords.longitude), acc = pos.coords.accuracy || 50, first = !meMarker;
     if (!meMarker) {
       meMarker = L.marker(ll, { icon: L.divIcon({ className: "", html: '<div class="me-dot"></div>', iconSize: [18, 18], iconAnchor: [9, 9] }), zIndexOffset: 2000, interactive: false }).addTo(map);
       meCircle = L.circle(ll, { radius: acc, color: "#1a73e8", weight: 1, fillColor: "#1a73e8", fillOpacity: 0.12, interactive: false }).addTo(map);
@@ -2710,6 +2719,7 @@
       lastSorted = ll;
       $("sort").options[0].text = "근처 추천순";
       if (state.sort === "level") update(); else renderList(current);
+      if (first) { const z = nearZoom(ll, 16); if (z < map.getZoom()) map.setView(ll, z, { animate: false }); }
     }
   }
   function stopLocate() {
@@ -2737,7 +2747,12 @@
     if (state.me && watchId !== null) { stopLocate(); return; }
     if (state.me && refMarker) { stopLocate(); return; }
     if (state.tripDay) { state.tripDay = null; toast("동선 필터를 끄고 내 위치 근처로 보여 드려요"); }
-    if (mealListShort()) { clearFilters(); state.openNow = true; toast("끼니 추천을 끄고 지금 여는 근처 가게를 보여 드려요"); }
+    if (mealListShort()) {
+      clearFilters(); state.openNow = true;
+      const tt = targetTime(); // 오늘 다음 끼니 시각으로 거르면 오후에 카페가 빠진다 → 지금 시각으로 본다
+      if (tt && tt.date === jstNow().date && $("when")) { state.when = ""; $("when").value = ""; }
+      toast("끼니 추천을 끄고 지금 여는 근처 가게를 보여 드려요");
+    }
     state.sort = "level"; $("sort").value = "level";
     if (listOnly() && !NOMAP) setListBig(false);
     toggleLocate(true);
@@ -2886,6 +2901,7 @@
     const n = current.filter((r) => r._d <= 1200).length;
     if (!NOMAP) map.setView(ll, 15);
     if (USE_CARD && curMode() === "map") setViewMode("split");
+    if (!NOMAP) { const z = nearZoom(ll, 15); if (z < 15) map.setView(ll, z, { animate: false }); }
     toast(`📍 ${label} 근처: 걸어서 15분 안 ${n}곳 (좋은 곳 먼저) — 다시 누르면 📍 해제`);
   }
   map.on("contextmenu", (e) => {
