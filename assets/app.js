@@ -1703,7 +1703,7 @@
   const FOOD_END = /^(.{2,}?)(라멘|우동|스시|소바|카레|오코노미야키|타코야키|돈카츠|규카츠|야키니쿠|이자카야|덮밥|카페|디저트|간식|교자|장어|맛집|점심|저녁)$/; // '이마이우동'처럼 붙여 쓴 말
   const CARD_Q = /(^|\s)(신용)?카드(\s|$|가능|결제|돼|되)/;
   // 말로 풀어 쓴 조건: '늦은 밤'은 심야영업, '비 오는 날'처럼 가게 글로 찾을 수 없는 말은 뺀다
-  const PHRASE = [[/(지금|현재)\s*(여는|영업\s*(중인|중)?|하는|문\s*연)|영업\s*중(인)?/g, " 지금영업 "], [/(조식|아침밥|아침\s*식사|브런치)/g, " 아침 "], [/(아침|점심|저녁|밤)(에|으로|까지)\s*(여는|하는|먹을|먹는)?/g, " $1 "], [/((늦은\s*밤|밤\s*늦게|새벽)까지)\s*(여는|하는|영업하는)/g, " 심야영업 "],[/(늦은\s*밤|밤\s*늦게(까지)?|한밤중?|심야(?!영업)|새벽|야식(?!당))(에|까지)?/g, " 심야영업 "], [/(줄|대기|웨이팅)\s*(안\s*서는|안\s*서도|없는|없이|짧은|적은|안\s*기다리는)|안\s*기다리는/g, " 줄짧음 "], [/예약\s*(없이|안\s*해도|필요\s*없는|안\s*하는)(\s*(가는|갈|먹는|되는))?/g, " 예약없이 "], [/아침\s*일찍(\s*(여는|하는|문\s*여는))?|일찍\s*여는/g, " 아침 "], [/해장|뜨끈한|따끈한/g, " "], [/(혼자(서)?|혼밥)(\s*먹기)?/g, " 혼밥 "], [/군것질(거리)?|간식거리|주전부리/g, " 간식 "], [/(비|눈)\s*(오는|올)\s*(날|때)(에)?|추운\s*날(에)?|둘이(서)?|커플|부부|친구랑|여행|갈\s*만한|먹을\s*만한/g, " "]];
+  const PHRASE = [[/(점심|저녁)\s*(밥(?!집)|식사|특선|메뉴|시간|때)/g, " $1 "], [/늦은\s*저녁/g, " 저녁 "], [/런치/g, " 점심 "], [/디너/g, " 저녁 "], [/모밀/g, " 소바 "], [/라[먼맨](?![가-힣])/g, " 라멘 "], [/難波/g, " 난바 "], [/梅田/g, " 우메다 "], [/焼き?肉/g, " 야키니쿠 "], [/鰻(?!谷)|うなぎ/g, " 장어 "], [/(지금|현재)\s*(여는|영업\s*(중인|중)?|하는|문\s*연)|영업\s*중(인)?/g, " 지금영업 "], [/(조식|아침밥|아침\s*식사|브런치)/g, " 아침 "], [/(아침|점심|저녁|밤)(에|으로|까지)\s*(여는|하는|먹을|먹는)?/g, " $1 "], [/((늦은\s*밤|밤\s*늦게|새벽)까지)\s*(여는|하는|영업하는)/g, " 심야영업 "],[/(늦은\s*밤|밤\s*늦게(까지)?|한밤중?|심야(?!영업)|새벽|야식(?!당))(에|까지)?(\s*(여는|하는|먹는|영업하는))?/g, " 심야영업 "], [/(줄|대기|웨이팅)\s*(안\s*서는|안\s*서도|없는|없이|짧은|적은|안\s*기다리는)|안\s*기다리는/g, " 줄짧음 "], [/예약\s*(없이|안\s*해도|필요\s*없는|안\s*하는)(\s*(가는|갈|먹는|되는))?/g, " 예약없이 "], [/아침\s*일찍(\s*(여는|하는|문\s*여는))?|일찍\s*여는/g, " 아침 "], [/해장|뜨끈한|따끈한/g, " "], [/(혼자(서)?|혼밥)(\s*먹기)?/g, " 혼밥 "], [/군것질(거리)?|간식거리|주전부리/g, " 간식 "], [/(비|눈)\s*(오는|올)\s*(날|때)(에)?|추운\s*날(에)?|둘이(서)?|커플|부부|친구랑|여행|갈\s*만한|먹을\s*만한/g, " "]];
   function termsOf(q) {
     let q1 = String(q || "");
     PHRASE.forEach(([re, to]) => { q1 = q1.replace(re, to); });
@@ -1944,7 +1944,8 @@
       const pts = new Map(window.TripLib && TripLib.nearScore ? out.filter((r) => !nearB(r)).map((r) => [r.id, nearPts(r, r._d)]) : []);
       const kr = new Map(terms.length ? out.map((r) => [r.id, kindRank(r, terms)]) : []); // 음식 이름으로 찾으면 그 음식 전문점부터
       const kd = (a, b) => (kr.get(b.id) || 0) - (kr.get(a.id) || 0);
-      out.sort((a, b) => nearB(a) - nearB(b) || (nearB(a) === 0 ? tier.get(a.id) - tier.get(b.id) || kd(a, b) || (pts.get(b.id) || 0) - (pts.get(a.id) || 0) || quality(a, b) : a._d - b._d));
+      const gone = new Map(out.map((r) => [r.id, wordTime() && tier.get(r.id) >= 3 ? 1 : 0])); // '야식'처럼 때를 쳤으면 그때 닫는 집은 뒤로
+      out.sort((a, b) => gone.get(a.id) - gone.get(b.id) || nearB(a) - nearB(b) || (nearB(a) === 0 ? tier.get(a.id) - tier.get(b.id) || kd(a, b) || (pts.get(b.id) || 0) - (pts.get(a.id) || 0) || quality(a, b) : a._d - b._d));
       if (!terms.length && !state.cats.size) spread(out, tier, pts, nearB);
     } else if (state.tripDay) {
       // 동선 근처: 경유지 순서대로 묶고, 그 안에선 등급 → 근거 수 → 점수
@@ -1968,7 +1969,7 @@
         out.forEach((r) => { r._w = map.distance([wide.lat, wide.lng], [r.lat, r.lng]); });
         const wb = new Map(out.map((r) => [r.id, r._w <= 1200 ? 0 : r.region === wide.region ? 1 : 2])), kr = new Map(out.map((r) => [r.id, kindRank(r, terms)]));
         const wp = new Map(out.filter((r) => !wb.get(r.id)).map((r) => [r.id, nearPts(r, r._w)]));
-        out.sort((a, b) => wb.get(a.id) - wb.get(b.id) || tier.get(a.id) - tier.get(b.id) || kr.get(b.id) - kr.get(a.id) || (wb.get(a.id) ? 0 : (walkInOk(a) ? 0 : 1) - (walkInOk(b) ? 0 : 1) || wp.get(b.id) - wp.get(a.id)) || rel.get(b.id) - rel.get(a.id) || quality(a, b));
+        out.sort((a, b) => (wordTime() ? (tier.get(a.id) >= 3) - (tier.get(b.id) >= 3) : 0) || wb.get(a.id) - wb.get(b.id) || tier.get(a.id) - tier.get(b.id) || kr.get(b.id) - kr.get(a.id) || (wb.get(a.id) ? 0 : (walkInOk(a) ? 0 : 1) - (walkInOk(b) ? 0 : 1) || wp.get(b.id) - wp.get(a.id)) || rel.get(b.id) - rel.get(a.id) || quality(a, b));
       } else if (spot) out.sort((a, b) => nearB(a) - nearB(b) || tier.get(a.id) - tier.get(b.id) || (nearB(a) ? 0 : (walkInOk(a) ? 0 : 1) - (walkInOk(b) ? 0 : 1) || pts.get(b.id) - pts.get(a.id)) || order.indexOf(a.region) - order.indexOf(b.region) || quality(a, b));
       else out.sort((a, b) => (wordTime() ? (tier.get(a.id) >= 3) - (tier.get(b.id) >= 3) : 0) || rel.get(b.id) - rel.get(a.id) || tier.get(a.id) - tier.get(b.id) || unsure.get(a.id) - unsure.get(b.id) || order.indexOf(a.region) - order.indexOf(b.region) || quality(a, b));
     }
@@ -2052,6 +2053,16 @@
     update();
   }
   let relaxed = null; // 찾느라 잠깐 풀어 둔 조건
+  const MINE = ["easyWait", "noSmoke", "noCash", "strong", "level", "favOnly", "hideVisited"], SETS = ["prices", "cats", "books"];
+  const snap = () => ({ ...state, me: !!state.me, prices: [...state.prices], areas: [...state.areas], cats: [...state.cats], books: [...state.books] });
+  // 풀어 둔 뒤에 직접 바꾼 것은 지금 값, 나머지는 풀기 전 값
+  function mineNow() {
+    const now = snap(); if (!relaxed) return now;
+    const base = relaxed.after || relaxed, out = { ...now };
+    [...MINE, ...SETS].forEach((k) => { if (String(now[k]) === String(base[k])) out[k] = relaxed[k]; });
+    out.moved = ["region", "areas", "when", "openNow", "tripDay", "me"].some((k) => String(now[k] || "") !== String(base[k] || "")); // 찾는 동안 지역·언제·📍를 골랐는지
+    return out;
+  }
   function clearFilters(still, quiet) {
     relaxed = null;
     Object.assign(state, { q: "", region: "all", level: 0, favOnly: false, hideVisited: false, openNow: false, easyWait: false, noSmoke: false, noCash: false, strong: false, tripDay: null, onlyIds: null, savory: false, walkM: 0, anchor: null, pinName: "" });
@@ -2356,9 +2367,10 @@
   let restoring = true;
   function saveFilters() {
     if (restoring || link) return; // 일정에서 온 링크가 건 필터는 다음에 열 때까지 남기지 않는다
+    const m = mineNow();
     try {
-      localStorage.setItem(FLT_LS, JSON.stringify({ t: Date.now(), region: state.region, areas: [...state.areas], cats: [...state.cats], prices: [...state.prices], books: [...state.books],
-        level: state.level, openNow: state.openNow, easyWait: state.easyWait, noSmoke: state.noSmoke, noCash: state.noCash, strong: state.strong, favOnly: state.favOnly, hideVisited: state.hideVisited, tripDay: state.tripDay, sort: state.sort, when: state.when }));
+      localStorage.setItem(FLT_LS, JSON.stringify({ t: Date.now(), region: state.region, areas: [...state.areas], cats: m.cats, prices: m.prices, books: m.books,
+        level: m.level, openNow: state.openNow, easyWait: m.easyWait, noSmoke: m.noSmoke, noCash: m.noCash, strong: m.strong, favOnly: m.favOnly, hideVisited: m.hideVisited, tripDay: state.tripDay, sort: state.sort, when: state.when }));
     } catch (e) { /* */ }
   }
   function loadFilters() {
@@ -2829,14 +2841,18 @@
     }
     $("q").value = v; state.q = v.trim(); keep.forEach((x) => state.prices.add(x));
     if (!link && morningNow()) { state.when = ""; if ($("when")) $("when").value = ""; } // 아침에 찾을 때는 점심 시각이 아니라 지금 여는지로 본다
+    relaxed.after = snap(); relaxed.all = !!all;
   };
   const autoMeal = () => !!(state.onlyIds || state.walkM || state.savory || mealListShort() || (PHONE && state.openNow && state.when));
   const unfree = () => {
-    const { region, openNow, easyWait, noSmoke, noCash, strong, level, favOnly, hideVisited, onlyIds, savory, walkM, anchor, pinName, tripDay } = relaxed;
-    Object.assign(state, { region, openNow, easyWait, noSmoke, noCash, strong, level, favOnly, hideVisited, onlyIds, savory, walkM, anchor, pinName, tripDay, when: relaxed.when });
-    if ($("when")) $("when").value = relaxed.when || "";
-    ["prices", "areas", "cats", "books"].forEach((k) => { state[k].clear(); relaxed[k].forEach((x) => state[k].add(x)); });
+    const m = mineNow(), was = relaxed;
     relaxed = null;
+    MINE.forEach((k) => { state[k] = m[k]; });
+    SETS.forEach((k) => { state[k].clear(); m[k].forEach((x) => state[k].add(x)); });
+    if (m.moved) return; // 찾는 동안 지역·언제·📍를 직접 골랐으면 예전 끼니 조건으로 돌아가지 않는다
+    ["region", "openNow", "onlyIds", "savory", "walkM", "anchor", "pinName", "tripDay", "when"].forEach((k) => { state[k] = was[k]; });
+    state.areas.clear(); was.areas.forEach((x) => state.areas.add(x));
+    if ($("when")) $("when").value = was.when || "";
   };
   $("q").addEventListener("input", (e) => {
     clearTimeout(qTimer); clearTimeout(lmTimer);
@@ -2844,14 +2860,14 @@
     lmTimer = setTimeout(() => { const v = e.target.value.trim(); if (v) landmarkSearch(v); }, 900);
     qTimer = setTimeout(() => {
       state.q = e.target.value.trim();
-      if (!state.q && relaxed) unfree();
+      if (relaxed && (!state.q || relaxed.all)) unfree(); // 한 말 때문에 다 푼 조건은 다음 말에서 되살린다
       if (state.q && !relaxed && autoMeal()) freeFor(e.target.value); // 끼니 추천 5곳 안에서만 찾으면 DB 에 있는 집도 '0곳'이 된다
       update();
       if (state.q && !current.length) { // 끼니·지역·영업 조건 때문에 0곳인데 DB 에는 있는 집이면 조건을 풀어 보여 준다
         if (activeFilters().length && (R.some(fitter(termsOf(state.q))) || looseHits(state.q))) {
           freeFor(e.target.value, true);
           update();
-          if (!current.length) { state.prices.clear(); update(); } // 고른 값에 맞는 집이 없을 때만 값 조건까지 푼다
+          if (!current.length) { state.prices.clear(); relaxed.after.prices = []; update(); } // 고른 값에 맞는 집이 없을 때만 값 조건까지 푼다
           toast("조건을 풀고 찾았어요");
         }
       }
@@ -3044,8 +3060,9 @@
     if (state.me && watchId !== null) { stopLocate(); return; }
     if (state.me && refMarker) { stopLocate(); return; }
     if (state.tripDay) { state.tripDay = null; toast("동선 필터를 끄고 내 위치 근처로 보여 드려요"); }
-    if (mealListShort()) {
-      clearFilters(); state.openNow = true;
+    if (relaxed) dropMeal();
+    else if (mealListShort()) {
+      dropMeal(); state.openNow = true;
       const tt = targetTime(); // 오늘 다음 끼니 시각으로 거르면 오후에 카페가 빠진다 → 지금 시각으로 본다
       if (tt && tt.date === jstNow().date && $("when")) { state.when = ""; $("when").value = ""; }
       toast("끼니 추천을 끄고 지금 여는 근처 가게를 보여 드려요");
@@ -3190,15 +3207,14 @@
   });
   // 기준점(관광지·지도에서 고른 곳) 근처 추천
   let refName = "";
+  function dropMeal() { // 앱이 건 끼니 조건만 풀고, 직접 누른 조건과 찾는 말은(찾느라 잠깐 풀린 것도) 남긴다
+    const m = mineNow(), kq = state.q;
+    clearFilters(true, true);
+    MINE.forEach((k) => { state[k] = m[k]; }); SETS.forEach((k) => m[k].forEach((x) => state[k].add(x)));
+    if (kq) { state.q = kq; $("q").value = kq; }
+  }
   function setRefPoint(ll, label, planned) {
-    if (mealListShort() || relaxed) { // 앱이 건 끼니 조건만 풀고, 직접 누른 조건은(찾느라 잠깐 풀린 것도) 되돌려 남긴다
-      const src = relaxed || state, mine = {}, kq = state.q;
-      ["easyWait", "noSmoke", "noCash", "strong", "level", "favOnly", "hideVisited"].forEach((k) => { mine[k] = src[k]; });
-      const sets = ["prices", "cats", "books"].map((k) => [k, [...src[k]]]);
-      clearFilters(true, true);
-      Object.assign(state, mine); sets.forEach(([k, v]) => v.forEach((x) => state[k].add(x)));
-      if (kq) { state.q = kq; $("q").value = kq; }
-    } // 처음에 켜진 끼니 추천(호텔 둘레 5곳)이 남으면 어디를 골라도 그 5곳만 나온다
+    if (mealListShort() || relaxed) { dropMeal(); } // 처음에 켜진 끼니 추천(호텔 둘레 5곳)이 남으면 어디를 골라도 그 5곳만 나온다
     if (watchId !== null) stopLocate();
     useNow(planned); searchRef = false;
     refName = label;
@@ -3382,6 +3398,8 @@
     if (wordMemo.q !== state.q) wordMemo = { q: state.q, w: WORD_AT[termsOf(state.q).find((t) => WORD_AT[t])] || null };
     const w = wordMemo.w; if (!w) return null;
     const n = jstNow(), base = WHEN[state.when], d0 = new Date(n.date + "T00:00:00");
+    if (w[1] === "야식" && n.min < 300 && (!base || resolveWhen(base).date === n.date)) return null; // 자정 넘어 찾는 야식은 오늘 밤 23:30이 아니라 지금
+    if (w[1] === "아침" && n.min >= 660 && n.date < "2026-12-31" && (!base || resolveWhen(base).date === n.date)) { d0.setDate(d0.getDate() + 1); const t = ymd(d0); return { date: t, time: w[0], label: `${fmtDate(t)} 아침` }; } // 오늘 아침이 지났으면 내일 아침
     if (base && base.date) return base.date === n.date && toMin(w[0]) <= n.min ? null : { date: base.date, time: w[0], label: `${fmtDate(base.date)} ${w[1]}` };
     if (base) d0.setDate(d0.getDate() + (base.off || 0));
     const ds = ymd(d0);
