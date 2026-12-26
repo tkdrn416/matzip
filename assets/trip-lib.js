@@ -94,7 +94,7 @@
   const hm = (n) => `${String(Math.floor(n / 60) % 24).padStart(2, "0")}:${String(n % 60).padStart(2, "0")}`;
   const padHm = (t) => { const [h, m] = String(t).split(":"); return `${String(+h).padStart(2, "0")}:${String(+m || 0).padStart(2, "0")}`; };
   function normDates(txt) {
-    let s = String(txt || "").replace(/L\.\s*O\.?\s*(?=\d)/gi, "LO ").replace(/\d{4}-(\d{2})-(\d{2})/g, (m0, a, b) => `${+a}/${+b}`).replace(/(?:\d{4}년\s*)?(\d{1,2})월\s*(\d{1,2})일/g, "$1/$2").replace(/\d{4}\//g, "");
+    let s = String(txt || "").replace(/L\.\s*O\.?\s*(?=\d)/gi, "LO ").replace(/\d{4}-(\d{2})-(\d{2})/g, (m0, a, b) => `${+a}/${+b}`).replace(/(?:\d{4}년\s*)?(\d{1,2})월\s*(\d{1,2})일/g, "$1/$2").replace(/\d{4}\//g, "").replace(/(\d{1,2}\/\d{1,2})\s*부터\s*(\d{1,2}\/\d{1,2})\s*까지/g, "$1~$2");
     // '12월은 추가로 24일, 27–31일'처럼 월만 앞에 있고 날짜가 뒤에 오는 문장.
     s = s.replace(/(\d{1,2})월([^월]{0,80})/g, (m0, mo, tail) => {
       const rewritten = tail
@@ -1120,7 +1120,7 @@
   }
   // 여행용으로 저장: 사이트 파일은 앱 캐시에, 사진은 앱을 고쳐도 지우지 않는 저장 캐시에, 지도 타일은 타일 캐시에 담는다.
   // 상세계획과 여행 일정 두 페이지가 같이 쓴다. onTick(done, total) 로 진행을 알린다.
-  const APP_CACHE = "matzip-c8f21dbfa5"; // sw.js 의 CACHE 와 같아야 한다
+  const APP_CACHE = "matzip-2b1f8f7ba3"; // sw.js 의 CACHE 와 같아야 한다
   const SAVED_CACHE = "matzip-saved-v1"; // sw.js 가 업데이트 때 지우지 않는다
   async function saveForTrip(opt) {
     const photos = [...new Set((opt && opt.photos) || [])];
@@ -1271,18 +1271,24 @@
   const mealHour = (min) => (min >= 660 && min < 900) || (min >= 1050 && min < 1260);
   // 지금과 가까운 끼니 칸(1시간 전~2시간 뒤). 일정에서 피하라고 한 집을 '지금' 목록에서도 뒤로 보낼 때 쓴다
   const slotNear = (ds, min) => MEAL_SLOTS.find((s) => s.date === ds && min >= toMin(s.time) - 60 && min <= toMin(s.time) + 120) || null;
+  // 밥때에 뒤로 보낼 집: 빵집·시장 간식도 넣고, 나폴리탄·카레처럼 밥이 되는 킷사텐은 뺀다(동선 맛집과 같은 기준)
+  const snackShop = (r) => SWEET_CAT.test((r && r.category) || "") && !MEAL_DISH.test([r.dish, r.signature].join(" "));
+  // 연말에 여는지 확인하지 못한 집
+  const unsureOn = (r, ds) => { if (ds < "2026-12-29" || ds > "2027-01-03") return false; const st = dayStatus(r, ds); return st.s === "w" || (st.s === "o" && !!st.u); };
   // 가까운 순위 점수: 등급·근거·타베로그 점수에서 거리와 줄을 뺀다
   function nearScore(r, meters, ds) {
     const tb = r.tabelog_score ? Math.max(-1, Math.min(4, (r.tabelog_score - 3.4) * 8)) : 0;
     const lv = r.wait && r.wait.level;
-    const unsure = ds >= "2026-12-29" && ds <= "2027-01-03" && ["o", "w"].includes(dayStatus(r, ds).s) && (dayStatus(r, ds).u || dayStatus(r, ds).s === "w") ? (ds >= "2026-12-31" ? 4 : 1.5) : 0; // 마지막 날은 안 여는 집이 많다
+    const unsure = unsureOn(r, ds) ? (ds >= "2026-12-31" ? 4 : 1.5) : 0; // 마지막 날은 안 여는 집이 많다
     return (r.legend_level || 0) * 1.2 + Math.min(5, (r.evidence || []).length) * 0.3 + tb - (meters || 0) / 300 - (lv === 3 ? 2 : lv === 2 ? 0.8 : 0) - unsure;
   }
   // 결제에서 막히는 집: 현금만 받거나 신용카드가 안 되는 곳
   function payBrief(r) {
     if ((r.tags || []).includes("현금만")) return "현금만";
-    const t = [r.tips, r.why, r.hours_note].filter(Boolean).join(" ");
-    return /(^|[^통])카드(는 안 [돼되]|·교통카드는 안 [돼되]|와 교통카드는 안 [돼되]| 불가)/.test(t) ? "카드 안 돼요" : "";
+    const t = [r.tips, r.why, r.hours_note, r.booking_note].filter(Boolean).join(" ");
+    if (/(^|[.] )현금만 (받아요|돼요)|현금만\(/.test(t)) return "현금만";
+    if (/(^|[^통])카드(?:(?:·|와 |과 )(?:전자머니|전자화폐|교통카드|전자결제|QR(?: 결제)?))*(?:는|가|이|은|도)?\s*(?:모두 )?(?:안 [돼되]|불가)/.test(t) || /현금(이나|·| 또는) ?(PayPay|QR)/.test(t)) return "카드 안 돼요";
+    return /점심은 현금만/.test(t) ? "점심은 현금만" : "";
   }
   function openChip(r, ds, at) {
     const st = dayStatus(r, ds, at);
@@ -1371,7 +1377,7 @@
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19 }).addTo(m);
     return false;
   }
-  window.TripLib = { eatStop, hungryPlace, readIds, readTrip, hashText, esc, W, WK, routeNear, stopTime, stopOpts, placeHref, linkAt, needBook, pricey, openChip, lastCall, timeLeft, tooLate, mealHour, slotNear, nearScore, payBrief, hm, judgeMin, leaveAt, changedCourse, avoidWhy, AVOID, priceRange, mealPrice, baseLayer, canUseVectorMap, dist, walkMin, walkTxt, mTxt, md, dLabel, weekOf, closures, dayStatus, openNow, TRIP_DATES, CLOCK, MEAL_SLOTS, tripMarks, pointLine, pointJa, localPhone, yearEndUnconfirmed, mustBook, callTargets, callWhen, callSlot, callSentence, nextMeal, walkIn, openingCue, closedLabel, factsLine, chooseSlots, slotKey, slotByKey, slotOn, pickSlot, namedSlot, sweetShop, slotFocus, hereFilter, sectionKey, bestOpen, fillSlots, readMeal, writeMeal, activeMeal, ensureMeal, loadPicks, savePicks, sharePicks, applySharePicks, setPick, loadCmp, saveCmp, toggleCmp, cmpFull, commitCmp, priceBand, priceText, bookBand, slotCard, compareRows, placeMeal, orderStops, withMealStop, commitPick, legMinutes, tripTiles, missingUrls, styleExtras, saveLine, saveForTrip, saveSummary, tileJsonUrls, APP_CACHE, SAVED_CACHE, SAVE_AREAS, SHORTLIST, TILE_CAP, MEAL_LS, PICK_LS, CMP_LS, slotClosed, dayNote, earlyCard, glance, glossBare, showMealListFirst, sagaWalk, sagaLunchTight, sagaNote, sagaLunchOrder, SAGA_TOROKKO };
+  window.TripLib = { eatStop, hungryPlace, readIds, readTrip, hashText, esc, W, WK, routeNear, stopTime, stopOpts, placeHref, linkAt, needBook, pricey, openChip, lastCall, timeLeft, tooLate, mealHour, slotNear, snackShop, unsureOn, nearScore, payBrief, hm, judgeMin, leaveAt, changedCourse, avoidWhy, AVOID, priceRange, mealPrice, baseLayer, canUseVectorMap, dist, walkMin, walkTxt, mTxt, md, dLabel, weekOf, closures, dayStatus, openNow, TRIP_DATES, CLOCK, MEAL_SLOTS, tripMarks, pointLine, pointJa, localPhone, yearEndUnconfirmed, mustBook, callTargets, callWhen, callSlot, callSentence, nextMeal, walkIn, openingCue, closedLabel, factsLine, chooseSlots, slotKey, slotByKey, slotOn, pickSlot, namedSlot, sweetShop, slotFocus, hereFilter, sectionKey, bestOpen, fillSlots, readMeal, writeMeal, activeMeal, ensureMeal, loadPicks, savePicks, sharePicks, applySharePicks, setPick, loadCmp, saveCmp, toggleCmp, cmpFull, commitCmp, priceBand, priceText, bookBand, slotCard, compareRows, placeMeal, orderStops, withMealStop, commitPick, legMinutes, tripTiles, missingUrls, styleExtras, saveLine, saveForTrip, saveSummary, tileJsonUrls, APP_CACHE, SAVED_CACHE, SAVE_AREAS, SHORTLIST, TILE_CAP, MEAL_LS, PICK_LS, CMP_LS, slotClosed, dayNote, earlyCard, glance, glossBare, showMealListFirst, sagaWalk, sagaLunchTight, sagaNote, sagaLunchOrder, SAGA_TOROKKO };
 })();
 
 /* 공통 선 아이콘 (24px, stroke). TripLib.icon("plane") → <svg> 문자열. 일정 데이터의 이모지는 iconFor 로 바꿈 */

@@ -105,7 +105,7 @@
   // 지도 영역: 사용자가 지도를 움직이면 그 안에 보이는 곳만 목록에 (S.bounds), 지도 위치는 S.mapView 로 유지
   const inView = (r) => !S.bounds || S.bounds.contains([r.lat, r.lng]);
   const night = minJ < 300, openLate = (r) => { const o = night && S.date === jst && !S.meal && openNow(r, jst, minJ); return !!o && (o.s === "open" || o.s === "soon"); }; // 새벽: 어젯밤부터 여는 집
-  const liveRank = (r) => { const o = openNow(r, jst, minJ); if (!o) return 2; return o.s === "closed" ? 3 : o.s === "later" ? 2 : bookKind(r) === "must" || TripLib.tooLate(r, jst, minJ, dist(H, r)) ? 1 : 0; };
+  const liveRank = (r) => { const o = openNow(r, jst, minJ); if (!o) return 2; if (TripLib.dayStatus(r, jst).s === "w") return 2; return o.s === "closed" ? 3 : o.s === "later" ? 2 : bookKind(r) === "must" || TripLib.tooLate(r, jst, minJ, dist(H, r)) ? 1 : 0; };
   const payPill = (r) => { const t = r.extra ? "" : TripLib.payBrief(r); return t ? `<span class="pill w">💴 ${esc(t)}</span>` : ""; };
   const visible = (r) => !(S.date && statusAt(r, S.date).s === "x" && !openLate(r)) && !(S.walk && bookKind(r) !== "walk") && !(S.lv && (r.legend_level || 0) < S.lv);
 
@@ -233,18 +233,20 @@
       html += `<div class="areabar"><span>${IC.pin} 지도에 보이는 <b>${n}곳</b>만 보는 중</span><button type="button" data-allarea>전체 보기</button></div>`;
     }
     let shown = 0;
+    const top = new Set(); // 맨 위 '지금 갈 수 있는 곳'에 나온 집은 아래 칸에서 뺀다
     if (S.date === jst && !S.meal && !myCat) { // 오늘 바로 갈 곳을 찾을 때: 지금 여는 집을 맨 위에 모은다
       const now = sortIts([...ITEMS, ...REST].filter((x) => ok(x.r) && liveRank(x.r) === 0)).slice(0, 8);
+      now.forEach((x) => top.add(x.r.id)); shown += now.length;
       if (now.length) html += `<div class="sec-h"><h2>🟢 지금 갈 수 있는 곳</h2><small>영업 중 · 호텔 근처</small></div><ul class="list card">${now.map(row).join("")}</ul>`;
     }
     if (S.cat !== "rest") showSecs.forEach((s) => {
-      const its = ITEMS.filter((x) => x.sec === s.k && ok(x.r));
+      const its = ITEMS.filter((x) => x.sec === s.k && ok(x.r) && !top.has(x.r.id));
       if (!its.length) return;
       shown += its.length;
       html += `<div class="sec-h"><h2>${esc(s.t.split(" · ")[0])}</h2><small>${esc(s.sub || "")}</small></div><ul class="list card">${sortIts(its).sort((a, b) => !!avoid(a.r) - !!avoid(b.r)).map(row).join("")}</ul>`;
     });
     if (S.cat === "rest" || S.cat === "all") {
-      const rs = sortIts(REST.filter((x) => ok(x.r)));
+      const rs = sortIts(REST.filter((x) => ok(x.r) && !top.has(x.r.id)));
       if (rs.length) {
         shown += rs.length;
         const lim = S.cat === "all" ? 6 : rs.length;

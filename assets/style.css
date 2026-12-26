@@ -375,7 +375,7 @@ body.nomap .modenote2 { display: none; }
   .chip.more { background: var(--card); }
   .viewtoggle { background: #f2eee6; color: #14120f; }
   /* 지도 팝업 안(흰 배경)은 밝은 색 그대로 */
-  .leaflet-popup-content-wrapper, .leaflet-popup-tip { background: var(--card); color: var(--ink); }
+  body .leaflet-popup-content-wrapper, body .leaflet-popup-tip { background: var(--card); color: var(--ink); }
 }
 .nw { white-space: nowrap; }
 @media (prefers-color-scheme: dark) { .pp .rs .rt { color: var(--muted); } .pp .rs a { color: var(--ink); } }

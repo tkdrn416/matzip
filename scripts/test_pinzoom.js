@@ -123,6 +123,11 @@ async function main() {
 
   async function settled() {
     await page.evaluate(() => window.MATZIP_SETTLE());
+    // 긴 목록은 앞쪽부터 나눠 그리므로, 다 그려질 때까지 기다렸다가 센다
+    await page.waitForFunction(() => {
+      const hit = document.getElementById("count").textContent.match(/화면 안 (\d+)곳/);
+      return !hit || +hit[1] === document.querySelectorAll("#list .item[data-id]").length;
+    }, { timeout: 10000 });
     let snap = await measure();
     if (snap.rowOut) {
       await page.evaluate(() => window.MATZIP_SETTLE());
