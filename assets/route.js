@@ -84,9 +84,9 @@
   function flags(r, w) { // 일정에 줄 얘기를 적어 두었으면(w) 일반 줄 표시는 뺀다
     const f = [];
     if (r.reservation === "필수") f.push("예약 필수"); else if (r.reservation === "권장") f.push("예약 권장");
-    if ((r.tags || []).includes("현금만")) f.push("현금만");
+    if (T.payBrief(r)) f.push(T.payBrief(r));
     if (r.wait && r.wait.level >= 2 && !/줄/.test(w || "")) f.push(r.wait.level === 3 ? "줄 45분+" : "줄 15~45분");
-    if (T.insideGate(r) && !/개찰구/.test(w || "")) f.push("개찰구 안");
+    if (T.gateNote(r) && !/개찰구|표 필요/.test(w || "")) f.push(T.gateNote(r));
     if (r.smoking === "흡연가능") f.push("담배 피우는 곳");
     return f;
   }
@@ -115,8 +115,9 @@
     // 비상용 가운데 맛집 지도에 있는 집은 가게 줄로: "줄이 길면 바로 여기: 가게" → 앞말은 표시로
     const inMap = (x) => x.id && BY && BY.get(x.id);
     const extraRows = !meal ? [] : (s.meal.extra || []).filter((x) => inMap(x) && !opts.some((o) => o.r.id === x.id)).map((x) => rowHtml(day, BY.get(x.id), at, T.walkMin(T.dist(s, BY.get(x.id))), kind, /: /.test(x.n) ? x.n.split(": ")[0] : "일정 후보", x.w || "", i));
-    const others = list.filter((x) => x.r.id !== pick).map((x) => [shut(x.r) ? 1 : 0, x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
-    const html = (xs) => xs.map((x) => rowHtml(day, x.r, at, x.walk, kind, "", "", i));
+    const snackW = new Map(((s.snack || {}).opts || []).map((o) => [o.id, o.w || ""]));
+    const others = list.filter((x) => x.r.id !== pick).map((x) => [shut(x.r) ? 2 : /표 필요/.test(T.gateNote(x.r)) ? 1 : snackW.has(x.r.id) ? -1 : 0, x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+    const html = (xs) => xs.map((x) => rowHtml(day, x.r, at, x.walk, kind, snackW.has(x.r.id) ? "간식 후보" : "", snackW.get(x.r.id) || "", i));
     const easy = others.filter((x) => !x.book && x.snack !== false), food = others.filter((x) => !x.book && x.snack === false), book = others.filter((x) => x.book);
     const shown = html(easy.slice(0, SHOW)), rest = html(easy.slice(SHOW));
     const n = optRows.length + extraRows.length + easy.length;

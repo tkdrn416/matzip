@@ -280,7 +280,7 @@ async function main() {
     };
   });
   assert.ok(shopLabel, "kyoto-009 label missing");
-  assert.strictEqual(shopLabel.text, "신푸쿠사이칸 (중화소바)");
+  assert.strictEqual(shopLabel.text, "신푸쿠사이칸 (간장 라멘)");
   assert.strictEqual(shopLabel.hide, false, JSON.stringify(shopLabel));
   assert.ok(shopLabel.d < 160, JSON.stringify(shopLabel));
   console.log("label", shopLabel.text, "offset", shopLabel.d.toFixed(0));

@@ -472,12 +472,12 @@
   // 12/27은 14:00 호텔 앞 택시 전 교토역 근처, 12/28은 사가노 10호 도착(13:56) 뒤 토롯코 사가역 근처.
   const NAMED = {
     "2026-12-27": {
-      ids: ["kyoto-167", "kyoto-169", "kyoto-009", "kyoto-175", "kyoto-174"],
+      ids: ["kyoto-167", "kyoto-169", "kyoto-009", "kyoto-175", "kyoto-174", "kyoto-278", "kyoto-281"],
       names: ["츠쿠모 우동", "모리타야(앱예약)", "신푸쿠사이칸", "도다이"],
       region: "kyoto", lat: 34.98535, lng: 135.75877, n: "교토역",
     },
     "2026-12-28": {
-      ids: ["kyoto-059", "kyoto-179", "kyoto-181", "kyoto-180", "kyoto-183", "kyoto-177", "kyoto-178", "kyoto-227", "kyoto-387", "kyoto-386", "kyoto-388"],
+      ids: ["kyoto-059", "kyoto-179", "kyoto-181", "kyoto-180", "kyoto-183", "kyoto-177", "kyoto-178", "kyoto-227", "kyoto-387", "kyoto-386", "kyoto-388", "kyoto-209", "kyoto-407"],
       names: ["아라시야마 다이젠", "사가 토후 이네", "아라시야마 요시다", "아라시야마 우동 오즈루"],
       region: "kyoto", lat: SAGA_TOROKKO.lat, lng: SAGA_TOROKKO.lng, n: "토롯코 사가",
     },
@@ -647,6 +647,24 @@
     "2026-12-31|lunch": ["osaka-300", "osaka-484", "osaka-439", "osaka-275", "osaka-095", "osaka-029", "osaka-280"],
   };
   const planned = (slot, id) => !!slot && (PLANNED[slot.date + "|" + slot.meal] || []).includes(id);
+  // 아침·저녁 전에 먼저 먹을 곳(eat)·간식 후보(data/itinerary.js 와 같아야 한다. test_itinerary 가 확인)
+  const PLANNED_LIGHT = {
+    breakfast: ["kyoto-045", "kyoto-166", "kyoto-167", "kyoto-210", "kyoto-407", "osaka-094", "osaka-277", "osaka-311", "osaka-441", "osaka-510", "osaka-696", "osaka-755"],
+    eat: ["osaka-053", "osaka-055", "osaka-087"],
+    snack: ["kyoto-007", "kyoto-014", "kyoto-018", "kyoto-058", "kyoto-190", "kyoto-193", "kyoto-194", "kyoto-195", "kyoto-197", "kyoto-198", "kyoto-212", "kyoto-213", "kyoto-393", "osaka-027", "osaka-038", "osaka-044", "osaka-061", "osaka-097", "osaka-102", "osaka-104", "osaka-245", "osaka-301", "osaka-302", "osaka-303", "osaka-304", "osaka-305", "osaka-306", "osaka-314", "osaka-315", "osaka-319", "osaka-324", "osaka-325", "osaka-326", "osaka-333", "osaka-701", "osaka-706"],
+  };
+  const PLAN_NEAR = 850; // 걸어서 11분 안
+  // 지금 있는 자리에서 가까운 일정 후보인가. 날짜가 아니라 자리로 본다: 늦어지거나 비로 29·30일 오후를 바꿔도 맞는다
+  function plannedHere(id, ds, min, meters) {
+    if (min == null) return false;
+    if (meters == null) return planned(slotNear(ds, min), id);
+    if (meters > PLAN_NEAR) return false;
+    const of = (kind) => Object.keys(PLANNED).some((k) => k.endsWith("|" + kind) && PLANNED[k].includes(id));
+    if (PLANNED_LIGHT.snack.includes(id)) return true;
+    if (min < 660) return PLANNED_LIGHT.breakfast.includes(id);
+    if (min >= 1050) return of("dinner") || PLANNED_LIGHT.eat.includes(id);
+    return mealHour(min, ds) && of("lunch");
+  }
   // 위치를 켜지 않았을 때 목록의 기준: 일정에서 그 시각에 있을 동네. [이때부터, 위도, 경도, 이름, 지역]
   const SPOTS = {
     "2026-12-27": [["00:00", 34.98535, 135.75877, "교토역", "kyoto"], ["14:10", 34.9943, 135.78444, "기요미즈데라", "kyoto"], ["15:30", 34.99657, 135.78098, "산넨자카", "kyoto"], ["16:30", 35.0036, 135.77826, "야사카 신사", "kyoto"], ["17:00", 35.00448, 135.77514, "기온", "kyoto"], ["18:00", 35.00385, 135.77125, "가모가와", "kyoto"], ["20:45", 34.988735, 135.759003, "교토 호텔", "kyoto"]],
@@ -1151,7 +1169,7 @@
   }
   // 여행용으로 저장: 사이트 파일은 앱 캐시에, 사진은 앱을 고쳐도 지우지 않는 저장 캐시에, 지도 타일은 타일 캐시에 담는다.
   // 상세계획과 여행 일정 두 페이지가 같이 쓴다. onTick(done, total) 로 진행을 알린다.
-  const APP_CACHE = "matzip-b373add55f"; // sw.js 의 CACHE 와 같아야 한다
+  const APP_CACHE = "matzip-58c18d5a90"; // sw.js 의 CACHE 와 같아야 한다
   const SAVED_CACHE = "matzip-saved-v1"; // sw.js 가 업데이트 때 지우지 않는다
   async function saveForTrip(opt) {
     const photos = [...new Set((opt && opt.photos) || [])];
@@ -1317,7 +1335,8 @@
   }
   // 밥때(점심 11~14시, 저녁 17:30~21시)에는 디저트·카페를 식사 뒤로
   // 점심은 14시까지. 12/28은 사가에서 14시에 먹으니 15시까지
-  const mealHour = (min, ds) => (min >= 660 && min < (ds === "2026-12-28" ? 900 : 840)) || (min >= 1050 && min < 1260);
+  // 12/28 점심은 토롯코에서 내린 14시라, 13시 전 대나무숲에서는 간식이 먼저다
+  const mealHour = (min, ds) => (ds === "2026-12-28" ? min >= 780 && min < 960 : min >= 660 && min < 840) || (min >= 1050 && min < 1260);
   // 지금과 가까운 끼니 칸(1시간 전~2시간 뒤). 일정에서 피하라고 한 집을 '지금' 목록에서도 뒤로 보낼 때 쓴다
   const slotNear = (ds, min) => MEAL_SLOTS.find((s) => s.date === ds && min >= toMin(s.time) - 60 && min <= toMin(s.time) + 120) || null;
   // 밥때에 뒤로 보낼 집: 빵집·시장 간식도 넣고, 나폴리탄·카레처럼 밥이 되는 킷사텐은 뺀다(동선 맛집과 같은 기준)
@@ -1329,9 +1348,16 @@
     const tb = r.tabelog_score ? Math.max(-1, Math.min(4, (r.tabelog_score - 3.4) * 8)) : 0;
     const lv = r.wait && r.wait.level;
     const unsure = unsureOn(r, ds) ? (ds >= "2026-12-31" ? 4 : dayStatus(r, ds).s === "w" ? 3 : 1.5) : 0; // 마지막 날은 안 여는 집이 많다. '연말연시 휴무'라고 적힌 집은 공지가 없는 집보다 더 뒤로
-    return (r.legend_level || 0) * 1.2 + Math.min(5, (r.evidence || []).length) * 0.3 + tb - (meters || 0) / 300 - (lv === 3 ? 3 : lv === 2 ? 1 : 0) - unsure;
+    return (r.legend_level || 0) * 1.2 + Math.min(5, (r.evidence || []).length) * 0.3 + tb - (meters || 0) / 300 - Math.max(0, (meters || 0) - 800) / 200 - (lv === 3 ? 3 : lv === 2 ? 1 : 0) - unsure;
   }
   // 개찰구 안이라 표나 입장권이 있어야 들어가는 집
+  // 표를 사야 들어가는 집. '개찰구 안'만 적으면 못 들어가는 줄 모른다
+  function gateNote(r) {
+    const t = [r.tips, r.why].filter(Boolean).join(" ");
+    if (/수족관 표가 있어야/.test(t)) return "수족관 표 필요";
+    if (!insideGate(r) && !/신칸센 개찰구 안/.test(t)) return "";
+    return /신칸센/.test(t) ? "신칸센 표 필요" : /입장권/.test(t) ? "개찰구 안 · 입장권 필요" : "개찰구 안";
+  }
   const insideGate = (r) => /개찰구 안(이라|쪽이라)|개찰구 안(에서|에 있|의 )/.test([r.tips, r.why].filter(Boolean).join(" ")) && !/개찰구 안에도/.test(r.tips || "");
   // 결제에서 막히는 집: 현금만 받거나 신용카드가 안 되는 곳
   // 구글맵 버튼: 어느 화면에서나 같은 파란색(nav.css .gmap). 사진·후기·영업 여부가 있는 가게 화면을 연다
@@ -1343,6 +1369,9 @@
     const t = [r.tips, r.why, r.hours_note, r.booking_note].filter(Boolean).join(" ");
     if (/(^|[.] )현금만 (받아요|돼요)|현금만\(/.test(t)) return "현금만";
     if (/카드(는|가)? ?(JCB·)?AMEX(·Diners)?만/.test(t)) return "비자·마스터 안 돼요"; // 한국에서 많이 쓰는 카드가 안 되는 집
+    if (/현금은 (안 [받되돼]|못)/.test(t)) return "현금 안 받아요";
+    if (/VISA는 없|비자는 (없|안)|카드는 (마스터|Master)만/.test(t)) return "비자 안 돼요";
+    if (/마스터(카드)?는 (없|안)|카드는 ?(VISA|비자)(·JCB)?만/.test(t)) return "마스터카드 안 돼요";
     if (/(^|[^통])카드(?:(?:·|와 |과 )(?:전자머니|전자화폐|교통카드|전자결제|QR(?: 결제)?))*(?:는|가|이|은|도)?\s*(?:모두 )?(?:안 [돼되]|불가)/.test(t) || /현금(이나|·| 또는) ?(PayPay|QR)/.test(t)) return "카드 안 돼요";
     return /점심은 현금만/.test(t) ? "점심은 현금만" : "";
   }
@@ -1398,6 +1427,7 @@
       const at = toMin(stopTime(s));
       near(s).forEach(({ r, walk }) => {
         if (pricey(r, s.meal.kind)) return;
+        if (/수족관 표/.test(gateNote(r))) return; // 표를 내고 들어간 사람만, 나오면 다시 못 들어간다
         if (s.meal.kind !== "breakfast" && snackShop(r)) return;
         const f = fits(s, r, at, 50, 30);
         if (!f) return;
@@ -1411,6 +1441,7 @@
       const at = toMin(stopTime(s));
       near(s).forEach(({ r, walk }) => {
         if (inMeal.has(r.id) || pricey(r)) return;
+        if (/수족관 표/.test(gateNote(r)) && !/가이유칸/.test(s.n)) return;
         const cur = best.get(r.id);
         if (cur && cur.walk <= walk) return;
         const f = fits(s, r, at, 30, 10);
@@ -1436,7 +1467,7 @@
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19 }).addTo(m);
     return false;
   }
-  window.TripLib = { eatStop, hungryPlace, readIds, readTrip, hashText, esc, W, WK, routeNear, stopTime, stopOpts, stopExtra, placeHref, linkAt, needBook, pricey, openChip, lastCall, timeLeft, tooLate, mealHour, slotNear, snackShop, unsureOn, nearScore, payBrief, gmapBtn, insideGate, hm, plainHours, judgeMin, leaveAt, changedCourse, avoidWhy, AVOID, PLANNED, planned, spotAt, setLate, soldOut, priceRange, mealPrice, baseLayer, canUseVectorMap, dist, walkMin, walkTxt, mTxt, md, dLabel, weekOf, closures, dayStatus, openNow, TRIP_DATES, CLOCK, MEAL_SLOTS, tripMarks, pointLine, pointJa, localPhone, yearEndUnconfirmed, mustBook, callTargets, callWhen, callSlot, callSentence, nextMeal, walkIn, openingCue, closedLabel, factsLine, chooseSlots, slotKey, slotByKey, slotOn, pickSlot, namedSlot, sweetShop, slotFocus, hereFilter, sectionKey, bestOpen, fillSlots, readMeal, writeMeal, activeMeal, ensureMeal, loadPicks, savePicks, sharePicks, applySharePicks, setPick, loadCmp, saveCmp, toggleCmp, cmpFull, commitCmp, priceBand, priceText, bookBand, slotCard, compareRows, placeMeal, orderStops, withMealStop, commitPick, legMinutes, tripTiles, missingUrls, styleExtras, saveLine, saveForTrip, saveSummary, tileJsonUrls, APP_CACHE, SAVED_CACHE, SAVE_AREAS, SHORTLIST, TILE_CAP, MEAL_LS, PICK_LS, CMP_LS, slotClosed, dayNote, earlyCard, glance, glossBare, showMealListFirst, sagaWalk, sagaLunchTight, sagaNote, sagaLunchOrder, SAGA_TOROKKO };
+  window.TripLib = { eatStop, hungryPlace, readIds, readTrip, hashText, esc, W, WK, routeNear, stopTime, stopOpts, stopExtra, placeHref, linkAt, needBook, pricey, openChip, lastCall, timeLeft, tooLate, mealHour, slotNear, snackShop, unsureOn, nearScore, payBrief, gmapBtn, insideGate, hm, plainHours, judgeMin, leaveAt, changedCourse, avoidWhy, AVOID, PLANNED, planned, PLANNED_LIGHT, plannedHere, gateNote, spotAt, setLate, soldOut, priceRange, mealPrice, baseLayer, canUseVectorMap, dist, walkMin, walkTxt, mTxt, md, dLabel, weekOf, closures, dayStatus, openNow, TRIP_DATES, CLOCK, MEAL_SLOTS, tripMarks, pointLine, pointJa, localPhone, yearEndUnconfirmed, mustBook, callTargets, callWhen, callSlot, callSentence, nextMeal, walkIn, openingCue, closedLabel, factsLine, chooseSlots, slotKey, slotByKey, slotOn, pickSlot, namedSlot, sweetShop, slotFocus, hereFilter, sectionKey, bestOpen, fillSlots, readMeal, writeMeal, activeMeal, ensureMeal, loadPicks, savePicks, sharePicks, applySharePicks, setPick, loadCmp, saveCmp, toggleCmp, cmpFull, commitCmp, priceBand, priceText, bookBand, slotCard, compareRows, placeMeal, orderStops, withMealStop, commitPick, legMinutes, tripTiles, missingUrls, styleExtras, saveLine, saveForTrip, saveSummary, tileJsonUrls, APP_CACHE, SAVED_CACHE, SAVE_AREAS, SHORTLIST, TILE_CAP, MEAL_LS, PICK_LS, CMP_LS, slotClosed, dayNote, earlyCard, glance, glossBare, showMealListFirst, sagaWalk, sagaLunchTight, sagaNote, sagaLunchOrder, SAGA_TOROKKO };
 })();
 
 /* 공통 선 아이콘 (24px, stroke). TripLib.icon("plane") → <svg> 문자열. 일정 데이터의 이모지는 iconFor 로 바꿈 */

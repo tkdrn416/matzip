@@ -287,9 +287,19 @@
     n = n.replace(/\s+\S{1,8}점$/g, "").trim();
     return n;
   }
+  // '새까만 간장 라멘'은 앞을 자르면 무슨 음식인지 사라진다. 들어가는 만큼 뒤의 말을 남기고, 가게만의 이름('마메모치')이 있으면 그걸 쓴다
+  function tailFood(text, n) {
+    const t = String(text || ""), own = t.match(/['‘]([^'’]{2,8})['’]/);
+    if ([...t].length <= n) return t.replace(/['‘’]/g, "");
+    if (own) return own[1];
+    const w = t.split(" ");
+    let out = w.pop();
+    while (w.length && [...(w[w.length - 1] + " " + out)].length <= n) out = w.pop() + " " + out;
+    return out.replace(/^\S+(은|는|린|인|긴|뺀) (?=\S)/, (m) => (/^(담은|없는|넣은|올린|얹은|찍는|찍어|뺀|만든|곁들인)/.test(m) ? "" : m));
+  }
   function mapLabelText(r) {
     const name = clipChars(shortShopName(r.name_ko), 10);
-    let dish = clipChars(specificFood(r.dish), 8);
+    let dish = clipChars(tailFood(specificFood(r.dish), 8), 8);
     if (dish && r.dish_unverified) dish += "?";
     if (name && dish) return name + " (" + dish + ")";
     return name || dish;
@@ -639,8 +649,8 @@
     if (wb) b.push(wb);
     if (r.booking_type && BOOK[r.booking_type]) b.push(`<span class="badge bk bk-${esc(r.booking_type)}${r.booking_type === "전화예약만" && walkInOk(r) ? " bk-walk" : ""}">${r.booking_type === "전화예약만" && walkInOk(r) ? "🚶" : BOOK[r.booking_type].emoji} ${esc(bookShort(r).replace("예약 없이 OK · 전화 예약 가능", "예약 없이 OK"))}${resLabel(r)}</span>`);
     const pay = window.TripLib && TripLib.payBrief ? TripLib.payBrief(r) : "";
-    const gate = window.TripLib && TripLib.insideGate && TripLib.insideGate(r) ? `<span class="badge pay">🎫 개찰구 안</span>` : "";
-    const v = window.TripLib && TripLib.planned ? viewTime() : null, plan = v && TripLib.planned(TripLib.slotNear(v.date, v.min), r.id) ? `<span class="badge plan">📌 일정 후보</span>` : "";
+    const gt = window.TripLib && TripLib.gateNote ? TripLib.gateNote(r) : "", gate = gt ? `<span class="badge pay">🎫 ${gt}</span>` : "";
+    const v = window.TripLib && TripLib.planned ? viewTime() : null, plan = v && TripLib.plannedHere(r.id, v.date, v.min, r._d) ? `<span class="badge plan">📌 일정 후보</span>` : "";
     return dist + plan + b.slice(0, 3).join("") + gate + (pay ? `<span class="badge pay">💴 ${esc(pay)}</span>` : "");
   }
   const telHref = (p) => "tel:" + String(p).replace(/[^+\d]/g, "");
@@ -1109,7 +1119,7 @@
     if (!s) return "";
     const c = TripLib.openChip(r, s.date, toMin(link && link.date === s.date ? link.time : s.time));
     const cls = { o: "st-open", u: "st-open", w: "st-warn", x: "st-off" }[c.c];
-    return `<div class="cst"><span class="badge ${cls}" title="${esc(c.tt)}">${esc(c.t)}</span>${(r.tags || []).includes("현금만") ? '<span class="badge">💴 현금만</span>' : ""}${r.reservation === "필수" ? '<span class="badge st-warn">예약 필수</span>' : ""}</div>`;
+    return `<div class="cst"><span class="badge ${cls}" title="${esc(c.tt)}">${esc(c.t)}</span>${TripLib.payBrief(r) ? `<span class="badge">💴 ${esc(TripLib.payBrief(r))}</span>` : ""}${r.reservation === "필수" ? '<span class="badge st-warn">예약 필수</span>' : ""}</div>`;
   }
   function foodText(r, withJa) {
     const g = window.TripLib ? TripLib.glance(r) : { gloss: "", yen: "" };
@@ -1666,7 +1676,7 @@
   // 지금(또는 고른 시각)에 갈 수 있는 정도: 0 바로 가능 · 1 나중에/예약제 · 2 오늘(그때) 안 됨
   function tierOf(r) {
     const tt = targetTime();
-    if (tt) { const st = planStatus(r); return st && st.s === "open" ? 0 : st && st.s === "off" ? 2 : 1; }
+    if (tt) { const st = planStatus(r); return st && st.s === "open" ? (r.reservation === "필수" ? 1 : 0) : st && st.s === "off" ? 2 : 1; }
     const st = openStatus(r);
     if (!st) return 1;
     if (["off", "closed", "lo"].includes(st.s)) return 2;
@@ -1720,7 +1730,16 @@
   // 가까운 순위 점수 + 일정에 적어 둔 그 끼니 후보면 가점
   function nearPts(r, meters) {
     const v = viewTime() || targetTime() || jstNow();
-    return TripLib.nearScore(r, meters, v.date) + (v.min != null && TripLib.planned(TripLib.slotNear(v.date, v.min), r.id) ? 3 : 0);
+    let p = TripLib.nearScore(r, meters, v.date) + (TripLib.plannedHere(r.id, v.date, v.min, meters) ? 3 : 0);
+    if (v.min != null && v.min < 660 && r.category === "이자카야·다치노미") p -= 4; // 아침에 24시간 술집이 위로 오지 않게
+    if (v.date === "2026-12-31" && v.min != null && v.min < 810 && r.wait && r.wait.level === 3) p -= 3; // 13시에 짐을 찾는 날
+    if (window.TripLib.gateNote(r).includes("표 필요")) p -= 3;
+    return p;
+  }
+  // 여행 중 아침(05:00~10:30)인데 목록은 점심 칸일 때: 아침집으로 한 번에 갈 수 있게
+  function morningNow() {
+    const n = jstNow(), m = mealNow();
+    return !!m && m.meal === "lunch" && m.date === n.date && n.min >= 300 && n.min < 630;
   }
   function planSpot() {
     const v = window.TripLib && TripLib.spotAt ? viewTime() : null, s = v && TripLib.spotAt(v.date, v.min);
@@ -2127,7 +2146,7 @@
     $("count").innerHTML = esc(nearN && nearN === rs.length ? `15분 안 ${nearN}곳` : state.inView && !listOnly() ? `화면 안 ${rs.length}곳` : nearN ? `15분 안 ${nearN}곳 · 모두 ${rs.length}곳` : `${rs.length}곳`)
       + (fav.size ? ` · <button type="button" class="favlink${state.favOnly ? " on" : ""}" data-act="favonly">♥ 찜 ${fav.size}${state.favOnly ? " ✓" : ""}</button>` : "")
       + (vis.size ? ` · 가봄 ${vis.size}` : "")
-      + (state.when && mealNow() && activeFilters().length && !state.favOnly && !state.q ? `<span class="mealwhy"> · ${esc(mealNow().label)}에 갈 만한 곳만 <button type="button" class="favlink" data-act="allplaces">전체 보기</button></span>` : "");
+      + (state.when && mealNow() && activeFilters().length && !state.favOnly && !state.q ? `<span class="mealwhy"> · ${esc(mealNow().label)}에 갈 만한 곳만 ${morningNow() ? '<button type="button" class="favlink" data-act="morning">🍳 아침집</button> ' : ""}<button type="button" class="favlink" data-act="allplaces">전체 보기</button></span>` : "");
     if (!rs.length) {
       const q = state.q ? state.q + (state.region !== "all" ? " " + D.regions[state.region].ko : "") : "";
       const gyuEmpty = "";
@@ -2610,6 +2629,7 @@
 
   // ------------------------------------------------------------------ events
   $("count").addEventListener("click", (e) => {
+    if (e.target.closest('[data-act="morning"]')) { const w = $("when"); if (w) { w.value = ""; w.dispatchEvent(new Event("change", { bubbles: true })); } return; }
     if (e.target.closest('[data-act="allplaces"]')) { clearFilters(); return; }
     if (!e.target.closest('[data-act="favonly"]')) return;
     state.favOnly = !state.favOnly;

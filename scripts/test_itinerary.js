@@ -183,4 +183,11 @@ assert.ok(og && fs.existsSync(og), "og:image " + og);
 // 모든 페이지 하단 탭에 여행 일정이 있다
 ["index.html", "near.html", "plan.html", "list.html", "hotels.html", "trip.html"].forEach((f) => assert.ok(fs.readFileSync(f, "utf8").includes('href="trip.html" class="gn-trip"'), f));
 
+{ // 아침·먼저 먹을 곳·간식 후보도 trip-lib 과 같아야 자리 가점과 📌 이 붙는다
+  const all = IT.days.flatMap((d) => d.stops), uniq = (xs) => [...new Set(xs.map((o) => o.id).filter(Boolean))].sort();
+  const of = (k) => all.filter((s) => s.meal && s.meal.kind === k).flatMap((s) => [...(s.meal.opts || []), ...(s.meal.extra || [])]);
+  assert.deepStrictEqual([...T.PLANNED_LIGHT.breakfast].sort(), uniq(of("breakfast")), "PLANNED_LIGHT 아침");
+  assert.deepStrictEqual([...T.PLANNED_LIGHT.eat].sort(), uniq(all.flatMap((s) => (s.eat || {}).opts || [])), "PLANNED_LIGHT eat");
+  assert.deepStrictEqual([...T.PLANNED_LIGHT.snack].sort(), uniq(all.flatMap((s) => [...((s.snack || {}).opts || []), ...((s.snack || {}).extra || [])])), "PLANNED_LIGHT 간식");
+}
 console.log(`itinerary ok ${IT.days.length} days ${stops} stops ${opts} options ${snacks.size} snacks ${mealSlots.size} meal slots`);

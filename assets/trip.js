@@ -299,7 +299,7 @@
     const thumb = file ? `<img class="th" src="${esc(file)}" alt="" loading="lazy">` : `<span class="th emo" aria-hidden="true">${emoji(r && r.category)}</span>`;
     return `<li class="opt${o.warn ? " warn" : ""}${mine ? " mine" : ""}"><a href="${esc(T.placeHref(o.id, day.d, T.hm(at), kind))}" title="맛집 지도에서 보기">${thumb}
       <span class="ot"><b>${esc(o.n)}</b><span class="oh"><span class="dish">${esc(dish)}</span>${chip ? `<span class="st ${chip.c}" title="${esc(chip.tt)}">${esc(chip.t)}</span>` : ""}</span>
-      <span class="meta">${mine ? '<span class="mine-tag">내가 고른 곳</span>' : ""}${walk != null ? `<span>${walk > 60 ? "걸어가기엔 멀어요" : `${m.near ? esc(m.near) + "에서 " : "걸어서 "}${walk}분`}</span>` : ""}${price ? `<span>${esc(price)}</span>` : ""}${r && (r.tags || []).includes("현금만") ? '<span class="cash">현금만</span>' : ""}${r && r.smoking === "흡연가능" ? "<span>담배 피우는 곳</span>" : ""}</span>${o.w ? `<span class="why">${telNw(esc(o.w))}</span>` : ""}</span></a></li>`;
+      <span class="meta">${mine ? '<span class="mine-tag">내가 고른 곳</span>' : ""}${walk != null ? `<span>${walk > 60 ? "걸어가기엔 멀어요" : `${m.near ? esc(m.near) + "에서 " : "걸어서 "}${walk}분`}</span>` : ""}${price ? `<span>${esc(price)}</span>` : ""}${r && TripLib.payBrief(r) ? `<span class="cash">${esc(TripLib.payBrief(r))}</span>` : ""}${r && r.smoking === "흡연가능" ? "<span>담배 피우는 곳</span>" : ""}</span>${o.w ? `<span class="why">${telNw(esc(o.w))}</span>` : ""}</span></a></li>`;
   }
   // 후보 밖의 근처 맛집은 '동선 맛집' 탭에서 — 여기엔 개수와 링크만 (같은 계산: TripLib.routeNear, 걸어서 10분)
   const nearCache = new Map();
