@@ -4732,7 +4732,7 @@ Tabelog Award Silver 5년 연속(2022~2026), 타베로그 4.46. 비장탄으로 
 - 🍴 쌀가루 쿠시카츠 (米粉の串カツ) · 도테야키 (どて焼)
 - 쌀가루 쿠시카츠(米粉の串カツ), 도테야키
 - 가격: 점심 1,000~1,999엔 · 저녁 2,000~2,999엔(타베로그)
-- 영업 월~금 11:30-22:30 / 토·일 11:00-22:30 / 휴무 정해진 쉬는 날을 찾지 못했어요
+- 영업 월~금 11:30-22:30 / 토·일 11:00-22:30 / 휴무 연중무휴
 - 💡 금요일 저녁, 주말, 연말연시에는 예약을 받지 않고 온 순서대로 앉아요. 마지막 주문은 22시예요. 50석이고 카드 돼요.
 - 🚃 난바역에서 201m
 - [구글 지도](https://www.google.com/maps/search/?api=1&query=%E4%B8%B2%E3%82%AB%E3%83%84%E3%81%95%E3%81%8F%E3%82%89%20%E5%8D%97%E6%B5%B7%E9%9B%A3%E6%B3%A2%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A23-1-18) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E4%B8%B2%E3%82%AB%E3%83%84%E3%81%95%E3%81%8F%E3%82%89%20%E5%8D%97%E6%B5%B7%E9%9B%A3%E6%B3%A2%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A23-1-18) · [타베로그](https://tabelog.com/kr/osaka/A2701/A270202/27064322/) · [유튜브](https://www.youtube.com/results?search_query=%EC%BF%A0%EC%8B%9C%EC%B9%B4%EC%B8%A0%20%EC%82%AC%EC%BF%A0%EB%9D%BC%20%EB%82%9C%EC%B9%B4%EC%9D%B4%20%EB%82%9C%EB%B0%94%EC%A0%90%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91)
@@ -6295,7 +6295,7 @@ A5 우설 뿌리를 두툼하게 썬 '토로탄'이 간판인 난바의 와규 �
 - 🍴 함바그 (ハンバーグ) · 게살 크림고로케 (カニクリームコロッケ)
 - 함바그(ハンバーグ), 게살 크림고로케(カニクリームコロッケ)
 - 가격: 1,000~1,999엔(타베로그)
-- 영업 매일 11:00-22:00 / 휴무 정해진 쉬는 날을 찾지 못했어요
+- 영업 매일 11:00-22:00 / 휴무 부정기(난바워크 휴관일)
 - 💡 마지막 주문은 21시예요. 줄을 서 있는 동안 주문을 받아서 앉으면 음식이 빨리 나와요. 30석이고 예약은 받지 않아요. 카드·교통카드·QR 돼요.
 - 🚃 오사카난바역에서 75m
 - [구글 지도](https://www.google.com/maps/search/?api=1&query=%E3%82%B0%E3%83%AA%E3%83%AB%20%E3%81%B6%E3%81%A9%E3%81%86%E4%BA%AD%20%E3%81%AA%E3%82%93%E3%81%B0%E3%82%A6%E3%82%A9%E3%83%BC%E3%82%AF%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A22) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%82%B0%E3%83%AA%E3%83%AB%20%E3%81%B6%E3%81%A9%E3%81%86%E4%BA%AD%20%E3%81%AA%E3%82%93%E3%81%B0%E3%82%A6%E3%82%A9%E3%83%BC%E3%82%AF%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A22) · [타베로그](https://tabelog.com/kr/osaka/A2701/A270202/27128021/) · [유튜브](https://www.youtube.com/results?search_query=%EA%B7%B8%EB%A6%B4%20%EB%B6%80%EB%8F%84%ED%85%8C%EC%9D%B4%20%EB%82%9C%EB%B0%94%EC%9B%8C%ED%81%AC%EC%A0%90%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91)
@@ -10702,7 +10702,7 @@ Tabelog Award 2026 Bronze, 돈카츠 백명점 2회(2024·2026), 타베로그 4.
 - 🍴 가스우동 (かすうどん) · 토로로곤부 우동
 - 가스우동(かすうどん), 토로로곤부 우동
 - 가격: ~999엔(타베로그)
-- 영업 매일 08:00-19:30 / 휴무 정해진 쉬는 날을 찾지 못했어요
+- 영업 매일 08:00-19:30 / 휴무 연중무휴
 - 💡 19시가 마지막 주문이에요. 저녁 먹기 전 요기로 딱 좋아요. 의자가 있는 카운터뿐이에요. 현금만 받아요.
 - 🚃 도부쓰엔마에역에서 301m
 - [구글 지도](https://www.google.com/maps/search/?api=1&query=%E3%81%8B%E3%81%99%E3%81%86%E3%81%A9%E3%82%93%20%E6%96%B0%E4%B8%96%E7%95%8C%E3%81%82%E3%81%B6%E3%82%89%E3%82%84%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E6%81%B5%E7%BE%8E%E9%A0%88%E6%9D%B13-1-15) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%81%8B%E3%81%99%E3%81%86%E3%81%A9%E3%82%93%20%E6%96%B0%E4%B8%96%E7%95%8C%E3%81%82%E3%81%B6%E3%82%89%E3%82%84%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E6%81%B5%E7%BE%8E%E9%A0%88%E6%9D%B13-1-15) · [타베로그](https://tabelog.com/kr/osaka/A2701/A270206/27092428/) · [유튜브](https://www.youtube.com/results?search_query=%EA%B0%80%EC%8A%A4%EC%9A%B0%EB%8F%99%20%EC%8B%A0%EC%84%B8%EC%B9%B4%EC%9D%B4%20%EC%95%84%EB%B6%80%EB%9D%BC%EC%95%BC%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91)
@@ -12370,7 +12370,7 @@ JR 쓰루하시역 1분, 야키니쿠 성지 쓰루하시를 대표하는 120석
 - 🍴 천엽 회 · 모츠나베
 - 천엽 회, 족발, 마파두부 전골, 호르몬 스튜
 - 가격: 저녁 3,000~3,999엔 · 낮 ~999엔 (타베로그)
-- 영업 월~금 10:00-23:00 / 토·공휴일 17:00-23:00 / 휴무 일요일
+- 영업 월~금 10:00-23:00 / 토·공휴일 17:00-23:00 / 휴무 일요일, 12/24, 12/31~1/1
 - 💡 나폴리탄은 낮 메뉴라 평일 점심에 가야 해요(토요일·공휴일은 17시부터 밤 영업만, 일요일은 휴무). 모닝·런치 정식은 현금만 받아요. 단골은 양이 많은 400g짜리 나폴리탄을 추천해요.
 - 🚃 아베노역 7번 출구 직결 (약 70m)
 - [구글 지도](https://maps.google.com/?cid=6318119466622749534) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E5%96%AB%E8%8C%B6%E3%81%BF%E3%81%8B%E3%82%93%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E9%98%BF%E5%80%8D%E9%87%8E%E5%8C%BA%E9%98%BF%E5%80%8D%E9%87%8E%E7%AD%8B3-10-1) · [타베로그](https://tabelog.com/kr/osaka/A2701/A270203/27133984/) · [유튜브](https://www.youtube.com/results?search_query=%ED%82%B7%EC%82%AC%20%EB%AF%B8%EC%B9%B8%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91)
