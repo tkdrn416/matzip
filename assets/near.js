@@ -37,6 +37,7 @@
     if (S.sort === "lv") a.sort((x, y) => (y.r.legend_level || 0) - (x.r.legend_level || 0) || sc(y.r) - sc(x.r));
     else if (S.sort === "dist") a.sort((x, y) => dist(H, x.r) - dist(H, y.r));
     else if (S.sort === "score") a.sort((x, y) => sc(y.r) - sc(x.r));
+    if (night) a.sort((x, y) => openLate(y.r) - openLate(x.r)); // 새벽에는 지금 여는 집부터
     return a;
   }
   let H = null, ITEMS = [], REST = [], SECS = [];
@@ -103,7 +104,8 @@
   }
   // 지도 영역: 사용자가 지도를 움직이면 그 안에 보이는 곳만 목록에 (S.bounds), 지도 위치는 S.mapView 로 유지
   const inView = (r) => !S.bounds || S.bounds.contains([r.lat, r.lng]);
-  const visible = (r) => !(S.date && statusAt(r, S.date).s === "x") && !(S.walk && bookKind(r) !== "walk") && !(S.lv && (r.legend_level || 0) < S.lv);
+  const night = minJ < 300, openLate = (r) => { const o = night && S.date === jst && !S.meal && openNow(r, jst, minJ); return !!o && (o.s === "open" || o.s === "soon"); }; // 새벽: 어젯밤부터 여는 집
+  const visible = (r) => !(S.date && statusAt(r, S.date).s === "x" && !openLate(r)) && !(S.walk && bookKind(r) !== "walk") && !(S.lv && (r.legend_level || 0) < S.lv);
 
   // ---------- 데이터 준비
   // 고른 끼니가 이 호텔에 묵는 날이 아니면(오사카 탭에서 12/27 교토 점심) 기준으로 쓰지 않는다
@@ -193,7 +195,7 @@
   function mealCat(h) {
     const has = (k) => h.sections.some((s) => s.k === k);
     if ((hourJ >= 16 || (jst < h.ci && /저녁/.test((h.days[0] || {}).t || ""))) && has("dinner")) return "dinner";
-    if (hourJ < 5) return has("bar") ? "bar" : has("ramen") ? "ramen" : "all";
+    if (hourJ < 5) return ["bar", "ramen"].find((k) => has(k) && ITEMS.some((x) => x.sec === k && openLate(x.r))) || "rest";
     if (hourJ < 10 && has("morning")) return "morning";
     return "all";
   }

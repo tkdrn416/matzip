@@ -229,9 +229,10 @@
   function openNow(r, ds, min) {
     // 전날 밤 자정 넘어 이어지는 영업(예: 18:00-26:00)이 먼저 — 오늘이 휴무여도 새벽엔 아직 열려 있다
     const y = dayStatus(r, prevDay(ds));
-    const late = y.s !== "x" && y.s !== "q" && (y.spans || []).find((p) => toMin(p[1]) > 1440 && min < toMin(p[1]) - 1440);
+    const los = y.hit ? [y.hitLo] : (r.lo_week || {})[W[md(prevDay(ds)).w]] || [], end = (i) => toMin(los[i] || y.spans[i][1]); // 주문이 끝났으면 문이 열려 있어도 여는 곳이 아니다
+    const li = y.s !== "x" && y.s !== "q" ? (y.spans || []).findIndex((p, i) => toMin(p[1]) > 1440 && min + 1440 < end(i)) : -1, late = li >= 0;
     const st = late ? y : dayStatus(r, ds);
-    const o = late ? { s: "open", t: `영업 중 · ${hm(toMin(late[1]))}까지` } : openNow0(r, ds, min, st);
+    const o = late ? { s: "open", t: `영업 중 · ${los[li] ? "주문 " : ""}${hm(end(li))}까지` } : openNow0(r, ds, min, st);
     if (o && o.s !== "closed") {
       if (st.s === "w") o.t += " · ⚠ 연말 휴무일 수도";
       else if (st.u) o.t += " · 평소 시간";
@@ -817,16 +818,17 @@
     return slot.date === now.date && now.min != null && toMin(slot.time) < now.min;
   }
   // 끼니 시각이 막 지났으면 다음 날이 아니라 '지금 여는 곳'을 본다. 점심은 1시간, 저녁은 새벽까지(자리가 없거나 야식일 때).
+  const boat13 = () => { try { return localStorage.getItem("matzip:boat13") === "1"; } catch (e) { return false; } }; // 13시 배를 먼저 타면 점심이 13:50~14:40
   function stillHungry(now) {
     if (!now || !now.date || now.min == null) return null;
     if (now.min < 300) { const i = TRIP_DATES.indexOf(now.date); return i > 0 ? MEAL_SLOTS.find((s) => s.date === TRIP_DATES[i - 1] && s.meal === "dinner") : null; }
-    return MEAL_SLOTS.filter((s) => s.date === now.date && !(s.date === "2026-12-31" && s.meal === "dinner") && now.min >= toMin(s.time) && (s.meal === "dinner" || now.min < toMin(s.time) + (s.date === "2026-12-31" ? 140 : 60))).pop() || null;
+    return MEAL_SLOTS.filter((s) => s.date === now.date && !(s.date === "2026-12-31" && s.meal === "dinner") && now.min >= toMin(s.time) && (s.meal === "dinner" || now.min < toMin(s.time) + (s.date === "2026-12-31" ? 140 : s.date === "2026-12-29" && boat13() ? 125 : 60))).pop() || null;
   }
   // 그때 볼 동네: 식사 시각에서 1시간 반까지는 밥 먹기로 한 곳, 그 뒤로는 그날 밤 숙소
   function hungryPlace(store, now) {
     const s = readMeal(store).kind === "now" ? null : stillHungry(now);
     if (!s) return null;
-    return slotFocus(now.date === s.date && now.min < toMin(s.time) + 90 ? s : { hotel: s.hotel });
+    return slotFocus(now.date === s.date && now.min < toMin(s.time) + (s.date === "2026-12-29" && s.meal === "lunch" && boat13() ? 125 : 90) ? s : { hotel: s.hotel });
   }
   // 마지막 점심이 지나면(12/31 11:45~) 저녁은 공항이다. 저녁 칸 대신 '지금 여는 곳'
   const tripOver = (now) => !!(now && now.date && (now.date > "2026-12-31" || (now.date === "2026-12-31" && now.min != null && now.min > toMin("11:45"))));
@@ -1113,7 +1115,7 @@
   }
   // 여행용으로 저장: 사이트 파일은 앱 캐시에, 사진은 앱을 고쳐도 지우지 않는 저장 캐시에, 지도 타일은 타일 캐시에 담는다.
   // 상세계획과 여행 일정 두 페이지가 같이 쓴다. onTick(done, total) 로 진행을 알린다.
-  const APP_CACHE = "matzip-3374ca6b60"; // sw.js 의 CACHE 와 같아야 한다
+  const APP_CACHE = "matzip-4871dacaac"; // sw.js 의 CACHE 와 같아야 한다
   const SAVED_CACHE = "matzip-saved-v1"; // sw.js 가 업데이트 때 지우지 않는다
   async function saveForTrip(opt) {
     const photos = [...new Set((opt && opt.photos) || [])];

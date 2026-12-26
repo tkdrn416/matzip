@@ -371,6 +371,8 @@
     if (swap && !picked.airport) {
       notes = [{i:"⚠️",h:esc(picked.limit)},{i:"📸",h:esc(picked.tip)}];
     }
+    // 일정 화면에서 '13시 배를 먼저'로 바꿔 뒀으면 여기에도 알려 준다
+    if (day.d === "2026-12-29" && !picked && ls.get("matzip:boat13", 0) === 1) notes = [{ i: "🚢", h: "<b>일정에서 13시 배를 먼저 타는 순서로 바꿔 뒀어요</b> — 배 13:00~13:45 → 점심 13:50~14:40. 아래 12:45 점심·14:00 유람선 대신 이 순서로 보세요" }].concat(notes);
     if (picked?.id === "airport") notes = notes.filter(it => it.i !== "🎍");
     $("main").innerHTML = `
       <section class="dayhero ${cityOf(day)}">

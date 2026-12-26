@@ -1695,7 +1695,7 @@
     // 1만엔 이하만 볼 때도 점심이 싼 집, 이름으로 찾은 집, 찜, 일정 후보는 남긴다
     const mealKind = (mealNow() || {}).meal;
     // '갈 만한 곳만' 볼 때는 일정에서 그 끼니에 피하라고 한 집을 뺀다(이름으로 찾거나 찜한 집은 까닭과 함께 보인다)
-    const skip = state.openNow && !state.favOnly && !terms.length ? mealNow() : null;
+    const skip = state.openNow && state.when && !state.favOnly && !terms.length ? mealNow() : null;
     const cheapOk = (r) => isCheap() && (!r.price_level || state.favOnly || (state.onlyIds && state.onlyIds.has(r.id)) || (window.TripLib && !TripLib.pricey(r, mealKind))
       || (terms.length && terms.every((t) => norm([r.name_ko, r.name_ja, r.name_en].filter(Boolean).join(" ")).includes(t))));
     let out = R.filter((r) => r.id === state.linked || // 링크로 연 가게는 필터에 걸려도 보인다
@@ -2050,7 +2050,7 @@
     $("count").innerHTML = esc(state.inView && !listOnly() ? `화면 안 ${rs.length}곳` : nearN != null ? `15분 안 ${nearN}곳` : `${rs.length}곳`)
       + (fav.size ? ` · <button type="button" class="favlink${state.favOnly ? " on" : ""}" data-act="favonly">♥ 찜 ${fav.size}${state.favOnly ? " ✓" : ""}</button>` : "")
       + (vis.size ? ` · 가봄 ${vis.size}` : "")
-      + (mealNow() && activeFilters().length && !state.favOnly && !state.q ? `<span class="mealwhy"> · ${esc(mealNow().label)}에 갈 만한 곳만 <button type="button" class="favlink" data-act="allplaces">전체 보기</button></span>` : "");
+      + (state.when && mealNow() && activeFilters().length && !state.favOnly && !state.q ? `<span class="mealwhy"> · ${esc(mealNow().label)}에 갈 만한 곳만 <button type="button" class="favlink" data-act="allplaces">전체 보기</button></span>` : "");
     if (!rs.length) {
       const q = state.q ? state.q + (state.region !== "all" ? " " + D.regions[state.region].ko : "") : "";
       const gyuEmpty = qNorm.includes("규카츠") ? "규카츠 전문점은 없고, 비프카츠가 있는 곳만 있어요.<br>" : "";
@@ -2559,12 +2559,13 @@
     if (btn) handleAct(btn);
   });
 
-  let qTimer, mealFree = false;
+  let qTimer, lmTimer, mealFree = false;
   $("q").addEventListener("input", (e) => {
-    clearTimeout(qTimer);
+    clearTimeout(qTimer); clearTimeout(lmTimer);
+    // 장소로 옮기면 검색칸을 비우므로, 이름을 다 칠 때까지(0.9초) 기다린다
+    lmTimer = setTimeout(() => { const v = e.target.value.trim(); if (v) landmarkSearch(v); }, 900);
     qTimer = setTimeout(() => {
       state.q = e.target.value.trim();
-      if (state.q && landmarkSearch(state.q)) return;
       if (state.q && !mealFree && mealListShort()) { // 끼니 추천 5곳 안에서만 찾으면 DB 에 있는 집도 '0곳'이 된다 → 처음 찾을 때 한 번 조건을 푼다
         mealFree = true;
         const v = e.target.value;
@@ -2678,7 +2679,7 @@
     Object.assign(state, { q: "", region: "all", level: 0, favOnly: false, hideVisited: false, openNow: false, easyWait: false, noSmoke: false, strong: false, me: null, sort: "level", tripDay: null, onlyIds: null, savory: false, walkM: 0, anchor: null, pinName: "" });
     $("sort").value = "level";
     state.cats.clear(); state.prices.clear(); state.books.clear(); state.areas.clear(); $("q").value = "";
-    if (watchId !== null) stopLocate();
+    if (watchId !== null || refMarker) stopLocate();
     update(true);
   });
 
@@ -2732,10 +2733,13 @@
   }
   // 지금 서 있는 곳이나 찾은 장소를 볼 때: 자동으로 잡힌 '다음 끼니'(오후 2시에 저녁 7시 45분)가 아니라 지금 여는 곳을 본다.
   // 다른 날을 미리 보는 중이거나, 일정에서 온 링크거나, 끼니가 코앞(75분 안)이면 그 시각 그대로.
-  function useNow() {
+  function useNow(planned) {
     clearPin(); state.region = "all"; state.areas.clear();
     const tt = targetTime(), now = jstNow();
-    if (link || !tt || !tt.time || tt.date !== now.date || toMin(tt.time) - now.min <= 75) return false;
+    if (!tt || !tt.time || tt.date > now.date) return false;
+    const left = tt.date < now.date ? -1 : toMin(tt.time) - now.min; // 지난 끼니·지난 일정 시각이면 음수 → 지금으로
+    if (left >= 0 && (left <= 75 || (link && planned))) return false;
+    link = null;
     state.when = ""; if ($("when")) $("when").value = "";
     state.openNow = true;
     return true;
@@ -2905,10 +2909,10 @@
   });
   // 기준점(관광지·지도에서 고른 곳) 근처 추천
   let refName = "";
-  function setRefPoint(ll, label) {
+  function setRefPoint(ll, label, planned) {
     if (mealListShort()) clearFilters(); // 처음에 켜진 끼니 추천(호텔 둘레 5곳)이 남으면 어디를 골라도 그 5곳만 나온다
     if (watchId !== null) stopLocate();
-    useNow();
+    useNow(planned);
     refName = label;
     if (refMarker) map.removeLayer(refMarker);
     if (!NOMAP) refMarker = L.marker(ll, { icon: L.divIcon({ className: "", html: `<div class="ref-pin">📍</div><span class="stop-lbl">${esc(label)}</span>`, iconSize: [30, 30], iconAnchor: [15, 28] }), zIndexOffset: 1500 }).addTo(map);
@@ -2986,7 +2990,16 @@
     ids.forEach((id) => { const m = markers.get(id), r = R.find((x) => x.id === id); if (m && r) m.setIcon(pinIcon(r)); });
     update();
   }
-  window.addEventListener("pageshow", (e) => { if (e.persisted) { resync(); renderList(current); } }); // 뒤로 가기로 그대로 되살아난 화면
+  // 켜 둔 화면으로 돌아왔는데 보던 끼니가 지났으면 새로 연 것과 같은 끼니로 맞춘다
+  function rollMeal() {
+    const tt = !link && state.when && targetTime(), now = jstNow();
+    if (!tt || !tt.time || tt.date > now.date || (tt.date === now.date && toMin(tt.time) >= now.min)) return;
+    if (state.me) { useNow(); update(); return; }
+    if (!window.TripLib || ($("pcard") && !$("pcard").hidden)) return;
+    const meal = bootMeal(); applySlot(meal); applyHere(meal); update();
+  }
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) rollMeal(); });
+  window.addEventListener("pageshow", (e) => { if (e.persisted) { resync(); rollMeal(); renderList(current); } }); // 뒤로 가기로 그대로 되살아난 화면
   window.addEventListener("storage", (e) => { if (!e.key || [LS.fav, LS.vis, TRIP_LS].includes(e.key)) resync(); });
   const LM = window.MATZIP_LANDMARKS || [];
   const dm = (a, b) => { const dy = (a.lat - b.lat) * 111000, dx = (a.lng - b.lng) * 111000 * Math.cos((a.lat * Math.PI) / 180); return Math.hypot(dx, dy); };
@@ -3367,7 +3380,7 @@
   if ($("tripBtn")) $("tripBtn").addEventListener("click", openTrip);
 
   // 관광지 이름으로 검색하면 그 근처 맛집 (식당 이름에 안 걸릴 때만)
-  const LM_ALIAS = { 청수사: "기요미즈데라", 텐포잔: "가이유칸", 덴포잔: "가이유칸", 덴노지: "덴노지역", 텐노지: "덴노지역", 코리아타운: "쓰루하시역", 츠루하시: "쓰루하시역", 사천왕사: "시텐노지", 건인사: "겐닌지", 지온원: "지온인", 남선사: "난젠지", 신세계: "신세카이", 도톰보리: "도톤보리", 도돈보리: "도톤보리", 남바: "난바역", 난바: "난바역", 카이유칸: "가이유칸", 토게츠교: "도게츠교", 토게츠쿄: "도게츠교", 도게츠쿄: "도게츠교", 쿄토역: "교토역", 카모가와: "가모가와", 시조대교: "가모가와", 토롯코역: "토롯코 사가역", 토롯코: "토롯코 사가역", 잔잔: "잔잔요코초", 쟌쟌요코초: "잔잔요코초", 텐시바: "덴시바", 루쿠아사우스: "루쿠아 사우스", 링크스: "링크스 우메다", 요도바시: "링크스 우메다", 도구야스지: "센니치마에 도구야스지", 그레이스리: "그레이스리 오사카 난바", 다이와로이넷: "다이와 로이넷 교토역 앞", 동물원앞역: "도부쓰엔마에역", 도부츠엔마에역: "도부쓰엔마에역", 우메다역: "오사카역", 호젠지: "호젠지 요코초", 산넨자카: "산넨자카", 니넨자카: "니넨자카", 용안사: "료안지", 인화사: "닌나지", 동복사: "도후쿠지", 토후쿠지: "도후쿠지", 북야천만궁: "기타노 텐만구", 하압신사: "시모가모 신사", 이조성: "니조성", 교토타워: "교토역", 산쥬산겐도: "산주산겐도", 삼십삼간당: "산주산겐도", 철도박물관: "교토 철도박물관", 천룡사: "텐류지", 덴류지: "텐류지", 귀선신사: "기후네 신사", 키부네: "기후네 신사", 동사: "도지", 키타하마: "기타하마역", 쿄바시: "교바시역", 텐마: "덴마역", 키요미즈: "기요미즈데라", 동대사: "도다이지", 대불: "도다이지", 춘일대사: "가스가", 이나리: "후시미 이나리", 복견도하: "후시미 이나리", 천본도리이: "후시미 이나리",
+  const LM_ALIAS = { "토롯코 가메오카": "토롯코 가메오카역", トロッコ亀岡: "토롯코 가메오카역", 서쪽선착장: "덴포잔 서쪽 선착장", 유람선: "덴포잔 서쪽 선착장", 산타마리아: "덴포잔 서쪽 선착장", 간사이공항: "간사이공항역", 関西空港: "간사이공항역", 関西国際空港: "간사이공항역", 三年坂: "산넨자카", 二年坂: "산넨자카", 心斎橋: "신사이바시", なんば駅: "난바역", 天保山: "가이유칸", あべのハルカス: "아베노 하루카스", 청수사: "기요미즈데라", 텐포잔: "가이유칸", 덴포잔: "가이유칸", 덴노지: "덴노지역", 텐노지: "덴노지역", 코리아타운: "쓰루하시역", 츠루하시: "쓰루하시역", 사천왕사: "시텐노지", 건인사: "겐닌지", 지온원: "지온인", 남선사: "난젠지", 신세계: "신세카이", 도톰보리: "도톤보리", 도돈보리: "도톤보리", 남바: "난바역", 난바: "난바역", 카이유칸: "가이유칸", 토게츠교: "도게츠교", 토게츠쿄: "도게츠교", 도게츠쿄: "도게츠교", 쿄토역: "교토역", 카모가와: "가모가와", 시조대교: "가모가와", 토롯코역: "토롯코 사가역", 토롯코: "토롯코 사가역", 잔잔: "잔잔요코초", 쟌쟌요코초: "잔잔요코초", 텐시바: "덴시바", 루쿠아사우스: "루쿠아 사우스", 링크스: "링크스 우메다", 요도바시: "링크스 우메다", 도구야스지: "센니치마에 도구야스지", 그레이스리: "그레이스리 오사카 난바", 다이와로이넷: "다이와 로이넷 교토역 앞", 동물원앞역: "도부쓰엔마에역", 도부츠엔마에역: "도부쓰엔마에역", 우메다역: "오사카역", 호젠지: "호젠지 요코초", 산넨자카: "산넨자카", 니넨자카: "니넨자카", 용안사: "료안지", 인화사: "닌나지", 동복사: "도후쿠지", 토후쿠지: "도후쿠지", 북야천만궁: "기타노 텐만구", 하압신사: "시모가모 신사", 이조성: "니조성", 교토타워: "교토역", 산쥬산겐도: "산주산겐도", 삼십삼간당: "산주산겐도", 철도박물관: "교토 철도박물관", 천룡사: "텐류지", 덴류지: "텐류지", 귀선신사: "기후네 신사", 키부네: "기후네 신사", 동사: "도지", 키타하마: "기타하마역", 쿄바시: "교바시역", 텐마: "덴마역", 키요미즈: "기요미즈데라", 동대사: "도다이지", 대불: "도다이지", 춘일대사: "가스가", 이나리: "후시미 이나리", 복견도하: "후시미 이나리", 천본도리이: "후시미 이나리",
     "오사카 성": "오사카성", 천수각: "오사카성", 글리코: "도톤보리", 통천각: "신세카이", 츠텐카쿠: "신세카이", 하루카스: "아베노 하루카스", 유니버설: "유니버설", usj: "유니버설", 해유관: "가이유칸",
     대나무숲: "대나무숲", 치쿠린: "대나무숲", 도월교: "도게츠교", 금각: "금각사", 은각: "은각사", 니조: "니조성", 이진칸: "기타노 이진칸", 차이나타운: "난킨마치", 사슴: "나라공원", 고쇼: "교토 고쇼", 평등원: "뵤도인", 하나미코지: "하나미코지" };
   function landmarkSearch(q) {
@@ -3387,6 +3400,7 @@
     }
     // 가게 이름을 그대로 쳤으면(도톤보리 이마이 본점, 런던 티룸 도지마 본점) 그 가게를 보여 준다
     if (nq.length >= 4 && R.some((r) => [r.name_ko, r.name_ja].some((n) => n && flat(n).includes(nq)))) return false;
+    if (nq.length >= 3 && R.some((r) => [r.name_ko, r.name_ja].some((n) => n && flat(n).startsWith(nq)))) return false;
     const textHits = R.filter((r) => TEXT.get(r.id).includes(norm(q))).length;
     if (textHits >= 3) return false;
     const key = Object.keys(LM_ALIAS).find((k) => nq.includes(flat(k)));
@@ -3542,7 +3556,7 @@
     history.replaceState(null, "", location.pathname + location.search);
     let nm = "고른 곳"; try { nm = decodeURIComponent(nearM[3] || "") || nm; } catch (e) { /* */ }
     // 예전에 걸어 둔 필터(지금 영업 등)가 남아 있으면 숙소 근처가 덜 보이므로 풀고 시작
-    setTimeout(() => { if (activeFilters().length) { const keep = [...state.prices]; clearFilters(); keep.forEach((x) => state.prices.add(x)); } if (link) state.openNow = true; setRefPoint(L.latLng(+nearM[1], +nearM[2]), nm.slice(0, 30)); }, 350);
+    setTimeout(() => { if (activeFilters().length) { const keep = [...state.prices]; clearFilters(); keep.forEach((x) => state.prices.add(x)); } if (link) state.openNow = true; setRefPoint(L.latLng(+nearM[1], +nearM[2]), nm.slice(0, 30), true); }, 350);
   }
   // 필터 기억 (12시간): 폰이 백그라운드 탭을 새로 고쳐도 그대로. 없으면 오늘 날짜의 동선 일차를 자동 선택
   if (!loadFilters()) {
