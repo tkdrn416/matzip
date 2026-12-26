@@ -45,3 +45,15 @@
 @media (prefers-color-scheme: dark) and (max-width: 860px) { .gnav { background: rgba(20, 18, 15, .9); border-top-color: rgba(255, 255, 255, .08); } }
 
 @media (max-width: 860px) { .gnav a span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; } }
+
+/* 구글맵 버튼: 목록 카드·펼친 상세·지도 카드·말풍선 어디서나 같은 파란색 */
+.gmap, .leaflet-container a.gmap { display: inline-flex; align-items: center; justify-content: center; gap: 5px; background: #1a73e8; color: #fff; font-weight: 800; text-decoration: none; border-radius: 12px; white-space: nowrap; box-shadow: 0 1px 3px #1a73e855; }
+.gmap svg { flex: none; }
+.gmap:active { background: #1558b0; }
+.gmaps { display: grid; grid-template-columns: 1.25fr 1fr; gap: 8px; margin: 8px 0; }
+.gmap.big { min-height: 48px; padding: 8px 10px; font-size: 16px; }
+.gmap.dir, .leaflet-container a.gmap.dir { background: #e8f0fe; color: #1558b0; box-shadow: inset 0 0 0 1.5px #1a73e8; }
+.gmap.mini-g { flex-direction: column; gap: 1px; min-width: 56px; min-height: 44px; padding: 4px 6px; font-size: 12px; line-height: 1.15; }
+@media (prefers-color-scheme: dark) {
+  .gmap.dir, .leaflet-container a.gmap.dir { background: #16263f; color: #a9caff; }
+}

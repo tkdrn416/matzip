@@ -652,6 +652,9 @@
     const dy = (r.lat - la) * 111000, dx = (r.lng - ln) * 111000 * Math.cos((la * Math.PI) / 180);
     return Math.hypot(dx, dy) <= 1500 ? u.replace(/travelmode=\w+/, "travelmode=walking") : u;
   };
+  // 구글맵은 카드마다 같은 파란 버튼으로: 가게 화면(사진·후기·영업 여부)과 길찾기를 나란히
+  const gmapBtn = TripLib.gmapBtn;
+  const gmapPair = (r) => `<div class="gmaps">${gmapBtn(r, "big", "구글맵 열기")}<a class="gmap big dir" href="${esc(dirUrl(r))}" target="_blank" rel="noopener">🧭 <span>길찾기${state.me && /walking/.test(dirUrl(r)) ? " (도보)" : ""}</span></a></div>`;
   // +81-6-6211-0000 → 06-6211-0000 (일본 국내 표기, 한국 폰에선 +81 그대로 걸림)
   const telLocal = (p) => String(p).replace(/^\+81[-\s]?/, "0");
 
@@ -886,13 +889,9 @@
   function linkBtns(r) {
     const lk = r.links;
     const isFav = fav.has(r.id), isVis = vis.has(r.id);
-    // 큰 버튼은 '예약(또는 전화)'과 '길찾기'만, 나머지는 작은 아이콘 줄로
-    const navBtn = `<a class="cta nav navwide" href="${esc(dirUrl(r))}" target="_blank" rel="noopener">🧭 구글맵 길찾기${state.me && /walking/.test(dirUrl(r)) ? " (도보)" : ""}</a>`;
-    // 그냥 가면 되는 곳은 길찾기를 맨 위로
-    const walkFirst = r.booking_type === "현장방문" || (r.booking_type === "전화예약만" && walkInOk(r));
-    return `${walkFirst ? navBtn + bookBtns(r) : bookBtns(r) + navBtn}
+    // 구글맵 버튼 두 개는 상세 맨 위(gmapPair)에 있다. 여기는 예약과 작은 아이콘 줄
+    return `${bookBtns(r)}
       <div class="mini">
-        <a href="${esc(lk.google_maps)}" target="_blank" rel="noopener"><span>📍</span>구글맵</a>
         <a href="${esc(lk.tabelog)}" target="_blank" rel="noopener"><span>🍽</span>타베로그</a>
         <a href="${esc(photoUrl(r))}" target="_blank" rel="noopener"><span>📷</span>사진</a>
         <button class="${isFav ? "on" : ""}" data-id="${r.id}" data-act="fav"><span>${isFav ? "♥" : "♡"}</span>${isFav ? "찜함" : "찜"}</button>
@@ -960,8 +959,7 @@
       const CORE = new Set(["가격", "영업", "휴무", "전화"]);
       const core = rows.filter(([k]) => CORE.has(k));
       const rest = rows.filter(([k]) => !CORE.has(k));
-      const nav = `<a class="cta nav navwide" href="${esc(dirUrl(r))}" target="_blank" rel="noopener">🧭 구글맵 길찾기</a>`; // 접힌 칸 안에만 있으면 못 찾는다
-      return `${pickBtns(r)}${nav}${notice}${dl(core)}
+      return `${gmapPair(r)}${pickBtns(r)}${notice}${dl(core)}
         <details class="moreinfo"><summary>예약·근처·자세한 정보</summary>
           ${onlineHtml(r)}${linkBtns(r)}
           <div class="badges dbadges">${badgesHtml(r)}</div>
@@ -971,7 +969,7 @@
           ${dl(rest)}${nearHtml(r)}${tail}
         </details>`;
     }
-    return `${pickBtns(r)}${onlineHtml(r)}
+    return `${gmapPair(r)}${pickBtns(r)}${onlineHtml(r)}
       ${notice}
       ${linkBtns(r)}
       <div class="badges dbadges">${badgesHtml(r)}</div>
@@ -996,8 +994,7 @@
     } else if (r.phone && r.phone_booking !== false && r.booking_type === "전화예약만") {
       first = `<a class="cta tel" href="${telHref(r.phone)}">📞 전화 예약</a>`;
     }
-    const nav = `<a class="cta nav" href="${esc(dirUrl(r))}" target="_blank" rel="noopener">🧭 길찾기</a>`;
-    return `<div class="btns two quick">${first || ""}${nav}</div>`;
+    return `${gmapPair(r)}${first ? `<div class="btns two quick">${first}</div>` : ""}`;
   }
 
   function photoProxy() {
@@ -2179,6 +2176,7 @@
         </div>
         <div class="side">
           ${tbScore(r, true)}
+          ${gmapBtn(r, "mini-g", "구글맵")}
           <button class="iconbtn ${fav.has(r.id) ? "on" : ""}" data-act="fav" data-id="${r.id}" aria-label="찜">${fav.has(r.id) ? "♥" : "♡"}</button>
           ${(state.me || refHotelSort()) && r._d != null ? `<span class="dist"><small>${refHotelSort() ? "숙소에서" : watchId === null && refName ? esc(refShort(refName)) + "에서" : "내 위치에서"}</small>${walk(r._d)}</span>` : ""}
         </div>
@@ -2351,7 +2349,8 @@
       ${factsHtml(r)}
       ${avoidHtml(r)}
       ${pickBtns(r)}
-      <div class="pc-btns">${act}<a class="cta nav" href="${esc(dirUrl(r))}" target="_blank" rel="noopener">🧭 길찾기</a><button class="cta more" data-pc="more">📖 자세히</button><button class="cta pc-fav ${fav.has(r.id) ? "on" : ""}" data-pc="fav" aria-label="찜">${fav.has(r.id) ? "♥ 찜함" : "♡ 찜"}</button></div>
+      ${gmapPair(r)}
+      <div class="pc-btns">${act}<button class="cta more" data-pc="more">📖 자세히</button><button class="cta pc-fav ${fav.has(r.id) ? "on" : ""}" data-pc="fav" aria-label="찜">${fav.has(r.id) ? "♥ 찜함" : "♡ 찜"}</button></div>
       <div class="badges">${window.TripLib && TripLib.payBrief && TripLib.payBrief(r) ? `<span class="badge pay">💴 ${esc(TripLib.payBrief(r))}</span>` : ""}${badgesHtml(r, 4)}</div>
       <div class="pc-why">${esc(r.why)}</div>`;
     if (curMode() === "split") setViewMode("map"); // 작은 지도에선 카드가 잘림 → 지도 크게

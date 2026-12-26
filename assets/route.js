@@ -97,7 +97,7 @@
     const meta = [T.priceRange(r, kind), r.tabelog_score ? "타베로그 " + r.tabelog_score.toFixed(2) : ""].filter(Boolean);
     return `<li id="r-${gi}-${esc(r.id)}"${tag ? ' class="pick"' : ""}><a data-chip="${esc(r.id)}|${esc(at)}|${kind}" href="${esc(T.placeHref(r.id, day.d, T.hm(atNow), kind))}">${th}<span class="nm"><b>${esc(r.name_ko)}</b><small>${esc(r.dish || r.category || "")}</small>
       ${w ? `<small class="w">${esc(w)}</small>` : ""}<span class="meta">${tag ? `<span class="tag">${esc(tag)}</span>` : ""}${meta.map((x) => `<span>${esc(x)}</span>`).join("")}${flags(r, w).map((x) => `<span class="fl">${x}</span>`).join("")}</span></span>
-      <span class="nr"><span class="st ${c.c}" title="${esc(c.tt)}">${esc(c.t)}</span><span>${wk > 30 ? "전철로 이동" : `걸어서 ${wk}분`}</span></span></a></li>`;
+      <span class="nr"><span class="st ${c.c}" title="${esc(c.tt)}">${esc(c.t)}</span><span>${wk > 30 ? "전철로 이동" : `걸어서 ${wk}분`}</span></span></a>${T.gmapBtn(r, "mini-g", "구글맵")}</li>`;
   }
   function fold(day, i, key, title, note, rows) {
     return rows.length ? `<button type="button" class="more" data-more="${i}" aria-expanded="false" aria-controls="x-${key}-${day.d}-${i}">${title}</button><div class="rest" id="x-${key}-${day.d}-${i}" hidden>${note ? `<p class="fold-n">${note}</p>` : ""}<ul class="rows">${rows.join("")}</ul></div>` : "";
@@ -257,7 +257,7 @@
 
   // ---------- 조작
   app.addEventListener("click", (e) => {
-    const row = e.target.closest(".rows li[id] a");
+    const row = e.target.closest(".rows li[id] a:not(.gmap)");
     if (row) { try { sessionStorage.setItem(SEAT, JSON.stringify({ d: cur, id: row.closest("li").id.slice(2) })); } catch (e2) { /* */ } return; }
     const t = e.target.closest("button");
     if (!t) return;

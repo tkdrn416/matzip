@@ -41,6 +41,9 @@
 .grp .sub { margin: 2px 0 6px; font-size: 12.5px; color: var(--sub); }
 .grp.meal .sub { color: color-mix(in srgb, var(--tone) 78%, #000); font-weight: 650; }
 .rows { list-style: none; margin: 0; padding: 0; }
+.rows li[id] { position: relative; }
+.rows li[id] > a:not(.gmap) .nr { align-self: stretch; padding-bottom: 50px; } /* 아래에 구글맵 버튼 자리 */
+.rows li > a.gmap { position: absolute; right: 0; bottom: 8px; display: inline-flex; padding: 4px 8px; color: #fff; }
 .rows li + li, .rest li:first-child { border-top: 1px solid var(--line); }
 .rows a { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 2px; text-decoration: none; color: inherit; }
 .rows .th { width: 46px; height: 46px; border-radius: 10px; object-fit: cover; display: block; background: color-mix(in srgb, var(--tone) 12%, var(--card)); }

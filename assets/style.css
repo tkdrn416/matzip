@@ -541,8 +541,6 @@ button, .chip, .cta, a { touch-action: manipulation; }
 .dishsrc { display: inline-block; margin-top: 2px; font-size: 12px; font-weight: 700; color: #1d70b8; }
 .pc-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
 .pc-btns .cta { flex: 1 1 0; padding: 12px 6px; font-size: 15px; border-radius: 12px; min-height: 44px; }
-.leaflet-popup .pp a.cta.nav,
-.pcard a.cta.nav { display: inline-flex; align-items: center; justify-content: center; gap: 4px; flex: 0 0 auto; width: auto; min-width: 36px; min-height: 36px; padding: 6px 10px; font-size: 13px; font-weight: 650; background: transparent !important; color: var(--ink) !important; border: 1px solid var(--line); }
 .pc-btns .cta.more { background: var(--chip); color: var(--ink); border: 1px solid var(--line); }
 .pin.sel { transform: scale(1.25); box-shadow: 0 0 0 3px #1a73e8, 0 2px 8px #0006; }
 .sdot { position: absolute; right: -2px; top: -2px; width: 11px; height: 11px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 1px 2px #0004; }
@@ -863,7 +861,6 @@ body.hasnav .pcard { bottom: calc(var(--tabh, 64px) + 58px + env(safe-area-inset
   .pcard .pickrow .cta.pick { flex: 1 1 auto; }
   .pcard .pc-btns { margin-top: 8px; gap: 6px; }
   .pcard .pc-btns .cta { padding: 8px 6px; font-size: 14px; }
-  .pcard .pc-btns a.cta.nav { flex: 1 1 0; min-height: 44px; font-size: 14px; color: var(--ink); }
   .pcard .badges { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .pcard .badges > * { flex: none; }
   .pcard .badges { flex-wrap: wrap; overflow: visible; }
@@ -940,3 +937,10 @@ html.lb-on #map { pointer-events: none; touch-action: none; }
   .item:not(.open) .yen { margin-top: 1px; }
 }
 @media (max-width: 860px) and (prefers-color-scheme: dark) { .badge.nearw { background: #1b2a44; color: #9ec1ff; } }
+
+@media (max-width: 860px) {
+  /* 하트를 구글맵 버튼 왼쪽으로: 카드 높이를 줄인다 */
+  body.mealcompact .item:not(.open) { position: relative; }
+  body.mealcompact .item:not(.open) .side .iconbtn { position: absolute; right: 70px; bottom: 6px; }
+  body.mealcompact .item:not(.open) .cst { padding-right: 40px; }
+}

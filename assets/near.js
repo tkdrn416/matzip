@@ -151,7 +151,7 @@
         ${avoid(r) ? `<div class="ravoid">이 끼니엔 피해요 · ${esc(avoid(r))}</div>` : ""}
         <div class="pills">${statusPill(r)}${bookPill(r)}${payPill(r)}${r.extra ? '<span class="pill ex">DB 밖 카페</span>' : ""}${r.smoking === "흡연가능" ? '<span class="pill smoke">🚬 흡연</span>' : ""}</div>
         ${note ? `<div class="rn">${esc(note)}</div>` : ""}</div>
-      ${r.extra ? "" : `<button type="button" class="fav" data-fav="${esc(r.id)}" aria-pressed="${FAV.has(r.id)}" aria-label="찜">${FAV.has(r.id) ? "♥" : "♡"}</button>`}
+      <div class="rside">${r.extra ? "" : `<button type="button" class="fav" data-fav="${esc(r.id)}" aria-pressed="${FAV.has(r.id)}" aria-label="찜">${FAV.has(r.id) ? "♥" : "♡"}</button>`}${TripLib.gmapBtn(r, "mini-g", "구글맵", gmapsUrl(r))}</div>
     </div></li>`;
   }
   function filterBar() {
@@ -387,7 +387,7 @@
         return extra ? `<p class="sh-sig">${esc(extra)}</p>` : "";
       })()}
       <div class="smap" id="smap" aria-label="호텔에서 가게까지"></div>
-      <div class="cta2"><a class="btn pri" href="${esc(dirUrl(r))}" target="_blank" rel="noopener">🧭 길찾기</a>${second}</div>
+      <div class="gmaps">${TripLib.gmapBtn(r, "big", "구글맵 열기", gmapsUrl(r))}<a class="gmap big dir" href="${esc(dirUrl(r))}" target="_blank" rel="noopener">🧭 <span>길찾기</span></a></div>${second ? `<div class="cta2" style="margin-top:8px">${second}</div>` : ""}
       <div class="sh-lbl">우리 날짜</div>
       <div class="dgrid">${sts.map((st) => `<div class="dbox ${st.u ? "u" : st.s}${st.d === jst ? " today" : ""}"><b>${dLabel(st.d)}${st.d === jst ? " · 오늘" : ""}</b>${st.s === "x" ? "✖ " : st.u ? "평소 " : st.s === "o" ? "" : "⚠ "}${esc(st.t)}</div>`).join("")}</div>${sts.some((st) => st.u) ? '<p class="note-s">‘평소’는 평소 영업시간이에요. 연말에 쉬는지 적힌 곳을 못 찾았으니 가기 전에 전화해 보세요.</p>' : ""}
       <div class="sh-lbl">영업·위치</div>
@@ -395,7 +395,6 @@
       <div class="links">
         ${r.extra ? "" : `<a href="./#${encodeURIComponent(r.id)}">맛집 지도에서 보기</a>`}
         <a href="${esc(dirFromHotel(r))}" target="_blank" rel="noopener">호텔에서 출발 길찾기</a>
-        <a href="${esc(gmapsUrl(r))}" target="_blank" rel="noopener">구글 지도</a>
         ${r.tabelog_url ? `<a href="${esc(r.tabelog_url.replace("tabelog.com/", "tabelog.com/kr/"))}" target="_blank" rel="noopener">타베로그 (한국어)</a>` : ""}
         ${r.src ? `<a href="${esc(r.src)}" target="_blank" rel="noopener">정보 출처</a>` : ""}
       </div>`;
@@ -488,6 +487,7 @@
   // ---------- 이벤트
   document.addEventListener("click", (e) => {
     const t = e.target;
+    if (t.closest("a.gmap")) return; // 구글맵만 연다
     const fv = t.closest("[data-fav]"); if (fv) { e.stopPropagation(); toggleFav(fv); return; }
     if (t.closest("[data-close]") || t === $("scrim")) { closeSheet(); return; }
     if (t.closest("[data-taxi]")) { taxiCard(); return; }
