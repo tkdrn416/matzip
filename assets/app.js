@@ -919,7 +919,7 @@
       const label = D.priceLabel[r.price_level];
       if (label) rows.push(["가격", label]);
     }
-    if (r.hours) rows.push(["영업", r.hours]);
+    if (r.hours) rows.push(["영업", window.TripLib ? TripLib.plainHours(r.hours) : r.hours]);
     if (r.closed) rows.push(["휴무", r.closed]);
     if (r.booking_type) rows.push(["예약", `${BOOK[r.booking_type] ? BOOK[r.booking_type].emoji + " " : ""}${paidOnly(r) ? "유료 예약 대행" : BOOK_SHORT[r.booking_type] || r.booking_type}${r.reservation ? " · 예약 " + r.reservation : ""}`]);
     else if (r.reservation) rows.push(["예약", r.reservation]);
@@ -943,7 +943,7 @@
     if ((r.youtube || []).length) rows.push(["유튜브", r.youtube.join(", ")]);
     (r.dishes || []).forEach((d) => rows.unshift([`🍝 ${d.name}`, `${d.grade === "A" ? "명물" : d.grade === "B" ? "인기 메뉴" : "메뉴에 있음"} — ${d.evidence}`]));
     // 예약·이동 버튼을 맨 위에: 고르고 바로 행동할 수 있게
-    const notice = `${r.notice ? `<div class="notice">⚠️ ${esc(r.notice)}</div>` : ""}
+    const notice = `${r.notice ? `<div class="notice">⚠️ ${esc(window.TripLib ? TripLib.plainHours(r.notice) : r.notice)}</div>` : ""}
       ${r.google_status && r.google_status !== "OPERATIONAL" ? `<div class="notice">⚠️ 구글 지도에 「${r.google_status === "CLOSED_TEMPORARILY" ? "일시휴업" : r.google_status === "CLOSED_PERMANENTLY" ? "폐업" : esc(r.google_status)}」 표시 (${esc(r.google_checked_at || "")} 기준) — 방문 전 확인. 목록에서는 빼지 않습니다.</div>` : ""}`;
     const dl = (xs) => `<dl>${xs.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${k === "전화" && r.phone ? `<a href="${telHref(r.phone)}">${esc(telLocal(r.phone))}</a>` : esc(v)}</dd>`).join("")}</dl>`;
     const tail = `${NOMAP ? "" : `<button class="mapjump" data-act="mapview" data-id="${r.id}">🗺 이 지도에서 위치 보기</button>`}
@@ -2302,7 +2302,7 @@
     const reachBits = [];
     const slotNow = planStatus(r);
     const slotHours = slotNow && /\d{1,2}:\d{2}\s*[~〜–-]\s*\d{1,2}:\d{2}/.test(slotNow.t);
-    if (r.hours && !slotHours) reachBits.push(`<span>${esc(r.hours)}</span>`);
+    if (r.hours && !slotHours) reachBits.push(`<span>${esc(window.TripLib ? TripLib.plainHours(r.hours) : r.hours)}</span>`);
     if (r.phone) reachBits.push(`<a href="${telHref(r.phone)}">📞 ${esc(telLocal(r.phone))}</a>`);
     const reach = reachBits.length ? `<div class="pc-reach">${reachBits.join("")}</div>` : "";
     const yenShown = window.TripLib && TripLib.glance(r).yen;

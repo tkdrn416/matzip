@@ -92,9 +92,11 @@
   // 날짜 없는 '연말연시 휴무'는 12/29~31 확인. '연말연시도 영업'은 평소대로.
   const toMin = (t) => { const [h, m] = String(t).split(":").map(Number); return h * 60 + (m || 0); };
   const hm = (n) => `${String(Math.floor(n / 60) % 24).padStart(2, "0")}:${String(n % 60).padStart(2, "0")}`;
+  // '18:00-25:30'처럼 24시를 넘긴 시각은 화면에서 '다음 날 1:30'으로 보여 준다. 24:00은 그대로.
+  const plainHours = (t) => String(t || "").replace(/\b(2[4-9]|3[0-5]):([0-5]\d)/g, (m0, h, m) => (h === "24" && m === "00" ? m0 : `다음 날 ${+h - 24}:${m}`));
   const padHm = (t) => { const [h, m] = String(t).split(":"); return `${String(+h).padStart(2, "0")}:${String(+m || 0).padStart(2, "0")}`; };
   function normDates(txt) {
-    let s = String(txt || "").replace(/L\.\s*O\.?\s*(?=\d)/gi, "LO ").replace(/\d{4}-(\d{2})-(\d{2})/g, (m0, a, b) => `${+a}/${+b}`).replace(/(?:\d{4}년\s*)?(\d{1,2})월\s*(\d{1,2})일/g, "$1/$2").replace(/\d{4}\//g, "").replace(/(\d{1,2}\/\d{1,2})\s*부터\s*(\d{1,2}\/\d{1,2})\s*까지/g, "$1~$2");
+    let s = String(txt || "").replace(/(\d{1,2}\/\d{1,2})\s*\([월화수목금토일]\)/g, "$1").replace(/L\.\s*O\.?\s*(?=\d)/gi, "LO ").replace(/\d{4}-(\d{2})-(\d{2})/g, (m0, a, b) => `${+a}/${+b}`).replace(/(?:\d{4}년\s*)?(\d{1,2})월\s*(\d{1,2})일/g, "$1/$2").replace(/\d{4}\//g, "").replace(/(\d{1,2}\/\d{1,2})\s*부터\s*(\d{1,2}\/\d{1,2})\s*까지/g, "$1~$2");
     // '12월은 추가로 24일, 27–31일'처럼 월만 앞에 있고 날짜가 뒤에 오는 문장.
     s = s.replace(/(\d{1,2})월([^월]{0,80})/g, (m0, mo, tail) => {
       const rewritten = tail
@@ -124,12 +126,13 @@
     while ((m = re.exec(stripped))) out.push([+m[1] * 100 + +m[2], +m[1] * 100 + +m[2]]);
     return out;
   }
+  const RESTS = /(?:은|는|까지|부터|만|에|도|\d)\s*(?:모두\s*|다\s*)?쉬(?:어요|고|며|는 날이에요)/; // '12/31부터 1/3까지 쉬어요', '1/1은 쉬고'
   function noticeParts(txt, fromClosed) {
     const out = [], hours = [];
-    const clauses = normDates(txt).split(/[,，、|｜。\n;]|\.\s+/).map((raw) => raw.trim()).filter(Boolean);
+    const clauses = normDates(txt).replace(/(열고|쉬고)\s+/g, "$1, ").split(/[,，、|｜。\n;]|\.\s+/).map((raw) => raw.trim()).filter(Boolean);
     const flags = clauses.map((clause) => ({
-      shut: /휴무|휴업|선물 판매만/.test(clause) && !/미공지|없음|없어요|아니|모름|몰라요/.test(clause),
-      openWord: /단축|영업|오픈|임시/.test(clause),
+      shut: (/휴무|휴업|선물 판매만/.test(clause) || RESTS.test(clause)) && !/미공지|없음|없어요|아니|모름|몰라요/.test(clause),
+      openWord: /단축|영업|오픈|임시|열어요|열고|갈 수 있/.test(clause),
       hasDates: rangesIn(clause).length + singlesIn(clause).length > 0,
     }));
     // '12/25~30, 1/6, 1/7, 1/13 휴무'처럼 휴무가 뒤 구절에만 있어도 앞의 날짜에 적용한다.
@@ -186,7 +189,7 @@
     if (cl.out.some(([a, b]) => (a !== b ? [a, b].some((v) => v >= 1220 || v <= 107) : a === 1231 || (a === 101 && !irregular)))) return true;
     if (/연말연시(도|는|에도)\s*(통상|정상)?\s*영업/.test(whole)) return true;
     return whole.split(/[|｜\n;·]|\.\s+/).some((c) => {
-      if (NOT_FOUND.test(c) || !/영업|운영|오픈|까지/.test(c) || /휴무|휴업/.test(c)) return false;
+      if (NOT_FOUND.test(c) || !/영업|운영|오픈|까지|열어요|열고/.test(c) || /휴무|휴업/.test(c) || RESTS.test(c)) return false;
       if (rangesIn(c).some((rg) => inRange(n, rg))) return true;
       const until = c.match(/12\/(29|30|31)[^|]{0,6}까지/); // '12/30까지 평소대로 영업'은 그 전날들도 확인된 것
       return singlesIn(c).some(([d]) => d === n) || (!!until && n >= 1229 && n <= 1200 + +until[1]);
@@ -1121,7 +1124,7 @@
   }
   // 여행용으로 저장: 사이트 파일은 앱 캐시에, 사진은 앱을 고쳐도 지우지 않는 저장 캐시에, 지도 타일은 타일 캐시에 담는다.
   // 상세계획과 여행 일정 두 페이지가 같이 쓴다. onTick(done, total) 로 진행을 알린다.
-  const APP_CACHE = "matzip-67e64988ad"; // sw.js 의 CACHE 와 같아야 한다
+  const APP_CACHE = "matzip-cff7e4371d"; // sw.js 의 CACHE 와 같아야 한다
   const SAVED_CACHE = "matzip-saved-v1"; // sw.js 가 업데이트 때 지우지 않는다
   async function saveForTrip(opt) {
     const photos = [...new Set((opt && opt.photos) || [])];
@@ -1392,7 +1395,7 @@
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19 }).addTo(m);
     return false;
   }
-  window.TripLib = { eatStop, hungryPlace, readIds, readTrip, hashText, esc, W, WK, routeNear, stopTime, stopOpts, stopExtra, placeHref, linkAt, needBook, pricey, openChip, lastCall, timeLeft, tooLate, mealHour, slotNear, snackShop, unsureOn, nearScore, payBrief, insideGate, hm, judgeMin, leaveAt, changedCourse, avoidWhy, AVOID, priceRange, mealPrice, baseLayer, canUseVectorMap, dist, walkMin, walkTxt, mTxt, md, dLabel, weekOf, closures, dayStatus, openNow, TRIP_DATES, CLOCK, MEAL_SLOTS, tripMarks, pointLine, pointJa, localPhone, yearEndUnconfirmed, mustBook, callTargets, callWhen, callSlot, callSentence, nextMeal, walkIn, openingCue, closedLabel, factsLine, chooseSlots, slotKey, slotByKey, slotOn, pickSlot, namedSlot, sweetShop, slotFocus, hereFilter, sectionKey, bestOpen, fillSlots, readMeal, writeMeal, activeMeal, ensureMeal, loadPicks, savePicks, sharePicks, applySharePicks, setPick, loadCmp, saveCmp, toggleCmp, cmpFull, commitCmp, priceBand, priceText, bookBand, slotCard, compareRows, placeMeal, orderStops, withMealStop, commitPick, legMinutes, tripTiles, missingUrls, styleExtras, saveLine, saveForTrip, saveSummary, tileJsonUrls, APP_CACHE, SAVED_CACHE, SAVE_AREAS, SHORTLIST, TILE_CAP, MEAL_LS, PICK_LS, CMP_LS, slotClosed, dayNote, earlyCard, glance, glossBare, showMealListFirst, sagaWalk, sagaLunchTight, sagaNote, sagaLunchOrder, SAGA_TOROKKO };
+  window.TripLib = { eatStop, hungryPlace, readIds, readTrip, hashText, esc, W, WK, routeNear, stopTime, stopOpts, stopExtra, placeHref, linkAt, needBook, pricey, openChip, lastCall, timeLeft, tooLate, mealHour, slotNear, snackShop, unsureOn, nearScore, payBrief, insideGate, hm, plainHours, judgeMin, leaveAt, changedCourse, avoidWhy, AVOID, priceRange, mealPrice, baseLayer, canUseVectorMap, dist, walkMin, walkTxt, mTxt, md, dLabel, weekOf, closures, dayStatus, openNow, TRIP_DATES, CLOCK, MEAL_SLOTS, tripMarks, pointLine, pointJa, localPhone, yearEndUnconfirmed, mustBook, callTargets, callWhen, callSlot, callSentence, nextMeal, walkIn, openingCue, closedLabel, factsLine, chooseSlots, slotKey, slotByKey, slotOn, pickSlot, namedSlot, sweetShop, slotFocus, hereFilter, sectionKey, bestOpen, fillSlots, readMeal, writeMeal, activeMeal, ensureMeal, loadPicks, savePicks, sharePicks, applySharePicks, setPick, loadCmp, saveCmp, toggleCmp, cmpFull, commitCmp, priceBand, priceText, bookBand, slotCard, compareRows, placeMeal, orderStops, withMealStop, commitPick, legMinutes, tripTiles, missingUrls, styleExtras, saveLine, saveForTrip, saveSummary, tileJsonUrls, APP_CACHE, SAVED_CACHE, SAVE_AREAS, SHORTLIST, TILE_CAP, MEAL_LS, PICK_LS, CMP_LS, slotClosed, dayNote, earlyCard, glance, glossBare, showMealListFirst, sagaWalk, sagaLunchTight, sagaNote, sagaLunchOrder, SAGA_TOROKKO };
 })();
 
 /* 공통 선 아이콘 (24px, stroke). TripLib.icon("plane") → <svg> 문자열. 일정 데이터의 이모지는 iconFor 로 바꿈 */

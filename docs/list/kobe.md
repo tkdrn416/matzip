@@ -501,7 +501,7 @@ JR스미요시역 앞 야키토리 명가예요. 타베로그 3.84로 Tabelog Aw
 - 자쿠로(석류 모양 케이크, 260엔), 생롤케이크
 - 가격: 1,000엔 이하
 - 영업 10:00-18:00 / 휴무 수·목요일
-- 💡 수·목은 쉬어요. 카드와 전자머니는 안 되고 QR 결제는 돼요. 안에서 먹는 자리는 예약을 받지 않아요.
+- 💡 수·목은 쉬어요. 카드와 전자화폐는 안 되고 QR 결제는 돼요. 안에서 먹는 자리는 예약을 받지 않아요.
 - 🚃 하나쿠마역 서쪽 출구 도보 2분
 - [구글 지도](https://maps.google.com/?cid=1384452264188649804) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%83%9E%E3%83%9E%E3%81%AE%E3%81%88%E3%82%89%E3%82%93%E3%81%A0%E5%85%83%E7%94%BA%E3%82%B1%E3%83%BC%E3%82%AD%20%E5%85%83%E7%94%BA%E6%9C%AC%E5%BA%97%20%E5%85%B5%E5%BA%AB%E7%9C%8C%E7%A5%9E%E6%88%B8%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%85%83%E7%94%BA%E9%80%9A5-5-1) · [타베로그](https://tabelog.com/kr/hyogo/A2801/A280102/28001007/) · [유튜브](https://www.youtube.com/results?search_query=%EB%A7%88%EB%A7%88%EB%85%B8%EC%97%90%EB%9E%80%EB%8B%A4%20%EB%AA%A8%ED%86%A0%EB%A7%88%EC%B9%98%20%EC%BC%80%EC%9D%B4%ED%81%AC%20%EA%B3%A0%EB%B2%A0%20%EB%A7%9B%EC%A7%91)
 
@@ -983,7 +983,7 @@ JR스미요시역 앞 야키토리 명가예요. 타베로그 3.84로 Tabelog Aw
 - 핸드드립 커피(벽에 걸린 커피잔)
 - 가격: 1,000~2,000엔
 - 영업 12:00-22:00(L.O.21:30) / 휴무 부정기
-- 💡 한큐 산노미야역 서쪽 출구 바로 앞 빌딩 2층에 있어요. 정오에 문을 열어요. 카드·전자머니·PayPay를 쓸 수 있어요.
+- 💡 한큐 산노미야역 서쪽 출구 바로 앞 빌딩 2층에 있어요. 정오에 문을 열어요. 카드·전자화폐·PayPay를 쓸 수 있어요.
 - 🚃 한큐 고베산노미야역 서쪽 출구 도보 1분
 - [구글 지도](https://maps.google.com/?cid=13036946823577508898) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E8%8C%9C%E5%B1%8B%E7%8F%88%E7%90%B2%E5%BA%97%20%E5%85%B5%E5%BA%AB%E7%9C%8C%E7%A5%9E%E6%88%B8%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%8C%97%E9%95%B7%E7%8B%AD%E9%80%9A1-9-4) · [타베로그](https://tabelog.com/kr/hyogo/A2801/A280101/28001625/) · [유튜브](https://www.youtube.com/results?search_query=%EC%95%84%EC%B9%B4%EB%84%A4%EC%95%BC%20%EC%BB%A4%ED%94%BC%20%EA%B3%A0%EB%B2%A0%20%EB%A7%9B%EC%A7%91)
 
@@ -1144,7 +1144,7 @@ JR스미요시역 앞 야키토리 명가예요. 타베로그 3.84로 Tabelog Aw
 - 탄산 센베이(炭酸せんべい) — 아리마 천연 탄산천으로 한 장씩 구운 얇고 바삭한 전병
 - 가격: ~1,500엔
 - 영업 9:00-17:00 / 휴무 정해진 쉬는 날을 찾지 못했어요
-- 💡 온천 거리의 대표 기념품이에요. 갓 구운 센베이를 맛볼 수 있어요. 전자머니는 되고 카드는 안 돼요(타베로그).
+- 💡 온천 거리의 대표 기념품이에요. 갓 구운 센베이를 맛볼 수 있어요. 전자화폐는 되고 카드는 안 돼요(타베로그).
 - 🚃 아리마온센역 도보 약 5~10분(330m)
 - [구글 지도](https://maps.google.com/?cid=5975301367146390682) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E4%B8%89%E6%B4%A5%E6%A3%AE%E6%9C%AC%E8%88%97%20%E5%85%B5%E5%BA%AB%E7%9C%8C%E7%A5%9E%E6%88%B8%E5%B8%82%E5%8C%97%E5%8C%BA%E6%9C%89%E9%A6%AC%E7%94%BA809) · [타베로그](https://tabelog.com/kr/hyogo/A2801/A280112/28027412/) · [유튜브](https://www.youtube.com/results?search_query=%EB%AF%B8%EC%B8%A0%EB%AA%A8%EB%A6%AC%20%ED%98%BC%ED%8F%AC%20%EA%B3%A0%EB%B2%A0%20%EB%A7%9B%EC%A7%91)
 
