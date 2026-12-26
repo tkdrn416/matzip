@@ -272,6 +272,7 @@
           ${s.txt ? `<p>${rich(s.txt)}</p>` : ""}
           ${s.tips && s.tips.length ? `<ul class="tips">${s.tips.map((t) => `<li>${rich(t)}</li>`).join("")}</ul>` : ""}
           ${s.meal || s.eat ? `<div class="meal" data-meal="${day.d}|${i}">${mealHtml(day, s)}</div>` : ""}
+          ${s.snack ? `<div class="meal" data-snack="${day.d}|${i}">${snackHtml(day, s)}</div>` : ""}
           ${acts ? `<div class="acts">${acts}</div>` : ""}
         </div>
       </div></div>
@@ -280,22 +281,22 @@
 
   // ---------- 식사 후보 (맛집 DB를 불러오면 메뉴·사진·그날 영업·도보 분을 채운다)
   let BY = null, REV = {};
-  const EMO = [[/라멘|우동|소바/, "🍜"], [/스시|해산물/, "🍣"], [/오코노미야키/, "🥞"], [/쿠시카츠/, "🍢"], [/카페|킷사/, "☕"], [/디저트|화과자/, "🍡"], [/이자카야|다치노미/, "🍶"], [/카레/, "🍛"], [/중화|교자/, "🥟"], [/장어/, "🍱"], [/두부|쇼진/, "🍲"], [/튀김|돈카츠/, "🍤"]];
+  const EMO = [[/라멘|우동|소바/, "🍜"], [/스시|해산물/, "🍣"], [/오코노미야키/, "🥞"], [/타코야키/, "🐙"], [/쿠시카츠/, "🍢"], [/카페|킷사/, "☕"], [/디저트|화과자/, "🍡"], [/이자카야|다치노미/, "🍶"], [/카레/, "🍛"], [/중화|교자/, "🥟"], [/장어/, "🍱"], [/두부|쇼진/, "🍲"], [/튀김|돈카츠/, "🍤"]];
   const telNw = (html) => html.replace(/\b0\d{1,3}-\d{2,4}-\d{3,4}\b/g, '<span class="nw">$&</span>'); // 전화번호 중간에서 줄이 바뀌지 않게
   const emoji = (cat) => (EMO.find(([re]) => re.test(cat || "")) || [0, "🍽"])[1];
-  function optHtml(day, s, o, mine) {
+  function optHtml(day, s, o, mine, snack) {
     const r = BY && BY.get(o.id);
-    const m = s.meal || s.eat;
+    const m = snack || s.meal || s.eat, kind = snack ? "" : s.eat ? "dinner" : m.kind;
     const at = T.judgeMin(day, m.at, jstNow()), chip = r && T.openChip(r, day.d, at);
     // 아침은 닫는 시각이 아니라 여는 시각이 궁금하다
     const sp = m.kind === "breakfast" && chip && chip.c !== "x" && (T.dayStatus(r, day.d, at).spans || [])[0];
     if (sp) chip.t = `${/^평소/.test(chip.t) ? "평소 " : ""}${sp[0]}부터`;
     const dish = r && r.dish ? r.dish.replace(/\s*\([^)]*[\u3040-\u30ff\u4e00-\u9fff][^)]*\)/g, "") : "";
     const walk = r && s.lat ? T.walkMin(T.dist(s, r)) : null;
-    const price = r && T.priceRange(r, s.eat ? "dinner" : m.kind);
+    const price = r && T.priceRange(r, kind);
     const file = REV[o.id] && REV[o.id].files && REV[o.id].files[0];
     const thumb = file ? `<img class="th" src="${esc(file)}" alt="" loading="lazy">` : `<span class="th emo" aria-hidden="true">${emoji(r && r.category)}</span>`;
-    return `<li class="opt${o.warn ? " warn" : ""}${mine ? " mine" : ""}"><a href="${esc(T.placeHref(o.id, day.d, T.hm(at), s.eat ? "dinner" : m.kind))}" title="맛집 지도에서 보기">${thumb}
+    return `<li class="opt${o.warn ? " warn" : ""}${mine ? " mine" : ""}"><a href="${esc(T.placeHref(o.id, day.d, T.hm(at), kind))}" title="맛집 지도에서 보기">${thumb}
       <span class="ot"><b>${esc(o.n)}</b><span class="oh"><span class="dish">${esc(dish)}</span>${chip ? `<span class="st ${chip.c}" title="${esc(chip.tt)}">${esc(chip.t)}</span>` : ""}</span>
       <span class="meta">${mine ? '<span class="mine-tag">내가 고른 곳</span>' : ""}${walk != null ? `<span>${walk > 60 ? "걸어가기엔 멀어요" : `${m.near ? esc(m.near) + "에서 " : "걸어서 "}${walk}분`}</span>` : ""}${price ? `<span>${esc(price)}</span>` : ""}${r && (r.tags || []).includes("현금만") ? '<span class="cash">현금만</span>' : ""}${r && r.smoking === "흡연가능" ? "<span>담배 피우는 곳</span>" : ""}</span>${o.w ? `<span class="why">${telNw(esc(o.w))}</span>` : ""}</span></a></li>`;
   }
@@ -308,6 +309,15 @@
     const href = `route.html#${day.d}/${i}`;
     return n ? `<a class="more-link" href="${href}">${icon("food")}<span>${T.judgeMin(day, s.meal.at, jstNow()) > mins(s.meal.at) ? "지금 여는 근처 맛집 더 보기" : `이 시각 근처 맛집 <b>${n}곳</b> 더 보기`}</span><span class="go">→</span></a>`
       : `<p class="more-none">이 시각에 걸어서 10분 안에 영업하는 다른 가게를 못 찾았어요 · <a href="${href}">동선 맛집</a></p>`;
+  }
+  function baseTxt(day, m) {
+    const at = T.hm(T.judgeMin(day, m.at, jstNow()));
+    return at === m.at ? `${esc(m.at)} 기준 영업` : `지금 ${at} 기준`;
+  }
+  // 둘러보는 일정의 간식: 끼니 고르기와는 상관없이 보여 주기만 한다
+  function snackHtml(day, s) {
+    return `<div class="meal-h"><b>지나는 길 간식</b><span>${baseTxt(day, s.snack)}${BY ? "" : " · 불러오는 중"}</span></div>
+      <ul class="opts">${s.snack.opts.map((o) => optHtml(day, s, o, false, s.snack)).join("")}</ul>`;
   }
   function mealHtml(day, s) {
     const m = s.meal || s.eat;
@@ -325,7 +335,7 @@
       ...(m.extra || []).map((x) => `<li class="opt"><a href="${esc(gmapSearch(x.ja || x.n))}" target="_blank" rel="noopener noreferrer"><span class="th emo" aria-hidden="true">🏮</span>
         <span class="ot"><b>${esc(x.n)}</b><span class="why">${telNw(esc(x.w))} <span class="ext">↗ 구글 지도</span></span></span></a></li>`),
     ].join("");
-    const atTxt = T.hm(T.judgeMin(day, m.at, jstNow())), base = atTxt === m.at ? `${esc(m.at)} 기준 영업` : `지금 ${atTxt} 기준`;
+    const base = baseTxt(day, m);
     if (s.eat) return `<div class="meal-h"><b>여기서 먼저 먹는다면</b><span>${base}${BY ? "" : " · 불러오는 중"}</span></div>
       ${m.w ? `<p class="eat-w">${rich(m.w)}</p>` : ""}<ul class="opts">${rows}</ul>`;
     const ate = early && early.eat.opts.find((o) => { try { return T.loadPicks(localStorage)[T.slotKey(T.slotOn(day.d, m.kind))] === o.id; } catch (e) { return false; } });
@@ -360,10 +370,10 @@
   }
   function refreshMeals() {
     const jobs = [];
-    document.querySelectorAll("[data-meal]").forEach((el) => {
-      const [d, i] = el.dataset.meal.split("|");
+    document.querySelectorAll("[data-meal], [data-snack]").forEach((el) => {
+      const [d, i] = (el.dataset.meal || el.dataset.snack).split("|");
       const day = IT.days.find((x) => x.d === d);
-      const html = mealHtml(day, day.stops[+i]), was = drawn.get(el);
+      const html = (el.dataset.meal ? mealHtml : snackHtml)(day, day.stops[+i]), was = drawn.get(el);
       if (was === html) return;
       drawn.set(el, html);
       if (was == null || sansClock(was) !== sansClock(html) || !patchClock(el, html)) jobs.push([el, html]);

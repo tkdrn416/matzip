@@ -46,7 +46,7 @@ assert.strictEqual(IT.start, IT.days[0].d);
 assert.strictEqual(IT.end, IT.days[IT.days.length - 1].d);
 
 let stops = 0, opts = 0;
-const mealSlots = new Set();
+const mealSlots = new Set(), snacks = new Set();
 IT.days.forEach((day) => {
   const where = (s) => `${day.d} ${s.t} ${s.n}`;
   assert.ok(PHOTOS[day.hero], day.d + " hero");
@@ -82,6 +82,19 @@ IT.days.forEach((day) => {
         assert.ok(r && r.name_ko === o.n, o.id);
         assert.ok(T.walkMin(T.dist(s, r)) <= 10, o.n + " 도보");
         assert.notStrictEqual(T.dayStatus(r, day.d, mins(s.eat.at)).s, "x", o.n + " 휴무");
+      });
+    }
+    if (s.snack) {
+      const at = mins(s.snack.at), next = day.stops[i + 1], ids = s.snack.opts.map((o) => o.id);
+      assert.ok(!s.meal && s.lat != null && at >= mins(s.t) && at < mins(s.e || (next && next.t) || "24:00"), where(s) + " 간식 시각");
+      assert.ok(ids.length && ids.length <= 3, where(s) + " 간식 수");
+      s.snack.opts.forEach((o) => {
+        const r = BY.get(o.id);
+        assert.ok(r && r.name_ko === o.n && o.w, o.id + " 이름");
+        assert.ok(T.walkMin(T.dist(s, r)) <= 10, `${where(s)} ${o.n} 도보 ${T.walkMin(T.dist(s, r))}분`);
+        assert.notStrictEqual(T.openChip(r, day.d, at).c, "x", `${where(s)} ${o.n} 휴무`);
+        assert.ok(!snacks.has(o.id), o.n + " 간식 두 번"); snacks.add(o.id);
+        assert.ok(!day.stops.some((x) => T.stopOpts(x).some((y) => y.id === o.id)), o.n + " 같은 날 끼니 후보와 겹침");
       });
     }
     if (s.meal && s.meal.kind !== "breakfast") {
@@ -165,4 +178,4 @@ assert.ok(og && fs.existsSync(og), "og:image " + og);
 // 모든 페이지 하단 탭에 여행 일정이 있다
 ["index.html", "near.html", "plan.html", "list.html", "hotels.html", "trip.html"].forEach((f) => assert.ok(fs.readFileSync(f, "utf8").includes('href="trip.html" class="gn-trip"'), f));
 
-console.log(`itinerary ok ${IT.days.length} days ${stops} stops ${opts} options ${mealSlots.size} meal slots`);
+console.log(`itinerary ok ${IT.days.length} days ${stops} stops ${opts} options ${snacks.size} snacks ${mealSlots.size} meal slots`);
