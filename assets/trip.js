@@ -235,7 +235,7 @@
       ? `<a href="${esc(gmapDir(place(prev), place(s), g.m))}" target="_blank" rel="noopener noreferrer" aria-label="${esc(prev.n)}에서 ${esc(s.n)}까지 길찾기">길찾기</a>` : "";
     const ways = (g.ways || []).map((w) => `<li>${ic((MODE[w.m] || MODE.walk)[0])}<span><b>${esc(w.t)}</b>${rich(w.w)}</span></li>`).join("");
     return `<li class="leg m-${esc(g.m)}" id="leg-${day.d}-${i}"><div class="when">${g.t ? `<b>${esc(g.t)}</b>` : ""}</div>
-      <div class="mv">${ic(mi)}<span><span class="sr">${ml} · </span>${rich(g.txt)}${g.min ? ` · <em>약 ${g.min}분</em>` : ""}${g.book ? '<span class="badge book">예약 완료</span>' : ""}</span>${dir}</div>${ways ? `<ul class="ways" aria-label="타는 법과 못 탔을 때">${ways}</ul>` : ""}</li>`;
+      <div class="mv">${ic(mi)}<span><span class="sr">${ml} · </span>${rich(g.txt)}${g.min ? ` · <em>약 ${g.min}분</em>` : ""}${g.book ? '<span class="badge book">예약 완료</span>' : ""}${g.act ? `<br><b>${esc(g.act.by)}까지 ${esc(g.act.w)}</b>` : ""}</span>${dir}</div>${ways ? `<ul class="ways" aria-label="타는 법과 못 탔을 때">${ways}</ul>` : ""}</li>`;
   }
   function photosHtml(s) {
     const ph = (s.ph || []).filter((k) => PHOTOS[k]);
@@ -882,24 +882,33 @@
     // 걸어가거나 지하철로 가면 도착 시각이 아니라 지금 있는 곳에서 나설 시각을 센다
     const nxText = (s) => {
       if (s.go && s.go.t && s.go.leave && mins(s.go.leave) < mins(s.go.t) && mins(s.go.t) > st.now.min) return `${esc(s.go.t)} ${s.go.m === "ship" ? "배" : "열차"} → ${esc(shortName(s))} · ${mins(s.go.leave) > st.now.min ? `${esc(s.go.leave)}에는 나서요 · ${left(s.go.leave)}` : `나설 시간이에요 · ${left(s.go.t)} 출발`}`;
-      if (s.go && s.go.t && mins(s.go.t) > st.now.min) return `${esc(s.go.t)} ${s.go.book ? esc(String(s.go.txt).split(" · ")[0].replace(/\*\*|\([^)]*\)/g, "")) : "출발"} → ${esc(shortName(s).replace(/ 도착$/, ""))} · ${left(s.go.t)}`;
+      if (s.go && s.go.t && mins(s.go.t) > st.now.min) return `${esc(s.go.t)} ${s.go.book ? esc(String(s.go.txt).split(" · ")[0].replace(/\*\*|\([^)]*\)/g, "")) : "출발"} → ${esc(shortName(s).replace(/ 도착$/, ""))} · ${left(s.go.t)}${s.go.act && mins(s.go.act.by) > st.now.min && mins(s.go.act.by) - st.now.min <= 60 ? `<span class="nx"><em class="hurry">${esc(s.go.act.by)}까지 ${esc(s.go.act.w)}</em></span>` : ""}`;
       const lv = T.leaveAt(s), nm = s.go && s.go.m === "taxi" && s.go.why ? `${esc(s.go.why)} → ${esc(shortName(s))}` : `${esc(s.t)} ${esc(shortName(s))}${s.go && s.go.why ? ` (${esc(s.go.why)})` : ""}`;
       if (lv == null) return `${nm} · ${left(s.t)}`;
       return `${nm} · ${lv > st.now.min ? `<em${lv - st.now.min <= 20 ? ' class="hurry"' : ""}>${T.hm(lv)}에는 나서요 · ${left(T.hm(lv))}</em>` : '<em class="hurry">나설 시간이에요</em>'}`;
     };
-    let text = cur ? `지금 <b>${esc(cur.n)}</b>${(st.also || []).map((i) => ` · ${esc(day.stops[i].n)}`).join("")}${nx ? `<span class="nx">다음 ${nxText(nx)}</span>` : ""}`
-      : nx ? `다음 <b>${nxText(nx)}</b>` : `오늘 일정 끝${IT.days[idx + 1] ? ` · 내일 ${esc(IT.days[idx + 1].stops[0].t)} ${esc(shortName(IT.days[idx + 1].stops[0]))}` : " · 조심히 들어가요"}`;
+    // 내일 첫 일정과, 시각이 정해진 첫 열차에 맞춰 나설 시각
+    const early = (d, i) => { const s = d.stops.slice(i).find((x) => x.go && x.go.t && x.go.leave && mins(x.go.t) < 660); return `${esc(d.stops[i].t)} ${esc(shortName(d.stops[i]))}${s ? ` · ${esc(s.go.leave)} 나서기 → ${esc(s.go.t)} 열차` : ""}`; };
+    let text = cur ? `지금 <b>${esc(cur.n)}</b>${(st.also || []).map((i) => ` · ${esc(day.stops[i].n)}`).join("")}${nx ? `<span class="nx">다음 ${nxText(nx)}</span>` : IT.days[idx + 1] ? `<span class="nx">내일 ${early(IT.days[idx + 1], 0)}</span>` : ""}`
+      : nx ? `다음 <b>${nxText(nx)}</b>` : `오늘 일정 끝${IT.days[idx + 1] ? ` · 내일 ${early(IT.days[idx + 1], 0)}` : " · 조심히 들어가요"}`;
     const tm = st.bed && (st.next >= 0 ? { d: day, i: st.next } : IT.days[idx + 1] && { d: IT.days[idx + 1], i: 0 });
-    if (st.bed) text = `숙소로 <b>${esc(HOTELS[st.bed].short || HOTELS[st.bed].name)}</b>${tm ? `<span class="nx">${tm.d === day ? "오늘" : "내일"} ${esc(tm.d.stops[tm.i].t)} ${esc(shortName(tm.d.stops[tm.i]))}</span>` : ""}`;
+    if (st.bed) text = `숙소로 <b>${esc(HOTELS[st.bed].short || HOTELS[st.bed].name)}</b>${tm ? `<span class="nx">${tm.d === day ? "오늘" : "내일"} ${early(tm.d, tm.i)}</span>` : ""}`;
     else if (st.riding) text = `이동 중 <b>${esc((nx.go.m === "taxi" ? nx.go.txt.split(" · ")[0] : String(nx.go.txt)).replace(/\*\*|\([^)]*\)| · \d\d:\d\d쯤 나서요/g, ""))}</b><span class="nx">${esc(nx.t)} 도착 · ${esc(shortName(nx))}</span>`;
     const target = st.cur >= 0 ? st.cur : st.next;
-    const href = tm ? "#" + stopId(tm.d, tm.i) : target >= 0 ? "#" + stopId(day, target) : "#day-" + day.d;
-    // 가는 길: 다음 장소까지 지금 위치에서(구글 지도가 위치를 쓴다)
     // 그날 마지막 일정(저녁)이면 다음 갈 곳은 숙소
     const inn = st.bed || (cur && !nx && day.sleep && HOTELS[day.sleep] ? day.sleep : null);
+    // 늦어졌을 때: 고른 식당에 아직 못 갔거나 택시·버스를 아직 못 탔으면, 다음 곳이 아니라 지금 갈 곳을 안내한다
+    const nxAt = nx ? (T.leaveAt(nx) == null ? mins(nx.t) : T.leaveAt(nx)) : 1440;
+    const roomy = cur && nxAt - st.now.min > 10;
+    const eatGo = roomy && cur.meal && st.now.min < mins(cur.meal.at) + 15 ? pickedName(day, cur) : "";
+    const rideGo = roomy && !eatGo && !inn && cur.ja && cur.go && cur.go.dir !== false && st.now.min - mins(cur.t) < ({ taxi: 30, bus: 30, train: 15 }[cur.go.m] || 0);
+    const href = tm ? "#" + stopId(tm.d, tm.i) : rideGo && document.getElementById(`leg-${day.d}-${st.cur}`) ? `#leg-${day.d}-${st.cur}` : target >= 0 ? "#" + stopId(day, target) : "#day-" + day.d;
+    // 가는 길: 다음 장소까지 지금 위치에서(구글 지도가 위치를 쓴다)
     const nxInn = nx && st.now.min >= 1080 ? hotelAt(nx) : null; // 저녁에 호텔로 돌아갈 때
     const card = nx && nx.taxi && nx.go && nx.go.m === "taxi" ? `${day.d}|${day.stops.indexOf(nx)}` : nxInn ? nxInn.id : "";
-    const go = inn ? `<button type="button" class="now-taxi" data-taxi="${inn}" aria-label="택시 · 기사님께 보여 줄 호텔 주소">${ic("taxi")}<span>택시</span></button><a class="now-go" href="${esc(gmapTo(HOTELS[inn].name_ja, "transit"))}" target="_blank" rel="noopener noreferrer">${icon("nav")}<span>숙소로</span></a>`
+    const hereCard = rideGo && cur.taxi && cur.go.m === "taxi" ? `${day.d}|${st.cur}` : "";
+    const here = eatGo || rideGo ? `${hereCard ? `<button type="button" class="now-taxi" data-taxi="${hereCard}" aria-label="택시 · 기사님께 보여 줄 행선지">${ic("taxi")}<span>택시</span></button>` : ""}<a class="now-go" href="${esc(gmapTo(eatGo || place(cur), eatGo ? "walk" : cur.go.m === "taxi" ? "transit" : cur.go.m))}" target="_blank" rel="noopener noreferrer" aria-label="${eatGo ? "고른 식당" : esc(cur.n)}까지 가는 길">${icon("nav")}<span>${eatGo ? "식당으로" : "여기로"}</span></a>` : "";
+    const go = here ? here : inn ? `<button type="button" class="now-taxi" data-taxi="${inn}" aria-label="택시 · 기사님께 보여 줄 호텔 주소">${ic("taxi")}<span>택시</span></button><a class="now-go" href="${esc(gmapTo(HOTELS[inn].name_ja, "transit"))}" target="_blank" rel="noopener noreferrer">${icon("nav")}<span>숙소로</span></a>`
       : nx && nx.ja && !(nx.go && nx.go.dir === false) ? `${card ? `<button type="button" class="now-taxi" data-taxi="${card}" aria-label="택시 · 기사님께 보여 줄 행선지">${ic("taxi")}<span>택시</span></button>` : ""}<a class="now-go" href="${esc(gmapTo(pickedName(day, nx) || place(nx), (nx.go && nx.go.m) || "walk"))}" target="_blank" rel="noopener noreferrer">${icon("nav")}<span>가는 길</span></a>` : "";
     if (!bar) {
       bar = document.createElement("aside");

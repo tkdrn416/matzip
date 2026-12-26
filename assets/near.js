@@ -208,6 +208,13 @@
     if (hourJ < 10 && has("morning")) return "morning";
     return "all";
   }
+  // 저녁부터는 '아침'이 내일 아침이다. 다른 분류로 옮기면 오늘로 되돌린다
+  const tmrJ = new Date(new Date(jst + "T00:00:00Z").getTime() + 864e5).toISOString().slice(0, 10);
+  let autoTmr = false;
+  function nightMorning() {
+    if (S.cat === "morning" && minJ >= 1080 && S.date === jst && !S.meal && H.days.some((d) => d.d === tmrJ)) { S.date = tmrJ; autoTmr = true; }
+    else if (S.cat !== "morning" && autoTmr) { if (S.date === tmrJ) S.date = jst; autoTmr = false; }
+  }
   function renderList() {
     const hero = `<section class="hero ${H.id}">
         <div class="k">🏨 ${esc(H.city)} · ${esc(H.when)}</div>
@@ -504,7 +511,7 @@
     const city = t.closest("[data-city]");
     if (city) { prepare(city.dataset.city); useSlot(slotNow); myCat = false; S.cat = S.meal ? catForMeal(S.meal) : mealCat(H); history.replaceState(null, "", "#" + S.hid); render(); window.scrollTo({ top: 0 }); return; }
     const cat = t.closest("[data-cat]");
-    if (cat) { e.preventDefault(); S.cat = cat.dataset.cat; myCat = true; render(); const lt = document.querySelector(".lt"); window.scrollTo({ top: S.view === "list" && S.cat !== "all" ? lt.offsetHeight : 0 }); return; }
+    if (cat) { e.preventDefault(); S.cat = cat.dataset.cat; myCat = true; nightMorning(); render(); const lt = document.querySelector(".lt"); window.scrollTo({ top: S.view === "list" && S.cat !== "all" ? lt.offsetHeight : 0 }); return; }
     const pk = t.closest("[data-pick]");
     if (pk) {
       const r = BY.get(pk.dataset.pick), slot = S.meal;
@@ -562,6 +569,10 @@
     && (!slot0 || TripLib.slotKey(slot0) === TripLib.slotKey(TripLib.nextMeal({ date: jst, min: minJ })));
   useSlot(dawn ? null : slot0);
   if (!wantId) S.cat = S.meal ? catForMeal(S.meal) : mealCat(H);
+  // 밤에 저녁집이 다 끝났으면 아직 여는 술집·라멘, 그것도 없으면 내일 아침집부터
+  const openIn = (k) => ITEMS.some((x) => x.sec === k && liveRank(x.r) <= 1);
+  if (!wantId && !S.meal && S.date === jst && minJ >= 1260 && S.cat === "dinner" && !openIn("dinner")) S.cat = ["bar", "ramen", "morning"].find((k) => SECS.some((s) => s.k === k) && (k === "morning" || openIn(k))) || S.cat;
+  nightMorning();
   // 켜 둔 앱이 다시 볼 때 스스로 새로 열려도(pwa.js) 손으로 고른 조건은 남긴다. 날짜·끼니는 새로 계산한 것을 쓴다
   const mealKey = () => (S.meal ? TripLib.slotKey(S.meal) : "");
   try {
