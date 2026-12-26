@@ -223,6 +223,7 @@
     const inside = min == null || sp.some((p) => min >= toMin(p[0]) && min < toMin(p[1]));
     if (!inside) return { s: "x", t: "이 시각 휴무", spans: sp };
     if (!hit && cl.generic && x.m === 12 && x.d >= 29) return { s: "w", t: "연말 휴무일 수도", h: t, spans: sp };
+    if (!hit && x.m === 12 && x.d >= 21 && /12월 하순에 쉰다/.test(note)) return { s: "w", t: "연말 휴무일 수도", h: t, spans: sp };
     if (r.extra && /확인/.test(r.closed || "")) return { s: "w", t: t, h: t, spans: sp };
     // u: 평소엔 여는 요일이지만 연말 영업을 확인한 근거는 없음
     if (inYearEnd(n) && !yearEndSure(cl, normDates([r.closed, note].filter(Boolean).join(" | ")), n)) return { s: "o", t: t, spans: sp, u: true };
@@ -1173,7 +1174,7 @@
   }
   // 여행용으로 저장: 사이트 파일은 앱 캐시에, 사진은 앱을 고쳐도 지우지 않는 저장 캐시에, 지도 타일은 타일 캐시에 담는다.
   // 상세계획과 여행 일정 두 페이지가 같이 쓴다. onTick(done, total) 로 진행을 알린다.
-  const APP_CACHE = "matzip-883f71f496"; // sw.js 의 CACHE 와 같아야 한다
+  const APP_CACHE = "matzip-7994c9e411"; // sw.js 의 CACHE 와 같아야 한다
   const SAVED_CACHE = "matzip-saved-v1"; // sw.js 가 업데이트 때 지우지 않는다
   async function saveForTrip(opt) {
     const photos = [...new Set((opt && opt.photos) || [])];

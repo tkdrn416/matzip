@@ -64935,7 +64935,7 @@
     },
     "hours_note": null,
     "notice": "12/31, 1/1 휴무(타베로그 가게 안내)",
-    "reservation": "가능",
+    "reservation": "권장",
     "booking_type": "전화예약만",
     "booking_apps": [],
     "booking_note": "전화로 예약해요. 타베로그에서 인터넷으로 예약한 후기도 있어요(2026-09).",
@@ -103779,7 +103779,7 @@
     },
     "hours_note": null,
     "notice": "12/28부터 1/3까지 영업해요. 이 기간에는 연말연시 요금 10%가 더 붙어요(12/28은 17시부터).",
-    "reservation": "권장",
+    "reservation": "가능",
     "booking_type": "앱예약",
     "booking_apps": [
       {

@@ -1817,10 +1817,28 @@
     const n = jstNow(), m = mealNow();
     return !!m && m.meal === "lunch" && m.date === n.date && n.min >= 300 && n.min < 630;
   }
+  // 덴포잔 점심 안내는 덴포잔에 있거나 아무것도 찾지 않을 때만
+  function mealNoteNow() {
+    const m = mealNow();
+    if (!window.TripLib) return "";
+    if (m && m.date === "2026-12-29" && (state.q || state.favOnly || morningNow() || (state.me && map.distance(state.me, [34.6548, 135.4295]) > 1200))) return "";
+    return TripLib.dayNote(m) || "";
+  }
   function planSpot() {
     const v = window.TripLib && TripLib.spotAt ? viewTime() : null, s = v && TripLib.spotAt(v.date, v.min);
     return s && !NOMAP && !state.me && state.sort === "level" && !state.areas.size && !state.tripDay && (state.region === "all" || state.region === s.region) ? s : null;
   }
+  // 찾은 말과 가게의 관계: 2 이름이나 종류가 그 음식 · 1 대표 메뉴에 있음 · 0 글에만 나옴
+  const KIND_TEXT = new Map();
+  function kindRank(r, terms) {
+    if (!KIND_TEXT.has(r.id)) KIND_TEXT.set(r.id, norm([r.name_ko, r.name_ja, categoryBits(r)].join(" ")));
+    let v = 2;
+    terms.forEach((t) => { if (!REGION_OF[t] && !KIND[t]) v = Math.min(v, KIND_TEXT.get(r.id).includes(t) ? 2 : lineHas(r, t) ? 1 : 0); });
+    return v;
+  }
+  // 가게 이름이 아니라 '라멘'·'아침'처럼 넓은 말만 쳤는지
+  const wideWord = (t) => !!KIND[t] || !!REGION_OF[t] || R.filter((r) => KIND_NAME.get(r.id).includes(t)).length >= 6;
+  const KIND_NAME = new Map(R.map((r) => [r.id, norm([r.name_ko, r.name_ja, r.category].join(" "))]));
   function matchRank(r, terms) {
     const nm = norm(r.name_ko + " " + r.name_ja);
     const sg = norm([r.dish, r.dish_ja, r.serves, r.signature].filter(Boolean).join(" "));
@@ -1904,7 +1922,9 @@
     if (hotel) { out.forEach((r) => { r._d = map.distance(hotel, [r.lat, r.lng]); }); out.sort((a, b) => a._d - b._d); return out; }
     if (state.me) out.forEach((r) => { r._d = map.distance(state.me, [r.lat, r.lng]); });
     if (sorters[state.sort]) {
-      out.sort(sorters[state.sort]);
+      // 위치를 켰으면 걸어서 15분 안을 먼저 놓고 그 안에서 고른 순서로. 가까이에 한 곳도 없으면(집에서 볼 때) 순서만 따른다
+      const by = sorters[state.sort], walkable = (r) => (state.me && r._d <= 1200 ? 0 : 1);
+      out.sort((a, b) => walkable(a) - walkable(b) || by(a, b));
     } else if (state.me && state.sort === "dist") {
       out.sort((a, b) => a._d - b._d);
     } else if (state.me) {
@@ -1912,7 +1932,9 @@
       const tier = new Map(out.map((r) => [r.id, nowTier(r)]));
       const nearB = (r) => (r._d <= 1200 ? 0 : 1);
       const pts = new Map(window.TripLib && TripLib.nearScore ? out.filter((r) => !nearB(r)).map((r) => [r.id, nearPts(r, r._d)]) : []);
-      out.sort((a, b) => nearB(a) - nearB(b) || (nearB(a) === 0 ? tier.get(a.id) - tier.get(b.id) || (pts.get(b.id) || 0) - (pts.get(a.id) || 0) || quality(a, b) : a._d - b._d));
+      const kr = new Map(terms.length ? out.map((r) => [r.id, kindRank(r, terms)]) : []); // 음식 이름으로 찾으면 그 음식 전문점부터
+      const kd = (a, b) => (kr.get(b.id) || 0) - (kr.get(a.id) || 0);
+      out.sort((a, b) => nearB(a) - nearB(b) || (nearB(a) === 0 ? tier.get(a.id) - tier.get(b.id) || kd(a, b) || (pts.get(b.id) || 0) - (pts.get(a.id) || 0) || quality(a, b) : a._d - b._d));
       if (!terms.length && !state.cats.size) spread(out, tier, pts, nearB);
     } else if (state.tripDay) {
       // 동선 근처: 경유지 순서대로 묶고, 그 안에선 등급 → 근거 수 → 점수
@@ -1931,7 +1953,13 @@
       const away = new Map(spot ? out.map((r) => [r.id, map.distance([spot.lat, spot.lng], [r.lat, r.lng])]) : []);
       const nearB = (r) => (spot && away.get(r.id) <= 1200 ? 0 : 1);
       const pts = new Map(spot ? out.filter((r) => !nearB(r)).map((r) => [r.id, nearPts(r, away.get(r.id))]) : []);
-      if (spot) out.sort((a, b) => nearB(a) - nearB(b) || tier.get(a.id) - tier.get(b.id) || (nearB(a) ? 0 : (walkInOk(a) ? 0 : 1) - (walkInOk(b) ? 0 : 1) || pts.get(b.id) - pts.get(a.id)) || order.indexOf(a.region) - order.indexOf(b.region) || quality(a, b));
+      const wide = terms.length && !state.favOnly && !terms.some((t) => REGION_OF[t]) && terms.every(wideWord) ? planSpot() : null; // 여행 중에 '라멘'·'아침'만 치면 일정에서 있을 동네와 그 도시부터
+      if (wide) {
+        out.forEach((r) => { r._w = map.distance([wide.lat, wide.lng], [r.lat, r.lng]); });
+        const wb = new Map(out.map((r) => [r.id, r._w <= 1200 ? 0 : r.region === wide.region ? 1 : 2])), kr = new Map(out.map((r) => [r.id, kindRank(r, terms)]));
+        const wp = new Map(out.filter((r) => !wb.get(r.id)).map((r) => [r.id, nearPts(r, r._w)]));
+        out.sort((a, b) => wb.get(a.id) - wb.get(b.id) || tier.get(a.id) - tier.get(b.id) || kr.get(b.id) - kr.get(a.id) || (wb.get(a.id) ? 0 : (walkInOk(a) ? 0 : 1) - (walkInOk(b) ? 0 : 1) || wp.get(b.id) - wp.get(a.id)) || rel.get(b.id) - rel.get(a.id) || quality(a, b));
+      } else if (spot) out.sort((a, b) => nearB(a) - nearB(b) || tier.get(a.id) - tier.get(b.id) || (nearB(a) ? 0 : (walkInOk(a) ? 0 : 1) - (walkInOk(b) ? 0 : 1) || pts.get(b.id) - pts.get(a.id)) || order.indexOf(a.region) - order.indexOf(b.region) || quality(a, b));
       else out.sort((a, b) => rel.get(b.id) - rel.get(a.id) || tier.get(a.id) - tier.get(b.id) || unsure.get(a.id) - unsure.get(b.id) || order.indexOf(a.region) - order.indexOf(b.region) || quality(a, b));
     }
     return out;
@@ -2239,7 +2267,7 @@
     if (!rs.length) {
       const q = state.q ? state.q + (state.region !== "all" ? " " + D.regions[state.region].ko : "") : "";
       const gyuEmpty = "";
-      const mealNote = (window.TripLib && TripLib.dayNote(mealNow())) || "";
+      const mealNote = mealNoteNow();
       ol.innerHTML = (mealNote ? `<li class="empty note">${esc(mealNote)}</li>` : "") + '<li class="empty">' + gyuEmpty + '조건에 맞는 곳이 없어요.' + (state.q
         ? `<br>이 DB에 없는 가게일 수 있어요 (타베로그 기준 미달·폐점·소개제 등은 뺐어요).<br><a class="cta nav" style="display:inline-block;margin-top:10px" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}" target="_blank" rel="noopener">🔎 구글맵에서 "${esc(state.q)}" 찾기</a>`
         : "") + (activeFilters().length ? `<div class="unblock"><span>이 조건을 빼 보세요:</span>${unblockBtns()}</div>` : "") + "</li>";
@@ -2265,7 +2293,7 @@
     // 아직 안 나온 경유지(맛집 0곳 포함) 머리글을 순서대로
     const headsUntil = (i) => { let h = ""; while (gNext < gpts.length && gpts[gNext].i <= i) { h += gHead(gpts[gNext]); gNext++; } return h; };
     const gyuHead = gyuNote ? `<li class="empty note">이 조건에는 규카츠 전문점이 없고, 비프카츠가 있는 곳만 있어요.</li>` : "";
-    const mealNote = (window.TripLib && TripLib.dayNote(mealNow())) || "";
+    const mealNote = mealNoteNow();
     const noteHead = mealNote ? `<li class="empty note">${esc(mealNote)}</li>` : "";
     const itemHtml = (r) => {
       const head = grp ? headsUntil(r._trip.i) : "";
@@ -2789,11 +2817,13 @@
       was.cats.forEach((x) => state.cats.add(x)); was.books.forEach((x) => state.books.add(x));
     }
     $("q").value = v; state.q = v.trim(); keep.forEach((x) => state.prices.add(x));
+    if (!link && morningNow()) { state.when = ""; if ($("when")) $("when").value = ""; } // 아침에 찾을 때는 점심 시각이 아니라 지금 여는지로 본다
   };
   const autoMeal = () => !!(state.onlyIds || state.walkM || state.savory || mealListShort() || (PHONE && state.openNow && state.when));
   const unfree = () => {
     const { region, openNow, easyWait, noSmoke, noCash, strong, level, favOnly, hideVisited, onlyIds, savory, walkM, anchor, pinName, tripDay } = relaxed;
-    Object.assign(state, { region, openNow, easyWait, noSmoke, noCash, strong, level, favOnly, hideVisited, onlyIds, savory, walkM, anchor, pinName, tripDay });
+    Object.assign(state, { region, openNow, easyWait, noSmoke, noCash, strong, level, favOnly, hideVisited, onlyIds, savory, walkM, anchor, pinName, tripDay, when: relaxed.when });
+    if ($("when")) $("when").value = relaxed.when || "";
     ["prices", "areas", "cats", "books"].forEach((k) => { state[k].clear(); relaxed[k].forEach((x) => state[k].add(x)); });
     relaxed = null;
   };
