@@ -48255,6 +48255,7035 @@
     "checked_at": "2026-12-26"
   },
   {
+    "id": "osaka-344",
+    "name_ko": "다케우치 우동점",
+    "name_ja": "たけうちうどん店",
+    "name_en": "Takeuchi Udonten",
+    "region": "osaka",
+    "area": "나카쓰",
+    "category": "우동·소바",
+    "signature": "닭튀김 붓카케 우동(鶏天ぶっかけうどん)",
+    "dish": "닭튀김 붓카케 우동 (鶏天ぶっかけうどん)",
+    "dish_ja": "鶏天ぶっかけうどん",
+    "dish_confidence": "high",
+    "serves": "닭튀김 붓카케 우동(鶏天ぶっかけうどん)",
+    "why": "쫄깃한 면에 닭튀김을 올린 붓카케 우동으로 줄 서는 집. 면이 400~500g이라 한 그릇이 아주 푸짐해요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.78 (리뷰 2,068건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27006684/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 우동 2017·2018·2019",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27006684/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 우동 WEST 2020·2022·2024",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27006684/"
+      }
+    ],
+    "tips": "면이 떨어지면 일찍 닫아요. 닭튀김 붓카케는 1,100엔(2026-12 후기). 카운터만 16석이고 평일 낮에는 10명쯤 기다려요. 현금만 받아요.",
+    "address_ja": "大阪府大阪市北区豊崎5-2-19",
+    "address_building": null,
+    "station": "나카쓰역에서 297m",
+    "phone": "+81-6-6375-0324",
+    "lat": 34.712379,
+    "lng": 135.499844,
+    "geo": "tabelog:pin",
+    "price_level": 1,
+    "price_note": "점심 ~999엔(타베로그)",
+    "hours": "월~토 11:30-14:30, 18:00-21:00",
+    "closed": "일요일",
+    "hours_week": {
+      "mon": [
+        [
+          "11:30",
+          "14:30"
+        ],
+        [
+          "18:00",
+          "21:00"
+        ]
+      ],
+      "tue": [
+        [
+          "11:30",
+          "14:30"
+        ],
+        [
+          "18:00",
+          "21:00"
+        ]
+      ],
+      "wed": [
+        [
+          "11:30",
+          "14:30"
+        ],
+        [
+          "18:00",
+          "21:00"
+        ]
+      ],
+      "thu": [
+        [
+          "11:30",
+          "14:30"
+        ],
+        [
+          "18:00",
+          "21:00"
+        ]
+      ],
+      "fri": [
+        [
+          "11:30",
+          "14:30"
+        ],
+        [
+          "18:00",
+          "21:00"
+        ]
+      ],
+      "sat": [
+        [
+          "11:30",
+          "14:30"
+        ],
+        [
+          "18:00",
+          "21:00"
+        ]
+      ],
+      "sun": []
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "불가",
+    "booking_type": "현장방문",
+    "booking_apps": [],
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270101/27006684/",
+    "tabelog_score": 3.78,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 우동 2017·2018·2019",
+      "타베로그 백명점 우동 WEST 2020·2022·2024"
+    ],
+    "youtube": [],
+    "tags": [
+      "줄서는집",
+      "혼밥가능",
+      "현금만",
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.78",
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270101/27006684/",
+      "https://tabelog.com/kr/osaka/A2701/A270101/27006684/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-345",
+    "name_ko": "이카레타 누들 피시톤즈",
+    "name_ja": "いかれたヌードル フィッシュトンズ",
+    "name_en": "Ikareta Noodle Fishtons",
+    "region": "osaka",
+    "area": "우츠보·니시구",
+    "category": "라멘",
+    "signature": "츠케멘(つけ麺), 비빔면(まぜそば)",
+    "dish": "츠케멘 (つけ麺) · 비빔면 (まぜそば)",
+    "dish_ja": "つけ麺 · まぜそば",
+    "dish_confidence": "high",
+    "serves": "츠케멘(つけ麺), 비빔면(まぜそば)",
+    "why": "요쓰바시와 니시오하시 사이의 개성 강한 라멘집. 연말에는 지로계 한정 면도 내서 단골이 몰려요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.72 (리뷰 2,290건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270201/27101904/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 라멘 OSAKA 2023·2024·2025·2026",
+        "url": "https://tabelog.com/osaka/A2701/A270201/27101904/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 라멘 WEST 2019·2020·2021·2022",
+        "url": "https://tabelog.com/osaka/A2701/A270201/27101904/"
+      }
+    ],
+    "tips": "한 사람이 한 그릇씩 주문해야 해요. 먹는 동안 휴대폰을 보면 안 된다는 규칙이 있어요. 카드·교통카드·QR 돼요. 14석이에요.",
+    "address_ja": "大阪府大阪市西区新町1-25-18",
+    "address_building": "レナジア新町ビル 1F",
+    "station": "니시오하시역에서 153m",
+    "phone": "+81-6-6535-9929",
+    "lat": 34.676304,
+    "lng": 135.495067,
+    "geo": "tabelog:pin",
+    "price_level": 1,
+    "price_note": "1,000~1,999엔(타베로그)",
+    "hours": "매일 11:00-15:00 (L.O. 14:55), 18:00-22:00 (L.O. 21:55)",
+    "closed": "정기휴일 표기 없음",
+    "hours_week": {
+      "mon": [
+        [
+          "11:00",
+          "15:00"
+        ],
+        [
+          "18:00",
+          "22:00"
+        ]
+      ],
+      "tue": [
+        [
+          "11:00",
+          "15:00"
+        ],
+        [
+          "18:00",
+          "22:00"
+        ]
+      ],
+      "wed": [
+        [
+          "11:00",
+          "15:00"
+        ],
+        [
+          "18:00",
+          "22:00"
+        ]
+      ],
+      "thu": [
+        [
+          "11:00",
+          "15:00"
+        ],
+        [
+          "18:00",
+          "22:00"
+        ]
+      ],
+      "fri": [
+        [
+          "11:00",
+          "15:00"
+        ],
+        [
+          "18:00",
+          "22:00"
+        ]
+      ],
+      "sat": [
+        [
+          "11:00",
+          "15:00"
+        ],
+        [
+          "18:00",
+          "22:00"
+        ]
+      ],
+      "sun": [
+        [
+          "11:00",
+          "15:00"
+        ],
+        [
+          "18:00",
+          "22:00"
+        ]
+      ]
+    },
+    "hours_note": null,
+    "notice": "가게 안내에 연말연시까지 쉬지 않을 예정이라고 적혀 있어요. 인스타그램 달력에서 확인하세요.",
+    "reservation": "불가",
+    "booking_type": "현장방문",
+    "booking_apps": [],
+    "lo_by_day": {
+      "mon": [
+        "14:55",
+        "21:55"
+      ],
+      "tue": [
+        "14:55",
+        "21:55"
+      ],
+      "wed": [
+        "14:55",
+        "21:55"
+      ],
+      "thu": [
+        "14:55",
+        "21:55"
+      ],
+      "fri": [
+        "14:55",
+        "21:55"
+      ],
+      "sat": [
+        "14:55",
+        "21:55"
+      ],
+      "sun": [
+        "14:55",
+        "21:55"
+      ]
+    },
+    "lo_week": {
+      "mon": [
+        "14:55",
+        "21:55"
+      ],
+      "tue": [
+        "14:55",
+        "21:55"
+      ],
+      "wed": [
+        "14:55",
+        "21:55"
+      ],
+      "thu": [
+        "14:55",
+        "21:55"
+      ],
+      "fri": [
+        "14:55",
+        "21:55"
+      ],
+      "sat": [
+        "14:55",
+        "21:55"
+      ],
+      "sun": [
+        "14:55",
+        "21:55"
+      ]
+    },
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270201/27101904/",
+    "tabelog_score": 3.72,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 라멘 OSAKA 2023·2024·2025·2026",
+      "타베로그 백명점 라멘 WEST 2019·2020·2021·2022"
+    ],
+    "youtube": [],
+    "tags": [
+      "줄서는집",
+      "혼밥가능",
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.72",
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270201/27101904/",
+      "https://tabelog.com/kr/osaka/A2701/A270201/27101904/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-346",
+    "name_ko": "유아이테이",
+    "name_ja": "友愛亭",
+    "name_en": "Yuaitei",
+    "region": "osaka",
+    "area": "닛폰바시·구로몬",
+    "category": "라멘",
+    "signature": "쇼유 라멘(醤油ラーメン), 덴덴 블랙(でんでんブラック)",
+    "dish": "쇼유 라멘 (醤油ラーメン) · 덴덴 블랙 (でんでんブラック)",
+    "dish_ja": "醤油ラーメン · でんでんブラック",
+    "dish_confidence": "high",
+    "serves": "쇼유 라멘(醤油ラーメン), 덴덴 블랙(でんでんブラック)",
+    "why": "덴덴타운 남쪽의 라멘집. 고추와 마늘을 세게 넣은 검은 국물 덴덴 블랙이 별미예요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.7 (리뷰 1,128건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270202/27079226/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 라멘 OSAKA 2023·2024·2025·2026",
+        "url": "https://tabelog.com/osaka/A2701/A270202/27079226/"
+      }
+    ],
+    "tips": "식권을 뽑고 앉아요. 오후 2시 반쯤에는 줄이 없었다는 후기가 있어요(2026-12). 카드·교통카드·QR 돼요. 15석이에요.",
+    "address_ja": "大阪府大阪市浪速区日本橋4-12-1",
+    "address_building": "旭日旅行ビル 1F",
+    "station": "에비스초역에서 426m",
+    "phone": "+81-6-6626-9871",
+    "lat": 34.659616,
+    "lng": 135.505578,
+    "geo": "tabelog:pin",
+    "price_level": 1,
+    "price_note": "1,000~1,999엔(타베로그)",
+    "hours": "화~일 11:00-17:30 (L.O. 17:00)",
+    "closed": "월요일",
+    "hours_week": {
+      "tue": [
+        [
+          "11:00",
+          "17:30"
+        ]
+      ],
+      "wed": [
+        [
+          "11:00",
+          "17:30"
+        ]
+      ],
+      "thu": [
+        [
+          "11:00",
+          "17:30"
+        ]
+      ],
+      "fri": [
+        [
+          "11:00",
+          "17:30"
+        ]
+      ],
+      "sat": [
+        [
+          "11:00",
+          "17:30"
+        ]
+      ],
+      "sun": [
+        [
+          "11:00",
+          "17:30"
+        ]
+      ],
+      "mon": []
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "불가",
+    "booking_type": "현장방문",
+    "booking_apps": [],
+    "lo_by_day": {
+      "tue": [
+        "17:00"
+      ],
+      "wed": [
+        "17:00"
+      ],
+      "thu": [
+        "17:00"
+      ],
+      "fri": [
+        "17:00"
+      ],
+      "sat": [
+        "17:00"
+      ],
+      "sun": [
+        "17:00"
+      ],
+      "mon": []
+    },
+    "lo_week": {
+      "tue": [
+        "17:00"
+      ],
+      "wed": [
+        "17:00"
+      ],
+      "thu": [
+        "17:00"
+      ],
+      "fri": [
+        "17:00"
+      ],
+      "sat": [
+        "17:00"
+      ],
+      "sun": [
+        "17:00"
+      ],
+      "mon": []
+    },
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27079226/",
+    "tabelog_score": 3.7,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 라멘 OSAKA 2023·2024·2025·2026"
+    ],
+    "youtube": [],
+    "tags": [
+      "혼밥가능",
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.70",
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270202/27079226/",
+      "https://tabelog.com/kr/osaka/A2701/A270202/27079226/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-347",
+    "name_ko": "시텐노지 하야우치",
+    "name_ja": "四天王寺 はやうち",
+    "name_en": "Shitennoji Hayauchi",
+    "region": "osaka",
+    "area": "신세카이·덴노지",
+    "category": "우동·소바",
+    "signature": "굵게 간 세이로 소바(粗挽きせいろ), 시골 소바(田舎そば)",
+    "dish": "굵게 간 세이로 소바 (粗挽きせいろ) · 시골 소바 (田舎そば)",
+    "dish_ja": "粗挽きせいろ · 田舎そば",
+    "dish_confidence": "high",
+    "serves": "굵게 간 세이로 소바(粗挽きせいろ), 시골 소바(田舎そば)",
+    "why": "시텐노지 바로 앞에서 메밀을 직접 갈아 치는 소바집. 절을 보고 나서 점심 먹기 좋아요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.68 (리뷰 523건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270203/27049805/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 소바 WEST 2024·2025",
+        "url": "https://tabelog.com/osaka/A2701/A270203/27049805/"
+      }
+    ],
+    "tips": "이름을 적고 기다려요. 열기 15분 전에 가면 첫 순서에 들기 쉬워요. 카드 돼요. 14석이에요.",
+    "address_ja": "大阪府大阪市天王寺区四天王寺1-12-16",
+    "address_building": null,
+    "station": "시텐노지마에유히가오카역에서 310m",
+    "phone": "+81-6-6773-2858",
+    "lat": 34.65561,
+    "lng": 135.514153,
+    "geo": "tabelog:pin",
+    "price_level": 2,
+    "price_note": "점심 1,000~1,999엔 · 저녁 4,000~4,999엔(타베로그)",
+    "hours": "월·화·목 11:30-15:00 / 금~일 11:30-15:00, 17:00-20:00",
+    "closed": "수요일",
+    "hours_week": {
+      "mon": [
+        [
+          "11:30",
+          "15:00"
+        ]
+      ],
+      "tue": [
+        [
+          "11:30",
+          "15:00"
+        ]
+      ],
+      "thu": [
+        [
+          "11:30",
+          "15:00"
+        ]
+      ],
+      "fri": [
+        [
+          "11:30",
+          "15:00"
+        ],
+        [
+          "17:00",
+          "20:00"
+        ]
+      ],
+      "sat": [
+        [
+          "11:30",
+          "15:00"
+        ],
+        [
+          "17:00",
+          "20:00"
+        ]
+      ],
+      "sun": [
+        [
+          "11:30",
+          "15:00"
+        ],
+        [
+          "17:00",
+          "20:00"
+        ]
+      ],
+      "wed": []
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "가능",
+    "booking_type": "전화예약만",
+    "booking_apps": [],
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270203/27049805/",
+    "tabelog_score": 3.68,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 소바 WEST 2024·2025"
+    ],
+    "youtube": [],
+    "tags": [
+      "줄서는집",
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.68",
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270203/27049805/",
+      "https://tabelog.com/kr/osaka/A2701/A270203/27049805/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-348",
+    "name_ko": "우동보 오사카본점",
+    "name_ja": "うどん棒 大阪本店",
+    "name_en": "Udonbo Osaka Honten",
+    "region": "osaka",
+    "area": "우메다·오사카역",
+    "category": "우동·소바",
+    "signature": "올리브 소고기 우동(オリーブ牛うどん), 치쿠타마 우동(ちく玉うどん)",
+    "dish": "올리브 소고기 우동 (オリーブ牛うどん) · 치쿠타마 우동 (ちく玉うどん)",
+    "dish_ja": "オリーブ牛うどん · ちく玉うどん",
+    "dish_confidence": "high",
+    "serves": "올리브 소고기 우동(オリーブ牛うどん), 치쿠타마 우동(ちく玉うどん)",
+    "why": "우메다 지하 빌딩가에서 가장 이름난 사누키 우동집. 부드러우면서 찰진 면이에요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.77 (리뷰 3,089건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27003766/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 우동 2017·2018·2019",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27003766/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 우동 WEST 2020·2022·2024",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27003766/"
+      }
+    ],
+    "tips": "가게 앞 기계에서 번호표를 뽑고 줄을 서요. 면이 떨어지면 끝나요. 쉬는 날은 매달 홈페이지에 올라와요. 카드·QR 돼요. 19석이에요.",
+    "address_ja": "大阪府大阪市北区梅田1-1-3",
+    "address_building": "大阪駅前第3ビル B2F",
+    "station": "히가시우메다역에서 192m",
+    "phone": "+81-6-6458-5518",
+    "lat": 34.699049,
+    "lng": 135.499507,
+    "geo": "tabelog:pin",
+    "price_level": 1,
+    "price_note": "점심 ~999엔 · 저녁 1,000~1,999엔(타베로그)",
+    "hours": "화~금 11:00-15:00, 17:30-20:00 / 토·일 11:00-15:00",
+    "closed": "월요일, 부정기",
+    "hours_week": {
+      "tue": [
+        [
+          "11:00",
+          "15:00"
+        ],
+        [
+          "17:30",
+          "20:00"
+        ]
+      ],
+      "wed": [
+        [
+          "11:00",
+          "15:00"
+        ],
+        [
+          "17:30",
+          "20:00"
+        ]
+      ],
+      "thu": [
+        [
+          "11:00",
+          "15:00"
+        ],
+        [
+          "17:30",
+          "20:00"
+        ]
+      ],
+      "fri": [
+        [
+          "11:00",
+          "15:00"
+        ],
+        [
+          "17:30",
+          "20:00"
+        ]
+      ],
+      "sat": [
+        [
+          "11:00",
+          "15:00"
+        ]
+      ],
+      "sun": [
+        [
+          "11:00",
+          "15:00"
+        ]
+      ],
+      "mon": []
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "불가",
+    "booking_type": "현장방문",
+    "booking_apps": [],
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270101/27003766/",
+    "tabelog_score": 3.77,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 우동 2017·2018·2019",
+      "타베로그 백명점 우동 WEST 2020·2022·2024"
+    ],
+    "youtube": [],
+    "tags": [
+      "줄서는집",
+      "혼밥가능",
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.77",
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270101/27003766/",
+      "https://tabelog.com/kr/osaka/A2701/A270101/27003766/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-349",
+    "name_ko": "르 피노 기타호리에 본점",
+    "name_ja": "ル・ピノー 北堀江本店",
+    "name_en": "Le Pineau Kitahorie",
+    "region": "osaka",
+    "area": "기타호리에",
+    "category": "화과자·디저트",
+    "signature": "딸기 쇼트케이크(ショートケーキ), 조각 케이크",
+    "dish": "딸기 쇼트케이크 (ショートケーキ) · 조각 케이크",
+    "dish_ja": "ショートケーキ",
+    "dish_confidence": "high",
+    "serves": "딸기 쇼트케이크(ショートケーキ), 조각 케이크",
+    "why": "600엔대 조각 케이크로 사랑받는 호리에의 케이크집. 아침 9시부터 열고 안에서도 먹을 수 있어요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.71 (리뷰 1,112건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270201/27001030/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 스위츠 WEST 2020·2022·2023·2026",
+        "url": "https://tabelog.com/osaka/A2701/A270201/27001030/"
+      }
+    ],
+    "tips": "카페 자리는 음료를 하나씩 시켜야 해요. 카드·교통카드·QR 돼요. 9석이에요.",
+    "address_ja": "大阪府大阪市西区北堀江2-4-12",
+    "address_building": "メゾンドエルキタホリエ 1Ｆ",
+    "station": "니시오하시역에서 325m",
+    "phone": "+81-120-249-014",
+    "lat": 34.672824,
+    "lng": 135.492156,
+    "geo": "tabelog:pin",
+    "price_level": 1,
+    "price_note": "1,000~1,999엔(타베로그)",
+    "hours": "매일 09:00-20:00",
+    "closed": "1/1",
+    "hours_week": {
+      "mon": [
+        [
+          "09:00",
+          "20:00"
+        ]
+      ],
+      "tue": [
+        [
+          "09:00",
+          "20:00"
+        ]
+      ],
+      "wed": [
+        [
+          "09:00",
+          "20:00"
+        ]
+      ],
+      "thu": [
+        [
+          "09:00",
+          "20:00"
+        ]
+      ],
+      "fri": [
+        [
+          "09:00",
+          "20:00"
+        ]
+      ],
+      "sat": [
+        [
+          "09:00",
+          "20:00"
+        ]
+      ],
+      "sun": [
+        [
+          "09:00",
+          "20:00"
+        ]
+      ]
+    },
+    "hours_note": null,
+    "notice": "1/1만 정기 휴무로 적혀 있어요. 연말 조각 케이크 판매는 가기 전에 확인하세요.",
+    "reservation": "불가",
+    "booking_type": "현장방문",
+    "booking_apps": [],
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270201/27001030/",
+    "tabelog_score": 3.71,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 스위츠 WEST 2020·2022·2023·2026"
+    ],
+    "youtube": [],
+    "tags": [
+      "테이크아웃",
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.71",
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270201/27001030/",
+      "https://tabelog.com/kr/osaka/A2701/A270201/27001030/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-350",
+    "name_ko": "우타게 도톤보리",
+    "name_ja": "utage dotonbori",
+    "name_en": "utage dotonbori",
+    "region": "osaka",
+    "area": "도톤보리·난바",
+    "category": "이자카야·다치노미",
+    "signature": "명물 감자 블루치즈(ポテトブルー), 아히요, 내추럴 와인",
+    "dish": "명물 감자 블루치즈 (ポテトブルー) · 아히요 · 내추럴 와인",
+    "dish_ja": "ポテトブルー",
+    "dish_confidence": "high",
+    "serves": "명물 감자 블루치즈(ポテトブルー), 아히요, 내추럴 와인",
+    "why": "서서 마시는데도 요리가 정교한 도톤보리의 와인 스탠드. 이탈리안·프렌치풍 안주를 가볍게 먹기 좋아요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.64 (리뷰 260건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270202/27118722/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 다치노미 2025",
+        "url": "https://tabelog.com/osaka/A2701/A270202/27118722/"
+      }
+    ],
+    "tips": "저녁 5시 반부터 자정까지 열어요. 현금만 받아요. 40석이에요.",
+    "address_ja": "大阪府大阪市中央区道頓堀1-2-12",
+    "address_building": "近松家ビル 1F",
+    "station": "닛폰바시역에서 163m",
+    "phone": null,
+    "lat": 34.66836,
+    "lng": 135.505366,
+    "geo": "tabelog:pin",
+    "price_level": 2,
+    "price_note": "저녁 3,000~3,999엔(타베로그)",
+    "hours": "월·수·목·금·토·일 17:30-24:00",
+    "closed": "화요일, 부정기",
+    "hours_week": {
+      "mon": [
+        [
+          "17:30",
+          "24:00"
+        ]
+      ],
+      "wed": [
+        [
+          "17:30",
+          "24:00"
+        ]
+      ],
+      "thu": [
+        [
+          "17:30",
+          "24:00"
+        ]
+      ],
+      "fri": [
+        [
+          "17:30",
+          "24:00"
+        ]
+      ],
+      "sat": [
+        [
+          "17:30",
+          "24:00"
+        ]
+      ],
+      "sun": [
+        [
+          "17:30",
+          "24:00"
+        ]
+      ],
+      "tue": []
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "불가",
+    "booking_type": "현장방문",
+    "booking_apps": [],
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27118722/",
+    "tabelog_score": 3.64,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 다치노미 2025"
+    ],
+    "youtube": [],
+    "tags": [
+      "현금만",
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.64",
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270202/27118722/",
+      "https://tabelog.com/kr/osaka/A2701/A270202/27118722/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-351",
+    "name_ko": "불랑제리 부르디갈라 오사카점",
+    "name_ja": "ブーランジェリー ブルディガラ 大阪店",
+    "name_en": "Boulangerie Burdigala Osaka",
+    "region": "osaka",
+    "area": "우메다·오사카역",
+    "category": "베이커리",
+    "signature": "팽 오 쇼콜라(パン・オ・ショコラ), 퀴니아망(クイニーアマン)",
+    "dish": "팽 오 쇼콜라 (パン・オ・ショコラ) · 퀴니아망 (クイニーアマン)",
+    "dish_ja": "パン・オ・ショコラ · クイニーアマン",
+    "dish_confidence": "high",
+    "serves": "팽 오 쇼콜라(パン・オ・ショコラ), 퀴니아망(クイニーアマン)",
+    "why": "하비스 플라자 지하의 유럽식 빵집. 아침 세트로 커피와 크루아상류를 700엔 안쪽에 먹을 수 있어요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.76 (리뷰 1,647건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27009000/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 빵 2017·2018·2019",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27009000/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 빵 WEST 2020·2022·2026",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27009000/"
+      }
+    ],
+    "tips": "카드·교통카드·QR 돼요. 20석이에요.",
+    "address_ja": "大阪府大阪市北区梅田2-5-25",
+    "address_building": "ハービスプラザ B2F",
+    "station": "니시우메다역에서 204m",
+    "phone": "+81-6-6343-7130",
+    "lat": 34.69908,
+    "lng": 135.493566,
+    "geo": "tabelog:pin",
+    "price_level": 1,
+    "price_note": "1,000~1,999엔(타베로그)",
+    "hours": "월~금 09:00-21:00 / 토·일 10:00-21:00",
+    "closed": "부정기",
+    "hours_week": {
+      "mon": [
+        [
+          "09:00",
+          "21:00"
+        ]
+      ],
+      "tue": [
+        [
+          "09:00",
+          "21:00"
+        ]
+      ],
+      "wed": [
+        [
+          "09:00",
+          "21:00"
+        ]
+      ],
+      "thu": [
+        [
+          "09:00",
+          "21:00"
+        ]
+      ],
+      "fri": [
+        [
+          "09:00",
+          "21:00"
+        ]
+      ],
+      "sat": [
+        [
+          "10:00",
+          "21:00"
+        ]
+      ],
+      "sun": [
+        [
+          "10:00",
+          "21:00"
+        ]
+      ]
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "불가",
+    "booking_type": "현장방문",
+    "booking_apps": [],
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270101/27009000/",
+    "tabelog_score": 3.76,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 빵 2017·2018·2019",
+      "타베로그 백명점 빵 WEST 2020·2022·2026"
+    ],
+    "youtube": [],
+    "tags": [
+      "아침식사",
+      "테이크아웃",
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.76",
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270101/27009000/",
+      "https://tabelog.com/kr/osaka/A2701/A270101/27009000/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-352",
+    "name_ko": "파티스리 아퀴유",
+    "name_ja": "パティスリー アクイユ",
+    "name_en": "Patisserie Accueil",
+    "region": "osaka",
+    "area": "기타호리에",
+    "category": "화과자·디저트",
+    "signature": "델리스 쇼콜라(デリスショコラ), 딸기 쇼트케이크",
+    "dish": "델리스 쇼콜라 (デリスショコラ) · 딸기 쇼트케이크",
+    "dish_ja": "デリスショコラ",
+    "dish_confidence": "high",
+    "serves": "델리스 쇼콜라(デリスショコラ), 딸기 쇼트케이크",
+    "why": "초콜릿 무스 케이크로 이름난 호리에의 작은 케이크집. 포장해서 숙소에서 먹기 좋아요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.7 (리뷰 621건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270201/27079456/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 스위츠 WEST 2022·2023·2026",
+        "url": "https://tabelog.com/osaka/A2701/A270201/27079456/"
+      }
+    ],
+    "tips": "안에서 먹는 자리는 카운터 4석뿐이라 포장으로 생각하세요. 카드·교통카드·QR 돼요.",
+    "address_ja": "大阪府大阪市西区北堀江1-17-18",
+    "address_building": "102",
+    "station": "니시오하시역에서 126m",
+    "phone": "+81-6-6533-2313",
+    "lat": 34.674451,
+    "lng": 135.494486,
+    "geo": "tabelog:pin",
+    "price_level": 1,
+    "price_note": "1,000~1,999엔(타베로그)",
+    "hours": "목~일 11:00-19:00",
+    "closed": "월요일·화요일·수요일",
+    "hours_week": {
+      "thu": [
+        [
+          "11:00",
+          "19:00"
+        ]
+      ],
+      "fri": [
+        [
+          "11:00",
+          "19:00"
+        ]
+      ],
+      "sat": [
+        [
+          "11:00",
+          "19:00"
+        ]
+      ],
+      "sun": [
+        [
+          "11:00",
+          "19:00"
+        ]
+      ],
+      "mon": [],
+      "tue": [],
+      "wed": []
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "가능",
+    "booking_type": "전화예약만",
+    "booking_apps": [],
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270201/27079456/",
+    "tabelog_score": 3.7,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 스위츠 WEST 2022·2023·2026"
+    ],
+    "youtube": [],
+    "tags": [
+      "테이크아웃",
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.70",
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270201/27079456/",
+      "https://tabelog.com/kr/osaka/A2701/A270201/27079456/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-353",
+    "name_ko": "세이멘야",
+    "name_ja": "清麺屋",
+    "name_en": "Seimenya",
+    "region": "osaka",
+    "area": "난바",
+    "category": "라멘",
+    "signature": "닭간장 츠케멘(鶏醤油つけ麺), 검은 중화소바(黒中華そば)",
+    "dish": "닭간장 츠케멘 (鶏醤油つけ麺) · 검은 중화소바 (黒中華そば)",
+    "dish_ja": "鶏醤油つけ麺 · 黒中華そば",
+    "dish_confidence": "high",
+    "serves": "닭간장 츠케멘(鶏醤油つけ麺), 검은 중화소바(黒中華そば)",
+    "why": "덴덴타운과 난바 사이에서 매끈한 자가제 면을 내는 츠케멘집. 가장 인기 있는 건 닭간장 츠케멘이에요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.6 (리뷰 599건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270202/27096769/"
+      }
+    ],
+    "tips": "점심만 열어요. 13시가 지나면 덜 기다린다는 후기가 있어요(2026-12). 카드는 안 되고 QR 결제는 돼요. 13석이에요.",
+    "address_ja": "大阪府大阪市浪速区日本橋西1-4-8",
+    "address_building": "マンション田中1F",
+    "station": "에비스초역에서 460m",
+    "phone": "+81-6-6710-9033",
+    "lat": 34.659809,
+    "lng": 135.504472,
+    "geo": "tabelog:pin",
+    "price_level": 1,
+    "price_note": "1,000~1,999엔(타베로그)",
+    "hours": "월·수·목·금 11:00-15:00 / 토·일 11:00-16:00",
+    "closed": "화요일",
+    "hours_week": {
+      "mon": [
+        [
+          "11:00",
+          "15:00"
+        ]
+      ],
+      "wed": [
+        [
+          "11:00",
+          "15:00"
+        ]
+      ],
+      "thu": [
+        [
+          "11:00",
+          "15:00"
+        ]
+      ],
+      "fri": [
+        [
+          "11:00",
+          "15:00"
+        ]
+      ],
+      "sat": [
+        [
+          "11:00",
+          "16:00"
+        ]
+      ],
+      "sun": [
+        [
+          "11:00",
+          "16:00"
+        ]
+      ],
+      "tue": []
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "불가",
+    "booking_type": "현장방문",
+    "booking_apps": [],
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27096769/",
+    "tabelog_score": 3.6,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [],
+    "youtube": [],
+    "tags": [
+      "혼밥가능"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.60"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270202/27096769/",
+      "https://tabelog.com/kr/osaka/A2701/A270202/27096769/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-354",
+    "name_ko": "우동야 기스케",
+    "name_ja": "うどん屋 きすけ",
+    "name_en": "Udonya Kisuke",
+    "region": "osaka",
+    "area": "나카자키초",
+    "category": "우동·소바",
+    "signature": "온천달걀 붓카케 우동(温玉ぶっかけうどん), 도미 어묵 튀김(鯛ちくわ天)",
+    "dish": "온천달걀 붓카케 우동 (温玉ぶっかけうどん) · 도미 어묵 튀김 (鯛ちくわ天)",
+    "dish_ja": "温玉ぶっかけうどん · 鯛ちくわ天",
+    "dish_confidence": "high",
+    "serves": "온천달걀 붓카케 우동(温玉ぶっかけうどん), 도미 어묵 튀김(鯛ちくわ天)",
+    "why": "나카자키초에서 걸어갈 수 있는 붓카케 우동집. 우동 백명점에 여섯 번 뽑혔어요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.76 (리뷰 2,261건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27015342/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 우동 2017·2018·2019",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27015342/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 우동 WEST 2020·2022·2024",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27015342/"
+      }
+    ],
+    "tips": "휴일 오후 2시에 20분쯤 기다렸다는 후기가 있어요(2026-12). 주말에는 20시까지 이어서 열어요. 현금만 받아요. 22석이에요.",
+    "address_ja": "大阪府大阪市北区鶴野町4-1",
+    "address_building": "コープ野村梅田Ａ棟1F",
+    "station": "나카자키초역에서 439m",
+    "phone": null,
+    "lat": 34.709373,
+    "lng": 135.501489,
+    "geo": "tabelog:pin",
+    "price_level": 1,
+    "price_note": "1,000~1,999엔(타베로그)",
+    "hours": "월·수·목·금 12:00-16:30 / 토·일 12:00-20:00",
+    "closed": "화요일",
+    "hours_week": {
+      "mon": [
+        [
+          "12:00",
+          "16:30"
+        ]
+      ],
+      "wed": [
+        [
+          "12:00",
+          "16:30"
+        ]
+      ],
+      "thu": [
+        [
+          "12:00",
+          "16:30"
+        ]
+      ],
+      "fri": [
+        [
+          "12:00",
+          "16:30"
+        ]
+      ],
+      "sat": [
+        [
+          "12:00",
+          "20:00"
+        ]
+      ],
+      "sun": [
+        [
+          "12:00",
+          "20:00"
+        ]
+      ],
+      "tue": []
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "불가",
+    "booking_type": "현장방문",
+    "booking_apps": [],
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270101/27015342/",
+    "tabelog_score": 3.76,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 우동 2017·2018·2019",
+      "타베로그 백명점 우동 WEST 2020·2022·2024"
+    ],
+    "youtube": [],
+    "tags": [
+      "줄서는집",
+      "혼밥가능",
+      "현금만",
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.76",
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270101/27015342/",
+      "https://tabelog.com/kr/osaka/A2701/A270101/27015342/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-355",
+    "name_ko": "신게키야",
+    "name_ja": "辛激屋",
+    "name_en": "Shingekiya",
+    "region": "osaka",
+    "area": "신사이바시·아메무라",
+    "category": "카레",
+    "signature": "스파이시 채소 카레(スパイシー野菜カレー), 치킨 카레(チキンカレー)",
+    "dish": "스파이시 채소 카레 (スパイシー野菜カレー) · 치킨 카레 (チキンカレー)",
+    "dish_ja": "スパイシー野菜カレー · チキンカレー",
+    "dish_confidence": "high",
+    "serves": "스파이시 채소 카레(スパイシー野菜カレー), 치킨 카레(チキンカレー)",
+    "why": "묽고 맵지만 깊은 맛이 나는 스파이스 카레집. 매운맛을 즐기는 사람에게 권해요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.69 (리뷰 710건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270201/27011492/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 카레 WEST 2019·2020·2023·2024·2026",
+        "url": "https://tabelog.com/osaka/A2701/A270201/27011492/"
+      }
+    ],
+    "tips": "13시쯤에는 기다리지 않고 들어갔다는 후기가 있어요(2026-12). 현금만 받아요. 11석이에요.",
+    "address_ja": "大阪府大阪市中央区南船場2-5-21",
+    "address_building": null,
+    "station": "나가호리바시역에서 226m",
+    "phone": null,
+    "lat": 34.675907,
+    "lng": 135.504516,
+    "geo": "tabelog:pin",
+    "price_level": 1,
+    "price_note": "점심 1,000~1,999엔(타베로그)",
+    "hours": "월~토 11:00-17:00",
+    "closed": "일요일",
+    "hours_week": {
+      "mon": [
+        [
+          "11:00",
+          "17:00"
+        ]
+      ],
+      "tue": [
+        [
+          "11:00",
+          "17:00"
+        ]
+      ],
+      "wed": [
+        [
+          "11:00",
+          "17:00"
+        ]
+      ],
+      "thu": [
+        [
+          "11:00",
+          "17:00"
+        ]
+      ],
+      "fri": [
+        [
+          "11:00",
+          "17:00"
+        ]
+      ],
+      "sat": [
+        [
+          "11:00",
+          "17:00"
+        ]
+      ],
+      "sun": []
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "불가",
+    "booking_type": "현장방문",
+    "booking_apps": [],
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270201/27011492/",
+    "tabelog_score": 3.69,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 카레 WEST 2019·2020·2023·2024·2026"
+    ],
+    "youtube": [],
+    "tags": [
+      "혼밥가능",
+      "현금만",
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.69",
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270201/27011492/",
+      "https://tabelog.com/kr/osaka/A2701/A270201/27011492/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-356",
+    "name_ko": "오사카 우동 이나노지",
+    "name_ja": "大阪うどん いなの路",
+    "name_en": "Osaka Udon Inanoji",
+    "region": "osaka",
+    "area": "센니치마에·우라난바",
+    "category": "우동·소바",
+    "signature": "고기 우동(肉うどん), 카레우동(カレーうどん)",
+    "dish": "고기 우동 (肉うどん) · 카레우동 (カレーうどん)",
+    "dish_ja": "肉うどん · カレーうどん",
+    "dish_confidence": "high",
+    "serves": "고기 우동(肉うどん), 카레우동(カレーうどん)",
+    "why": "달큰한 오사카식 국물에 소고기 감칠맛을 더한 고기 우동으로 줄이 생기는 집. 점심부터 저녁까지 이어서 열어요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.6 (리뷰 812건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270202/27131579/"
+      }
+    ],
+    "tips": "일요일에는 열기 15분 전에도 줄이 있었어요. 고기 우동은 1,100엔. 카드 돼요.",
+    "address_ja": "大阪府大阪市中央区千日前1-8-2",
+    "address_building": null,
+    "station": "닛폰바시역에서 194m",
+    "phone": "+81-6-6210-4067",
+    "lat": 34.667814,
+    "lng": 135.504223,
+    "geo": "tabelog:pin",
+    "price_level": 1,
+    "price_note": "1,000~1,999엔(타베로그)",
+    "hours": "월·화·수·일 11:00-20:00 / 금·토 11:00-22:00",
+    "closed": "목요일",
+    "hours_week": {
+      "mon": [
+        [
+          "11:00",
+          "20:00"
+        ]
+      ],
+      "tue": [
+        [
+          "11:00",
+          "20:00"
+        ]
+      ],
+      "wed": [
+        [
+          "11:00",
+          "20:00"
+        ]
+      ],
+      "sun": [
+        [
+          "11:00",
+          "20:00"
+        ]
+      ],
+      "fri": [
+        [
+          "11:00",
+          "22:00"
+        ]
+      ],
+      "sat": [
+        [
+          "11:00",
+          "22:00"
+        ]
+      ],
+      "thu": []
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "불가",
+    "booking_type": "현장방문",
+    "booking_apps": [],
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27131579/",
+    "tabelog_score": 3.6,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [],
+    "youtube": [],
+    "tags": [
+      "줄서는집",
+      "혼밥가능"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.60"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270202/27131579/",
+      "https://tabelog.com/kr/osaka/A2701/A270202/27131579/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-357",
+    "name_ko": "쓰마가리 다이마루 우메다점",
+    "name_ja": "ツマガリ 大丸梅田店",
+    "name_en": "Tsumagari Daimaru Umeda",
+    "region": "osaka",
+    "area": "우메다·오사카역",
+    "category": "화과자·디저트",
+    "signature": "버터 쿠키(バタークッキー), 헤이즐넛 쿠키(ハーゼルヌス)",
+    "dish": "버터 쿠키 (バタークッキー) · 헤이즐넛 쿠키 (ハーゼルヌス)",
+    "dish_ja": "バタークッキー · ハーゼルヌス",
+    "dish_confidence": "high",
+    "serves": "버터 쿠키(バタークッキー), 헤이즐넛 쿠키(ハーゼルヌス)",
+    "why": "니시노미야 구움과자 명가의 백화점 매장. 183엔짜리 쿠키를 하나씩 골라 살 수 있어 선물로 좋아요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.76 (리뷰 740건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27003482/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 스위츠 WEST 2022·2023·2026",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27003482/"
+      }
+    ],
+    "tips": "포장만 돼요. 카드·QR 돼요.",
+    "address_ja": "大阪府大阪市北区梅田3-1-1",
+    "address_building": "大丸梅田店 B1F 西",
+    "station": "오사카역에서 88m",
+    "phone": "+81-6-6343-1231",
+    "lat": 34.701771,
+    "lng": 135.496056,
+    "geo": "tabelog:pin",
+    "price_level": 1,
+    "price_note": "저녁 1,000~1,999엔(타베로그)",
+    "hours": "매일 10:00-20:00",
+    "closed": "1/1(다이마루 우메다점에 따름)",
+    "hours_week": {
+      "mon": [
+        [
+          "10:00",
+          "20:00"
+        ]
+      ],
+      "tue": [
+        [
+          "10:00",
+          "20:00"
+        ]
+      ],
+      "wed": [
+        [
+          "10:00",
+          "20:00"
+        ]
+      ],
+      "thu": [
+        [
+          "10:00",
+          "20:00"
+        ]
+      ],
+      "fri": [
+        [
+          "10:00",
+          "20:00"
+        ]
+      ],
+      "sat": [
+        [
+          "10:00",
+          "20:00"
+        ]
+      ],
+      "sun": [
+        [
+          "10:00",
+          "20:00"
+        ]
+      ]
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "불가",
+    "booking_type": "현장방문",
+    "booking_apps": [],
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270101/27003482/",
+    "tabelog_score": 3.76,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 스위츠 WEST 2022·2023·2026"
+    ],
+    "youtube": [],
+    "tags": [
+      "테이크아웃",
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.76",
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270101/27003482/",
+      "https://tabelog.com/kr/osaka/A2701/A270101/27003482/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-358",
+    "name_ko": "쇼콜라티에 팔레 도르 오사카",
+    "name_ja": "ショコラティエ パレ ド オール 大阪",
+    "name_en": "Chocolatier Palet d'Or Osaka",
+    "region": "osaka",
+    "area": "우메다·오사카역",
+    "category": "화과자·디저트",
+    "signature": "쇼콜라 세트(ショコラセット), 계절 파르페(季節のパフェ)",
+    "dish": "쇼콜라 세트 (ショコラセット) · 계절 파르페 (季節のパフェ)",
+    "dish_ja": "ショコラセット · 季節のパフェ",
+    "dish_confidence": "high",
+    "serves": "쇼콜라 세트(ショコラセット), 계절 파르페(季節のパフェ)",
+    "why": "하비스 엔트 4층의 초콜릿 카페. 초콜릿을 골라 커피와 함께 먹는 세트와 계절 파르페가 인기예요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.74 (리뷰 1,339건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27003190/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 스위츠 WEST 2019·2020·2022·2023·2026",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27003190/"
+      }
+    ],
+    "tips": "카드·교통카드·QR 돼요. 30석이에요.",
+    "address_ja": "大阪府大阪市北区梅田2-2-22",
+    "address_building": "ハービスPLAZA ENT 4F",
+    "station": "니시우메다역에서 84m",
+    "phone": "+81-6-6341-8081",
+    "lat": 34.700187,
+    "lng": 135.49502,
+    "geo": "tabelog:pin",
+    "price_level": 1,
+    "price_note": "저녁 1,000~1,999엔(타베로그)",
+    "hours": "매일 11:00-20:00",
+    "closed": "부정기",
+    "hours_week": {
+      "mon": [
+        [
+          "11:00",
+          "20:00"
+        ]
+      ],
+      "tue": [
+        [
+          "11:00",
+          "20:00"
+        ]
+      ],
+      "wed": [
+        [
+          "11:00",
+          "20:00"
+        ]
+      ],
+      "thu": [
+        [
+          "11:00",
+          "20:00"
+        ]
+      ],
+      "fri": [
+        [
+          "11:00",
+          "20:00"
+        ]
+      ],
+      "sat": [
+        [
+          "11:00",
+          "20:00"
+        ]
+      ],
+      "sun": [
+        [
+          "11:00",
+          "20:00"
+        ]
+      ]
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "불가",
+    "booking_type": "현장방문",
+    "booking_apps": [],
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270101/27003190/",
+    "tabelog_score": 3.74,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 스위츠 WEST 2019·2020·2022·2023·2026"
+    ],
+    "youtube": [],
+    "tags": [
+      "테이크아웃",
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.74",
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270101/27003190/",
+      "https://tabelog.com/kr/osaka/A2701/A270101/27003190/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-359",
+    "name_ko": "미도스지 롯지",
+    "name_ja": "御堂筋 ロッヂ",
+    "name_en": "Midosuji Rodge",
+    "region": "osaka",
+    "area": "신사이바시·아메무라",
+    "category": "경양식·오므라이스",
+    "signature": "콤비네이션 플레이트(コンビネーション), 함바그(ハンバーグ)",
+    "dish": "콤비네이션 플레이트 (コンビネーション) · 함바그 (ハンバーグ)",
+    "dish_ja": "コンビネーション · ハンバーグ",
+    "dish_confidence": "high",
+    "serves": "콤비네이션 플레이트(コンビネーション), 함바그(ハンバーグ)",
+    "why": "신사이바시 빌딩 지하의 인기 양식당. 함바그와 튀김을 한 접시에 담은 콤비네이션을 많이 시켜요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.68 (리뷰 830건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270201/27059987/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 양식 2020·2022·2023",
+        "url": "https://tabelog.com/osaka/A2701/A270201/27059987/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 양식 WEST 2025",
+        "url": "https://tabelog.com/osaka/A2701/A270201/27059987/"
+      }
+    ],
+    "tips": "주말에는 열기 전부터 열 팀 넘게 줄을 서기도 해요. 카드·교통카드·QR 돼요.",
+    "address_ja": "大阪府大阪市中央区南船場4-3-11",
+    "address_building": "大阪豊田ビル B1F",
+    "station": "신사이바시역에서 129m",
+    "phone": "+81-6-6251-5064",
+    "lat": 34.676183,
+    "lng": 135.499831,
+    "geo": "tabelog:pin",
+    "price_level": 3,
+    "price_note": "점심 2,000~2,999엔 · 저녁 6,000~7,999엔(타베로그)",
+    "hours": "수~금 11:00-14:30, 17:00-21:30 / 토 11:00-15:00, 17:00-21:30 / 일 11:00-15:00, 17:00-21:00",
+    "closed": "월요일·화요일",
+    "hours_week": {
+      "wed": [
+        [
+          "11:00",
+          "14:30"
+        ],
+        [
+          "17:00",
+          "21:30"
+        ]
+      ],
+      "thu": [
+        [
+          "11:00",
+          "14:30"
+        ],
+        [
+          "17:00",
+          "21:30"
+        ]
+      ],
+      "fri": [
+        [
+          "11:00",
+          "14:30"
+        ],
+        [
+          "17:00",
+          "21:30"
+        ]
+      ],
+      "sat": [
+        [
+          "11:00",
+          "15:00"
+        ],
+        [
+          "17:00",
+          "21:30"
+        ]
+      ],
+      "sun": [
+        [
+          "11:00",
+          "15:00"
+        ],
+        [
+          "17:00",
+          "21:00"
+        ]
+      ],
+      "mon": [],
+      "tue": []
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "가능",
+    "booking_type": "전화예약만",
+    "booking_apps": [],
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270201/27059987/",
+    "tabelog_score": 3.68,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 양식 2020·2022·2023",
+      "타베로그 백명점 양식 WEST 2025"
+    ],
+    "youtube": [],
+    "tags": [
+      "줄서는집",
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.68",
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270201/27059987/",
+      "https://tabelog.com/kr/osaka/A2701/A270201/27059987/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-360",
+    "name_ko": "카카오 삼파카 다이마루 우메다점",
+    "name_ja": "カカオサンパカ 大丸梅田店",
+    "name_en": "Cacao Sampaka Daimaru Umeda",
+    "region": "osaka",
+    "area": "우메다·오사카역",
+    "category": "화과자·디저트",
+    "signature": "초콜릿 음료(ショコラテ), 다쿠아즈(ダックワーズ)",
+    "dish": "초콜릿 음료 (ショコラテ) · 다쿠아즈 (ダックワーズ)",
+    "dish_ja": "ショコラテ · ダックワーズ",
+    "dish_confidence": "high",
+    "serves": "초콜릿 음료(ショコラテ), 다쿠아즈(ダックワーズ)",
+    "why": "바르셀로나 초콜릿 가게의 백화점 카페. 60석이라 휴일 오후에도 비교적 바로 앉을 수 있어요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.74 (리뷰 1,157건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27055936/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 스위츠 WEST 2020·2022·2023·2026",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27055936/"
+      }
+    ],
+    "tips": "카드 돼요. 60석이에요.",
+    "address_ja": "大阪府大阪市北区梅田3-1-1",
+    "address_building": "大丸梅田店 7F",
+    "station": "오사카역에서 137m",
+    "phone": "+81-6-6341-7470",
+    "lat": 34.70132,
+    "lng": 135.496089,
+    "geo": "tabelog:pin",
+    "price_level": 1,
+    "price_note": "1,000~1,999엔(타베로그)",
+    "hours": "매일 10:00-20:00 (L.O. 19:00)",
+    "closed": "다이마루 우메다점에 따름",
+    "hours_week": {
+      "mon": [
+        [
+          "10:00",
+          "20:00"
+        ]
+      ],
+      "tue": [
+        [
+          "10:00",
+          "20:00"
+        ]
+      ],
+      "wed": [
+        [
+          "10:00",
+          "20:00"
+        ]
+      ],
+      "thu": [
+        [
+          "10:00",
+          "20:00"
+        ]
+      ],
+      "fri": [
+        [
+          "10:00",
+          "20:00"
+        ]
+      ],
+      "sat": [
+        [
+          "10:00",
+          "20:00"
+        ]
+      ],
+      "sun": [
+        [
+          "10:00",
+          "20:00"
+        ]
+      ]
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "불가",
+    "booking_type": "현장방문",
+    "booking_apps": [],
+    "lo_by_day": {
+      "mon": [
+        "19:00"
+      ],
+      "tue": [
+        "19:00"
+      ],
+      "wed": [
+        "19:00"
+      ],
+      "thu": [
+        "19:00"
+      ],
+      "fri": [
+        "19:00"
+      ],
+      "sat": [
+        "19:00"
+      ],
+      "sun": [
+        "19:00"
+      ]
+    },
+    "lo_week": {
+      "mon": [
+        "19:00"
+      ],
+      "tue": [
+        "19:00"
+      ],
+      "wed": [
+        "19:00"
+      ],
+      "thu": [
+        "19:00"
+      ],
+      "fri": [
+        "19:00"
+      ],
+      "sat": [
+        "19:00"
+      ],
+      "sun": [
+        "19:00"
+      ]
+    },
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270101/27055936/",
+    "tabelog_score": 3.74,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 스위츠 WEST 2020·2022·2023·2026"
+    ],
+    "youtube": [],
+    "tags": [
+      "테이크아웃",
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.74",
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270101/27055936/",
+      "https://tabelog.com/kr/osaka/A2701/A270101/27055936/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-361",
+    "name_ko": "그릴 바라노키",
+    "name_ja": "グリルばらの木",
+    "name_en": "Grill Baranoki",
+    "region": "osaka",
+    "area": "신사이바시·아메무라",
+    "category": "경양식·오므라이스",
+    "signature": "함바그(ハンバーグ), 도미 크림 고로케(鯛クリームコロッケ)",
+    "dish": "함바그 (ハンバーグ) · 도미 크림 고로케 (鯛クリームコロッケ)",
+    "dish_ja": "ハンバーグ · 鯛クリームコロッケ",
+    "dish_confidence": "high",
+    "serves": "함바그(ハンバーグ), 도미 크림 고로케(鯛クリームコロッケ)",
+    "why": "차분한 옛 양식집 분위기의 카운터 식당. 데미글라스 소스 함바그와 크림 고로케가 간판이에요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.68 (리뷰 561건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270201/27000886/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 양식 2020·2022·2023",
+        "url": "https://tabelog.com/osaka/A2701/A270201/27000886/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 양식 WEST 2025",
+        "url": "https://tabelog.com/osaka/A2701/A270201/27000886/"
+      }
+    ],
+    "tips": "점심은 예약 없이 가고, 저녁은 당일 아침 8~11시에 전화로만 예약돼요. 카운터 중심 10석이에요. 현금만 받아요.",
+    "address_ja": "大阪府大阪市中央区東心斎橋1-16-14",
+    "address_building": "ばらの木ビル １Ｆ",
+    "station": "신사이바시역에서 400m",
+    "phone": "+81-6-6271-7417",
+    "lat": 34.67208,
+    "lng": 135.502728,
+    "geo": "tabelog:pin",
+    "price_level": 2,
+    "price_note": "점심 2,000~2,999엔 · 저녁 4,000~4,999엔(타베로그)",
+    "hours": "화~일 12:00-14:30 (L.O. 14:00), 18:00-21:30 (L.O. 21:00)",
+    "closed": "월요일",
+    "hours_week": {
+      "tue": [
+        [
+          "12:00",
+          "14:30"
+        ],
+        [
+          "18:00",
+          "21:30"
+        ]
+      ],
+      "wed": [
+        [
+          "12:00",
+          "14:30"
+        ],
+        [
+          "18:00",
+          "21:30"
+        ]
+      ],
+      "thu": [
+        [
+          "12:00",
+          "14:30"
+        ],
+        [
+          "18:00",
+          "21:30"
+        ]
+      ],
+      "fri": [
+        [
+          "12:00",
+          "14:30"
+        ],
+        [
+          "18:00",
+          "21:30"
+        ]
+      ],
+      "sat": [
+        [
+          "12:00",
+          "14:30"
+        ],
+        [
+          "18:00",
+          "21:30"
+        ]
+      ],
+      "sun": [
+        [
+          "12:00",
+          "14:30"
+        ],
+        [
+          "18:00",
+          "21:30"
+        ]
+      ],
+      "mon": []
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "가능",
+    "booking_type": "전화예약만",
+    "booking_apps": [],
+    "lo_by_day": {
+      "tue": [
+        "14:00",
+        "21:00"
+      ],
+      "wed": [
+        "14:00",
+        "21:00"
+      ],
+      "thu": [
+        "14:00",
+        "21:00"
+      ],
+      "fri": [
+        "14:00",
+        "21:00"
+      ],
+      "sat": [
+        "14:00",
+        "21:00"
+      ],
+      "sun": [
+        "14:00",
+        "21:00"
+      ],
+      "mon": []
+    },
+    "lo_week": {
+      "tue": [
+        "14:00",
+        "21:00"
+      ],
+      "wed": [
+        "14:00",
+        "21:00"
+      ],
+      "thu": [
+        "14:00",
+        "21:00"
+      ],
+      "fri": [
+        "14:00",
+        "21:00"
+      ],
+      "sat": [
+        "14:00",
+        "21:00"
+      ],
+      "sun": [
+        "14:00",
+        "21:00"
+      ],
+      "mon": []
+    },
+    "smoking": "분연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270201/27000886/",
+    "tabelog_score": 3.68,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 양식 2020·2022·2023",
+      "타베로그 백명점 양식 WEST 2025"
+    ],
+    "youtube": [],
+    "tags": [
+      "노포",
+      "현금만",
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.68",
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270201/27000886/",
+      "https://tabelog.com/kr/osaka/A2701/A270201/27000886/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-362",
+    "name_ko": "규야무테쓰도",
+    "name_ja": "旧ヤム鐵道",
+    "name_en": "Kyu-Yamu Tetsudo",
+    "region": "osaka",
+    "area": "우메다·오사카역",
+    "category": "카레",
+    "signature": "트리플 카레(トリプルカレー), 네 가지 카레 올가케(オールがけ)",
+    "dish": "트리플 카레 (トリプルカレー) · 네 가지 카레 올가케 (オールがけ)",
+    "dish_ja": "トリプルカレー · オールがけ",
+    "dish_confidence": "high",
+    "serves": "트리플 카레(トリプルカレー), 네 가지 카레 올가케(オールがけ)",
+    "why": "오사카역 루쿠아 이레 지하 2층의 스파이스 카레집. 매달 바뀌는 카레 네 가지를 한 접시에 모두 얹을 수 있어요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.71 (리뷰 3,273건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27084538/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 카레 2022",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27084538/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 카레 WEST 2019·2020·2023·2024·2026",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27084538/"
+      }
+    ],
+    "tips": "평일 18시쯤에는 기다리지 않았다는 후기가 있어요. 올가케는 1,748엔(2026-12). 카드·교통카드·QR 돼요. 20석이에요.",
+    "address_ja": "大阪府大阪市北区梅田3-1-3",
+    "address_building": "ルクアイーレ B2Fバルチカ",
+    "station": "오사카역에서 109m",
+    "phone": "+81-6-6151-1544",
+    "lat": 34.703348,
+    "lng": 135.496277,
+    "geo": "tabelog:pin",
+    "price_level": 1,
+    "price_note": "저녁 1,000~1,999엔(타베로그)",
+    "hours": "매일 11:00-21:00",
+    "closed": "정기휴일 표기 없음",
+    "hours_week": {
+      "mon": [
+        [
+          "11:00",
+          "21:00"
+        ]
+      ],
+      "tue": [
+        [
+          "11:00",
+          "21:00"
+        ]
+      ],
+      "wed": [
+        [
+          "11:00",
+          "21:00"
+        ]
+      ],
+      "thu": [
+        [
+          "11:00",
+          "21:00"
+        ]
+      ],
+      "fri": [
+        [
+          "11:00",
+          "21:00"
+        ]
+      ],
+      "sat": [
+        [
+          "11:00",
+          "21:00"
+        ]
+      ],
+      "sun": [
+        [
+          "11:00",
+          "21:00"
+        ]
+      ]
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "불가",
+    "booking_type": "현장방문",
+    "booking_apps": [],
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270101/27084538/",
+    "tabelog_score": 3.71,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 카레 2022",
+      "타베로그 백명점 카레 WEST 2019·2020·2023·2024·2026"
+    ],
+    "youtube": [],
+    "tags": [
+      "혼밥가능",
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.71",
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270101/27084538/",
+      "https://tabelog.com/kr/osaka/A2701/A270101/27084538/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-363",
+    "name_ko": "양식 데시마",
+    "name_ja": "洋食 手嶋",
+    "name_en": "Yoshoku Teshima",
+    "region": "osaka",
+    "area": "우츠보·니시구",
+    "category": "경양식·오므라이스",
+    "signature": "함바그(ハンバーグ), 양식 정식",
+    "dish": "함바그 (ハンバーグ) · 양식 정식",
+    "dish_ja": "ハンバーグ",
+    "dish_confidence": "medium",
+    "serves": "함바그(ハンバーグ), 양식 정식",
+    "why": "세련된 카운터에서 정통 양식을 먹는 신마치의 가게. 점심이 저녁보다 훨씬 부담이 적어요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.68 (리뷰 287건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270201/27113674/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 양식 WEST 2025",
+        "url": "https://tabelog.com/osaka/A2701/A270201/27113674/"
+      }
+    ],
+    "tips": "저녁은 음료를 꼭 시켜야 하고 자릿세가 있어요. 예약하고 가는 게 좋아요. 카드·QR 돼요.",
+    "address_ja": "大阪府大阪市西区新町1-22-22",
+    "address_building": null,
+    "station": "니시오하시역에서 179m",
+    "phone": "+81-6-4394-7567",
+    "lat": 34.67669,
+    "lng": 135.494989,
+    "geo": "tabelog:pin",
+    "price_level": 3,
+    "price_note": "점심 1,000~1,999엔 · 저녁 6,000~7,999엔(타베로그)",
+    "hours": "화·수 17:30-21:30 / 목~일 11:30-14:00, 17:30-21:30",
+    "closed": "월요일",
+    "hours_week": {
+      "mon": [],
+      "tue": [
+        [
+          "17:30",
+          "21:30"
+        ]
+      ],
+      "wed": [
+        [
+          "17:30",
+          "21:30"
+        ]
+      ],
+      "thu": [
+        [
+          "11:30",
+          "14:00"
+        ],
+        [
+          "17:30",
+          "21:30"
+        ]
+      ],
+      "fri": [
+        [
+          "11:30",
+          "14:00"
+        ],
+        [
+          "17:30",
+          "21:30"
+        ]
+      ],
+      "sat": [
+        [
+          "11:30",
+          "14:00"
+        ],
+        [
+          "17:30",
+          "21:30"
+        ]
+      ],
+      "sun": [
+        [
+          "11:30",
+          "14:00"
+        ],
+        [
+          "17:30",
+          "21:30"
+        ]
+      ]
+    },
+    "hours_note": "점심 끝나는 시각은 가게 안내에 없어 14:00은 어림값이에요. 저녁은 주문 마감이 21:30이에요.",
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "가능",
+    "booking_type": "전화예약만",
+    "booking_apps": [],
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270201/27113674/",
+    "tabelog_score": 3.68,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 양식 WEST 2025"
+    ],
+    "youtube": [],
+    "tags": [
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.68",
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270201/27113674/",
+      "https://tabelog.com/kr/osaka/A2701/A270201/27113674/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-364",
+    "name_ko": "와타나베 카리 우메다본점",
+    "name_ja": "渡邊カリー 梅田本店",
+    "name_en": "Watanabe Curry Umeda",
+    "region": "osaka",
+    "area": "기타신치",
+    "category": "카레",
+    "signature": "치킨 카레·새우 카레 아이가케(あいがけカレー)",
+    "dish": "치킨 카레 · 새우 카레 아이가케 (あいがけカレー)",
+    "dish_ja": "あいがけカレー",
+    "dish_confidence": "high",
+    "serves": "치킨 카레·새우 카레 아이가케(あいがけカレー)",
+    "why": "향신료가 또렷하고 국물처럼 묽은 스파이스 카레로 유명한 집. 카레 백명점에 일곱 번 뽑혔어요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.71 (리뷰 2,015건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27091294/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 카레 2017·2022",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27091294/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 카레 WEST 2019·2020·2023·2024·2026",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27091294/"
+      }
+    ],
+    "tips": "점심에는 예약이 안 돼요. 붐빌 때는 가게 안 사진 촬영을 삼가 달라고 해요. 카드·QR 돼요. 21석이에요.",
+    "address_ja": "大阪府大阪市北区曽根崎新地2-2-5",
+    "address_building": "第3シンコウビル 3F",
+    "station": "기타신치역에서 157m",
+    "phone": "+81-6-6346-3338",
+    "lat": 34.697991,
+    "lng": 135.494834,
+    "geo": "tabelog:pin",
+    "price_level": 1,
+    "price_note": "1,000~1,999엔(타베로그)",
+    "hours": "월~금 11:30-14:30, 18:00-21:00 / 일 11:30-16:00",
+    "closed": "토요일",
+    "hours_week": {
+      "mon": [
+        [
+          "11:30",
+          "14:30"
+        ],
+        [
+          "18:00",
+          "21:00"
+        ]
+      ],
+      "tue": [
+        [
+          "11:30",
+          "14:30"
+        ],
+        [
+          "18:00",
+          "21:00"
+        ]
+      ],
+      "wed": [
+        [
+          "11:30",
+          "14:30"
+        ],
+        [
+          "18:00",
+          "21:00"
+        ]
+      ],
+      "thu": [
+        [
+          "11:30",
+          "14:30"
+        ],
+        [
+          "18:00",
+          "21:00"
+        ]
+      ],
+      "fri": [
+        [
+          "11:30",
+          "14:30"
+        ],
+        [
+          "18:00",
+          "21:00"
+        ]
+      ],
+      "sun": [
+        [
+          "11:30",
+          "16:00"
+        ]
+      ],
+      "sat": []
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "가능",
+    "booking_type": "전화예약만",
+    "booking_apps": [],
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270101/27091294/",
+    "tabelog_score": 3.71,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 카레 2017·2022",
+      "타베로그 백명점 카레 WEST 2019·2020·2023·2024·2026"
+    ],
+    "youtube": [],
+    "tags": [
+      "줄서는집",
+      "혼밥가능",
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.71",
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270101/27091294/",
+      "https://tabelog.com/kr/osaka/A2701/A270101/27091294/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-365",
+    "name_ko": "푸산",
+    "name_ja": "プーサン",
+    "name_en": "Pusan Pudding",
+    "region": "osaka",
+    "area": "우츠보·니시구",
+    "category": "화과자·디저트",
+    "signature": "커스터드 푸딩(カスタードプリン), 럼 레이즌 푸딩(ラムレーズンプリン)",
+    "dish": "커스터드 푸딩 (カスタードプリン) · 럼 레이즌 푸딩 (ラムレーズンプリン)",
+    "dish_ja": "カスタードプリン · ラムレーズンプリン",
+    "dish_confidence": "high",
+    "serves": "커스터드 푸딩(カスタードプリン), 럼 레이즌 푸딩(ラムレーズンプリン)",
+    "why": "보기 드문 푸딩 전문점. 기본 커스터드부터 피스타치오, 검은깨까지 300엔대에 골라 살 수 있어요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.67 (리뷰 355건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270201/27017230/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 스위츠 WEST 2023·2026",
+        "url": "https://tabelog.com/osaka/A2701/A270201/27017230/"
+      }
+    ],
+    "tips": "포장만 돼요. 다 팔리면 끝나요. 카드·교통카드·QR 돼요.",
+    "address_ja": "大阪府大阪市西区新町3-4-2",
+    "address_building": "ミーネ新町館 １Ｆ",
+    "station": "니시오하시역에서 323m",
+    "phone": "+81-6-6533-1007",
+    "lat": 34.67644,
+    "lng": 135.490475,
+    "geo": "tabelog:pin",
+    "price_level": 1,
+    "price_note": "1,000~1,999엔(타베로그)",
+    "hours": "월~토 10:00-20:00",
+    "closed": "일요일, 월요일이 공휴일이면 휴무, 매월 첫째 화요일",
+    "hours_week": {
+      "mon": [
+        [
+          "10:00",
+          "20:00"
+        ]
+      ],
+      "tue": [
+        [
+          "10:00",
+          "20:00"
+        ]
+      ],
+      "wed": [
+        [
+          "10:00",
+          "20:00"
+        ]
+      ],
+      "thu": [
+        [
+          "10:00",
+          "20:00"
+        ]
+      ],
+      "fri": [
+        [
+          "10:00",
+          "20:00"
+        ]
+      ],
+      "sat": [
+        [
+          "10:00",
+          "20:00"
+        ]
+      ],
+      "sun": []
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "가능",
+    "booking_type": "전화예약만",
+    "booking_apps": [],
+    "closed_rule": {
+      "hol": "closed",
+      "nth": [
+        [
+          1,
+          "tue"
+        ]
+      ]
+    },
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270201/27017230/",
+    "tabelog_score": 3.67,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 스위츠 WEST 2023·2026"
+    ],
+    "youtube": [],
+    "tags": [
+      "테이크아웃",
+      "가성비",
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.67",
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270201/27017230/",
+      "https://tabelog.com/kr/osaka/A2701/A270201/27017230/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-366",
+    "name_ko": "브르토느 한큐 우메다본점",
+    "name_ja": "ブルトンヌ 阪急うめだ本店",
+    "name_en": "Bretonne Hankyu Umeda",
+    "region": "osaka",
+    "area": "우메다·오사카역",
+    "category": "화과자·디저트",
+    "signature": "갓 구운 피낭시에(焼きたてフィナンシェ), 퀴니아망(クイニーアマン)",
+    "dish": "피낭시에 · 퀴니아망 (クイニーアマン)",
+    "dish_ja": "クイニーアマン",
+    "dish_confidence": "high",
+    "serves": "갓 구운 피낭시에(焼きたてフィナンシェ), 퀴니아망(クイニーアマン)",
+    "why": "브르타뉴 버터 과자 가게의 한큐백화점 매장. 갓 구운 피낭시에를 사 먹거나 틴 케이스 과자를 선물로 사기 좋아요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.71 (리뷰 864건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27068956/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 스위츠 WEST 2023·2026",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27068956/"
+      }
+    ],
+    "tips": "포장만 돼요. 카드·교통카드·QR 돼요.",
+    "address_ja": "大阪府大阪市北区角田町8-7",
+    "address_building": "阪急うめだ本店 B1F",
+    "station": "우메다역에서 59m",
+    "phone": "+81-6-6313-0206",
+    "lat": 34.703059,
+    "lng": 135.498361,
+    "geo": "tabelog:pin",
+    "price_level": 1,
+    "price_note": "저녁 ~999엔(타베로그)",
+    "hours": "매일 10:00-20:00",
+    "closed": "정기휴일 표기 없음",
+    "hours_week": {
+      "mon": [
+        [
+          "10:00",
+          "20:00"
+        ]
+      ],
+      "tue": [
+        [
+          "10:00",
+          "20:00"
+        ]
+      ],
+      "wed": [
+        [
+          "10:00",
+          "20:00"
+        ]
+      ],
+      "thu": [
+        [
+          "10:00",
+          "20:00"
+        ]
+      ],
+      "fri": [
+        [
+          "10:00",
+          "20:00"
+        ]
+      ],
+      "sat": [
+        [
+          "10:00",
+          "20:00"
+        ]
+      ],
+      "sun": [
+        [
+          "10:00",
+          "20:00"
+        ]
+      ]
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "가능",
+    "booking_type": "전화예약만",
+    "booking_apps": [],
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270101/27068956/",
+    "tabelog_score": 3.71,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 스위츠 WEST 2023·2026"
+    ],
+    "youtube": [],
+    "tags": [
+      "테이크아웃",
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.71",
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270101/27068956/",
+      "https://tabelog.com/kr/osaka/A2701/A270101/27068956/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-367",
+    "name_ko": "라멘 가스미 나카자키초점",
+    "name_ja": "らーめん香澄 中崎町店",
+    "name_en": "Ramen Kasumi Nakazakicho",
+    "region": "osaka",
+    "area": "나카자키초",
+    "category": "라멘",
+    "signature": "고등어 백탕 라멘(鯖白湯らーめん), 카레 마제소바(カレーまぜそば)",
+    "dish": "고등어 백탕 라멘 (鯖白湯らーめん) · 카레 마제소바 (カレーまぜそば)",
+    "dish_ja": "鯖白湯らーめん · カレーまぜそば",
+    "dish_confidence": "high",
+    "serves": "고등어 백탕 라멘(鯖白湯らーめん), 카레 마제소바(カレーまぜそば)",
+    "why": "고등어로 진하게 우린 백탕 라멘이 간판인 나카자키초의 작은 집. 라멘 백명점에 일곱 번 뽑혔어요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.7 (리뷰 1,337건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27088923/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 라멘 OSAKA 2023·2024·2025·2026",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27088923/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 라멘 WEST 2017·2018·2022",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27088923/"
+      }
+    ],
+    "tips": "평일 11시 10분에는 바로 들어갔다는 후기가 있어요(2026-12). 보통은 줄이 있어요. 카운터 8석, 고등어 백탕 950엔. 현금만 받아요.",
+    "address_ja": "大阪府大阪市北区中崎2-1-1",
+    "address_building": "小川ビル 1F",
+    "station": "나카자키초역에서 248m",
+    "phone": "+81-6-6374-1588",
+    "lat": 34.708526,
+    "lng": 135.507157,
+    "geo": "tabelog:pin",
+    "price_level": 1,
+    "price_note": "1,000~1,999엔(타베로그)",
+    "hours": "매일 11:00-14:30, 18:00-22:00",
+    "closed": "정기휴일 표기 없음",
+    "hours_week": {
+      "mon": [
+        [
+          "11:00",
+          "14:30"
+        ],
+        [
+          "18:00",
+          "22:00"
+        ]
+      ],
+      "tue": [
+        [
+          "11:00",
+          "14:30"
+        ],
+        [
+          "18:00",
+          "22:00"
+        ]
+      ],
+      "wed": [
+        [
+          "11:00",
+          "14:30"
+        ],
+        [
+          "18:00",
+          "22:00"
+        ]
+      ],
+      "thu": [
+        [
+          "11:00",
+          "14:30"
+        ],
+        [
+          "18:00",
+          "22:00"
+        ]
+      ],
+      "fri": [
+        [
+          "11:00",
+          "14:30"
+        ],
+        [
+          "18:00",
+          "22:00"
+        ]
+      ],
+      "sat": [
+        [
+          "11:00",
+          "14:30"
+        ],
+        [
+          "18:00",
+          "22:00"
+        ]
+      ],
+      "sun": [
+        [
+          "11:00",
+          "14:30"
+        ],
+        [
+          "18:00",
+          "22:00"
+        ]
+      ]
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "불가",
+    "booking_type": "현장방문",
+    "booking_apps": [],
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270101/27088923/",
+    "tabelog_score": 3.7,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 라멘 OSAKA 2023·2024·2025·2026",
+      "타베로그 백명점 라멘 WEST 2017·2018·2022"
+    ],
+    "youtube": [],
+    "tags": [
+      "줄서는집",
+      "혼밥가능",
+      "현금만",
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.70",
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270101/27088923/",
+      "https://tabelog.com/kr/osaka/A2701/A270101/27088923/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-368",
+    "name_ko": "체디 루앙 기타호리에본점",
+    "name_ja": "チェディルアン 北堀江本店",
+    "name_en": "Chedi Luang Kitahorie",
+    "region": "osaka",
+    "area": "기타호리에",
+    "category": "기타",
+    "signature": "태국 요리 점심 뷔페(タイ料理ランチビュッフェ)",
+    "dish": "태국 요리 점심 뷔페 (タイ料理ランチビュッフェ)",
+    "dish_ja": "タイ料理ランチビュッフェ",
+    "dish_confidence": "high",
+    "serves": "태국 요리 점심 뷔페(タイ料理ランチビュッフェ)",
+    "why": "점심에 태국 요리 15~20가지를 뷔페로 내는 호리에의 인기 태국 식당. 일식이 물릴 때 가기 좋아요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.66 (리뷰 864건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270201/27002716/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 아시아·에스닉 WEST 2022·2023·2024·2026",
+        "url": "https://tabelog.com/osaka/A2701/A270201/27002716/"
+      }
+    ],
+    "tips": "점심은 뷔페만 해요. 평일 12시에도 붐벼서 예약하는 편이 안전해요. 카드·교통카드·QR 돼요. 65석이에요.",
+    "address_ja": "大阪府大阪市西区北堀江1-17-11",
+    "address_building": null,
+    "station": "니시오하시역에서 155m",
+    "phone": "+81-6-6535-1515",
+    "lat": 34.674239,
+    "lng": 135.494662,
+    "geo": "tabelog:pin",
+    "price_level": 2,
+    "price_note": "점심 1,000~1,999엔 · 저녁 3,000~3,999엔(타베로그)",
+    "hours": "화~목 11:30-15:00 (L.O. 14:30), 17:30-22:00 (L.O. 21:15) / 금 11:30-15:00 (L.O. 14:30), 17:30-22:30 (L.O. 21:45) / 토 11:30-15:30 (L.O. 15:00), 17:30-22:30 (L.O. 21:45) / 일 11:30-15:30 (L.O. 15:00), 17:30-22:00 (L.O. 21:15)",
+    "closed": "월요일",
+    "hours_week": {
+      "tue": [
+        [
+          "11:30",
+          "15:00"
+        ],
+        [
+          "17:30",
+          "22:00"
+        ]
+      ],
+      "wed": [
+        [
+          "11:30",
+          "15:00"
+        ],
+        [
+          "17:30",
+          "22:00"
+        ]
+      ],
+      "thu": [
+        [
+          "11:30",
+          "15:00"
+        ],
+        [
+          "17:30",
+          "22:00"
+        ]
+      ],
+      "fri": [
+        [
+          "11:30",
+          "15:00"
+        ],
+        [
+          "17:30",
+          "22:30"
+        ]
+      ],
+      "sat": [
+        [
+          "11:30",
+          "15:30"
+        ],
+        [
+          "17:30",
+          "22:30"
+        ]
+      ],
+      "sun": [
+        [
+          "11:30",
+          "15:30"
+        ],
+        [
+          "17:30",
+          "22:00"
+        ]
+      ],
+      "mon": []
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "가능",
+    "booking_type": "전화예약만",
+    "booking_apps": [],
+    "lo_by_day": {
+      "tue": [
+        "14:30",
+        "21:15"
+      ],
+      "wed": [
+        "14:30",
+        "21:15"
+      ],
+      "thu": [
+        "14:30",
+        "21:15"
+      ],
+      "fri": [
+        "14:30",
+        "21:45"
+      ],
+      "sat": [
+        "15:00",
+        "21:45"
+      ],
+      "sun": [
+        "15:00",
+        "21:15"
+      ],
+      "mon": []
+    },
+    "lo_week": {
+      "tue": [
+        "14:30",
+        "21:15"
+      ],
+      "wed": [
+        "14:30",
+        "21:15"
+      ],
+      "thu": [
+        "14:30",
+        "21:15"
+      ],
+      "fri": [
+        "14:30",
+        "21:45"
+      ],
+      "sat": [
+        "15:00",
+        "21:45"
+      ],
+      "sun": [
+        "15:00",
+        "21:15"
+      ],
+      "mon": []
+    },
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270201/27002716/",
+    "tabelog_score": 3.66,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 아시아·에스닉 WEST 2022·2023·2024·2026"
+    ],
+    "youtube": [],
+    "tags": [
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.66",
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270201/27002716/",
+      "https://tabelog.com/kr/osaka/A2701/A270201/27002716/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-369",
+    "name_ko": "파스티체리아 델리치우스 오사카점",
+    "name_ja": "パスティチュリア・デリチュース 大阪店",
+    "name_en": "Pasticceria Delicius Osaka",
+    "region": "osaka",
+    "area": "우메다·오사카역",
+    "category": "화과자·디저트",
+    "signature": "치즈케이크 델리치우스(デリチュース), 몽블랑(モンブラン)",
+    "dish": "치즈케이크 델리치우스 (デリチュース) · 몽블랑 (モンブラン)",
+    "dish_ja": "デリチュース · モンブラン",
+    "dish_confidence": "high",
+    "serves": "치즈케이크 델리치우스(デリチュース), 몽블랑(モンブラン)",
+    "why": "미노에서 시작한 치즈케이크 명가의 오사카역 매장. 브리 치즈로 만든 진한 치즈케이크가 간판이에요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.7 (리뷰 856건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27010561/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 스위츠 WEST 2020·2022·2023·2026",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27010561/"
+      }
+    ],
+    "tips": "사 가는 매장이에요. 21시까지 열어 저녁에 숙소로 가는 길에 사기 좋아요. 카드·QR 돼요.",
+    "address_ja": "大阪府大阪市北区梅田3-1-1",
+    "address_building": "JR大阪駅",
+    "station": "오사카역에서 89m",
+    "phone": "+81-6-6345-1322",
+    "lat": 34.702673,
+    "lng": 135.496628,
+    "geo": "tabelog:pin",
+    "price_level": 1,
+    "price_note": "1,000~1,999엔(타베로그)",
+    "hours": "매일 10:00-21:00",
+    "closed": "정기휴일 표기 없음",
+    "hours_week": {
+      "mon": [
+        [
+          "10:00",
+          "21:00"
+        ]
+      ],
+      "tue": [
+        [
+          "10:00",
+          "21:00"
+        ]
+      ],
+      "wed": [
+        [
+          "10:00",
+          "21:00"
+        ]
+      ],
+      "thu": [
+        [
+          "10:00",
+          "21:00"
+        ]
+      ],
+      "fri": [
+        [
+          "10:00",
+          "21:00"
+        ]
+      ],
+      "sat": [
+        [
+          "10:00",
+          "21:00"
+        ]
+      ],
+      "sun": [
+        [
+          "10:00",
+          "21:00"
+        ]
+      ]
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "불가",
+    "booking_type": "현장방문",
+    "booking_apps": [],
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270101/27010561/",
+    "tabelog_score": 3.7,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 스위츠 WEST 2020·2022·2023·2026"
+    ],
+    "youtube": [],
+    "tags": [
+      "테이크아웃",
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.70",
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270101/27010561/",
+      "https://tabelog.com/kr/osaka/A2701/A270101/27010561/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-370",
+    "name_ko": "스파이스 카리테",
+    "name_ja": "スパイスカリーて",
+    "name_en": "Spice Curryte",
+    "region": "osaka",
+    "area": "신사이바시·아메무라",
+    "category": "카레",
+    "signature": "두 가지 카레 아이가케(2種あいがけカレー)",
+    "dish": "두 가지 카레 아이가케 (種あいがけカレー)",
+    "dish_ja": "種あいがけカレー",
+    "dish_confidence": "high",
+    "serves": "두 가지 카레 아이가케(2種あいがけカレー)",
+    "why": "카레를 두 종류에서 네 종류까지 골라 한 접시에 담는 스파이스 카레집. 다진 고기에 파를 넣은 키마가 인기예요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.66 (리뷰 589건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270201/27094910/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 카레 WEST 2023·2024·2026",
+        "url": "https://tabelog.com/osaka/A2701/A270201/27094910/"
+      }
+    ],
+    "tips": "15시 전에는 기다리지 않았다는 후기가 있어요. 두 종류 1,400엔(2026-12). 다 팔리면 끝나요. 현금만 받아요. 10석이에요.",
+    "address_ja": "大阪府大阪市中央区南船場3-1-16",
+    "address_building": "ラッキービル ２F",
+    "station": "신사이바시역에서 373m",
+    "phone": null,
+    "lat": 34.677931,
+    "lng": 135.50261,
+    "geo": "tabelog:pin",
+    "price_level": 1,
+    "price_note": "1,000~1,999엔(타베로그)",
+    "hours": "화~일 11:30-15:30, 18:30-21:00",
+    "closed": "월요일, 부정기",
+    "hours_week": {
+      "tue": [
+        [
+          "11:30",
+          "15:30"
+        ],
+        [
+          "18:30",
+          "21:00"
+        ]
+      ],
+      "wed": [
+        [
+          "11:30",
+          "15:30"
+        ],
+        [
+          "18:30",
+          "21:00"
+        ]
+      ],
+      "thu": [
+        [
+          "11:30",
+          "15:30"
+        ],
+        [
+          "18:30",
+          "21:00"
+        ]
+      ],
+      "fri": [
+        [
+          "11:30",
+          "15:30"
+        ],
+        [
+          "18:30",
+          "21:00"
+        ]
+      ],
+      "sat": [
+        [
+          "11:30",
+          "15:30"
+        ],
+        [
+          "18:30",
+          "21:00"
+        ]
+      ],
+      "sun": [
+        [
+          "11:30",
+          "15:30"
+        ],
+        [
+          "18:30",
+          "21:00"
+        ]
+      ],
+      "mon": []
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "불가",
+    "booking_type": "현장방문",
+    "booking_apps": [],
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270201/27094910/",
+    "tabelog_score": 3.66,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 카레 WEST 2023·2024·2026"
+    ],
+    "youtube": [],
+    "tags": [
+      "혼밥가능",
+      "현금만",
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.66",
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270201/27094910/",
+      "https://tabelog.com/kr/osaka/A2701/A270201/27094910/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-371",
+    "name_ko": "긴자 가가리 루쿠아 오사카점",
+    "name_ja": "銀座 篝 ルクア大阪店",
+    "name_en": "Ginza Kagari Lucua Osaka",
+    "region": "osaka",
+    "area": "우메다·오사카역",
+    "category": "라멘",
+    "signature": "닭백탕 소바(鶏白湯SOBA)",
+    "dish": "닭백탕 소바 (鶏白湯)",
+    "dish_ja": "鶏白湯",
+    "dish_confidence": "high",
+    "serves": "닭백탕 소바(鶏白湯SOBA)",
+    "why": "긴자에서 시작한 크림 같은 닭백탕 라멘집. 오사카역 루쿠아 지하 2층에 있고 23시까지 열어요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.68 (리뷰 2,382건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27102306/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 라멘 OSAKA 2023·2024·2025·2026",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27102306/"
+      }
+    ],
+    "tips": "닭백탕 소바 1,400엔(2026-12 후기). 늦은 시간에는 품절 메뉴가 생겨요. 카드·교통카드·QR 돼요. 20석이에요.",
+    "address_ja": "大阪府大阪市北区梅田3-1-3",
+    "address_building": "ルクア B2F",
+    "station": "오사카역에서 67m",
+    "phone": "+81-6-6151-2541",
+    "lat": 34.703046,
+    "lng": 135.495985,
+    "geo": "tabelog:pin",
+    "price_level": 1,
+    "price_note": "1,000~1,999엔(타베로그)",
+    "hours": "매일 11:00-23:00",
+    "closed": "정기휴일 표기 없음",
+    "hours_week": {
+      "mon": [
+        [
+          "11:00",
+          "23:00"
+        ]
+      ],
+      "tue": [
+        [
+          "11:00",
+          "23:00"
+        ]
+      ],
+      "wed": [
+        [
+          "11:00",
+          "23:00"
+        ]
+      ],
+      "thu": [
+        [
+          "11:00",
+          "23:00"
+        ]
+      ],
+      "fri": [
+        [
+          "11:00",
+          "23:00"
+        ]
+      ],
+      "sat": [
+        [
+          "11:00",
+          "23:00"
+        ]
+      ],
+      "sun": [
+        [
+          "11:00",
+          "23:00"
+        ]
+      ]
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "불가",
+    "booking_type": "현장방문",
+    "booking_apps": [],
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270101/27102306/",
+    "tabelog_score": 3.68,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 라멘 OSAKA 2023·2024·2025·2026"
+    ],
+    "youtube": [],
+    "tags": [
+      "줄서는집",
+      "혼밥가능",
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.68",
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270101/27102306/",
+      "https://tabelog.com/kr/osaka/A2701/A270101/27102306/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-372",
+    "name_ko": "요바레야",
+    "name_ja": "ヨバレヤ",
+    "name_en": "Yobareya",
+    "region": "osaka",
+    "area": "우츠보·니시구",
+    "category": "카레",
+    "signature": "치킨 카레(チキンカレー), 아보카도 치즈 카레(アボカドチーズ)",
+    "dish": "치킨 카레 (チキンカレー) · 아보카도 치즈 카레 (アボカドチーズ)",
+    "dish_ja": "チキンカレー · アボカドチーズ",
+    "dish_confidence": "high",
+    "serves": "치킨 카레(チキンカレー), 아보카도 치즈 카레(アボカドチーズ)",
+    "why": "코코넛의 부드러움과 향신료가 어우러진 니시오하시의 카레집. 바나나 라씨를 곁들이면 매운맛이 눌려요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.65 (리뷰 509건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270201/27067687/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 카레 WEST 2023·2024·2026",
+        "url": "https://tabelog.com/osaka/A2701/A270201/27067687/"
+      }
+    ],
+    "tips": "점심이 12~16시이고 저녁은 금·토만 열어요. 치킨 카레 1,300엔(2026-12 후기). 카드는 안 되고 전자화폐·QR은 돼요. 23석이에요.",
+    "address_ja": "大阪府大阪市西区新町1-31-3",
+    "address_building": null,
+    "station": "니시오하시역에서 160m",
+    "phone": "+81-6-6543-7008",
+    "lat": 34.67684,
+    "lng": 135.494114,
+    "geo": "tabelog:pin",
+    "price_level": 1,
+    "price_note": "1,000~1,999엔(타베로그)",
+    "hours": "월·화·목·일 12:00-16:00 / 금·토 12:00-16:00, 18:00-20:00",
+    "closed": "수요일",
+    "hours_week": {
+      "mon": [
+        [
+          "12:00",
+          "16:00"
+        ]
+      ],
+      "tue": [
+        [
+          "12:00",
+          "16:00"
+        ]
+      ],
+      "thu": [
+        [
+          "12:00",
+          "16:00"
+        ]
+      ],
+      "sun": [
+        [
+          "12:00",
+          "16:00"
+        ]
+      ],
+      "fri": [
+        [
+          "12:00",
+          "16:00"
+        ],
+        [
+          "18:00",
+          "20:00"
+        ]
+      ],
+      "sat": [
+        [
+          "12:00",
+          "16:00"
+        ],
+        [
+          "18:00",
+          "20:00"
+        ]
+      ],
+      "wed": []
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "불가",
+    "booking_type": "현장방문",
+    "booking_apps": [],
+    "smoking": null,
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270201/27067687/",
+    "tabelog_score": 3.65,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 카레 WEST 2023·2024·2026"
+    ],
+    "youtube": [],
+    "tags": [
+      "혼밥가능",
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.65",
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270201/27067687/",
+      "https://tabelog.com/kr/osaka/A2701/A270201/27067687/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-373",
+    "name_ko": "에페 한신 우메다점",
+    "name_ja": "epais 阪神梅田店",
+    "name_en": "epais Hanshin Umeda",
+    "region": "osaka",
+    "area": "우메다·오사카역",
+    "category": "튀김·돈카츠·규카츠",
+    "signature": "돈카츠 정식(とんかつ定食), 소스 카츠동(ソースカツ丼)",
+    "dish": "돈카츠 정식 (とんかつ定食) · 소스 카츠동 (ソースカツ丼)",
+    "dish_ja": "とんかつ定食 · ソースカツ丼",
+    "dish_confidence": "medium",
+    "serves": "돈카츠 정식(とんかつ定食), 소스 카츠동(ソースカツ丼)",
+    "why": "기타신치 돈카츠 명가 에페의 한신백화점 매장. 본점보다 가볍게 이름난 돈카츠를 맛볼 수 있어요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.68 (리뷰 646건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27125466/"
+      }
+    ],
+    "tips": "점심은 문 여는 시각에 맞춰야 첫 차례에 앉아요. 늦으면 품절 메뉴가 있어요. 현금만 받아요. 16석이에요.",
+    "address_ja": "大阪府大阪市北区梅田1-13-13",
+    "address_building": "B2F",
+    "station": "오사카우메다역에서 38m",
+    "phone": "+81-6-6345-0789",
+    "lat": 34.701327,
+    "lng": 135.497686,
+    "geo": "tabelog:pin",
+    "price_level": 2,
+    "price_note": "점심 2,000~2,999엔 · 저녁 3,000~3,999엔(타베로그)",
+    "hours": null,
+    "closed": "한신백화점에 따름, 부정기",
+    "hours_week": null,
+    "hours_note": "영업시간은 한신 우메다 본점을 따라요. 가기 전에 확인하세요.",
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "불가",
+    "booking_type": "현장방문",
+    "booking_apps": [],
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270101/27125466/",
+    "tabelog_score": 3.68,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [],
+    "youtube": [],
+    "tags": [
+      "줄서는집",
+      "현금만"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.68"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270101/27125466/",
+      "https://tabelog.com/kr/osaka/A2701/A270101/27125466/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-374",
+    "name_ko": "보나보나",
+    "name_ja": "ボナボナ",
+    "name_en": "Bona Bona",
+    "region": "osaka",
+    "area": "우츠보·니시구",
+    "category": "카레",
+    "signature": "치킨 카레(チキンカレー), 드라이 카레(ドライカレー)",
+    "dish": "치킨 카레 (チキンカレー) · 드라이 카레 (ドライカレー)",
+    "dish_ja": "チキンカレー · ドライカレー",
+    "dish_confidence": "high",
+    "serves": "치킨 카레(チキンカレー), 드라이 카레(ドライカレー)",
+    "why": "향신료 향이 살아 있는 치킨 카레로 단골이 많은 카레 전문점. 밝고 깔끔한 8석짜리 가게예요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.65 (리뷰 426건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270201/27005018/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 카레 WEST 2019·2020·2023·2024·2026",
+        "url": "https://tabelog.com/osaka/A2701/A270201/27005018/"
+      }
+    ],
+    "tips": "카레가 떨어지면 일찍 닫아요. 치킨 카레 1,050엔(2026-12 후기). 현금만 받아요. 8석이에요.",
+    "address_ja": "大阪府大阪市西区新町1-22-12",
+    "address_building": "TTビル2号館新町 101号",
+    "station": "니시오하시역에서 125m",
+    "phone": "+81-6-6110-7701",
+    "lat": 34.6764,
+    "lng": 135.494467,
+    "geo": "tabelog:pin",
+    "price_level": 1,
+    "price_note": "~999엔(타베로그)",
+    "hours": "월~금 11:00-16:00 / 토 11:00-15:00",
+    "closed": "일요일",
+    "hours_week": {
+      "mon": [
+        [
+          "11:00",
+          "16:00"
+        ]
+      ],
+      "tue": [
+        [
+          "11:00",
+          "16:00"
+        ]
+      ],
+      "wed": [
+        [
+          "11:00",
+          "16:00"
+        ]
+      ],
+      "thu": [
+        [
+          "11:00",
+          "16:00"
+        ]
+      ],
+      "fri": [
+        [
+          "11:00",
+          "16:00"
+        ]
+      ],
+      "sat": [
+        [
+          "11:00",
+          "15:00"
+        ]
+      ],
+      "sun": []
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "가능",
+    "booking_type": "전화예약만",
+    "booking_apps": [],
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270201/27005018/",
+    "tabelog_score": 3.65,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 카레 WEST 2019·2020·2023·2024·2026"
+    ],
+    "youtube": [],
+    "tags": [
+      "혼밥가능",
+      "가성비",
+      "현금만",
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.65",
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270201/27005018/",
+      "https://tabelog.com/kr/osaka/A2701/A270201/27005018/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-375",
+    "name_ko": "라오후차이 한신 우메다점",
+    "name_ja": "老虎菜 阪神梅田店",
+    "name_en": "Laohucai Hanshin Umeda",
+    "region": "osaka",
+    "area": "우메다·오사카역",
+    "category": "중화·교자",
+    "signature": "마파두부(麻婆豆腐), 칠리새우(エビチリ), 흑초 탕수육(黒酢酢豚)",
+    "dish": "마파두부 (麻婆豆腐) · 칠리새우 (エビチリ) · 흑초 탕수육 (黒酢酢豚)",
+    "dish_ja": "麻婆豆腐 · エビチリ · 黒酢酢豚",
+    "dish_confidence": "high",
+    "serves": "마파두부(麻婆豆腐), 칠리새우(エビチリ), 흑초 탕수육(黒酢酢豚)",
+    "why": "한신백화점 9층의 본격 중화요리점. 점심은 요리를 골라 먹는 세트가 있어 두 명이 나눠 먹기 좋아요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.68 (리뷰 790건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27124951/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 중국요리 WEST 2026",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27124951/"
+      }
+    ],
+    "tips": "주말 점심은 11:00, 12:45에 시작하는 2부제예요. 카드 돼요. 34석이에요.",
+    "address_ja": "大阪府大阪市北区梅田1-13-13",
+    "address_building": "阪神百貨店 9F",
+    "station": "오사카우메다역에서 64m",
+    "phone": "+81-80-9554-9872",
+    "lat": 34.701082,
+    "lng": 135.49791,
+    "geo": "tabelog:pin",
+    "price_level": 2,
+    "price_note": "점심 1,000~1,999엔 · 저녁 5,000~5,999엔(타베로그)",
+    "hours": "월~금 11:00-16:30 (L.O. 16:00), 17:00-22:00 (L.O. 21:00) / 토·일 11:00-12:30 (L.O. 12:00), 12:45-14:15 (L.O. 13:45), 17:00-22:00 (L.O. 21:00)",
+    "closed": "한신백화점에 따름",
+    "hours_week": {
+      "mon": [
+        [
+          "11:00",
+          "16:30"
+        ],
+        [
+          "17:00",
+          "22:00"
+        ]
+      ],
+      "tue": [
+        [
+          "11:00",
+          "16:30"
+        ],
+        [
+          "17:00",
+          "22:00"
+        ]
+      ],
+      "wed": [
+        [
+          "11:00",
+          "16:30"
+        ],
+        [
+          "17:00",
+          "22:00"
+        ]
+      ],
+      "thu": [
+        [
+          "11:00",
+          "16:30"
+        ],
+        [
+          "17:00",
+          "22:00"
+        ]
+      ],
+      "fri": [
+        [
+          "11:00",
+          "16:30"
+        ],
+        [
+          "17:00",
+          "22:00"
+        ]
+      ],
+      "sat": [
+        [
+          "11:00",
+          "12:30"
+        ],
+        [
+          "12:45",
+          "14:15"
+        ],
+        [
+          "17:00",
+          "22:00"
+        ]
+      ],
+      "sun": [
+        [
+          "11:00",
+          "12:30"
+        ],
+        [
+          "12:45",
+          "14:15"
+        ],
+        [
+          "17:00",
+          "22:00"
+        ]
+      ]
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "가능",
+    "booking_type": "전화예약만",
+    "booking_apps": [],
+    "lo_by_day": {
+      "mon": [
+        "16:00",
+        "21:00"
+      ],
+      "tue": [
+        "16:00",
+        "21:00"
+      ],
+      "wed": [
+        "16:00",
+        "21:00"
+      ],
+      "thu": [
+        "16:00",
+        "21:00"
+      ],
+      "fri": [
+        "16:00",
+        "21:00"
+      ],
+      "sat": [
+        "12:00",
+        "13:45",
+        "21:00"
+      ],
+      "sun": [
+        "12:00",
+        "13:45",
+        "21:00"
+      ]
+    },
+    "lo_week": {
+      "mon": [
+        "16:00",
+        "21:00"
+      ],
+      "tue": [
+        "16:00",
+        "21:00"
+      ],
+      "wed": [
+        "16:00",
+        "21:00"
+      ],
+      "thu": [
+        "16:00",
+        "21:00"
+      ],
+      "fri": [
+        "16:00",
+        "21:00"
+      ],
+      "sat": [
+        "12:00",
+        "13:45",
+        "21:00"
+      ],
+      "sun": [
+        "12:00",
+        "13:45",
+        "21:00"
+      ]
+    },
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270101/27124951/",
+    "tabelog_score": 3.68,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 중국요리 WEST 2026"
+    ],
+    "youtube": [],
+    "tags": [
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.68",
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270101/27124951/",
+      "https://tabelog.com/kr/osaka/A2701/A270101/27124951/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-376",
+    "name_ko": "라멘 구루무",
+    "name_ja": "Ramen KURUMU",
+    "name_en": "Ramen Kurumu",
+    "region": "osaka",
+    "area": "신사이바시·아메무라",
+    "category": "라멘",
+    "signature": "완탕면(ワンタン麺), 간장 라멘(醤油ラーメン)",
+    "dish": "완탕면 (ワンタン麺) · 간장 라멘 (醤油ラーメン)",
+    "dish_ja": "ワンタン麺 · 醤油ラーメン",
+    "dish_confidence": "high",
+    "serves": "완탕면(ワンタン麺), 간장 라멘(醤油ラーメン)",
+    "why": "아침 8시부터 여는 완탕 라멘집. 흰 국물과 검은 국물 중에 골라 아침 라멘으로 먹기 좋아요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.65 (리뷰 584건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270201/27138637/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 라멘 OSAKA 2026",
+        "url": "https://tabelog.com/osaka/A2701/A270201/27138637/"
+      }
+    ],
+    "tips": "국물이 떨어지면 끝나요. 간장 라멘 1,100엔(2026-12 후기). 현금만 받아요. 11석이에요.",
+    "address_ja": "大阪府大阪市西区北堀江1-9-11",
+    "address_building": "1F",
+    "station": "요츠바시역에서 124m",
+    "phone": null,
+    "lat": 34.674157,
+    "lng": 135.495521,
+    "geo": "tabelog:pin",
+    "price_level": 1,
+    "price_note": "1,000~1,999엔(타베로그)",
+    "hours": "매일 08:00-15:00",
+    "closed": "부정기",
+    "hours_week": {
+      "mon": [
+        [
+          "08:00",
+          "15:00"
+        ]
+      ],
+      "tue": [
+        [
+          "08:00",
+          "15:00"
+        ]
+      ],
+      "wed": [
+        [
+          "08:00",
+          "15:00"
+        ]
+      ],
+      "thu": [
+        [
+          "08:00",
+          "15:00"
+        ]
+      ],
+      "fri": [
+        [
+          "08:00",
+          "15:00"
+        ]
+      ],
+      "sat": [
+        [
+          "08:00",
+          "15:00"
+        ]
+      ],
+      "sun": [
+        [
+          "08:00",
+          "15:00"
+        ]
+      ]
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "불가",
+    "booking_type": "현장방문",
+    "booking_apps": [],
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270201/27138637/",
+    "tabelog_score": 3.65,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 라멘 OSAKA 2026"
+    ],
+    "youtube": [],
+    "tags": [
+      "아침식사",
+      "혼밥가능",
+      "현금만",
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.65",
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270201/27138637/",
+      "https://tabelog.com/kr/osaka/A2701/A270201/27138637/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-377",
+    "name_ko": "광둥요리 민세이 힐튼플라자 웨스트점",
+    "name_ja": "廣東料理 民生 ヒルトンプラザウエスト店",
+    "name_en": "Minsei Hilton Plaza West",
+    "region": "osaka",
+    "area": "우메다·오사카역",
+    "category": "중화·교자",
+    "signature": "점심 세트(ランチセット), 광둥요리 코스",
+    "dish": "점심 세트 (ランチセット) · 광둥요리 코스",
+    "dish_ja": "ランチセット",
+    "dish_confidence": "medium",
+    "serves": "점심 세트(ランチセット), 광둥요리 코스",
+    "why": "중국요리 백명점에 세 번 뽑힌 광둥요리점의 힐튼플라자 매장. 92석으로 넓어 점심에 자리 잡기 쉬워요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.67 (리뷰 1,490건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27006463/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 중국요리 WEST 2021·2024·2026",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27006463/"
+      }
+    ],
+    "tips": "점심 예약은 코스만 받아요. 카드 돼요. 92석이에요.",
+    "address_ja": "大阪府大阪市北区梅田2-2-2",
+    "address_building": "ヒルトンプラザウエスト B2F",
+    "station": "니시우메다역에서 34m",
+    "phone": "+81-6-6345-5435",
+    "lat": 34.699832,
+    "lng": 135.495369,
+    "geo": "tabelog:pin",
+    "price_level": 3,
+    "price_note": "점심 1,000~1,999엔 · 저녁 6,000~7,999엔(타베로그)",
+    "hours": "매일 11:00-15:30 (L.O. 14:30), 17:00-23:00 (L.O. 21:30)",
+    "closed": "1/1, 6월 첫째 월요일",
+    "hours_week": {
+      "mon": [
+        [
+          "11:00",
+          "15:30"
+        ],
+        [
+          "17:00",
+          "23:00"
+        ]
+      ],
+      "tue": [
+        [
+          "11:00",
+          "15:30"
+        ],
+        [
+          "17:00",
+          "23:00"
+        ]
+      ],
+      "wed": [
+        [
+          "11:00",
+          "15:30"
+        ],
+        [
+          "17:00",
+          "23:00"
+        ]
+      ],
+      "thu": [
+        [
+          "11:00",
+          "15:30"
+        ],
+        [
+          "17:00",
+          "23:00"
+        ]
+      ],
+      "fri": [
+        [
+          "11:00",
+          "15:30"
+        ],
+        [
+          "17:00",
+          "23:00"
+        ]
+      ],
+      "sat": [
+        [
+          "11:00",
+          "15:30"
+        ],
+        [
+          "17:00",
+          "23:00"
+        ]
+      ],
+      "sun": [
+        [
+          "11:00",
+          "15:30"
+        ],
+        [
+          "17:00",
+          "23:00"
+        ]
+      ]
+    },
+    "hours_note": null,
+    "notice": "1/1은 정기 휴무예요. 연말 영업시간은 가기 전에 확인하세요.",
+    "reservation": "가능",
+    "booking_type": "전화예약만",
+    "booking_apps": [],
+    "lo_by_day": {
+      "mon": [
+        "14:30",
+        "21:30"
+      ],
+      "tue": [
+        "14:30",
+        "21:30"
+      ],
+      "wed": [
+        "14:30",
+        "21:30"
+      ],
+      "thu": [
+        "14:30",
+        "21:30"
+      ],
+      "fri": [
+        "14:30",
+        "21:30"
+      ],
+      "sat": [
+        "14:30",
+        "21:30"
+      ],
+      "sun": [
+        "14:30",
+        "21:30"
+      ]
+    },
+    "lo_week": {
+      "mon": [
+        "14:30",
+        "21:30"
+      ],
+      "tue": [
+        "14:30",
+        "21:30"
+      ],
+      "wed": [
+        "14:30",
+        "21:30"
+      ],
+      "thu": [
+        "14:30",
+        "21:30"
+      ],
+      "fri": [
+        "14:30",
+        "21:30"
+      ],
+      "sat": [
+        "14:30",
+        "21:30"
+      ],
+      "sun": [
+        "14:30",
+        "21:30"
+      ]
+    },
+    "closed_rule": {
+      "nth": [
+        [
+          1,
+          "mon"
+        ]
+      ]
+    },
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270101/27006463/",
+    "tabelog_score": 3.67,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 중국요리 WEST 2021·2024·2026"
+    ],
+    "youtube": [],
+    "tags": [
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.67",
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270101/27006463/",
+      "https://tabelog.com/kr/osaka/A2701/A270101/27006463/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-378",
+    "name_ko": "카페 바사라 가에루도",
+    "name_ja": "Cafe 婆沙羅 かえる堂",
+    "name_en": "Cafe Basara Kaerudo",
+    "region": "osaka",
+    "area": "우츠보·니시구",
+    "category": "카페·킷사텐",
+    "signature": "바사라 카레(婆沙羅カレー), 아메리칸 커피",
+    "dish": "바사라 카레 (婆沙羅カレー) · 아메리칸 커피",
+    "dish_ja": "婆沙羅カレー",
+    "dish_confidence": "high",
+    "serves": "바사라 카레(婆沙羅カレー), 아메리칸 커피",
+    "why": "진한 카레가 간판인 카페. 40석이라 점심에도 비교적 여유 있고 커피만 마시고 쉬어도 좋아요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.64 (리뷰 817건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270201/27003907/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 카페 2021·2022",
+        "url": "https://tabelog.com/osaka/A2701/A270201/27003907/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 카페 WEST 2025",
+        "url": "https://tabelog.com/osaka/A2701/A270201/27003907/"
+      }
+    ],
+    "tips": "바사라 카레 900엔(2026-12 후기). 흡연 구역이 나뉘어 있어요. 현금만 받아요. 40석이에요.",
+    "address_ja": "大阪府大阪市西区北堀江2-2-24",
+    "address_building": "PRADIPA 1F",
+    "station": "니시오하시역에서 108m",
+    "phone": "+81-6-6532-7157",
+    "lat": 34.674954,
+    "lng": 135.492746,
+    "geo": "tabelog:pin",
+    "price_level": 1,
+    "price_note": "1,000~1,999엔(타베로그)",
+    "hours": "월·화·금·토·일 11:00-20:00 / 수 11:00-15:00",
+    "closed": "목요일",
+    "hours_week": {
+      "mon": [
+        [
+          "11:00",
+          "20:00"
+        ]
+      ],
+      "tue": [
+        [
+          "11:00",
+          "20:00"
+        ]
+      ],
+      "fri": [
+        [
+          "11:00",
+          "20:00"
+        ]
+      ],
+      "sat": [
+        [
+          "11:00",
+          "20:00"
+        ]
+      ],
+      "sun": [
+        [
+          "11:00",
+          "20:00"
+        ]
+      ],
+      "wed": [
+        [
+          "11:00",
+          "15:00"
+        ]
+      ],
+      "thu": []
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "불가",
+    "booking_type": "현장방문",
+    "booking_apps": [],
+    "smoking": "분연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270201/27003907/",
+    "tabelog_score": 3.64,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 카페 2021·2022",
+      "타베로그 백명점 카페 WEST 2025"
+    ],
+    "youtube": [],
+    "tags": [
+      "가성비",
+      "현금만",
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.64",
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270201/27003907/",
+      "https://tabelog.com/kr/osaka/A2701/A270201/27003907/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-379",
+    "name_ko": "나니와 멘지로 젠",
+    "name_ja": "なにわ麺次郎 然",
+    "name_en": "Naniwa Menjiro Zen",
+    "region": "osaka",
+    "area": "우메다·오사카역",
+    "category": "라멘",
+    "signature": "황금 조개 라멘(黄金貝らーめん), 간장 라멘(醤油らーめん)",
+    "dish": "황금 조개 라멘 (黄金貝らーめん) · 간장 라멘 (醤油らーめん)",
+    "dish_ja": "黄金貝らーめん · 醤油らーめん",
+    "dish_confidence": "high",
+    "serves": "황금 조개 라멘(黄金貝らーめん), 간장 라멘(醤油らーめん)",
+    "why": "조개 감칠맛에 닭 국물을 더한 맑은 라멘집. 한신백화점 쪽 지하라 비 오는 날에도 들르기 좋아요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.67 (리뷰 1,855건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27125673/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 라멘 OSAKA 2025·2026",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27125673/"
+      }
+    ],
+    "tips": "특제 황금 조개 라멘 1,600엔(2026-12 후기). 카드·교통카드·QR 돼요. 16석이에요.",
+    "address_ja": "大阪府大阪市北区梅田1-13-13",
+    "address_building": "阪神百貨店梅田本店 B2F",
+    "station": "오사카우메다역에서 48m",
+    "phone": "+81-6-6345-0792",
+    "lat": 34.701269,
+    "lng": 135.497584,
+    "geo": "tabelog:pin",
+    "price_level": 1,
+    "price_note": "1,000~1,999엔(타베로그)",
+    "hours": "매일 11:00-22:00 (L.O. 21:00)",
+    "closed": "정기휴일 표기 없음",
+    "hours_week": {
+      "mon": [
+        [
+          "11:00",
+          "22:00"
+        ]
+      ],
+      "tue": [
+        [
+          "11:00",
+          "22:00"
+        ]
+      ],
+      "wed": [
+        [
+          "11:00",
+          "22:00"
+        ]
+      ],
+      "thu": [
+        [
+          "11:00",
+          "22:00"
+        ]
+      ],
+      "fri": [
+        [
+          "11:00",
+          "22:00"
+        ]
+      ],
+      "sat": [
+        [
+          "11:00",
+          "22:00"
+        ]
+      ],
+      "sun": [
+        [
+          "11:00",
+          "22:00"
+        ]
+      ]
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "불가",
+    "booking_type": "현장방문",
+    "booking_apps": [],
+    "lo_by_day": {
+      "mon": [
+        "21:00"
+      ],
+      "tue": [
+        "21:00"
+      ],
+      "wed": [
+        "21:00"
+      ],
+      "thu": [
+        "21:00"
+      ],
+      "fri": [
+        "21:00"
+      ],
+      "sat": [
+        "21:00"
+      ],
+      "sun": [
+        "21:00"
+      ]
+    },
+    "lo_week": {
+      "mon": [
+        "21:00"
+      ],
+      "tue": [
+        "21:00"
+      ],
+      "wed": [
+        "21:00"
+      ],
+      "thu": [
+        "21:00"
+      ],
+      "fri": [
+        "21:00"
+      ],
+      "sat": [
+        "21:00"
+      ],
+      "sun": [
+        "21:00"
+      ]
+    },
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270101/27125673/",
+    "tabelog_score": 3.67,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 라멘 OSAKA 2025·2026"
+    ],
+    "youtube": [],
+    "tags": [
+      "혼밥가능",
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.67",
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270101/27125673/",
+      "https://tabelog.com/kr/osaka/A2701/A270101/27125673/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-380",
+    "name_ko": "닛폰바시 사카이치",
+    "name_ja": "日本橋 さか一",
+    "name_en": "Nipponbashi Sakaichi",
+    "region": "osaka",
+    "area": "닛폰바시·구로몬",
+    "category": "라멘",
+    "signature": "멸치 라멘(煮干しラーメン), 마제소바(まぜそば)",
+    "dish": "멸치 라멘 (煮干しラーメン) · 마제소바 (まぜそば)",
+    "dish_ja": "煮干しラーメン · まぜそば",
+    "dish_confidence": "high",
+    "serves": "멸치 라멘(煮干しラーメン), 마제소바(まぜそば)",
+    "why": "멸치 국물을 진하게 쓰는 작은 라멘집. 주말은 아침 7시부터 열어 아침 라멘으로 유명해요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.64 (리뷰 350건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270201/27131870/"
+      }
+    ],
+    "tips": "식권 기계가 5천 엔, 1만 엔권을 받지 않아요. 6석뿐이에요. 현금만 받아요.",
+    "address_ja": "大阪府大阪市中央区島之内2-11-3",
+    "address_building": null,
+    "station": "닛폰바시역에서 450m",
+    "phone": null,
+    "lat": 34.670745,
+    "lng": 135.508088,
+    "geo": "tabelog:pin",
+    "price_level": 1,
+    "price_note": "점심 ~999엔(타베로그)",
+    "hours": "월·수·금 09:30-14:00 / 토·일 07:00-13:30",
+    "closed": "화요일·목요일, 부정기",
+    "hours_week": {
+      "mon": [
+        [
+          "09:30",
+          "14:00"
+        ]
+      ],
+      "wed": [
+        [
+          "09:30",
+          "14:00"
+        ]
+      ],
+      "fri": [
+        [
+          "09:30",
+          "14:00"
+        ]
+      ],
+      "sat": [
+        [
+          "07:00",
+          "13:30"
+        ]
+      ],
+      "sun": [
+        [
+          "07:00",
+          "13:30"
+        ]
+      ],
+      "tue": [],
+      "thu": []
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "불가",
+    "booking_type": "현장방문",
+    "booking_apps": [],
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270201/27131870/",
+    "tabelog_score": 3.64,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [],
+    "youtube": [],
+    "tags": [
+      "아침식사",
+      "혼밥가능",
+      "현금만"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.64"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270201/27131870/",
+      "https://tabelog.com/kr/osaka/A2701/A270201/27131870/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-381",
+    "name_ko": "브루노 HEP 나비오점",
+    "name_ja": "curry restaurant BRUNO HEP NAVIO店",
+    "name_en": "curry restaurant BRUNO HEP Navio",
+    "region": "osaka",
+    "area": "우메다·오사카역",
+    "category": "카레",
+    "signature": "돈카츠 카레(ロースカツカレー), 버섯 토핑",
+    "dish": "돈카츠 카레 (ロースカツカレー) · 버섯 토핑",
+    "dish_ja": "ロースカツカレー",
+    "dish_confidence": "high",
+    "serves": "돈카츠 카레(ロースカツカレー), 버섯 토핑",
+    "why": "HEP 나비오 7층의 카레 레스토랑. 돈카츠나 버섯 토핑을 얹어 먹고, 카레 백명점에 다섯 번 뽑혔어요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.67 (리뷰 1,426건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27001963/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 카레 WEST 2019·2020·2023·2024·2026",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27001963/"
+      }
+    ],
+    "tips": "연말연시(12/24~1/8)는 평일 점심 메뉴를 쉬어요. 카드·교통카드·QR 돼요. 34석이에요.",
+    "address_ja": "大阪府大阪市北区角田町7-10",
+    "address_building": "HEP NAVIO 7F",
+    "station": "우메다역에서 202m",
+    "phone": "+81-6-6315-5252",
+    "lat": 34.703092,
+    "lng": 135.499921,
+    "geo": "tabelog:pin",
+    "price_level": 1,
+    "price_note": "1,000~1,999엔(타베로그)",
+    "hours": "매일 11:00-22:30 (L.O. 21:00)",
+    "closed": "12/31, 1/1",
+    "hours_week": {
+      "mon": [
+        [
+          "11:00",
+          "22:30"
+        ]
+      ],
+      "tue": [
+        [
+          "11:00",
+          "22:30"
+        ]
+      ],
+      "wed": [
+        [
+          "11:00",
+          "22:30"
+        ]
+      ],
+      "thu": [
+        [
+          "11:00",
+          "22:30"
+        ]
+      ],
+      "fri": [
+        [
+          "11:00",
+          "22:30"
+        ]
+      ],
+      "sat": [
+        [
+          "11:00",
+          "22:30"
+        ]
+      ],
+      "sun": [
+        [
+          "11:00",
+          "22:30"
+        ]
+      ]
+    },
+    "hours_note": null,
+    "notice": "12/31, 1/1 정기 휴무(타베로그 가게 안내)",
+    "reservation": "불가",
+    "booking_type": "현장방문",
+    "booking_apps": [],
+    "lo_by_day": {
+      "mon": [
+        "21:00"
+      ],
+      "tue": [
+        "21:00"
+      ],
+      "wed": [
+        "21:00"
+      ],
+      "thu": [
+        "21:00"
+      ],
+      "fri": [
+        "21:00"
+      ],
+      "sat": [
+        "21:00"
+      ],
+      "sun": [
+        "21:00"
+      ]
+    },
+    "lo_week": {
+      "mon": [
+        "21:00"
+      ],
+      "tue": [
+        "21:00"
+      ],
+      "wed": [
+        "21:00"
+      ],
+      "thu": [
+        "21:00"
+      ],
+      "fri": [
+        "21:00"
+      ],
+      "sat": [
+        "21:00"
+      ],
+      "sun": [
+        "21:00"
+      ]
+    },
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270101/27001963/",
+    "tabelog_score": 3.67,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 카레 WEST 2019·2020·2023·2024·2026"
+    ],
+    "youtube": [],
+    "tags": [
+      "혼밥가능",
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.67",
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270101/27001963/",
+      "https://tabelog.com/kr/osaka/A2701/A270101/27001963/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-382",
+    "name_ko": "카레숍 마사라",
+    "name_ja": "カレーショップMASARA",
+    "name_en": "Curry Shop Masara",
+    "region": "osaka",
+    "area": "우메다·오사카역",
+    "category": "카레",
+    "signature": "스파이스 카레(スパイスカレー), 아이가케(あいがけ)",
+    "dish": "스파이스 카레 (スパイスカレー) · 아이가케 (あいがけ)",
+    "dish_ja": "スパイスカレー · あいがけ",
+    "dish_confidence": "high",
+    "serves": "스파이스 카레(スパイスカレー), 아이가케(あいがけ)",
+    "why": "신우메다 식당가의 10석짜리 카레집. 우메다역에서 1분이라 시간이 없을 때 빠르게 먹기 좋아요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.67 (리뷰 881건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27007871/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 카레 WEST 2023·2024·2026",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27007871/"
+      }
+    ],
+    "tips": "점심 시간이 없을 때 빨리 먹기 좋았다는 후기가 있어요(2026-12). 카드는 안 되고 QR 결제는 돼요. 10석이에요.",
+    "address_ja": "大阪府大阪市北区角田町9-16",
+    "address_building": "新梅田食道街 1F",
+    "station": "우메다역에서 37m",
+    "phone": "+81-6-6312-9182",
+    "lat": 34.703213,
+    "lng": 135.498079,
+    "geo": "tabelog:pin",
+    "price_level": 1,
+    "price_note": "1,000~1,999엔(타베로그)",
+    "hours": "매일 12:00-21:00",
+    "closed": "12/31~1/1, 부정기",
+    "hours_week": {
+      "mon": [
+        [
+          "12:00",
+          "21:00"
+        ]
+      ],
+      "tue": [
+        [
+          "12:00",
+          "21:00"
+        ]
+      ],
+      "wed": [
+        [
+          "12:00",
+          "21:00"
+        ]
+      ],
+      "thu": [
+        [
+          "12:00",
+          "21:00"
+        ]
+      ],
+      "fri": [
+        [
+          "12:00",
+          "21:00"
+        ]
+      ],
+      "sat": [
+        [
+          "12:00",
+          "21:00"
+        ]
+      ],
+      "sun": [
+        [
+          "12:00",
+          "21:00"
+        ]
+      ]
+    },
+    "hours_note": null,
+    "notice": "12/31~1/1 휴무(타베로그 가게 안내)",
+    "reservation": "불가",
+    "booking_type": "현장방문",
+    "booking_apps": [],
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270101/27007871/",
+    "tabelog_score": 3.67,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 카레 WEST 2023·2024·2026"
+    ],
+    "youtube": [],
+    "tags": [
+      "혼밥가능",
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.67",
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270101/27007871/",
+      "https://tabelog.com/kr/osaka/A2701/A270101/27007871/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-383",
+    "name_ko": "와드 오모테나시 카페",
+    "name_ja": "wad omotenashi cafe",
+    "name_en": "wad omotenashi cafe",
+    "region": "osaka",
+    "area": "신사이바시·아메무라",
+    "category": "카페·킷사텐",
+    "signature": "말차 라테(抹茶ラテ), 계절 빙수(かき氷)",
+    "dish": "말차 라테 (抹茶ラテ) · 계절 빙수 (かき氷)",
+    "dish_ja": "抹茶ラテ · かき氷",
+    "dish_confidence": "high",
+    "serves": "말차 라테(抹茶ラテ), 계절 빙수(かき氷)",
+    "why": "건물 2층에 숨은 일본차 카페. 말차 음료와 작은 디저트로 조용히 쉬기 좋아요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.63 (리뷰 475건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270201/27088707/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 카페 WEST 2025",
+        "url": "https://tabelog.com/osaka/A2701/A270201/27088707/"
+      }
+    ],
+    "tips": "오후 3시쯤에는 세 팀쯤 기다린다는 후기가 있어요(2026-12). 현금만 받아요. 20석이에요.",
+    "address_ja": "大阪府大阪市中央区南船場4-9-3",
+    "address_building": "東進ビル 2F",
+    "station": "신사이바시역에서 316m",
+    "phone": "+81-6-4708-3616",
+    "lat": 34.677696,
+    "lng": 135.498928,
+    "geo": "tabelog:pin",
+    "price_level": 1,
+    "price_note": "1,000~1,999엔(타베로그)",
+    "hours": "매일 12:00-19:00 (L.O. 18:30)",
+    "closed": "부정기",
+    "hours_week": {
+      "mon": [
+        [
+          "12:00",
+          "19:00"
+        ]
+      ],
+      "tue": [
+        [
+          "12:00",
+          "19:00"
+        ]
+      ],
+      "wed": [
+        [
+          "12:00",
+          "19:00"
+        ]
+      ],
+      "thu": [
+        [
+          "12:00",
+          "19:00"
+        ]
+      ],
+      "fri": [
+        [
+          "12:00",
+          "19:00"
+        ]
+      ],
+      "sat": [
+        [
+          "12:00",
+          "19:00"
+        ]
+      ],
+      "sun": [
+        [
+          "12:00",
+          "19:00"
+        ]
+      ]
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "불가",
+    "booking_type": "현장방문",
+    "booking_apps": [],
+    "lo_by_day": {
+      "mon": [
+        "18:30"
+      ],
+      "tue": [
+        "18:30"
+      ],
+      "wed": [
+        "18:30"
+      ],
+      "thu": [
+        "18:30"
+      ],
+      "fri": [
+        "18:30"
+      ],
+      "sat": [
+        "18:30"
+      ],
+      "sun": [
+        "18:30"
+      ]
+    },
+    "lo_week": {
+      "mon": [
+        "18:30"
+      ],
+      "tue": [
+        "18:30"
+      ],
+      "wed": [
+        "18:30"
+      ],
+      "thu": [
+        "18:30"
+      ],
+      "fri": [
+        "18:30"
+      ],
+      "sat": [
+        "18:30"
+      ],
+      "sun": [
+        "18:30"
+      ]
+    },
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270201/27088707/",
+    "tabelog_score": 3.63,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 카페 WEST 2025"
+    ],
+    "youtube": [],
+    "tags": [
+      "현금만",
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.63",
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270201/27088707/",
+      "https://tabelog.com/kr/osaka/A2701/A270201/27088707/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-384",
+    "name_ko": "야마모토 과자점",
+    "name_ja": "やまもと菓子店",
+    "name_en": "Yamamoto Kashiten",
+    "region": "osaka",
+    "area": "우츠보·니시구",
+    "category": "화과자·디저트",
+    "signature": "초콜릿 케이크(ショコラ), 에클레르(エクレア)",
+    "dish": "초콜릿 케이크 (ショコラ) · 에클레르 (エクレア)",
+    "dish_ja": "ショコラ · エクレア",
+    "dish_confidence": "high",
+    "serves": "초콜릿 케이크(ショコラ), 에클레르(エクレア)",
+    "why": "저녁 5시에 열어 두세 시간 만에 다 파는 케이크집. 위스키를 넣은 초콜릿 케이크가 이름나 있어요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.63 (리뷰 226건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270201/27061840/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 스위츠 WEST 2023·2026",
+        "url": "https://tabelog.com/osaka/A2701/A270201/27061840/"
+      }
+    ],
+    "tips": "여는 17시 전부터 줄을 서요. 다 팔리면 바로 닫아요. 갑자기 쉬는 날도 있어요. 현금만 받아요.",
+    "address_ja": "大阪府大阪市西区新町1-21-3",
+    "address_building": "小林ビル 1F",
+    "station": "니시오하시역에서 210m",
+    "phone": "+81-6-6537-7571",
+    "lat": 34.676924,
+    "lng": 135.495183,
+    "geo": "tabelog:pin",
+    "price_level": 1,
+    "price_note": "저녁 ~999엔(타베로그)",
+    "hours": "화~토 17:00-20:00",
+    "closed": "일요일·월요일, 부정기",
+    "hours_week": {
+      "tue": [
+        [
+          "17:00",
+          "20:00"
+        ]
+      ],
+      "wed": [
+        [
+          "17:00",
+          "20:00"
+        ]
+      ],
+      "thu": [
+        [
+          "17:00",
+          "20:00"
+        ]
+      ],
+      "fri": [
+        [
+          "17:00",
+          "20:00"
+        ]
+      ],
+      "sat": [
+        [
+          "17:00",
+          "20:00"
+        ]
+      ],
+      "mon": [],
+      "sun": []
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "불가",
+    "booking_type": "현장방문",
+    "booking_apps": [],
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270201/27061840/",
+    "tabelog_score": 3.63,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 스위츠 WEST 2023·2026"
+    ],
+    "youtube": [],
+    "tags": [
+      "줄서는집",
+      "테이크아웃",
+      "현금만",
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.63",
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270201/27061840/",
+      "https://tabelog.com/kr/osaka/A2701/A270201/27061840/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-385",
+    "name_ko": "기시멘 아마노",
+    "name_ja": "きしめん あまの",
+    "name_en": "Kishimen Amano",
+    "region": "osaka",
+    "area": "우메다·오사카역",
+    "category": "우동·소바",
+    "signature": "기시멘(きしめん), 곱창 미소니코미 우동(ホルモン味噌煮込みうどん)",
+    "dish": "기시멘 (きしめん) · 곱창 미소니코미 우동 (ホルモン味噌煮込みうどん)",
+    "dish_ja": "きしめん · ホルモン味噌煮込みうどん",
+    "dish_confidence": "high",
+    "serves": "기시멘(きしめん), 곱창 미소니코미 우동(ホルモン味噌煮込みうどん)",
+    "why": "화이티 우메다 지하상가에서 반세기 넘게 이어 온 나고야식 납작 우동집. 쉬는 시간 없이 밤까지 열어요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.67 (리뷰 1,145건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27000285/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 우동 WEST 2024",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27000285/"
+      }
+    ],
+    "tips": "평일 19시 40분에 5분쯤 기다렸다는 후기가 있어요. 와규 곱창 미소니코미 우동 1,980엔(2026-12). 카드·교통카드·QR 돼요. 23석이에요.",
+    "address_ja": "大阪府大阪市北区角田町2-5",
+    "address_building": "ホワイティうめだノースモール１",
+    "station": "우메다역에서 166m",
+    "phone": "+81-6-6312-3470",
+    "lat": 34.703148,
+    "lng": 135.499523,
+    "geo": "tabelog:pin",
+    "price_level": 1,
+    "price_note": "1,000~1,999엔(타베로그)",
+    "hours": "월~토 11:00-22:00 (L.O. 21:30) / 일 11:00-21:00 (L.O. 20:30)",
+    "closed": "정기휴일 표기 없음",
+    "hours_week": {
+      "mon": [
+        [
+          "11:00",
+          "22:00"
+        ]
+      ],
+      "tue": [
+        [
+          "11:00",
+          "22:00"
+        ]
+      ],
+      "wed": [
+        [
+          "11:00",
+          "22:00"
+        ]
+      ],
+      "thu": [
+        [
+          "11:00",
+          "22:00"
+        ]
+      ],
+      "fri": [
+        [
+          "11:00",
+          "22:00"
+        ]
+      ],
+      "sat": [
+        [
+          "11:00",
+          "22:00"
+        ]
+      ],
+      "sun": [
+        [
+          "11:00",
+          "21:00"
+        ]
+      ]
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "불가",
+    "booking_type": "현장방문",
+    "booking_apps": [],
+    "lo_by_day": {
+      "mon": [
+        "21:30"
+      ],
+      "tue": [
+        "21:30"
+      ],
+      "wed": [
+        "21:30"
+      ],
+      "thu": [
+        "21:30"
+      ],
+      "fri": [
+        "21:30"
+      ],
+      "sat": [
+        "21:30"
+      ],
+      "sun": [
+        "20:30"
+      ]
+    },
+    "lo_week": {
+      "mon": [
+        "21:30"
+      ],
+      "tue": [
+        "21:30"
+      ],
+      "wed": [
+        "21:30"
+      ],
+      "thu": [
+        "21:30"
+      ],
+      "fri": [
+        "21:30"
+      ],
+      "sat": [
+        "21:30"
+      ],
+      "sun": [
+        "20:30"
+      ]
+    },
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270101/27000285/",
+    "tabelog_score": 3.67,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 우동 WEST 2024"
+    ],
+    "youtube": [],
+    "tags": [
+      "노포",
+      "혼밥가능",
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.67",
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270101/27000285/",
+      "https://tabelog.com/kr/osaka/A2701/A270101/27000285/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-386",
+    "name_ko": "카레 콘도르",
+    "name_ja": "カレー コンドル",
+    "name_en": "Curry Condor",
+    "region": "osaka",
+    "area": "우츠보·니시구",
+    "category": "카레",
+    "signature": "카레라이스(カレーライス), 차슈 토핑(チャーシュー)",
+    "dish": "카레라이스 (カレーライス) · 차슈 토핑 (チャーシュー)",
+    "dish_ja": "カレーライス · チャーシュー",
+    "dish_confidence": "high",
+    "serves": "카레라이스(カレーライス), 차슈 토핑(チャーシュー)",
+    "why": "700엔대에 백명점 카레를 먹을 수 있는 8석짜리 카운터집. 카레에 차슈를 얹는 조합이 재미있어요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.63 (리뷰 559건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270201/27059870/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 카레 WEST 2019·2020·2023·2024·2026",
+        "url": "https://tabelog.com/osaka/A2701/A270201/27059870/"
+      }
+    ],
+    "tips": "밥이 떨어지면 끝나요. 현금만 받아요. 8석이에요.",
+    "address_ja": "大阪府大阪市西区北堀江1-16-16",
+    "address_building": null,
+    "station": "니시오하시역에서 184m",
+    "phone": "+81-6-6648-8893",
+    "lat": 34.673832,
+    "lng": 135.49432,
+    "geo": "tabelog:pin",
+    "price_level": 1,
+    "price_note": "1,000~1,999엔(타베로그)",
+    "hours": "화~토 11:30-16:00 (L.O. 15:30), 18:00-22:00 (L.O. 21:30) / 일 11:30-20:00 (L.O. 19:30)",
+    "closed": "월요일",
+    "hours_week": {
+      "tue": [
+        [
+          "11:30",
+          "16:00"
+        ],
+        [
+          "18:00",
+          "22:00"
+        ]
+      ],
+      "wed": [
+        [
+          "11:30",
+          "16:00"
+        ],
+        [
+          "18:00",
+          "22:00"
+        ]
+      ],
+      "thu": [
+        [
+          "11:30",
+          "16:00"
+        ],
+        [
+          "18:00",
+          "22:00"
+        ]
+      ],
+      "fri": [
+        [
+          "11:30",
+          "16:00"
+        ],
+        [
+          "18:00",
+          "22:00"
+        ]
+      ],
+      "sat": [
+        [
+          "11:30",
+          "16:00"
+        ],
+        [
+          "18:00",
+          "22:00"
+        ]
+      ],
+      "sun": [
+        [
+          "11:30",
+          "20:00"
+        ]
+      ],
+      "mon": []
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "불가",
+    "booking_type": "현장방문",
+    "booking_apps": [],
+    "lo_by_day": {
+      "tue": [
+        "15:30",
+        "21:30"
+      ],
+      "wed": [
+        "15:30",
+        "21:30"
+      ],
+      "thu": [
+        "15:30",
+        "21:30"
+      ],
+      "fri": [
+        "15:30",
+        "21:30"
+      ],
+      "sat": [
+        "15:30",
+        "21:30"
+      ],
+      "sun": [
+        "19:30"
+      ],
+      "mon": []
+    },
+    "lo_week": {
+      "tue": [
+        "15:30",
+        "21:30"
+      ],
+      "wed": [
+        "15:30",
+        "21:30"
+      ],
+      "thu": [
+        "15:30",
+        "21:30"
+      ],
+      "fri": [
+        "15:30",
+        "21:30"
+      ],
+      "sat": [
+        "15:30",
+        "21:30"
+      ],
+      "sun": [
+        "19:30"
+      ],
+      "mon": []
+    },
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270201/27059870/",
+    "tabelog_score": 3.63,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 카레 WEST 2019·2020·2023·2024·2026"
+    ],
+    "youtube": [],
+    "tags": [
+      "가성비",
+      "혼밥가능",
+      "현금만",
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.63",
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270201/27059870/",
+      "https://tabelog.com/kr/osaka/A2701/A270201/27059870/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-387",
+    "name_ko": "오코노미야키 기지 본점",
+    "name_ja": "お好み焼 きじ 本店",
+    "name_en": "Okonomiyaki Kiji Honten",
+    "region": "osaka",
+    "area": "우메다·오사카역",
+    "category": "오코노미야키",
+    "signature": "모던야키(モダン焼), 오코노미야키(お好み焼)",
+    "dish": "모던야키 (モダン焼) · 오코노미야키 (お好み焼)",
+    "dish_ja": "モダン焼 · お好み焼",
+    "dish_confidence": "high",
+    "serves": "모던야키(モダン焼), 오코노미야키(お好み焼)",
+    "why": "1950년에 문을 연 신우메다 식당가의 오코노미야키 명가. 오코노미야키 백명점에 여섯 번 뽑혔어요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.66 (리뷰 2,261건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27000297/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 오코노미야키 2018·2019·2022·2023·2024·2025",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27000297/"
+      }
+    ],
+    "tips": "줄을 서는 동안 미리 주문을 받아 앉으면 금방 나와요. 30분 안에 들어갔다는 후기가 있어요(2026-12). 현금만 받아요. 23석이에요.",
+    "address_ja": "大阪府大阪市北区角田町9-20",
+    "address_building": "新梅田食道街 1F",
+    "station": "우메다역에서 48m",
+    "phone": "+81-6-6361-5804",
+    "lat": 34.703498,
+    "lng": 135.497812,
+    "geo": "tabelog:pin",
+    "price_level": 1,
+    "price_note": "1,000~1,999엔(타베로그)",
+    "hours": "월~토 11:30-21:00",
+    "closed": "일요일",
+    "hours_week": {
+      "mon": [
+        [
+          "11:30",
+          "21:00"
+        ]
+      ],
+      "tue": [
+        [
+          "11:30",
+          "21:00"
+        ]
+      ],
+      "wed": [
+        [
+          "11:30",
+          "21:00"
+        ]
+      ],
+      "thu": [
+        [
+          "11:30",
+          "21:00"
+        ]
+      ],
+      "fri": [
+        [
+          "11:30",
+          "21:00"
+        ]
+      ],
+      "sat": [
+        [
+          "11:30",
+          "21:00"
+        ]
+      ],
+      "sun": []
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "불가",
+    "booking_type": "현장방문",
+    "booking_apps": [],
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270101/27000297/",
+    "tabelog_score": 3.66,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 오코노미야키 2018·2019·2022·2023·2024·2025"
+    ],
+    "youtube": [],
+    "tags": [
+      "노포",
+      "줄서는집",
+      "관광객인기",
+      "현금만",
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.66",
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270101/27000297/",
+      "https://tabelog.com/kr/osaka/A2701/A270101/27000297/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-388",
+    "name_ko": "고이치 카레",
+    "name_ja": "コイチカレー",
+    "name_en": "Koichi Curry",
+    "region": "osaka",
+    "area": "신사이바시·아메무라",
+    "category": "카레",
+    "signature": "스파이스 카레 아이가케(あいがけカレー)",
+    "dish": "스파이스 카레 아이가케 (あいがけカレー)",
+    "dish_ja": "あいがけカレー",
+    "dish_confidence": "high",
+    "serves": "스파이스 카레 아이가케(あいがけカレー)",
+    "why": "이름난 스파이스 카레집에서 주방을 맡았던 요리사가 2022년에 연 9석 가게. 2026년에 처음 백명점에 올랐어요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.62 (리뷰 262건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270201/27129579/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 카레 WEST 2026",
+        "url": "https://tabelog.com/osaka/A2701/A270201/27129579/"
+      }
+    ],
+    "tips": "저녁만 예약을 받아요. 현금만 받아요. 9석이에요.",
+    "address_ja": "大阪府大阪市中央区東心斎橋1-4-7",
+    "address_building": "第3松野ビル 1F",
+    "station": "나가호리바시역에서 177m",
+    "phone": "+81-6-6282-3658",
+    "lat": 34.672973,
+    "lng": 135.506017,
+    "geo": "tabelog:pin",
+    "price_level": 1,
+    "price_note": "1,000~1,999엔(타베로그)",
+    "hours": "화~금 11:30-14:00, 18:30-21:30 / 토·일 11:30-14:30",
+    "closed": "월요일",
+    "hours_week": {
+      "tue": [
+        [
+          "11:30",
+          "14:00"
+        ],
+        [
+          "18:30",
+          "21:30"
+        ]
+      ],
+      "wed": [
+        [
+          "11:30",
+          "14:00"
+        ],
+        [
+          "18:30",
+          "21:30"
+        ]
+      ],
+      "thu": [
+        [
+          "11:30",
+          "14:00"
+        ],
+        [
+          "18:30",
+          "21:30"
+        ]
+      ],
+      "fri": [
+        [
+          "11:30",
+          "14:00"
+        ],
+        [
+          "18:30",
+          "21:30"
+        ]
+      ],
+      "sat": [
+        [
+          "11:30",
+          "14:30"
+        ]
+      ],
+      "sun": [
+        [
+          "11:30",
+          "14:30"
+        ]
+      ],
+      "mon": []
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "가능",
+    "booking_type": "전화예약만",
+    "booking_apps": [],
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270201/27129579/",
+    "tabelog_score": 3.62,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 카레 WEST 2026"
+    ],
+    "youtube": [],
+    "tags": [
+      "혼밥가능",
+      "현금만",
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.62",
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270201/27129579/",
+      "https://tabelog.com/kr/osaka/A2701/A270201/27129579/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-389",
+    "name_ko": "삿체즈 카리",
+    "name_ja": "サッチェズカリー",
+    "name_en": "Satchez Curry",
+    "region": "osaka",
+    "area": "나카자키초",
+    "category": "카레",
+    "signature": "아이가케 카레(あいがけカレー), 달걀 아차르(卵アチャール)",
+    "dish": "아이가케 카레 (あいがけカレー) · 달걀 아차르 (卵アチャール)",
+    "dish_ja": "あいがけカレー · 卵アチャール",
+    "dish_confidence": "high",
+    "serves": "아이가케 카레(あいがけカレー), 달걀 아차르(卵アチャール)",
+    "why": "오기마치공원 옆의 잡화점 같은 카레집. 우메다나 나카자키초에서 산책 삼아 걸어가기 좋아요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.66 (리뷰 494건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27085130/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 카레 WEST 2019·2020·2023·2024·2026",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27085130/"
+      }
+    ],
+    "tips": "네 명 이상은 함께 들어갈 수 없어요. 카드는 안 되고 QR 결제는 돼요. 11석이에요.",
+    "address_ja": "大阪府大阪市北区神山町14-23",
+    "address_building": "シャトー東梅田 1F",
+    "station": "나카자키초역에서 323m",
+    "phone": "+81-70-9191-5545",
+    "lat": 34.704102,
+    "lng": 135.506111,
+    "geo": "tabelog:pin",
+    "price_level": 1,
+    "price_note": "점심 ~999엔 · 저녁 1,000~1,999엔(타베로그)",
+    "hours": "화~목 11:30-15:00, 18:00-21:00 / 토·일 12:00-15:00, 18:00-21:00",
+    "closed": "월요일·금요일",
+    "hours_week": {
+      "tue": [
+        [
+          "11:30",
+          "15:00"
+        ],
+        [
+          "18:00",
+          "21:00"
+        ]
+      ],
+      "wed": [
+        [
+          "11:30",
+          "15:00"
+        ],
+        [
+          "18:00",
+          "21:00"
+        ]
+      ],
+      "thu": [
+        [
+          "11:30",
+          "15:00"
+        ],
+        [
+          "18:00",
+          "21:00"
+        ]
+      ],
+      "sat": [
+        [
+          "12:00",
+          "15:00"
+        ],
+        [
+          "18:00",
+          "21:00"
+        ]
+      ],
+      "sun": [
+        [
+          "12:00",
+          "15:00"
+        ],
+        [
+          "18:00",
+          "21:00"
+        ]
+      ],
+      "mon": [],
+      "fri": []
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "가능",
+    "booking_type": "전화예약만",
+    "booking_apps": [],
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270101/27085130/",
+    "tabelog_score": 3.66,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 카레 WEST 2019·2020·2023·2024·2026"
+    ],
+    "youtube": [],
+    "tags": [
+      "혼밥가능",
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.66",
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270101/27085130/",
+      "https://tabelog.com/kr/osaka/A2701/A270101/27085130/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-390",
+    "name_ko": "카레야 데카오",
+    "name_ja": "カレーや デッカオ",
+    "name_en": "Curryya Dekkao",
+    "region": "osaka",
+    "area": "신사이바시·아메무라",
+    "category": "카레",
+    "signature": "스리랑카 카레 플레이트(スリランカカレー)",
+    "dish": "스리랑카 카레 플레이트 (スリランカカレー)",
+    "dish_ja": "スリランカカレー",
+    "dish_confidence": "high",
+    "serves": "스리랑카 카레 플레이트(スリランカカレー)",
+    "why": "주인이 세계를 여행하다 가장 맛있게 먹은 스리랑카 카레를 내는 집. 치킨 카레에 오늘의 카레와 반찬 네 가지를 골라 섞어 먹어요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.61 (리뷰 594건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270201/27091309/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 아시아·에스닉 WEST 2022·2023·2024·2026",
+        "url": "https://tabelog.com/osaka/A2701/A270201/27091309/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 카레 WEST 2020",
+        "url": "https://tabelog.com/osaka/A2701/A270201/27091309/"
+      }
+    ],
+    "tips": "눈에 잘 안 띄는 건물 2층이에요. 카드는 안 되고 QR 결제는 돼요. 13석이에요.",
+    "address_ja": "大阪府大阪市中央区南船場3-8-5",
+    "address_building": "南船場ビル 2F",
+    "station": "신사이바시역에서 332m",
+    "phone": "+81-70-8516-6195",
+    "lat": 34.677674,
+    "lng": 135.502265,
+    "geo": "tabelog:pin",
+    "price_level": 1,
+    "price_note": "1,000~1,999엔(타베로그)",
+    "hours": "월·수·목·금·토 11:30-15:30 (L.O. 15:00) / 화 11:30-15:30 (L.O. 15:00), 18:00-21:00 (L.O. 20:30)",
+    "closed": "일요일",
+    "hours_week": {
+      "mon": [
+        [
+          "11:30",
+          "15:30"
+        ]
+      ],
+      "wed": [
+        [
+          "11:30",
+          "15:30"
+        ]
+      ],
+      "thu": [
+        [
+          "11:30",
+          "15:30"
+        ]
+      ],
+      "fri": [
+        [
+          "11:30",
+          "15:30"
+        ]
+      ],
+      "sat": [
+        [
+          "11:30",
+          "15:30"
+        ]
+      ],
+      "tue": [
+        [
+          "11:30",
+          "15:30"
+        ],
+        [
+          "18:00",
+          "21:00"
+        ]
+      ],
+      "sun": []
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "불가",
+    "booking_type": "현장방문",
+    "booking_apps": [],
+    "lo_by_day": {
+      "mon": [
+        "15:00"
+      ],
+      "wed": [
+        "15:00"
+      ],
+      "thu": [
+        "15:00"
+      ],
+      "fri": [
+        "15:00"
+      ],
+      "sat": [
+        "15:00"
+      ],
+      "tue": [
+        "15:00",
+        "20:30"
+      ],
+      "sun": []
+    },
+    "lo_week": {
+      "mon": [
+        "15:00"
+      ],
+      "wed": [
+        "15:00"
+      ],
+      "thu": [
+        "15:00"
+      ],
+      "fri": [
+        "15:00"
+      ],
+      "sat": [
+        "15:00"
+      ],
+      "tue": [
+        "15:00",
+        "20:30"
+      ],
+      "sun": []
+    },
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270201/27091309/",
+    "tabelog_score": 3.61,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 아시아·에스닉 WEST 2022·2023·2024·2026",
+      "타베로그 백명점 카레 WEST 2020"
+    ],
+    "youtube": [],
+    "tags": [
+      "혼밥가능",
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.61",
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270201/27091309/",
+      "https://tabelog.com/kr/osaka/A2701/A270201/27091309/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-391",
+    "name_ko": "리츠칼튼 오사카 구르메숍",
+    "name_ja": "ザ・リッツ・カールトン・グルメショップ",
+    "name_en": "Ritz-Carlton Osaka Gourmet Shop",
+    "region": "osaka",
+    "area": "우메다·오사카역",
+    "category": "베이커리",
+    "signature": "크루아상(クロワッサン), 스콘(スコーン), 초콜릿",
+    "dish": "크루아상 (クロワッサン) · 스콘 (スコーン) · 초콜릿",
+    "dish_ja": "クロワッサン · スコーン",
+    "dish_confidence": "high",
+    "serves": "크루아상(クロワッサン), 스콘(スコーン), 초콜릿",
+    "why": "리츠칼튼 호텔의 빵과 과자 매장. 비싼 케이크 옆에 200엔짜리 바게트처럼 부담 없는 빵도 있어요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.66 (리뷰 447건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27011129/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 스위츠 WEST 2023·2026",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27011129/"
+      }
+    ],
+    "tips": "스콘은 오전에 다 팔리는 날이 많아요. 포장만 돼요. 카드·교통카드·QR 돼요.",
+    "address_ja": "大阪府大阪市北区梅田2-5-25",
+    "address_building": "ザ・リッツ・カールトン大阪 1F",
+    "station": "니시우메다역에서 323m",
+    "phone": "+81-6-6343-7000",
+    "lat": 34.698431,
+    "lng": 135.492477,
+    "geo": "tabelog:pin",
+    "price_level": 1,
+    "price_note": "저녁 1,000~1,999엔(타베로그)",
+    "hours": "월~금 10:00-19:00 / 토·일 09:30-19:00",
+    "closed": "정기휴일 표기 없음",
+    "hours_week": {
+      "mon": [
+        [
+          "10:00",
+          "19:00"
+        ]
+      ],
+      "tue": [
+        [
+          "10:00",
+          "19:00"
+        ]
+      ],
+      "wed": [
+        [
+          "10:00",
+          "19:00"
+        ]
+      ],
+      "thu": [
+        [
+          "10:00",
+          "19:00"
+        ]
+      ],
+      "fri": [
+        [
+          "10:00",
+          "19:00"
+        ]
+      ],
+      "sat": [
+        [
+          "09:30",
+          "19:00"
+        ]
+      ],
+      "sun": [
+        [
+          "09:30",
+          "19:00"
+        ]
+      ]
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "불가",
+    "booking_type": "현장방문",
+    "booking_apps": [],
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270101/27011129/",
+    "tabelog_score": 3.66,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 스위츠 WEST 2023·2026"
+    ],
+    "youtube": [],
+    "tags": [
+      "테이크아웃",
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.66",
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270101/27011129/",
+      "https://tabelog.com/kr/osaka/A2701/A270101/27011129/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-392",
+    "name_ko": "가도야 식당 크리스타 나가호리점",
+    "name_ja": "カドヤ食堂 クリスタ長堀店",
+    "name_en": "Kadoya Shokudo Crysta Nagahori",
+    "region": "osaka",
+    "area": "신사이바시·아메무라",
+    "category": "라멘",
+    "signature": "중화소바(中華そば), 츠케소바(つけそば)",
+    "dish": "중화소바 (中華そば) · 츠케소바 (つけそば)",
+    "dish_ja": "中華そば · つけそば",
+    "dish_confidence": "high",
+    "serves": "중화소바(中華そば), 츠케소바(つけそば)",
+    "why": "쓰루미의 이름난 라멘집이 신사이바시 지하상가에 낸 분점. 28석에 쉬는 시간이 없어 들어가기 쉬워요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.61 (리뷰 1,288건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270201/27116960/"
+      }
+    ],
+    "tips": "츠케소바 1,550엔(2026-12 후기). 비 오는 날에도 젖지 않고 갈 수 있어요. 카드·교통카드·QR 돼요. 28석이에요.",
+    "address_ja": "大阪府大阪市中央区南船場2",
+    "address_building": "クリスタ長堀 B1F",
+    "station": "나가호리바시역에서 114m",
+    "phone": "+81-6-6282-2181",
+    "lat": 34.675037,
+    "lng": 135.505259,
+    "geo": "tabelog:pin",
+    "price_level": 1,
+    "price_note": "~999엔(타베로그)",
+    "hours": "매일 11:00-22:00 (L.O. 21:30)",
+    "closed": "정기휴일 표기 없음",
+    "hours_week": {
+      "mon": [
+        [
+          "11:00",
+          "22:00"
+        ]
+      ],
+      "tue": [
+        [
+          "11:00",
+          "22:00"
+        ]
+      ],
+      "wed": [
+        [
+          "11:00",
+          "22:00"
+        ]
+      ],
+      "thu": [
+        [
+          "11:00",
+          "22:00"
+        ]
+      ],
+      "fri": [
+        [
+          "11:00",
+          "22:00"
+        ]
+      ],
+      "sat": [
+        [
+          "11:00",
+          "22:00"
+        ]
+      ],
+      "sun": [
+        [
+          "11:00",
+          "22:00"
+        ]
+      ]
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "불가",
+    "booking_type": "현장방문",
+    "booking_apps": [],
+    "lo_by_day": {
+      "mon": [
+        "21:30"
+      ],
+      "tue": [
+        "21:30"
+      ],
+      "wed": [
+        "21:30"
+      ],
+      "thu": [
+        "21:30"
+      ],
+      "fri": [
+        "21:30"
+      ],
+      "sat": [
+        "21:30"
+      ],
+      "sun": [
+        "21:30"
+      ]
+    },
+    "lo_week": {
+      "mon": [
+        "21:30"
+      ],
+      "tue": [
+        "21:30"
+      ],
+      "wed": [
+        "21:30"
+      ],
+      "thu": [
+        "21:30"
+      ],
+      "fri": [
+        "21:30"
+      ],
+      "sat": [
+        "21:30"
+      ],
+      "sun": [
+        "21:30"
+      ]
+    },
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270201/27116960/",
+    "tabelog_score": 3.61,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [],
+    "youtube": [],
+    "tags": [
+      "혼밥가능"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.61"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270201/27116960/",
+      "https://tabelog.com/kr/osaka/A2701/A270201/27116960/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-393",
+    "name_ko": "알 로익 한큐 우메다본점",
+    "name_ja": "à le Loïc 阪急うめだ本店",
+    "name_en": "a le Loic Hankyu Umeda",
+    "region": "osaka",
+    "area": "우메다·오사카역",
+    "category": "화과자·디저트",
+    "signature": "피스타치오 젤라토(ピスタチオジェラート), 두바이 초콜릿풍 젤라토",
+    "dish": "피스타치오 젤라토 (ピスタチオジェラート) · 두바이 초콜릿풍 젤라토",
+    "dish_ja": "ピスタチオジェラート",
+    "dish_confidence": "high",
+    "serves": "피스타치오 젤라토(ピスタチオジェラート), 두바이 초콜릿풍 젤라토",
+    "why": "한큐백화점의 젤라토와 크레페 카페. 50석이라 쇼핑하다 앉아 쉬기 좋아요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.66 (리뷰 827건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27068730/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 아이스·젤라토 2023·2026",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27068730/"
+      }
+    ],
+    "tips": "두바이 초콜릿풍 젤라토 1,000엔(2026-12 후기). 카드·교통카드·QR 돼요. 50석이에요.",
+    "address_ja": "大阪府大阪市北区角田町8-7",
+    "address_building": "阪急うめだ本店 9F",
+    "station": "우메다역에서 59m",
+    "phone": "+81-6-6313-1587",
+    "lat": 34.703119,
+    "lng": 135.49842,
+    "geo": "tabelog:pin",
+    "price_level": 1,
+    "price_note": "~999엔(타베로그)",
+    "hours": "매일 10:00-20:00 (L.O. 19:30)",
+    "closed": "한큐 우메다본점에 따름",
+    "hours_week": {
+      "mon": [
+        [
+          "10:00",
+          "20:00"
+        ]
+      ],
+      "tue": [
+        [
+          "10:00",
+          "20:00"
+        ]
+      ],
+      "wed": [
+        [
+          "10:00",
+          "20:00"
+        ]
+      ],
+      "thu": [
+        [
+          "10:00",
+          "20:00"
+        ]
+      ],
+      "fri": [
+        [
+          "10:00",
+          "20:00"
+        ]
+      ],
+      "sat": [
+        [
+          "10:00",
+          "20:00"
+        ]
+      ],
+      "sun": [
+        [
+          "10:00",
+          "20:00"
+        ]
+      ]
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "불가",
+    "booking_type": "현장방문",
+    "booking_apps": [],
+    "lo_by_day": {
+      "mon": [
+        "19:30"
+      ],
+      "tue": [
+        "19:30"
+      ],
+      "wed": [
+        "19:30"
+      ],
+      "thu": [
+        "19:30"
+      ],
+      "fri": [
+        "19:30"
+      ],
+      "sat": [
+        "19:30"
+      ],
+      "sun": [
+        "19:30"
+      ]
+    },
+    "lo_week": {
+      "mon": [
+        "19:30"
+      ],
+      "tue": [
+        "19:30"
+      ],
+      "wed": [
+        "19:30"
+      ],
+      "thu": [
+        "19:30"
+      ],
+      "fri": [
+        "19:30"
+      ],
+      "sat": [
+        "19:30"
+      ],
+      "sun": [
+        "19:30"
+      ]
+    },
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270101/27068730/",
+    "tabelog_score": 3.66,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 아이스·젤라토 2023·2026"
+    ],
+    "youtube": [],
+    "tags": [
+      "테이크아웃",
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.66",
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270101/27068730/",
+      "https://tabelog.com/kr/osaka/A2701/A270101/27068730/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-394",
+    "name_ko": "젠 라보라토리",
+    "name_ja": "ZEN LABORATORY",
+    "name_en": "ZEN LABORATORY",
+    "region": "osaka",
+    "area": "우메다·오사카역",
+    "category": "라멘",
+    "signature": "중화소바(中華そば), 백간장 소바(白醤油そば), 완탕",
+    "dish": "중화소바 (中華そば) · 백간장 소바 (白醤油そば) · 완탕",
+    "dish_ja": "中華そば · 白醤油そば",
+    "dish_confidence": "high",
+    "serves": "중화소바(中華そば), 백간장 소바(白醤油そば), 완탕",
+    "why": "한큐 우메다역 옆의 감칠맛 진한 중화소바집. 밤 11시까지 열어 저녁 늦게도 갈 수 있어요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.65 (리뷰 1,463건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27124204/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 라멘 OSAKA 2025·2026",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27124204/"
+      }
+    ],
+    "tips": "월·수에만 파는 지로계 한정 메뉴가 있어요. 카드는 안 되고 전자화폐·QR은 돼요. 17석이에요.",
+    "address_ja": "大阪府大阪市北区芝田1-11-5",
+    "address_building": null,
+    "station": "오사카우메다역에서 286m",
+    "phone": "+81-6-6467-8900",
+    "lat": 34.70754,
+    "lng": 135.497629,
+    "geo": "tabelog:pin",
+    "price_level": 1,
+    "price_note": "점심 ~999엔 · 저녁 1,000~1,999엔(타베로그)",
+    "hours": "매일 11:00-15:00, 18:00-23:00",
+    "closed": "부정기",
+    "hours_week": {
+      "mon": [
+        [
+          "11:00",
+          "15:00"
+        ],
+        [
+          "18:00",
+          "23:00"
+        ]
+      ],
+      "tue": [
+        [
+          "11:00",
+          "15:00"
+        ],
+        [
+          "18:00",
+          "23:00"
+        ]
+      ],
+      "wed": [
+        [
+          "11:00",
+          "15:00"
+        ],
+        [
+          "18:00",
+          "23:00"
+        ]
+      ],
+      "thu": [
+        [
+          "11:00",
+          "15:00"
+        ],
+        [
+          "18:00",
+          "23:00"
+        ]
+      ],
+      "fri": [
+        [
+          "11:00",
+          "15:00"
+        ],
+        [
+          "18:00",
+          "23:00"
+        ]
+      ],
+      "sat": [
+        [
+          "11:00",
+          "15:00"
+        ],
+        [
+          "18:00",
+          "23:00"
+        ]
+      ],
+      "sun": [
+        [
+          "11:00",
+          "15:00"
+        ],
+        [
+          "18:00",
+          "23:00"
+        ]
+      ]
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "불가",
+    "booking_type": "현장방문",
+    "booking_apps": [],
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270101/27124204/",
+    "tabelog_score": 3.65,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 라멘 OSAKA 2025·2026"
+    ],
+    "youtube": [],
+    "tags": [
+      "혼밥가능",
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.65",
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270101/27124204/",
+      "https://tabelog.com/kr/osaka/A2701/A270101/27124204/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-395",
+    "name_ko": "스파이스 카레 마루세",
+    "name_ja": "スパイスカレーまるせ",
+    "name_en": "Spice Curry Maruse",
+    "region": "osaka",
+    "area": "나카쓰",
+    "category": "카레",
+    "signature": "네 가지 카레 아이가케(4種あいがけ), 벵골 가정식",
+    "dish": "네 가지 카레 아이가케 (種あいがけ) · 벵골 가정식",
+    "dish_ja": "種あいがけ",
+    "dish_confidence": "medium",
+    "serves": "네 가지 카레 아이가케(4種あいがけ), 벵골 가정식",
+    "why": "오래된 민가를 고친 나카쓰의 벵골풍 스파이스 카레집. 카레 네 종류를 한 접시에 담아 먹는 게 정석이에요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.65 (리뷰 938건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27076552/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 아시아·에스닉 WEST 2022·2023·2024·2026",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27076552/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 카레 WEST 2019·2020",
+        "url": "https://tabelog.com/osaka/A2701/A270101/27076552/"
+      }
+    ],
+    "tips": "주말 9~11시에는 브런치도 해요. 카드·교통카드·QR 돼요. 16석이에요.",
+    "address_ja": "大阪府大阪市北区中津1-11-28",
+    "address_building": null,
+    "station": "나카쓰역에서 65m",
+    "phone": "+81-6-6136-7005",
+    "lat": 34.711741,
+    "lng": 135.496874,
+    "geo": "tabelog:pin",
+    "price_level": 2,
+    "price_note": "점심 1,000~1,999엔 · 저녁 2,000~2,999엔(타베로그)",
+    "hours": "월·화·목·금·토·일 11:30-15:00 (L.O. 14:30), 18:00-22:00 (L.O. 21:30) / 수 11:30-15:00 (L.O. 14:30)",
+    "closed": "12/31~1/5",
+    "hours_week": {
+      "mon": [
+        [
+          "11:30",
+          "15:00"
+        ],
+        [
+          "18:00",
+          "22:00"
+        ]
+      ],
+      "tue": [
+        [
+          "11:30",
+          "15:00"
+        ],
+        [
+          "18:00",
+          "22:00"
+        ]
+      ],
+      "thu": [
+        [
+          "11:30",
+          "15:00"
+        ],
+        [
+          "18:00",
+          "22:00"
+        ]
+      ],
+      "fri": [
+        [
+          "11:30",
+          "15:00"
+        ],
+        [
+          "18:00",
+          "22:00"
+        ]
+      ],
+      "sat": [
+        [
+          "11:30",
+          "15:00"
+        ],
+        [
+          "18:00",
+          "22:00"
+        ]
+      ],
+      "sun": [
+        [
+          "11:30",
+          "15:00"
+        ],
+        [
+          "18:00",
+          "22:00"
+        ]
+      ],
+      "wed": [
+        [
+          "11:30",
+          "15:00"
+        ]
+      ]
+    },
+    "hours_note": null,
+    "notice": "12/30 11:30-15:00 영업. 12/31~1/5 휴무(타베로그 가게 안내)",
+    "reservation": "가능",
+    "booking_type": "전화예약만",
+    "booking_apps": [],
+    "lo_by_day": {
+      "mon": [
+        "14:30",
+        "21:30"
+      ],
+      "tue": [
+        "14:30",
+        "21:30"
+      ],
+      "thu": [
+        "14:30",
+        "21:30"
+      ],
+      "fri": [
+        "14:30",
+        "21:30"
+      ],
+      "sat": [
+        "14:30",
+        "21:30"
+      ],
+      "sun": [
+        "14:30",
+        "21:30"
+      ],
+      "wed": [
+        "14:30"
+      ]
+    },
+    "lo_week": {
+      "mon": [
+        "14:30",
+        "21:30"
+      ],
+      "tue": [
+        "14:30",
+        "21:30"
+      ],
+      "thu": [
+        "14:30",
+        "21:30"
+      ],
+      "fri": [
+        "14:30",
+        "21:30"
+      ],
+      "sat": [
+        "14:30",
+        "21:30"
+      ],
+      "sun": [
+        "14:30",
+        "21:30"
+      ],
+      "wed": [
+        "14:30"
+      ]
+    },
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270101/27076552/",
+    "tabelog_score": 3.65,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 아시아·에스닉 WEST 2022·2023·2024·2026",
+      "타베로그 백명점 카레 WEST 2019·2020"
+    ],
+    "youtube": [],
+    "tags": [
+      "혼밥가능",
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.65",
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270101/27076552/",
+      "https://tabelog.com/kr/osaka/A2701/A270101/27076552/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
     "id": "kyoto-001",
     "name_ko": "아카가키야",
     "name_ja": "赤垣屋",
