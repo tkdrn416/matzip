@@ -159,3 +159,17 @@ async function main() {
   }
 }
 main().catch((e) => { console.error(e); process.exit(1); });
+
+// '지금' 추천 판단: 연말 특별 시간의 마지막 주문, 줄 서다 주문이 끝나는 집, 24시간 집, 카드 안 되는 집
+{
+  const vm = { window: {} }; new Function("window", fs.readFileSync(path.join(ROOT, "assets/trip-lib.js"), "utf8"))(vm.window);
+  const T = vm.window.TripLib, wk = { sun: [["11:00", "22:00"]], mon: [], tue: [["11:00", "22:00"]], wed: [["11:00", "22:00"]], thu: [["11:00", "22:00"]], fri: [["11:00", "22:00"]], sat: [["11:00", "22:00"]] };
+  const x = { hours_week: wk, wait: { level: 3 }, category: "오코노미야키", hours_note: "12/28 11:00-22:00 임시영업(L.O. 21:30), 12/29~31 11:00-18:00(L.O. 17:30)" };
+  const ok = (v, m) => { if (!v) throw new Error("지금 추천: " + m); };
+  ok(T.openNow(x, "2026-12-28", 21 * 60 + 30).s === "closed", "특별 시간의 L.O.가 지나면 닫힌 곳");
+  ok(T.timeLeft(x, "2026-12-29", 17 * 60) === 30, "남은 주문 시간");
+  ok(T.tooLate(x, "2026-12-28", 21 * 60, 200) && !T.tooLate(x, "2026-12-28", 18 * 60, 200), "45분 줄이면 21시에는 늦다");
+  const all = Object.fromEntries(Object.keys(wk).map((k) => [k, [["00:00", "24:00"]]]));
+  ok(T.openNow({ hours_week: all }, "2026-12-28", 1430).s === "open", "24시간 집은 자정 전에 곧 마감이 아니다");
+  ok(T.payBrief({ tags: ["현금만"] }) === "현금만" && T.payBrief({ tips: "카드는 안 되고 QR 결제는 돼요." }) && !T.payBrief({ tips: "카드·QR은 되고 교통카드는 안 돼요." }), "결제 표시");
+}

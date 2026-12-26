@@ -37,7 +37,7 @@
     if (S.sort === "lv") a.sort((x, y) => (y.r.legend_level || 0) - (x.r.legend_level || 0) || sc(y.r) - sc(x.r));
     else if (S.sort === "dist") a.sort((x, y) => dist(H, x.r) - dist(H, y.r));
     else if (S.sort === "score") a.sort((x, y) => sc(y.r) - sc(x.r));
-    if (night) a.sort((x, y) => openLate(y.r) - openLate(x.r)); // 새벽에는 지금 여는 집부터
+    if (S.date === jst && !S.meal) { const g = new Map(a.map((x) => [x.r.id, liveRank(x.r)])); a.sort((x, y) => g.get(x.r.id) - g.get(y.r.id)); } // 오늘을 볼 때는 지금 여는 집부터
     return a;
   }
   let H = null, ITEMS = [], REST = [], SECS = [];
@@ -105,6 +105,8 @@
   // 지도 영역: 사용자가 지도를 움직이면 그 안에 보이는 곳만 목록에 (S.bounds), 지도 위치는 S.mapView 로 유지
   const inView = (r) => !S.bounds || S.bounds.contains([r.lat, r.lng]);
   const night = minJ < 300, openLate = (r) => { const o = night && S.date === jst && !S.meal && openNow(r, jst, minJ); return !!o && (o.s === "open" || o.s === "soon"); }; // 새벽: 어젯밤부터 여는 집
+  const liveRank = (r) => { const o = openNow(r, jst, minJ); if (!o) return 2; return o.s === "closed" ? 3 : o.s === "later" ? 2 : bookKind(r) === "must" || TripLib.tooLate(r, jst, minJ, dist(H, r)) ? 1 : 0; };
+  const payPill = (r) => { const t = r.extra ? "" : TripLib.payBrief(r); return t ? `<span class="pill w">💴 ${esc(t)}</span>` : ""; };
   const visible = (r) => !(S.date && statusAt(r, S.date).s === "x" && !openLate(r)) && !(S.walk && bookKind(r) !== "walk") && !(S.lv && (r.legend_level || 0) < S.lv);
 
   // ---------- 데이터 준비
@@ -147,7 +149,7 @@
         ${r.dish ? `<div class="rdish">🍴 ${esc(r.dish)}</div>` : `<div class="rdish catfall">${esc(c.emoji)} ${esc(r.category || "")}</div>`}
         <div class="rm">${meta}</div>
         ${avoid(r) ? `<div class="ravoid">이 끼니엔 피해요 · ${esc(avoid(r))}</div>` : ""}
-        <div class="pills">${statusPill(r)}${bookPill(r)}${r.extra ? '<span class="pill ex">DB 밖 카페</span>' : ""}${r.smoking === "흡연가능" ? '<span class="pill smoke">🚬 흡연</span>' : ""}</div>
+        <div class="pills">${statusPill(r)}${bookPill(r)}${payPill(r)}${r.extra ? '<span class="pill ex">DB 밖 카페</span>' : ""}${r.smoking === "흡연가능" ? '<span class="pill smoke">🚬 흡연</span>' : ""}</div>
         ${note ? `<div class="rn">${esc(note)}</div>` : ""}</div>
       ${r.extra ? "" : `<button type="button" class="fav" data-fav="${esc(r.id)}" aria-pressed="${FAV.has(r.id)}" aria-label="찜">${FAV.has(r.id) ? "♥" : "♡"}</button>`}
     </div></li>`;
@@ -231,6 +233,10 @@
       html += `<div class="areabar"><span>${IC.pin} 지도에 보이는 <b>${n}곳</b>만 보는 중</span><button type="button" data-allarea>전체 보기</button></div>`;
     }
     let shown = 0;
+    if (S.date === jst && !S.meal && !myCat) { // 오늘 바로 갈 곳을 찾을 때: 지금 여는 집을 맨 위에 모은다
+      const now = sortIts([...ITEMS, ...REST].filter((x) => ok(x.r) && liveRank(x.r) === 0)).slice(0, 8);
+      if (now.length) html += `<div class="sec-h"><h2>🟢 지금 갈 수 있는 곳</h2><small>영업 중 · 호텔 근처</small></div><ul class="list card">${now.map(row).join("")}</ul>`;
+    }
     if (S.cat !== "rest") showSecs.forEach((s) => {
       const its = ITEMS.filter((x) => x.sec === s.k && ok(x.r));
       if (!its.length) return;
@@ -355,7 +361,7 @@
         <div><h3>${esc(r.name_ko)} ${stars(r.legend_level)}</h3><small>${esc(r.name_ja || "")} · ${esc(r.category)}</small></div>
         ${r.extra ? "" : `<button type="button" class="fav" data-fav="${esc(r.id)}" aria-pressed="${FAV.has(r.id)}" aria-label="찜" style="margin:0">${FAV.has(r.id) ? "♥" : "♡"}</button>`}
         <button type="button" class="sh-x" data-close aria-label="닫기">✕</button></div>
-      <div class="pills" style="margin-top:10px">${bookPill(r)}${r.extra ? '<span class="pill ex">맛집 DB 밖 카페</span>' : ""}${r.extra && r.award ? `<span class="pill walk">🏆 ${esc(r.award)}</span>` : ""}${r.smoking === "흡연가능" ? '<span class="pill smoke">🚬 흡연 가능</span>' : ""}</div>
+      <div class="pills" style="margin-top:10px">${bookPill(r)}${payPill(r)}${r.extra ? '<span class="pill ex">맛집 DB 밖 카페</span>' : ""}${r.extra && r.award ? `<span class="pill walk">🏆 ${esc(r.award)}</span>` : ""}${r.smoking === "흡연가능" ? '<span class="pill smoke">🚬 흡연 가능</span>' : ""}</div>
       <div class="stats">
         <div class="stat"><b>🚶 ${walkMin(m)}분</b><span>호텔에서 ${mTxt(m)}</span></div>
         <div class="stat"><b>${r.tabelog_score ? r.tabelog_score.toFixed(2) : "–"}</b><span>타베로그</span></div>

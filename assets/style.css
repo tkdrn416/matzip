@@ -920,3 +920,21 @@ html.lb-on #map { pointer-events: none; touch-action: none; }
 #mapEmpty span { flex: 1 1 100%; text-align: center; font-weight: 700; }
 #mapEmpty button { min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--chip); color: var(--ink); font: 700 14px/1 inherit; font-family: inherit; cursor: pointer; }
 @media (max-width: 860px) { body.hasnav #mapEmpty { bottom: calc(var(--tabh, 64px) + 178px + env(safe-area-inset-bottom)); } }
+.badge.pay { background: #fdeee0; color: #8a3b00; font-weight: 700; }
+@media (prefers-color-scheme: dark) { .badge.pay { background: #3f2413; color: #ffc08a; } }
+/* 폰 목록: 접힌 카드에는 고르는 데 필요한 것만 (메뉴·값·거리·지금 상태·줄·결제). 나머지는 펼치면 보인다 */
+.badge.nearw { display: none; }
+.item > .badges { grid-column: 2 / -1; }
+@media (max-width: 860px) {
+  .item .side .dist { display: none; }
+  .badge.nearw { display: inline-block; background: #e8f0fe; color: #174ea6; font-weight: 700; }
+  .item:not(.open) .tdkey, .item:not(.open) .dish ~ .serves, .item:not(.open) .facts { display: none; }
+  .item.open .tdkey { display: inline-flex; }
+  .item:not(.open) .dish { -webkit-line-clamp: 1; }
+  .item .badge { font-size: 12px; padding: 2px 7px; }
+  .item .badges { gap: 4px; margin-top: 5px; }
+  .item > .badges { grid-column: 1 / -1; margin-top: -2px; }
+  .item:not(.open) .serves { -webkit-line-clamp: 1; font-weight: 700; color: var(--ink); }
+  .item:not(.open) .yen { margin-top: 1px; }
+}
+@media (max-width: 860px) and (prefers-color-scheme: dark) { .badge.nearw { background: #1b2a44; color: #9ec1ff; } }
