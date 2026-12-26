@@ -97,9 +97,9 @@ async function main() {
         await p.waitForFunction(() => document.querySelectorAll(".item").length === 2, { timeout: 12000 }).catch(() => { throw new Error("찜 링크 가게 수"); });
         await ctx.close();
       })(),
-      (async () => { // 새벽 숙소 앞: 여는 곳이 없다고 알리고, 누르면 닫은 곳까지 보인다
+      (async () => { // 새벽 교토 숙소 앞(난바에는 새벽 5시까지 여는 집이 있다): 여는 곳이 없다고 알리고, 누르면 닫은 곳까지 보인다
         const ctx = await browser.createBrowserContext();
-        const p = await open(ctx, 390, 844, "/", "2026-12-29T00:20:00+09:00");
+        const p = await open(ctx, 390, 844, "/", "2026-12-28T02:20:00+09:00");
         await p.waitForFunction(() => { const b = document.getElementById("mapEmpty"); return b && !b.hidden; }, { timeout: 12000 }).catch(() => { throw new Error("빈 지도 안내 없음"); });
         await p.evaluate(() => document.querySelector('#mapEmpty [data-me="open"]').click());
         await p.waitForFunction(() => document.getElementById("mapEmpty").hidden && document.querySelectorAll(".leaflet-marker-icon").length > 5, { timeout: 5000 });

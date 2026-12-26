@@ -81,7 +81,7 @@ async function main() {
       phone("/", "2026-12-29T12:40:00+09:00", async (p) => {
         await ready(p, "#list .item"); await p.evaluate(() => document.querySelector('#viewSeg [data-view="list"]').click()); await wait(300);
         const v = await p.evaluate(() => ({ note: document.querySelector("#list .note").textContent, cst: [...document.querySelectorAll("#list .cst")].map((e) => [e.offsetHeight > 0, e.textContent]) }));
-        assert.ok(v.note.includes("푸드코트") && v.cst.length && v.cst.every((x) => x[0]) && v.cst[0][1].includes("평소") && v.cst[0][1].includes("현금만"), JSON.stringify(v));
+        assert.ok(v.note.includes("푸드코트") && v.cst.length && v.cst.every((x) => x[0]) && v.cst.every((x) => x[1].includes("평소")) && v.cst.some((x) => x[1].includes("현금만")), JSON.stringify(v));
       }),
       // 고른 시각의 영업 구간과 마지막 주문, 그 끼니의 가격
       phone("/?at=2026-12-27T12:40&meal=lunch#kyoto-169", "", async (p) => { await ready(p, "#pcard .menuyen"); const t = await p.$eval("#pcard", (e) => e.textContent); assert.ok(t.includes("점심 2,000~3,000엔") && t.includes("영업 11:00~22:00 · 주문 ~21:00") && !t.includes("15,000엔"), t); }),
