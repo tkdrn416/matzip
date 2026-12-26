@@ -248,7 +248,7 @@
     if (!weekOf(r) || st.s === "q") return null;
     const k = W[md(ds).w];
     // 연말 특별 시간이 적힌 날은 그 시간으로 (평소 L.O.는 쓰지 않는다)
-    const spans = (st.spans || []).map((p, i) => ({ o: toMin(p[0]), c: toMin(p[1]), lo: st.hit ? st.hitLo : ((r.lo_week || {})[k] || [])[i] }));
+    const spans = (st.spans || []).map((p, i) => ({ o: toMin(p[0]), c: toMin(p[1]), lo: st.hit ? hitLast(r, ds, st, i) : ((r.lo_week || {})[k] || [])[i] }));
     if (!spans.length) return { s: "closed", t: "오늘 휴무" };
     for (const sp of spans) {
       const end = sp.lo ? toMin(sp.lo) : sp.c;
@@ -1120,7 +1120,7 @@
   }
   // 여행용으로 저장: 사이트 파일은 앱 캐시에, 사진은 앱을 고쳐도 지우지 않는 저장 캐시에, 지도 타일은 타일 캐시에 담는다.
   // 상세계획과 여행 일정 두 페이지가 같이 쓴다. onTick(done, total) 로 진행을 알린다.
-  const APP_CACHE = "matzip-7537b19496"; // sw.js 의 CACHE 와 같아야 한다
+  const APP_CACHE = "matzip-1dfee1f3b3"; // sw.js 의 CACHE 와 같아야 한다
   const SAVED_CACHE = "matzip-saved-v1"; // sw.js 가 업데이트 때 지우지 않는다
   async function saveForTrip(opt) {
     const photos = [...new Set((opt && opt.photos) || [])];
@@ -1228,17 +1228,27 @@
   // 닫기까지 식사 칸 50분·둘러보는 곳 30분, 주문 마감(L.O.)까지 30분·10분은 남아야 한다. 예약해야 하는 곳(book)은 맨 뒤.
   const SNACK_CAT = /카페|킷사텐|디저트|화과자|베이커리|타코야키|시장|길거리/;
   const SWEET_CAT = /카페|킷사텐|디저트|화과자|베이커리|시장|길거리/;
-  const MEAL_DISH = /나폴리탄|스파게|함바그|햄버그|카레|버거/;
+  const MEAL_DISH = /나폴리탄|스파게|파스타|함바그|햄버그|오므라이스|필라프|도리아|정식|덮밥|우동|카레(?!빵)|버거/;
+  // 앞에 내세운 메뉴 두 가지 안에 밥이 되는 것이 있는 킷사텐만 식사집으로 본다(끝에 카레가 하나 적힌 디저트 카페는 아님)
+  const mealCafe = (r) => MEAL_DISH.test(String(r.dish || r.signature || "").split(/ · |, /).slice(0, 2).join(" "));
   const SET_START = /일괄 시작|일제\s*(히\s*)?시작|함께 시작/; // 정해진 시각에 다 같이 시작하는 코스
   function stopTime(s) { return s.meal ? s.meal.at : s.t; }
+  // 비상용으로 적어 둔 집 가운데 맛집 지도에 있는 것
+  function stopExtra(s) { return ((s.meal || {}).extra || []).filter((x) => x.id); }
   function stopOpts(s) { return ((s.meal || s.eat || {}).opts || []); }
   // 그냥 가서는 어려운 곳: 예약 필수, 또는 예약을 받는 1만 엔대 이상 가게
   function needBook(r) { return !!r && (r.reservation === "필수" || (r.price_level === 4 && r.reservation !== "불가")); }
-  // 그 시각이 들어 있는 영업 구간의 닫는 시각과 주문 마감. 연말 특별 시간이면 평소 L.O.는 쓰지 않는다.
+  // 연말 특별 시간의 주문 마감: 공지에 없으면, 닫는 시각이 평소와 같을 때만 평소 L.O.를 쓴다
+  function hitLast(r, ds, st, n) {
+    if (st.hitLo) return st.hitLo;
+    const k = W[md(ds).w], c = st.spans[n] && st.spans[n][1], i = ((r.hours_week || {})[k] || []).findIndex((p) => p[1] === c);
+    return i < 0 ? null : ((r.lo_week || {})[k] || [])[i] || null;
+  }
+  // 그 시각이 들어 있는 영업 구간의 닫는 시각과 주문 마감
   function lastCall(r, ds, st, at) {
     const spans = (st && st.spans) || [], n = spans.findIndex((p) => at >= toMin(p[0]) && at < toMin(p[1]));
     if (n < 0) return null;
-    const lo = st.hit ? st.hitLo : ((r.lo_week || {})[W[md(ds).w]] || [])[n];
+    const lo = st.hit ? hitLast(r, ds, st, n) : ((r.lo_week || {})[W[md(ds).w]] || [])[n];
     return { open: spans[n][0], close: spans[n][1], lo: lo && toMin(lo) > toMin(spans[n][0]) ? lo : null };
   }
   // 1만 엔 넘는 집(price_level 4)은 동선 추천에서 뺀다. 저녁은 비싸도 점심이 5천 엔 아래로 적혀 있으면 점심에는 남긴다.
@@ -1249,15 +1259,15 @@
   }
   // 영업 칩: 일정 카드와 동선 맛집이 같이 쓴다. 주문 마감을 알면 그 시각, 모르면 닫는 시각. 45분 안이면 노랑, 연말 근거가 없으면 '평소'
   // 지금부터 주문이 끝날 때까지 남은 분. 마지막 주문을 모르면 문 닫기 30분 전(카페·간식은 15분 전)으로 본다. 닫혀 있거나 모르면 null
-  const spansOf = (st, lw, ds) => ((st && st.spans) || []).map((p, i) => ({ o: toMin(p[0]), c: toMin(p[1]), lo: st.hit ? st.hitLo : (lw[W[md(ds).w]] || [])[i] }));
+  const spansOf = (r, st, lw, ds) => ((st && st.spans) || []).map((p, i) => ({ o: toMin(p[0]), c: toMin(p[1]), lo: st.hit ? hitLast(r, ds, st, i) : (lw[W[md(ds).w]] || [])[i] }));
   function timeLeft(r, ds, min) {
     const lw = r.lo_week || {}, grace = sweetShop(r) ? 15 : 30;
     const y = dayStatus(r, prevDay(ds)), t = dayStatus(r, ds);
-    const all = (y.s === "x" || y.s === "q" ? [] : spansOf(y, lw, prevDay(ds)).map((p) => ({ o: p.o - 1440, c: p.c - 1440, end: (p.lo ? toMin(p.lo) : p.c - grace) - 1440 })))
-      .concat(t.s === "x" || t.s === "q" ? [] : spansOf(t, lw, ds).map((p) => ({ o: p.o, c: p.c, end: p.lo ? toMin(p.lo) : p.c - grace })));
+    const all = (y.s === "x" || y.s === "q" ? [] : spansOf(r, y, lw, prevDay(ds)).map((p) => ({ o: p.o - 1440, c: p.c - 1440, end: (p.lo ? toMin(p.lo) : p.c - grace) - 1440 })))
+      .concat(t.s === "x" || t.s === "q" ? [] : spansOf(r, t, lw, ds).map((p) => ({ o: p.o, c: p.c, end: p.lo ? toMin(p.lo) : p.c - grace })));
     const now = all.find((p) => min >= p.o && min < p.c);
     if (!now) return null;
-    if (now.c === 1440 && spansOf(dayStatus(r, nextDay(ds)), lw, nextDay(ds)).some((p) => p.o === 0)) return 1440; // 24시간 집은 자정에 끊기지 않는다
+    if (now.c === 1440 && spansOf(r, dayStatus(r, nextDay(ds)), lw, nextDay(ds)).some((p) => p.o === 0)) return 1440; // 24시간 집은 자정에 끊기지 않는다
     return now.end - min;
   }
   const WAIT_MIN = { 0: 0, 1: 10, 2: 30, 3: 60 };
@@ -1267,12 +1277,13 @@
     const left = timeLeft(r, ds, min);
     return left != null && left < (meters ? walkMin(meters) : 0) + waitMin(r) + 5;
   }
-  // 밥때(점심 11~15시, 저녁 17:30~21시)에는 디저트·카페를 식사 뒤로
-  const mealHour = (min) => (min >= 660 && min < 900) || (min >= 1050 && min < 1260);
+  // 밥때(점심 11~14시, 저녁 17:30~21시)에는 디저트·카페를 식사 뒤로
+  // 점심은 14시까지. 12/28은 사가에서 14시에 먹으니 15시까지
+  const mealHour = (min, ds) => (min >= 660 && min < (ds === "2026-12-28" ? 900 : 840)) || (min >= 1050 && min < 1260);
   // 지금과 가까운 끼니 칸(1시간 전~2시간 뒤). 일정에서 피하라고 한 집을 '지금' 목록에서도 뒤로 보낼 때 쓴다
   const slotNear = (ds, min) => MEAL_SLOTS.find((s) => s.date === ds && min >= toMin(s.time) - 60 && min <= toMin(s.time) + 120) || null;
   // 밥때에 뒤로 보낼 집: 빵집·시장 간식도 넣고, 나폴리탄·카레처럼 밥이 되는 킷사텐은 뺀다(동선 맛집과 같은 기준)
-  const snackShop = (r) => SWEET_CAT.test((r && r.category) || "") && !MEAL_DISH.test([r.dish, r.signature].join(" "));
+  const snackShop = (r) => SWEET_CAT.test((r && r.category) || "") && !mealCafe(r);
   // 연말에 여는지 확인하지 못한 집
   const unsureOn = (r, ds) => { if (ds < "2026-12-29" || ds > "2027-01-03") return false; const st = dayStatus(r, ds); return st.s === "w" || (st.s === "o" && !!st.u); };
   // 가까운 순위 점수: 등급·근거·타베로그 점수에서 거리와 줄을 뺀다
@@ -1280,8 +1291,10 @@
     const tb = r.tabelog_score ? Math.max(-1, Math.min(4, (r.tabelog_score - 3.4) * 8)) : 0;
     const lv = r.wait && r.wait.level;
     const unsure = unsureOn(r, ds) ? (ds >= "2026-12-31" ? 4 : 1.5) : 0; // 마지막 날은 안 여는 집이 많다
-    return (r.legend_level || 0) * 1.2 + Math.min(5, (r.evidence || []).length) * 0.3 + tb - (meters || 0) / 300 - (lv === 3 ? 2 : lv === 2 ? 0.8 : 0) - unsure;
+    return (r.legend_level || 0) * 1.2 + Math.min(5, (r.evidence || []).length) * 0.3 + tb - (meters || 0) / 300 - (lv === 3 ? 3 : lv === 2 ? 1 : 0) - unsure;
   }
+  // 개찰구 안이라 표나 입장권이 있어야 들어가는 집
+  const insideGate = (r) => /개찰구 안(이라|쪽이라)|개찰구 안(에서|에 있|의 )/.test([r.tips, r.why].filter(Boolean).join(" ")) && !/개찰구 안에도/.test(r.tips || "");
   // 결제에서 막히는 집: 현금만 받거나 신용카드가 안 되는 곳
   function payBrief(r) {
     if ((r.tags || []).includes("현금만")) return "현금만";
@@ -1324,7 +1337,7 @@
   }
   function routeNear(day, list, opt) {
     const walkMax = (opt && opt.walk) || 10;
-    const listed = new Set(day.stops.flatMap((s) => stopOpts(s).map((o) => o.id).concat((s.meal && s.meal.avoidIds) || [])));
+    const listed = new Set(day.stops.flatMap((s) => stopOpts(s).concat(stopExtra(s)).map((o) => o.id).concat((s.meal && s.meal.avoidIds) || [])));
     const groups = new Map(), inMeal = new Set(), best = new Map();
     const fits = (s, r, at, left, order) => {
       const st = dayStatus(r, day.d, at);
@@ -1340,7 +1353,7 @@
       const at = toMin(stopTime(s));
       near(s).forEach(({ r, walk }) => {
         if (pricey(r, s.meal.kind)) return;
-        if (s.meal.kind !== "breakfast" && SWEET_CAT.test(r.category || "") && !MEAL_DISH.test([r.dish, r.signature].join(" "))) return;
+        if (s.meal.kind !== "breakfast" && snackShop(r)) return;
         const f = fits(s, r, at, 50, 30);
         if (!f) return;
         if (!groups.has(i)) groups.set(i, []);
@@ -1361,7 +1374,8 @@
     });
     best.forEach((v) => { if (!groups.has(v.i)) groups.set(v.i, []); groups.get(v.i).push(v); });
     groups.forEach((g, i) => { if (!day.stops[i].meal && !day.stops[i].eat && !g.some((x) => x.snack)) groups.delete(i); });
-    const rank = (x) => (x.book ? 8 : 0) + (x.snack === false ? 4 : 0) + (x.r.price_level === 3 ? 2 : 0) + (x.st.s === "o" ? 0 : x.st.s === "w" ? 1 : 2);
+    const rank = (x) => (x.book ? 8 : 0) + (x.snack === false ? 4 : 0) + (x.r.price_level === 3 ? 2 : 0) + (x.st.s === "o" ? 0 : x.st.s === "w" ? 1 : 2)
+      + (x.r.wait && x.r.wait.level === 3 ? 3 : x.r.wait && x.r.wait.level === 2 ? 1 : 0) + (unsureOn(x.r, day.d) ? (day.d >= "2026-12-31" ? 3 : 1) : 0); // 줄이 긴 집과 연말에 여는지 모르는 집은 뒤로
     groups.forEach((g) => g.sort((a, b) => rank(a) - rank(b) || (b.r.legend_level || 0) - (a.r.legend_level || 0) || a.walk - b.walk));
     return groups;
   }
@@ -1377,7 +1391,7 @@
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19 }).addTo(m);
     return false;
   }
-  window.TripLib = { eatStop, hungryPlace, readIds, readTrip, hashText, esc, W, WK, routeNear, stopTime, stopOpts, placeHref, linkAt, needBook, pricey, openChip, lastCall, timeLeft, tooLate, mealHour, slotNear, snackShop, unsureOn, nearScore, payBrief, hm, judgeMin, leaveAt, changedCourse, avoidWhy, AVOID, priceRange, mealPrice, baseLayer, canUseVectorMap, dist, walkMin, walkTxt, mTxt, md, dLabel, weekOf, closures, dayStatus, openNow, TRIP_DATES, CLOCK, MEAL_SLOTS, tripMarks, pointLine, pointJa, localPhone, yearEndUnconfirmed, mustBook, callTargets, callWhen, callSlot, callSentence, nextMeal, walkIn, openingCue, closedLabel, factsLine, chooseSlots, slotKey, slotByKey, slotOn, pickSlot, namedSlot, sweetShop, slotFocus, hereFilter, sectionKey, bestOpen, fillSlots, readMeal, writeMeal, activeMeal, ensureMeal, loadPicks, savePicks, sharePicks, applySharePicks, setPick, loadCmp, saveCmp, toggleCmp, cmpFull, commitCmp, priceBand, priceText, bookBand, slotCard, compareRows, placeMeal, orderStops, withMealStop, commitPick, legMinutes, tripTiles, missingUrls, styleExtras, saveLine, saveForTrip, saveSummary, tileJsonUrls, APP_CACHE, SAVED_CACHE, SAVE_AREAS, SHORTLIST, TILE_CAP, MEAL_LS, PICK_LS, CMP_LS, slotClosed, dayNote, earlyCard, glance, glossBare, showMealListFirst, sagaWalk, sagaLunchTight, sagaNote, sagaLunchOrder, SAGA_TOROKKO };
+  window.TripLib = { eatStop, hungryPlace, readIds, readTrip, hashText, esc, W, WK, routeNear, stopTime, stopOpts, stopExtra, placeHref, linkAt, needBook, pricey, openChip, lastCall, timeLeft, tooLate, mealHour, slotNear, snackShop, unsureOn, nearScore, payBrief, insideGate, hm, judgeMin, leaveAt, changedCourse, avoidWhy, AVOID, priceRange, mealPrice, baseLayer, canUseVectorMap, dist, walkMin, walkTxt, mTxt, md, dLabel, weekOf, closures, dayStatus, openNow, TRIP_DATES, CLOCK, MEAL_SLOTS, tripMarks, pointLine, pointJa, localPhone, yearEndUnconfirmed, mustBook, callTargets, callWhen, callSlot, callSentence, nextMeal, walkIn, openingCue, closedLabel, factsLine, chooseSlots, slotKey, slotByKey, slotOn, pickSlot, namedSlot, sweetShop, slotFocus, hereFilter, sectionKey, bestOpen, fillSlots, readMeal, writeMeal, activeMeal, ensureMeal, loadPicks, savePicks, sharePicks, applySharePicks, setPick, loadCmp, saveCmp, toggleCmp, cmpFull, commitCmp, priceBand, priceText, bookBand, slotCard, compareRows, placeMeal, orderStops, withMealStop, commitPick, legMinutes, tripTiles, missingUrls, styleExtras, saveLine, saveForTrip, saveSummary, tileJsonUrls, APP_CACHE, SAVED_CACHE, SAVE_AREAS, SHORTLIST, TILE_CAP, MEAL_LS, PICK_LS, CMP_LS, slotClosed, dayNote, earlyCard, glance, glossBare, showMealListFirst, sagaWalk, sagaLunchTight, sagaNote, sagaLunchOrder, SAGA_TOROKKO };
 })();
 
 /* 공통 선 아이콘 (24px, stroke). TripLib.icon("plane") → <svg> 문자열. 일정 데이터의 이모지는 iconFor 로 바꿈 */

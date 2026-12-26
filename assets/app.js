@@ -633,7 +633,8 @@
     if (wb) b.push(wb);
     if (r.booking_type && BOOK[r.booking_type]) b.push(`<span class="badge bk bk-${esc(r.booking_type)}${r.booking_type === "전화예약만" && walkInOk(r) ? " bk-walk" : ""}">${r.booking_type === "전화예약만" && walkInOk(r) ? "🚶" : BOOK[r.booking_type].emoji} ${esc(bookShort(r).replace("예약 없이 OK · 전화 예약 가능", "예약 없이 OK"))}${resLabel(r)}</span>`);
     const pay = window.TripLib && TripLib.payBrief ? TripLib.payBrief(r) : "";
-    return dist + b.slice(0, 3).join("") + (pay ? `<span class="badge pay">💴 ${esc(pay)}</span>` : "");
+    const gate = window.TripLib && TripLib.insideGate && TripLib.insideGate(r) ? `<span class="badge pay">🎫 개찰구 안</span>` : "";
+    return dist + b.slice(0, 3).join("") + gate + (pay ? `<span class="badge pay">💴 ${esc(pay)}</span>` : "");
   }
   const telHref = (p) => "tel:" + String(p).replace(/[^+\d]/g, "");
   // 길찾기: 내 위치가 1.5km 안이면 도보, 아니면 대중교통
@@ -1677,11 +1678,25 @@
     if (tt) {
       const at = tt.date === n.date ? Math.max(toMin(tt.time), n.min) : toMin(tt.time);
       if (TripLib.tooLate(r, tt.date, at, 0) || TripLib.avoidWhy(TripLib.slotNear(tt.date, at), r.id)) return 2;
-      return TripLib.mealHour(at) && TripLib.snackShop(r) && !state.q && !state.cats.size ? 1 : 0;
+      return TripLib.mealHour(at, tt.date) && TripLib.snackShop(r) && !state.q && !state.cats.size ? 1 : 0;
     }
     if (TripLib.tooLate(r, n.date, n.min, state.me ? r._d : 0)) return 2;
     if (TripLib.avoidWhy(TripLib.slotNear(n.date, n.min), r.id)) return 2;
-    return TripLib.mealHour(n.min) && TripLib.snackShop(r) && !state.q && ![...state.cats].some((c) => TripLib.snackShop({ category: c })) ? 1 : 0;
+    return TripLib.mealHour(n.min, n.date) && TripLib.snackShop(r) && !state.q && ![...state.cats].some((c) => TripLib.snackShop({ category: c })) ? 1 : 0;
+  }
+  // 바로 갈 수 있는 곳의 앞 12자리: 같은 종류(두부집·카레집…)가 셋째부터는 조금씩 밀려 여러 음식이 섞이게
+  const kindOf = (r) => { const t = [r.name_ko, r.dish].join(" "); return /두부|유바|유도후/.test(t) || /두부/.test(r.category || "") ? "두부" : /카레/.test(t) ? "카레" : r.category || ""; };
+  function spread(out, tier, pts, nearB) {
+    let n = 0;
+    while (n < out.length && !nearB(out[n]) && tier.get(out[n].id) === 0) n++;
+    const pool = out.slice(0, n), seen = new Map(), top = [];
+    while (pool.length && top.length < 12) {
+      let bi = 0, bs = -Infinity;
+      pool.forEach((r, i) => { const v = (pts.get(r.id) || 0) - 1.5 * Math.max(0, (seen.get(kindOf(r)) || 0) - 1); if (v > bs) { bs = v; bi = i; } });
+      const [r] = pool.splice(bi, 1), k = kindOf(r);
+      seen.set(k, (seen.get(k) || 0) + 1); top.push(r);
+    }
+    top.concat(pool).forEach((r, i) => { out[i] = r; });
   }
   const quality = (a, b) => b.legend_level - a.legend_level || (b.evidence || []).length - (a.evidence || []).length || (b.tabelog_score || 0) - (a.tabelog_score || 0);
   const DISH_GRADE = { A: 3, B: 2, C: 1 };
@@ -1777,6 +1792,7 @@
       const ds = (targetTime() || jstNow()).date;
       const pts = new Map(window.TripLib && TripLib.nearScore ? out.filter((r) => !nearB(r)).map((r) => [r.id, TripLib.nearScore(r, r._d, ds)]) : []);
       out.sort((a, b) => nearB(a) - nearB(b) || (nearB(a) === 0 ? tier.get(a.id) - tier.get(b.id) || (pts.get(b.id) || 0) - (pts.get(a.id) || 0) || quality(a, b) : a._d - b._d));
+      if (!terms.length && !state.cats.size) spread(out, tier, pts, nearB);
     } else if (state.tripDay) {
       // 동선 근처: 경유지 순서대로 묶고, 그 안에선 등급 → 근거 수 → 점수
       out.sort((a, b) => a._trip.i - b._trip.i || b.legend_level - a.legend_level
@@ -2778,13 +2794,13 @@
   }
   // 지금 서 있는 곳이나 찾은 장소를 볼 때: 자동으로 잡힌 '다음 끼니'(오후 2시에 저녁 7시 45분)가 아니라 지금 여는 곳을 본다.
   // 다른 날을 미리 보는 중이거나, 일정에서 온 링크거나, 끼니가 코앞(75분 안)이면 그 시각 그대로.
-  function useNow(planned) {
+  function useNow(planned, here) {
     clearPin(); state.region = "all"; state.areas.clear();
     const tt = targetTime(), now = jstNow();
     if (!tt && !link) { state.openNow = true; return true; } // 볼 끼니가 없을 때(12/31 오후처럼)도 지금 여는 곳만
     if (!tt || !tt.time || tt.date > now.date) return false;
     const left = tt.date < now.date ? -1 : toMin(tt.time) - now.min; // 지난 끼니·지난 일정 시각이면 음수 → 지금으로
-    if (left >= 0 && (left <= 75 || (link && planned))) return false;
+    if (left >= 0 && ((left <= 75 && !here) || (link && planned))) return false; // ◎(here)는 다음 끼니가 가까워도 늘 지금
     link = null;
     state.when = ""; if ($("when")) $("when").value = "";
     state.openNow = true;
@@ -2798,7 +2814,7 @@
       stopLocate(); return;
     }
     if (watchId !== null) return;
-    if (useNow()) toast("지금 여는 근처 가게를 보여 드려요");
+    if (useNow(false, true)) toast("지금 여는 근처 가게를 보여 드려요");
     follow = true; setLocBtn("follow");
     watchId = navigator.geolocation.watchPosition(onPos, (err) => {
       toast(err && err.code === 1 ? "위치 권한이 꺼져 있어요 — 폰 설정에서 브라우저 위치 허용을 켜 주세요" : err && err.code === 3 ? "위치 확인이 오래 걸려요 — 잠시 뒤 다시 눌러 주세요" : "현재 위치를 찾지 못했어요");
