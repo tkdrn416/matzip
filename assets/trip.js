@@ -271,6 +271,7 @@
           <div class="badges">${badges}</div>
           ${s.txt ? `<p>${rich(s.txt)}</p>` : ""}
           ${s.tips && s.tips.length ? `<ul class="tips">${s.tips.map((t) => `<li>${rich(t)}</li>`).join("")}</ul>` : ""}
+          ${s.boat ? `<button type="button" class="linkbtn boat13" data-boat13>${ls.get("matzip:boat13", 0) === 1 ? "14시 배 순서로 되돌리기" : "13시 배를 먼저 타요 → 점심을 13:50으로"}</button>` : ""}
           ${s.meal || s.eat ? `<div class="meal" data-meal="${day.d}|${i}">${mealHtml(day, s)}</div>` : ""}
           ${s.snack ? `<div class="meal" data-snack="${day.d}|${i}">${snackHtml(day, s)}</div>` : ""}
           ${acts ? `<div class="acts">${acts}</div>` : ""}
@@ -985,6 +986,9 @@
       fitArea(IT.days.find((d) => d.d === card.dataset.map), area.dataset.area);
       const row = area.parentElement; row.scrollTo({ left: area.offsetLeft - row.offsetLeft - (row.clientWidth - area.offsetWidth) / 2, behavior: CALM ? "auto" : "smooth" });
       return;
+    }
+    if (e.target.closest("[data-boat13]")) { // 13시 배를 먼저 탔으면 배 → 점심 순서(순서는 data/itinerary.js 끝에서 바꾼다)
+      ls.set("matzip:boat13", ls.get("matzip:boat13", 0) === 1 ? 0 : 1); location.reload(); return;
     }
     if (e.target.closest("#tripSave")) { saveOffline(); return; }
     const loc = e.target.closest("[data-locate]");

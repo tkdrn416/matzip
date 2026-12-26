@@ -344,6 +344,13 @@
     const legs = TripLib.legMinutes(stops);
     return `<ol class="stops">${stops.map((s, i) => `<li><span>${esc(s.n)}${s.kind === "meal" ? " · 식사" : ""}</span>${legs[i] ? `<small class="leg">다음까지 ${legs[i].min}분</small>` : ""}</li>`).join("")}</ol>`;
   }
+  // 일정 글 속 가게 링크: 가게 카드가 오늘이 아니라 그 일정의 날짜·시각으로 영업을 보게 한다
+  const dated = (it) => {
+    const m = /^(\d{1,2}):(\d{2})/.exec(it.t || ""), ds = P.days.find((d) => d.d === S.day)?.d;
+    if (!m || !ds) return it.h;
+    const h = +m[1], kind = h >= 11 && h < 16 ? "lunch" : h >= 18 ? "dinner" : "";
+    return it.h.replace(/href="\.\/#((?:kyoto|osaka|kobe|nara)-\d+)"/g, (_, id) => `href="${TripLib.placeHref(id, ds, m[1].padStart(2, "0") + ":" + m[2], kind)}"`);
+  };
   function renderDay() {
     const idx = P.days.findIndex((d) => d.d === S.day), day = P.days[idx];
     const tdays = (trip.days || []).filter((t) => t.date === day.d);
@@ -383,7 +390,7 @@
         <div class="mini-cap"><span>${icon("route")} ${(stops.length ? stops : day.pins).map(s=>esc(s.n)).join(" → ")}${meals.length ? ` · 🍽 ${meals.map((s) => esc(s.n)).join(", ")}` : ""}</span><b>지도 보기 ›</b></div>
       </a>` : ""}
       <div class="sec-h"><h2>${swap && !picked.airport ? "동선 팁" : "타임라인"}</h2></div>
-      <ol class="tl card">${notes.map((it) => `<li><span class="ti">${iconFor(it.i)}</span><div class="tc">${it.t ? `<span class="tt">${esc(it.t)}</span>` : ""}${it.h}</div></li>`).join("")}</ol>
+      <ol class="tl card">${notes.map((it) => `<li><span class="ti">${iconFor(it.i)}</span><div class="tc">${it.t ? `<span class="tt">${esc(it.t)}</span>` : ""}${dated(it)}</div></li>`).join("")}</ol>
       ${mine.length ? `<div class="sec-h"><h2>내 동선</h2><small>맛집 지도에서 추가한 장소</small></div>
         <div class="card pad">${stopsHtml(mine)}
           <div class="btnrow"><a class="btn sec sm" href="./#plan-trip=${day.d}">${icon("edit")} 편집</a><a class="btn pri sm" href="./#plan-go=${day.d}">${icon("map")} 지도 보기</a></div>

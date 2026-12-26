@@ -286,6 +286,7 @@ window.MATZIP_ITINERARY = {
           go: { m: "metro", t: "09:05", why: "10:15 입장 예약", txt: "요쓰바시선 난바 → 혼마치 환승 → 주오선 오사카코역(大阪港) 1번 출구 → 도보", min: 45 } },
         { t: "12:35", k: "station", n: "서쪽 선착장", ja: "海遊館西はとば", lat: 34.6542, lng: 135.4278, a: "오사카항",
           txt: "매표소에서 배가 뜨는지 확인하고 표를 사요. 지하철 1일권을 보여 주면 할인돼요.", tips: ["**결항(欠航)이면** 점심을 먹고 **도부츠엔마에역**(덴노지 한 정거장 전)으로 가요. 신세카이를 먼저 걷고 16시에 하루카스로 올라가요", "**12:45까지 나왔으면 13시 배를 먼저 타요**(~13:45, 표는 출항 10분 전까지). 점심은 13:50~14:40으로 미뤄요"],
+          boat: true,
           snack: { at: "12:35", extra: [{ n: "시소 (SEA SAW)", ja: "海遊館 SEA SAW", e: "🍦", w: "고래상어 소프트 550엔 · 가이유칸 건물 2층, 입장권 없이 사요" }] },
           go: { m: "walk", txt: "가이유칸 → 서쪽 선착장", min: 3 } },
         { t: "12:45", e: "13:30", k: "meal", n: "점심 · 덴포잔 마켓플레이스", ja: "天保山マーケットプレース", lat: 34.656, lng: 135.4303, a: "오사카항", ph: ["tempozan"],
@@ -404,7 +405,7 @@ window.MATZIP_ITINERARY = {
               { id: "osaka-318", n: "칸테그란데 카레 산히로바점", w: "카레 두 가지 플레이트 · 12/30은 평소대로 연대요 · 현금이나 PayPay" },
               { id: "osaka-265", n: "히비하레바레 루쿠아 오사카점", w: "대체로 바로 들어가요" },
               { id: "osaka-063", n: "마츠바 총본점", w: "서서 먹는 쿠시카츠 · 줄이 짧아요" },
-              { id: "osaka-064", n: "하나다코", w: "파를 얹은 타코야키 · 서서 먹는 간식" },
+              { id: "osaka-064", n: "하나다코", w: "파를 얹은 타코야키 · 서서 먹는 간식 · 줄 30~50분이라 짧을 때만" },
             ],
             extra: [{ n: "다 닫았으면: 후쿠타로 우메다점", ja: "福太郎 梅田店", w: "오코노미야키 · 그랑프론트 오사카 남관 7층 · 12/30은 평소대로" }] } },
         { t: "14:00", e: "15:00", k: "walk", n: "나카자키초", ja: "中崎町", lat: 34.7069, lng: 135.5051, a: "우메다",
@@ -647,3 +648,17 @@ window.MATZIP_ITINERARY = {
     ],
   },
 };
+// 12/29: 가이유칸에서 일찍 나와 13시 배를 먼저 탔으면(12:35 칸의 버튼) 배 → 점심 순서로 바꾼다. 이 기기에만 저장.
+(function () {
+  let on = false;
+  try { on = localStorage.getItem("matzip:boat13") === "1"; } catch (e) { /* */ }
+  const day = on && window.MATZIP_ITINERARY.days.find((d) => d.d === "2026-12-29");
+  if (!day) return;
+  const S = day.stops, i = S.findIndex((s) => s.t === "12:45" && s.meal), b = S.findIndex((s) => s.k === "boat");
+  if (i < 0 || b !== i + 1) return;
+  const lunch = S[i], boat = S[b];
+  Object.assign(boat, { t: "13:00", e: "13:45", tips: boat.tips.slice(1), go: { m: "walk", txt: "선착장에서 바로", min: 1, leave: "12:50", why: "표는 출항 10분 전까지" } });
+  Object.assign(lunch, { t: "13:50", e: "14:40", txt: "14:40에 오사카코역으로 나서요.", go: { m: "walk", txt: "서쪽 선착장 → 마켓플레이스", min: 4 } });
+  lunch.meal = Object.assign({}, lunch.meal, { at: "13:50" });
+  S.splice(i, 2, boat, lunch);
+})();

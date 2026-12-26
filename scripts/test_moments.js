@@ -114,6 +114,33 @@ async function main() {
         const cut = await p.evaluate(() => [...document.querySelectorAll(".opt .dish")].filter((e) => e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 2).map((e) => e.textContent));
         assert.ok(cut.length <= 1, "잘린 메뉴 " + cut.join(" / "));
       }),
+      // 오후에 장소를 찾거나 '이 근처 보기'로 오면 다음 저녁이 아니라 지금 여는 곳
+      ...[["2026-12-27T15:50:00+09:00", "청수사", "kyoto-194"], ["2026-12-29T18:20:00+09:00", "잔잔요코초", ""], ["2026-12-30T14:20:00+09:00", "루쿠아 사우스", ""], ["2026-12-28T14:10:00+09:00", "토롯코역", ""]].map(([at, word, id]) => phone("/", at, async (p) => {
+        await ready(p, "#list .item"); await wait(500);
+        await p.evaluate((w) => { const q = document.getElementById("q"); q.value = w; q.dispatchEvent(new Event("input", { bubbles: true })); q.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true })); q.dispatchEvent(new Event("change", { bubbles: true })); }, word);
+        await p.waitForFunction(() => /근처 추천순/.test(document.querySelector("#sort option").textContent), { timeout: 8000 });
+        const v = await p.evaluate(() => ({ n: document.querySelectorAll("#list .item").length, ids: [...document.querySelectorAll("#list .item")].slice(0, 40).map((e) => e.dataset.id), sort: document.querySelector("#sort option").textContent, first: (document.querySelector("#list .item") || {}).textContent, when: document.getElementById("when").value }));
+        assert.ok(v.n >= 5 && v.sort.includes("근처 추천순"), word + JSON.stringify(v));
+        if (id) assert.ok(v.ids.includes(id) && v.when === "", word + v.ids.join());
+        assert.ok(!v.first.includes("내 위치에서"), v.first);
+      })),
+      phone("/?at=2026-12-30T14:00#near=34.7069,135.5051,%EB%82%98%EC%B9%B4%EC%9E%90%ED%82%A4%EC%B4%88", "2026-12-30T14:20:00+09:00", async (p) => {
+        await p.waitForFunction(() => /나카자키초 근처/.test(document.querySelector("#sort option").textContent), { timeout: 8000 }); await wait(300);
+        const v = await p.$$eval("#list .item", (e) => e.slice(0, 8).map((x) => x.textContent)); assert.ok(v.length >= 5 && !v.some((t) => /(17|18):\d\d 오픈/.test(t)), v.join("|"));
+      }),
+      // 가게 이름을 그대로 치면 그 자리 근처가 아니라 그 가게
+      phone("/", "2026-12-28T18:00:00+09:00", async (p) => {
+        await ready(p, "#list .item"); await p.evaluate(() => { const q = document.getElementById("q"); q.value = "도톤보리 이마이 본점"; q.dispatchEvent(new Event("input", { bubbles: true })); });
+        await p.waitForFunction(() => /이마이/.test((document.querySelector("#list .item") || {}).textContent || "") && document.querySelectorAll("#list .item").length < 5, { timeout: 8000 });
+      }),
+      // 13시 배를 먼저 탔으면 배 → 점심
+      phone("/trip.html?now=2026-12-29T13:50", "", async (p) => {
+        await ready(p, "[data-boat13]"); await Promise.all([p.waitForNavigation({ waitUntil: "load" }), p.evaluate(() => document.querySelector("[data-boat13]").click())]);
+        const t = await bar(p); assert.ok(!t.includes("유람선"), t);
+        const v = await p.$$eval("#day-2026-12-29 .stop", (e) => e.map((x) => x.textContent).map((x) => (/유람선/.test(x) && /13:00/.test(x) ? "배" : /덴포잔 마켓플레이스/.test(x) && /13:50/.test(x) ? "밥" : "")).filter(Boolean)); assert.strictEqual(v.slice(-2).join(), "배,밥");
+      }),
+      // 상세계획의 가게 링크는 그 일정의 날짜·시각을 들고 간다
+      phone("/plan.html#d-2026-12-28", "2026-12-27T21:30:00+09:00", async (p) => { await ready(p, '.tl a[href="./?at=2026-12-28T14:00&meal=lunch#kyoto-059"]'); }),
       // 사진을 못 받아도 깨진 그림을 보여 주지 않는다
       phone("/trip.html", "2026-12-29T12:50:00+09:00", async (p) => {
         await ready(p, ".stop .ph img");

@@ -126,7 +126,7 @@
       ${empty}
       ${fold(day, i, "food", `밥집 ${food.length}곳도 보기`, "", html(food))}
       ${fold(day, i, "book", `예약해야 하는 곳 ${book.length}곳`, "예약이 꼭 필요한 집이에요.", html(book))}
-      <a class="near-map" href="./#near=${s.lat},${s.lng},${encodeURIComponent(s.n)}">${icon("map")}맛집 지도에서 이 근처 보기</a>
+      <a class="near-map" href="./${/^\d{1,2}:\d{2}$/.test(s.t || "") ? `?at=${day.d}T${s.t.padStart(5, "0")}` : ""}#near=${s.lat},${s.lng},${encodeURIComponent(s.n)}">${icon("map")}맛집 지도에서 이 근처 보기</a>
     </section>`;
   }
   function dayHtml(day) {

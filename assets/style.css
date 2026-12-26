@@ -311,7 +311,7 @@ body.nomap .modenote2 { display: none; }
   body.mealcompact .head,
   body.mealcompact #regionChips,
   body.mealcompact #areaChips,
-  body.mealcompact .row.quick > :not(#moreFilters),
+  body.mealcompact .row.quick > :not(#moreFilters):not(#locate),
   body.mealcompact .countbar .sort,
   body.mealcompact .item .meta,
   body.mealcompact .item .tdots,
