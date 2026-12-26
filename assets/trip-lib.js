@@ -1120,7 +1120,7 @@
   }
   // 여행용으로 저장: 사이트 파일은 앱 캐시에, 사진은 앱을 고쳐도 지우지 않는 저장 캐시에, 지도 타일은 타일 캐시에 담는다.
   // 상세계획과 여행 일정 두 페이지가 같이 쓴다. onTick(done, total) 로 진행을 알린다.
-  const APP_CACHE = "matzip-a6bb51c47d"; // sw.js 의 CACHE 와 같아야 한다
+  const APP_CACHE = "matzip-c8f21dbfa5"; // sw.js 의 CACHE 와 같아야 한다
   const SAVED_CACHE = "matzip-saved-v1"; // sw.js 가 업데이트 때 지우지 않는다
   async function saveForTrip(opt) {
     const photos = [...new Set((opt && opt.photos) || [])];
@@ -1296,6 +1296,7 @@
     const e = lastCall(r, ds, st, at);
     if (e && e.lo && toMin(e.lo) <= at) return { t: "주문 끝", c: "x", tt: `마지막 주문이 ${hm(toMin(e.lo))}이었어요` };
     if (!e) return { t: "영업", c: st.u ? "u" : "o", tt: st.t };
+    if (!e.lo && toMin(e.open) === 0 && toMin(e.close) === 1440) return { t: `${st.u ? "평소 " : ""}24시간`, c: st.u ? "u" : "o", tt: st.u ? "평소 24시간 영업 · 연말 공지는 못 찾았어요" : "24시간 영업" };
     const end = toMin(e.lo || e.close), late = end >= 1440 ? "새벽 " + (Math.floor(end / 60) - 24) + "시" + (end % 60 ? " " + (end % 60) + "분" : "") : hm(end);
     return { t: `${st.u ? "평소 " : ""}${e.lo ? "주문 " : ""}~${late}`, c: end - at <= 45 ? "w" : st.u ? "u" : "o", left: end - at,
       tt: `${st.u ? "평소 영업 " : "영업 "}${st.t}${e.lo ? ` · 주문 마감 ${hm(toMin(e.lo))}` : ""}${st.u ? " · 연말 공지는 못 찾았어요" : ""}` };
