@@ -505,8 +505,8 @@ assert.ok(String(slimDaizen.price_note).includes("엔"));
   assert.strictEqual(T.earlyCard(slim, T.slotOn(when, "lunch")).when, T.earlyCard(full, T.slotOn(when, "lunch")).when, id);
 });
 assert.ok(T.earlyCard(loadPlace("kyoto-188"), T.slotOn("2026-12-28", "lunch")).when.includes("휴무"));
-assert.ok(T.earlyCard(loadPlace("kyoto-177"), T.slotOn("2026-12-28", "lunch")).when.includes("여는지 모름"));
-assert.ok(T.earlyCard(loadPlace("kyoto-179"), T.slotOn("2026-12-28", "lunch")).when.includes("여는지 모름"));
+assert.ok(/1[1-9]:\d\d/.test(T.earlyCard(loadPlace("kyoto-177"), T.slotOn("2026-12-28", "lunch")).when), "평소 여는 월요일이면 영업시간을 보여 준다"); 
+assert.ok(/1[1-9]:\d\d/.test(T.earlyCard(loadPlace("kyoto-179"), T.slotOn("2026-12-28", "lunch")).when), "평소 여는 월요일이면 영업시간을 보여 준다"); 
 assert.ok(!T.earlyCard(loadPlace("kyoto-179"), T.slotOn("2026-12-28", "lunch")).when.includes("연말 휴무"));
 const byId = (id) => fullBox.MATZIP.restaurants.find((r) => r.id === id);
 ["osaka-014", "kyoto-119", "kyoto-188"].forEach((id) => {

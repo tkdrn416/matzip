@@ -138,7 +138,7 @@ async function main() {
         n: opts.length,
         first: opts[0].querySelector(".st").textContent,
         firstCls: opts[0].querySelector(".st").className,
-        ask: document.querySelector('.opt a[href*="kyoto-190"] .st').className,
+        ask: document.querySelector('.opt a[href*="osaka-292"] .st').className,
         prices: [...document.querySelectorAll(".opt .meta")].filter((m) => /\d,\d{3}엔/.test(m.textContent)).length,
         ways: [...document.querySelectorAll(".leg .ways li")].map((li) => li.textContent.trim()),
         icons: [...document.querySelectorAll(".leg .ways li svg")].length,
@@ -151,7 +151,7 @@ async function main() {
     // 연말에 여는지 공지를 못 찾은 집은 초록이 아니라 '평소 …'로 (평소 영업시간일 뿐)
     assert.strictEqual(meal.first, "평소 주문 ~22:00");
     assert.ok(/\bu\b/.test(meal.firstCls), "평소 영업은 테두리만 " + meal.firstCls);
-    assert.ok(/\bw\b/.test(meal.ask), "여는지 모르는 집은 노란색 " + meal.ask);
+    assert.ok(/\bw\b/.test(meal.ask), "연말에 쉴 수도 있는 집은 노란색 " + meal.ask);
     assert.ok(meal.prices >= 36, "가격 표시 " + meal.prices);
     // 덜 기다리고 타는 법: 청수사 택시·버스, 기온 → 호텔, 교토 → 난바
     assert.ok(meal.ways.length >= 5 && meal.ways.some((t) => t.includes("요루버스")) && meal.ways.some((t) => t.includes("니시우메다")), meal.ways.join(" / "));

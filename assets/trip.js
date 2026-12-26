@@ -339,7 +339,7 @@
     const rows = [
       extraPick ? optHtml(day, s, { id: pickId, n: extraPick.name_ko, w: "" }, true) : "",
       ...opts.map((o) => optHtml(day, s, o, o.id === pickId)),
-      ...(m.extra || []).map((x) => extraHtml(x, "구글 지도")),
+      ...(m.extra || []).map((x) => x.id ? optHtml(day, s, x) : extraHtml(x, "구글 지도")),
     ].join("");
     const base = baseTxt(day, m);
     if (s.eat) return `<div class="meal-h"><b>여기서 먼저 먹는다면</b><span>${base}${BY ? "" : " · 불러오는 중"}</span></div>
