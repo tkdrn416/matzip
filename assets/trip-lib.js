@@ -651,7 +651,7 @@
   const planned = (slot, id) => !!slot && (PLANNED[slot.date + "|" + slot.meal] || []).includes(id);
   // 아침·저녁 전에 먼저 먹을 곳(eat)·간식 후보(data/itinerary.js 와 같아야 한다. test_itinerary 가 확인)
   const PLANNED_LIGHT = {
-    breakfast: ["kyoto-045", "kyoto-166", "kyoto-167", "kyoto-210", "kyoto-407", "osaka-094", "osaka-277", "osaka-311", "osaka-441", "osaka-510", "osaka-696", "osaka-755"],
+    breakfast: ["kyoto-045", "kyoto-166", "kyoto-167", "kyoto-210", "kyoto-407", "osaka-094", "osaka-277", "osaka-311", "osaka-441", "osaka-510", "osaka-696", "osaka-820", "osaka-755"],
     eat: ["osaka-053", "osaka-055", "osaka-087"],
     snack: ["kyoto-007", "kyoto-014", "kyoto-018", "kyoto-058", "kyoto-190", "kyoto-193", "kyoto-194", "kyoto-195", "kyoto-197", "kyoto-198", "kyoto-212", "kyoto-213", "kyoto-393", "osaka-027", "osaka-038", "osaka-044", "osaka-061", "osaka-097", "osaka-102", "osaka-104", "osaka-245", "osaka-301", "osaka-302", "osaka-303", "osaka-304", "osaka-305", "osaka-306", "osaka-314", "osaka-315", "osaka-319", "osaka-324", "osaka-325", "osaka-326", "osaka-333", "osaka-701", "osaka-706"],
   };
@@ -994,7 +994,9 @@
     const range = (t) => { const m = t.match(/(\d[\d,]*)\s*엔?\s*[~〜–-]\s*(\d[\d,]*)\s*엔/); return m && [m[1], m[2]].map((x) => +x.replace(/,/g, "")); };
     const hit = kind && segs.find((t) => want.test(t) && range(t)) || segs.find((t) => range(t) && !(kind && other.test(t)));
     const up = (n) => (n % 10 === 9 ? n + 1 : n).toLocaleString("en-US");
-    if (hit) { const [a, b] = range(hit); if (a >= 100 && b > a) return `${up(a)}~${up(b)}엔`; }
+    // 가게가 적은 값보다 후기에서 낸 돈이 더 크면 거기까지 넓혀 보여 준다: '3,000~10,000엔'
+    const paid = segs.map((t, i) => ({ t, i })).filter(({ t, i }) => segs.slice(0, i + 1).some((x) => /후기 집계/.test(x)) && range(t) && (kind ? want.test(t) || !other.test(t) : true)).map(({ t }) => range(t)[1]);
+    if (hit) { let [a, b] = range(hit); b = Math.max(b, ...paid); if (a >= 100 && b > a) return `${up(a)}~${up(b)}엔`; }
     // 구간 대신 메뉴 값만 적힌 집: '크로켓 250엔 · 멘치카츠 500엔' → '250~500엔', '~999엔'·'1,000엔 이하' → '~1,000엔'
     const note = String((r && r.price_note) || "");
     if (r && r.price_level <= 2 && !range(note)) {
@@ -1171,7 +1173,7 @@
   }
   // 여행용으로 저장: 사이트 파일은 앱 캐시에, 사진은 앱을 고쳐도 지우지 않는 저장 캐시에, 지도 타일은 타일 캐시에 담는다.
   // 상세계획과 여행 일정 두 페이지가 같이 쓴다. onTick(done, total) 로 진행을 알린다.
-  const APP_CACHE = "matzip-1a4bc4b25b"; // sw.js 의 CACHE 와 같아야 한다
+  const APP_CACHE = "matzip-c50f5ffb3e"; // sw.js 의 CACHE 와 같아야 한다
   const SAVED_CACHE = "matzip-saved-v1"; // sw.js 가 업데이트 때 지우지 않는다
   async function saveForTrip(opt) {
     const photos = [...new Set((opt && opt.photos) || [])];
@@ -1404,9 +1406,10 @@
     if (!e) return { t: "영업", c: st.u ? "u" : "o", tt: st.t };
     if (!e.lo && toMin(e.open) === 0 && toMin(e.close) === 1440) return { t: `${st.u ? "평소 " : ""}24시간`, c: st.u ? "u" : "o", tt: st.u ? "평소 24시간 영업 · 연말 공지는 못 찾았어요" : "24시간 영업" };
     if (soldOut(r, at)) return { t: "다 팔렸을 수도", c: "w", left: 0, tt: `보통 ${hm(toMin(r.gone_by))}쯤이면 다 팔린대요 · 가게는 ${hm(toMin(e.close))}까지예요` };
+    const endOnly = !e.lo && st.hit && Object.values(r.lo_week || {}).some((x) => (x || []).some(Boolean)); // 연말 단축 영업: 닫는 시각만 알고 주문 마감은 모른다
     const end = toMin(e.lo || e.close), late = end >= 1440 ? "새벽 " + (Math.floor(end / 60) - 24) + "시" + (end % 60 ? " " + (end % 60) + "분" : "") : hm(end);
-    return { t: `${st.u ? "평소 " : ""}${e.lo ? "주문 " : ""}~${late}`, c: end - at <= 45 ? "w" : st.u ? "u" : "o", left: end - at,
-      tt: `${st.u ? "평소 영업 " : "영업 "}${st.t}${e.lo ? ` · 주문 마감 ${hm(toMin(e.lo))}` : ""}${st.u ? " · 연말 공지는 못 찾았어요" : ""}` };
+    return { t: `${st.u ? "평소 " : ""}${e.lo ? "주문 " : ""}~${late}${endOnly ? " 닫음" : ""}`, c: end - at <= 45 ? "w" : st.u ? "u" : "o", left: end - at,
+      tt: `${st.u ? "평소 영업 " : "영업 "}${st.t}${e.lo ? ` · 주문 마감 ${hm(toMin(e.lo))}` : endOnly ? " · 닫는 시각이에요. 주문은 더 일찍 끝나요" : ""}${st.u ? " · 연말 공지는 못 찾았어요" : ""}` };
   }
   // 영업을 볼 시각: 그 일정이 이미 시작했으면 적힌 시각이 아니라 지금. now 는 { date, min }
   function judgeMin(day, at, now) {
