@@ -4,7 +4,7 @@
    window.MZ_SW: 각 페이지 <head>의 한 줄이 남긴 [열 때 워커가 있었나, 그 뒤 바뀐 횟수, 이 HTML의 버전]. 이 파일보다 먼저 바뀐 것도 알아야 옛 화면과 새 파일이 섞이지 않는다. */
 (function () {
   if (!("serviceWorker" in navigator) || location.protocol !== "https:" || window.top !== window.self) return;
-  var V = "matzip-c67eb9dad0"; // stamp_sw.py 가 HTML과 함께 채운다
+  var V = "matzip-1261cdb4ce"; // stamp_sw.py 가 HTML과 함께 채운다
   var sw = navigator.serviceWorker, seen = window.MZ_SW || [!!sw.controller, 0], first = !seen[0], touched = false, wait = false;
   ["pointerdown", "keydown", "wheel", "touchmove"].forEach(function (k) { addEventListener(k, function () { touched = true; }, { passive: true, capture: true }); });
   function busy() {
