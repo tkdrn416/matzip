@@ -1664,9 +1664,9 @@
 
   // ------------------------------------------------------------------ filters
   // 검색 표기 흔들림 보정: 타코야끼/타코야키, 쿠시카쯔/쿠시카츠, 돈까스/돈카츠, 라면/라멘 …
-  const ALIAS = [[/케[익잌]/g, "케이크"], [/551\s*만두/g, "551"], [/동양정/g, "도요테이"], [/나포리탄|나폴리타|napolitan|ナポリタン|케[첩찹]\s*스파게티/gi, "나폴리탄"], [/선술집|술집|대중주점|居酒屋|大衆酒場|izakaya/gi, "이자카야"], [/立ち飲み|立呑み|스탠딩\s*바|서서\s*마시는/g, "다치노미"], [/오무라이스|오무라이수|オムライス/g, "오므라이스"],
+  const ALIAS = [[/미[슐쉘][랭랑렝]/g, "미쉐린"], [/규[까카가][스쓰]/g, "규카츠"], [/돈부리/g, "덮밥"], [/유니버셜/g, "유니버설"], [/흑문\s*시장/g, "구로몬"], [/로컬/g, "현지인"], [/고[기깃]집/g, "야키니쿠"], [/케[익잌]/g, "케이크"], [/551\s*만두/g, "551"], [/동양정/g, "도요테이"], [/나포리탄|나폴리타|napolitan|ナポリタン|케[첩찹]\s*스파게티/gi, "나폴리탄"], [/선술집|술집|대중주점|居酒屋|大衆酒場|izakaya/gi, "이자카야"], [/立ち飲み|立呑み|스탠딩\s*바|서서\s*마시는/g, "다치노미"], [/오무라이스|오무라이수|オムライス/g, "오므라이스"],
     [/함바그|햄버그|함바구|햄버거\s*스테이크|ハンバーグ/g, "함박"], [/푸린|プリン/g, "푸딩"], [/타마고\s*산도|계란\s*샌드|에그\s*샌드|玉子サンド|たまごサンド/g, "타마고산도"],
-    [/규카츠|규까츠|牛カツ/g, "규카츠"], [/ビーフカツ|비프카츠|비후카츠/g, "비프카츠"], [/텐동|天丼/g, "덴동"], [/가이세키|카이세끼/g, "카이세키"], [/오꼬노미|오꼬노미/g, "오코노미"], [/돈가스|돈까스/g, "돈카츠"], [/라면/g, "라멘"], [/[타다]코야[키끼]|たこ焼き?|タコ焼き?/g, "타코야키"], [/초밥/g, "스시"], [/우나기|장어덮밥/g, "장어"], [/고베규|소고기|쇠고기/g, "와규"]];
+    [/규카츠|규까츠|牛カツ/g, "규카츠"], [/ビーフカツ|비프카츠|비후카츠/g, "비프카츠"], [/텐동|天丼/g, "덴동"], [/가이세키|카이세끼/g, "카이세키"], [/오꼬노미|오꼬노미/g, "오코노미"], [/돈가스|돈까스/g, "돈카츠"], [/라면/g, "라멘"], [/[타다]코야[키끼]|たこ焼き?|タコ焼き?/g, "타코야키"], [/초밥/g, "스시"], [/우나기(?!다니)|장어덮밥/g, "장어"], [/고베규|소고기|쇠고기/g, "와규"]];
   const norm = (x) => {
     let t = String(x || "").toLowerCase();
     ALIAS.forEach(([re, to]) => { t = t.replace(re, to); });
@@ -1697,12 +1697,15 @@
     return String.fromCharCode(0xac00 + l * 588 + v * 28 + (n % 28));
   });
   // 찾는 말 다듬기: "오사카에서 유명한 라멘" → 오사카 + 라멘. 도시 이름은 글이 아니라 가게가 있는 도시로 본다
-  const FILLER = /^(근처|주변|맛집|맛집들|유명한|맛있는|추천|잘하는|가까운|좋은|괜찮은|식당|가게|먹을|만한|먹을만한|곳|집|(신용)?카드|가능|가능한|결제|돼요|되는)$/;
+  const FILLER = /^(근처|주변|맛집|맛집들|유명한|맛있는|제일|가장|진짜|추천|추천해|추천해줘|잘하는|가까운|좋은|괜찮은|식당|가게|먹을|만한|먹을만한|갈만한|가볼만한|곳|집|(신용)?카드(결제)?|비자|visa|마스터(카드)?|가능|가능한|결제|돼요|되는)$/;
+  const FOOD_END = /^(.{2,}?)(라멘|우동|스시|소바|카레|오코노미야키|타코야키|돈카츠|규카츠|야키니쿠|이자카야|덮밥)$/; // '이마이우동'처럼 붙여 쓴 말
   const CARD_Q = /(^|\s)(신용)?카드(\s|$|가능|결제|돼|되)/;
   function termsOf(q) {
     const raw = norm(q).split(/\s+/).filter(Boolean);
-    const cut = raw.map((t) => { const m = t.match(/^(.{2,}?)(에서|에|의|근처|주변|맛집)$/); return m && !NAMES.includes(t) ? m[1] : t; }).filter((t) => !FILLER.test(t));
-    return cut.length || CARD_Q.test(String(q || "")) ? cut : raw;
+    const cut = raw.map((t) => { const m = t.match(/^(.{2,}?)(에서|에|의|근처|주변|맛집)$/); return m && !NAMES.includes(t) ? m[1] : t; }).filter((t) => !FILLER.test(t))
+      .map((t) => { const m = t.match(/^(라멘|우동|스시|소바|카레|돈카츠|케이크|규카츠)집$/); return m ? m[1] : t; })
+      .flatMap((t) => { const m = t.match(FOOD_END); return m && !REGION_OF[t] && !R.some((r) => TEXT.get(r.id).includes(t)) ? [m[1], m[2]] : [t]; });
+    return cut; // '근처 맛집'처럼 군더더기만 남으면 글자를 찾지 않고 그 자리의 목록을 그대로 보여 준다
   }
   const NAMES = R.map((r) => norm(r.name_ko + " " + r.name_ja)).join("\n");
   const REGION_OF = {};
@@ -1813,6 +1816,7 @@
     const sg = norm([r.dish, r.dish_ja, r.serves, r.signature].filter(Boolean).join(" "));
     const blob = TEXT.get(r.id) || "";
     let score = 0;
+    if (terms.length && [r.name_ko, r.name_ja].some((n) => n && squash(n) === squash(state.q))) score += 100; // 이름을 똑같이 쳤으면 맨 앞
     terms.forEach((t) => {
       if (REGION_OF[t]) return; // 도시 이름은 순위에 넣지 않는다
       if (nm.includes(t)) score += 10;
@@ -1835,7 +1839,7 @@
     // '스시'·'라멘'처럼 이름에 흔한 음식 말이면 이름으로 찾은 게 아니다
     const foodWord = terms.length === 1 && R.filter((r) => norm([r.name_ko, r.name_ja].filter(Boolean).join(" ")).includes(terms[0])).length >= 6;
     const cheapOk = (r) => isCheap() && (!r.price_level || state.favOnly || (state.onlyIds && state.onlyIds.has(r.id)) || (window.TripLib && !TripLib.pricey(r, mealKind))
-      || (terms.length && !foodWord && terms.every((t) => norm([r.name_ko, r.name_ja, r.name_en].filter(Boolean).join(" ")).includes(t))));
+      || (terms.length && !foodWord && terms.every((t) => norm([r.name_ko, r.name_ja, r.name_en].filter(Boolean).join(" ")).includes(t))) || (terms.length && [r.name_ko, r.name_ja].some((n) => n && squash(n) === squash(state.q))));
     const fits = fitter(terms);
     const guess = terms.length && !R.some(fits) ? looseHits(state.q) : null; // 적힌 대로는 한 곳도 없을 때만 비슷한 소리로
     let out = R.filter((r) => r.id === state.linked || // 링크로 연 가게는 필터에 걸려도 보인다
@@ -2589,7 +2593,7 @@
     $("dlgTitle").textContent = title;
     $("dlgExtra").innerHTML = extraHtml || "";
     $("dlgText").value = text;
-    $("dlg").showModal();
+    $("dlg").showModal(); sheetShown();
   }
   function conciergeText(r) {
     const v = (id) => ($(id) && $(id).value) || "";
@@ -2800,6 +2804,10 @@
           toast("조건을 풀고 찾았어요");
         }
       }
+      if (state.q && current.length && squash(state.q).length >= 3 && activeFilters().length) { // 이름을 쳤는데 켜 둔 필터에 걸려 빠진 집은 알려 준다
+        const k = squash(state.q), byName = R.filter((r) => [r.name_ko, r.name_ja].some((n) => n && squash(n).includes(k))), hid = byName.filter((r) => !current.includes(r));
+        if (hid.length && byName.length <= 5) toast(`${hid[0].name_ko}${hid.length > 1 ? ` 외 ${hid.length - 1}곳` : ""}: 켜 둔 필터에 안 맞아 빠졌어요`);
+      }
       if (!state.q || !current.length || NOMAP) return;
       const b = map.getBounds(); // 결과가 지도 화면에 없거나 결과가 적으면(80곳 이하) 결과로 이동
       if (current.length <= 80 || !current.some((r) => b.contains([r.lat, r.lng]))) map.fitBounds(L.latLngBounds(current.map((r) => [r.lat, r.lng])).pad(0.1), { maxZoom: 16 });
@@ -2848,6 +2856,7 @@
     setTimeout(() => { $("dlgCopy").textContent = "복사"; }, 1500);
   });
   $("dlgClose").addEventListener("click", () => $("dlg").close());
+  $("dlg").addEventListener("close", () => { if (!document.querySelector("dialog[open]") && !document.body.classList.contains("fopen")) sheetGone(); });
   // ⚙️ 지도 설정 (구글 지도 키)
   const setBtn = $("mapSettings");
   if (setBtn) setBtn.addEventListener("click", () => {
@@ -3130,7 +3139,7 @@
   // 기준점(관광지·지도에서 고른 곳) 근처 추천
   let refName = "";
   function setRefPoint(ll, label, planned) {
-    if (mealListShort()) { const keep = [...state.prices]; clearFilters(true); keep.forEach((x) => state.prices.add(x)); } // 처음에 켜진 끼니 추천(호텔 둘레 5곳)이 남으면 어디를 골라도 그 5곳만 나온다
+    if (mealListShort()) { const keep = [...state.prices], kq = state.q; clearFilters(true); keep.forEach((x) => state.prices.add(x)); if (kq) { state.q = kq; $("q").value = kq; } } // 처음에 켜진 끼니 추천(호텔 둘레 5곳)이 남으면 어디를 골라도 그 5곳만 나온다
     if (watchId !== null) stopLocate();
     useNow(planned); searchRef = false;
     refName = label;
@@ -3609,7 +3618,7 @@
   function landmarkSearch(q) {
     const LMs = window.MATZIP_LANDMARKS || [];
     const nq = norm(q).replace(/\s+/g, "");
-    if (nq.length < 2) return false;
+    if (nq.length < 2 || !termsOf(q).length) return false;
     const flat = (s) => norm(s).replace(/\s+/g, "");
     // 관광지·역 이름을 그대로 쳤으면(오사카성·니조성·난젠지…) 설명에 그 말이 든 가게가 아니라 그 자리에서 가까운 가게를 보여 준다.
     // 도톤보리·기온·우메다처럼 동네 이름은 가게가 많아 글자 검색이 더 낫다
@@ -3637,11 +3646,12 @@
     const words = termsOf(q);
     if (words.length === 1 && REGION_OF[words[0]] || words.length && words.length < q.trim().split(/\s+/).length && R.some(fitter(words))) return false;
     if (words.length > 1) { // '551 난바'처럼 먹을 것과 장소를 함께 쳤을 때 먹을 것까지 지우지 않는다
-      if (R.some(fitter(words))) return false;
-      const place = words.map((w) => { const k = Object.keys(LM_ALIAS).find((x) => flat(x) === flat(w)); return { w, lm: LMs.find((x) => x.ja === w || x.n.split(/[()·]/).some((p) => [flat(w), flat(w) + "역", flat(w) + "데라", k ? flat(LM_ALIAS[k]) : flat(w)].includes(flat(p)))) }; }).find((x) => x.lm);
+      if (R.some(fitter(words)) || looseHits(q)) return false;
+      const place = words.filter((w) => !REGION_OF[w]).map((w) => { const k = Object.keys(LM_ALIAS).find((x) => flat(x) === flat(w)); return { w, lm: LMs.find((x) => x.ja === w || x.n.split(/[()·]/).some((p) => [flat(w), flat(w) + "역", flat(w) + "데라", k ? flat(LM_ALIAS[k]) : flat(w)].includes(flat(p)) || (flat(w).length >= 3 && flat(p).startsWith(flat(w))))) }; }).find((x) => x.lm);
       const rest = place ? words.filter((w) => w !== place.w).join(" ") : "";
       if (place && rest && R.some((r) => rest.split(" ").every((w) => textHit(r, w)))) {
-        state.q = rest; $("q").value = rest;
+        const mine = q.trim().split(/\s+/).filter((t) => { const x = termsOf(t); return x.length && !x.includes(place.w); }).join(" ") || rest; // 친 글자 그대로 남긴다
+        state.q = mine; $("q").value = mine;
         setRefPoint(L.latLng(place.lm.lat, place.lm.lng), place.lm.n); searchRef = true;
         return true;
       }

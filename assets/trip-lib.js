@@ -1171,7 +1171,7 @@
   }
   // 여행용으로 저장: 사이트 파일은 앱 캐시에, 사진은 앱을 고쳐도 지우지 않는 저장 캐시에, 지도 타일은 타일 캐시에 담는다.
   // 상세계획과 여행 일정 두 페이지가 같이 쓴다. onTick(done, total) 로 진행을 알린다.
-  const APP_CACHE = "matzip-f6418d1965"; // sw.js 의 CACHE 와 같아야 한다
+  const APP_CACHE = "matzip-1a4bc4b25b"; // sw.js 의 CACHE 와 같아야 한다
   const SAVED_CACHE = "matzip-saved-v1"; // sw.js 가 업데이트 때 지우지 않는다
   async function saveForTrip(opt) {
     const photos = [...new Set((opt && opt.photos) || [])];
@@ -1375,13 +1375,15 @@
     if (/점심[^.]*(현금만|현금과 (페이페이|PayPay)만|카드(가|는) 안)/.test(all) && /저녁[^.]*(돼요|되)/.test(all)) return "점심은 카드 안 돼요";
     const t = all;
     if (/현금(과|·) ?(PayPay|페이페이)만|현금만 받는다|현금만 받았다/.test(t)) return /받았다/.test(t) ? "현금을 챙기세요" : /현금만 받는다/.test(t) ? "현금만" : "카드 안 돼요";
+    if (/엔 이하는 현금만/.test(t)) return `현금만(${t.match(/([\d,만천 ]+)엔 이하는 현금만/)[1].trim()} 엔 이하)`;
+    if (/코스를 예약하면 현금만/.test(t)) return "코스는 현금만";
     if (/카드는 (JCB·아멕스|아멕스|JCB)만/.test(t)) return "비자·마스터 안 돼요";
     if (/VISA뿐이면/.test(t)) return "비자 안 돼요";
     if (/Master(뿐이면|는 안 적혀)/.test(t)) return "마스터카드 안 돼요";
     if (/카드는 12,000엔 넘게/.test(t)) return "카드는 12,000엔부터";
     if (/점심 정식은 현금만/.test(t)) return "점심은 현금만";
     if (/(^|[.] )현금만 (받아요|돼요)|현금만\(/.test(t)) return "현금만";
-    if (/카드(는|가)? ?(JCB·)?AMEX(·Diners)?만/.test(t)) return "비자·마스터 안 돼요"; // 한국에서 많이 쓰는 카드가 안 되는 집
+    if (/카드(는|가)? ?(JCB·)?AMEX(·Diners)?만|카드\(AMEX\)/.test(t)) return "비자·마스터 안 돼요"; // 한국에서 많이 쓰는 카드가 안 되는 집
     if (/현금은 (안 [받되돼]|못)/.test(t)) return "현금 안 받아요";
     if (/VISA는 없|비자는 (없|안)|카드는 (마스터|Master)만/.test(t)) return "비자 안 돼요";
     if (/마스터(카드)?는 (없|안)|카드는 ?(VISA|비자)(·JCB)?만/.test(t)) return "마스터카드 안 돼요";
