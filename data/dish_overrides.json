@@ -589,9 +589,10 @@
       "note": "디시노트: 「しっとりささみカツが名物」. https://dishnote.com/ja/restaurants/6875"
     },
     "osaka-178": {
-      "dish": "비스트로 프렌치",
+      "dish": "프렌치 점심 세트 (ランチ)",
       "dish_confidence": "medium",
-      "note": "야후 지도 업종은 ビストロ이고 장르는 フランス料理店이다. https://map.yahoo.co.jp/v3/place/Y5DaMCkdTLQ"
+      "note": "야후 지도 업종은 ビストロ이고 장르는 フランス料理店이다. https://map.yahoo.co.jp/v3/place/Y5DaMCkdTLQ",
+      "dish_ja": "ランチ"
     },
     "osaka-186": {
       "dish": "라구 소스 수제 파스타 · 게살 토마토 파스타 · 생선 메인 요리",
@@ -624,9 +625,10 @@
       "note": "아마카라가 명물을 「クラシカルプリン」이라고 한다. 페이지 본문에 핫케이크는 없다. https://www.amakaratecho.jp/shop/breakfast/1361204_16145.html"
     },
     "kyoto-004": {
-      "dish": "카운터 가이세키",
+      "dish": "카운터 가이세키 (懐石)",
       "dish_confidence": "medium",
-      "note": "공식 페이지가 카운터 갓포라고 하고 점심 메뉴를 昼懐石(13,200엔·16,500엔)으로 적는다. https://kikunoi.jp/restaurant/roan.html"
+      "note": "공식 페이지가 카운터 갓포라고 하고 점심 메뉴를 昼懐石(13,200엔·16,500엔)으로 적는다. https://kikunoi.jp/restaurant/roan.html",
+      "dish_ja": "懐石"
     },
     "kyoto-052": {
       "dish": "냄비우동 '후미야 나베' (冨美家鍋)",
@@ -793,9 +795,10 @@
       "dish_ja": "煮物椀"
     },
     "osaka-050": {
-      "dish": "가이세키 코스",
+      "dish": "가이세키 코스 (懐石コース)",
       "dish_confidence": "high",
-      "note": "월간 오마카세. 타베로그는 미슐랭 스타 일식, 예산 20,000–29,999엔, 비고 저녁 16,000엔. https://tabelog.com/en/osaka/A2701/A270201/27000578/"
+      "note": "월간 오마카세. 타베로그는 미슐랭 스타 일식, 예산 20,000–29,999엔, 비고 저녁 16,000엔. https://tabelog.com/en/osaka/A2701/A270201/27000578/",
+      "dish_ja": "懐石コース"
     },
     "osaka-077": {
       "dish": "폭신한 돼지고기 오코노미야키 (ふわとろ豚玉) · 철판구이 코스",
@@ -960,7 +963,7 @@
       "serves": null
     },
     "kyoto-181": {
-      "dish": "와규와 쿠조 파 우동 (和牛と九条ねぎうどん) · 찬 소바 (ざるそば)",
+      "dish": "와규와 구조 파 우동 (和牛と九条ねぎうどん) · 찬 소바 (ざるそば)",
       "dish_ja": "和牛と九条ねぎうどん · ざるそば",
       "dish_confidence": "medium",
       "serves": null
