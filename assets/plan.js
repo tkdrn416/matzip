@@ -424,7 +424,7 @@
         const oh = ourHotel(r);
         const href = oh ? `near.html#${oh.id}/${encodeURIComponent(r.id)}` : `./#${encodeURIComponent(r.id)}`;
         return `<li><a class="row compact" href="${href}"><span class="av">${esc((CAT[r.category] || {}).emoji || "📍")}</span>
-          <span class="rb"><span class="rt"><b>${esc(r.name_ko)}</b></span><span class="rm">${r.dish ? "🍴 " + esc(r.dish) : esc(r.category)}${r.area ? " · " + esc(r.area) : ""}${r.tabelog_score ? " · 🍽 " + r.tabelog_score.toFixed(2) : ""}</span></span>
+          <span class="rb"><span class="rt"><b>${esc(r.name_ko)}</b></span><span class="rm">${r.dish ? "🍴 " + esc(r.dish) : esc(r.category)}${r.area ? " · " + esc(r.area) : ""}${r.tabelog_score ? " · 타베로그 " + r.tabelog_score.toFixed(2) : ""}${r.google_rating ? " · 구글 " + Number(r.google_rating).toFixed(1) : ""}</span></span>
           <span class="dds">${days.map((d) => { const st = dayStatus(r, d.d); return `<i class="dd ${st.u ? "u" : st.s}" role="img" aria-label="${dLabel(d.d)} ${st.u ? "평소 " : ""}${esc(st.t)}" title="${dLabel(d.d)} ${st.u ? "평소 " : ""}${esc(st.t)}">${md(d.d).d}</i>`; }).join("")}</span></a></li>`;
       }).join("")}</ul>`;
     }).join("") + '<p class="note-s">초록 = 영업 · 테두리만 = 평소엔 여는 날(연말 공지는 못 찾음) · 회색 줄 = 휴무 · 노랑 = 확인 필요. 누르면 호텔 근처(우리 추천 가게) 또는 맛집 지도에서 열려요.</p>';

@@ -92,9 +92,9 @@
   }
   function rowHtml(day, r, at, wk, kind, tag, w, gi) {
     const file = REV[r.id] && REV[r.id].files && REV[r.id].files[0];
-    const th = file ? `<img class="th" src="${esc(file)}" alt="" loading="lazy">` : `<span class="th emo" aria-hidden="true">${emoji(r.category)}</span>`;
+    const th = file ? `<img class="th" data-e="${emoji(r && r.category)}" src="${esc(file)}" alt="" loading="lazy">` : `<span class="th emo" aria-hidden="true">${emoji(r.category)}</span>`;
     const atNow = T.judgeMin(day, at, { date: todayJst, min: nowMin }), c = T.openChip(r, day.d, atNow);
-    const meta = [T.priceRange(r, kind), r.tabelog_score ? "타베로그 " + r.tabelog_score.toFixed(2) : ""].filter(Boolean);
+    const meta = [T.priceRange(r, kind), r.tabelog_score ? "타베로그 " + r.tabelog_score.toFixed(2) : "", r.google_rating ? `구글 ${Number(r.google_rating).toFixed(1)}${r.google_reviews ? ` (${Number(r.google_reviews).toLocaleString("ko-KR")})` : ""}` : ""].filter(Boolean);
     return `<li id="r-${gi}-${esc(r.id)}"${tag ? ' class="pick"' : ""}><a data-chip="${esc(r.id)}|${esc(at)}|${kind}" href="${esc(T.placeHref(r.id, day.d, T.hm(atNow), kind))}">${th}<span class="nm"><b>${esc(r.name_ko)}</b><small>${esc(r.dish || r.category || "")}</small>
       ${w ? `<small class="w">${esc(w)}</small>` : ""}<span class="meta">${tag ? `<span class="tag">${esc(tag)}</span>` : ""}${meta.map((x) => `<span>${esc(x)}</span>`).join("")}${flags(r, w).map((x) => `<span class="fl">${x}</span>`).join("")}</span></span>
       <span class="nr"><span class="st ${c.c}" title="${esc(c.tt)}">${esc(c.t)}</span><span>${wk > 30 ? "전철로 이동" : `걸어서 ${wk}분`}</span></span></a>${T.gmapBtn(r, "mini-g", "구글맵")}</li>`;
@@ -294,7 +294,7 @@
   });
   window.addEventListener("storage", (e) => { if (e.key && /pick/.test(e.key)) render(); });
   // 가게 사진을 못 받았으면(신호가 끊김) 깨진 그림 대신 빈 칸
-  document.addEventListener("error", (e) => { const im = e.target; if (im && im.tagName === "IMG" && im.classList.contains("th")) { im.removeAttribute("src"); im.classList.add("emo"); } }, true);
+  document.addEventListener("error", (e) => { const im = e.target; if (im && im.tagName === "IMG" && im.classList.contains("th")) { const sp = document.createElement("span"); sp.className = "th emo"; sp.setAttribute("aria-hidden", "true"); sp.textContent = im.dataset.e || "🍽"; im.replaceWith(sp); } }, true);
 
   render();
   Promise.allSettled([loadScript("data/restaurants.js"), loadScript("data/review_photos.js")]).then(() => {

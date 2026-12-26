@@ -296,7 +296,7 @@
     const walk = r && s.lat ? T.walkMin(T.dist(s, r)) : null;
     const price = r && T.priceRange(r, kind);
     const file = REV[o.id] && REV[o.id].files && REV[o.id].files[0];
-    const thumb = file ? `<img class="th" src="${esc(file)}" alt="" loading="lazy">` : `<span class="th emo" aria-hidden="true">${emoji(r && r.category)}</span>`;
+    const thumb = file ? `<img class="th" data-e="${emoji(r && r.category)}" src="${esc(file)}" alt="" loading="lazy">` : `<span class="th emo" aria-hidden="true">${emoji(r && r.category)}</span>`;
     const gm = r && T.gmapBtn ? T.gmapBtn(r, "mini-g", "구글맵") : "";
     return `<li class="opt${gm ? " hasgm" : ""}${o.warn ? " warn" : ""}${mine ? " mine" : ""}"><a href="${esc(T.placeHref(o.id, day.d, T.hm(at), kind))}" title="맛집 지도에서 보기">${thumb}
       <span class="ot"><b>${esc(o.n)}</b><span class="oh"><span class="dish">${esc(dish)}</span>${chip ? `<span class="st ${chip.c}" title="${esc(chip.tt)}">${esc(chip.t)}</span>` : ""}</span>
@@ -893,7 +893,7 @@
       : nx ? `다음 <b>${nxText(nx)}</b>` : `오늘 일정 끝${IT.days[idx + 1] ? ` · 내일 ${early(IT.days[idx + 1], 0)}` : " · 조심히 들어가요"}`;
     const tm = st.bed && (st.next >= 0 ? { d: day, i: st.next } : IT.days[idx + 1] && { d: IT.days[idx + 1], i: 0 });
     if (st.bed) text = `숙소로 <b>${esc(HOTELS[st.bed].short || HOTELS[st.bed].name)}</b>${tm ? `<span class="nx">${tm.d === day ? "오늘" : "내일"} ${early(tm.d, tm.i)}</span>` : ""}`;
-    else if (st.riding) text = `이동 중 <b>${esc((nx.go.m === "taxi" ? nx.go.txt.split(" · ")[0] : String(nx.go.txt)).replace(/\*\*|\([^)]*\)| · \d\d:\d\d쯤 나서요/g, ""))}</b><span class="nx">${esc(nx.t)} 도착 · ${esc(shortName(nx))}</span>`;
+    else if (st.riding) text = `이동 중 <b>${esc((nx.go.m === "taxi" ? nx.go.txt.split(" · ")[0] : String(nx.go.txt).length > 80 ? String(nx.go.txt).split(" · ")[0] : String(nx.go.txt)).replace(/\*\*|\([^)]*\)| · \d\d:\d\d쯤 나서요/g, ""))}</b><span class="nx">${esc(nx.t)} 도착 · ${esc(shortName(nx))}</span>`;
     const target = st.cur >= 0 ? st.cur : st.next;
     // 그날 마지막 일정(저녁)이면 다음 갈 곳은 숙소
     const inn = st.bed || (cur && !nx && day.sleep && HOTELS[day.sleep] ? day.sleep : null);
@@ -1027,7 +1027,7 @@
   document.addEventListener("error", (e) => {
     const im = e.target;
     if (!im || im.tagName !== "IMG" || !im.closest("#app")) return;
-    if (im.classList.contains("th")) { im.removeAttribute("src"); im.classList.add("emo"); return; }
+    if (im.classList.contains("th")) { const sp = document.createElement("span"); sp.className = "th emo"; sp.setAttribute("aria-hidden", "true"); sp.textContent = im.dataset.e || "🍽"; im.replaceWith(sp); return; }
     if (im.parentElement.classList.contains("day-hero")) { // 하루 머리 사진: 앱 파일로 저장된 작은 사본으로, 그것도 없으면 어두운 바탕만
       if (!im.dataset.small) { im.dataset.small = "1"; im.src = im.getAttribute("src").replace(/plan-photos\/([^/]+)$/, "plan-photos/s/$1"); } else im.hidden = true;
       return;
