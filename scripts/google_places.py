@@ -164,6 +164,8 @@ def main() -> int:
     ap.add_argument("--ids-only", action="store_true", help="google_place_id 만 기록. 평점·좌표·geo 는 유지")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--fill-hours", action="store_true")
+    ap.add_argument("--collect", nargs=2, metavar=("IDS_FILE", "OUT_JSON"),
+                    help="IDS_FILE 의 가게만 한 곳에 1건씩 조회해 결과를 OUT_JSON 에 적는다. 데이터 파일은 바꾸지 않는다")
     args = ap.parse_args()
 
     if not args.ids_only:
@@ -174,6 +176,8 @@ def main() -> int:
         return 1
 
     items = json.loads(MASTER.read_text(encoding="utf-8"))
+    if args.collect:
+        return collect(key, items, *args.collect)
     today = dt.date.today().isoformat()
     changed = 0
     for r in items:
@@ -252,6 +256,34 @@ def main() -> int:
         save(items)
     print(f"완료: {changed}곳 갱신" + (" (dry-run)" if args.dry_run else ""))
     return 0
+
+
+def collect(key: str, items: list, ids_file: str, out_json: str) -> int:
+    """고른 가게만 조회해 결과를 파일로 남긴다. 같은 가게인지는 받은 뒤에 따로 가린다."""
+    by = {r["id"]: r for r in items}
+    ids = [x for x in dict.fromkeys(Path(ids_file).read_text(encoding="utf-8").split()) if x in by and by[x].get("google_rating") is None]
+    print(f"조회할 가게 {len(ids)}곳")
+    out, bad, code = {}, 0, 0
+    for i in ids:
+        try:
+            out[i] = search(key, by[i], FIELDS)
+            bad = 0
+        except ApiError as e:
+            print(f"❌ {i}: {e}")
+            bad += 1
+            if e.code in (400, 401, 403, 429) or bad >= 3:  # 계속 실패하면 조회를 더 쓰지 않고 멈춘다
+                code = 1
+                break
+        except (urllib.error.URLError, TimeoutError) as e:
+            print(f"⚠️  {i}: 네트워크 오류 {e}")
+            bad += 1
+            if bad >= 3:
+                code = 1
+                break
+        time.sleep(0.1)
+    Path(out_json).write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"받은 결과 {len(out)}곳")
+    return code
 
 
 KO_DAY = {"mon": "월", "tue": "화", "wed": "수", "thu": "목", "fri": "금", "sat": "토", "sun": "일"}

@@ -20,6 +20,10 @@ on:
         description: "파일을 바꾸지 않고 로그로 결과만 보기"
         type: boolean
         default: false
+      collect:
+        description: "data/fixes/google-fill-ids.txt 의 가게만 조회해 결과 파일로만 남기기 (커밋 안 함)"
+        type: boolean
+        default: false
       fill_hours:
         description: "요일별 영업시간이 빈 가게는 구글 영업시간으로 그 요일만 채우기"
         type: boolean
@@ -50,8 +54,13 @@ jobs:
           IDS_ONLY: ${{ inputs.ids_only }}
           DRY_RUN: ${{ inputs.dry_run }}
           FILL_HOURS: ${{ inputs.fill_hours }}
+          COLLECT: ${{ inputs.collect }}
         run: |
           set -o pipefail
+          if [ "$COLLECT" = "true" ]; then
+            python3 scripts/google_places.py --collect data/fixes/google-fill-ids.txt google_results.json | tee google_places.log
+            exit
+          fi
           args=()
           [ "$IDS_ONLY" = "true" ] && args+=(--ids-only)
           [ "$ONLY_MISSING" = "true" ] && args+=(--only-missing)
@@ -60,14 +69,14 @@ jobs:
           python3 scripts/google_places.py "${args[@]}" | tee google_places.log
 
       - name: 산출물 다시 만들기
-        if: ${{ !inputs.dry_run }}
+        if: ${{ !inputs.dry_run && !inputs.collect }}
         run: |
           set -o pipefail
           python3 scripts/build.py | tee -a google_places.log
           python3 scripts/stamp_sw.py --check
 
       - name: 변경 커밋
-        if: ${{ !inputs.dry_run }}
+        if: ${{ !inputs.dry_run && !inputs.collect }}
         env:
           IDS_ONLY: ${{ inputs.ids_only }}
         run: |
@@ -90,5 +99,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: google-places-log
-          path: google_places.log
+          path: |
+            google_places.log
+            google_results.json
           if-no-files-found: ignore
