@@ -1758,7 +1758,9 @@
     if (state.walkM || state.onlyIds) {
       out.forEach((r) => { r._d = metersFrom(r); });
       const late = new Map(out.map((r) => [r.id, nowTier(r) >= 2 ? 1 : 0]));
-      out.sort((a, b) => late.get(a.id) - late.get(b.id) || (walkInOk(a) ? 0 : 1) - (walkInOk(b) ? 0 : 1) || a._d - b._d);
+      const last = (targetTime() || jstNow()).date; // 12/31~1/3은 여는 근거가 있는 집을 먼저
+      const shaky = new Map(out.map((r) => [r.id, last >= "2026-12-31" && window.TripLib && TripLib.unsureOn(r, last) ? 1 : 0]));
+      out.sort((a, b) => late.get(a.id) - late.get(b.id) || shaky.get(a.id) - shaky.get(b.id) || (walkInOk(a) ? 0 : 1) - (walkInOk(b) ? 0 : 1) || a._d - b._d);
       return out;
     }
     const hotel = refHotelSort();
@@ -3445,7 +3447,7 @@
     if (searchRef && state.me && !foodQ && !(exact && !areaWord)) {
       const me = state.me, near = R.reduce((a, r) => { const d = map.distance(me, [r.lat, r.lng]); return !a || d < a.d ? { d, r } : a; }, null);
       if (refMarker) map.removeLayer(refMarker);
-      refMarker = null; searchRef = false; state.me = null; if (near) state.region = near.r.region; $("sort").options[0].text = "추천순"; update();
+      refMarker = null; searchRef = false; state.me = null; state.region = near && R.some((r) => r.region === near.r.region && TEXT.get(r.id).includes(norm(q))) ? near.r.region : "all"; $("sort").options[0].text = "추천순"; update();
     }
     if (exact && !areaWord) {
       state.q = ""; $("q").value = "";
