@@ -249,12 +249,12 @@
             "url": "https://tabelog.com/osaka/A2701/A270107/27090232/"
           }
         ],
-        "booking_note": "전화(080-3004-9886) 예약. 타베로그 온라인 예약·코스 예약 없음.",
+        "booking_note": "전화(080-3004-9886) 예약. 타베로그 온라인 예약·코스 예약 없어요.",
         "booking_checked": [
           "타베로그"
         ],
         "smoking": "분연",
-        "smoking_note": "좌석 금연, 별도 흡연 공간 있음",
+        "smoking_note": "좌석 금연, 별도 흡연 공간 있어요",
         "tabelog_url": "https://tabelog.com/osaka/A2701/A270107/27090232/",
         "tabelog_score": 3.91,
         "google_rating": 4.3,
@@ -334,7 +334,7 @@
             "url": "https://award.tabelog.com/hyakumeiten/sushi_west/2025"
           }
         ],
-        "tips": "저녁 2부제(18:00 / 20:30). 수·목 휴무. 완전 예약제로 전화(070-3842-4261) 예약만. 카드·전자결제 불가. 타베로그에 남은 옛 주소(日宝新地レジャービル)가 아니라 현재 주소(廣ビル 2F)로 갈 것.",
+        "tips": "저녁 2부제(18:00 / 20:30). 수·목 휴무. 완전 예약제로 전화(070-3842-4261) 예약만. 카드·전자결제 불가. 타베로그에 남은 옛 주소(日宝新地レジャービル)가 아니라 현재 주소(廣ビル 2F)로 가세요.",
         "address_ja": "大阪府大阪市北区堂島1-4-8",
         "address_building": "廣ビル 2F",
         "station": "JR 기타신치역·니시우메다역 도보 5분 / 오에바시역 275m",
@@ -382,7 +382,7 @@
         "reservation": "필수",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "전화(070-3842-4261)로만 예약. 타베로그 온라인 예약 없음. 7석이라 조기 예약 필수.",
+        "booking_note": "전화(070-3842-4261)로만 예약. 타베로그 온라인 예약 없어요. 7석이라 조기 예약 필수.",
         "booking_checked": [
           "타베로그",
           "핫페퍼"
@@ -519,7 +519,7 @@
         "reservation": "권장",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "전화(06-6362-5088) 예약. 타베로그 온라인 예약 없음.",
+        "booking_note": "전화(06-6362-5088) 예약. 타베로그 온라인 예약 없어요.",
         "booking_checked": [
           "타베로그",
           "핫페퍼"
@@ -674,7 +674,7 @@
             "url": "https://tabelog.com/osaka/A2701/A270101/27077650/"
           }
         ],
-        "booking_note": "타베로그에서 저녁·점심 오마카세 코스 온라인 예약 버튼 있음. 전화(06-6364-0118)도 가능. 전날 22시 마감.",
+        "booking_note": "타베로그에서 저녁·점심 오마카세 코스 온라인 예약 버튼 있어요. 전화(06-6364-0118)도 가능. 전날 22시 마감.",
         "booking_checked": [
           "타베로그"
         ],
@@ -706,7 +706,7 @@
           "hol": "closed"
         },
         "smoking": "금연",
-        "smoking_note": "가게 밖 흡연 공간만 있음",
+        "smoking_note": "가게 밖 흡연 공간만 있어요",
         "tabelog_url": "https://tabelog.com/osaka/A2701/A270101/27077650/",
         "tabelog_score": 3.9,
         "google_rating": 4.5,
@@ -844,7 +844,7 @@
         "reservation": "가능",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "전화(06-6346-5107) 예약. 타베로그 온라인 예약 없음.",
+        "booking_note": "전화(06-6346-5107) 예약. 타베로그 온라인 예약 없어요.",
         "booking_checked": [
           "타베로그",
           "핫페퍼"
@@ -977,7 +977,7 @@
         "reservation": "권장",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "전화(06-6346-5119) 예약. 타베로그 온라인 예약 없음.",
+        "booking_note": "전화(06-6346-5119) 예약. 타베로그 온라인 예약 없어요.",
         "booking_checked": [
           "타베로그",
           "핫페퍼"
@@ -2385,7 +2385,7 @@
           "sat": [],
           "sun": []
         },
-        "hours_note": "정리권 10:15부터 배부, 스프 소진 시 조기 종료. 공휴일 휴무, 부정기 휴무 있음",
+        "hours_note": "정리권 10:15부터 배부, 스프 소진 시 조기 종료. 공휴일 휴무, 부정기 휴무 있어요",
         "reservation": "불가",
         "booking_type": "현장방문",
         "booking_apps": [],
@@ -2718,7 +2718,7 @@
             "url": "https://tabelog.com/osaka/A2701/A270101/27067874/"
           }
         ],
-        "booking_note": "타베로그에서 코스(5,500~6,000엔) 온라인 예약 버튼 있음. 전화(06-6316-0826)도 가능.",
+        "booking_note": "타베로그에서 코스(5,500~6,000엔) 온라인 예약 버튼 있어요. 전화(06-6316-0826)도 가능.",
         "booking_checked": [
           "타베로그"
         ],
@@ -2901,7 +2901,7 @@
             "url": "https://tabelog.com/osaka/A2701/A270406/27001123/"
           }
         ],
-        "booking_note": "타베로그상 예약 가능(전화 06-6651-2311)이나 온라인 예약 버튼은 없음. 연락 없이 10분 이상 늦으면 취소 처리.",
+        "booking_note": "타베로그상 예약 가능(전화 06-6651-2311)이나 온라인 예약 버튼은 없어요. 연락 없이 10분 이상 늦으면 취소 처리.",
         "booking_checked": [
           "타베로그"
         ],
@@ -2929,7 +2929,7 @@
           ]
         },
         "smoking": "금연",
-        "smoking_note": "가게 밖 흡연 공간만 있음",
+        "smoking_note": "가게 밖 흡연 공간만 있어요",
         "tabelog_url": "https://tabelog.com/osaka/A2701/A270406/27001123/",
         "tabelog_score": 3.44,
         "google_rating": 3.9,
@@ -3020,7 +3020,7 @@
             "url": "https://maps.google.com/?cid=12697853774598797665"
           }
         ],
-        "tips": "요일마다 영업시간이 다름(화·수 휴무, 목은 점심만, 일은 저녁만). 예약 불가. 카드·교통IC·PayPay 등 결제 가능.",
+        "tips": "요일마다 영업시간이 달라요. 화·수요일은 쉬고 목요일은 쉬는 시간 없이 해요. 예약은 안 돼요. 카드·교통카드·PayPay 돼요.",
         "address_ja": "大阪府大阪市西成区太子1-11-10",
         "address_building": null,
         "station": "도부쓰엔마에역 도보 3분 / JR 신이마미야역 도보 5분",
@@ -3028,7 +3028,7 @@
         "geo": "google:ちとせ",
         "price_level": 1,
         "price_note": "1,000~2,000엔",
-        "hours": "월·금·토 11:30-14:30, 17:00-20:00 / 목 11:30-14:30 / 일 17:00-20:00",
+        "hours": "월·금·토·일 11:30-14:30, 17:00-20:00 / 목 11:30-20:00",
         "closed": "화·수",
         "hours_week": {
           "mon": [
@@ -3046,7 +3046,7 @@
           "thu": [
             [
               "11:30",
-              "14:30"
+              "20:00"
             ]
           ],
           "fri": [
@@ -3070,6 +3070,10 @@
             ]
           ],
           "sun": [
+            [
+              "11:30",
+              "14:30"
+            ],
             [
               "17:00",
               "20:00"
@@ -4254,7 +4258,7 @@
             ]
           ]
         },
-        "hours_note": "정기휴일 표기 없음. 2층 카페는 16시 30분 전에 주문해야 해요. 혼잡 시 판매 수량 제한. 전화는 일본 국내 무료번호(0120)라 해외 발신 불가할 수 있음",
+        "hours_note": "정기휴일 표기 없어요. 2층 카페는 16시 30분 전에 주문해야 해요. 혼잡 시 판매 수량 제한. 전화는 일본 국내 무료번호(0120)라 해외 발신 불가할 수 있어요",
         "notice": "2층 카페는 새해 초까지 쉬고 1층 치즈케이크 매장만 열어요(공식, 검색 결과로 확인). 연말 매장 시간은 확인하지 못했어요.",
         "reservation": "불가",
         "booking_type": "현장방문",
@@ -4735,7 +4739,7 @@
             "url": "https://tabelog.com/osaka/A2701/A270202/27001305/"
           }
         ],
-        "booking_note": "타베로그 네트예약 가능(코스별 예약 버튼). 당일 온라인 예약은 16시 마감, 이메일 확인 안 하면 취소될 수 있음. 전화 06-6214-8989.",
+        "booking_note": "타베로그 네트예약 가능(코스별 예약 버튼). 당일 온라인 예약은 16시 마감, 이메일 확인 안 하면 취소될 수 있어요. 전화 06-6214-8989.",
         "booking_checked": [
           "타베로그"
         ],
@@ -5068,7 +5072,7 @@
           "source": "https://tabelog.com/kr/osaka/A2701/A270202/27005758/dtlrvwlst/"
         },
         "smoking": "금연",
-        "smoking_note": "가게 밖 재떨이만 있음",
+        "smoking_note": "가게 밖 재떨이만 있어요",
         "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27005758/",
         "tabelog_score": 3.64,
         "google_rating": 3.8,
@@ -5599,7 +5603,7 @@
             "url": "https://go.takeme.com/api/redirect/concierge/shop-view?referrer=harijyu_honten&shopId=SR10004"
           }
         ],
-        "booking_note": "타베로그 네트예약 가능(코스별 예약 버튼). 공식 사이트에 TakeMe 예약 링크(본점·그릴 각각)와 ebica 좌석예약 링크도 있음. 전화 06-6211-7777.",
+        "booking_note": "타베로그 네트예약 가능(코스별 예약 버튼). 공식 사이트에 TakeMe 예약 링크(본점·그릴 각각)와 ebica 좌석예약 링크도 있어요. 전화 06-6211-7777.",
         "booking_checked": [
           "타베로그"
         ],
@@ -5634,7 +5638,7 @@
           "hol": "open"
         },
         "smoking": "분연",
-        "smoking_note": "좌석 금연, 별도 흡연 구역 있음",
+        "smoking_note": "좌석 금연, 별도 흡연 구역 있어요",
         "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27001250/",
         "tabelog_score": 3.56,
         "google_rating": 4.1,
@@ -5773,11 +5777,11 @@
           ],
           "sun": []
         },
-        "hours_note": "점심 영업 없음",
+        "hours_note": "점심 영업 없어요",
         "reservation": "필수",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "완전 예약제. 타베로그에 온라인 예약 버튼 없음, 전화 06-6211-0201(일본어). 외부 예약 서비스 링크도 확인되지 않음.",
+        "booking_note": "완전 예약제. 타베로그에 온라인 예약 버튼 없음, 전화 06-6211-0201(일본어). 외부 예약 서비스 링크도 확인되지 않아요.",
         "booking_checked": [
           "타베로그",
           "핫페퍼"
@@ -6778,7 +6782,7 @@
             ]
           ]
         },
-        "hours_note": "L.O. 22:30(닫기 1시간 전). 공휴일 12:00-23:30. 정기휴일 표기 없음",
+        "hours_note": "L.O. 22:30(닫기 1시간 전). 공휴일 12:00-23:30. 정기휴일 표기 없어요",
         "reservation": "불가",
         "booking_type": "현장방문",
         "booking_apps": [],
@@ -7704,7 +7708,7 @@
             "url": "https://tabelog.com/osaka/A2701/A270201/27000411/"
           }
         ],
-        "tips": "일요일 휴무. 2부제(토요일 3부제). 예약은 16시 이후 전화(090-8124-5536). 카드 불가.",
+        "tips": "수·일요일에 쉬어요. 예약은 16시 이후 전화(090-8124-5536). 그날 계산은 현금만 돼요.",
         "address_ja": "大阪府大阪市中央区心斎橋筋2-1-3",
         "address_building": null,
         "station": "신사이바시역 도보 4분",
@@ -7712,59 +7716,51 @@
         "geo": "google:尽誠",
         "price_level": 4,
         "price_note": "20,000~50,000엔 이상",
-        "hours": "17:00-23:00 (2부제, 토 16:00/18:00/20:30 3부제)",
-        "closed": "일",
+        "hours": "월·화·목·금·토 12:00-22:00",
+        "closed": "수·일요일",
         "hours_week": {
           "mon": [
             [
-              "17:00",
-              "23:00"
+              "12:00",
+              "22:00"
             ]
           ],
           "tue": [
             [
-              "17:00",
-              "23:00"
+              "12:00",
+              "22:00"
             ]
           ],
-          "wed": [
-            [
-              "17:00",
-              "23:00"
-            ]
-          ],
+          "wed": [],
           "thu": [
             [
-              "17:00",
-              "23:00"
+              "12:00",
+              "22:00"
             ]
           ],
           "fri": [
             [
-              "17:00",
-              "23:00"
+              "12:00",
+              "22:00"
             ]
           ],
           "sat": [
             [
-              "16:00",
-              "23:00"
+              "12:00",
+              "22:00"
             ]
           ],
           "sun": []
         },
-        "hours_note": "평일 2부제, 토요일 3부제(16:00/18:00/20:30 시작, 토 종료시각은 미표기라 23:00로 가정). 공휴일 영업(월요일 공휴일 제외). 전화는 16시 이후",
+        "hours_note": "타베로그 시간표 기준이에요. 예전 안내에는 저녁 2부제(토요일 3부제)로 나와 있으니 예약할 때 시각을 물어보세요.",
         "reservation": "필수",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "16시 이후 전화 예약(090-8124-5536). 온라인 예약 페이지 없음. 일본어 응대 위주.",
+        "booking_note": "16시 이후 전화 예약(090-8124-5536). 온라인 예약 페이지 없어요. 일본어 응대 위주.",
         "booking_checked": [
           "타베로그",
           "핫페퍼"
         ],
-        "closed_rule": {
-          "hol": "open"
-        },
         "smoking": "금연",
         "tabelog_url": "https://tabelog.com/osaka/A2701/A270201/27000411/",
         "tabelog_score": 4.23,
@@ -7903,7 +7899,7 @@
         "reservation": "권장",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "타베로그상 예약 가능이나 온라인 예약 버튼 없음. 전화 06-6245-4129.",
+        "booking_note": "타베로그상 예약 가능이나 온라인 예약 버튼 없어요. 전화 06-6245-4129.",
         "booking_checked": [
           "타베로그",
           "핫페퍼"
@@ -8218,7 +8214,6 @@
           "hol": "closed"
         },
         "wait": {
-          "level": 2,
           "estimate": "예약이 2주 뒤까지 찼다는 후기가 있어요 · 완전 교체제라 정각까지 가게 앞에서 기다려요",
           "basis": "타베로그 후기 2026-11 '예약은 2주 후까지 다 차 있습니다', 2026-09 '완전 교체제로 인해, 정각까지 가게 앞에서 기다려야 합니다'",
           "source": "https://tabelog.com/kr/osaka/A2701/A270201/27134224/dtlrvwlst/"
@@ -8567,7 +8562,7 @@
         "reservation": "가능",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "타베로그상 예약 가능이나 온라인 예약 버튼 없음. 전화 06-6632-3765.",
+        "booking_note": "타베로그상 예약 가능이나 온라인 예약 버튼 없어요. 전화 06-6632-3765.",
         "booking_checked": [
           "타베로그",
           "핫페퍼"
@@ -9045,7 +9040,7 @@
         "reservation": "권장",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "1~3인은 당일 예약만, 4인 이상은 다음 달까지 예약 가능(2023년 11월~). 전화 090-2592-9687(월·수 제외). 온라인 예약 없음.",
+        "booking_note": "1~3인은 당일 예약만, 4인 이상은 다음 달까지 예약 가능(2023년 11월~). 전화 090-2592-9687(월·수 제외). 온라인 예약 없어요.",
         "booking_checked": [
           "타베로그",
           "핫페퍼"
@@ -10143,7 +10138,7 @@
             ]
           ]
         },
-        "hours_note": "공휴일 11:00-21:30. 정기휴일 표기 없음",
+        "hours_note": "공휴일 11:00-21:30. 정기휴일 표기 없어요",
         "reservation": "불가",
         "booking_type": "현장방문",
         "booking_apps": [],
@@ -10616,7 +10611,7 @@
         "reservation": "가능",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "디너만 예약 가능(타베로그). 온라인 예약 버튼은 확인되지 않음. 점심은 현장 줄서기.",
+        "booking_note": "디너만 예약 가능(타베로그). 온라인 예약 버튼은 확인되지 않아요. 점심은 현장 줄서기.",
         "booking_checked": [
           "타베로그",
           "핫페퍼"
@@ -11284,7 +11279,7 @@
         "reservation": "필수",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "예약제, 전화(06-6443-9135). 타베로그 온라인 예약 없음.",
+        "booking_note": "예약제, 전화(06-6443-9135). 타베로그 온라인 예약 없어요.",
         "booking_checked": [
           "타베로그",
           "핫페퍼"
@@ -12379,7 +12374,7 @@
             ]
           ]
         },
-        "hours_note": "L.O. 21:30. 부정기 휴무 있음. 당일 예약은 전화만, 코스는 전날까지 예약",
+        "hours_note": "L.O. 21:30. 부정기 휴무 있어요. 당일 예약은 전화만, 코스는 전날까지 예약",
         "reservation": "권장",
         "booking_type": "앱예약",
         "booking_apps": [
@@ -12388,7 +12383,7 @@
             "url": "https://tabelog.com/osaka/A2701/A270103/27000671/"
           }
         ],
-        "booking_note": "타베로그에서 코스(5,500엔~) 온라인 예약 버튼 있음. 전날까지 예약, 당일은 전화(06-6357-7934)만.",
+        "booking_note": "타베로그에서 코스(5,500엔~) 온라인 예약 버튼 있어요. 전날까지 예약, 당일은 전화(06-6357-7934)만.",
         "booking_checked": [
           "타베로그"
         ],
@@ -12571,7 +12566,7 @@
         "reservation": "가능",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "전화(06-6356-2239) 예약, 점심·저녁 각 2팀 한정. 타베로그 온라인 예약 없음.",
+        "booking_note": "전화(06-6356-2239) 예약, 점심·저녁 각 2팀 한정. 타베로그 온라인 예약 없어요.",
         "booking_checked": [
           "타베로그",
           "핫페퍼"
@@ -12638,7 +12633,7 @@
           ]
         },
         "smoking": "금연",
-        "smoking_note": "가게 밖에 흡연 장소 있음",
+        "smoking_note": "가게 밖에 흡연 장소 있어요",
         "tabelog_url": "https://tabelog.com/osaka/A2701/A270103/27040987/",
         "tabelog_score": 3.72,
         "google_rating": 4.5,
@@ -12790,7 +12785,7 @@
         "reservation": "가능",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "전화(06-6353-7224) 예약. 타베로그 온라인 예약 없음.",
+        "booking_note": "전화(06-6353-7224) 예약. 타베로그 온라인 예약 없어요.",
         "booking_checked": [
           "타베로그",
           "핫페퍼"
@@ -12945,7 +12940,7 @@
             "url": "https://tabelog.com/osaka/A2701/A270108/27093282/"
           }
         ],
-        "booking_note": "타베로그에서 코스(16,000~23,000엔) 온라인 예약 버튼 있음. 전날 취소 50%.",
+        "booking_note": "타베로그에서 코스(16,000~23,000엔) 온라인 예약 버튼 있어요. 전날 취소 50%.",
         "booking_checked": [
           "타베로그"
         ],
@@ -13285,7 +13280,7 @@
             "url": "https://tabelog.com/osaka/A2701/A270108/27001234/"
           }
         ],
-        "booking_note": "타베로그에서 '2드링크 오마카세 코스'(9,000엔, 2~4명) 온라인 예약 버튼 있음. 전화(06-6455-7270)도 가능.",
+        "booking_note": "타베로그에서 '2드링크 오마카세 코스'(9,000엔, 2~4명) 온라인 예약 버튼 있어요. 전화(06-6455-7270)도 가능.",
         "booking_checked": [
           "타베로그"
         ],
@@ -13910,7 +13905,7 @@
             ]
           ]
         },
-        "hours_note": "L.O. 19:30. 타베로그에 전화번호 없음",
+        "hours_note": "L.O. 19:30. 타베로그에 전화번호 없어요",
         "reservation": "불가",
         "booking_type": "현장방문",
         "booking_apps": [],
@@ -15808,7 +15803,7 @@
           ]
         },
         "smoking": "금연",
-        "smoking_note": "가게 밖에 흡연소 있음",
+        "smoking_note": "가게 밖에 흡연소 있어요",
         "tabelog_url": "https://tabelog.com/osaka/A2701/A270402/27085855/",
         "tabelog_score": 3.57,
         "google_rating": 4.5,
@@ -16260,7 +16255,7 @@
             ]
           ]
         },
-        "hours_note": "공휴일은 점심만. 저녁 L.O. 20:45, 품절 시 종료. 타베로그에 전화번호 없음",
+        "hours_note": "공휴일은 점심만. 저녁 L.O. 20:45, 품절 시 종료. 타베로그에 전화번호 없어요",
         "reservation": "불가",
         "booking_type": "현장방문",
         "booking_apps": [],
@@ -16879,7 +16874,7 @@
           "hol": "closed"
         },
         "smoking": "금연",
-        "smoking_note": "가게 밖에 흡연 공간 있음",
+        "smoking_note": "가게 밖에 흡연 공간 있어요",
         "tabelog_url": "https://tabelog.com/osaka/A2701/A270104/27011721/",
         "tabelog_score": 3.66,
         "google_rating": 4.5,
@@ -18150,7 +18145,7 @@
         "reservation": "가능",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "온라인 예약 없음. 전화(06-6231-7181)로 예약·테이크아웃 주문. 지방 배송은 공식 사이트 쇼핑몰.",
+        "booking_note": "온라인 예약 없어요. 전화(06-6231-7181)로 예약·테이크아웃 주문. 지방 배송은 공식 사이트 쇼핑몰.",
         "booking_checked": [
           "타베로그"
         ],
@@ -18998,7 +18993,7 @@
             "url": "https://tabelog.com/osaka/A2701/A270302/27009857/"
           }
         ],
-        "booking_note": "타베로그 네트예약(빈자리 확인 캘린더) 있음. 게 시즌(11월 해금~겨울)·연말 연회철엔 미리 예약.",
+        "booking_note": "타베로그 네트예약(빈자리 확인 캘린더) 있어요. 게 시즌(11월 해금~겨울)·연말 연회철엔 미리 예약.",
         "booking_checked": [
           "타베로그"
         ],
@@ -19153,7 +19148,7 @@
             "url": "https://tabelog.com/osaka/A2701/A270107/27134873/"
           }
         ],
-        "booking_note": "완전 예약제·코스 전용. 타베로그 인터넷 예약, 전화, 인스타그램 DM으로 예약할 수 있고 당일 예약석도 매일 열린다.",
+        "booking_note": "완전 예약제·코스 전용. 타베로그 인터넷 예약, 전화, 인스타그램 DM으로 예약할 수 있고 당일 예약석도 매일 열려요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -19710,7 +19705,7 @@
           ],
           "sun": []
         },
-        "hours_note": "18:00·20:45 일괄 시작, 끝나는 시각은 안내 없음 / 월·화·수·목·금·토요일 영업시간은 구글 지도 기준(2026-11-22)",
+        "hours_note": "18:00·20:45 일괄 시작, 끝나는 시각은 안내 없어요 / 월·화·수·목·금·토요일 영업시간은 구글 지도 기준(2026-11-22)",
         "notice": "연말연시 휴무 2026-12-31~2027-01-05 (1월 6일부터 영업)",
         "reservation": "권장",
         "booking_type": "앱예약",
@@ -19720,13 +19715,12 @@
             "url": "https://omakase.in/ja/r/rz109233"
           }
         ],
-        "booking_note": "예약 전용 전화 080-8502-1187(대표 06-6341-3177). 웹이 만석이어도 1인은 자리가 날 때가 있다. 취소료 7~4일 전 30%, 3~2일 전 50%, 전날·당일 100%.",
+        "booking_note": "예약 전용 전화 080-8502-1187(대표 06-6341-3177). 웹이 만석이어도 1인은 자리가 날 때가 있어요. 취소료 7~4일 전 30%, 3~2일 전 50%, 전날·당일 100%.",
         "booking_checked": [
           "타베로그"
         ],
         "phone_booking": true,
         "wait": {
-          "level": 2,
           "estimate": "예약이 쉽지 않은 가게예요 · 20시 45분이나 토요일 늦은 시간은 비교적 잡기 쉽대요",
           "best_time": "20시 45분 예약, 토요일 늦은 시간",
           "basis": "타베로그 후기 2026-10 '예약은 쉽지 않지만 토요일 늦은 시간은 비교적 예약하기 쉬운 가게입니다', 2026-10 '20시 45분 예약은 비교적 쉽게 가능하다고 하니'",
@@ -20114,7 +20108,7 @@
         "reservation": "필수",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "완전 예약제. 생선을 못 먹거나 갑각류 알레르기가 있으면 방문 불가, 알레르기·못 먹는 음식이 많아도 거절될 수 있다. 어린이 동반 자제.",
+        "booking_note": "완전 예약제. 생선을 못 먹거나 갑각류 알레르기가 있으면 방문 불가, 알레르기·못 먹는 음식이 많아도 거절될 수 있어요. 어린이 동반 자제.",
         "booking_checked": [
           "타베로그"
         ],
@@ -20416,7 +20410,7 @@
         "reservation": "불가",
         "booking_type": "현장방문",
         "booking_apps": [],
-        "booking_note": "자리만 예약은 안 되고, 스페셜 애프터눈 티와 영국식 아침식사만 전화(10:00~20:00)로 예약 가능. 예약 시간 15분이 지나면 자동 취소된다.",
+        "booking_note": "자리만 예약은 안 되고, 스페셜 애프터눈 티와 영국식 아침식사만 전화(10:00~20:00)로 예약 가능. 예약 시간 15분이 지나면 자동 취소돼요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -20752,7 +20746,7 @@
             "url": null
           }
         ],
-        "tips": "자릿세 660엔이 붙어요. 월·화·일요일은 쉬니 일정 짤 때 확인하세요.",
+        "tips": "자릿세 660엔이 붙어요. 일요일은 쉬어요.",
         "address_ja": "大阪府大阪市北区曽根崎新地1-6-27",
         "address_building": "ジェイプライド北新地3rdビル 2F",
         "station": "기타신치역 도보 4분",
@@ -20760,11 +20754,21 @@
         "geo": "google:食堂 燈 あかり",
         "price_level": 3,
         "price_note": "저녁 6,000~7,999엔 (타베로그), 자릿세 660엔",
-        "hours": "수~금 18:00-24:00, 토 18:00-23:00",
-        "closed": "월·화·일요일",
+        "hours": "월~금 18:00-24:00, 토 18:00-23:00",
+        "closed": "일요일",
         "hours_week": {
-          "mon": [],
-          "tue": [],
+          "mon": [
+            [
+              "18:00",
+              "24:00"
+            ]
+          ],
+          "tue": [
+            [
+              "18:00",
+              "24:00"
+            ]
+          ],
           "wed": [
             [
               "18:00",
@@ -20934,7 +20938,7 @@
         "reservation": "권장",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "예약 시 연락 가능한 전화번호가 꼭 있어야 하고, 해외 손님은 일본어 가능한 사람을 통해 예약해야 한다.",
+        "booking_note": "예약 시 연락 가능한 전화번호가 꼭 있어야 하고, 해외 손님은 일본어 가능한 사람을 통해 예약해야 해요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -21073,7 +21077,7 @@
         "reservation": "가능",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "전날까지 하는 예약은 2인 이상, 18:00 또는 18:30 입장만 가능. 당일 건이 아니면 18~20시 사이 전화는 피해 달라고 한다.",
+        "booking_note": "전날까지 하는 예약은 2인 이상, 18:00 또는 18:30 입장만 가능. 당일 건이 아니면 18~20시 사이 전화는 피해 달라고 해요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -21210,7 +21214,7 @@
         "reservation": "가능",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "단골 손님 위주로 여는 날도 있다는 후기가 있으니 전화로 미리 확인하는 게 좋다.",
+        "booking_note": "단골 손님 위주로 여는 날도 있다는 후기가 있으니 전화로 미리 확인하는 게 좋아요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -21514,7 +21518,7 @@
             "url": "https://tabelog.com/osaka/A2701/A270101/27101683/"
           }
         ],
-        "booking_note": "인터넷 예약이 만석이어도 전화하면 자리가 있을 수 있다. 오마카세 코스는 미리 전화 문의 필요.",
+        "booking_note": "인터넷 예약이 만석이어도 전화하면 자리가 있을 수 있어요. 오마카세 코스는 미리 전화 문의 필요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -21541,7 +21545,6 @@
           "sun": []
         },
         "wait": {
-          "level": 3,
           "estimate": "예약 없이는 어려워요 · 늘 만석이고 주말 예약은 1~2개월 걸린대요",
           "queue_system": "예약이 꼭 필요하대요",
           "basis": "타베로그 후기 2026-10 '18시 30분에 예약했습니다. 4인용 테이블이 3개와 카운터석이 8개 있었습니다. 만석이었습니다', 2026-09 '가게 안은 역시 만석입니다', 2026-08 '연결되더라도 카운터는 만석이고 테이블 자리만 비어 있는 경우가 많았습니다', 2026-07 '예약은 필수입니다'",
@@ -21694,7 +21697,7 @@
         },
         "wait": null,
         "smoking": "분연",
-        "smoking_note": "별도 흡연 구역 있음",
+        "smoking_note": "별도 흡연 구역 있어요",
         "tabelog_url": "https://tabelog.com/osaka/A2701/A270101/27042091/",
         "tabelog_score": 3.64,
         "google_rating": 4.8,
@@ -21826,7 +21829,7 @@
         "reservation": "가능",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "예약하면 가게에서 확인 전화가 온다. 전날 취소나 전날·당일 인원·시간 변경은 50% 취소료.",
+        "booking_note": "예약하면 가게에서 확인 전화가 와요. 전날 취소나 전날·당일 인원·시간 변경은 50% 취소료.",
         "booking_checked": [
           "타베로그"
         ],
@@ -21836,7 +21839,7 @@
         },
         "wait": null,
         "smoking": "흡연가능",
-        "smoking_note": "좌석 흡연 가능, 날에 따라 금연인 경우도 있음",
+        "smoking_note": "좌석 흡연 가능, 날에 따라 금연인 경우도 있어요",
         "tabelog_url": "https://tabelog.com/osaka/A2701/A270101/27042412/",
         "tabelog_score": 3.59,
         "google_rating": 4.5,
@@ -21968,7 +21971,7 @@
             "url": "https://omakase.in/en/r/dl860220"
           }
         ],
-        "booking_note": "OMAKASE에서 24시간 예약할 수 있다.",
+        "booking_note": "OMAKASE에서 24시간 예약할 수 있어요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -22746,7 +22749,7 @@
             "url": "https://www.tablecheck.com/ko/shops/oimatsu-miyamoto/reserve"
           }
         ],
-        "booking_note": "전화 예약은 받지 않고 TableCheck로만 예약한다. 취소 수수료는 7일 전부터 발생한다.",
+        "booking_note": "전화 예약은 받지 않고 TableCheck로만 예약해요. 취소 수수료는 7일 전부터 발생해요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -22899,7 +22902,7 @@
             ]
           ]
         },
-        "hours_note": "15:00·17:00·20:00 일제 시작, 종료 시각 안내 없음 / 월·화·수·목·금·토·일요일 영업시간은 구글 지도 기준(2026-11-22)",
+        "hours_note": "15:00·17:00·20:00 일제 시작, 종료 시각 안내 없어요 / 월·화·수·목·금·토·일요일 영업시간은 구글 지도 기준(2026-11-22)",
         "notice": null,
         "reservation": "필수",
         "booking_type": "앱예약",
@@ -23369,7 +23372,7 @@
         "reservation": "불가",
         "booking_type": "현장방문",
         "booking_apps": [],
-        "booking_note": "가게 공지상 온라인·전화 예약은 받지 않는다. 다만 타베로그 표기는 '예약 가능'이고 2026년 후기 중 예약하고 방문했다는 글도 있어, 방문 전 확인이 필요하다.",
+        "booking_note": "가게 공지상 온라인·전화 예약은 받지 않아요. 다만 타베로그 표기는 '예약 가능'이고 2026년 후기 중 예약하고 방문했다는 글도 있어, 방문 전 확인이 필요해요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -23864,7 +23867,7 @@
             "url": "https://tabelog.com/osaka/A2701/A270103/27060666/"
           }
         ],
-        "booking_note": "코스 예약은 2인부터, 6인 이상은 코스만 가능. 평일 점심 세트는 예약을 받지 않는다.",
+        "booking_note": "코스 예약은 2인부터, 6인 이상은 코스만 가능. 평일 점심 세트는 예약을 받지 않아요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -24311,7 +24314,7 @@
         "reservation": "가능",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "예약 시 날짜·인원·소바 종류(2:8, 10:0, 아라비키, 굵은 면)·이름·연락처를 알려야 한다. 피크 시간에는 전화 연결이 어렵다.",
+        "booking_note": "예약 시 날짜·인원·소바 종류(2:8, 10:0, 아라비키, 굵은 면)·이름·연락처를 알려야 해요. 피크 시간에는 전화 연결이 어려워요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -24592,7 +24595,7 @@
             "url": "https://tabelog.com/osaka/A2701/A270106/27092595/"
           }
         ],
-        "booking_note": "타베로그에서 셰프 추천 코스(6,820엔) 예약 가능. 전화 예약은 13~22시 접수(영업 중엔 연결이 어려워 낮 시간 추천). 기타하마·니시텐마·텐마바시에 자매점이 있다.",
+        "booking_note": "타베로그에서 셰프 추천 코스(6,820엔) 예약 가능. 전화 예약은 13~22시 접수(영업 중엔 연결이 어려워 낮 시간 추천). 기타하마·니시텐마·텐마바시에 자매점이 있어요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -24793,7 +24796,7 @@
             "url": "https://restaurant.ikyu.com/102473"
           }
         ],
-        "booking_note": "완전 예약제. 공식 사이트의 온라인 예약 또는 전화로 예약한다.",
+        "booking_note": "완전 예약제. 공식 사이트의 온라인 예약 또는 전화로 예약해요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -25241,7 +25244,7 @@
         },
         "wait": null,
         "smoking": "금연",
-        "smoking_note": "건물 내 전용 흡연실 있음",
+        "smoking_note": "건물 내 전용 흡연실 있어요",
         "tabelog_url": "https://tabelog.com/osaka/A2701/A270102/27142187/",
         "tabelog_score": 3.78,
         "google_rating": 4.6,
@@ -25379,7 +25382,7 @@
         "reservation": "권장",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "영업 중에는 전화를 받지 않으니 영업시간 외에 전화할 것. 예약이 무척 어렵다는 후기가 많다.",
+        "booking_note": "영업 중에는 전화를 받지 않으니 영업시간 외에 전화하세요. 예약이 무척 어렵다는 후기가 많아요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -25388,7 +25391,6 @@
           "hol": "closed"
         },
         "wait": {
-          "level": 3,
           "estimate": "이미 예약해 둔 손님만 다음 예약을 잡을 수 있대요 · 취소가 나와서 갔다는 후기가 있어요",
           "basis": "타베로그 후기 2026-09 '기존 예약이 있는 사람만 다음 예약을 할 수 있는 것은 어쩔 수 없지만', 2026-09 '예약이 불가능한 인기 가게입니다', 2026-04 '취소가 나왔다고 해서 급히 일정을 변경하고'",
           "source": "https://tabelog.com/kr/osaka/A2701/A270106/27001808/dtlrvwlst/"
@@ -25535,7 +25537,7 @@
         "reservation": "불가",
         "booking_type": "현장방문",
         "booking_apps": [],
-        "booking_note": "좌석 예약은 안 되지만 케이크 예약은 가능하다.",
+        "booking_note": "좌석 예약은 안 되지만 케이크 예약은 가능해요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -25705,7 +25707,7 @@
             "url": "https://www.tablecheck.com/ko/shops/katsuhana/reserve"
           }
         ],
-        "booking_note": "점심·저녁 모두 TableCheck로 예약(60분제). 테이블은 2~4명, 전화는 영업시간 외에도 받는다.",
+        "booking_note": "점심·저녁 모두 TableCheck로 예약(60분제). 테이블은 2~4명, 전화는 영업시간 외에도 받아요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -26331,7 +26333,7 @@
         "reservation": "권장",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "전화 예약은 13:00~16:00에 받고, 2개월 앞까지 예약할 수 있다.",
+        "booking_note": "전화 예약은 13:00~16:00에 받고, 2개월 앞까지 예약할 수 있어요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -27025,7 +27027,7 @@
         "reservation": "가능",
         "booking_type": "현장방문",
         "booking_apps": [],
-        "booking_note": "전화번호가 공개되지 않아 전화 예약은 어렵다. 예약은 공식 인스타그램(@minato.tonkatsu) 안내를 따르고, 보통은 가서 줄을 선다(평일 오후에도 대기 손님이 있다는 후기).",
+        "booking_note": "전화번호가 공개되지 않아 전화 예약은 어려워요. 예약은 공식 인스타그램(@minato.tonkatsu) 안내를 따르고, 보통은 가서 줄을 선다(평일 오후에도 대기 손님이 있다는 후기).",
         "booking_checked": [
           "타베로그"
         ],
@@ -27173,7 +27175,7 @@
         "reservation": "가능",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "전화(일본어)로 예약. 후기에서도 예약을 권한다.",
+        "booking_note": "전화(일본어)로 예약. 후기에서도 예약을 권해요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -27314,7 +27316,7 @@
             "url": "https://www.tablecheck.com/ko/shops/sakamoto-sushi/reserve"
           }
         ],
-        "booking_note": "완전예약제로 TableCheck에서 예약하며, 카드 등록은 보증용이고 결제는 당일 가게에서 한다.",
+        "booking_note": "완전예약제로 TableCheck에서 예약하며, 카드 등록은 보증용이고 결제는 당일 가게에서 해요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -27457,7 +27459,7 @@
         "reservation": "필수",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "완전예약제. 단골 위주로 돌아가 예약이 매우 어렵다는 후기가 많다.",
+        "booking_note": "완전예약제. 단골 위주로 돌아가 예약이 매우 어렵다는 후기가 많아요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -27789,7 +27791,7 @@
             "url": "https://www.tablecheck.com/ko/shops/tonkatsu-fujii/reserve"
           }
         ],
-        "booking_note": "매월 10일 22시에 다음 달 예약이 열린다. 전화 예약 불가, 최대 4명. 연락 없이 10분 넘게 늦으면 취소될 수 있고 24시간 전부터 취소료가 붙는다.",
+        "booking_note": "매월 10일 22시에 다음 달 예약이 열려요. 전화 예약 불가, 최대 4명. 연락 없이 10분 넘게 늦으면 취소될 수 있고 24시간 전부터 취소료가 붙어요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -27937,13 +27939,12 @@
         "reservation": "가능",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "거의 코스 요리만 제공한다.",
+        "booking_note": "거의 코스 요리만 제공해요.",
         "booking_checked": [
           "타베로그"
         ],
         "phone_booking": true,
         "wait": {
-          "level": 3,
           "estimate": "완전 예약제라 줄은 없지만, 신규 예약은 몇 년을 기다린대요",
           "basis": "타베로그 후기 2026-11 '가게 안은 예약 손님으로 만석이었습니다', 2026-11 '여기는 신규 예약이 몇 년을 기다려야 할 정도로', 2026-12 '완전 예약제 야키니쿠 전문점입니다'",
           "source": "https://tabelog.com/kr/osaka/A2701/A270201/27119987/dtlrvwlst/"
@@ -28235,7 +28236,7 @@
         "phone_booking": true,
         "wait": null,
         "smoking": "금연",
-        "smoking_note": "가게 밖에 흡연 공간 있음",
+        "smoking_note": "가게 밖에 흡연 공간 있어요",
         "tabelog_url": "https://tabelog.com/osaka/A2701/A270201/27135982/",
         "tabelog_score": 3.77,
         "google_rating": 4.8,
@@ -28397,7 +28398,7 @@
             "url": "https://omakase.in/ja/r/ui829172"
           }
         ],
-        "booking_note": "예약은 OMAKASE로만 받고 전화 예약은 일절 받지 않는다. OMAKASE 계정을 만든 뒤 캘린더에서 빈자리를 확인해 예약한다.",
+        "booking_note": "예약은 OMAKASE로만 받고 전화 예약은 일절 받지 않아요. OMAKASE 계정을 만든 뒤 캘린더에서 빈자리를 확인해 예약해요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -28778,7 +28779,7 @@
         "reservation": "가능",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "온라인 예약은 받지 않고 가게에 직접 전화(일본어)해야 한다.",
+        "booking_note": "온라인 예약은 받지 않고 가게에 직접 전화(일본어)해야 해요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -28957,7 +28958,7 @@
             "url": "https://www.tablecheck.com/ko/shops/kamigatarainbow/reserve"
           }
         ],
-        "booking_note": "TableCheck 예약은 매주 금요일 0시에 다음 토~금요일분이 열린다. 1인 500엔 예약 수수료(환불 불가)가 있고 좌석 확정이 아닌 우선 안내 방식이며, 전화 예약은 받지 않는다.",
+        "booking_note": "TableCheck 예약은 매주 금요일 0시에 다음 토~금요일분이 열려요. 1인 500엔 예약 수수료(환불 불가)가 있고 좌석 확정이 아닌 우선 안내 방식이며, 전화 예약은 받지 않아요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -29266,7 +29267,7 @@
         "reservation": "필수",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "완전예약제로 전화(일본어)로만 예약한다. 취소는 2일 전까지 연락해야 한다.",
+        "booking_note": "완전예약제로 전화(일본어)로만 예약해요. 취소는 2일 전까지 연락해야 해요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -29569,7 +29570,7 @@
         "reservation": "불가",
         "booking_type": "현장방문",
         "booking_apps": [],
-        "booking_note": "당일 아침 8:30부터 가게 앞에서 명단 기입(점심 60명·저녁 40명 한정). 저녁은 당일 전화로 남은 자리를 확인하고 들어간 후기도 있다.",
+        "booking_note": "당일 아침 8:30부터 가게 앞에서 명단 기입(점심 60명·저녁 40명 한정). 저녁은 당일 전화로 남은 자리를 확인하고 들어간 후기도 있어요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -29745,7 +29746,7 @@
         "reservation": "필수",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "매월 1일에 최대 3개월 뒤까지 예약이 열리고, 전날까지 전화(일본어)로 예약해야 한다. 취소도 전날까지.",
+        "booking_note": "매월 1일에 최대 3개월 뒤까지 예약이 열리고, 전날까지 전화(일본어)로 예약해야 해요. 취소도 전날까지.",
         "booking_checked": [
           "타베로그"
         ],
@@ -29778,7 +29779,7 @@
         },
         "wait": null,
         "smoking": "금연",
-        "smoking_note": "현관 앞에 재떨이 있음",
+        "smoking_note": "현관 앞에 재떨이 있어요",
         "tabelog_url": "https://tabelog.com/osaka/A2706/A270602/27017728/",
         "tabelog_score": 4.14,
         "google_rating": 4.5,
@@ -30296,7 +30297,7 @@
         "reservation": "가능",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "점심은 원칙적으로 예약 불가(6,800엔 코스만 12:30부터 예약 가능). 저녁 예약 취소·인원 감소 시 1인 5,000엔의 취소료가 있다.",
+        "booking_note": "점심은 원칙적으로 예약 불가(6,800엔 코스만 12:30부터 예약 가능). 저녁 예약 취소·인원 감소 시 1인 5,000엔의 취소료가 있어요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -30785,7 +30786,7 @@
             "url": null
           }
         ],
-        "tips": "술을 마시지 않는 손님은 방문을 삼가 달라는 안내가 있으니 한잔할 생각으로 갈 것. 카드(VISA·Master·JCB) 결제 가능.",
+        "tips": "술을 마시지 않는 손님은 방문을 삼가 달라는 안내가 있으니 한잔할 생각으로 가세요. 카드(VISA·Master·JCB) 결제 가능.",
         "address_ja": "大阪府大阪市中央区谷町6-18-6",
         "address_building": null,
         "station": "마쓰야마치역 약 170m",
@@ -30874,7 +30875,7 @@
         },
         "wait": null,
         "smoking": "금연",
-        "smoking_note": "가게 안은 전면 금연, 안뜰에 흡연 공간 있음",
+        "smoking_note": "가게 안은 전면 금연, 안뜰에 흡연 공간 있어요",
         "tabelog_url": "https://tabelog.com/osaka/A2701/A270204/27110474/",
         "tabelog_score": 3.5,
         "google_rating": 3.9,
@@ -31041,7 +31042,7 @@
             ]
           ]
         },
-        "hours_note": "점심 L.O. 13:30, 저녁 L.O. 19:30 / 부정기 휴무일 있음",
+        "hours_note": "점심 L.O. 13:30, 저녁 L.O. 19:30 / 부정기 휴무일 있어요",
         "notice": null,
         "reservation": "권장",
         "booking_type": "앱예약",
@@ -31051,7 +31052,7 @@
             "url": "https://tabelog.com/osaka/A2701/A270101/27000702/"
           }
         ],
-        "booking_note": "타베로그에서 코스를 골라 바로 예약할 수 있다.",
+        "booking_note": "타베로그에서 코스를 골라 바로 예약할 수 있어요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -31190,7 +31191,7 @@
             "url": "https://www.gcv.osaka/shops/sugata"
           }
         ],
-        "booking_note": "GRAND CHEFS' VALLEY 공식 사이트의 예약 캘린더에서 빈자리를 확인한다(2026년 11월은 전일 만석). 한정 이벤트·특별 코스는 비정기적으로 열린다.",
+        "booking_note": "GRAND CHEFS' VALLEY 공식 사이트의 예약 캘린더에서 빈자리를 확인한다(2026년 11월은 전일 만석). 한정 이벤트·특별 코스는 비정기적으로 열려요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -31342,7 +31343,7 @@
             "url": "https://yoyaku.toreta.in/goichidoyama/"
           }
         ],
-        "booking_note": "토레타 웹 예약은 도야마점 전용. 변경·취소는 전화로만 받고, 연락 없이 15분 넘게 늦으면 대기 손님이 먼저 들어갈 수 있다.",
+        "booking_note": "토레타 웹 예약은 도야마점 전용. 변경·취소는 전화로만 받고, 연락 없이 15분 넘게 늦으면 대기 손님이 먼저 들어갈 수 있어요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -31519,7 +31520,7 @@
         "reservation": "가능",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "전화는 일본어 응대만 될 수 있다.",
+        "booking_note": "전화는 일본어 응대만 될 수 있어요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -32097,7 +32098,7 @@
             "url": "https://www.tablecheck.com/ko/shops/kyomachibori-nakamura/reserve"
           }
         ],
-        "booking_note": "완전 예약제, TableCheck로만 예약한다. 예약 시 카드 등록이 필요하고 24시간 전부터 취소 수수료가 붙는다.",
+        "booking_note": "완전 예약제, TableCheck로만 예약해요. 예약 시 카드 등록이 필요하고 24시간 전부터 취소 수수료가 붙어요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -32603,7 +32604,7 @@
             "url": "https://tabelog.com/osaka/A2701/A270102/27081431/"
           }
         ],
-        "booking_note": "타베로그에서 코스를 바로 예약할 수 있다.",
+        "booking_note": "타베로그에서 코스를 바로 예약할 수 있어요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -32689,7 +32690,7 @@
             "url": "https://tabelog.com/osaka/A2701/A270105/27060726/"
           }
         ],
-        "tips": "카드·전자화폐·QR 모두 안 되니 현금을 챙길 것. 카운터 8석·테이블 8석.",
+        "tips": "카드·전자화폐·QR 모두 안 되니 현금을 챙기세요. 카운터 8석·테이블 8석.",
         "address_ja": "大阪府大阪市西区立売堀3-5-20",
         "address_building": null,
         "station": "아와자역 도보 약 5분",
@@ -32903,7 +32904,7 @@
         "reservation": "권장",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "좌석이 10석(카운터 6·테이블 4)뿐이라 미리 예약하는 것이 좋다.",
+        "booking_note": "좌석이 10석(카운터 6·테이블 4)뿐이라 미리 예약하는 것이 좋아요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -33420,7 +33421,7 @@
             "url": "https://tabelog.com/osaka/A2701/A270201/27135751/"
           }
         ],
-        "booking_note": "온라인에 자리가 없어도 전화하면 가능할 수 있다. 4명 이하는 당일, 5명 이상은 3일 전부터 취소 시 요리값 100% 취소료.",
+        "booking_note": "온라인에 자리가 없어도 전화하면 가능할 수 있어요. 4명 이하는 당일, 5명 이상은 3일 전부터 취소 시 요리값 100% 취소료.",
         "booking_checked": [
           "타베로그"
         ],
@@ -34081,7 +34082,7 @@
             "url": "https://tabelog.com/osaka/A2701/A270103/27113956/"
           }
         ],
-        "booking_note": "1부 17:30·2부 20:15 일제 시작, 코스 1~4명. 11월 초~1월 초는 가노 대게 코스. 알레르기가 있으면 예약을 삼가 달라는 안내가 있다.",
+        "booking_note": "1부 17:30·2부 20:15 일제 시작, 코스 1~4명. 11월 초~1월 초는 가노 대게 코스. 알레르기가 있으면 예약을 삼가 달라는 안내가 있어요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -34332,7 +34333,7 @@
           ]
         },
         "hours_note": "재료 소진 시 종료",
-        "notice": "2026년 가을 후기 기준 튀김(덴푸라) 메뉴는 제공하지 않음",
+        "notice": "2026년 가을 후기 기준 튀김(덴푸라) 메뉴는 제공하지 않아요",
         "reservation": "불가",
         "booking_type": "현장방문",
         "booking_apps": [],
@@ -34484,7 +34485,7 @@
         "reservation": "가능",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "전화 예약 가능하지만 영업 중에는 연락을 피해 달라는 안내가 있다. 무단 취소 시 코스 요금을 청구한다.",
+        "booking_note": "전화 예약 가능하지만 영업 중에는 연락을 피해 달라는 안내가 있어요. 무단 취소 시 코스 요금을 청구해요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -34703,7 +34704,7 @@
             "url": "https://tabelog.com/osaka/A2701/A270103/27114882/"
           }
         ],
-        "tips": "1부 18:00·2부 20:30에 모두 함께 시작하니 늦지 말 것. 카드 결제 가능.",
+        "tips": "1부 18:00·2부 20:30에 모두 함께 시작하니 늦지 마세요. 카드 결제 가능.",
         "address_ja": "大阪府大阪市北区浪花町5-2",
         "address_building": null,
         "station": "텐진바시스지로쿠초메역에서 약 230m",
@@ -34752,7 +34753,7 @@
           ],
           "sun": []
         },
-        "hours_note": "쉬는 날 안내 없음 / 월·화·수·목·금·토·일요일 영업시간은 구글 지도 기준(2026-11-22)",
+        "hours_note": "쉬는 날 안내 없어요 / 월·화·수·목·금·토·일요일 영업시간은 구글 지도 기준(2026-11-22)",
         "notice": null,
         "reservation": "필수",
         "booking_type": "앱예약",
@@ -34762,7 +34763,7 @@
             "url": "https://omakase.in/en/r/jk392762"
           }
         ],
-        "booking_note": "타베로그 페이지에는 전화번호·예약 경로가 없다. 2026년 후기 기준 예전 회원제에서 바뀌어 지금은 OMAKASE·잇큐(一休)로 예약하며, 자리 잡기가 어렵다는 평.",
+        "booking_note": "타베로그 페이지에는 전화번호·예약 경로가 없어요. 2026년 후기 기준 예전 회원제에서 바뀌어 지금은 OMAKASE·잇큐(一休)로 예약하며, 자리 잡기가 어렵다는 평.",
         "booking_checked": [
           "타베로그"
         ],
@@ -34908,7 +34909,7 @@
             "url": "https://tabelog.com/osaka/A2701/A270103/27126273/"
           }
         ],
-        "booking_note": "타베로그에서 한정 쇼트 코스(3,500엔, 2~5명)를 예약할 수 있고, 8,000엔 꼬치 코스는 타베로그 온라인 예약이 안 되니 전화로. 다음 예약은 방문했을 때도 받는다.",
+        "booking_note": "타베로그에서 한정 쇼트 코스(3,500엔, 2~5명)를 예약할 수 있고, 8,000엔 꼬치 코스는 타베로그 온라인 예약이 안 되니 전화로. 다음 예약은 방문했을 때도 받아요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -35243,7 +35244,7 @@
             ]
           ]
         },
-        "hours_note": "토·일·공휴일 저녁은 17:30·20:15 2부제, 종료 시각 안내 없음 / 화·수·목·금·토·일요일 영업시간은 구글 지도 기준(2026-11-22)",
+        "hours_note": "토·일·공휴일 저녁은 17:30·20:15 2부제, 종료 시각 안내 없어요 / 화·수·목·금·토·일요일 영업시간은 구글 지도 기준(2026-11-22)",
         "notice": "옛 상호 '天星 はなれ'에서 이름이 바뀜",
         "reservation": "가능",
         "booking_type": "앱예약",
@@ -35424,7 +35425,7 @@
         "reservation": "가능",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "예약할 때 알레르기·못 먹는 음식을 미리 알려야 한다. 예약이 꽉 찬 것처럼 보이는 날도 자리가 날 수 있으니 한 번 전화해 볼 것(일본어 응대).",
+        "booking_note": "예약할 때 알레르기·못 먹는 음식을 미리 알려야 해요. 예약이 꽉 찬 것처럼 보이는 날도 자리가 날 수 있으니 한 번 전화해 볼 것(일본어 응대).",
         "booking_checked": [
           "타베로그"
         ],
@@ -35936,7 +35937,7 @@
             "url": "https://tabelog.com/osaka/A2701/A270108/27002682/"
           }
         ],
-        "booking_note": "점심은 예약 불가(현장 대기). 저녁은 18:00~18:30 입장분만 예약을 받는다.",
+        "booking_note": "점심은 예약 불가(현장 대기). 저녁은 18:00~18:30 입장분만 예약을 받아요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -36666,7 +36667,7 @@
             "url": "https://tabelog.com/osaka/A2701/A270108/27050186/"
           }
         ],
-        "booking_note": "공식 홈페이지 웹 예약(Resty)이나 타베로그 인터넷 예약으로 예약 가능. 점심 예약은 4인 이상·전화로만 받고, 저녁 4인 이상은 코스를 권한다.",
+        "booking_note": "공식 홈페이지 웹 예약(Resty)이나 타베로그 인터넷 예약으로 예약 가능. 점심 예약은 4인 이상·전화로만 받고, 저녁 4인 이상은 코스를 권해요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -36700,7 +36701,7 @@
         },
         "wait": null,
         "smoking": "금연",
-        "smoking_note": "가게 밖에 흡연 공간 있음",
+        "smoking_note": "가게 밖에 흡연 공간 있어요",
         "tabelog_url": "https://tabelog.com/osaka/A2701/A270108/27050186/",
         "tabelog_score": 3.65,
         "google_rating": 4.4,
@@ -37036,7 +37037,7 @@
         "reservation": "가능",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "점심은 예약 불가. 저녁은 한 팀 최대 8명까지 전화로 예약하고, 코스는 전날까지 예약해야 한다.",
+        "booking_note": "점심은 예약 불가. 저녁은 한 팀 최대 8명까지 전화로 예약하고, 코스는 전날까지 예약해야 해요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -37692,7 +37693,7 @@
             ]
           ]
         },
-        "hours_note": "L.O. 점심 14:30, 저녁 21:30 / 공휴일은 저녁 영업 / 여름·겨울 휴가 있음",
+        "hours_note": "L.O. 점심 14:30, 저녁 21:30 / 공휴일은 저녁 영업 / 여름·겨울 휴가 있어요",
         "notice": null,
         "reservation": "가능",
         "booking_type": "전화예약만",
@@ -38198,7 +38199,7 @@
             "url": "https://omakase.in/en/r/ho492446"
           }
         ],
-        "booking_note": "완전 예약제. 전화번호가 공개되지 않아 OMAKASE로 예약한다.",
+        "booking_note": "완전 예약제. 전화번호가 공개되지 않아 OMAKASE로 예약해요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -38343,7 +38344,7 @@
             ]
           ]
         },
-        "hours_note": "토·일·공휴일은 14:00에 여는 날도 있음",
+        "hours_note": "토·일·공휴일은 14:00에 여는 날도 있어요",
         "notice": null,
         "reservation": "가능",
         "booking_type": "앱예약",
@@ -38353,7 +38354,7 @@
             "url": "https://omakase.in/en/r/ou405462"
           }
         ],
-        "booking_note": "전화 예약은 받지 않고 OMAKASE로만 예약. 예약 오픈 일정은 OMAKASE 페이지에서 확인 — 인기가 많아 금방 마감된다.",
+        "booking_note": "전화 예약은 받지 않고 OMAKASE로만 예약. 예약 오픈 일정은 OMAKASE 페이지에서 확인 — 인기가 많아 금방 마감돼요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -38507,7 +38508,7 @@
             "url": "https://restaurant.ikyu.com/123583"
           }
         ],
-        "booking_note": "완전 예약제. 전화·SNS 예약은 받지 않으며 잇큐(一休)에서 온라인 예약. 인기가 많아 일찍 예약하는 게 좋다.",
+        "booking_note": "완전 예약제. 전화·SNS 예약은 받지 않으며 잇큐(一休)에서 온라인 예약. 인기가 많아 일찍 예약하는 게 좋아요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -38672,7 +38673,7 @@
         "reservation": "불가",
         "booking_type": "현장방문",
         "booking_apps": [],
-        "booking_note": "예약을 받지 않는다. 카운터 13석뿐이라 일행이 나란히 앉기 어려울 수 있다",
+        "booking_note": "예약을 받지 않아요. 카운터 13석뿐이라 일행이 나란히 앉기 어려울 수 있어요",
         "booking_checked": [
           "타베로그"
         ],
@@ -38782,7 +38783,7 @@
             "url": "https://tabelog.com/kr/osaka/A2701/A270101/27004819/dtlrvwlst/"
           }
         ],
-        "tips": "식사 메뉴에 음료를 붙이는 드링크 세트가 있다(타임아웃 기사 기준 +200엔). 카드·전자결제가 안 되니 현금을 챙길 것.",
+        "tips": "식사 메뉴에 음료를 붙이는 드링크 세트가 있다(타임아웃 기사 기준 +200엔). 카드·전자결제가 안 되니 현금을 챙기세요.",
         "address_ja": "大阪府大阪市北区梅田1-3-1",
         "address_building": "大阪駅前第1ビル B1F",
         "station": "기타신치역 바로 · 니시우메다역 도보 5분 · JR 오사카역 도보 7분",
@@ -38990,7 +38991,7 @@
             ]
           ]
         },
-        "hours_note": "타베로그에 영업시간이 없어 한신백화점 영업시간을 확인하고 갈 것",
+        "hours_note": "타베로그에 영업시간이 없어 한신백화점 영업시간을 확인하고 가세요",
         "notice": "12/31 10:00-18:00. 1/1~1/2 휴관(백화점 공식).",
         "reservation": "불가",
         "booking_type": "현장방문",
@@ -39132,12 +39133,12 @@
           ],
           "sun": []
         },
-        "hours_note": "토요일은 격주로 휴무, 점심 영업 없음",
+        "hours_note": "토요일은 격주로 휴무, 점심 영업 없어요",
         "notice": null,
         "reservation": "권장",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "가게가 사전 예약을 권장함. 온라인 예약은 없음",
+        "booking_note": "가게가 사전 예약을 권장해요. 온라인 예약은 없어요",
         "booking_checked": [
           "타베로그"
         ],
@@ -39273,7 +39274,7 @@
         "reservation": "가능",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "전화 문의는 11:00~23:00(영업 중에는 받기 어려울 수 있음). 일본어로만 응대할 수 있음",
+        "booking_note": "전화 문의는 11:00~23:00(영업 중에는 받기 어려울 수 있음). 일본어로만 응대할 수 있어요",
         "booking_checked": [
           "타베로그"
         ],
@@ -39307,7 +39308,7 @@
           "source": "https://tabelog.com/kr/osaka/A2701/A270101/27014760/dtlrvwlst/"
         },
         "smoking": "분연",
-        "smoking_note": "가열식 담배 전용 흡연 구역 있음. 일반 담배는 가게 문 앞 공간에서",
+        "smoking_note": "가열식 담배 전용 흡연 구역 있어요. 일반 담배는 가게 문 앞 공간에서",
         "tabelog_url": "https://tabelog.com/osaka/A2701/A270101/27014760/",
         "tabelog_score": 3.61,
         "google_rating": 4.4,
@@ -39467,7 +39468,7 @@
         "reservation": "가능",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "타베로그상 예약 가능이지만 온라인 예약은 없고 전화(일본어)로만 받는다. 후기를 보면 대부분 예약 없이 방문한다.",
+        "booking_note": "타베로그상 예약 가능이지만 온라인 예약은 없고 전화(일본어)로만 받아요. 후기를 보면 대부분 예약 없이 방문해요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -39851,7 +39852,7 @@
             "url": "https://tabelog.com/osaka/A2701/A270106/27119246/"
           }
         ],
-        "booking_note": "타베로그에서 우설 코스(4,400엔~)를 온라인 예약할 수 있다. 단품만 먹을 땐 전화 예약.",
+        "booking_note": "타베로그에서 우설 코스(4,400엔~)를 온라인 예약할 수 있어요. 단품만 먹을 땐 전화 예약.",
         "booking_checked": [
           "타베로그"
         ],
@@ -40154,7 +40155,7 @@
         "reservation": "권장",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "온라인 예약은 없고 전화로 예약. 일본어로만 응대할 수 있음",
+        "booking_note": "온라인 예약은 없고 전화로 예약. 일본어로만 응대할 수 있어요",
         "booking_checked": [
           "타베로그"
         ],
@@ -40705,7 +40706,7 @@
           "source": "https://tabelog.com/kr/osaka/A2701/A270202/27133979/dtlrvwlst/"
         },
         "smoking": "분연",
-        "smoking_note": "좌석은 금연, 별도 흡연실 있음",
+        "smoking_note": "좌석은 금연, 별도 흡연실 있어요",
         "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27133979/",
         "tabelog_score": 3.63,
         "google_rating": 4.5,
@@ -40841,7 +40842,7 @@
         "reservation": "불가",
         "booking_type": "현장방문",
         "booking_apps": [],
-        "booking_note": "예약을 받지 않는다. 식권을 산 뒤 가게 앞에서 호출을 기다리는 방식.",
+        "booking_note": "예약을 받지 않아요. 식권을 산 뒤 가게 앞에서 호출을 기다리는 방식.",
         "booking_checked": [
           "타베로그"
         ],
@@ -41021,7 +41022,7 @@
         "reservation": "불가",
         "booking_type": "현장방문",
         "booking_apps": [],
-        "booking_note": "예약을 받지 않는다. 카운터 스탠딩만",
+        "booking_note": "예약을 받지 않아요. 카운터 스탠딩만",
         "booking_checked": [
           "타베로그"
         ],
@@ -41178,7 +41179,7 @@
         "reservation": "불가",
         "booking_type": "현장방문",
         "booking_apps": [],
-        "booking_note": "예약을 받지 않는다. 스탠딩 카운터 30석",
+        "booking_note": "예약을 받지 않아요. 스탠딩 카운터 30석",
         "booking_checked": [
           "타베로그"
         ],
@@ -41329,7 +41330,7 @@
         "reservation": "불가",
         "booking_type": "현장방문",
         "booking_apps": [],
-        "booking_note": "예약을 받지 않는다. 카운터·스탠딩",
+        "booking_note": "예약을 받지 않아요. 카운터·스탠딩",
         "booking_checked": [
           "타베로그"
         ],
@@ -41485,11 +41486,11 @@
           ]
         },
         "hours_note": "공휴일은 15:00-22:00",
-        "notice": "2026년 10월부터 3인 이상 일행 입장 불가(2인까지), 미성년자 입장 불가·소프트드링크 없음",
+        "notice": "2026년 10월부터 3인 이상 일행 입장 불가(2인까지), 미성년자 입장 불가·소프트드링크 없어요",
         "reservation": "불가",
         "booking_type": "현장방문",
         "booking_apps": [],
-        "booking_note": "예약을 받지 않는다. 카운터·스탠딩 28석이라 1~2인 방문 권장",
+        "booking_note": "예약을 받지 않아요. 카운터·스탠딩 28석이라 1~2인 방문 권장",
         "booking_checked": [
           "타베로그"
         ],
@@ -41503,7 +41504,7 @@
           "source": "https://tabelog.com/kr/osaka/A2701/A270202/27017138/dtlrvwlst/"
         },
         "smoking": "흡연가능",
-        "smoking_note": "타베로그 표기 '흡연 가능'(좌석 흡연 가능). 비흡연자는 연기를 감안할 것",
+        "smoking_note": "타베로그 표기 '흡연 가능'(좌석 흡연 가능). 비흡연자는 연기를 감안하세요",
         "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27017138/",
         "tabelog_score": 3.6,
         "google_rating": 4.2,
@@ -41868,7 +41869,7 @@
             "url": "https://tabelog.com/osaka/A2701/A270203/27056274/"
           }
         ],
-        "booking_note": "타베로그에 코스(3,500~7,000엔, 2명부터) 예약 링크가 있고, 일반 좌석은 전화 예약. 점심 예약은 11:30 입장분까지, 저녁은 17:00~20:00(주말·공휴일 16:30부터). 혼잡할 땐 예약을 받지 않는다",
+        "booking_note": "타베로그에 코스(3,500~7,000엔, 2명부터) 예약 링크가 있고, 일반 좌석은 전화 예약. 점심 예약은 11:30 입장분까지, 저녁은 17:00~20:00(주말·공휴일 16:30부터). 혼잡할 땐 예약을 받지 않아요",
         "booking_checked": [
           "타베로그"
         ],
@@ -42218,7 +42219,7 @@
             "url": "https://tabelog.com/osaka/A2701/A270204/27000581/"
           }
         ],
-        "booking_note": "가게가 반드시 예약 후 방문하라고 안내함. 타베로그 인터넷 예약 가능",
+        "booking_note": "가게가 반드시 예약 후 방문하라고 안내해요. 타베로그 인터넷 예약 가능",
         "booking_checked": [
           "타베로그"
         ],
@@ -42392,7 +42393,7 @@
         "reservation": "불가",
         "booking_type": "현장방문",
         "booking_apps": [],
-        "booking_note": "예약을 받지 않는다. 1층 식권기에서 선결제 후 2층에 착석.",
+        "booking_note": "예약을 받지 않아요. 1층 식권기에서 선결제 후 2층에 착석.",
         "booking_checked": [
           "타베로그"
         ],
@@ -42530,7 +42531,7 @@
             "url": "https://tabelog.com/osaka/A2701/A270101/27090826/"
           }
         ],
-        "booking_note": "전화 예약은 당일만, 다음 날 이후는 타베로그 온라인 예약으로만 받는다(가게 안내). 확인 시점엔 예약 가능한 빈자리가 표시되지 않았음",
+        "booking_note": "전화 예약은 당일만, 다음 날 이후는 타베로그 온라인 예약으로만 받는다(가게 안내). 확인 시점엔 예약 가능한 빈자리가 표시되지 않았어요",
         "booking_checked": [
           "타베로그"
         ],
@@ -42705,7 +42706,7 @@
         "reservation": "불가",
         "booking_type": "현장방문",
         "booking_apps": [],
-        "booking_note": "예약을 받지 않는다. 카운터 25석·테이블 22석",
+        "booking_note": "예약을 받지 않아요. 카운터 25석·테이블 22석",
         "booking_checked": [
           "타베로그"
         ],
@@ -42877,7 +42878,7 @@
         "reservation": "불가",
         "booking_type": "현장방문",
         "booking_apps": [],
-        "booking_note": "예약을 받지 않는다. 스탠딩 전용(붐빌 땐 가게 앞 스탠딩 테이블로 안내되기도 함)",
+        "booking_note": "예약을 받지 않아요. 스탠딩 전용(붐빌 땐 가게 앞 스탠딩 테이블로 안내되기도 함)",
         "booking_checked": [
           "타베로그"
         ],
@@ -42891,7 +42892,7 @@
           "source": "https://tabelog.com/kr/osaka/A2701/A270101/27123985/dtlrvwlst/"
         },
         "smoking": "분연",
-        "smoking_note": "타베로그 표기 '분리 흡연 구역'. 2026-10 후기에 '흡연 가능'이라는 언급이 있어 연기에 노출될 수 있다",
+        "smoking_note": "타베로그 표기 '분리 흡연 구역'. 2026-10 후기에 '흡연 가능'이라는 언급이 있어 연기에 노출될 수 있어요",
         "tabelog_url": "https://tabelog.com/osaka/A2701/A270101/27123985/",
         "tabelog_score": 3.61,
         "google_rating": 4.2,
@@ -43024,7 +43025,7 @@
             ]
           ]
         },
-        "hours_note": "공휴일도 11:00-23:00 영업, 쉬는 시간 없음",
+        "hours_note": "공휴일도 11:00-23:00 영업, 쉬는 시간 없어요",
         "notice": "루쿠아 공식 안내(검색 결과로 확인): 12/31 11:00-18:00 영업. 1/1 휴무",
         "reservation": "불가",
         "booking_type": "현장방문",
@@ -43520,7 +43521,7 @@
         "reservation": null,
         "booking_type": "현장방문",
         "booking_apps": [],
-        "booking_note": "타베로그에 예약 정보가 따로 없고, 후기는 모두 예약 없이 찾아간 경우다",
+        "booking_note": "타베로그에 예약 정보가 따로 없고, 후기는 모두 예약 없이 찾아간 경우예요",
         "booking_checked": [
           "타베로그"
         ],
@@ -43555,7 +43556,7 @@
           "source": "https://tabelog.com/kr/osaka/A2701/A270103/27065349/dtlrvwlst/"
         },
         "smoking": null,
-        "smoking_note": "타베로그에 금연·흡연 정보가 없음",
+        "smoking_note": "타베로그에 금연·흡연 정보가 없어요",
         "tabelog_url": "https://tabelog.com/osaka/A2701/A270103/27065349/",
         "tabelog_score": 3.62,
         "google_rating": 4.2,
@@ -44032,7 +44033,7 @@
             "url": "https://yoyaku-kurousagi.com/"
           }
         ],
-        "booking_note": "예약이 많아 공식 예약 페이지(타베로그 넷 예약으로 연결)에서의 예약을 최우선으로 받음",
+        "booking_note": "예약이 많아 공식 예약 페이지(타베로그 넷 예약으로 연결)에서의 예약을 최우선으로 받아요",
         "booking_checked": [
           "타베로그"
         ],
@@ -44205,7 +44206,7 @@
             ]
           ]
         },
-        "hours_note": "공휴일은 16:00 오픈. 타베로그에 정기휴일 표기 없음",
+        "hours_note": "공휴일은 16:00 오픈. 타베로그에 정기휴일 표기 없어요",
         "notice": null,
         "reservation": "가능",
         "booking_type": "앱예약",
@@ -44215,7 +44216,7 @@
             "url": "https://tabelog.com/osaka/A2701/A270103/27152446/"
           }
         ],
-        "booking_note": "타베로그에서 4,000엔(13품)·5,000엔(16품) 코스를 온라인으로 예약할 수 있다. 전화 예약도 가능(일본어 응대).",
+        "booking_note": "타베로그에서 4,000엔(13품)·5,000엔(16품) 코스를 온라인으로 예약할 수 있어요. 전화 예약도 가능(일본어 응대).",
         "booking_checked": [
           "타베로그"
         ],
@@ -44373,7 +44374,7 @@
         "reservation": "불가",
         "booking_type": "현장방문",
         "booking_apps": [],
-        "booking_note": "예약을 받지 않는다. 카운터 스탠딩 위주, 테라스 자리도 있다는 후기",
+        "booking_note": "예약을 받지 않아요. 카운터 스탠딩 위주, 테라스 자리도 있다는 후기",
         "booking_checked": [
           "타베로그"
         ],
@@ -44528,7 +44529,7 @@
         "reservation": "불가",
         "booking_type": "현장방문",
         "booking_apps": [],
-        "booking_note": "예약을 받지 않는다. 스탠딩 카운터 24명·스탠딩 테이블 8명",
+        "booking_note": "예약을 받지 않아요. 스탠딩 카운터 24명·스탠딩 테이블 8명",
         "booking_checked": [
           "타베로그"
         ],
@@ -44561,7 +44562,7 @@
           "source": "https://tabelog.com/kr/osaka/A2701/A270108/27092474/"
         },
         "smoking": "금연",
-        "smoking_note": "실내 완전 금연, 야외에 간이 흡연 공간 있음",
+        "smoking_note": "실내 완전 금연, 야외에 간이 흡연 공간 있어요",
         "tabelog_url": "https://tabelog.com/osaka/A2701/A270108/27092474/",
         "tabelog_score": 3.56,
         "google_rating": 4.3,
@@ -44888,7 +44889,7 @@
           ],
           "sun": []
         },
-        "hours_note": "iTownPage에 연말연시 약 1주 휴무라고 나와 있으나 2026년 날짜는 미공지. 12/28~31 영업 여부를 꼭 확인할 것. L.O. 20:00 표기도 있음",
+        "hours_note": "iTownPage에 연말연시 약 1주 휴무라고 나와 있으나 2026년 날짜는 미공지. 12/28~31 영업 여부를 꼭 확인하세요. L.O. 20:00 표기도 있어요",
         "reservation": "불가",
         "booking_type": "현장방문",
         "booking_apps": [],
@@ -45035,7 +45036,7 @@
             ]
           ]
         },
-        "hours_note": "연중무휴(1/1 제외). 날에 따라 시간이 다를 수 있음",
+        "hours_note": "연중무휴(1/1 제외). 날에 따라 시간이 다를 수 있어요",
         "reservation": "가능",
         "booking_type": "전화예약만",
         "booking_apps": [],
@@ -45526,7 +45527,7 @@
             ]
           ]
         },
-        "hours_note": "Retty에는 10:00-20:00·무휴로 다르게 실려 있음. 타베로그 기준 표기. 연말 휴무 미공지",
+        "hours_note": "Retty에는 10:00-20:00·무휴로 다르게 실려 있어요. 타베로그 기준 표기. 연말 휴무 미공지",
         "reservation": "불가",
         "booking_type": "현장방문",
         "booking_apps": [],
@@ -45824,7 +45825,6 @@
           ]
         },
         "wait": {
-          "level": 2,
           "estimate": "예약 손님만 받는 날이 있어 예약 없이는 들어가기 어려워요",
           "queue_system": "예약은 TableCheck에서 받아요(전화 예약은 안 돼요). 취소 자리는 가끔 인스타그램에 올라와요.",
           "basis": "타베로그 후기 2026-12 '예약 손님 외에는 다른 손님을 받지 않는다고 해서', 2026-08 '예약은 필수입니다', 2026-10 '전화 예약은 불가능해요'",
@@ -46246,7 +46246,7 @@
             ]
           ]
         },
-        "hours_note": "L.O. 22:30. 서비스료가 붙을 수 있음. 연말 일정 미공지",
+        "hours_note": "L.O. 22:30. 서비스료가 붙을 수 있어요. 연말 일정 미공지",
         "reservation": "가능",
         "booking_type": "전화예약만",
         "booking_apps": [],
@@ -46955,7 +46955,7 @@
             ]
           ]
         },
-        "hours_note": "12월은 짝수 달이라 정기휴일 없음. 난바워크 연말 영업시간에 따를 수 있음",
+        "hours_note": "12월은 짝수 달이라 정기휴일 없어요. 난바워크 연말 영업시간에 따를 수 있어요",
         "notice": "난바워크의 다른 가게는 12/31에 18시까지만 연다고 안내해요. 이 가게의 연말 공지는 확인하지 못했어요.",
         "reservation": "불가",
         "booking_type": "현장방문",
@@ -47573,7 +47573,7 @@
             ]
           ]
         },
-        "hours_note": "품절되면 일찍 닫음. 일요일은 시장이 쉰다는 글도 있어 가기 전에 확인.",
+        "hours_note": "품절되면 일찍 닫아요. 일요일은 시장이 쉰다는 글도 있어 가기 전에 확인.",
         "notice": "연말 영업 공지를 찾지 못했어요. 12/30(수)은 정기휴무.",
         "reservation": null,
         "booking_type": "현장방문",
@@ -47662,48 +47662,48 @@
         "geo": "gsi:大阪府大阪市浪速区恵美須東一丁目１９番１２号",
         "price_level": 1,
         "price_note": "1인 1,000~2,000엔",
-        "hours": "월~토 17:00–23:45",
+        "hours": "월~토 17:00-22:30",
         "closed": "일요일, 셋째 주 월요일",
         "hours_week": {
           "mon": [
             [
               "17:00",
-              "23:45"
+              "22:30"
             ]
           ],
           "tue": [
             [
               "17:00",
-              "23:45"
+              "22:30"
             ]
           ],
           "wed": [
             [
               "17:00",
-              "23:45"
+              "22:30"
             ]
           ],
           "thu": [
             [
               "17:00",
-              "23:45"
+              "22:30"
             ]
           ],
           "fri": [
             [
               "17:00",
-              "23:45"
+              "22:30"
             ]
           ],
           "sat": [
             [
               "17:00",
-              "23:45"
+              "22:30"
             ]
           ],
           "sun": []
         },
-        "hours_note": "Retty는 월·일 휴무로 표기 · LO 정보 없음. 에키텐은 23:30 마감, 구루나비는 0시까지로 표기. 셋째 주 월요일 휴무. · 점수·영업시간은 2026-12-22 검색 결과에 인용된 타베로그·공식 정보 기준(가게 페이지 직접 확인 못 함). 출발 전 확인",
+        "hours_note": "22:30에 닫는다고 적혀 있어요(타베로그). 다른 사이트에는 23:30이나 0시로 나와요. 셋째 주 월요일에도 쉬어요.",
         "notice": "연말 영업 정보 없음 (타베로그·Retty·검색 결과에서 12/27–12/31 공지를 찾지 못함)",
         "reservation": "불가",
         "booking_type": "현장방문",
@@ -47851,8 +47851,8 @@
             ]
           ]
         },
-        "hours_note": "일부 사이트는 부정기 휴무로 표기 · LO 22:00. 토·일·공휴일 시작 시간은 11:30/12:00/16:00으로 사이트마다 다름. · 점수·영업시간은 2026-12-22 검색 결과에 인용된 타베로그·공식 정보 기준(가게 페이지 직접 확인 못 함). 출발 전 확인",
-        "notice": "연말 영업 정보 없음 (구루나비·잇큐·검색 결과에서 12/29 공지를 찾지 못함)",
+        "hours_note": "22:00에 마지막 주문을 받아요. 좌석은 2시간제예요.",
+        "notice": "12/28 16:00-23:00 영업(12월에 쉬는 날은 7·14·21일로 적혀 있어요, 타베로그 가게 안내). 1/4~1/8 휴무.",
         "reservation": "권장",
         "booking_type": "앱예약",
         "booking_apps": [
@@ -48313,15 +48313,10 @@
         "geo": "gsi:大阪府大阪市阿倍野区阿倍野筋一丁目６番１号",
         "price_level": 2,
         "price_note": "키즈시 550~600엔 (리뷰 기준)",
-        "hours": "월~토 13:00–22:00",
-        "closed": "일요일",
+        "hours": "화~토 13:00-22:00",
+        "closed": "월·일요일",
         "hours_week": {
-          "mon": [
-            [
-              "13:00",
-              "22:00"
-            ]
-          ],
+          "mon": [],
           "tue": [
             [
               "13:00",
@@ -48354,7 +48349,7 @@
           ],
           "sun": []
         },
-        "hours_note": "일·월요일이나 공휴일에 쉰다는 정보도 있어 가기 전에 확인.",
+        "hours_note": null,
         "notice": "연말 영업 정보 없음 (검색 한도로 추가 확인 못 함)",
         "reservation": null,
         "booking_type": null,
@@ -50097,7 +50092,7 @@
             ]
           ]
         },
-        "hours_note": "홀수 달 셋째 수요일 휴무라 12/30(수)은 해당 없음",
+        "hours_note": "홀수 달 셋째 수요일 휴무라 12/30(수)은 해당 없어요",
         "notice": "난바워크 공식 안내는 '12월은 쉬지 않고 영업'. 12/31 단축 여부는 찾지 못했어요. 난바워크의 다른 가게는 그날 18시까지예요.",
         "reservation": "불가",
         "booking_type": "현장방문",
@@ -83117,7 +83112,6 @@
         "booking_type": "전화예약만",
         "booking_apps": [],
         "wait": {
-          "level": 2,
           "estimate": "예약 없이 온 손님은 자리가 비어도 거절당했어요 · 예약하면 정각에 바로 들어가요",
           "basis": "타베로그 후기 2026-09 '1석 비어 있었지만, 예약 없이 들어온 여성분은 거절당했습니다', 2026-10 '토요일 12시 30분 예약. 대기 없음. 만석입니다'",
           "source": "https://tabelog.com/kr/osaka/A2701/A270101/27051831/dtlrvwlst/"
@@ -87873,7 +87867,6 @@
           "mon": []
         },
         "wait": {
-          "level": 2,
           "estimate": "평일에도 만석 · 예약 없이 온 손님은 거절당하기도 했어요",
           "basis": "타베로그 후기 2026-07 '평일에도 만석입니다', 2026-04 '예약하고 가서 다행이었지만, 예약 없이 오신 분들은 거절당하고', 2026-01 '들어가자마자 운 좋게 자리가 비어 있어서 들어갈 수 있었어요'",
           "source": "https://tabelog.com/kr/osaka/A2701/A270202/27061952/dtlrvwlst/"
@@ -96077,7 +96070,6 @@
           ]
         },
         "wait": {
-          "level": 2,
           "estimate": "후기 한 건: 점심 문 열자마자 예약 손님으로 거의 만석, 예약이 꼭 필요하대요",
           "queue_system": "예약하고 가는 편이 안전해요",
           "basis": "타베로그 후기 2026-12 '영업을 시작하자마자 예약 손님만으로 거의 만석이어서 예약은 필수입니다'",
@@ -98121,12 +98113,7 @@
         "reservation": "불가",
         "booking_type": "현장방문",
         "booking_apps": [],
-        "wait": {
-          "level": 1,
-          "estimate": "후기 한 건: 평일 저녁에 주문하고 음식이 나오기까지 15분(푸드코트)",
-          "basis": "타베로그 후기 2026-10 '매운맛 레벨 1을 주문! 15분 기다린 후, 도착했습니다'",
-          "source": "https://tabelog.com/kr/osaka/A2701/A270203/27132488/dtlrvwlst/"
-        },
+        "wait": null,
         "smoking": "금연",
         "tabelog_url": "https://tabelog.com/osaka/A2701/A270203/27132488/",
         "tabelog_score": 3.51,
@@ -109726,6 +109713,550 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          135.506451,
+          34.651461
+        ]
+      },
+      "properties": {
+        "id": "osaka-692",
+        "name_ko": "사케노아나",
+        "name_ja": "酒の穴",
+        "name_en": "Sakenoana",
+        "region": "osaka",
+        "area": "신세카이·덴노지",
+        "category": "이자카야·다치노미",
+        "signature": "팔보채(八宝菜), 정어리·연근 쿠시카츠",
+        "dish": "팔보채 (八宝菜) · 정어리 · 연근 쿠시카츠",
+        "dish_ja": "八宝菜",
+        "dish_confidence": "high",
+        "serves": "팔보채(八宝菜), 정어리·연근 쿠시카츠",
+        "why": "신세카이에서 오래된 대중 술집. 중국집처럼 볶은 팔보채가 명물이고 낮부터 가볍게 한잔하기 좋아요.",
+        "reasons": [
+          {
+            "type": "타베로그",
+            "detail": "타베로그 3.49 (리뷰 516건, 2026-12-26)",
+            "url": "https://tabelog.com/osaka/A2701/A270206/27015054/"
+          }
+        ],
+        "tips": "본점은 수·목요일, 지점은 화·수요일에 쉬어요. 19:30에 닫으니 저녁 일찍 가세요. 카운터 20석쯤이에요. 현금만 받아요.",
+        "address_ja": "大阪府大阪市浪速区恵美須東2-4-21",
+        "address_building": null,
+        "station": "도부쓰엔마에역에서 364m",
+        "phone": "+81-6-6631-1845",
+        "geo": "tabelog:pin",
+        "price_level": null,
+        "price_note": null,
+        "hours": "월·화·금·토·일 10:00-19:30",
+        "closed": "수요일·목요일(본점), 부정기",
+        "hours_week": {
+          "mon": [
+            [
+              "10:00",
+              "19:30"
+            ]
+          ],
+          "tue": [
+            [
+              "10:00",
+              "19:30"
+            ]
+          ],
+          "wed": [],
+          "thu": [],
+          "fri": [
+            [
+              "10:00",
+              "19:30"
+            ]
+          ],
+          "sat": [
+            [
+              "10:00",
+              "19:30"
+            ]
+          ],
+          "sun": [
+            [
+              "10:00",
+              "19:30"
+            ]
+          ]
+        },
+        "hours_note": null,
+        "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+        "reservation": "불가",
+        "booking_type": "현장방문",
+        "booking_apps": [],
+        "smoking": "흡연가능",
+        "tabelog_url": "https://tabelog.com/osaka/A2701/A270206/27015054/",
+        "tabelog_score": 3.49,
+        "google_rating": null,
+        "google_reviews": null,
+        "awards": [],
+        "youtube": [],
+        "tags": [
+          "노포",
+          "현지인맛집",
+          "가성비",
+          "현금만"
+        ],
+        "legend_level": 1,
+        "editor_level": 1,
+        "icon": false,
+        "evidence": [],
+        "sources": [
+          "https://tabelog.com/osaka/A2701/A270206/27015054/",
+          "https://tabelog.com/kr/osaka/A2701/A270206/27015054/"
+        ],
+        "verified_open": true,
+        "checked_at": "2026-12-26",
+        "links": {
+          "booking": [],
+          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E9%85%92%E3%81%AE%E7%A9%B4%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E6%81%B5%E7%BE%8E%E9%A0%88%E6%9D%B12-4-21",
+          "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E9%85%92%E3%81%AE%E7%A9%B4%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E6%81%B5%E7%BE%8E%E9%A0%88%E6%9D%B12-4-21",
+          "tabelog": "https://tabelog.com/kr/osaka/A2701/A270206/27015054/",
+          "tabelog_is_search": false,
+          "youtube": "https://www.youtube.com/results?search_query=%EC%82%AC%EC%BC%80%EB%85%B8%EC%95%84%EB%82%98%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.506302,
+          34.651922
+        ]
+      },
+      "properties": {
+        "id": "osaka-693",
+        "name_ko": "오미야 본점",
+        "name_ja": "近江屋 本店",
+        "name_en": "Omiya Honten",
+        "region": "osaka",
+        "area": "신세카이·덴노지",
+        "category": "쿠시카츠",
+        "signature": "하얀 반죽의 쿠시카츠(串カツ), 아스파라거스",
+        "dish": "하얀 반죽의 쿠시카츠 (串カツ) · 아스파라거스",
+        "dish_ja": "串カツ",
+        "dish_confidence": "high",
+        "serves": "하얀 반죽의 쿠시카츠(串カツ), 아스파라거스",
+        "why": "폭신하고 하얀 튀김옷으로 유명한 쿠시카츠집. 메뉴가 쿠시카츠뿐인 옛날 분위기예요.",
+        "reasons": [
+          {
+            "type": "타베로그",
+            "detail": "타베로그 3.48 (리뷰 415건, 2026-12-26)",
+            "url": "https://tabelog.com/osaka/A2701/A270206/27005050/"
+          }
+        ],
+        "tips": "평일은 14시~16시에 쉬어요. 19:30까지 주문. 목요일은 쉬어요. 토요일 14시에 잠깐 기다렸다는 후기가 있어요(2026-12). 현금만 받아요. 41석이에요.",
+        "address_ja": "大阪府大阪市浪速区恵美須東2-3-18",
+        "address_building": null,
+        "station": "도부쓰엔마에역에서 398m",
+        "phone": "+81-6-6641-7412",
+        "geo": "tabelog:pin",
+        "price_level": 2,
+        "price_note": "2,000~2,999엔(타베로그)",
+        "hours": "월·화·수·금 12:00-14:00, 16:00-19:50 / 토·일 12:00-19:50",
+        "closed": "목요일",
+        "hours_week": {
+          "mon": [
+            [
+              "12:00",
+              "14:00"
+            ],
+            [
+              "16:00",
+              "19:50"
+            ]
+          ],
+          "tue": [
+            [
+              "12:00",
+              "14:00"
+            ],
+            [
+              "16:00",
+              "19:50"
+            ]
+          ],
+          "wed": [
+            [
+              "12:00",
+              "14:00"
+            ],
+            [
+              "16:00",
+              "19:50"
+            ]
+          ],
+          "thu": [],
+          "fri": [
+            [
+              "12:00",
+              "14:00"
+            ],
+            [
+              "16:00",
+              "19:50"
+            ]
+          ],
+          "sat": [
+            [
+              "12:00",
+              "19:50"
+            ]
+          ],
+          "sun": [
+            [
+              "12:00",
+              "19:50"
+            ]
+          ]
+        },
+        "hours_note": null,
+        "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+        "reservation": "불가",
+        "booking_type": "현장방문",
+        "booking_apps": [],
+        "smoking": "금연",
+        "tabelog_url": "https://tabelog.com/osaka/A2701/A270206/27005050/",
+        "tabelog_score": 3.48,
+        "google_rating": null,
+        "google_reviews": null,
+        "awards": [],
+        "youtube": [],
+        "tags": [
+          "노포",
+          "현지인맛집",
+          "현금만"
+        ],
+        "legend_level": 1,
+        "editor_level": 1,
+        "icon": false,
+        "evidence": [],
+        "sources": [
+          "https://tabelog.com/osaka/A2701/A270206/27005050/",
+          "https://tabelog.com/kr/osaka/A2701/A270206/27005050/"
+        ],
+        "verified_open": true,
+        "checked_at": "2026-12-26",
+        "links": {
+          "booking": [],
+          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E8%BF%91%E6%B1%9F%E5%B1%8B%20%E6%9C%AC%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E6%81%B5%E7%BE%8E%E9%A0%88%E6%9D%B12-3-18",
+          "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E8%BF%91%E6%B1%9F%E5%B1%8B%20%E6%9C%AC%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E6%81%B5%E7%BE%8E%E9%A0%88%E6%9D%B12-3-18",
+          "tabelog": "https://tabelog.com/kr/osaka/A2701/A270206/27005050/",
+          "tabelog_is_search": false,
+          "youtube": "https://www.youtube.com/results?search_query=%EC%98%A4%EB%AF%B8%EC%95%BC%20%EB%B3%B8%EC%A0%90%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.504508,
+          34.665116
+        ]
+      },
+      "properties": {
+        "id": "osaka-694",
+        "name_ko": "교자노 진베에",
+        "name_ja": "ぎょうざのじんべえ",
+        "name_en": "Gyoza no Jinbe",
+        "region": "osaka",
+        "area": "닛폰바시·구로몬",
+        "category": "중화·교자",
+        "signature": "군만두(焼き餃子), 시소 교자",
+        "dish": "군만두 (焼き餃子) · 시소 교자",
+        "dish_ja": "焼き餃子",
+        "dish_confidence": "high",
+        "serves": "군만두(焼き餃子), 시소 교자",
+        "why": "닛폰바시역 근처 23석 교자 술집. 교자와 생맥주를 싸게 먹고 밤 12시까지 해요.",
+        "reasons": [
+          {
+            "type": "타베로그",
+            "detail": "타베로그 3.47 (리뷰 191건, 2026-12-26)",
+            "url": "https://tabelog.com/osaka/A2701/A270202/27117757/"
+          }
+        ],
+        "tips": "평일은 17시부터, 주말은 점심에도 열어요. 요리 마지막 주문 23시. 담배를 피울 수 있는 집이에요. 카드·교통카드·QR 돼요. 23석이에요.",
+        "address_ja": "大阪府大阪市中央区難波千日前2-17",
+        "address_building": null,
+        "station": "긴테쓰닛폰바시역에서 245m",
+        "phone": "+81-6-6586-6320",
+        "geo": "tabelog:pin",
+        "price_level": 1,
+        "price_note": "1,000~1,999엔(타베로그)",
+        "hours": "월~금 17:00-24:00 (L.O. 23:00) / 토·일 12:00-15:00 (L.O. 14:00), 17:00-24:00 (L.O. 23:00)",
+        "closed": "부정기",
+        "hours_week": {
+          "mon": [
+            [
+              "17:00",
+              "24:00"
+            ]
+          ],
+          "tue": [
+            [
+              "17:00",
+              "24:00"
+            ]
+          ],
+          "wed": [
+            [
+              "17:00",
+              "24:00"
+            ]
+          ],
+          "thu": [
+            [
+              "17:00",
+              "24:00"
+            ]
+          ],
+          "fri": [
+            [
+              "17:00",
+              "24:00"
+            ]
+          ],
+          "sat": [
+            [
+              "12:00",
+              "15:00"
+            ],
+            [
+              "17:00",
+              "24:00"
+            ]
+          ],
+          "sun": [
+            [
+              "12:00",
+              "15:00"
+            ],
+            [
+              "17:00",
+              "24:00"
+            ]
+          ]
+        },
+        "hours_note": null,
+        "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+        "reservation": "가능",
+        "booking_type": "전화예약만",
+        "booking_apps": [],
+        "lo_by_day": {
+          "mon": [
+            "23:00"
+          ],
+          "tue": [
+            "23:00"
+          ],
+          "wed": [
+            "23:00"
+          ],
+          "thu": [
+            "23:00"
+          ],
+          "fri": [
+            "23:00"
+          ],
+          "sat": [
+            "14:00",
+            "23:00"
+          ],
+          "sun": [
+            "14:00",
+            "23:00"
+          ]
+        },
+        "lo_week": {
+          "mon": [
+            "23:00"
+          ],
+          "tue": [
+            "23:00"
+          ],
+          "wed": [
+            "23:00"
+          ],
+          "thu": [
+            "23:00"
+          ],
+          "fri": [
+            "23:00"
+          ],
+          "sat": [
+            "14:00",
+            "23:00"
+          ],
+          "sun": [
+            "14:00",
+            "23:00"
+          ]
+        },
+        "smoking": "분연",
+        "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27117757/",
+        "tabelog_score": 3.47,
+        "google_rating": null,
+        "google_reviews": null,
+        "awards": [],
+        "youtube": [],
+        "tags": [
+          "현지인맛집",
+          "가성비",
+          "심야영업"
+        ],
+        "legend_level": 1,
+        "editor_level": 1,
+        "icon": false,
+        "evidence": [],
+        "sources": [
+          "https://tabelog.com/osaka/A2701/A270202/27117757/",
+          "https://tabelog.com/kr/osaka/A2701/A270202/27117757/"
+        ],
+        "verified_open": true,
+        "checked_at": "2026-12-26",
+        "links": {
+          "booking": [],
+          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E3%81%8E%E3%82%87%E3%81%86%E3%81%96%E3%81%AE%E3%81%98%E3%82%93%E3%81%B9%E3%81%88%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A2%E5%8D%83%E6%97%A5%E5%89%8D2-17",
+          "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%81%8E%E3%82%87%E3%81%86%E3%81%96%E3%81%AE%E3%81%98%E3%82%93%E3%81%B9%E3%81%88%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A2%E5%8D%83%E6%97%A5%E5%89%8D2-17",
+          "tabelog": "https://tabelog.com/kr/osaka/A2701/A270202/27117757/",
+          "tabelog_is_search": false,
+          "youtube": "https://www.youtube.com/results?search_query=%EA%B5%90%EC%9E%90%EB%85%B8%20%EC%A7%84%EB%B2%A0%EC%97%90%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.505851,
+          34.652036
+        ]
+      },
+      "properties": {
+        "id": "osaka-695",
+        "name_ko": "앗치치 혼포 츠텐카쿠점",
+        "name_ja": "あっちち本舗 通天閣店",
+        "name_en": "Acchichi Honpo Tsutenkaku",
+        "region": "osaka",
+        "area": "신세카이·덴노지",
+        "category": "타코야키",
+        "signature": "타코야키(たこ焼き)",
+        "dish": "타코야키 (たこ焼き)",
+        "dish_ja": "たこ焼き",
+        "dish_confidence": "medium",
+        "serves": "타코야키(たこ焼き)",
+        "why": "신세카이 남쪽의 타코야키집. 속이 부드럽고, 12석 자리에서 앉아 먹을 수 있어요.",
+        "reasons": [
+          {
+            "type": "타베로그",
+            "detail": "타베로그 3.42 (리뷰 147건, 2026-12-26)",
+            "url": "https://tabelog.com/osaka/A2701/A270206/27070590/"
+          }
+        ],
+        "tips": "겨울에는 19시보다 일찍 닫을 수 있어요. 앉아서 먹으면 한 사람이 하나씩 시켜요. 현금만 받아요. 12석이에요.",
+        "address_ja": "大阪府大阪市浪速区恵美須東2-6-21",
+        "address_building": "小野ビル 1Ｆ",
+        "station": "신이마미야 에키마에역에서 383m",
+        "phone": "+81-6-4394-7587",
+        "geo": "tabelog:pin",
+        "price_level": 1,
+        "price_note": "~999엔(타베로그)",
+        "hours": "월~금 11:00-19:00, 토·일 10:00-19:00",
+        "closed": "부정기",
+        "hours_week": {
+          "mon": [
+            [
+              "11:00",
+              "19:00"
+            ]
+          ],
+          "tue": [
+            [
+              "11:00",
+              "19:00"
+            ]
+          ],
+          "wed": [
+            [
+              "11:00",
+              "19:00"
+            ]
+          ],
+          "thu": [
+            [
+              "11:00",
+              "19:00"
+            ]
+          ],
+          "fri": [
+            [
+              "11:00",
+              "19:00"
+            ]
+          ],
+          "sat": [
+            [
+              "10:00",
+              "19:00"
+            ]
+          ],
+          "sun": [
+            [
+              "10:00",
+              "19:00"
+            ]
+          ]
+        },
+        "hours_note": null,
+        "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+        "reservation": "가능",
+        "booking_type": "전화예약만",
+        "booking_apps": [],
+        "smoking": "분연",
+        "tabelog_url": "https://tabelog.com/osaka/A2701/A270206/27070590/",
+        "tabelog_score": 3.42,
+        "google_rating": null,
+        "google_reviews": null,
+        "awards": [],
+        "youtube": [],
+        "tags": [
+          "관광객인기",
+          "테이크아웃",
+          "현금만"
+        ],
+        "legend_level": 1,
+        "editor_level": 1,
+        "icon": false,
+        "evidence": [],
+        "sources": [
+          "https://tabelog.com/osaka/A2701/A270206/27070590/",
+          "https://tabelog.com/kr/osaka/A2701/A270206/27070590/"
+        ],
+        "verified_open": true,
+        "checked_at": "2026-12-26",
+        "links": {
+          "booking": [],
+          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E3%81%82%E3%81%A3%E3%81%A1%E3%81%A1%E6%9C%AC%E8%88%97%20%E9%80%9A%E5%A4%A9%E9%96%A3%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E6%81%B5%E7%BE%8E%E9%A0%88%E6%9D%B12-6-21",
+          "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%81%82%E3%81%A3%E3%81%A1%E3%81%A1%E6%9C%AC%E8%88%97%20%E9%80%9A%E5%A4%A9%E9%96%A3%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E6%81%B5%E7%BE%8E%E9%A0%88%E6%9D%B12-6-21",
+          "tabelog": "https://tabelog.com/kr/osaka/A2701/A270206/27070590/",
+          "tabelog_is_search": false,
+          "youtube": "https://www.youtube.com/results?search_query=%EC%95%97%EC%B9%98%EC%B9%98%20%ED%98%BC%ED%8F%AC%20%EC%B8%A0%ED%85%90%EC%B9%B4%EC%BF%A0%EC%A0%90%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           135.772543,
           35.012845
         ]
@@ -110459,7 +110990,7 @@
             "url": "https://maps.google.com/?cid=7790049876187503413"
           }
         ],
-        "tips": "16석 소규모, 점심·저녁 사이 브레이크타임. 카드·교통IC·PayPay 가능. 이전(移転)했으므로 예전 주소(恵比須之町528)로 가지 말 것.",
+        "tips": "16석 소규모, 점심·저녁 사이 브레이크타임. 카드·교통IC·PayPay 가능. 이전(移転)했으므로 예전 주소(恵比須之町528)로 가지 마세요.",
         "address_ja": "京都府京都市下京区寺町通仏光寺下ル恵美須之町542",
         "address_building": null,
         "station": "한큐 교토카와라마치역 도보 3분",
@@ -110540,7 +111071,7 @@
             ]
           ]
         },
-        "hours_note": "부정기 휴무 · 정리권(번호표) 제도 있음",
+        "hours_note": "부정기 휴무 · 정리권(번호표) 제도 있어요",
         "reservation": "불가",
         "booking_type": "현장방문",
         "booking_apps": [],
@@ -111519,7 +112050,7 @@
           "source": "https://tabelog.com/kr/kyoto/A2601/A260101/26000797/dtlrvwlst/"
         },
         "smoking": "분연",
-        "smoking_note": "카운터 안쪽에만 금연석 — 같은 공간에 흡연석이 있을 수 있음",
+        "smoking_note": "카운터 안쪽에만 금연석 — 같은 공간에 흡연석이 있을 수 있어요",
         "tabelog_url": "https://tabelog.com/kyoto/A2601/A260101/26000797/",
         "tabelog_score": 3.57,
         "google_rating": 3.4,
@@ -111703,7 +112234,6 @@
           "타베로그"
         ],
         "wait": {
-          "level": 2,
           "estimate": "예약이 어려워 2~3개월 기다렸다는 후기가 있어요 · 1~2개월 전에 예약했대요",
           "basis": "타베로그 후기 2026-08 '예약이 어렵고, 2~3개월 기다려서 드디어 방문할 수 있었습니다', 2026-08 '1개월 전부터 예약하고 기대하며 방문했습니다'",
           "source": "https://tabelog.com/kr/kyoto/A2601/A260301/26001346/dtlrvwlst/"
@@ -112613,7 +113143,7 @@
             ]
           ]
         },
-        "hours_note": "L.O. 19:30 · 정기휴일 표기 없음",
+        "hours_note": "L.O. 19:30 · 정기휴일 표기 없어요",
         "reservation": "불가",
         "booking_type": "현장방문",
         "booking_apps": [],
@@ -112781,7 +113311,7 @@
         "reservation": "가능",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "타베로그상 예약 가능이나 온라인 예약 없음. 전화 075-525-2051.",
+        "booking_note": "타베로그상 예약 가능이나 온라인 예약 없어요. 전화 075-525-2051.",
         "booking_checked": [
           "타베로그",
           "핫페퍼"
@@ -112939,7 +113469,7 @@
         "reservation": "필수",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "점심·저녁 모두 전화 예약 필요(075-551-5561). 온라인 예약 없음.",
+        "booking_note": "점심·저녁 모두 전화 예약 필요(075-551-5561). 온라인 예약 없어요.",
         "booking_checked": [
           "타베로그",
           "핫페퍼"
@@ -112958,7 +113488,6 @@
           ]
         },
         "wait": {
-          "level": 2,
           "estimate": "예약제예요 · 거의 만석인 날, 예약 없이 온 손님은 못 들어간 듯해요",
           "basis": "타베로그 후기 2026-12 '자리가 거의 다 차 있었고, 당일 예약 없이 온 손님은 들어가지 못한 것 같았습니다', 2026-10 '오늘은 예약만 가능해서 미리 연락해 두길 잘했어요', 2026-09 '당일 예약에도 기꺼이 응해 주셔서'",
           "source": "https://tabelog.com/kr/kyoto/A2601/A260301/26001870/dtlrvwlst/"
@@ -113426,7 +113955,7 @@
             ]
           ]
         },
-        "hours_note": "L.O. 13:00 / 19:00(타베로그엔 12:00-13:00, 17:00-19:00로 표기, 종료 시각은 잇큐 기준) · 7·8월 한정 아침죽 08:00-10:00 · 부정기 임시휴업 있음",
+        "hours_note": "L.O. 13:00 / 19:00(타베로그엔 12:00-13:00, 17:00-19:00로 표기, 종료 시각은 잇큐 기준) · 7·8월 한정 아침죽 08:00-10:00 · 부정기 임시휴업 있어요",
         "reservation": "필수",
         "booking_type": "앱예약",
         "booking_apps": [
@@ -113827,7 +114356,7 @@
           ]
         },
         "smoking": "금연",
-        "smoking_note": "매장 밖 흡연 공간 있음",
+        "smoking_note": "매장 밖 흡연 공간 있어요",
         "tabelog_url": "https://tabelog.com/kyoto/A2601/A260301/26001013/",
         "tabelog_score": 3.5,
         "google_rating": 4.1,
@@ -115130,7 +115659,7 @@
           "source": "https://tabelog.com/kr/kyoto/A2601/A260202/26000412/dtlrvwlst/"
         },
         "smoking": "분연",
-        "smoking_note": "건물 안 금연, 흡연 부스 있음. 단 정원(야외) 좌석은 흡연 가능",
+        "smoking_note": "건물 안 금연, 흡연 부스 있어요. 단 정원(야외) 좌석은 흡연 가능",
         "tabelog_url": "https://tabelog.com/kyoto/A2601/A260202/26000412/",
         "tabelog_score": 3.54,
         "google_rating": 4.3,
@@ -115652,7 +116181,7 @@
             ]
           ]
         },
-        "hours_note": "정기휴일 표기 없음",
+        "hours_note": "정기휴일 표기 없어요",
         "reservation": "불가",
         "booking_type": "현장방문",
         "booking_apps": [],
@@ -116549,7 +117078,7 @@
             ]
           ]
         },
-        "hours_note": "수요일이 1일·15일·공휴일이면 영업하고 다음날 휴무 · 연말 등 장기 휴무 있음",
+        "hours_note": "수요일이 1일·15일·공휴일이면 영업하고 다음날 휴무 · 연말 등 장기 휴무 있어요",
         "reservation": "불가",
         "booking_type": "현장방문",
         "booking_apps": [],
@@ -116984,11 +117513,11 @@
             ]
           ]
         },
-        "hours_note": "정기휴일 표기 없음",
+        "hours_note": "정기휴일 표기 없어요",
         "reservation": "불가",
         "booking_type": "현장방문",
         "booking_apps": [],
-        "booking_note": "타베로그 기준 예약 불가, 온라인 예약 없음. 줄 서서 식권 구매.",
+        "booking_note": "타베로그 기준 예약 불가, 온라인 예약 없어요. 줄 서서 식권 구매.",
         "booking_checked": [
           "타베로그"
         ],
@@ -118105,7 +118634,7 @@
             ]
           ]
         },
-        "hours_note": "공휴일 11:00-17:00 · 정기휴일 표기 없음",
+        "hours_note": "공휴일 11:00-17:00 · 정기휴일 표기 없어요",
         "reservation": "불가",
         "booking_type": "현장방문",
         "booking_apps": [],
@@ -119387,7 +119916,7 @@
             ]
           ]
         },
-        "hours_note": "매월 26일 휴무 · 혼잡 시간대엔 포장 예약 불가할 수 있음",
+        "hours_note": "매월 26일 휴무 · 혼잡 시간대엔 포장 예약 불가할 수 있어요",
         "reservation": "가능",
         "booking_type": "현장방문",
         "booking_apps": [],
@@ -119858,7 +120387,7 @@
           "타베로그"
         ],
         "smoking": "금연",
-        "smoking_note": "매장 밖 야외 흡연 공간 있음",
+        "smoking_note": "매장 밖 야외 흡연 공간 있어요",
         "tabelog_url": "https://tabelog.com/kyoto/A2601/A260601/26027659/",
         "tabelog_score": 3.57,
         "google_rating": 4.2,
@@ -120003,7 +120532,7 @@
         "reservation": "가능",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "점심 예약은 전화(수~일 10:00~11:15 접수). 타베로그 온라인 예약 없음. 전화 075-643-1958.",
+        "booking_note": "점심 예약은 전화(수~일 10:00~11:15 접수). 타베로그 온라인 예약 없어요. 전화 075-643-1958.",
         "booking_checked": [
           "타베로그",
           "핫페퍼"
@@ -120531,7 +121060,7 @@
         "reservation": "권장",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "공식 사이트: 예약은 전화(080-9308-5905, 10:00~17:00 접수)만 받음.",
+        "booking_note": "공식 사이트: 예약은 전화(080-9308-5905, 10:00~17:00 접수)만 받아요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -120706,7 +121235,7 @@
           "source": "https://tabelog.com/kr/kyoto/A2601/A260201/26000698/dtlrvwlst/"
         },
         "smoking": "분연",
-        "smoking_note": "1층은 안쪽 다다미방 제외 전면 금연 — 안쪽 다다미방은 흡연 가능할 수 있음",
+        "smoking_note": "1층은 안쪽 다다미방 제외 전면 금연 — 안쪽 다다미방은 흡연 가능할 수 있어요",
         "tabelog_url": "https://tabelog.com/kyoto/A2601/A260201/26000698/",
         "tabelog_score": 3.51,
         "google_rating": 4.2,
@@ -120827,7 +121356,7 @@
             ]
           ]
         },
-        "hours_note": "예약 회차 07:30-08:50 / 09:00-10:20 / 11:00-12:20 / 12:30-13:50 · 수·목이 공휴일이면 영업하는 경우 있음",
+        "hours_note": "예약 회차 07:30-08:50 / 09:00-10:20 / 11:00-12:20 / 12:30-13:50 · 수·목이 공휴일이면 영업하는 경우 있어요",
         "notice": null,
         "reservation": "필수",
         "booking_type": "앱예약",
@@ -121034,7 +121563,7 @@
             "url": "https://myconciergejapan.com/ko/restaurants/kuishinbo-yamanaka/"
           }
         ],
-        "booking_note": "예약 손님을 우선 안내한다. 일본 국내는 전화 예약, 해외 손님은 공식 사이트에 연결된 MY CONCIERGE JAPAN 한국어 페이지로 예약을 요청한다.",
+        "booking_note": "예약 손님을 우선 안내해요. 일본 국내는 전화 예약, 해외 손님은 공식 사이트에 연결된 MY CONCIERGE JAPAN 한국어 페이지로 예약을 요청해요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -121384,7 +121913,7 @@
             "url": "https://tabelog.com/kyoto/A2601/A260201/26033554/"
           }
         ],
-        "booking_note": "완전 예약제. 타베로그에서 코스 예약 가능. 예약 변경은 취소로 간주돼 취소료가 붙을 수 있다.",
+        "booking_note": "완전 예약제. 타베로그에서 코스 예약 가능. 예약 변경은 취소로 간주돼 취소료가 붙을 수 있어요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -122136,7 +122665,7 @@
             "url": "https://maps.google.com/?cid=17794288860312287304"
           }
         ],
-        "tips": "카드·전자화폐·QR 결제가 안 되니 현금을 준비할 것.",
+        "tips": "카드·전자화폐·QR 결제가 안 되니 현금을 준비하세요.",
         "address_ja": "京都府京都市左京区二条通川端東入大菊町96",
         "address_building": null,
         "station": "게이한 산조역 도보 약 7분",
@@ -122190,7 +122719,7 @@
         "reservation": "가능",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "전화(일본어)로만 예약. 15:00~16:45 사이에 비교적 잘 연결된다. 예약 받는 기간이 정해져 있으니 전화로 확인.",
+        "booking_note": "전화(일본어)로만 예약. 15:00~16:45 사이에 비교적 잘 연결돼요. 예약 받는 기간이 정해져 있으니 전화로 확인.",
         "booking_checked": [
           "타베로그"
         ],
@@ -122371,7 +122900,7 @@
         "phone_booking": true,
         "wait": null,
         "smoking": "금연",
-        "smoking_note": "가게 밖에 재떨이 있음",
+        "smoking_note": "가게 밖에 재떨이 있어요",
         "tabelog_url": "https://tabelog.com/kyoto/A2601/A260201/26018696/",
         "tabelog_score": 3.58,
         "google_rating": 4.6,
@@ -122522,7 +123051,7 @@
         "reservation": "권장",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "작은 가게라 예약 후 방문을 권한다. 전화 외에 이메일(boccadelvino2005@gmail.com)로도 예약을 받으며, 당일 예약은 전화로.",
+        "booking_note": "작은 가게라 예약 후 방문을 권해요. 전화 외에 이메일(boccadelvino2005@gmail.com)로도 예약을 받으며, 당일 예약은 전화로.",
         "booking_checked": [
           "타베로그"
         ],
@@ -122704,7 +123233,7 @@
             "url": "https://www.tablecheck.com/ko/shops/uzu-vegan/reserve"
           }
         ],
-        "booking_note": "예약 손님 우선. 전화는 거의 받지 않아 TableCheck 온라인 예약만 받는다.",
+        "booking_note": "예약 손님 우선. 전화는 거의 받지 않아 TableCheck 온라인 예약만 받아요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -123931,7 +124460,7 @@
             "url": "https://www.tablecheck.com/ko/shops/saika/reserve"
           }
         ],
-        "booking_note": "완전 예약제. 신규 예약은 TableCheck 웹 예약으로 받는다.",
+        "booking_note": "완전 예약제. 신규 예약은 TableCheck 웹 예약으로 받아요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -124093,7 +124622,7 @@
         "reservation": "가능",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "온라인 예약 창구가 없어 전화(일본어)로 예약. 예약 잡기가 어렵다는 후기가 많다.",
+        "booking_note": "온라인 예약 창구가 없어 전화(일본어)로 예약. 예약 잡기가 어렵다는 후기가 많아요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -124183,7 +124712,7 @@
             "url": null
           }
         ],
-        "tips": "카드를 받지 않으니 현금을 넉넉히 준비할 것.",
+        "tips": "카드를 받지 않으니 현금을 넉넉히 준비하세요.",
         "address_ja": "京都府京都市東山区上弁天町444-2",
         "address_building": null,
         "station": "기온시조역에서 586m",
@@ -124402,7 +124931,7 @@
             "url": "https://myconciergejapan.net/ko/yonemura_reservation/"
           }
         ],
-        "booking_note": "일본 국내 손님은 전화 예약만 받고, 해외 거주자는 공식 사이트에 연결된 MY CONCIERGE JAPAN 한국어 페이지로 예약을 요청한다. 취소료는 2일 전 50%, 전날 80%, 당일 100%.",
+        "booking_note": "일본 국내 손님은 전화 예약만 받고, 해외 거주자는 공식 사이트에 연결된 MY CONCIERGE JAPAN 한국어 페이지로 예약을 요청해요. 취소료는 2일 전 50%, 전날 80%, 당일 100%.",
         "booking_checked": [
           "타베로그"
         ],
@@ -124575,14 +125104,14 @@
         "reservation": "가능",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "온라인 예약 없이 전화(일본어)로 예약. 방문 48시간 이내 변경·취소는 수수료가 붙는다.",
+        "booking_note": "온라인 예약 없이 전화(일본어)로 예약. 방문 48시간 이내 변경·취소는 수수료가 붙어요.",
         "booking_checked": [
           "타베로그"
         ],
         "phone_booking": true,
         "wait": null,
         "smoking": "금연",
-        "smoking_note": "가게 밖 흡연 공간 있음",
+        "smoking_note": "가게 밖 흡연 공간 있어요",
         "tabelog_url": "https://tabelog.com/kyoto/A2601/A260301/26023422/",
         "tabelog_score": 3.84,
         "google_rating": 4.4,
@@ -124892,12 +125421,12 @@
           ],
           "sun": []
         },
-        "hours_note": "코스는 점심 12:30·저녁 18:00 일제 시작. 휴일 영업이나 토요일 외 점심 영업도 부정기로 있음",
+        "hours_note": "코스는 점심 12:30·저녁 18:00 일제 시작. 휴일 영업이나 토요일 외 점심 영업도 부정기로 있어요",
         "notice": null,
         "reservation": "필수",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "완전 예약제. 예약 변경은 받지 않고 취소 처리 후 취소료가 부과된다.",
+        "booking_note": "완전 예약제. 예약 변경은 받지 않고 취소 처리 후 취소료가 부과돼요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -125048,7 +125577,7 @@
         "reservation": "필수",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "완전 예약제, 온라인 예약 없이 전화(일본어)로만 받는다.",
+        "booking_note": "완전 예약제, 온라인 예약 없이 전화(일본어)로만 받아요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -125216,7 +125745,7 @@
         "reservation": "가능",
         "booking_type": "현장방문",
         "booking_apps": [],
-        "booking_note": "예약은 점심 도시락(時雨弁当)만 전화로 받는다. 파르페 등 카페 이용은 예약 없이 현장 접수.",
+        "booking_note": "예약은 점심 도시락(時雨弁当)만 전화로 받아요. 파르페 등 카페 이용은 예약 없이 현장 접수.",
         "booking_checked": [
           "타베로그"
         ],
@@ -125552,7 +126081,7 @@
             ]
           ]
         },
-        "hours_note": "L.O. 점심 13:00 / 저녁 19:00, 임시 휴업 있음",
+        "hours_note": "L.O. 점심 13:00 / 저녁 19:00, 임시 휴업 있어요",
         "notice": null,
         "reservation": "가능",
         "booking_type": "전화예약만",
@@ -125869,7 +126398,7 @@
         "reservation": "권장",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "매월 말 아침 8시부터 다음 달 예약을 전화로만 받는데, 수백 번 다시 걸어야 연결됐다는 후기가 많다.",
+        "booking_note": "매월 말 아침 8시부터 다음 달 예약을 전화로만 받는데, 수백 번 다시 걸어야 연결됐다는 후기가 많아요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -125955,7 +126484,7 @@
             "url": "https://tabelog.com/kyoto/A2601/A260301/26001337/"
           }
         ],
-        "tips": "카드·전자화폐·QR 결제가 안 되니 현금을 준비할 것. 50석 규모라 회전이 빠른 편.",
+        "tips": "카드·전자화폐·QR 결제가 안 되니 현금을 준비하세요. 50석 규모라 회전이 빠른 편.",
         "address_ja": "京都府京都市東山区祇園町北側254",
         "address_building": null,
         "station": "기온시조역 도보 5분",
@@ -126567,7 +127096,7 @@
           ],
           "sun": []
         },
-        "hours_note": "일요일 방문 후기도 있어 영업일이 바뀌었을 수 있음. 방문 전 확인 권장",
+        "hours_note": "일요일 방문 후기도 있어 영업일이 바뀌었을 수 있어요. 방문 전 확인 권장",
         "notice": null,
         "reservation": "불가",
         "booking_type": "현장방문",
@@ -126902,7 +127431,7 @@
             "url": "https://www.tablecheck.com/ko/shops/itsutsu/reserve"
           }
         ],
-        "booking_note": "전화 예약은 11시~19시에 받는다. 알레르기나 못 먹는 재료는 예약할 때 미리 알릴 것.",
+        "booking_note": "전화 예약은 11시~19시에 받아요. 알레르기나 못 먹는 재료는 예약할 때 미리 알릴 것.",
         "booking_checked": [
           "타베로그"
         ],
@@ -127796,7 +128325,7 @@
             ]
           ]
         },
-        "hours_note": "종료 시각 표기 없음 / 수·목·금·토·일요일 영업시간은 구글 지도 기준(2026-11-22)",
+        "hours_note": "종료 시각 표기 없어요 / 수·목·금·토·일요일 영업시간은 구글 지도 기준(2026-11-22)",
         "notice": null,
         "reservation": "가능",
         "booking_type": "전화예약만",
@@ -127947,7 +128476,7 @@
         "reservation": "필수",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "완전 예약제. 타베로그에 인터넷 예약이나 외부 예약 링크가 없어 전화로만 예약할 수 있다.",
+        "booking_note": "완전 예약제. 타베로그에 인터넷 예약이나 외부 예약 링크가 없어 전화로만 예약할 수 있어요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -128040,7 +128569,7 @@
             "url": "https://tabelog.com/kyoto/A2601/A260301/26029971/"
           }
         ],
-        "tips": "카드·전자화폐·QR 결제가 안 되니 현금을 준비할 것.",
+        "tips": "카드·전자화폐·QR 결제가 안 되니 현금을 준비하세요.",
         "address_ja": "京都府京都市左京区北門前町499",
         "address_building": null,
         "station": "히가시야마역 도보 5분",
@@ -128237,7 +128766,7 @@
         "reservation": "필수",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "완전 예약제. 타베로그에 인터넷 예약이나 외부 예약 링크는 없다.",
+        "booking_note": "완전 예약제. 타베로그에 인터넷 예약이나 외부 예약 링크는 없어요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -128886,7 +129415,7 @@
         "reservation": "필수",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "완전 예약제. 온라인 예약 경로가 없어 전화로만 예약할 수 있다.",
+        "booking_note": "완전 예약제. 온라인 예약 경로가 없어 전화로만 예약할 수 있어요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -129574,7 +130103,7 @@
             "url": "https://www.tablecheck.com/ko/shops/shiro/reserve"
           }
         ],
-        "booking_note": "완전 예약제, 공식 사이트에서 TableCheck 예약 페이지로 연결된다. 식재료 변경 요청은 받지 않는다.",
+        "booking_note": "완전 예약제, 공식 사이트에서 TableCheck 예약 페이지로 연결돼요. 식재료 변경 요청은 받지 않아요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -129726,7 +130255,7 @@
         "reservation": "필수",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "완전 예약제로 온라인 예약 창구가 없어 전화(일본어)로만 받는다. 소식은 인스타그램 @torisaki_kyoto 에 올라온다.",
+        "booking_note": "완전 예약제로 온라인 예약 창구가 없어 전화(일본어)로만 받아요. 소식은 인스타그램 @torisaki_kyoto 에 올라와요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -130066,7 +130595,7 @@
             "url": "https://tabelog.com/kyoto/A2601/A260201/26018600/"
           }
         ],
-        "booking_note": "타베로그 인터넷 예약 외에 가게 인스타그램으로도 온라인 예약을 받는다.",
+        "booking_note": "타베로그 인터넷 예약 외에 가게 인스타그램으로도 온라인 예약을 받아요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -130094,7 +130623,7 @@
         },
         "wait": null,
         "smoking": "금연",
-        "smoking_note": "매장 밖에 흡연 공간 있음",
+        "smoking_note": "매장 밖에 흡연 공간 있어요",
         "tabelog_url": "https://tabelog.com/kyoto/A2601/A260201/26018600/",
         "tabelog_score": 3.68,
         "google_rating": 4.2,
@@ -130408,7 +130937,7 @@
             ]
           ]
         },
-        "hours_note": "20:00 교대 2부제, 현재 점심 영업 없음",
+        "hours_note": "20:00 교대 2부제, 현재 점심 영업 없어요",
         "notice": null,
         "reservation": "가능",
         "booking_type": "앱예약",
@@ -130418,7 +130947,7 @@
             "url": "https://www.tablecheck.com/ko/shops/washoku-haru/reserve"
           }
         ],
-        "booking_note": "예약은 TableCheck로만 받고, 전화 예약은 당일만 가능하다.",
+        "booking_note": "예약은 TableCheck로만 받고, 전화 예약은 당일만 가능해요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -130506,7 +131035,7 @@
             "url": "https://tabelog.com/kyoto/A2601/A260202/26038357/"
           }
         ],
-        "tips": "카드·전자화폐·QR 결제가 모두 안 되니 현금을 넉넉히 준비할 것.",
+        "tips": "카드·전자화폐·QR 결제가 모두 안 되니 현금을 넉넉히 준비하세요.",
         "address_ja": "京都府京都市中京区高倉二条下る瓦町565-5",
         "address_building": null,
         "station": "가라스마오이케역 도보 5분",
@@ -130560,7 +131089,7 @@
         "reservation": "필수",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "완전 예약제, 온라인 예약 없이 전화(일본어)로만 받는다.",
+        "booking_note": "완전 예약제, 온라인 예약 없이 전화(일본어)로만 받아요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -131782,7 +132311,7 @@
             ]
           ]
         },
-        "hours_note": "점심 영업 없음",
+        "hours_note": "점심 영업 없어요",
         "notice": null,
         "reservation": "필수",
         "booking_type": "앱예약",
@@ -132254,12 +132783,12 @@
             ]
           ]
         },
-        "hours_note": "타베로그에 정기휴일 표기 없음",
+        "hours_note": "타베로그에 정기휴일 표기 없어요",
         "notice": "가게 공지는 없지만 2026년 10월 후기에 '이전하기 전에 방문했다'는 언급이 있어 이전 예정일 수 있음 — 방문 전 확인 필요",
         "reservation": "가능",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "전화(일본어)로 예약. 17:30~19:00처럼 짧은 시간대라면 전날 연락으로도 잡혔다는 후기가 있다.",
+        "booking_note": "전화(일본어)로 예약. 17:30~19:00처럼 짧은 시간대라면 전날 연락으로도 잡혔다는 후기가 있어요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -132407,7 +132936,7 @@
             "url": "https://tabelog.com/kyoto/A2601/A260403/26000923/"
           }
         ],
-        "booking_note": "5,000엔 이상 코스는 2인 이상, 3일 전까지 예약해야 한다. 전날 취소부터 취소료가 붙는다.",
+        "booking_note": "5,000엔 이상 코스는 2인 이상, 3일 전까지 예약해야 해요. 전날 취소부터 취소료가 붙어요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -132556,7 +133085,7 @@
         "reservation": "가능",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "이달 예약은 전화나 매장 방문으로, 다음 달 예약은 매월 20일 이후부터 받는다. 1시간에 2팀, 최대 6명까지.",
+        "booking_note": "이달 예약은 전화나 매장 방문으로, 다음 달 예약은 매월 20일 이후부터 받아요. 1시간에 2팀, 최대 6명까지.",
         "booking_checked": [
           "타베로그"
         ],
@@ -133057,7 +133586,7 @@
             "url": "https://www.pocket-concierge.jp/en/restaurants/245273"
           }
         ],
-        "booking_note": "24시간 온라인 예약 가능. 처음 가는 손님은 포켓컨시어지에서 '天若(텐와카)'를 검색하거나 가게 인스타그램 프로필 링크로 예약하라고 안내한다.",
+        "booking_note": "24시간 온라인 예약 가능. 처음 가는 손님은 포켓컨시어지에서 '天若(텐와카)'를 검색하거나 가게 인스타그램 프로필 링크로 예약하라고 안내해요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -133358,7 +133887,7 @@
             ]
           ]
         },
-        "hours_note": "타베로그에 정기휴일 표기 없음",
+        "hours_note": "타베로그에 정기휴일 표기 없어요",
         "notice": null,
         "reservation": "권장",
         "booking_type": "전화예약만",
@@ -133505,7 +134034,7 @@
             ]
           ]
         },
-        "hours_note": "일요일 요리 L.O. 23:00. 부정기 휴무 있음",
+        "hours_note": "일요일 요리 L.O. 23:00. 부정기 휴무 있어요",
         "notice": null,
         "reservation": "가능",
         "booking_type": "앱예약",
@@ -133697,19 +134226,19 @@
             ]
           ]
         },
-        "hours_note": "목요일은 점심 영업 없음",
+        "hours_note": "목요일은 점심 영업 없어요",
         "notice": null,
         "reservation": "가능",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "온라인 예약은 없고 전화로만 예약 가능(일본어). 14석뿐이라 미리 예약하는 편이 안전하다.",
+        "booking_note": "온라인 예약은 없고 전화로만 예약 가능(일본어). 14석뿐이라 미리 예약하는 편이 안전해요.",
         "booking_checked": [
           "타베로그"
         ],
         "phone_booking": true,
         "wait": null,
         "smoking": "흡연가능",
-        "smoking_note": "타베로그 표기 '흡연 가능', 후기에도 궐련을 피울 수 있다는 언급이 있음",
+        "smoking_note": "타베로그 표기 '흡연 가능', 후기에도 궐련을 피울 수 있다는 언급이 있어요",
         "tabelog_url": "https://tabelog.com/kyoto/A2601/A260201/26006491/",
         "tabelog_score": 3.76,
         "google_rating": 4.8,
@@ -133828,7 +134357,7 @@
         "reservation": "가능",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "전화 예약만 가능. 영업시간(13~21시) 중에는 예약을 받지 않고 당일 빈자리·당일 예약 문의만 받는다. 대리 예약 불가.",
+        "booking_note": "전화 예약만 가능. 영업시간(13~21시) 중에는 예약을 받지 않고 당일 빈자리·당일 예약 문의만 받아요. 대리 예약 불가.",
         "booking_checked": [
           "타베로그"
         ],
@@ -133966,7 +134495,7 @@
         "reservation": "불가",
         "booking_type": "현장방문",
         "booking_apps": [],
-        "booking_note": "예약·단체 불가. 가게 앞 대기도 금지라 문을 열어 빈자리가 있을 때만 입장할 수 있다.",
+        "booking_note": "예약·단체 불가. 가게 앞 대기도 금지라 문을 열어 빈자리가 있을 때만 입장할 수 있어요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -134139,7 +134668,7 @@
             ]
           ]
         },
-        "hours_note": "월~일·공휴일 모두 17:00~02:00 영업으로 표기, 정기휴일 표기 없음",
+        "hours_note": "월~일·공휴일 모두 17:00~02:00 영업으로 표기, 정기휴일 표기 없어요",
         "notice": null,
         "reservation": "가능",
         "booking_type": "앱예약",
@@ -134149,7 +134678,7 @@
             "url": "https://tabelog.com/kyoto/A2601/A260201/26041584/"
           }
         ],
-        "booking_note": "타베로그 예약은 메뉴 1품(대파 말이 소고기 1,848엔 또는 샤토브리앙 150g 6,050엔) 포함 좌석 예약이고 나머지는 현장 주문. 좌석은 120분제이며 테이블·카운터 지정은 바뀔 수 있다.",
+        "booking_note": "타베로그 예약은 메뉴 1품(대파 말이 소고기 1,848엔 또는 샤토브리앙 150g 6,050엔) 포함 좌석 예약이고 나머지는 현장 주문. 좌석은 120분제이며 테이블·카운터 지정은 바뀔 수 있어요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -134286,7 +134815,7 @@
         "reservation": "권장",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "온라인 예약은 없고 전화로 예약(일본어 응대). 평일에도 예약으로 거의 찬다는 후기가 있어 미리 전화하는 게 좋다.",
+        "booking_note": "온라인 예약은 없고 전화로 예약(일본어 응대). 평일에도 예약으로 거의 찬다는 후기가 있어 미리 전화하는 게 좋아요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -134431,7 +134960,7 @@
             "url": "https://tabelog.com/kyoto/A2601/A260101/26041195/"
           }
         ],
-        "booking_note": "평일 저녁에도 만석인 날이 많고, 예약 없이 가면 1시간 제한으로 앉았다는 후기가 있다.",
+        "booking_note": "평일 저녁에도 만석인 날이 많고, 예약 없이 가면 1시간 제한으로 앉았다는 후기가 있어요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -135036,7 +135565,7 @@
         "reservation": "가능",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "해외 고객의 사전 예약(전날까지)은 받지 않고 자동 취소된다. 방문 당일 숙소 호텔 컨시어지를 통해 문의하라는 안내. 15분 이상 연락 없이 늦으면 취소될 수 있다.",
+        "booking_note": "해외 고객의 사전 예약(전날까지)은 받지 않고 자동 취소돼요. 방문 당일 숙소 호텔 컨시어지를 통해 문의하라는 안내. 15분 이상 연락 없이 늦으면 취소될 수 있어요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -135066,7 +135595,7 @@
         },
         "wait": null,
         "smoking": "금연",
-        "smoking_note": "가게 밖 흡연 공간 있음",
+        "smoking_note": "가게 밖 흡연 공간 있어요",
         "tabelog_url": "https://tabelog.com/kyoto/A2601/A260201/26040523/",
         "tabelog_score": 3.67,
         "google_rating": 4.6,
@@ -136098,7 +136627,7 @@
             "url": "https://tabelog.com/kyoto/A2601/A260202/26030731/"
           }
         ],
-        "booking_note": "붐비는 날은 2시간제. 예약 시간에서 15분이 지나도 연락이 없으면 취소될 수 있다.",
+        "booking_note": "붐비는 날은 2시간제. 예약 시간에서 15분이 지나도 연락이 없으면 취소될 수 있어요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -136216,7 +136745,7 @@
           ],
           "sun": []
         },
-        "hours_note": "여름·겨울철에는 부정기 휴무가 있을 수 있음",
+        "hours_note": "여름·겨울철에는 부정기 휴무가 있을 수 있어요",
         "notice": null,
         "reservation": "가능",
         "booking_type": "전화예약만",
@@ -136522,7 +137051,7 @@
             ]
           ]
         },
-        "hours_note": "공휴일도 영업, 영업시간은 바뀔 수 있음",
+        "hours_note": "공휴일도 영업, 영업시간은 바뀔 수 있어요",
         "notice": null,
         "reservation": "불가",
         "booking_type": "현장방문",
@@ -136540,7 +137069,7 @@
           "source": "https://tabelog.com/kr/kyoto/A2601/A260403/26005251/dtlrvwlst/"
         },
         "smoking": "금연",
-        "smoking_note": "근처 주차장에 흡연 구역 있음",
+        "smoking_note": "근처 주차장에 흡연 구역 있어요",
         "tabelog_url": "https://tabelog.com/kyoto/A2601/A260403/26005251/",
         "tabelog_score": 3.53,
         "google_rating": 4.6,
@@ -137004,7 +137533,7 @@
             ]
           ]
         },
-        "hours_note": "새로 연 가게라 시간이 바뀔 수 있음",
+        "hours_note": "새로 연 가게라 시간이 바뀔 수 있어요",
         "reservation": "권장",
         "booking_type": "전화예약만",
         "booking_apps": [],
@@ -138583,6 +139112,7 @@
         },
         "hours_note": "연말연시는 특별 메뉴.",
         "notice": "12/28 영업 공지를 찾지 못했어요.",
+        "tabelog_url": "https://tabelog.com/kyoto/A2601/A260403/26022204/",
         "tabelog_score": 3.49,
         "legend_level": 1,
         "editor_level": 1,
@@ -138619,8 +139149,8 @@
           "booking": [],
           "google_maps": "https://www.google.com/maps/search/?api=1&query=%E3%81%A8%E3%81%86%E3%81%B5%E3%81%A8%E6%B9%AF%E8%91%89%20%E6%9D%BE%E3%83%B6%E6%9E%9D%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E8%8A%92%E3%83%8E%E9%A6%AC%E5%A0%B4%E7%94%BA3",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%81%A8%E3%81%86%E3%81%B5%E3%81%A8%E6%B9%AF%E8%91%89%20%E6%9D%BE%E3%83%B6%E6%9E%9D%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E8%8A%92%E3%83%8E%E9%A6%AC%E5%A0%B4%E7%94%BA3",
-          "tabelog": "https://tabelog.com/kyoto/rstLst/?vs=1&sk=%E3%81%A8%E3%81%86%E3%81%B5%E3%81%A8%E6%B9%AF%E8%91%89%20%E6%9D%BE%E3%83%B6%E6%9E%9D",
-          "tabelog_is_search": true,
+          "tabelog": "https://tabelog.com/kr/kyoto/A2601/A260403/26022204/",
+          "tabelog_is_search": false,
           "youtube": "https://www.youtube.com/results?search_query=%EB%91%90%EB%B6%80%ED%86%A0%20%EC%9C%A0%EB%B0%94%20%EB%A7%88%EC%B8%A0%EA%B0%80%EC%97%90%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91"
         }
       }
@@ -140477,7 +141007,7 @@
           ]
         },
         "hours_note": "아침 LO 9:30 표기 있음(소개 글). 점심 LO 14:00, 저녁 LO 21:00 · 점수·영업시간은 2026-12-22 검색 결과에 인용된 타베로그·공식 정보 기준(가게 페이지 직접 확인 못 함). 출발 전 확인",
-        "notice": "호텔 공식 연말연시 안내(jrwest-hotels.jp): 12/31 단축 영업 11:30~15:00, 22:30부터 해넘이 소바, 12/31 저녁은 특별 석식만. 12/28 변경 안내는 없음",
+        "notice": "호텔 공식 연말연시 안내(jrwest-hotels.jp): 12/31 단축 영업 11:30~15:00, 22:30부터 해넘이 소바, 12/31 저녁은 특별 석식만. 12/28 변경 안내는 없어요",
         "reservation": null,
         "booking_type": null,
         "booking_apps": [],
@@ -159565,7 +160095,6 @@
         "booking_type": "전화예약만",
         "booking_apps": [],
         "wait": {
-          "level": 2,
           "estimate": "완전 예약제라 예약 없이는 못 들어가요 · 예약하면 시간에 맞춰 바로 앉아요",
           "queue_system": "예약한 시간이 되어야 문 앞 줄에서 차례로 들어가요.",
           "basis": "타베로그 후기 2026-11 '완전 예약제로, 시간에 따라 손님이 교체되는 시스템입니다', 2026-12 '가게는 늘 만석이었습니다', 2026-12 '9시가 될 때까지 가게 앞에서 서서 기다려야 했습니다'",
@@ -161660,7 +162189,6 @@
           ]
         },
         "wait": {
-          "level": 2,
           "estimate": "예약으로 만석, 그냥 온 손님은 거절당하기도 · 평일 21시쯤 겨우 들어간 후기도",
           "best_time": "예약이 없으면 평일 21시쯤",
           "basis": "타베로그 후기 2026-10 '내부는 거의 만석이었고 신규 손님은 거절당하고 있었습니다', 2026-12 '예약은 필수예요', 2026-11 '예약 없이 거의 만석이었지만 간신히 들어갈 수 있었습니다'",
@@ -167125,7 +167653,6 @@
           "tue": []
         },
         "wait": {
-          "level": 2,
           "estimate": "아침·주말은 예약으로 거의 차요 · 점심엔 예약 없이 온 손님도 있었대요",
           "queue_system": "원하는 시간은 금방 차니 예약이 안전해요",
           "basis": "타베로그 후기 2026-12 '미리 예약하지 않으면 원하는 시간대는 금방 차버립니다', 2026-12 '토요일이라 거의 예약 손님으로 자리가 다 찬 듯했습니다', 2026-11 '당일에 가보니 예약 없이 오신 분들도 계셨습니다', 2026-09 '유명한 메뉴는 모닝 세트였던 것 같지만 만석이어서 점심에 방문했습니다'",
@@ -171690,6 +172217,245 @@
       "geometry": {
         "type": "Point",
         "coordinates": [
+          135.677611,
+          35.014735
+        ]
+      },
+      "properties": {
+        "id": "kyoto-403",
+        "name_ko": "교바움 아라시야마점",
+        "name_ja": "京ばあむ 嵐山店",
+        "name_en": "Kyo Baum Arashiyama",
+        "region": "kyoto",
+        "area": "아라시야마",
+        "category": "화과자·디저트",
+        "signature": "말차 두유 바움쿠헨(京ばあむ), 소프트크림",
+        "dish": "말차 두유 바움쿠헨 (京ばあむ) · 소프트크림",
+        "dish_ja": "京ばあむ",
+        "dish_confidence": "high",
+        "serves": "말차 두유 바움쿠헨(京ばあむ), 소프트크림",
+        "why": "말차와 두유를 겹겹이 구운 바움쿠헨 가게. 시식해 보고 선물로 사기 좋아요.",
+        "reasons": [
+          {
+            "type": "타베로그",
+            "detail": "타베로그 3.42 (리뷰 78건, 2026-12-26)",
+            "url": "https://tabelog.com/kyoto/A2601/A260403/26038263/"
+          }
+        ],
+        "tips": "아라시야마역에서 1분이에요. 소프트크림도 팔아요. 카드·교통카드·QR 돼요.",
+        "address_ja": "京都府京都市右京区嵯峨天龍寺造路町20-25",
+        "address_building": null,
+        "station": "아라시야마역에서 60m",
+        "phone": "+81-75-366-6366",
+        "geo": "tabelog:pin",
+        "price_level": null,
+        "price_note": null,
+        "hours": "매일 10:00-17:00",
+        "closed": "정기휴일 표기 없음",
+        "hours_week": {
+          "mon": [
+            [
+              "10:00",
+              "17:00"
+            ]
+          ],
+          "tue": [
+            [
+              "10:00",
+              "17:00"
+            ]
+          ],
+          "wed": [
+            [
+              "10:00",
+              "17:00"
+            ]
+          ],
+          "thu": [
+            [
+              "10:00",
+              "17:00"
+            ]
+          ],
+          "fri": [
+            [
+              "10:00",
+              "17:00"
+            ]
+          ],
+          "sat": [
+            [
+              "10:00",
+              "17:00"
+            ]
+          ],
+          "sun": [
+            [
+              "10:00",
+              "17:00"
+            ]
+          ]
+        },
+        "hours_note": null,
+        "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+        "reservation": "불가",
+        "booking_type": "현장방문",
+        "booking_apps": [],
+        "smoking": null,
+        "tabelog_url": "https://tabelog.com/kyoto/A2601/A260403/26038263/",
+        "tabelog_score": 3.42,
+        "google_rating": null,
+        "google_reviews": null,
+        "awards": [],
+        "youtube": [],
+        "tags": [
+          "관광객인기",
+          "테이크아웃"
+        ],
+        "legend_level": 1,
+        "editor_level": 1,
+        "icon": false,
+        "evidence": [],
+        "sources": [
+          "https://tabelog.com/kyoto/A2601/A260403/26038263/",
+          "https://tabelog.com/kr/kyoto/A2601/A260403/26038263/"
+        ],
+        "verified_open": true,
+        "checked_at": "2026-12-26",
+        "links": {
+          "booking": [],
+          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E3%81%B0%E3%81%82%E3%82%80%20%E5%B5%90%E5%B1%B1%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E9%80%A0%E8%B7%AF%E7%94%BA20-25",
+          "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E4%BA%AC%E3%81%B0%E3%81%82%E3%82%80%20%E5%B5%90%E5%B1%B1%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E9%80%A0%E8%B7%AF%E7%94%BA20-25",
+          "tabelog": "https://tabelog.com/kr/kyoto/A2601/A260403/26038263/",
+          "tabelog_is_search": false,
+          "youtube": "https://www.youtube.com/results?search_query=%EA%B5%90%EB%B0%94%EC%9B%80%20%EC%95%84%EB%9D%BC%EC%8B%9C%EC%95%BC%EB%A7%88%EC%A0%90%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          135.67712,
+          35.016304
+        ]
+      },
+      "properties": {
+        "id": "kyoto-404",
+        "name_ko": "아라시야마 리락쿠마 사보",
+        "name_ja": "嵐山 りらっくま茶房",
+        "name_en": "Arashiyama Rilakkuma Sabo",
+        "region": "kyoto",
+        "area": "아라시야마",
+        "category": "카페·킷사텐",
+        "signature": "리락쿠마 카레, 디저트",
+        "dish": "리락쿠마 카레 · 디저트",
+        "dish_confidence": "high",
+        "serves": "리락쿠마 카레, 디저트",
+        "why": "리락쿠마로 꾸민 접시가 나오는 캐릭터 카페. 맛보다 사진과 분위기를 보러 가는 곳이에요.",
+        "reasons": [
+          {
+            "type": "타베로그",
+            "detail": "타베로그 3.4 (리뷰 175건, 2026-12-26)",
+            "url": "https://tabelog.com/kyoto/A2601/A260403/26029769/"
+          }
+        ],
+        "tips": "접수하고 1시간 넘게 기다렸다는 후기가 많아요(2026-11). 10시 30분 전에 가서 이름을 올리세요. 카드·교통카드·QR 돼요. 36석이에요.",
+        "address_ja": "京都府京都市右京区嵯峨天龍寺北造路町15",
+        "address_building": "2F",
+        "station": "아라시야마역에서 133m",
+        "phone": "+81-75-863-2660",
+        "geo": "tabelog:pin",
+        "price_level": 1,
+        "price_note": "저녁 1,000~1,999엔(타베로그)",
+        "hours": "매일 10:30-17:00",
+        "closed": "정기휴일 표기 없음",
+        "hours_week": {
+          "mon": [
+            [
+              "10:30",
+              "17:00"
+            ]
+          ],
+          "tue": [
+            [
+              "10:30",
+              "17:00"
+            ]
+          ],
+          "wed": [
+            [
+              "10:30",
+              "17:00"
+            ]
+          ],
+          "thu": [
+            [
+              "10:30",
+              "17:00"
+            ]
+          ],
+          "fri": [
+            [
+              "10:30",
+              "17:00"
+            ]
+          ],
+          "sat": [
+            [
+              "10:30",
+              "17:00"
+            ]
+          ],
+          "sun": [
+            [
+              "10:30",
+              "17:00"
+            ]
+          ]
+        },
+        "hours_note": null,
+        "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+        "reservation": "불가",
+        "booking_type": "현장방문",
+        "booking_apps": [],
+        "smoking": "금연",
+        "tabelog_url": "https://tabelog.com/kyoto/A2601/A260403/26029769/",
+        "tabelog_score": 3.4,
+        "google_rating": null,
+        "google_reviews": null,
+        "awards": [],
+        "youtube": [],
+        "tags": [
+          "관광객인기",
+          "줄서는집"
+        ],
+        "legend_level": 1,
+        "editor_level": 1,
+        "icon": false,
+        "evidence": [],
+        "sources": [
+          "https://tabelog.com/kyoto/A2601/A260403/26029769/",
+          "https://tabelog.com/kr/kyoto/A2601/A260403/26029769/"
+        ],
+        "verified_open": true,
+        "checked_at": "2026-12-26",
+        "links": {
+          "booking": [],
+          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E5%B5%90%E5%B1%B1%20%E3%82%8A%E3%82%89%E3%81%A3%E3%81%8F%E3%81%BE%E8%8C%B6%E6%88%BF%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E5%8C%97%E9%80%A0%E8%B7%AF%E7%94%BA15",
+          "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E5%B5%90%E5%B1%B1%20%E3%82%8A%E3%82%89%E3%81%A3%E3%81%8F%E3%81%BE%E8%8C%B6%E6%88%BF%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E5%8C%97%E9%80%A0%E8%B7%AF%E7%94%BA15",
+          "tabelog": "https://tabelog.com/kr/kyoto/A2601/A260403/26029769/",
+          "tabelog_is_search": false,
+          "youtube": "https://www.youtube.com/results?search_query=%EC%95%84%EB%9D%BC%EC%8B%9C%EC%95%BC%EB%A7%88%20%EB%A6%AC%EB%9D%BD%EC%BF%A0%EB%A7%88%20%EC%82%AC%EB%B3%B4%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91"
+        }
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
           135.195162,
           34.700799
         ]
@@ -171777,7 +172543,7 @@
         "reservation": "가능",
         "booking_type": "현장방문",
         "booking_apps": [],
-        "booking_note": "예약 없이 방문하는 곳(포장 미리 맡기기·좌석 예약만 전화로 가능). 타베로그에 '예약 가능'이지만 온라인 예약은 없다(전화 078-231-6051). 빵만 살 때는 예약 없이 가면 된다.",
+        "booking_note": "예약 없이 방문하는 곳(포장 미리 맡기기·좌석 예약만 전화로 가능). 타베로그에 '예약 가능'이지만 온라인 예약은 없다(전화 078-231-6051). 빵만 살 때는 예약 없이 가면 돼요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -171966,7 +172732,7 @@
             "url": "https://restaurant.ikyu.com/101992/"
           }
         ],
-        "booking_note": "공식 사이트의 '예약' 버튼이 TableCheck로 연결된다. 타베로그에서는 온라인 예약이 안 된다. 전화 078-231-1351.",
+        "booking_note": "공식 사이트의 '예약' 버튼이 TableCheck로 연결돼요. 타베로그에서는 온라인 예약이 안 돼요. 전화 078-231-1351.",
         "booking_checked": [
           "타베로그"
         ],
@@ -172001,7 +172767,7 @@
           ]
         },
         "smoking": "금연",
-        "smoking_note": "매장 밖 흡연 공간 있음",
+        "smoking_note": "매장 밖 흡연 공간 있어요",
         "tabelog_url": "https://tabelog.com/hyogo/A2801/A280102/28000884/",
         "tabelog_score": 3.56,
         "google_rating": 4.3,
@@ -172142,7 +172908,7 @@
         "reservation": "필수",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "완전 예약제. 타베로그에 온라인 예약이 없어 전화(타베로그 표기 078-272-1001)로 예약한다. 영업 중에는 전화를 삼가 달라고 하고, 일본어로 대화할 수 있는 사람만 예약해 달라고 안내한다. OMAKASE 등록 여부는 확인하지 못했다.",
+        "booking_note": "완전 예약제. 타베로그에 온라인 예약이 없어 전화(타베로그 표기 078-272-1001)로 예약해요. 영업 중에는 전화를 삼가 달라고 하고, 일본어로 대화할 수 있는 사람만 예약해 달라고 안내해요. OMAKASE 등록 여부는 확인하지 못했어요.",
         "booking_checked": [
           "타베로그",
           "핫페퍼"
@@ -172316,7 +173082,7 @@
             "url": "https://tabelog.com/hyogo/A2801/A280101/28000954/"
           }
         ],
-        "booking_note": "타베로그 코스 페이지의 'Reserve' 버튼으로 예약한다. 핫페퍼는 현재 넷 예약 중단 표시. 카운터를 통째로 빌릴 수도 있다. 서비스료 10%.",
+        "booking_note": "타베로그 코스 페이지의 'Reserve' 버튼으로 예약해요. 핫페퍼는 현재 넷 예약 중단 표시. 카운터를 통째로 빌릴 수도 있어요. 서비스료 10%.",
         "booking_checked": [
           "타베로그"
         ],
@@ -172496,7 +173262,7 @@
             "url": "https://www.shushinkan.co.jp/sakabayashi/"
           }
         ],
-        "booking_note": "공식 사이트에서 핫페퍼 24시간 웹 예약으로 연결된다. 전화 078-841-2612(11~20시, 수요일 제외). 당일 또는 전날 15시 이후 취소는 전액 청구.",
+        "booking_note": "공식 사이트에서 핫페퍼 24시간 웹 예약으로 연결돼요. 전화 078-841-2612(11~20시, 수요일 제외). 당일 또는 전날 15시 이후 취소는 전액 청구.",
         "booking_checked": [
           "타베로그"
         ],
@@ -173174,7 +173940,7 @@
             ]
           ]
         },
-        "hours_note": "살롱(이트인) 10:00-16:00(L.O.). 비고에 '매월 2회 수요일 부정기 휴무' 표기도 있음",
+        "hours_note": "살롱(이트인) 10:00-16:00(L.O.). 비고에 '매월 2회 수요일 부정기 휴무' 표기도 있어요",
         "reservation": "불가",
         "booking_type": "현장방문",
         "booking_apps": [],
@@ -173337,7 +174103,7 @@
         "reservation": "필수",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "타베로그에 '예약 가능'만 있고 온라인 예약 버튼은 없어 전화(078-391-3088)로 예약한다. 8~12명 개별실은 요청하면 된다. 공식 사이트(miyasu-kobe.com)는 접속이 안 돼 확인하지 못했다.",
+        "booking_note": "타베로그에 '예약 가능'만 있고 온라인 예약 버튼은 없어 전화(078-391-3088)로 예약해요. 8~12명 개별실은 요청하면 돼요. 공식 사이트(miyasu-kobe.com)는 접속이 안 돼 확인하지 못했어요.",
         "booking_checked": [
           "타베로그",
           "핫페퍼"
@@ -173517,7 +174283,7 @@
             "url": "https://tabelog.com/hyogo/A2801/A280102/28000847/"
           }
         ],
-        "booking_note": "디너는 좌석만 잡을 때도 코스로만 예약된다. 온라인 자리가 적어 다 찼으면 전화(078-331-2818)로 문의. 초등학생 이하 아이와 함께면 온라인 예약이 안 된다.",
+        "booking_note": "디너는 좌석만 잡을 때도 코스로만 예약돼요. 온라인 자리가 적어 다 찼으면 전화(078-331-2818)로 문의. 초등학생 이하 아이와 함께면 온라인 예약이 안 돼요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -173653,7 +174419,7 @@
         "reservation": null,
         "booking_type": "현장방문",
         "booking_apps": [],
-        "booking_note": "카페 좌석은 예약을 받지 않는다.",
+        "booking_note": "카페 좌석은 예약을 받지 않아요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -174113,7 +174879,7 @@
             "url": "https://www.mouriya.co.jp/reserve"
           }
         ],
-        "booking_note": "공식 사이트 예약 페이지가 TableCheck로 연결된다. 당일 예약은 전화(078-391-4603)로만 받는다. 연락 없이 15분 넘게 늦으면 취소 처리. 1/1~1/3은 10% 할증.",
+        "booking_note": "공식 사이트 예약 페이지가 TableCheck로 연결돼요. 당일 예약은 전화(078-391-4603)로만 받아요. 연락 없이 15분 넘게 늦으면 취소 처리. 1/1~1/3은 10% 할증.",
         "booking_checked": [
           "타베로그"
         ],
@@ -174467,7 +175233,7 @@
         "reservation": "가능",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "타베로그에 '예약 가능'이지만 온라인 예약 버튼이 없고, 핫페퍼에도 넷 예약이 없다. 전화로 예약해야 한다.",
+        "booking_note": "타베로그에 '예약 가능'이지만 온라인 예약 버튼이 없고, 핫페퍼에도 넷 예약이 없어요. 전화로 예약해야 해요.",
         "booking_checked": [
           "타베로그",
           "핫페퍼"
@@ -174633,7 +175399,7 @@
             "url": "https://tabelog.com/hyogo/A2801/A280101/28032718/"
           }
         ],
-        "booking_note": "타베로그 코스(페어 코스) 'Reserve' 버튼으로 예약할 수 있다. 해외 손님의 당일 취소가 많아 온라인 자리를 줄였으니, 다 찼으면 전화(078-599-7779)로 문의.",
+        "booking_note": "타베로그 코스(페어 코스) 'Reserve' 버튼으로 예약할 수 있어요. 해외 손님의 당일 취소가 많아 온라인 자리를 줄였으니, 다 찼으면 전화(078-599-7779)로 문의.",
         "booking_checked": [
           "타베로그"
         ],
@@ -175184,7 +175950,7 @@
             "url": "https://tabelog.com/hyogo/A2801/A280101/28002105/"
           }
         ],
-        "booking_note": "타베로그에서는 온라인 예약이 안 된다(전화 078-335-0399). 구루나비에 '좌석만 예약' 플랜이 있다. 개별실은 전화로.",
+        "booking_note": "타베로그에서는 온라인 예약이 안 된다(전화 078-335-0399). 구루나비에 '좌석만 예약' 플랜이 있어요. 개별실은 전화로.",
         "booking_checked": [
           "타베로그"
         ],
@@ -175355,7 +176121,7 @@
         "reservation": "불가",
         "booking_type": "현장방문",
         "booking_apps": [],
-        "booking_note": "좌석 예약은 안 된다. 테이크아웃 빵·케이크 주문 예약만 받는다.",
+        "booking_note": "좌석 예약은 안 돼요. 테이크아웃 빵·케이크 주문 예약만 받아요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -175842,7 +176608,7 @@
         "reservation": "가능",
         "booking_type": "현장방문",
         "booking_apps": [],
-        "booking_note": "테이크아웃만 된다. 타베로그에 '예약 가능'으로 나와 있지만 주문 예약 방법은 확인하지 못했다.",
+        "booking_note": "테이크아웃만 돼요. 타베로그에 '예약 가능'으로 나와 있지만 주문 예약 방법은 확인하지 못했어요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -175988,7 +176754,7 @@
         "reservation": null,
         "booking_type": "현장방문",
         "booking_apps": [],
-        "booking_note": "매장 식사는 예약 없이 방문. 테이크아웃만 전화로 예약할 수 있다.",
+        "booking_note": "매장 식사는 예약 없이 방문. 테이크아웃만 전화로 예약할 수 있어요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -176153,7 +176919,7 @@
         "reservation": "권장",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "타베로그에 온라인 예약 버튼이 없어 전화(078-928-7157)로 예약한다.",
+        "booking_note": "타베로그에 온라인 예약 버튼이 없어 전화(078-928-7157)로 예약해요.",
         "booking_checked": [
           "타베로그",
           "핫페퍼"
@@ -176404,7 +177170,7 @@
             "url": "https://www.mapple.net/article/249603/"
           }
         ],
-        "tips": "식빵은 당일 오전 9시부터 방문이나 전화로 예약할 수 있고, 오후 2시쯤 구워져 나온다(금·토는 16시에도). 카드·전자결제를 받지 않으니 현금을 준비할 것. 일요일·공휴일 휴무.",
+        "tips": "식빵은 당일 오전 9시부터 방문이나 전화로 예약할 수 있고, 오후 2시쯤 구워져 나온다(금·토는 16시에도). 카드·전자결제를 받지 않으니 현금을 준비하세요. 일요일·공휴일 휴무.",
         "address_ja": "兵庫県神戸市東灘区岡本1-11-23",
         "address_building": null,
         "station": "한큐 오카모토역 도보 3분",
@@ -176457,7 +177223,7 @@
         "reservation": "가능",
         "booking_type": "현장방문",
         "booking_apps": [],
-        "booking_note": "예약 없이 방문하는 곳(포장 미리 맡기기·좌석 예약만 전화로 가능). 식빵은 당일 오전 9시부터 방문이나 전화로 그날 것만 예약할 수 있다.",
+        "booking_note": "예약 없이 방문하는 곳(포장 미리 맡기기·좌석 예약만 전화로 가능). 식빵은 당일 오전 9시부터 방문이나 전화로 그날 것만 예약할 수 있어요.",
         "booking_checked": [
           "타베로그"
         ],
@@ -177369,7 +178135,7 @@
           ]
         },
         "hours_note": "점심·저녁 모두 품절 시 조기 마감, 부정기 휴무",
-        "notice": "구글 지도는 일시휴업으로 나오지만, 2026년 11월 타베로그에는 영업시간과 방문기가 있다. 수요일 휴무·매진 마감. 기록된 1,700엔은 최근 안내와 다를 수 있어 가기 전에 확인.",
+        "notice": "구글 지도는 일시휴업으로 나오지만, 2026년 11월 타베로그에는 영업시간과 방문기가 있어요. 수요일 휴무·매진 마감. 기록된 1,700엔은 최근 안내와 다를 수 있어 가기 전에 확인.",
         "reservation": "불가",
         "booking_type": "현장방문",
         "booking_apps": [],
@@ -177980,7 +178746,7 @@
             ]
           ]
         },
-        "hours_note": "정기휴일 표기 없음",
+        "hours_note": "정기휴일 표기 없어요",
         "reservation": "불가",
         "booking_type": "현장방문",
         "booking_apps": [],
@@ -178485,7 +179251,7 @@
           ]
         },
         "smoking": "금연",
-        "smoking_note": "레스토랑 금연, 호텔 내 별도 흡연 공간 있음",
+        "smoking_note": "레스토랑 금연, 호텔 내 별도 흡연 공간 있어요",
         "tabelog_url": "https://tabelog.com/hyogo/A2801/A280102/28008755/",
         "tabelog_score": 3.59,
         "google_rating": 4.5,
@@ -179558,7 +180324,7 @@
             "url": "https://tabelog.com/hyogo/A2801/A280106/28062284/"
           }
         ],
-        "booking_note": "타베로그에서 코스 인터넷 예약 가능. 코스 가격은 재료 사정에 따라 바뀔 수 있음",
+        "booking_note": "타베로그에서 코스 인터넷 예약 가능. 코스 가격은 재료 사정에 따라 바뀔 수 있어요",
         "booking_checked": [
           "타베로그"
         ],
@@ -179924,7 +180690,7 @@
             ]
           ]
         },
-        "hours_note": "화요일 외에 월 1회 정도 추가 휴무가 있을 수 있음",
+        "hours_note": "화요일 외에 월 1회 정도 추가 휴무가 있을 수 있어요",
         "notice": null,
         "reservation": "가능",
         "booking_type": "앱예약",
@@ -180116,7 +180882,7 @@
         "reservation": "가능",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "표기된 번호는 같은 계열 가게(신아이원)의 전화번호. 2026년 8월 후기에 '예약은 안 되지만 2명이면 괜찮다'는 가게 안내가 있어 소인원은 바로 방문해도 될 가능성이 있음",
+        "booking_note": "표기된 번호는 같은 계열 가게(신아이원)의 전화번호. 2026년 8월 후기에 '예약은 안 되지만 2명이면 괜찮다'는 가게 안내가 있어 소인원은 바로 방문해도 될 가능성이 있어요",
         "booking_checked": [
           "타베로그"
         ],
@@ -180641,7 +181407,7 @@
         },
         "wait": null,
         "smoking": "금연",
-        "smoking_note": "흡연 부스 있음",
+        "smoking_note": "흡연 부스 있어요",
         "tabelog_url": "https://tabelog.com/hyogo/A2801/A280101/28035979/",
         "tabelog_score": 3.79,
         "google_rating": 4.6,
@@ -180771,7 +181537,7 @@
             "url": "https://tabelog.com/hyogo/A2801/A280101/28045860/"
           }
         ],
-        "booking_note": "타베로그에서 오마카세 코스 인터넷 예약 가능. 일본어로 대화할 수 있는 손님만 예약해 달라는 안내 있음",
+        "booking_note": "타베로그에서 오마카세 코스 인터넷 예약 가능. 일본어로 대화할 수 있는 손님만 예약해 달라는 안내 있어요",
         "booking_checked": [
           "타베로그"
         ],
@@ -180935,7 +181701,7 @@
             ]
           ]
         },
-        "hours_note": "타베로그에 요일별 영업시간 표기 없음. 식사는 약 2시간 45분 소요 / 월·화·목·금·토·일요일 영업시간은 구글 지도 기준(2026-11-22)",
+        "hours_note": "타베로그에 요일별 영업시간 표기 없어요. 식사는 약 2시간 45분 소요 / 월·화·목·금·토·일요일 영업시간은 구글 지도 기준(2026-11-22)",
         "notice": null,
         "reservation": "필수",
         "booking_type": "앱예약",
@@ -181233,7 +181999,7 @@
         "reservation": "필수",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "완전 예약제. 한 달 전부터 예약 가능. 날짜·인원 변경 시 취소 규정에 따라 변경 수수료가 붙을 수 있음",
+        "booking_note": "완전 예약제. 한 달 전부터 예약 가능. 날짜·인원 변경 시 취소 규정에 따라 변경 수수료가 붙을 수 있어요",
         "booking_checked": [
           "타베로그"
         ],
@@ -181376,14 +182142,14 @@
         "reservation": "가능",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "예약제로 운영. 당일 예약 전화는 13:00~17:00, 21:00 이후에 받음. 개인실(2~8인)도 전화로 예약",
+        "booking_note": "예약제로 운영. 당일 예약 전화는 13:00~17:00, 21:00 이후에 받아요. 개인실(2~8인)도 전화로 예약",
         "booking_checked": [
           "타베로그"
         ],
         "phone_booking": true,
         "wait": null,
         "smoking": "금연",
-        "smoking_note": "가게 밖 흡연 공간 있음",
+        "smoking_note": "가게 밖 흡연 공간 있어요",
         "tabelog_url": "https://tabelog.com/hyogo/A2803/A280301/28064963/",
         "tabelog_score": 3.75,
         "google_rating": 4.4,
@@ -181512,7 +182278,7 @@
             "url": "https://tabelog.com/hyogo/A2803/A280301/28069327/"
           }
         ],
-        "booking_note": "타베로그에서 오마카세 코스 인터넷 예약 가능. 예약 시각보다 여유 있게 도착할 것",
+        "booking_note": "타베로그에서 오마카세 코스 인터넷 예약 가능. 예약 시각보다 여유 있게 도착하세요",
         "booking_checked": [
           "타베로그"
         ],
@@ -181656,12 +182422,12 @@
             ]
           ]
         },
-        "hours_note": "연말연시 등 휴업할 수 있음",
+        "hours_note": "연말연시 등 휴업할 수 있어요",
         "notice": null,
         "reservation": "가능",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "식사 예약만 받는다. 점심은 2시간(주말·공휴일 100분) 제한",
+        "booking_note": "식사 예약만 받아요. 점심은 2시간(주말·공휴일 100분) 제한",
         "booking_checked": [
           "타베로그"
         ],
@@ -181811,7 +182577,7 @@
           ],
           "sun": []
         },
-        "hours_note": "날에 따라 마감 시간이 다를 수 있음",
+        "hours_note": "날에 따라 마감 시간이 다를 수 있어요",
         "notice": null,
         "reservation": "권장",
         "booking_type": "앱예약",
@@ -181821,7 +182587,7 @@
             "url": "https://tabelog.com/hyogo/A2801/A280101/28023316/"
           }
         ],
-        "booking_note": "타베로그 온라인 예약은 방문 전달 15일 무렵, 전화 예약은 전달 1일부터 받는다. 온라인이 만석이어도 전화로는 자리가 있을 수 있음",
+        "booking_note": "타베로그 온라인 예약은 방문 전달 15일 무렵, 전화 예약은 전달 1일부터 받아요. 온라인이 만석이어도 전화로는 자리가 있을 수 있어요",
         "booking_checked": [
           "타베로그"
         ],
@@ -181961,12 +182727,12 @@
             ]
           ]
         },
-        "hours_note": "상황에 따라 마감 시간이 바뀔 수 있음",
+        "hours_note": "상황에 따라 마감 시간이 바뀔 수 있어요",
         "notice": null,
         "reservation": "권장",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "좌석이 적어 예약 권장(가게 안내). 온라인 예약은 없음",
+        "booking_note": "좌석이 적어 예약 권장(가게 안내). 온라인 예약은 없어요",
         "booking_checked": [
           "타베로그"
         ],
@@ -182113,7 +182879,7 @@
             "url": "https://tabelog.com/nara/A2901/A290101/29008456/"
           }
         ],
-        "booking_note": "완전 예약제, 전화 예약은 받지 않음. 타베로그 네트예약은 2명까지만 가능(3명 이상은 다른 예약 사이트 이용하라고 안내, 서비스명 미확인). 예약 없는 날은 휴무, 15분 지각 시 자동 취소.",
+        "booking_note": "완전 예약제, 전화 예약은 받지 않아요. 타베로그 네트예약은 2명까지만 가능(3명 이상은 다른 예약 사이트 이용하라고 안내, 서비스명 미확인). 예약 없는 날은 휴무, 15분 지각 시 자동 취소.",
         "booking_checked": [
           "타베로그"
         ],
@@ -182712,7 +183478,7 @@
             "url": "https://tabelog.com/nara/A2901/A290101/29010346/"
           }
         ],
-        "tips": "완전 예약제. 나라 당일치기에 '특별한 한 끼'를 넣고 싶을 때 런치로 노려볼 만함.",
+        "tips": "완전 예약제. 나라 당일치기에 '특별한 한 끼'를 넣고 싶을 때 런치로 노려볼 만해요.",
         "address_ja": "奈良県奈良市水門町70-1-3-1",
         "address_building": null,
         "station": "긴테쓰나라역 도보 약 10분",
@@ -183189,7 +183955,7 @@
             ]
           ]
         },
-        "hours_note": "L.O. 요리 9:30·14:00·20:00. 정기휴일 표기 없음. 서비스료 15%",
+        "hours_note": "L.O. 요리 9:30·14:00·20:00. 정기휴일 표기 없어요. 서비스료 15%",
         "reservation": "권장",
         "booking_type": "앱예약",
         "booking_apps": [
@@ -183202,7 +183968,7 @@
             "url": "https://restaurant.ikyu.com/106078/"
           }
         ],
-        "booking_note": "TableCheck·잇큐에서 디너 코스 예약 가능. 당일 무단 취소·변경 100%. 타베로그 자체는 전화예약(0742-26-3300)만 있고 네트예약 없음. 서비스료 15%(2024-10부터, 타베로그).",
+        "booking_note": "TableCheck·잇큐에서 디너 코스 예약 가능. 당일 무단 취소·변경 100%. 타베로그 자체는 전화예약(0742-26-3300)만 있고 네트예약 없어요. 서비스료 15%(2024-10부터, 타베로그).",
         "booking_checked": [
           "타베로그"
         ],
@@ -183433,7 +184199,7 @@
           ]
         },
         "smoking": "분연",
-        "smoking_note": "좌석 금연, 별도 흡연 전용실 있음",
+        "smoking_note": "좌석 금연, 별도 흡연 전용실 있어요",
         "tabelog_url": "https://tabelog.com/nara/A2901/A290101/29012172/",
         "tabelog_score": 3.6,
         "google_rating": 4.7,
@@ -183584,7 +184350,7 @@
         "reservation": "불가",
         "booking_type": "현장방문",
         "booking_apps": [],
-        "booking_note": "타베로그 '예약 불가'. 여름엔 줄 서는 경우 많음. 카드·전자결제 가능.",
+        "booking_note": "타베로그 '예약 불가'. 여름엔 줄 서는 경우 많아요. 카드·전자결제 가능.",
         "booking_checked": [
           "타베로그"
         ],
@@ -183755,7 +184521,7 @@
             ]
           ]
         },
-        "hours_note": "14:45·19:00은 최종 입장 시각. 임시휴업·연말연시 휴업 있음",
+        "hours_note": "14:45·19:00은 최종 입장 시각. 임시휴업·연말연시 휴업 있어요",
         "reservation": "가능",
         "booking_type": "앱예약",
         "booking_apps": [
@@ -184043,11 +184809,11 @@
             ]
           ]
         },
-        "hours_note": "타베로그엔 정기휴일 표기 없음. 카운터석(찻집)은 11:00~/16:00~ 완전 예약제(전화)",
+        "hours_note": "타베로그엔 정기휴일 표기 없어요. 카운터석(찻집)은 11:00~/16:00~ 완전 예약제(전화)",
         "reservation": "가능",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "타베로그·구루나비 모두 전화(0742-22-8899) 예약만, 온라인 예약 버튼 없음. 현금만.",
+        "booking_note": "타베로그·구루나비 모두 전화(0742-22-8899) 예약만, 온라인 예약 버튼 없어요. 현금만.",
         "booking_checked": [
           "타베로그"
         ],
@@ -184578,7 +185344,7 @@
         "reservation": "필수",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "타베로그 기준 2개월 전 같은 날부터 전화(10~21시) 예약만. 이메일 불가, 온라인 예약 버튼 없음.",
+        "booking_note": "타베로그 기준 2개월 전 같은 날부터 전화(10~21시) 예약만. 이메일 불가, 온라인 예약 버튼 없어요.",
         "booking_checked": [
           "타베로그",
           "핫페퍼"
@@ -184671,7 +185437,7 @@
             "url": "https://maps.google.com/?cid=10586700744419000367"
           }
         ],
-        "tips": "기념품용 포장은 1층 판매대, 식사는 매장 안에서. 같은 체인의 JR나라역점은 폐점했으니 이 지점(이마미카도초)으로 갈 것.",
+        "tips": "기념품용 포장은 1층 판매대, 식사는 매장 안에서. 같은 체인의 JR나라역점은 폐점했으니 이 지점(이마미카도초)으로 가세요.",
         "address_ja": "奈良県奈良市今御門町30-1",
         "address_building": null,
         "station": "긴테쓰나라역 도보권 (사루사와 연못 남쪽)",
@@ -184724,7 +185490,7 @@
         "reservation": "가능",
         "booking_type": "전화예약만",
         "booking_apps": [],
-        "booking_note": "타베로그 기준 예약 가능하나 점심 예약은 10명 이상 단체만. 온라인 예약 버튼 없음. 카드 결제 가능.",
+        "booking_note": "타베로그 기준 예약 가능하나 점심 예약은 10명 이상 단체만. 온라인 예약 버튼 없어요. 카드 결제 가능.",
         "booking_checked": [
           "타베로그",
           "핫페퍼"
@@ -184863,7 +185629,7 @@
         "reservation": "불가",
         "booking_type": "현장방문",
         "booking_apps": [],
-        "booking_note": "타베로그 '예약 불가', 핫페퍼에도 넷예약 없음. 카드 불가(QR 결제는 가능).",
+        "booking_note": "타베로그 '예약 불가', 핫페퍼에도 넷예약 없어요. 카드 불가(QR 결제는 가능).",
         "booking_checked": [
           "타베로그"
         ],
@@ -186349,7 +187115,7 @@
           ],
           "sun": []
         },
-        "hours_note": "월요일이 공휴일이면 휴무일이 바뀔 수 있음",
+        "hours_note": "월요일이 공휴일이면 휴무일이 바뀔 수 있어요",
         "notice": null,
         "reservation": "필수",
         "booking_type": "앱예약",

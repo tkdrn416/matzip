@@ -128,7 +128,7 @@
     const out = [], hours = [];
     const clauses = normDates(txt).split(/[,，、|｜。\n;]|\.\s+/).map((raw) => raw.trim()).filter(Boolean);
     const flags = clauses.map((clause) => ({
-      shut: /휴무|휴업|선물 판매만/.test(clause) && !/미공지|없음|아니|모름/.test(clause),
+      shut: /휴무|휴업|선물 판매만/.test(clause) && !/미공지|없음|없어요|아니|모름|몰라요/.test(clause),
       openWord: /단축|영업|오픈|임시/.test(clause),
       hasDates: rangesIn(clause).length + singlesIn(clause).length > 0,
     }));
@@ -167,7 +167,7 @@
     // 한 문자열만 넘기면 예전처럼 휴무 구절과, 휴무 단어 없는 구간(closed 칸)을 함께 본다.
     const src = noteTxt == null ? a : { out: a.out.concat(b.out), hours: a.hours.concat(b.hours) };
     const whole = normDates(noteTxt == null ? txt : `${txt || ""} | ${note || ""}`);
-    const generic = !src.out.length && !src.hours.length && (/연말연시/.test(noteTxt == null ? whole : txt || "") || /연말(연시)?[^|.(]{0,30}(휴무|휴업)(?!\s*(은|는|를|일정)?\s*(미공지|미확인|없음))/.test(whole)) && !/연말연시(도|는|에도)\s*(통상|정상)?\s*영업/.test(whole);
+    const generic = !src.out.length && !src.hours.length && (/연말연시/.test(noteTxt == null ? whole : txt || "") || /연말(연시)?[^|.(]{0,30}(휴무|휴업)(?!\s*(은|는|를|일정)?\s*(미공지|미확인|없음|없어요))/.test(whole)) && !/연말연시(도|는|에도)\s*(통상|정상)?\s*영업/.test(whole);
     return { out: src.out, hours: src.hours, generic };
   }
   const inRange = (n, [s, e]) => (s <= e ? n >= s && n <= e : n >= s || n <= e);
@@ -178,7 +178,7 @@
   // 그날의 시간·운영 안내, '12/31까지 영업', 또는 날짜가 적힌 연말연시 휴무(그 구간 밖은 여는 날).
   // '연중무휴'는 연말을 빼고 쓰는 가게가 많아 근거로 치지 않는다.
   const inYearEnd = (n) => n >= 1229 || n <= 103;
-  const NOT_FOUND = /미공지|미확인|미정|못 찾|찾지 못|못 함|없음|없다|않음|모름|추정/;
+  const NOT_FOUND = /미공지|미확인|미정|못 찾|찾지 못|못 함|못했|없음|없다|없어요|않음|않아요|모름|몰라요|추정/;
   function yearEndSure(cl, whole, n) {
     if (hourHit(cl.hours, n)) return true;
     // 여러 날 구간이거나 12/31·1/1을 짚은 휴무만. '12/30은 수요일 정기휴무' 같은 하루짜리나, 부정기 휴무 가게의 1/1 휴무는 연말 안내가 아니다.
@@ -1113,7 +1113,7 @@
   }
   // 여행용으로 저장: 사이트 파일은 앱 캐시에, 사진은 앱을 고쳐도 지우지 않는 저장 캐시에, 지도 타일은 타일 캐시에 담는다.
   // 상세계획과 여행 일정 두 페이지가 같이 쓴다. onTick(done, total) 로 진행을 알린다.
-  const APP_CACHE = "matzip-518a7911bb"; // sw.js 의 CACHE 와 같아야 한다
+  const APP_CACHE = "matzip-0d5bec3920"; // sw.js 의 CACHE 와 같아야 한다
   const SAVED_CACHE = "matzip-saved-v1"; // sw.js 가 업데이트 때 지우지 않는다
   async function saveForTrip(opt) {
     const photos = [...new Set((opt && opt.photos) || [])];
