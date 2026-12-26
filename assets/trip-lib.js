@@ -147,12 +147,12 @@
       const ranges = rangesIn(clause), singles = singlesIn(clause);
       const dates = ranges.concat(singles);
       if (!dates.length) return;
-      const span = clause.match(/(\d{1,2}:\d{2})\s*[-~〜]\s*(\d{1,2}:\d{2})/);
+      const span = clause.match(/(\d{1,2}:\d{2})\s*[-~〜]\s*(\d{1,2}:\d{2})(?:\s*·\s*(\d{1,2}:\d{2})\s*[-~〜]\s*(\d{1,2}:\d{2}))?/); // 점심과 저녁을 '11:30-15:00·16:00-23:00'처럼 이어 적으면 둘 다
       const shut = flags[i].shut;
       const openWord = flags[i].openWord;
       if (span && !shut) {
         const lo = clause.match(/(?:L\.?O\.?|주문은?|입장은?|최종 입장)\s*(\d{1,2}:\d{2})/); // '12/31 08:00-15:00 영업(입장은 13:30까지)'
-        dates.forEach((rg) => hours.push({ s: rg[0], e: rg[1], o: padHm(span[1]), c: padHm(span[2]), lo: lo ? padHm(lo[1]) : null }));
+        dates.forEach((rg) => hours.push({ s: rg[0], e: rg[1], o: padHm(span[1]), c: padHm(span[2]), lo: lo ? padHm(lo[1]) : null, ...(span[3] ? { sp: [[padHm(span[1]), padHm(span[2])], [padHm(span[3]), padHm(span[4])]] } : {}) }));
       }
       else if (shut || inherited[i] || (fromClosed && !openWord)) dates.forEach((rg) => out.push(rg));
     });
@@ -204,7 +204,7 @@
     const cl = closures(r.closed || "", note);
     const hit = hourHit(cl.hours, n);
     const hw = weekOf(r);
-    let sp = hit ? [[hit.o, hit.c]] : null;
+    let sp = hit ? hit.sp || [[hit.o, hit.c]] : null;
     if (!sp) {
       if (cl.out.some((rg) => inRange(n, rg))) return { s: "x", t: "연말 휴무", spans: [] };
       if (!hw) return { s: "q", t: "여는지 모름", spans: [] };
@@ -1121,7 +1121,7 @@
   }
   // 여행용으로 저장: 사이트 파일은 앱 캐시에, 사진은 앱을 고쳐도 지우지 않는 저장 캐시에, 지도 타일은 타일 캐시에 담는다.
   // 상세계획과 여행 일정 두 페이지가 같이 쓴다. onTick(done, total) 로 진행을 알린다.
-  const APP_CACHE = "matzip-2fa1fbb081"; // sw.js 의 CACHE 와 같아야 한다
+  const APP_CACHE = "matzip-258bbfd362"; // sw.js 의 CACHE 와 같아야 한다
   const SAVED_CACHE = "matzip-saved-v1"; // sw.js 가 업데이트 때 지우지 않는다
   async function saveForTrip(opt) {
     const photos = [...new Set((opt && opt.photos) || [])];
