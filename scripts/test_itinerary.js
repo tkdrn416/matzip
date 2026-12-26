@@ -85,10 +85,11 @@ IT.days.forEach((day) => {
       });
     }
     if (s.snack) {
-      const at = mins(s.snack.at), next = day.stops[i + 1], ids = s.snack.opts.map((o) => o.id);
-      assert.ok(!s.meal && s.lat != null && at >= mins(s.t) && at < mins(s.e || (next && next.t) || "24:00"), where(s) + " 간식 시각");
-      assert.ok(ids.length && ids.length <= 3, where(s) + " 간식 수");
-      s.snack.opts.forEach((o) => {
+      const at = mins(s.snack.at), next = day.stops[i + 1], list = s.snack.opts || [], extra = s.snack.extra || [];
+      assert.ok((!s.meal || at < mins(s.meal.at)) && s.lat != null && at >= mins(s.t) && at < mins(s.e || (next && next.t) || "24:00"), where(s) + " 간식 시각");
+      assert.ok(list.length + extra.length && list.length + extra.length <= 4, where(s) + " 간식 수");
+      extra.forEach((x) => assert.ok(x.n && x.w && /[\u3040-\u30ff\u4e00-\u9fffA-Z]/.test(x.ja || ""), where(s) + " 간식 " + x.n));
+      list.forEach((o) => {
         const r = BY.get(o.id);
         assert.ok(r && r.name_ko === o.n && o.w, o.id + " 이름");
         assert.ok(T.walkMin(T.dist(s, r)) <= 10, `${where(s)} ${o.n} 도보 ${T.walkMin(T.dist(s, r))}분`);

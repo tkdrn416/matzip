@@ -310,14 +310,20 @@
     return n ? `<a class="more-link" href="${href}">${icon("food")}<span>${T.judgeMin(day, s.meal.at, jstNow()) > mins(s.meal.at) ? "지금 여는 근처 맛집 더 보기" : `이 시각 근처 맛집 <b>${n}곳</b> 더 보기`}</span><span class="go">→</span></a>`
       : `<p class="more-none">이 시각에 걸어서 10분 안에 영업하는 다른 가게를 못 찾았어요 · <a href="${href}">동선 맛집</a></p>`;
   }
+  // 맛집 DB에 없는 곳: 영업 칩 대신 적어 둔 한 줄과 구글 지도 링크
+  function extraHtml(x, link) {
+    return `<li class="opt"><a href="${esc(gmapSearch(x.ja || x.n))}" target="_blank" rel="noopener noreferrer"><span class="th emo" aria-hidden="true">${x.e || "🏮"}</span>
+        <span class="ot"><b>${esc(x.n)}</b><span class="why">${telNw(esc(x.w))} <span class="ext">↗ ${link}</span></span></span></a></li>`;
+  }
   function baseTxt(day, m) {
     const at = T.hm(T.judgeMin(day, m.at, jstNow()));
     return at === m.at ? `${esc(m.at)} 기준 영업` : `지금 ${at} 기준`;
   }
   // 둘러보는 일정의 간식: 끼니 고르기와는 상관없이 보여 주기만 한다
   function snackHtml(day, s) {
-    return `<div class="meal-h"><b>지나는 길 간식</b><span>${baseTxt(day, s.snack)}${BY ? "" : " · 불러오는 중"}</span></div>
-      <ul class="opts">${s.snack.opts.map((o) => optHtml(day, s, o, false, s.snack)).join("")}</ul>`;
+    const opts = s.snack.opts || [];
+    return `<div class="meal-h"><b>지나는 길 간식</b>${opts.length ? `<span>${baseTxt(day, s.snack)}${BY ? "" : " · 불러오는 중"}</span>` : ""}</div>
+      <ul class="opts">${opts.map((o) => optHtml(day, s, o, false, s.snack)).join("")}${(s.snack.extra || []).map((x) => extraHtml(x, "구글 지도에서 영업 확인")).join("")}</ul>`;
   }
   function mealHtml(day, s) {
     const m = s.meal || s.eat;
@@ -332,8 +338,7 @@
     const rows = [
       extraPick ? optHtml(day, s, { id: pickId, n: extraPick.name_ko, w: "" }, true) : "",
       ...opts.map((o) => optHtml(day, s, o, o.id === pickId)),
-      ...(m.extra || []).map((x) => `<li class="opt"><a href="${esc(gmapSearch(x.ja || x.n))}" target="_blank" rel="noopener noreferrer"><span class="th emo" aria-hidden="true">🏮</span>
-        <span class="ot"><b>${esc(x.n)}</b><span class="why">${telNw(esc(x.w))} <span class="ext">↗ 구글 지도</span></span></span></a></li>`),
+      ...(m.extra || []).map((x) => extraHtml(x, "구글 지도")),
     ].join("");
     const base = baseTxt(day, m);
     if (s.eat) return `<div class="meal-h"><b>여기서 먼저 먹는다면</b><span>${base}${BY ? "" : " · 불러오는 중"}</span></div>
