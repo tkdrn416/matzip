@@ -536,7 +536,8 @@
   // ---------- 시작: #osaka, #osaka/osaka-030 → 없으면 일본 날짜로 (12/28~ 오사카, 12/31 체크아웃 날도 오사카)
   const [want, wantId] = TripLib.hashText().split("/");
   const slot0 = TripLib.ensureMeal(localStorage, { date: jst, min: minJ });
-  const byDate = (HOTELS.find((h) => jst >= h.ci && jst < h.co) || HOTELS.filter((h) => h.ci > jst).sort((a, b) => a.ci < b.ci ? -1 : 1)[0] || HOTELS.find((h) => jst === h.co) || HOTELS[0]).id;
+  const jstN = minJ < 300 ? new Date(new Date(jst + "T00:00:00Z") - 864e5).toISOString().slice(0, 10) : jst; // 새벽에는 아직 어젯밤 숙소
+  const byDate = (HOTELS.find((h) => jstN >= h.ci && jstN < h.co) || HOTELS.filter((h) => h.ci > jstN).sort((a, b) => a.ci < b.ci ? -1 : 1)[0] || HOTELS.find((h) => jstN === h.co) || HOTELS[0]).id;
   const hid = HOTELS.some((h) => h.id === want) ? want : (slot0 && HOTELS.some((h) => h.id === slot0.hotel) ? slot0.hotel : byDate);
   prepare(hid);
   // 아침(05~10시)에 그냥 열면 점심이 아니라 아침 목록을 지금 시각으로. 끼니를 직접 골라 두었으면 그대로

@@ -361,6 +361,8 @@ def validate(items: list[dict]) -> list[str]:
                         for iv in v
                     ):
                         errors.append(f"{tag}: hours_week.{k} 형식 이상 → {v}")
+                    elif any(int(c.split(":")[0]) * 60 + int(c.split(":")[1]) <= int(o.split(":")[0]) * 60 + int(o.split(":")[1]) for o, c in v):
+                        errors.append(f"{tag}: hours_week.{k} 닫는 시각이 여는 시각보다 빠름(자정 넘김은 25:00처럼) → {v}")
         for rs in r.get("reasons") or []:
             if not isinstance(rs, dict) or rs.get("type") not in REASON_TYPES or not rs.get("detail"):
                 errors.append(f"{tag}: reasons 항목 이상 → {rs}")

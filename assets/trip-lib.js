@@ -150,7 +150,10 @@
       const span = clause.match(/(\d{1,2}:\d{2})\s*[-~〜]\s*(\d{1,2}:\d{2})/);
       const shut = flags[i].shut;
       const openWord = flags[i].openWord;
-      if (span && !shut) dates.forEach((rg) => hours.push({ s: rg[0], e: rg[1], o: padHm(span[1]), c: padHm(span[2]) }));
+      if (span && !shut) {
+        const lo = clause.match(/(?:L\.?O\.?|주문은?|입장은?|최종 입장)\s*(\d{1,2}:\d{2})/); // '12/31 08:00-15:00 영업(입장은 13:30까지)'
+        dates.forEach((rg) => hours.push({ s: rg[0], e: rg[1], o: padHm(span[1]), c: padHm(span[2]), lo: lo ? padHm(lo[1]) : null }));
+      }
       else if (shut || inherited[i] || (fromClosed && !openWord)) dates.forEach((rg) => out.push(rg));
     });
     return { out, hours };
@@ -217,7 +220,7 @@
     if (r.extra && /확인/.test(r.closed || "")) return { s: "w", t: t, h: t, spans: sp };
     // u: 평소엔 여는 요일이지만 연말 영업을 확인한 근거는 없음
     if (inYearEnd(n) && !yearEndSure(cl, normDates([r.closed, note].filter(Boolean).join(" | ")), n)) return { s: "o", t: t, spans: sp, u: true };
-    return { s: "o", t: t, spans: sp, hit: !!hit };
+    return { s: "o", t: t, spans: sp, hit: !!hit, hitLo: (hit && hit.lo) || null };
   }
   function prevDay(ds) {
     const d = new Date(ds + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() - 1);
@@ -240,7 +243,7 @@
     if (!weekOf(r) || st.s === "q") return null;
     const k = W[md(ds).w];
     // 연말 특별 시간이 적힌 날은 그 시간으로 (평소 L.O.는 쓰지 않는다)
-    const spans = (st.spans || []).map((p, i) => ({ o: toMin(p[0]), c: toMin(p[1]), lo: st.hit ? null : ((r.lo_week || {})[k] || [])[i] }));
+    const spans = (st.spans || []).map((p, i) => ({ o: toMin(p[0]), c: toMin(p[1]), lo: st.hit ? st.hitLo : ((r.lo_week || {})[k] || [])[i] }));
     if (!spans.length) return { s: "closed", t: "오늘 휴무" };
     for (const sp of spans) {
       const end = sp.lo ? toMin(sp.lo) : sp.c;
@@ -817,7 +820,7 @@
   function stillHungry(now) {
     if (!now || !now.date || now.min == null) return null;
     if (now.min < 300) { const i = TRIP_DATES.indexOf(now.date); return i > 0 ? MEAL_SLOTS.find((s) => s.date === TRIP_DATES[i - 1] && s.meal === "dinner") : null; }
-    return MEAL_SLOTS.filter((s) => s.date === now.date && s.date !== "2026-12-31" && now.min >= toMin(s.time) && (s.meal === "dinner" || now.min < toMin(s.time) + 60)).pop() || null;
+    return MEAL_SLOTS.filter((s) => s.date === now.date && !(s.date === "2026-12-31" && s.meal === "dinner") && now.min >= toMin(s.time) && (s.meal === "dinner" || now.min < toMin(s.time) + (s.date === "2026-12-31" ? 140 : 60))).pop() || null;
   }
   // 그때 볼 동네: 식사 시각에서 1시간 반까지는 밥 먹기로 한 곳, 그 뒤로는 그날 밤 숙소
   function hungryPlace(store, now) {
@@ -825,12 +828,14 @@
     if (!s) return null;
     return slotFocus(now.date === s.date && now.min < toMin(s.time) + 90 ? s : { hotel: s.hotel });
   }
+  // 마지막 점심이 지나면(12/31 11:45~) 저녁은 공항이다. 저녁 칸 대신 '지금 여는 곳'
+  const tripOver = (now) => !!(now && now.date && (now.date > "2026-12-31" || (now.date === "2026-12-31" && now.min != null && now.min > toMin("11:45"))));
   function activeMeal(store, now) {
     const r = readMeal(store);
     if (r.kind === "now") return null;
     if (r.kind === "hour") return r.slot;
     if (r.kind === "slot" && !mealPast(r.slot, now)) return r.slot;
-    if (stillHungry(now)) return null;
+    if (stillHungry(now) || tripOver(now)) return null;
     return nextMeal(now || { date: "2026-11-30", min: 0 });
   }
   function ensureMeal(store, now) {
@@ -838,7 +843,7 @@
     if (r.kind === "now") return null;
     if (r.kind === "hour") return r.slot;
     if (r.kind === "slot" && !mealPast(r.slot, now)) return r.slot;
-    if (stillHungry(now)) return null;
+    if (stillHungry(now) || tripOver(now)) return null;
     const slot = nextMeal(now || { date: "2026-11-30", min: 0 });
     writeMeal(store, slot);
     return slot;
@@ -1108,7 +1113,7 @@
   }
   // 여행용으로 저장: 사이트 파일은 앱 캐시에, 사진은 앱을 고쳐도 지우지 않는 저장 캐시에, 지도 타일은 타일 캐시에 담는다.
   // 상세계획과 여행 일정 두 페이지가 같이 쓴다. onTick(done, total) 로 진행을 알린다.
-  const APP_CACHE = "matzip-c102a1b7d4"; // sw.js 의 CACHE 와 같아야 한다
+  const APP_CACHE = "matzip-3872a999a5"; // sw.js 의 CACHE 와 같아야 한다
   const SAVED_CACHE = "matzip-saved-v1"; // sw.js 가 업데이트 때 지우지 않는다
   async function saveForTrip(opt) {
     const photos = [...new Set((opt && opt.photos) || [])];
@@ -1226,7 +1231,7 @@
   function lastCall(r, ds, st, at) {
     const spans = (st && st.spans) || [], n = spans.findIndex((p) => at >= toMin(p[0]) && at < toMin(p[1]));
     if (n < 0) return null;
-    const lo = st.hit ? null : ((r.lo_week || {})[W[md(ds).w]] || [])[n];
+    const lo = st.hit ? st.hitLo : ((r.lo_week || {})[W[md(ds).w]] || [])[n];
     return { open: spans[n][0], close: spans[n][1], lo: lo && toMin(lo) > toMin(spans[n][0]) ? lo : null };
   }
   // 1만 엔 넘는 집(price_level 4)은 동선 추천에서 뺀다. 저녁은 비싸도 점심이 5천 엔 아래로 적혀 있으면 점심에는 남긴다.

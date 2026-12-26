@@ -231,7 +231,17 @@ T.writeMeal(atMinute, T.slotOn("2026-12-31", "lunch"));
 assert.strictEqual(T.ensureMeal(atMinute, { date: "2026-12-31", min: 11 * 60 + 45 }).label, "12/31 점심");
 const afterMinute = mem();
 T.writeMeal(afterMinute, T.slotOn("2026-12-31", "lunch"));
-assert.strictEqual(T.ensureMeal(afterMinute, { date: "2026-12-31", min: 11 * 60 + 46 }).label, "12/31 저녁");
+// 12/31 점심 시각이 지나면 난바에서 저녁은 없다(14:05 라피트). 저녁 칸 대신 '지금 여는 곳'
+assert.strictEqual(T.ensureMeal(afterMinute, { date: "2026-12-31", min: 11 * 60 + 46 }), null);
+assert.strictEqual(T.activeMeal(mem(), { date: "2026-12-31", min: 12 * 60 }), null);
+assert.strictEqual(T.activeMeal(mem(), { date: "2027-01-01", min: 10 * 60 }), null);
+// 날짜가 적힌 특별 시간에 마지막 주문이 있으면 그 시각까지만 '영업 중'
+{
+  const wk = Object.fromEntries("mon tue wed thu fri sat sun".split(" ").map((d) => [d, [["08:00", "22:00"]]]));
+  const r = { hours_week: wk, notice: "12/31 08:00-15:00 영업(입장은 13:30까지). 1/1 휴무" };
+  assert.strictEqual(T.openNow(r, "2026-12-31", 13 * 60).t, "곧 주문 마감 · 13:30");
+  assert.strictEqual(T.openNow(r, "2026-12-31", 14 * 60).s, "closed");
+}
 const daizenCard = { id: "kyoto-059", name_ko: "다이젠", lat: 35.014313, lng: 135.683463 };
 const kyotoHotel = { lat: 34.988735, lng: 135.759003 };
 const araSlot = T.slotOn("2026-12-28", "lunch");

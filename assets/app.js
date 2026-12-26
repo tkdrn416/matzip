@@ -718,7 +718,8 @@
     if (window.TripLib && dateStr >= "2026-12-27" && dateStr <= "2027-01-03") { // 날짜가 적힌 연말 휴무·특별 시간이 요일표보다 먼저
       const st = TripLib.dayStatus(r, dateStr);
       if (st.s === "x") return { ivs: [], k: null, why: st.t === "휴무" ? "" : st.t };
-      if (st.hit) return { ivs: st.spans, k: null, why: "연말 특별 시간" };
+      if (st.hit) return { ivs: st.spans, k: null, why: "연말 특별 시간", lo: st.hitLo };
+      if (st.s !== "q" && w && !(w[DAYS[new Date(dateStr + "T00:00:00").getDay()]] || []).length && st.spans.length) return { ivs: st.spans, k: null, why: "12월에는 영업" };
     }
     if (!w) return null;
     const dt = new Date(dateStr + "T00:00:00"), k = DAYS[dt.getDay()];
@@ -740,6 +741,7 @@
     const st = openStatusRaw(r);
     if (!st) return st;
     const now = jstNow();
+    if (window.TripLib && (st.s === "open" || st.s === "soon" || st.s === "later") && TripLib.dayStatus(r, now.date).s === "q") return { s: "warn", t: "오늘 여는지 모름 · 전화로 확인하세요" };
     // 휴무일 칸에서 괄호 속 예외(「공휴일이면 영업」 등)를 뺀 뒤에도 '공휴일'이 남으면 공휴일 휴무
     // 휴무 규칙으로 판단 못 하는 공휴일 문구(「공휴일엔 영업하는 경우 있음」 등)만 경고
     if ((st.s === "open" || st.s === "soon" || st.s === "later") && now.holiday && !(r.closed_rule || {}).hol && /공휴일|祝/.test(String(r.closed || ""))) return { s: "warn", t: "오늘 공휴일 — 휴무일 가능성" };
@@ -763,16 +765,15 @@
     const ti = dayInfo(r, date), yi = dayInfo(r, ymd(yd)) || { ivs: null };
     if (!ti) return null;
     const today = ti.ivs, yest = yi.ivs;
-    if (ti.why && Array.isArray(today) && !today.length) return { s: "off", t: `오늘 휴무 · ${ti.why}` };
     if (Array.isArray(yest)) for (let i = 0; i < yest.length; i++) {
       const cm = toMin(yest[i][1]);
       if (cm > 1440 && min < cm - 1440) { const lo = yi.k ? (lw[yi.k] || [])[i] : null; return ivStatus(min + 1440, toMin(yest[i][0]), cm, lo ? toMin(lo) : null); }
     }
     if (today === null || today === undefined) return null;
-    if (!today.length) return { s: "off", t: "오늘 휴무" };
+    if (!today.length) return { s: "off", t: "오늘 휴무" + (ti.why ? ` · ${ti.why}` : "") };
     for (let i = 0; i < today.length; i++) {
       const om = toMin(today[i][0]), cm = toMin(today[i][1]);
-      const lo = ti.k ? (lw[ti.k] || [])[i] : null;
+      const lo = ti.k ? (lw[ti.k] || [])[i] : ti.lo;
       if (min >= om && min < cm) { const st = ivStatus(min, om, cm, lo ? toMin(lo) : null); return ti.why ? { ...st, t: st.t + " · " + ti.why } : st; }
     }
     const next = today.map(([o]) => toMin(o)).filter((om) => om > min).sort((a, b) => a - b)[0];
@@ -3013,9 +3014,10 @@
   // 그날 그 시각에 들어갈 수 있나. 영업시간 모르면 null. 연말 확인(w)은 그 시각 영업이면 남긴다.
   function openAt(r, dateStr, min) {
     if (window.TripLib) {
-      const s = TripLib.dayStatus(r, dateStr, min).s;
-      if (s === "q") return null;
-      return s !== "x";
+      const st = TripLib.dayStatus(r, dateStr, min);
+      if (st.s === "q") return null;
+      const e = st.s !== "x" ? TripLib.lastCall(r, dateStr, st, min) : null; // 주문이 끝난 집은 여는 곳으로 치지 않는다
+      return st.s !== "x" && !(e && e.lo && min >= toMin(e.lo));
     }
     const di = dayInfo(r, dateStr);
     if (!di || !Array.isArray(di.ivs)) return null;
@@ -3367,6 +3369,8 @@
       setRefPoint(L.latLng(exact.lat, exact.lng), exact.n);
       return true;
     }
+    // 가게 이름을 그대로 쳤으면(도톤보리 이마이 본점, 런던 티룸 도지마 본점) 그 가게를 보여 준다
+    if (nq.length >= 4 && R.some((r) => [r.name_ko, r.name_ja].some((n) => n && flat(n).includes(nq)))) return false;
     const textHits = R.filter((r) => TEXT.get(r.id).includes(norm(q))).length;
     if (textHits >= 3) return false;
     const key = Object.keys(LM_ALIAS).find((k) => nq.includes(flat(k)));
@@ -3398,8 +3402,10 @@
       return;
     }
     const rule = TripLib.hereFilter(slot, jstNow());
-    if (!rule) {
-      if (hadPin) { state.region = "all"; state.areas.clear(); }
+    if (!rule) { // 미리 고른 끼니: 그날 밥 먹을 도시만
+      if (hadPin) state.areas.clear();
+      const f = !slot.hour && TripLib.slotFocus(slot);
+      if (f && f.region) state.region = f.region; else if (hadPin) state.region = "all";
       return;
     }
     state.openNow = !!rule.open;
