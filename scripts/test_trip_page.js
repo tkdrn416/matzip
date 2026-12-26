@@ -382,7 +382,7 @@ async function main() {
     const pc = await open(1280, 900, "#day-2026-12-30", { noWx: true });
     // 예보를 못 받으면 기상청 문구가 있는 날만 날씨 칸, 없는 날은 빈 칸 없이
     const wxOff = await pc.evaluate(() => [...document.querySelectorAll(".facts li.wx")].map((li) => getComputedStyle(li).display === "none" ? "-" : li.textContent.trim()));
-    assert.deepStrictEqual(wxOff.map((t) => (t === "-" ? "-" : "on")), ["on", "on", "on", "-", "-"], JSON.stringify(wxOff));
+    assert.deepStrictEqual(wxOff.map((t) => (t === "-" ? "-" : "on")), ["on", "on", "on", "-", "on"], JSON.stringify(wxOff));
     const side = await pc.evaluate(() => {
       const d = document.querySelector("#day-2026-12-30");
       const main = d.querySelector(".day-main").getBoundingClientRect(), aside = d.querySelector(".day-side").getBoundingClientRect();

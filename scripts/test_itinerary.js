@@ -152,7 +152,7 @@ const doneChecks = PLAN.checks.filter((c) => c.done);
 const rides = IT.booked.filter((b) => !/인천/.test(b.n));
 assert.strictEqual(rides.length, doneChecks.length);
 // 체크 상태는 순서 번호로 폰에 저장된다. 중간에 넣거나 빼면 이미 한 체크가 다른 항목으로 밀리니, 새 항목은 맨 뒤에만 붙인다
-const CHECK_ORDER = ["하루카", "사가노 9호", "가이유칸", "라피트", "터미널", "교토 호텔", "모리타야", "토롯코 왕복 QR", "다이젠", "지하철 1일권", "루쿠아", "섣달그믐", "면세품", "택시 앱 GO", "일기예보", "현금 준비", "예비 택시 앱", "입국 QR", "보조배터리", "숙박세", "타코우메"];
+const CHECK_ORDER = ["하루카", "사가노 9호", "가이유칸", "라피트", "터미널", "교토 호텔", "모리타야", "토롯코 왕복 QR", "다이젠", "지하철 1일권", "루쿠아", "12/31에 여는지", "면세품", "택시 앱 GO", "일기예보", "현금 준비", "예비 택시 앱", "입국 QR", "보조배터리", "숙박세", "타코우메"];
 CHECK_ORDER.forEach((w, i) => assert.ok(PLAN.checks[i] && PLAN.checks[i].t.includes(w), `준비 체크 ${i}번 순서가 바뀜: ${w}`));
 rides.forEach((b) => assert.ok(doneChecks.some((c) => c.t.includes(b.n.split(" ")[0])), b.n));
 
