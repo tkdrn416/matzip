@@ -2379,7 +2379,7 @@
       const f = JSON.parse(localStorage.getItem(FLT_LS) || "null");
       if (!f || Date.now() - f.t > 12 * 3600e3) { if (cheapDefault()) cheapOn(); return false; }
       Object.assign(state, { region: f.region || "all", level: f.level || 0, openNow: !!f.openNow, easyWait: !!f.easyWait, noSmoke: !!f.noSmoke, noCash: !!f.noCash, strong: !!f.strong, favOnly: !!f.favOnly, hideVisited: !!f.hideVisited,
-        when: WHEN[f.when] ? f.when : "", tripDay: f.tripDay && dayById(f.tripDay) ? f.tripDay : null, sort: f.sort === "hotel" && !hotel ? "level" : f.sort || "level" });
+        when: WHEN[f.when] ? f.when : "", tripDay: f.tripDay && dayById(f.tripDay) ? f.tripDay : null, sort: f.sort === "dist" || (f.sort === "hotel" && !hotel) ? "level" : f.sort || "level" });
       [["areas", f.areas], ["cats", f.cats], ["prices", f.prices], ["books", f.books]].forEach(([k, v]) => { state[k].clear(); (v || []).forEach((x) => state[k].add(x)); });
       if ($("sort").querySelector(`option[value="${state.sort}"]`)) $("sort").value = state.sort; else state.sort = "level";
       return true;
@@ -2898,7 +2898,9 @@
     update();
     if (state.when) toast(`${(WHEN[state.when] && WHEN[state.when].label) || ""} 기준으로 영업 여부를 보여 드려요 (🟢를 켜면 그때 여는 곳만)`);
   });
-  $("sort").addEventListener("change", (e) => { state.sort = e.target.value; update(); $("list").scrollTop = 0; });
+  $("sort").addEventListener("change", (e) => {
+    if (e.target.value === "dist" && !state.me && navigator.geolocation) { wantDist = true; $("locate").click(); return; } // 거리순은 내 위치부터 켠다
+    state.sort = e.target.value; update(); $("list").scrollTop = 0; });
   $("favOnly").addEventListener("click", () => { state.favOnly = !state.favOnly; update(); });
   $("favRoute").addEventListener("click", () => {
     const rt = favRouteUrl();
@@ -3002,6 +3004,7 @@
     while (z > 13 && want / (156543 * Math.cos((ll.lat * Math.PI) / 180) / 2 ** z) > half) z--;
     return z;
   }
+  let wantDist = false; // 정렬 칸에서 거리순을 골라 위치를 켜는 중
   function onPos(pos) {
     const ll = L.latLng(pos.coords.latitude, pos.coords.longitude), acc = pos.coords.accuracy || 50, first = !meMarker;
     if (!meMarker) {
@@ -3011,6 +3014,7 @@
     } else { meMarker.setLatLng(ll); meCircle.setLatLng(ll).setRadius(acc); }
     if (follow) map.panTo(ll, { animate: true });
     state.me = ll;
+    if (wantDist) { wantDist = false; lastSorted = ll; state.sort = "dist"; $("sort").value = "dist"; update(); }
     // 목록 '가까운순'은 50m 이상 움직였을 때만 다시 정렬 (깜빡임 방지)
     if (!lastSorted || map.distance(lastSorted, ll) > 50) {
       lastSorted = ll;
@@ -3021,7 +3025,8 @@
   }
   function stopLocate() {
     if (watchId !== null) navigator.geolocation.clearWatch(watchId);
-    watchId = null; follow = false; state.me = null; lastSorted = null;
+    watchId = null; follow = false; state.me = null; lastSorted = null; wantDist = false;
+    if (state.sort === "dist") { state.sort = "level"; $("sort").value = "level"; }
     [meMarker, meCircle, refMarker].forEach((x) => x && map.removeLayer(x)); meMarker = meCircle = refMarker = null;
     $("sort").options[0].text = "추천순"; setLocBtn("off"); update();
   }

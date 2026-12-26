@@ -145,6 +145,9 @@
     // 그날 마지막 식사 시간이 지났으면 늦게까지 하는 곳은 호텔 근처에서
     const last = day.stops.filter((s) => s.meal).pop();
     const over = day.sleep && day.d === todayJst && last && mins(last.e || last.t) + 30 <= nowMin; // 저녁이 늦어질 수 있으니 30분은 저녁 칸을 그대로 둔다
+    // 난바를 떠난 뒤에는 난바 점심집이 아니라 공항 안 먹을 곳
+    const air = day.d === todayJst ? day.stops.findIndex((s) => s.k === "air" && s.snack && mins(s.t) <= nowMin) : -1;
+    if (air >= 0) return `<a class="late-link card" href="trip.html#s-${day.d}-${air}">${icon("map")}<span>난바를 떠났어요. <b>공항에서 먹을 곳 보기</b></span></a>` + parts;
     return (over ? `<a class="late-link card" href="near.html">${icon("moon")}<span>오늘 식사 일정은 끝났어요. <b>호텔 근처에서 지금 여는 곳 보기</b></span></a>` : "") + parts || `<p class="none">이날 동선 근처에 영업하는 곳을 못 찾았어요.</p>`;
   }
   function tabsHtml() {

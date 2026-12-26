@@ -288,7 +288,8 @@
   function optHtml(day, s, o, mine, snack) {
     const r = BY && BY.get(o.id);
     const m = snack || s.meal || s.eat, kind = snack ? "" : s.eat ? "dinner" : m.kind;
-    const at = T.judgeMin(day, m.at, jstNow()), chip = r && T.openChip(r, day.d, at);
+    const at = T.judgeMin(day, m.at, jstNow()), chip = r && T.openChip(r, day.d, at), nowAt = jstNow();
+    if (chip && o.last && nowAt.date === day.d && nowAt.min >= mins(o.last) && chip.c !== "x") { chip.c = "x"; chip.t = "입장 끝"; chip.tt = `${o.last}까지만 들어갈 수 있대요`; }
     // 아침은 닫는 시각이 아니라 여는 시각이 궁금하다
     const sp = m.kind === "breakfast" && chip && chip.c !== "x" && (T.dayStatus(r, day.d, at).spans || [])[0];
     if (sp) chip.t = `${/^평소/.test(chip.t) ? "평소 " : ""}${sp[0] === "00:00" && sp[1] === "24:00" ? "24시간" : sp[0] + "부터"}`;
@@ -337,9 +338,12 @@
     }
     const opts = m.opts || [];
     const extraPick = pickId && !opts.some((o) => o.id === pickId) && BY && BY.get(pickId);
+    // 식사 시각이 지났으면 주문이 끝난 집은 뒤로
+    const nw = jstNow(), live = !!BY && nw.date === day.d && nw.min > mins(m.at);
+    const ended = (o) => { const r = BY.get(o.id), c = r && T.openChip(r, day.d, T.judgeMin(day, m.at, nw)); return (c && c.c === "x") || (o.last && nw.min >= mins(o.last)) ? 1 : 0; };
     const rows = [
       extraPick ? optHtml(day, s, { id: pickId, n: extraPick.name_ko, w: "" }, true) : "",
-      ...opts.map((o) => optHtml(day, s, o, o.id === pickId)),
+      ...(live ? [...opts].sort((a, b) => ended(a) - ended(b)) : opts).map((o) => optHtml(day, s, o, o.id === pickId)),
       ...(m.extra || []).map((x) => x.id ? optHtml(day, s, x) : extraHtml(x, "구글 지도")),
     ].join("");
     const base = baseTxt(day, m);
@@ -888,7 +892,7 @@
       return `${nm} · ${lv > st.now.min ? `<em${lv - st.now.min <= 20 ? ' class="hurry"' : ""}>${T.hm(lv)}에는 나서요 · ${left(T.hm(lv))}</em>` : '<em class="hurry">나설 시간이에요</em>'}`;
     };
     // 내일 첫 일정과, 시각이 정해진 첫 열차에 맞춰 나설 시각
-    const early = (d, i) => { const s = d.stops.slice(i).find((x) => x.go && x.go.t && x.go.leave && mins(x.go.t) < 660); return `${esc(d.stops[i].t)} ${esc(shortName(d.stops[i]))}${s ? ` · ${esc(s.go.leave)} 나서기 → ${esc(s.go.t)} 열차` : ""}`; };
+    const early = (d, i) => { const s = d.stops.slice(i).find((x) => x.go && x.go.t && mins(x.go.t) < 660 && (x.go.leave || x.go.why)); if (s && !s.go.leave) return `${esc(d.stops[i].t)} ${esc(shortName(d.stops[i]))} · ${esc(s.go.t)} 지하철 → ${esc(s.go.why)}`; return `${esc(d.stops[i].t)} ${esc(shortName(d.stops[i]))}${s ? ` · ${esc(s.go.leave)} 나서기 → ${esc(s.go.t)} 열차` : ""}`; };
     let text = cur ? `지금 <b>${esc(cur.n)}</b>${(st.also || []).map((i) => ` · ${esc(day.stops[i].n)}`).join("")}${nx ? `<span class="nx">다음 ${nxText(nx)}</span>` : IT.days[idx + 1] ? `<span class="nx">내일 ${early(IT.days[idx + 1], 0)}</span>` : ""}`
       : nx ? `다음 <b>${nxText(nx)}</b>` : `오늘 일정 끝${IT.days[idx + 1] ? ` · 내일 ${early(IT.days[idx + 1], 0)}` : " · 조심히 들어가요"}`;
     const tm = st.bed && (st.next >= 0 ? { d: day, i: st.next } : IT.days[idx + 1] && { d: IT.days[idx + 1], i: 0 });
@@ -901,8 +905,12 @@
     const nxAt = nx ? (T.leaveAt(nx) == null ? mins(nx.t) : T.leaveAt(nx)) : 1440;
     const roomy = cur && nxAt - st.now.min > 10;
     const eatGo = roomy && cur.meal && st.now.min < mins(cur.meal.at) + 15 ? pickedName(day, cur) : "";
-    const rideGo = roomy && !eatGo && !inn && cur.ja && cur.go && cur.go.dir !== false && st.now.min - mins(cur.t) < ({ taxi: 30, bus: 30, train: 15 }[cur.go.m] || 0);
-    const href = tm ? "#" + stopId(tm.d, tm.i) : rideGo && document.getElementById(`leg-${day.d}-${st.cur}`) ? `#leg-${day.d}-${st.cur}` : target >= 0 ? "#" + stopId(day, target) : "#day-" + day.d;
+    const inTrain = cur && cur.k === "hotel" && cur.go && cur.go.m === "train"; // 짐을 들고 도시를 옮긴 날은 호텔이 먼저
+    const rideGo = (roomy || inTrain) && !eatGo && !inn && cur.ja && cur.go && cur.go.dir !== false && st.now.min - mins(cur.t) < (inTrain ? 40 : { taxi: 30, bus: 30, train: 15, metro: cur.go.min >= 30 ? 30 : 0, walk: cur.go.leave ? 20 : 0 }[cur.go.m] || 0);
+    // 정해진 열차를 놓쳤을 수도 있을 때: 도착 시각이 지나도 30분은 '놓쳤으면' 칸으로 가는 줄을 남긴다
+    const missed = !st.bed && cur && cur.go && cur.go.t && st.now.min - mins(cur.t) < 30 && !(nx && nx.go && nx.go.t && mins(nx.go.t) - st.now.min < 10) && (cur.go.ways || []).some((w) => /놓쳤으면/.test(w.t)) && !!document.getElementById(`leg-${day.d}-${st.cur}`);
+    if (missed) text += '<span class="nx">아직 못 탔으면 눌러서 다음 열차 보기 ›</span>';
+    const href = tm ? "#" + stopId(tm.d, tm.i) : (rideGo || missed) && document.getElementById(`leg-${day.d}-${st.cur}`) ? `#leg-${day.d}-${st.cur}` : target >= 0 ? "#" + stopId(day, target) : "#day-" + day.d;
     // 가는 길: 다음 장소까지 지금 위치에서(구글 지도가 위치를 쓴다)
     const nxInn = nx && st.now.min >= 1080 ? hotelAt(nx) : null; // 저녁에 호텔로 돌아갈 때
     const card = nx && nx.taxi && nx.go && nx.go.m === "taxi" ? `${day.d}|${day.stops.indexOf(nx)}` : nxInn ? nxInn.id : "";
