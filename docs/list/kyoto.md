@@ -1,4 +1,4 @@
-# 교토 레전드 맛집 (382곳)
+# 교토 레전드 맛집 (391곳)
 
 > 데이터 기준일 2026-12-26 · [← 목록](../LIST.md) · [거점별 치트시트](../CHEATSHEET.md)
 > 등급 ★★★ 타베로그 3.80 이상 · 미쉐린 별 · Tabelog Award 수상 · ★★ 타베로그 3.60 이상 · 타베로그 백명점 · 미쉐린 빕구르망 · 🏯 지역 상징
@@ -349,18 +349,22 @@
 - ★ **3.48** [벤케이 히가시야마점](#kyoto-312) · 🍲 우동·소바 · 기온·히가시야마 · 🚫 🚶 현장방문
 - ★ **3.48** [야구라 본점](#kyoto-313) · 🍲 우동·소바 · 기온·히가시야마 · 🚫 🚶 현장방문
 - ★ **3.48** [긴카오](#kyoto-375) · 📍 기타 · 도후쿠지·산주산겐도 · 🚫 ☎️ 전화예약만
+- ★ **3.48** [갸아테이](#kyoto-385) · 🍱 일식·카이세키 · 아라시야마 · 🚫 🚶 현장방문
 - ★ **3.47** [교노 야키니쿠도코로 히로 교토역전점](#kyoto-176) · 🥩 야키니쿠·호르몬 · 교토역 · 🚫 ☎️ 전화예약만 · 구글 4.2 (1,613)
 - ★ **3.47** [단푸린](#kyoto-184) · 🍡 화과자·디저트 · 마츠오 · ❔
 - ★ **3.47** [와쇼쿠 우키하시 (호텔 그랑비아 교토)](#kyoto-192) · 🍱 일식·카이세키 · 교토역 · ❔
 - ★ **3.47** [사가 두부 모리카](#kyoto-230) · 🥢 두부·쇼진요리 · 아라시야마 · 🚫 ☎️ 전화예약만
 - ★ **3.47** [식당 하야시](#kyoto-316) · 🍳 경양식·오므라이스 · 기온·히가시야마 · 🚫 🚶 현장방문
 - ★ **3.47** [로쿠하라한텐](#kyoto-368) · 🥟 중화·교자 · 기온·히가시야마 · 🚫 🚶 현장방문
+- ★ **3.47** [사가 토후 이네 본점](#kyoto-392) · 🥢 두부·쇼진요리 · 아라시야마 · 🚫 🚶 현장방문
 - ★ **3.46** [다시토 고메 MUKU 아라시야마](#kyoto-189) · 🍱 일식·카이세키 · 아라시야마 · ❔
 - ★ **3.46** [호앙호앙 사가아라시야마점](#kyoto-275) · 🥟 중화·교자 · 아라시야마 · 🚫 ☎️ 전화예약만
 - ★ **3.46** [하라료카쿠 교토역 하치조구치점](#kyoto-287) · 🍲 우동·소바 · 교토역 하치조구치 · 🚫 🚶 현장방문
 - ★ **3.46** [교자 다이조](#kyoto-310) · 🥟 중화·교자 · 가와라마치·기야마치 · 🚫 ☎️ 전화예약만
 - ★ **3.46** [라멘노 본보 시치조본점](#kyoto-376) · 🍜 라멘 · 도후쿠지·산주산겐도 · 🚫 🚶 현장방문
 - ★ **3.46** [이노우에 제빵](#kyoto-377) · 🥐 베이커리 · 도후쿠지·산주산겐도 · 🚫 ☎️ 전화예약만
+- ★ **3.46** [아코야차야](#kyoto-389) · 🍱 일식·카이세키 · 기온·히가시야마 · 🚫 🚶 현장방문
+- ★ **3.46** [교토 기온 사료우](#kyoto-390) · ☕ 카페·킷사텐 · 기온·히가시야마 · 🚫 🚶 현장방문
 - ★ **3.45** [사가 토후 이네 기타점](#kyoto-179) · 🥢 두부·쇼진요리 · 아라시야마 · ❔
 - ★ **3.45** [미피 사쿠라 베이커리](#kyoto-231) · 🥐 베이커리 · 아라시야마 · 🚫 🚶 현장방문
 - ★ **3.45** [미스터 영맨](#kyoto-315) · 🥞 오코노미야키 · 가와라마치·기야마치 · 🚫 ☎️ 전화예약만
@@ -369,16 +373,21 @@
 - ★ **3.44** [기온 쓰지리 교토역 하치조구치점](#kyoto-289) · 🍡 화과자·디저트 · 교토역 하치조구치 · 🚫 🚶 현장방문
 - ★ **3.44** [오토와사료](#kyoto-370) · 🍲 우동·소바 · 기온·히가시야마 · 🚫 🚶 현장방문
 - ★ **3.44** [메이키 다이리쿠 식당](#kyoto-379) · 🥟 중화·교자 · 도후쿠지·산주산겐도 · 🚫 🚶 현장방문
+- ★ **3.44** [아라시야마 기주로](#kyoto-386) · 🐂 와규·스테이크 · 아라시야마 · 🚫 🚶 현장방문
 - ★ **3.43** [츠루야 코토부키 본점](#kyoto-214) · 🍡 화과자·디저트 · 아라시야마 · 🚫 🚶 현장방문
 - ★ **3.43** [크래프트하우스 교토](#kyoto-381) · 📍 기타 · 도후쿠지·산주산겐도 · 🚫 ☎️ 전화예약만
+- ★ **3.43** [나카무라야 소자이 세이사쿠쇼](#kyoto-384) · 🏮 시장·길거리음식 · 아라시야마 · 🚫 ☎️ 전화예약만
+- ★ **3.43** [요시야 오쿠노니와](#kyoto-387) · 🥢 두부·쇼진요리 · 아라시야마 · 🚫 ☎️ 전화예약만
 - ★ **3.42** [자가제면 신토게쓰](#kyoto-268) · 🍲 우동·소바 · 아라시야마 · 🚫 🚶 현장방문
 - ★ **3.42** [야스베에](#kyoto-311) · 🥞 오코노미야키 · 가와라마치·기야마치 · 🚫 🚶 현장방문
 - ★ **3.42** [이즈마쓰](#kyoto-380) · 🍣 스시·해산물 · 도후쿠지·산주산겐도 · 🚫 ☎️ 전화예약만
+- ★ **3.42** [아핏쓰 버거 아라시야마 본점](#kyoto-388) · 📍 기타 · 아라시야마 · 🚫 🚶 현장방문
 - ★ **3.41** [교 말차 크레이프 아린코](#kyoto-232) · 🍡 화과자·디저트 · 아라시야마 · 🚫 ☎️ 전화예약만
 - ★ **3.41** [차산라쿠](#kyoto-270) · 🍡 화과자·디저트 · 아라시야마 · 🚫 🚶 현장방문
 - ★ **3.41** [르 플라 프뤼](#kyoto-272) · 🍷 프렌치·이노베이티브 · 아라시야마 · 🚫 ☎️ 전화예약만
 - ★ **3.40** [교토 아라시야마 유바치즈 본점](#kyoto-233) · 🏮 시장·길거리음식 · 아라시야마 · 🚫 🚶 현장방문
 - ★ **3.40** [기온 쓰지리 기온본점](#kyoto-234) · 🍡 화과자·디저트 · 기온·히가시야마 · 🚫 🚶 현장방문
+- ★ **3.40** [코클리코 블랑](#kyoto-391) · 🥐 베이커리 · 기온·히가시야마 · 🚫 🚶 현장방문
 - ★ **3.33** [교료리 토리요네](#kyoto-188) · 🍱 일식·카이세키 · 마츠오 · ❔
 - ★ **3.32** [호잔](#kyoto-182) · 🍲 우동·소바 · 아라시야마 · ❔
 - ★ **3.28** [소바시키 아라시야마 소혼텐](#kyoto-183) · 🍲 우동·소바 · 아라시야마 · ❔
@@ -4191,6 +4200,26 @@ JR 교토역 지하 동쪽 출구의 이른 아침 우동집. 타베로그 3.60�
 - 🚃 기온시조역에서 407m
 - [구글 지도](https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3%20%E3%81%95%E3%81%A0%E3%81%8B%E3%81%9A%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E7%A5%87%E5%9C%92%E7%94%BA%E5%8C%97%E5%81%B4281-1-1) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E4%BA%AC%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3%20%E3%81%95%E3%81%A0%E3%81%8B%E3%81%9A%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E7%A5%87%E5%9C%92%E7%94%BA%E5%8C%97%E5%81%B4281-1-1) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260301/26006196/) · [유튜브](https://www.youtube.com/results?search_query=%EA%B5%90%20%EB%9D%BC%EB%A9%98%20%EC%82%AC%EB%8B%A4%EC%B9%B4%EC%A6%88%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
+<a id="kyoto-390"></a>
+#### ★ 교토 기온 사료우 (京都祇園茶寮) — ☕ 카페·킷사텐 · 타베로그 3.46
+
+야사카 신사 옆 창고를 고친 카페. 고다이지에서 마루야마공원으로 내려가는 길에 쉬기 좋아요.
+
+**선정 이유**
+- 🍽️ **타베로그** [타베로그 3.46 (리뷰 145건, 2026-12-26)](https://tabelog.com/kyoto/A2601/A260301/26034669/)
+
+- **온라인 예약: 🚫 불가** · 🚶 현장방문
+- 🚭 흡연: **금연**
+- 📞 [+81-75-746-6728](tel:+81757466728)
+- ⚠️ 공지: 올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.
+- 🍴 식빵 세트 · 말차 음료
+- 갓 구운 식빵 세트(窯出しパン), 말차 음료
+- 가격: 점심 1,000~1,999엔(타베로그)
+- 영업 월~금 09:00-16:00 / 토·일 08:00-16:30 / 휴무 정기휴일 표기 없음
+- 💡 갓 구운 식빵은 수량이 정해져 있어요. 주말은 아침 8시부터, 16시 무렵 닫아요. 카드·교통카드·QR 돼요.
+- 🚃 기온시조역에서 611m
+- [구글 지도](https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E7%A5%87%E5%9C%92%E8%8C%B6%E5%AF%AE%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E7%A5%87%E5%9C%92%E7%94%BA%E5%8D%97%E5%81%B4506) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E4%BA%AC%E9%83%BD%E7%A5%87%E5%9C%92%E8%8C%B6%E5%AF%AE%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E7%A5%87%E5%9C%92%E7%94%BA%E5%8D%97%E5%81%B4506) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260301/26034669/) · [유튜브](https://www.youtube.com/results?search_query=%EA%B5%90%ED%86%A0%20%EA%B8%B0%EC%98%A8%20%EC%82%AC%EB%A3%8C%EC%9A%B0%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
+
 <a id="kyoto-220"></a>
 #### ★ 교토 기온 오카루 (京都祇園 おかる) — 🍲 우동·소바 · 타베로그 3.59
 
@@ -4454,6 +4483,26 @@ JR 교토역 지하 동쪽 출구의 이른 아침 우동집. 타베로그 3.60�
 - 🚃 히가시야마역에서 133m
 - [구글 지도](https://www.google.com/maps/search/?api=1&query=%E9%A3%9F%E5%A0%82%E3%81%AF%E3%82%84%E3%81%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E6%9D%B1%E5%A4%A7%E8%B7%AF%E4%B8%89%E6%9D%A1%E4%B8%8B%E3%82%8B%E5%8C%97%E6%9C%A8%E4%B9%8B%E5%85%83%E7%94%BA523) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E9%A3%9F%E5%A0%82%E3%81%AF%E3%82%84%E3%81%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E6%9D%B1%E5%A4%A7%E8%B7%AF%E4%B8%89%E6%9D%A1%E4%B8%8B%E3%82%8B%E5%8C%97%E6%9C%A8%E4%B9%8B%E5%85%83%E7%94%BA523) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260301/26010925/) · [유튜브](https://www.youtube.com/results?search_query=%EC%8B%9D%EB%8B%B9%20%ED%95%98%EC%95%BC%EC%8B%9C%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
+<a id="kyoto-389"></a>
+#### ★ 아코야차야 (阿古屋茶屋) — 🍱 일식·카이세키 · 타베로그 3.46
+
+니넨자카 옆, 교토 채소절임 20가지를 골라 오차즈케로 먹는 집. 따뜻한 차와 밥으로 가볍게 한 끼 하기 좋아요.
+
+**선정 이유**
+- 🍽️ **타베로그** [타베로그 3.46 (리뷰 367건, 2026-12-26)](https://tabelog.com/kyoto/A2601/A260301/26001626/)
+
+- **온라인 예약: 🚫 불가** · 🚶 현장방문
+- 🚭 흡연: **금연**
+- 📞 [+81-75-525-1519](tel:+81755251519)
+- ⚠️ 공지: 올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.
+- 🍴 오차즈케 뷔페 (お茶漬けバイキング)
+- 오차즈케 뷔페(お茶漬けバイキング)
+- 가격: 점심 1,000~1,999엔(타베로그)
+- 영업 월~금 11:00-16:00 (L.O. 15:00) / 토·일 11:00-17:00 (L.O. 16:00) / 휴무 정기휴일 표기 없음
+- 💡 1,950엔(2026-11 후기). 10시부터 가게 앞 명단에 적고 다녀와도 돼요. 마지막 주문은 평일 15시, 주말·공휴일 16시. 카드·교통카드·QR 돼요. 50석이에요.
+- 🚃 기온시조역에서 1,012m
+- [구글 지도](https://www.google.com/maps/search/?api=1&query=%E9%98%BF%E5%8F%A4%E5%B1%8B%E8%8C%B6%E5%B1%8B%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E6%B8%85%E6%B0%B43-343) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E9%98%BF%E5%8F%A4%E5%B1%8B%E8%8C%B6%E5%B1%8B%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E6%B8%85%E6%B0%B43-343) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260301/26001626/) · [유튜브](https://www.youtube.com/results?search_query=%EC%95%84%EC%BD%94%EC%95%BC%EC%B0%A8%EC%95%BC%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
+
 <a id="kyoto-313"></a>
 #### ★ 야구라 본점 (やぐ羅 本店) — 🍲 우동·소바 · 타베로그 3.48
 
@@ -4658,6 +4707,23 @@ JR 교토역 지하 동쪽 출구의 이른 아침 우동집. 타베로그 3.60�
 - 💡 쉬는 시간 없이 20시까지예요. 일요일은 쉬어서 12/27에는 못 가요. 자리에서 담배를 피울 수 있어요. 현금만 받아요. 21석이에요.
 - 🚃 기요미즈고조역에서 727m
 - [구글 지도](https://www.google.com/maps/search/?api=1&query=%E5%8A%9B%E9%A4%85%E9%A3%9F%E5%A0%82%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E6%B8%85%E6%B0%B45-120) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E5%8A%9B%E9%A4%85%E9%A3%9F%E5%A0%82%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E6%B8%85%E6%B0%B45-120) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260301/26019421/) · [유튜브](https://www.youtube.com/results?search_query=%EC%A7%80%EC%B9%B4%EB%9D%BC%EB%AA%A8%EC%B9%98%20%EC%8B%9D%EB%8B%B9%28%EA%B8%B0%EC%9A%94%EB%AF%B8%EC%A6%88%29%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
+
+<a id="kyoto-391"></a>
+#### ★ 코클리코 블랑 (コクリコブラン) — 🥐 베이커리 · 타베로그 3.40
+
+야사카의 탑 근처, 색이 예쁜 크루아상 빵집. 기요미즈데라에서 내려오며 하나 사 들고 걷기 좋아요.
+
+**선정 이유**
+- 🍽️ **타베로그** [타베로그 3.4 (리뷰 138건, 2026-12-26)](https://tabelog.com/kyoto/A2601/A260301/26040599/)
+
+- **온라인 예약: 🚫 불가** · 🚶 현장방문
+- ⚠️ 공지: 올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.
+- 🍴 밤 크루아상 · 프랑부아즈 생초콜릿 크루아상
+- 밤 크루아상, 프랑부아즈 생초콜릿 크루아상
+- 영업 월~금 10:00-18:00 / 토·일 09:00-18:00 / 휴무 정기휴일 표기 없음
+- 💡 16시쯤이면 거의 다 팔려요(2026-11 후기). 예약은 안 받아요. 카드·교통카드·QR 돼요.
+- 🚃 기온시조역에서 845m
+- [구글 지도](https://www.google.com/maps/search/?api=1&query=%E3%82%B3%E3%82%AF%E3%83%AA%E3%82%B3%E3%83%96%E3%83%A9%E3%83%B3%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E9%87%91%E5%9C%92%E7%94%BA391-3) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%82%B3%E3%82%AF%E3%83%AA%E3%82%B3%E3%83%96%E3%83%A9%E3%83%B3%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E9%87%91%E5%9C%92%E7%94%BA391-3) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260301/26040599/) · [유튜브](https://www.youtube.com/results?search_query=%EC%BD%94%ED%81%B4%EB%A6%AC%EC%BD%94%20%EB%B8%94%EB%9E%91%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
 ### 기타오지·다이토쿠지
 
@@ -7403,6 +7469,26 @@ Tabelog Award Bronze 5회(2021~2023·2025·2026)와 일본요리 백명점 3회�
 - 🚃 란덴 아라시야마역 도보 약 5분 (도게츠쿄 북단 근처)
 - [구글 지도](https://maps.google.com/?cid=17029760350450268096) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%82%A2%E3%83%A9%E3%83%93%E3%82%AB%E4%BA%AC%E9%83%BD%20%E5%B5%90%E5%B1%B1%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E8%8A%92%E3%83%8E%E9%A6%AC%E5%A0%B4%E7%94%BA3-47) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260403/26025913/) · [유튜브](https://www.youtube.com/results?search_query=%25%20%EC%95%84%EB%9D%BC%EB%B9%84%EC%B9%B4%20%EA%B5%90%ED%86%A0%20%EC%95%84%EB%9D%BC%EC%8B%9C%EC%95%BC%EB%A7%88%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
+<a id="kyoto-385"></a>
+#### ★ 갸아테이 (ぎゃあてい) — 🍱 일식·카이세키 · 타베로그 3.48
+
+란덴 아라시야마역 바로 옆에서 교토 가정식 반찬을 조금씩 여러 가지 먹는 집. 50석이라 줄이 비교적 잘 빠져요.
+
+**선정 이유**
+- 🍽️ **타베로그** [타베로그 3.48 (리뷰 389건, 2026-12-26)](https://tabelog.com/kyoto/A2601/A260403/26000967/)
+
+- **온라인 예약: 🚫 불가** · 🚶 현장방문
+- 🚭 흡연: **금연**
+- 📞 [+81-75-862-2411](tel:+81758622411)
+- ⚠️ 공지: 올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.
+- 🍴 교토 오반자이 정식 (おばんざい御膳) · 유바 소고기 덮밥
+- 교토 오반자이 정식(おばんざい御膳), 유바 소고기 덮밥
+- 가격: 점심 3,000~3,999엔(타베로그)
+- 영업 월·화·목·금·토·일 11:00-15:00 (L.O. 14:30) / 휴무 수요일, 부정기
+- 💡 점심만 해요. 1층에서 번호표를 받고 14:30까지 주문해요. 1층 포장 가게는 9:30~16:30. 수요일은 쉬고 부정기로도 쉬어요. 카드·QR 돼요. 50석이에요.
+- 🚃 아라시야마역에서 38m
+- [구글 지도](https://www.google.com/maps/search/?api=1&query=%E3%81%8E%E3%82%83%E3%81%82%E3%81%A6%E3%81%84%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E9%80%A0%E8%B7%AF%E7%94%BA19-8) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%81%8E%E3%82%83%E3%81%82%E3%81%A6%E3%81%84%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E9%80%A0%E8%B7%AF%E7%94%BA19-8) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260403/26000967/) · [유튜브](https://www.youtube.com/results?search_query=%EA%B0%B8%EC%95%84%ED%85%8C%EC%9D%B4%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
+
 <a id="kyoto-212"></a>
 #### ★ 고토이모 혼포 (古都芋本舗) — 🍡 화과자·디저트 · 타베로그 3.50
 
@@ -7519,6 +7605,26 @@ Tabelog Award Bronze 5회(2021~2023·2025·2026)와 일본요리 백명점 3회�
 - 💡 카드는 안 되고 QR 결제는 돼요.
 - 🚃 란덴 아라시야마역 도보 3분
 - [구글 지도](https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E5%B5%90%E5%B1%B1%20%E6%B9%AF%E8%91%89%E3%83%81%E3%83%BC%E3%82%BA%E6%9C%AC%E8%88%97%20%E6%9C%AC%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%90%E5%B1%B1%E6%B8%A1%E6%9C%88%E6%A9%8B%E5%8C%97%E8%A9%B0%E6%9D%B1) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E4%BA%AC%E9%83%BD%E5%B5%90%E5%B1%B1%20%E6%B9%AF%E8%91%89%E3%83%81%E3%83%BC%E3%82%BA%E6%9C%AC%E8%88%97%20%E6%9C%AC%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%90%E5%B1%B1%E6%B8%A1%E6%9C%88%E6%A9%8B%E5%8C%97%E8%A9%B0%E6%9D%B1) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260403/26032299/) · [유튜브](https://www.youtube.com/results?search_query=%EA%B5%90%ED%86%A0%20%EC%95%84%EB%9D%BC%EC%8B%9C%EC%95%BC%EB%A7%88%20%EC%9C%A0%EB%B0%94%EC%B9%98%EC%A6%88%20%EB%B3%B8%EC%A0%90%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
+
+<a id="kyoto-384"></a>
+#### ★ 나카무라야 소자이 세이사쿠쇼 (中村屋惣菜製作所) — 🏮 시장·길거리음식 · 타베로그 3.43
+
+란덴 사가역 옆 정육점의 고로케 가게. 갓 튀긴 고로케 하나를 들고 걷기 좋아요.
+
+**선정 이유**
+- 🍽️ **타베로그** [타베로그 3.43 (리뷰 97건, 2026-12-26)](https://tabelog.com/kyoto/A2601/A260403/26028755/)
+
+- **온라인 예약: 🚫 불가** · ☎️ 전화예약만
+- 🚭 흡연: **금연**
+- 📞 [+81-75-863-1888](tel:+81758631888)
+- ⚠️ 공지: 올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.
+- 🍴 아라시야마 고로케 (コロッケ) · 민치카츠
+- 아라시야마 고로케(コロッケ), 민치카츠
+- 가격: ~999엔(타베로그)
+- 영업 매일 09:00-18:00 / 휴무 정기휴일 표기 없음
+- 💡 고로케 250엔(2026-11 후기). 포장만 돼요. 18시에 닫아요. 카드는 안 되고 QR 결제는 돼요.
+- 🚃 란덴사가역에서 132m
+- [구글 지도](https://www.google.com/maps/search/?api=1&query=%E4%B8%AD%E6%9D%91%E5%B1%8B%E6%83%A3%E8%8F%9C%E8%A3%BD%E4%BD%9C%E6%89%80%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E9%80%A0%E8%B7%AF%E7%94%BA1) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E4%B8%AD%E6%9D%91%E5%B1%8B%E6%83%A3%E8%8F%9C%E8%A3%BD%E4%BD%9C%E6%89%80%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E9%80%A0%E8%B7%AF%E7%94%BA1) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260403/26028755/) · [유튜브](https://www.youtube.com/results?search_query=%EB%82%98%EC%B9%B4%EB%AC%B4%EB%9D%BC%EC%95%BC%20%EC%86%8C%EC%9E%90%EC%9D%B4%20%EC%84%B8%EC%9D%B4%EC%82%AC%EC%BF%A0%EC%87%BC%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
 <a id="kyoto-189"></a>
 #### ★ 다시토 고메 MUKU 아라시야마 (出汁と米 MUKU ARASHIYAMA) — 🍱 일식·카이세키 · 타베로그 3.46
@@ -7689,6 +7795,26 @@ Tabelog Award Bronze 5회(2021~2023·2025·2026)와 일본요리 백명점 3회�
 - 🚃 아라시야마역(란덴)에서 약 220m
 - [구글 지도](https://www.google.com/maps/search/?api=1&query=%E5%B5%AF%E5%B3%A8%E3%81%A8%E3%81%86%E3%81%B5%20%E7%A8%B2%20%E5%8C%97%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E5%8C%97%E9%80%A0%E8%B7%AF%E7%94%BA46-2) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E5%B5%AF%E5%B3%A8%E3%81%A8%E3%81%86%E3%81%B5%20%E7%A8%B2%20%E5%8C%97%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E5%8C%97%E9%80%A0%E8%B7%AF%E7%94%BA46-2) · [타베로그](https://tabelog.com/kyoto/rstLst/?vs=1&sk=%E5%B5%AF%E5%B3%A8%E3%81%A8%E3%81%86%E3%81%B5%20%E7%A8%B2%20%E5%8C%97%E5%BA%97) · [유튜브](https://www.youtube.com/results?search_query=%EC%82%AC%EA%B0%80%20%ED%86%A0%ED%9B%84%20%EC%9D%B4%EB%84%A4%20%EA%B8%B0%ED%83%80%EC%A0%90%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
+<a id="kyoto-392"></a>
+#### ★ 사가 토후 이네 본점 (嵯峨とうふ 稲) — 🥢 두부·쇼진요리 · 타베로그 3.47
+
+텐류지 바로 앞, 두부와 유바로 만든 우동과 덮밥을 내는 집. 늦은 점심도 18시까지 이어서 해요.
+
+**선정 이유**
+- 🍽️ **타베로그** [타베로그 3.47 (리뷰 572건, 2026-12-26)](https://tabelog.com/kyoto/A2601/A260403/26014024/)
+
+- **온라인 예약: 🚫 불가** · 🚶 현장방문
+- 🚭 흡연: **금연**
+- 📞 [+81-75-882-5809](tel:+81758825809)
+- ⚠️ 공지: 올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.
+- 🍴 유바 우동 (湯葉うどん) · 유바 덮밥
+- 유바 우동(湯葉うどん), 유바 덮밥
+- 가격: 점심 ~999엔 · 저녁 1,000~1,999엔(타베로그)
+- 영업 매일 11:00-18:00 / 휴무 정기휴일 표기 없음
+- 💡 두부 정식을 먹고 싶으면 근처 다른 점포로 안내해 줘요(2026-11 후기). 예약은 안 받아요. 현금만 받아요. 60석이에요.
+- 🚃 아라시야마역에서 81m
+- [구글 지도](https://www.google.com/maps/search/?api=1&query=%E5%B5%AF%E5%B3%A8%E3%81%A8%E3%81%86%E3%81%B5%20%E7%A8%B2%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E9%80%A0%E8%B7%AF%E7%94%BA19) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E5%B5%AF%E5%B3%A8%E3%81%A8%E3%81%86%E3%81%B5%20%E7%A8%B2%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E9%80%A0%E8%B7%AF%E7%94%BA19) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260403/26014024/) · [유튜브](https://www.youtube.com/results?search_query=%EC%82%AC%EA%B0%80%20%ED%86%A0%ED%9B%84%20%EC%9D%B4%EB%84%A4%20%EB%B3%B8%EC%A0%90%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
+
 <a id="kyoto-209"></a>
 #### ★ 사가노유 (嵯峨野湯) — ☕ 카페·킷사텐 · 타베로그 3.56
 
@@ -7727,6 +7853,26 @@ Tabelog Award Bronze 5회(2021~2023·2025·2026)와 일본요리 백명점 3회�
 - 영업 10:00–19:00, 요리 L.O. 18:00. 공휴일·공휴일 전날도 동일 / 휴무 부정기 휴무. 연말연시는 통상 영업
 - 🚃 京福嵐山駅 徒歩1分
 - [구글 지도](https://www.google.com/maps/search/?api=1&query=%E6%89%8B%E6%89%93%E3%81%A1%E3%81%9D%E3%81%B0%20%E3%81%9D%E3%81%B0%E3%81%97%E3%81%8D%20%E5%B5%90%E5%B1%B1%E7%B7%8F%E6%9C%AC%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E8%8A%92%E3%83%8E%E9%A6%AC%E5%A0%B4%E7%94%BA3-25-2%20%E5%B5%90%E5%B1%B1%E3%82%B9%E3%82%AF%E3%82%A8%E3%82%A2%201F) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E6%89%8B%E6%89%93%E3%81%A1%E3%81%9D%E3%81%B0%20%E3%81%9D%E3%81%B0%E3%81%97%E3%81%8D%20%E5%B5%90%E5%B1%B1%E7%B7%8F%E6%9C%AC%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E8%8A%92%E3%83%8E%E9%A6%AC%E5%A0%B4%E7%94%BA3-25-2%20%E5%B5%90%E5%B1%B1%E3%82%B9%E3%82%AF%E3%82%A8%E3%82%A2%201F) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260403/26037294/) · [유튜브](https://www.youtube.com/results?search_query=%EC%86%8C%EB%B0%94%EC%8B%9C%ED%82%A4%20%EC%95%84%EB%9D%BC%EC%8B%9C%EC%95%BC%EB%A7%88%20%EC%86%8C%ED%98%BC%ED%85%90%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
+
+<a id="kyoto-386"></a>
+#### ★ 아라시야마 기주로 (嵐山 喜重郎) — 🐂 와규·스테이크 · 타베로그 3.44
+
+텐류지에서 가까운 와규 덮밥집. 쉬는 시간이 없어 늦은 점심이나 이른 저녁에도 먹을 수 있어요.
+
+**선정 이유**
+- 🍽️ **타베로그** [타베로그 3.44 (리뷰 194건, 2026-12-26)](https://tabelog.com/kyoto/A2601/A260403/26030903/)
+
+- **온라인 예약: 🚫 불가** · 🚶 현장방문
+- 🚭 흡연: **금연**
+- 📞 [+81-75-366-0732](tel:+81753660732)
+- ⚠️ 공지: 가게 안내: 12/31까지 영업하고 1/1부터 평소대로 열어요. 12/31 11:00-16:30 영업(L.O. 15:30)
+- 🍴 와규 스테이크 덮밥 (ステーキ丼) · 야키니쿠 덮밥
+- 와규 스테이크 덮밥(ステーキ丼), 야키니쿠 덮밥
+- 가격: 3,000~3,999엔(타베로그)
+- 영업 매일 11:00-19:30 / 휴무 정기휴일 표기 없음
+- 💡 덮밥 3,000엔 안팎부터예요. 예약은 안 받아요. 토요일 13시에 15분쯤 기다렸다는 후기가 있어요(2026-12). 카드·QR 돼요. 66석이에요.
+- 🚃 아라시야마역에서 180m
+- [구글 지도](https://www.google.com/maps/search/?api=1&query=%E5%B5%90%E5%B1%B1%20%E5%96%9C%E9%87%8D%E9%83%8E%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E5%8C%97%E9%80%A0%E8%B7%AF%E7%94%BA18-27) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E5%B5%90%E5%B1%B1%20%E5%96%9C%E9%87%8D%E9%83%8E%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E5%8C%97%E9%80%A0%E8%B7%AF%E7%94%BA18-27) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260403/26030903/) · [유튜브](https://www.youtube.com/results?search_query=%EC%95%84%EB%9D%BC%EC%8B%9C%EC%95%BC%EB%A7%88%20%EA%B8%B0%EC%A3%BC%EB%A1%9C%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
 <a id="kyoto-059"></a>
 #### ★ 아라시야마 다이젠 (嵐山 大善) — 🍣 스시·해산물 · 타베로그 3.59
@@ -7798,6 +7944,26 @@ Tabelog Award Bronze 5회(2021~2023·2025·2026)와 일본요리 백명점 3회�
 - 🚃 京福嵐山駅 徒歩3分
 - [구글 지도](https://www.google.com/maps/search/?api=1&query=%E8%87%AA%E5%AE%B6%E8%A3%BD%E9%BA%BA%20%E5%B5%90%E5%B1%B1%E3%81%86%E3%81%A9%E3%82%93%20%E3%81%8A%E3%81%A5%E3%82%8B%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E8%8A%92%E3%83%8E%E9%A6%AC%E5%A0%B4%E7%94%BA22-4) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E8%87%AA%E5%AE%B6%E8%A3%BD%E9%BA%BA%20%E5%B5%90%E5%B1%B1%E3%81%86%E3%81%A9%E3%82%93%20%E3%81%8A%E3%81%A5%E3%82%8B%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E8%8A%92%E3%83%8E%E9%A6%AC%E5%A0%B4%E7%94%BA22-4) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260403/26014273/) · [유튜브](https://www.youtube.com/results?search_query=%EC%95%84%EB%9D%BC%EC%8B%9C%EC%95%BC%EB%A7%88%20%EC%9A%B0%EB%8F%99%20%EC%98%A4%EC%A6%88%EB%A3%A8%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
+<a id="kyoto-388"></a>
+#### ★ 아핏쓰 버거 아라시야마 본점 (upit's Burger 嵐山本店) — 📍 기타 · 타베로그 3.42
+
+두툼한 소고기 패티에 불로 녹인 치즈를 덮는 버거집. 사가 쪽에서 점심때를 놓쳤을 때 20시까지 열어 편해요.
+
+**선정 이유**
+- 🍽️ **타베로그** [타베로그 3.42 (리뷰 111건, 2026-12-26)](https://tabelog.com/kyoto/A2601/A260403/26034892/)
+
+- **온라인 예약: 🚫 불가** · 🚶 현장방문
+- 🚭 흡연: **금연**
+- 📞 [+81-75-468-1192](tel:+81754681192)
+- ⚠️ 공지: 올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.
+- 🍴 치즈버거 (チーズバーガー) · 아보카도 치즈버거
+- 치즈버거(チーズバーガー), 아보카도 치즈버거
+- 가격: 1,000~1,999엔(타베로그)
+- 영업 매일 11:00-20:00 / 휴무 정기휴일 표기 없음
+- 💡 2층에도 자리가 있어요. 쉬는 날은 가게에 물어보라고 해요. 카드·교통카드·QR 돼요.
+- 🚃 란덴사가역에서 108m
+- [구글 지도](https://www.google.com/maps/search/?api=1&query=upit%27s%20Burger%20%E5%B5%90%E5%B1%B1%E6%9C%AC%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E8%BB%8A%E9%81%93%E7%94%BA4-7) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=upit%27s%20Burger%20%E5%B5%90%E5%B1%B1%E6%9C%AC%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E8%BB%8A%E9%81%93%E7%94%BA4-7) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260403/26034892/) · [유튜브](https://www.youtube.com/results?search_query=%EC%95%84%ED%95%8F%EC%93%B0%20%EB%B2%84%EA%B1%B0%20%EC%95%84%EB%9D%BC%EC%8B%9C%EC%95%BC%EB%A7%88%20%EB%B3%B8%EC%A0%90%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
+
 <a id="kyoto-215"></a>
 #### ★ 오이마츠 아라시야마점 (老松 嵐山店) — 🍡 화과자·디저트 · 타베로그 3.50
 
@@ -7835,6 +8001,26 @@ Tabelog Award Bronze 5회(2021~2023·2025·2026)와 일본요리 백명점 3회�
 - 영업 9:00–17:00. 입장 마감 16:30 / 휴무 정기 휴무 없음
 - 🚃 대나무숲 서쪽 끝
 - [구글 지도](https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E6%B2%B3%E5%86%85%E5%B1%B1%E8%8D%98%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%B0%8F%E5%80%89%E5%B1%B1%E7%94%B0%E6%B7%B5%E5%B1%B1%E7%94%BA8) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E5%A4%A7%E6%B2%B3%E5%86%85%E5%B1%B1%E8%8D%98%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%B0%8F%E5%80%89%E5%B1%B1%E7%94%B0%E6%B7%B5%E5%B1%B1%E7%94%BA8) · [타베로그](https://tabelog.com/kyoto/rstLst/?vs=1&sk=%E5%A4%A7%E6%B2%B3%E5%86%85%E5%B1%B1%E8%8D%98) · [유튜브](https://www.youtube.com/results?search_query=%EC%98%A4%EC%BD%94%EC%B9%98%20%EC%82%B0%EC%86%8C%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
+
+<a id="kyoto-387"></a>
+#### ★ 요시야 오쿠노니와 (良彌 奥の庭) — 🥢 두부·쇼진요리 · 타베로그 3.43
+
+아라시야마 큰길 안쪽의 정원 딸린 식당. 100석이라 붐비는 점심에도 자리가 잘 나요.
+
+**선정 이유**
+- 🍽️ **타베로그** [타베로그 3.43 (리뷰 157건, 2026-12-26)](https://tabelog.com/kyoto/A2601/A260403/26005120/)
+
+- **온라인 예약: 🚫 불가** · ☎️ 전화예약만
+- 🚭 흡연: **금연**
+- 📞 [+81-75-871-0448](tel:+81758710448)
+- ⚠️ 공지: 올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.
+- 🍴 유두부 정식 (湯豆腐御膳) · 유바 안카케 우동
+- 유두부 정식(湯豆腐御膳), 유바 안카케 우동
+- 가격: 점심 3,000~3,999엔 · 저녁 1,000~1,999엔(타베로그)
+- 영업 매일 11:00-17:30 / 휴무 정기휴일 표기 없음
+- 💡 식권을 사서 들어가요. 관광객을 많이 받는 집이라 값은 조금 있는 편이에요. 카드·QR 돼요. 100석이에요.
+- 🚃 아라시야마역에서 193m
+- [구글 지도](https://www.google.com/maps/search/?api=1&query=%E8%89%AF%E5%BD%8C%20%E5%A5%A5%E3%81%AE%E5%BA%AD%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%B5%90%E5%B1%B1%E5%A4%A9%E9%BE%8D%E5%AF%BA%E9%80%A0%E8%B7%AF%E7%94%BA31) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E8%89%AF%E5%BD%8C%20%E5%A5%A5%E3%81%AE%E5%BA%AD%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%B5%90%E5%B1%B1%E5%A4%A9%E9%BE%8D%E5%AF%BA%E9%80%A0%E8%B7%AF%E7%94%BA31) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260403/26005120/) · [유튜브](https://www.youtube.com/results?search_query=%EC%9A%94%EC%8B%9C%EC%95%BC%20%EC%98%A4%EC%BF%A0%EB%85%B8%EB%8B%88%EC%99%80%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
 <a id="kyoto-229"></a>
 #### ★ 이쓰키차야 아라시야마 본점 (五穀豊穣のお茶屋ごはん五木茶屋 嵐山本店) — 🍱 일식·카이세키 · 타베로그 3.48

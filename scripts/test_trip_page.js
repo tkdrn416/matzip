@@ -147,7 +147,7 @@ async function main() {
         href: opts[0].querySelector("a").getAttribute("href"),
       };
     });
-    assert.strictEqual(meal.n, 4); // 후보 둘, 다 붐빌 때 갈 큰 가게, 비 올 때 하루카스 식당가
+    assert.strictEqual(meal.n, 5); // 후보 둘(쿠시카츠·중국집), 다 붐빌 때 갈 큰 가게, 비 올 때 하루카스 식당가
     // 연말에 여는지 공지를 못 찾은 집은 초록이 아니라 '평소 …'로 (평소 영업시간일 뿐)
     assert.strictEqual(meal.first, "평소 주문 ~22:00");
     assert.ok(/\bu\b/.test(meal.firstCls), "평소 영업은 테두리만 " + meal.firstCls);
