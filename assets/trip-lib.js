@@ -1151,7 +1151,7 @@
   }
   // 여행용으로 저장: 사이트 파일은 앱 캐시에, 사진은 앱을 고쳐도 지우지 않는 저장 캐시에, 지도 타일은 타일 캐시에 담는다.
   // 상세계획과 여행 일정 두 페이지가 같이 쓴다. onTick(done, total) 로 진행을 알린다.
-  const APP_CACHE = "matzip-af9380d4d1"; // sw.js 의 CACHE 와 같아야 한다
+  const APP_CACHE = "matzip-b3fba85c43"; // sw.js 의 CACHE 와 같아야 한다
   const SAVED_CACHE = "matzip-saved-v1"; // sw.js 가 업데이트 때 지우지 않는다
   async function saveForTrip(opt) {
     const photos = [...new Set((opt && opt.photos) || [])];
@@ -1338,6 +1338,7 @@
     if ((r.tags || []).includes("현금만")) return "현금만";
     const t = [r.tips, r.why, r.hours_note, r.booking_note].filter(Boolean).join(" ");
     if (/(^|[.] )현금만 (받아요|돼요)|현금만\(/.test(t)) return "현금만";
+    if (/카드(는|가)? ?(JCB·)?AMEX(·Diners)?만/.test(t)) return "비자·마스터 안 돼요"; // 한국에서 많이 쓰는 카드가 안 되는 집
     if (/(^|[^통])카드(?:(?:·|와 |과 )(?:전자머니|전자화폐|교통카드|전자결제|QR(?: 결제)?))*(?:는|가|이|은|도)?\s*(?:모두 )?(?:안 [돼되]|불가)/.test(t) || /현금(이나|·| 또는) ?(PayPay|QR)/.test(t)) return "카드 안 돼요";
     return /점심은 현금만/.test(t) ? "점심은 현금만" : "";
   }
