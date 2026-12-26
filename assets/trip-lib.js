@@ -186,7 +186,9 @@
     if (hourHit(cl.hours, n)) return true;
     // 여러 날 구간이거나 12/31·1/1을 짚은 휴무만. '12/30은 수요일 정기휴무' 같은 하루짜리나, 부정기 휴무 가게의 1/1 휴무는 연말 안내가 아니다.
     const irregular = /부정기/.test(whole);
-    if (cl.out.some(([a, b]) => (a !== b ? [a, b].some((v) => v >= 1220 || v <= 107) : a === 1231 || (a === 101 && !irregular)))) return true;
+    // 새해 휴무만 적힌 집: 12/31에 일찍 닫을 수 있다고 스스로 적었거나 못 찾았다고 적었으면 확인된 것이 아니다
+    const doubt = n === 1231 && /(확인하지|찾지) 못했|일찍 닫을 수|확인하(세요|고 가)/.test(whole);
+    if (!doubt && cl.out.some(([a, b]) => (a !== b ? [a, b].some((v) => v >= 1220 || v <= 107) : a === 1231 || (a === 101 && !irregular)))) return true;
     if (/연말연시(도|는|에도)\s*(통상|정상)?\s*영업/.test(whole)) return true;
     return whole.split(/[|｜\n;·]|\.\s+/).some((c) => {
       if (NOT_FOUND.test(c) || !/영업|운영|오픈|까지|열어요|열고/.test(c) || /휴무|휴업/.test(c) || RESTS.test(c)) return false;
@@ -643,8 +645,8 @@
     "2026-12-29|lunch": ["osaka-697", "osaka-099", "osaka-643", "osaka-323"],
     "2026-12-29|dinner": ["osaka-052", "osaka-671", "osaka-672", "osaka-666", "osaka-712"],
     "2026-12-30|lunch": ["osaka-317", "osaka-110", "osaka-381", "osaka-318", "osaka-265", "osaka-373", "osaka-711"],
-    "2026-12-30|dinner": ["osaka-024", "osaka-426", "osaka-444", "osaka-025", "osaka-042", "osaka-636"],
-    "2026-12-31|lunch": ["osaka-300", "osaka-484", "osaka-439", "osaka-275", "osaka-095", "osaka-029", "osaka-280"],
+    "2026-12-30|dinner": ["osaka-024", "osaka-426", "osaka-444", "osaka-025", "osaka-042", "osaka-484", "osaka-636"],
+    "2026-12-31|lunch": ["osaka-300", "osaka-484", "osaka-439", "osaka-754", "osaka-275", "osaka-095", "osaka-029", "osaka-280"],
   };
   const planned = (slot, id) => !!slot && (PLANNED[slot.date + "|" + slot.meal] || []).includes(id);
   // 아침·저녁 전에 먼저 먹을 곳(eat)·간식 후보(data/itinerary.js 와 같아야 한다. test_itinerary 가 확인)
@@ -1169,7 +1171,7 @@
   }
   // 여행용으로 저장: 사이트 파일은 앱 캐시에, 사진은 앱을 고쳐도 지우지 않는 저장 캐시에, 지도 타일은 타일 캐시에 담는다.
   // 상세계획과 여행 일정 두 페이지가 같이 쓴다. onTick(done, total) 로 진행을 알린다.
-  const APP_CACHE = "matzip-da4d448566"; // sw.js 의 CACHE 와 같아야 한다
+  const APP_CACHE = "matzip-f6418d1965"; // sw.js 의 CACHE 와 같아야 한다
   const SAVED_CACHE = "matzip-saved-v1"; // sw.js 가 업데이트 때 지우지 않는다
   async function saveForTrip(opt) {
     const photos = [...new Set((opt && opt.photos) || [])];

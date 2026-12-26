@@ -1793,7 +1793,7 @@
   // 가까운 순위 점수 + 일정에 적어 둔 그 끼니 후보면 가점
   function nearPts(r, meters) {
     const v = viewTime() || targetTime() || jstNow();
-    let p = TripLib.nearScore(r, meters, v.date) + planPts(TripLib.plannedHere(r.id, v.date, v.min, meters), v);
+    let p = TripLib.nearScore(r, meters, v.date) + (v.date === "2026-12-31" && TripLib.unsureOn(r, v.date) ? 0 : planPts(TripLib.plannedHere(r.id, v.date, v.min, meters), v)); // 12/31은 여는지 모르는 집을 일정 후보라고 앞세우지 않는다
     if (v.min != null && v.min < 660 && r.category === "이자카야·다치노미") p -= 4; // 아침에 24시간 술집이 위로 오지 않게
     if (v.date === "2026-12-31" && v.min != null && v.min < 810 && r.wait && r.wait.level === 3) p -= 3; // 13시에 짐을 찾는 날
     if (window.TripLib.gateNote(r).includes("표 필요")) p -= 3;
@@ -2010,7 +2010,9 @@
     if (!box) return;
     const f = activeFilters();
     box.hidden = !f.length;
-    if (f.length) box.querySelector(".fctl-t").innerHTML = `<b>${esc(f[0])}</b> · ${current.length}곳 <span>${esc(f.slice(1).join(", "))}</span>`;
+    // 연말에는 평소 시간만 아는 집이 섞이니, 그날 여는 것이 확인된 곳을 따로 센다
+    const yd = state.openNow && window.TripLib && TripLib.unsureOn ? viewTime().date : "", sure = yd >= "2026-12-29" && yd <= "2027-01-03" ? current.filter((r) => !TripLib.unsureOn(r, yd)).length : -1;
+    if (f.length) box.querySelector(".fctl-t").innerHTML = `<b>${esc(f[0])}</b> · ${current.length}곳${sure >= 0 && sure < current.length ? `(확인된 곳 ${sure})` : ""} <span>${esc(f.slice(1).join(", "))}</span>`;
   }
 
   let renderChips = function () {

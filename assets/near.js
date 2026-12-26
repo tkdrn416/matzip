@@ -38,6 +38,8 @@
     else if (S.sort === "dist") a.sort((x, y) => dist(H, x.r) - dist(H, y.r));
     else if (S.sort === "score") a.sort((x, y) => sc(y.r) - sc(x.r));
     if (S.date === jst && !S.meal) { const g = new Map(a.map((x) => [x.r.id, liveRank(x.r)])); a.sort((x, y) => g.get(x.r.id) - g.get(y.r.id)); } // 오늘을 볼 때는 지금 여는 집부터
+    const day = S.date || ""; // 연말에는 그날 여는 것이 확인된 집부터. 쉬는 집은 맨 뒤
+    if (S.sort === "rec" && (day === "2026-12-30" || day === "2026-12-31")) { const g = new Map(a.map((x) => { const d = dayStatus(x.r, day); return [x.r.id, d.s === "x" ? 2 : d.s !== "o" || d.u ? 1 : 0]; })); a.sort((x, y) => g.get(x.r.id) - g.get(y.r.id)); }
     return a;
   }
   let H = null, ITEMS = [], REST = [], SECS = [];
