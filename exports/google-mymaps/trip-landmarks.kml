@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2"><Document>
+<name>교토·오사카 여행 랜드마크</name>
+<Style id="d27"><IconStyle><color>ff3d3de5</color><scale>1.1</scale><Icon><href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href></Icon></IconStyle></Style>
+<Style id="d28"><IconStyle><color>ff4c9a2e</color><scale>1.1</scale><Icon><href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href></Icon></IconStyle></Style>
+<Style id="d29"><IconStyle><color>ffd1761b</color><scale>1.1</scale><Icon><href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href></Icon></IconStyle></Style>
+<Style id="d30"><IconStyle><color>ff9c278e</color><scale>1.1</scale><Icon><href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href></Icon></IconStyle></Style>
+<Style id="d31"><IconStyle><color>ff0a8fe8</color><scale>1.1</scale><Icon><href>https://www.gstatic.com/mapspro/images/stock/503-wht-blank_maps.png</href></Icon></IconStyle></Style>
+<Folder><name>12/27 일 · 교토 히가시야마</name>
+<Placemark><name>기요미즈데라(청수사)</name><description>12/27 14:25–15:35 | 清水寺 | https://www.google.com/maps/search/?api=1&amp;query=清水寺+京都</description><styleUrl>#d27</styleUrl><Point><coordinates>135.78444,34.9943,0</coordinates></Point></Placemark>
+<Placemark><name>산넨자카</name><description>12/27 15:35~ | 三年坂(産寧坂) | https://www.google.com/maps/search/?api=1&amp;query=三年坂+産寧坂+京都</description><styleUrl>#d27</styleUrl><Point><coordinates>135.78098,34.99657,0</coordinates></Point></Placemark>
+<Placemark><name>니넨자카</name><description>12/27 산넨자카에서 이어서 | 二年坂(二寧坂) | https://www.google.com/maps/search/?api=1&amp;query=二年坂+二寧坂+京都</description><styleUrl>#d27</styleUrl><Point><coordinates>135.78084,34.99845,0</coordinates></Point></Placemark>
+<Placemark><name>야사카 탑(호칸지)</name><description>12/27 니넨자카 옆 골목에서 외관 | 八坂の塔(法観寺) | https://www.google.com/maps/search/?api=1&amp;query=八坂の塔+法観寺+京都</description><styleUrl>#d27</styleUrl><Point><coordinates>135.77925,34.99856,0</coordinates></Point></Placemark>
+<Placemark><name>야사카 신사</name><description>12/27 16:30 · 선택(늦어지면 생략) | 八坂神社 | https://www.google.com/maps/search/?api=1&amp;query=八坂神社+京都+祇園</description><styleUrl>#d27</styleUrl><Point><coordinates>135.77826,35.0036,0</coordinates></Point></Placemark>
+<Placemark><name>기온 하나미코지</name><description>12/27 17:00~ | 花見小路通 | https://www.google.com/maps/search/?api=1&amp;query=花見小路通+祇園+京都</description><styleUrl>#d27</styleUrl><Point><coordinates>135.77514,35.00448,0</coordinates></Point></Placemark>
+<Placemark><name>시조대교·가모가와 야경</name><description>12/27 18:00~ | 四条大橋 | https://www.google.com/maps/search/?api=1&amp;query=四条大橋+京都</description><styleUrl>#d27</styleUrl><Point><coordinates>135.77125,35.00385,0</coordinates></Point></Placemark>
+</Folder>
+<Folder><name>12/28 월 · 아라시야마→난바</name>
+<Placemark><name>도게츠교</name><description>12/28 09:10~ | 渡月橋 | https://www.google.com/maps/search/?api=1&amp;query=渡月橋+嵐山</description><styleUrl>#d28</styleUrl><Point><coordinates>135.67776,35.01287,0</coordinates></Point></Placemark>
+<Placemark><name>텐류지</name><description>12/28 09:50–10:50 | 天龍寺 | https://www.google.com/maps/search/?api=1&amp;query=天龍寺+京都+嵐山</description><styleUrl>#d28</styleUrl><Point><coordinates>135.67378,35.01562,0</coordinates></Point></Placemark>
+<Placemark><name>아라시야마 대나무숲</name><description>12/28 10:50–12:20 | 竹林の小径 | https://www.google.com/maps/search/?api=1&amp;query=竹林の小径+嵐山</description><styleUrl>#d28</styleUrl><Point><coordinates>135.67127,35.0168,0</coordinates></Point></Placemark>
+<Placemark><name>토롯코 아라시야마역</name><description>12/28 12:30 · 토롯코 타는 곳 | トロッコ嵐山駅 | https://www.google.com/maps/search/?api=1&amp;query=トロッコ嵐山駅</description><styleUrl>#d28</styleUrl><Point><coordinates>135.67024,35.01714,0</coordinates></Point></Placemark>
+<Placemark><name>토롯코 사가역</name><description>12/28 13:56 · 토롯코 내리는 곳 | トロッコ嵯峨駅 | https://www.google.com/maps/search/?api=1&amp;query=トロッコ嵯峨駅</description><styleUrl>#d28</styleUrl><Point><coordinates>135.68076,35.01856,0</coordinates></Point></Placemark>
+<Placemark><name>도톤보리 글리코 사인(에비스바시)</name><description>12/28 18:40~ | 戎橋 | https://www.google.com/maps/search/?api=1&amp;query=道頓堀+グリコサイン+戎橋</description><styleUrl>#d28</styleUrl><Point><coordinates>135.5013,34.66907,0</coordinates></Point></Placemark>
+<Placemark><name>호젠지 요코초</name><description>12/28 19:40까지, 이어서 저녁 | 法善寺横丁 | https://www.google.com/maps/search/?api=1&amp;query=法善寺横丁+大阪</description><styleUrl>#d28</styleUrl><Point><coordinates>135.50312,34.66797,0</coordinates></Point></Placemark>
+</Folder>
+<Folder><name>12/29 화 · 가이유칸·신세카이</name>
+<Placemark><name>가이유칸(수족관)</name><description>12/29 10:15 입장 예약 | 海遊館 | https://www.google.com/maps/search/?api=1&amp;query=海遊館+大阪</description><styleUrl>#d29</styleUrl><Point><coordinates>135.42939,34.65516,0</coordinates></Point></Placemark>
+<Placemark><name>산타마리아 유람선 선착장</name><description>12/29 14:00–14:45 · 바람 세면 결항 | 海遊館西はとば | https://www.google.com/maps/search/?api=1&amp;query=大阪港帆船型観光船サンタマリア</description><styleUrl>#d29</styleUrl><Point><coordinates>135.42842,34.65382,0</coordinates></Point></Placemark>
+<Placemark><name>하루카스 300</name><description>12/29 16:00–17:30 | ハルカス300 | https://www.google.com/maps/search/?api=1&amp;query=ハルカス300+展望台</description><styleUrl>#d29</styleUrl><Point><coordinates>135.51352,34.64598,0</coordinates></Point></Placemark>
+<Placemark><name>덴시바 공원</name><description>12/29 17:45~ | てんしば | https://www.google.com/maps/search/?api=1&amp;query=てんしば+天王寺公園</description><styleUrl>#d29</styleUrl><Point><coordinates>135.51088,34.64863,0</coordinates></Point></Placemark>
+<Placemark><name>잔잔요코초</name><description>12/29 18:15~ | ジャンジャン横丁 | https://www.google.com/maps/search/?api=1&amp;query=ジャンジャン横丁+大阪</description><styleUrl>#d29</styleUrl><Point><coordinates>135.50612,34.64989,0</coordinates></Point></Placemark>
+<Placemark><name>츠텐카쿠(신세카이)</name><description>12/29 19:45까지 · 외관·네온 | 通天閣 | https://www.google.com/maps/search/?api=1&amp;query=通天閣+大阪</description><styleUrl>#d29</styleUrl><Point><coordinates>135.50631,34.65254,0</coordinates></Point></Placemark>
+</Folder>
+<Folder><name>12/30 수 · 우메다·난바 쇼핑</name>
+<Placemark><name>루쿠아 사우스(닌텐도·포켓몬센터)</name><description>12/30 10:00~ · 정리권 필요 | LUCUA SOUTH | https://www.google.com/maps/search/?api=1&amp;query=LUCUA+SOUTH+大阪</description><styleUrl>#d30</styleUrl><Point><coordinates>135.4966,34.70178,0</coordinates></Point></Placemark>
+<Placemark><name>링크스 우메다</name><description>12/30 11:45~ · 루쿠아 본관과 택1 | LINKS UMEDA | https://www.google.com/maps/search/?api=1&amp;query=LINKS+UMEDA+大阪</description><styleUrl>#d30</styleUrl><Point><coordinates>135.49619,34.70445,0</coordinates></Point></Placemark>
+<Placemark><name>나카자키초</name><description>12/30 14:00–15:00 | 中崎町 | https://www.google.com/maps/search/?api=1&amp;query=中崎町+大阪市北区</description><styleUrl>#d30</styleUrl><Point><coordinates>135.5051,34.7069,0</coordinates></Point></Placemark>
+<Placemark><name>신사이바시 파르코</name><description>12/30 15:45~ | 心斎橋PARCO | https://www.google.com/maps/search/?api=1&amp;query=心斎橋PARCO</description><styleUrl>#d30</styleUrl><Point><coordinates>135.50097,34.67387,0</coordinates></Point></Placemark>
+<Placemark><name>신사이바시스지 상점가</name><description>12/30 17:00~ | 心斎橋筋商店街 | https://www.google.com/maps/search/?api=1&amp;query=心斎橋筋商店街</description><styleUrl>#d30</styleUrl><Point><coordinates>135.5014,34.6712,0</coordinates></Point></Placemark>
+<Placemark><name>난바 시티</name><description>12/30 18:15~ · 12/31 휴관 | なんばCITY | https://www.google.com/maps/search/?api=1&amp;query=なんばCITY</description><styleUrl>#d30</styleUrl><Point><coordinates>135.50172,34.66417,0</coordinates></Point></Placemark>
+<Placemark><name>난바 파크스</name><description>12/30 19:15~ · 옥상정원 조명 | なんばパークス | https://www.google.com/maps/search/?api=1&amp;query=なんばパークス</description><styleUrl>#d30</styleUrl><Point><coordinates>135.50208,34.66168,0</coordinates></Point></Placemark>
+</Folder>
+<Folder><name>12/31 목 · 난바·귀국</name>
+<Placemark><name>구로몬 시장</name><description>12/31 09:20~ | 黒門市場 | https://www.google.com/maps/search/?api=1&amp;query=黒門市場+大阪</description><styleUrl>#d31</styleUrl><Point><coordinates>135.50698,34.66533,0</coordinates></Point></Placemark>
+<Placemark><name>센니치마에 도구야스지</name><description>12/31 10:15~ | 千日前道具屋筋商店街 | https://www.google.com/maps/search/?api=1&amp;query=千日前道具屋筋商店街</description><styleUrl>#d31</styleUrl><Point><coordinates>135.5036,34.6644,0</coordinates></Point></Placemark>
+<Placemark><name>난바 야사카 신사</name><description>12/31 11:10–11:30 | 難波八阪神社 | https://www.google.com/maps/search/?api=1&amp;query=難波八阪神社</description><styleUrl>#d31</styleUrl><Point><coordinates>135.49673,34.66148,0</coordinates></Point></Placemark>
+</Folder>
+</Document></kml>

@@ -193,6 +193,8 @@ https://tkdrn416.github.io/matzip/plan.html
 3. 레이어 스타일 → **"카테고리" 열 기준으로 스타일 지정** → 종류별로 색이 나뉨
 4. **레이어 추가** 후 `kyoto.csv`, `kobe.csv`, `nara.csv` 도 같은 방법으로 (지역별 레이어 4개)
 
+**여행 랜드마크만** 넣으려면 `exports/google-mymaps/trip-landmarks.kml` 하나만 가져오면 됩니다(12/27~12/31 일정의 볼거리 30곳, 날짜별 색). `data/itinerary.js`를 보고 따로 만든 파일이라 일정이 바뀌면 같이 고쳐야 합니다.
+
 > KML 파일(`*.kml`)도 있습니다. KML은 설명에 링크가 들어가 있지만 스타일 지정은 CSV가 더 편해요.
 
 ## 📅 예약 앱 가이드
