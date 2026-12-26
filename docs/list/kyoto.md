@@ -117,7 +117,7 @@
 - ★★ **3.68** [가시야](#kyoto-238) · 🍡 화과자·디저트 · 기온·히가시야마 · 🚫 🚶 현장방문
 - ★★ **3.68** [스파이스 챔버](#kyoto-252) · 🍛 카레 · 시조·카라스마 · 🚫 🚶 현장방문
 - ★★ **3.68** [스파이스 게이트](#kyoto-254) · 🍛 카레 · 가와라마치·기야마치 · 🚫 🚶 현장방문
-- ★★ **3.68** [교토 이토오카시](#kyoto-319) · 🍱 일식·카이세키 · 사이인·니시오지 · 🚫 ☎️ 전화예약만
+- ★★ **3.68** [교토 이토오카시](#kyoto-319) · 🍱 일식·카이세키 · 시조·카라스마 · 🚫 ☎️ 전화예약만
 - ★★ **3.67** [라멘야 후지토라](#kyoto-141) · 🍜 라멘 · 우즈마사·하나조노 · 🚫 🚶 현장방문 · 구글 4.2 (274)
 - ★★ **3.67** [오코노미야키 요시노](#kyoto-153) · 🥞 오코노미야키 · 교토역 · 🚫 ☎️ 전화예약만 · 구글 4.3 (733)
 - ★★ **3.67** [모쿠](#kyoto-156) · 🍶 이자카야·다치노미 · 기온·히가시야마 · 🚫 ☎️ 전화예약만 · 구글 4.6 (56)
@@ -4247,7 +4247,7 @@ JR 교토역 지하 동쪽 출구의 이른 아침 우동집. 타베로그 3.60�
 - 🍴 말차 소프트크림 (抹茶ソフトクリーム) · 말차 음료
 - 말차 소프트크림(抹茶ソフトクリーム), 말차 음료
 - 가격: ~999엔(타베로그)
-- 휴무 부정기
+- 영업 10:30-21:00 (소프트크림 주문 ~20:00) / 휴무 부정기
 - 💡 영업시간은 타베로그에 없어요. 구글 지도에서 확인하세요. 카드·교통카드·QR 돼요.
 - 🚃 기온시조역 6번 출구 도보 3분
 - [구글 지도](https://www.google.com/maps/search/?api=1&query=%E7%A5%87%E5%9C%92%E8%BE%BB%E5%88%A9%20%E7%A5%87%E5%9C%92%E6%9C%AC%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E7%A5%87%E5%9C%92%E7%94%BA%E5%8D%97%E5%81%B4573-3) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E7%A5%87%E5%9C%92%E8%BE%BB%E5%88%A9%20%E7%A5%87%E5%9C%92%E6%9C%AC%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E7%A5%87%E5%9C%92%E7%94%BA%E5%8D%97%E5%81%B4573-3) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260301/26013361/) · [유튜브](https://www.youtube.com/results?search_query=%EA%B8%B0%EC%98%A8%20%EC%93%B0%EC%A7%80%EB%A6%AC%20%EA%B8%B0%EC%98%A8%EB%B3%B8%EC%A0%90%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
@@ -5418,26 +5418,6 @@ JR 교토역 지하 동쪽 출구의 이른 아침 우동집. 타베로그 3.60�
 - 🚃 한큐·란덴 사이인역에서 약 460m
 - [구글 지도](https://maps.google.com/?cid=12406333108863977892) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E9%AD%9A%E6%B4%A5%E5%B1%8B%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E5%A3%AC%E7%94%9F%E6%9D%B1%E6%AA%9C%E7%94%BA8) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260401/26000319/) · [유튜브](https://www.youtube.com/results?search_query=%EC%9A%B0%EC%98%A4%EC%A6%88%EC%95%BC%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
-<a id="kyoto-319"></a>
-#### ★★ 교토 이토오카시 (京都 いとおかし) — 🍱 일식·카이세키 · 타베로그 3.68
-
-후쿠오카에서 이름난 아침밥집이 교토에 낸 가게. 아침 7시부터 구운 생선과 밥으로 든든하게 시작해요.
-
-**선정 이유**
-- 🍽️ **타베로그** [타베로그 3.68 (리뷰 375건, 2026-12-26)](https://tabelog.com/kyoto/A2601/A260201/26043440/)
-
-- **온라인 예약: 🚫 불가** · ☎️ 전화예약만
-- 🚬 흡연: **흡연가능**
-- 📞 [+81-75-744-1594](tel:+81757441594)
-- ⚠️ 공지: 올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.
-- 🍴 두툼한 은연어 정식 (極厚銀鮭定食) · 명란구이 (焼き明太)
-- 두툼한 은연어 정식(極厚銀鮭定食), 명란구이(焼き明太)
-- 가격: 점심 2,000~2,999엔(타베로그)
-- 영업 월~토 07:00-14:30 / 휴무 일요일
-- 💡 늘 만석이니 아침 시간도 예약하고 가세요. 예약 시각까지는 밖에서 기다려요. 카드·QR 돼요.
-- 🚃 오미야역에서 605m
-- [구글 지도](https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%20%E3%81%84%E3%81%A8%E3%81%8A%E3%81%8B%E3%81%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E9%AB%98%E8%BE%BB%E9%80%9A%E6%B2%B9%E5%B0%8F%E8%B7%AF%E6%9D%B1%E5%85%A5%E6%B0%B8%E9%A4%8A%E5%AF%BA%E7%94%BA224) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E4%BA%AC%E9%83%BD%20%E3%81%84%E3%81%A8%E3%81%8A%E3%81%8B%E3%81%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E9%AB%98%E8%BE%BB%E9%80%9A%E6%B2%B9%E5%B0%8F%E8%B7%AF%E6%9D%B1%E5%85%A5%E6%B0%B8%E9%A4%8A%E5%AF%BA%E7%94%BA224) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260201/26043440/) · [유튜브](https://www.youtube.com/results?search_query=%EA%B5%90%ED%86%A0%20%EC%9D%B4%ED%86%A0%EC%98%A4%EC%B9%B4%EC%8B%9C%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
-
 <a id="kyoto-160"></a>
 #### ★★ 나카에 (なか栄) — 🍶 이자카야·다치노미 · 타베로그 3.45
 
@@ -5707,6 +5687,26 @@ Tabelog Award Bronze 5회(2021~2023·2025·2026)와 일본요리 백명점 3회�
 - 💡 평일은 17시 문 열 때 바로 들어갔다는 후기가 있어요. 주말은 쉬는 시간 없이 열어요. 카드·QR 돼요. 24석이에요.
 - 🚃 시조역에서 479m
 - [구글 지도](https://www.google.com/maps/search/?api=1&query=%E3%81%8E%E3%82%87%E3%81%86%E3%81%96%E5%87%A6%20%E9%AB%98%E8%BE%BB%20%E4%BA%AE%E6%98%8C%20%E6%9C%AC%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E5%A0%80%E4%B9%8B%E5%86%85%E7%94%BA263) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%81%8E%E3%82%87%E3%81%86%E3%81%96%E5%87%A6%20%E9%AB%98%E8%BE%BB%20%E4%BA%AE%E6%98%8C%20%E6%9C%AC%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E5%A0%80%E4%B9%8B%E5%86%85%E7%94%BA263) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260201/26017170/) · [유튜브](https://www.youtube.com/results?search_query=%EA%B5%90%EC%9E%90%EB%8F%84%EC%BD%94%EB%A1%9C%20%EC%8A%A4%EC%BC%80%EB%A7%88%EC%82%AC%20%EB%B3%B8%EC%A0%90%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
+
+<a id="kyoto-319"></a>
+#### ★★ 교토 이토오카시 (京都 いとおかし) — 🍱 일식·카이세키 · 타베로그 3.68
+
+후쿠오카에서 이름난 아침밥집이 교토에 낸 가게. 아침 7시부터 구운 생선과 밥으로 든든하게 시작해요.
+
+**선정 이유**
+- 🍽️ **타베로그** [타베로그 3.68 (리뷰 375건, 2026-12-26)](https://tabelog.com/kyoto/A2601/A260201/26043440/)
+
+- **온라인 예약: 🚫 불가** · ☎️ 전화예약만
+- 🚬 흡연: **흡연가능**
+- 📞 [+81-75-744-1594](tel:+81757441594)
+- ⚠️ 공지: 올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.
+- 🍴 두툼한 은연어 정식 (極厚銀鮭定食) · 명란구이 (焼き明太)
+- 두툼한 은연어 정식(極厚銀鮭定食), 명란구이(焼き明太)
+- 가격: 점심 2,000~2,999엔(타베로그)
+- 영업 월~토 07:00-14:30 / 휴무 일요일
+- 💡 늘 만석이니 아침 시간도 예약하고 가세요. 예약 시각까지는 밖에서 기다려요. 카드·QR 돼요.
+- 🚃 오미야역에서 605m
+- [구글 지도](https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%20%E3%81%84%E3%81%A8%E3%81%8A%E3%81%8B%E3%81%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E9%AB%98%E8%BE%BB%E9%80%9A%E6%B2%B9%E5%B0%8F%E8%B7%AF%E6%9D%B1%E5%85%A5%E6%B0%B8%E9%A4%8A%E5%AF%BA%E7%94%BA224) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E4%BA%AC%E9%83%BD%20%E3%81%84%E3%81%A8%E3%81%8A%E3%81%8B%E3%81%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E9%AB%98%E8%BE%BB%E9%80%9A%E6%B2%B9%E5%B0%8F%E8%B7%AF%E6%9D%B1%E5%85%A5%E6%B0%B8%E9%A4%8A%E5%AF%BA%E7%94%BA224) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260201/26043440/) · [유튜브](https://www.youtube.com/results?search_query=%EA%B5%90%ED%86%A0%20%EC%9D%B4%ED%86%A0%EC%98%A4%EC%B9%B4%EC%8B%9C%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
 <a id="kyoto-326"></a>
 #### ★★ 난포르토쿠와 (ナンポルトクワ) — 🍡 화과자·디저트 · 타베로그 3.60
@@ -7135,6 +7135,7 @@ Tabelog Award Bronze 5회(2021~2023·2025·2026)와 일본요리 백명점 3회�
 - 대표 메뉴: 12/26~1/3 점심은 장어덮밥과 스테이크덮밥
 - 가격: 점심 장어덮밥 10,120엔 · 스테이크덮밥 15,180엔 · 저녁 코스 28,463엔 (12/26~1/3)
 - 영업 점심 11:30–14:30. 저녁 17:30–21:00. 12/26–1/3도 같은 시간
+- 🚃 도게츠교 북쪽에서 강 따라 약 300m
 - [구글 지도](https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%20%E7%BF%A0%E5%B5%90%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E8%8A%92%E3%83%8E%E9%A6%AC%E5%A0%B4%E7%94%BA12) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E4%BA%AC%20%E7%BF%A0%E5%B5%90%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E8%8A%92%E3%83%8E%E9%A6%AC%E5%A0%B4%E7%94%BA12) · [타베로그](https://tabelog.com/kyoto/rstLst/?vs=1&sk=%E4%BA%AC%20%E7%BF%A0%E5%B5%90) · [유튜브](https://www.youtube.com/results?search_query=%EA%B5%90%20%EC%8A%A4%EC%9D%B4%EB%9E%80%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
 <a id="kyoto-187"></a>
@@ -7149,7 +7150,7 @@ Tabelog Award Bronze 5회(2021~2023·2025·2026)와 일본요리 백명점 3회�
 - 🍴 유두부 (湯豆腐)
 - 대표 메뉴: 사가 명물 유두부. 가이세키·샤브샤브·유바도 있음
 - 가격: 점심 2,000~2,999엔 · 저녁 6,000~7,999엔 (타베로그)
-- 영업 공식: 11:00–라스트오더 19:00. 타베로그: 11:00–18:00, 예약 시 19:00 / 휴무 공식은 수요일(관광 시즌은 부정기). 타베로그는 목요일(봄·GW·가을은 무휴)
+- 영업 11:00-19:00 (마지막 주문 19:00) / 휴무 공식은 수요일(관광 시즌은 부정기). 타베로그는 목요일(봄·GW·가을은 무휴)
 - 🚃 京福・阪急嵐山駅 徒歩約5分
 - [구글 지도](https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E6%96%99%E7%90%86%20%E9%81%8A%E6%9C%88%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E4%B8%AD%E3%83%8E%E5%B3%B6%E7%94%BA%E5%AE%98%E6%9C%89%E5%9C%B0) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E4%BA%AC%E6%96%99%E7%90%86%20%E9%81%8A%E6%9C%88%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E4%B8%AD%E3%83%8E%E5%B3%B6%E7%94%BA%E5%AE%98%E6%9C%89%E5%9C%B0) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260403/26002718/) · [유튜브](https://www.youtube.com/results?search_query=%EA%B5%90%EB%A3%8C%EB%A6%AC%20%EC%9C%A0%EA%B2%8C%EC%B8%A0%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
@@ -7338,6 +7339,7 @@ Tabelog Award Bronze 5회(2021~2023·2025·2026)와 일본요리 백명점 3회�
 - 대표 메뉴: 유두부가 메인인 사가고젠. 와라비모치도 있음
 - 가격: 2,000~2,999엔 (타베로그)
 - 영업 11:00–19:00 (L.O.). 성수기 연장 있음 / 휴무 연중무휴라고 적혀 있음. 2026-12-28을 적은 달력은 없음
+- 🚃 아라시야마역(란덴)에서 약 220m
 - [구글 지도](https://www.google.com/maps/search/?api=1&query=%E5%B5%AF%E5%B3%A8%E3%81%A8%E3%81%86%E3%81%B5%20%E7%A8%B2%20%E5%8C%97%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E5%8C%97%E9%80%A0%E8%B7%AF%E7%94%BA46-2) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E5%B5%AF%E5%B3%A8%E3%81%A8%E3%81%86%E3%81%B5%20%E7%A8%B2%20%E5%8C%97%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E5%8C%97%E9%80%A0%E8%B7%AF%E7%94%BA46-2) · [타베로그](https://tabelog.com/kyoto/rstLst/?vs=1&sk=%E5%B5%AF%E5%B3%A8%E3%81%A8%E3%81%86%E3%81%B5%20%E7%A8%B2%20%E5%8C%97%E5%BA%97) · [유튜브](https://www.youtube.com/results?search_query=%EC%82%AC%EA%B0%80%20%ED%86%A0%ED%9B%84%20%EC%9D%B4%EB%84%A4%20%EA%B8%B0%ED%83%80%EC%A0%90%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
 <a id="kyoto-209"></a>
@@ -7430,8 +7432,9 @@ Tabelog Award Bronze 5회(2021~2023·2025·2026)와 일본요리 백명점 3회�
 - 🚭 흡연: **금연** — 전석 금연
 - 📞 [075-861-0213](tel:0758610213)
 - 🍴 와규와 쿠조 파 우동 (和牛と九条ねぎうどん)
+- 대표 메뉴: 와규와 구조네기 우동(和牛と九条ねぎうどん)
 - 가격: 와규와 쿠조 파 우동 1,800엔 · 새우튀김 우동 1,800엔 · 가케 우동 850엔
-- 영업 공식: 11:00–15:00 / 17:00–19:30 (L.O. 19:00). 타베로그: 11:00–15:30
+- 영업 11:00-15:30 / 휴무 목요일
 - 🚃 京福嵐山駅 すぐ
 - [구글 지도](https://www.google.com/maps/search/?api=1&query=%E3%81%82%E3%82%89%E3%81%97%E5%B1%B1%20%E3%82%88%E3%81%97%E3%81%A0%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E9%80%A0%E8%B7%AF%E7%94%BA20-24) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%81%82%E3%82%89%E3%81%97%E5%B1%B1%20%E3%82%88%E3%81%97%E3%81%A0%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E9%80%A0%E8%B7%AF%E7%94%BA20-24) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260403/26043394/) · [유튜브](https://www.youtube.com/results?search_query=%EC%95%84%EB%9D%BC%EC%8B%9C%EC%95%BC%EB%A7%88%20%EC%9A%94%EC%8B%9C%EB%8B%A4%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
@@ -7501,6 +7504,7 @@ Tabelog Award Bronze 5회(2021~2023·2025·2026)와 일본요리 백명점 3회�
 - 대표 메뉴: 입장료에 포함된 말차와 과자
 - 가격: 입장료 1,000엔(말차와 과자 포함)
 - 영업 9:00–17:00. 입장 마감 16:30 / 휴무 정기 휴무 없음
+- 🚃 대나무숲 서쪽 끝
 - [구글 지도](https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E6%B2%B3%E5%86%85%E5%B1%B1%E8%8D%98%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%B0%8F%E5%80%89%E5%B1%B1%E7%94%B0%E6%B7%B5%E5%B1%B1%E7%94%BA8) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E5%A4%A7%E6%B2%B3%E5%86%85%E5%B1%B1%E8%8D%98%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%B0%8F%E5%80%89%E5%B1%B1%E7%94%B0%E6%B7%B5%E5%B1%B1%E7%94%BA8) · [타베로그](https://tabelog.com/kyoto/rstLst/?vs=1&sk=%E5%A4%A7%E6%B2%B3%E5%86%85%E5%B1%B1%E8%8D%98) · [유튜브](https://www.youtube.com/results?search_query=%EC%98%A4%EC%BD%94%EC%B9%98%20%EC%82%B0%EC%86%8C%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
 <a id="kyoto-229"></a>
@@ -7682,7 +7686,8 @@ Tabelog Award Bronze 5회(2021~2023·2025·2026)와 일본요리 백명점 3회�
 - 🍴 세이로소바 (せいろそば)
 - 대표 메뉴: 손으로 뽑은 세이로소바
 - 가격: 세이로소바 880엔 · 파와 유부 소바 980엔 · 덴푸라 모둠 1,200엔 (2025년 12월)
-- 영업 출처가 갈림. 타베로그 11:30–20:00 부정기 휴무. 레티 11:30–15:00 / 17:30–20:00, 목요일 휴무
+- 영업 11:30-20:00 / 휴무 부정기
+- 💡 쉬는 날이 정해져 있지 않으니 오후 늦게라면 전화해 보세요.
 - 🚃 阪急嵐山駅 徒歩2分
 - [구글 지도](https://www.google.com/maps/search/?api=1&query=%E8%8A%B3%E6%B1%95%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E8%A5%BF%E4%BA%AC%E5%8C%BA%E5%B5%90%E5%B1%B1%E4%B8%AD%E5%B0%BE%E4%B8%8B%E7%94%BA27-4-1) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E8%8A%B3%E6%B1%95%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E8%A5%BF%E4%BA%AC%E5%8C%BA%E5%B5%90%E5%B1%B1%E4%B8%AD%E5%B0%BE%E4%B8%8B%E7%94%BA27-4-1) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260403/26023738/) · [유튜브](https://www.youtube.com/results?search_query=%ED%98%B8%EC%9E%94%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
@@ -7697,6 +7702,7 @@ Tabelog Award Bronze 5회(2021~2023·2025·2026)와 일본요리 백명점 3회�
 - 대표 메뉴: 우지차 라테. 말차 소프트도 메뉴에 있음
 - 가격: 우지차 라테 450엔 · 말차 소프트 700엔 · 드립 티 400엔
 - 영업 10:00–17:00, L.O. 16:30 / 휴무 쇼류엔 휴무에 따름. 쇼류엔 사이트는 연중무휴
+- 🚃 도게츠교에서 약 260m
 - [구글 지도](https://www.google.com/maps/search/?api=1&query=%E7%A6%8F%E5%AF%BF%E5%9C%92%20%E5%B5%90%E5%B1%B1%E8%8C%B6%E5%B1%8B%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E8%8A%92%E3%83%8E%E9%A6%AC%E5%A0%B4%E7%94%BA40-8) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E7%A6%8F%E5%AF%BF%E5%9C%92%20%E5%B5%90%E5%B1%B1%E8%8C%B6%E5%B1%8B%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E8%8A%92%E3%83%8E%E9%A6%AC%E5%A0%B4%E7%94%BA40-8) · [타베로그](https://tabelog.com/kyoto/rstLst/?vs=1&sk=%E7%A6%8F%E5%AF%BF%E5%9C%92%20%E5%B5%90%E5%B1%B1%E8%8C%B6%E5%B1%8B) · [유튜브](https://www.youtube.com/results?search_query=%ED%9B%84%EC%BF%A0%EC%A3%BC%EC%97%94%20%EC%95%84%EB%9D%BC%EC%8B%9C%EC%95%BC%EB%A7%88%20%EC%B0%A8%EC%95%BC%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
 ### 야마시나
