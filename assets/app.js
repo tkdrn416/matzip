@@ -1664,7 +1664,7 @@
 
   // ------------------------------------------------------------------ filters
   // 검색 표기 흔들림 보정: 타코야끼/타코야키, 쿠시카쯔/쿠시카츠, 돈까스/돈카츠, 라면/라멘 …
-  const ALIAS = [[/미[슐쉘][랭랑렝]/g, "미쉐린"], [/규[까카가][스쓰]/g, "규카츠"], [/돈부리/g, "덮밥"], [/유니버셜/g, "유니버설"], [/흑문\s*시장/g, "구로몬"], [/로컬/g, "현지인"], [/고[기깃]집/g, "야키니쿠"], [/케[익잌]/g, "케이크"], [/551\s*만두/g, "551"], [/동양정/g, "도요테이"], [/나포리탄|나폴리타|napolitan|ナポリタン|케[첩찹]\s*스파게티/gi, "나폴리탄"], [/선술집|술집|대중주점|居酒屋|大衆酒場|izakaya/gi, "이자카야"], [/立ち飲み|立呑み|스탠딩\s*바|서서\s*마시는/g, "다치노미"], [/오무라이스|오무라이수|オムライス/g, "오므라이스"],
+  const ALIAS = [[/미[슐쉘][랭랑렝]/g, "미쉐린"], [/샤[부브]\s*샤[부브]|しゃぶしゃぶ/g, "샤브샤브"], [/카이센\s*동|가이센\s*동|해산물\s*덮밥|海鮮丼/g, "해산물덮밥"], [/규[까카가][스쓰]/g, "규카츠"], [/돈부리/g, "덮밥"], [/유니버셜/g, "유니버설"], [/흑문\s*시장/g, "구로몬"], [/로컬/g, "현지인"], [/고[기깃]집/g, "야키니쿠"], [/케[익잌]/g, "케이크"], [/551\s*만두/g, "551"], [/동양정/g, "도요테이"], [/나포리탄|나폴리타|napolitan|ナポリタン|케[첩찹]\s*스파게티/gi, "나폴리탄"], [/선술집|술집|대중주점|居酒屋|大衆酒場|izakaya/gi, "이자카야"], [/立ち飲み|立呑み|스탠딩\s*바|서서\s*마시는/g, "다치노미"], [/오무라이스|오무라이수|オムライス/g, "오므라이스"],
     [/함바그|햄버그|함바구|햄버거\s*스테이크|ハンバーグ/g, "함박"], [/푸린|プリン/g, "푸딩"], [/타마고\s*산도|계란\s*샌드|에그\s*샌드|玉子サンド|たまごサンド/g, "타마고산도"],
     [/규카츠|규까츠|牛カツ/g, "규카츠"], [/ビーフカツ|비프카츠|비후카츠/g, "비프카츠"], [/텐동|天丼/g, "덴동"], [/가이세키|카이세끼/g, "카이세키"], [/오꼬노미|오꼬노미/g, "오코노미"], [/돈가스|돈까스/g, "돈카츠"], [/라면/g, "라멘"], [/[타다]코야[키끼]|たこ焼き?|タコ焼き?/g, "타코야키"], [/초밥/g, "스시"], [/우나기(?!다니)|장어덮밥/g, "장어"], [/고베규|소고기|쇠고기/g, "와규"]];
   const norm = (x) => {
@@ -1700,8 +1700,12 @@
   const FILLER = /^(근처|주변|맛집|맛집들|유명한|맛있는|제일|가장|진짜|추천|추천해|추천해줘|잘하는|가까운|좋은|괜찮은|식당|가게|먹을|만한|먹을만한|갈만한|가볼만한|곳|집|(신용)?카드(결제)?|비자|visa|마스터(카드)?|가능|가능한|결제|돼요|되는)$/;
   const FOOD_END = /^(.{2,}?)(라멘|우동|스시|소바|카레|오코노미야키|타코야키|돈카츠|규카츠|야키니쿠|이자카야|덮밥)$/; // '이마이우동'처럼 붙여 쓴 말
   const CARD_Q = /(^|\s)(신용)?카드(\s|$|가능|결제|돼|되)/;
+  // 말로 풀어 쓴 조건: '늦은 밤'은 심야영업, '비 오는 날'처럼 가게 글로 찾을 수 없는 말은 뺀다
+  const PHRASE = [[/(늦은\s*밤|밤\s*늦게(까지)?|한밤중?|심야(?!영업)|새벽|야식)(에|까지)?/g, " 심야영업 "], [/(줄|대기|웨이팅)\s*(안\s*서는|안\s*서도|없는|없이|짧은|적은|안\s*기다리는)|안\s*기다리는/g, " 줄짧음 "], [/예약\s*(없이|안\s*해도|필요\s*없는|안\s*하는)(\s*(가는|갈|먹는|되는))?/g, " 예약없이 "], [/아침\s*일찍(\s*(여는|하는|문\s*여는))?|일찍\s*여는/g, " 아침 "], [/해장|뜨끈한|따끈한/g, " "], [/(혼자(서)?|혼밥)(\s*먹기)?/g, " 혼밥 "], [/군것질(거리)?|간식거리|주전부리/g, " 간식 "], [/(비|눈)\s*(오는|올)\s*(날|때)(에)?|추운\s*날(에)?|둘이(서)?|커플|부부|친구랑|여행|갈\s*만한|먹을\s*만한/g, " "]];
   function termsOf(q) {
-    const raw = norm(q).split(/\s+/).filter(Boolean);
+    let q1 = String(q || "");
+    PHRASE.forEach(([re, to]) => { q1 = q1.replace(re, to); });
+    const raw = norm(q1.trim() ? q1 : q).split(/\s+/).filter(Boolean);
     const cut = raw.map((t) => { const m = t.match(/^(.{2,}?)(에서|에|의|근처|주변|맛집)$/); return m && !NAMES.includes(t) ? m[1] : t; }).filter((t) => !FILLER.test(t))
       .map((t) => { const m = t.match(/^(라멘|우동|스시|소바|카레|돈카츠|케이크|규카츠)집$/); return m ? m[1] : t; })
       .flatMap((t) => { const m = t.match(FOOD_END); return m && !REGION_OF[t] && !R.some((r) => TEXT.get(r.id).includes(t)) ? [m[1], m[2]] : [t]; });
@@ -1712,7 +1716,13 @@
   Object.entries(D.regions).forEach(([k, v]) => { REGION_OF[norm(v.ko)] = k; REGION_OF[k] = k; });
   Object.assign(REGION_OF, { 大阪: "osaka", 京都: "kyoto", 神戸: "kobe", 奈良: "nara" });
   const RELATED = { 규카츠: ["비프카츠"] };
-  const textHit = (r, t) => TEXT.get(r.id).includes(t) || (RELATED[t] || []).some((x) => TEXT.get(r.id).includes(x));
+  // 글에 그 말이 없어도 찾는 넓은 말: 간식은 간식집, 점심·저녁은 여행 날 가운데 그 시각에 여는 밥집
+  const openAround = (m, any) => { const memo = new Map(); return (r) => {
+    if (!memo.has(r.id)) memo.set(r.id, !!window.TripLib && (any || !TripLib.snackShop(r)) && TripLib.TRIP_DATES.some((d) => ((TripLib.dayStatus(r, d) || {}).spans || []).some(([a, b]) => toMin(a) <= m && (toMin(b) <= toMin(a) ? 1440 + toMin(b) : toMin(b)) > m)));
+    return memo.get(r.id);
+  }; };
+  const KIND = { 간식: (r) => !!(window.TripLib && TripLib.snackShop && TripLib.snackShop(r)), 점심: openAround(750), 저녁: openAround(1110), 아침: openAround(525, true), 줄짧음: (r) => (r.wait || {}).level != null && r.wait.level <= 1 && walkInOk(r), 예약없이: walkInOk };
+  const textHit = (r, t) => TEXT.get(r.id).includes(t) || (RELATED[t] || []).some((x) => TEXT.get(r.id).includes(x)) || (KIND[t] ? KIND[t](r) : false);
   // 찾는 말에 모두 맞는 가게인지 보는 함수. 도시로 거르면 한 곳도 없을 때만 글에서 찾는다
   function fitter(terms) {
     const strict = (r) => terms.every((t) => (REGION_OF[t] ? r.region === REGION_OF[t] : textHit(r, t)));
@@ -3646,12 +3656,19 @@
     const words = termsOf(q);
     if (words.length === 1 && REGION_OF[words[0]] || words.length && words.length < q.trim().split(/\s+/).length && R.some(fitter(words))) return false;
     if (words.length > 1) { // '551 난바'처럼 먹을 것과 장소를 함께 쳤을 때 먹을 것까지 지우지 않는다
-      if (R.some(fitter(words)) || looseHits(q)) return false;
       const place = words.filter((w) => !REGION_OF[w]).map((w) => { const k = Object.keys(LM_ALIAS).find((x) => flat(x) === flat(w)); return { w, lm: LMs.find((x) => x.ja === w || x.n.split(/[()·]/).some((p) => [flat(w), flat(w) + "역", flat(w) + "데라", k ? flat(LM_ALIAS[k]) : flat(w)].includes(flat(p)) || (flat(w).length >= 3 && flat(p).startsWith(flat(w))))) }; }).find((x) => x.lm);
-      const rest = place ? words.filter((w) => w !== place.w).join(" ") : "";
+      // 가게·메뉴 이름(551…)이 아니라 '간식·카페·라멘'처럼 넓은 말이면, 글자로 걸리는 집이 몇 곳뿐일 때 그 자리에서 가까운 집을 보여 준다
+      const wide = place && words.filter((w) => w !== place.w).every((w) => KIND[w] || R.filter((r) => flat(r.category).includes(flat(w))).length >= 15);
+      if (R.filter(fitter(words)).length >= (wide ? 5 : 1) || (!wide && looseHits(q))) return false;
+      let rest = place ? words.filter((w) => w !== place.w).join(" ") : "";
+      let cutDown = false; // 모두 맞는 집이 없으면 음식·분류에 있는 말만 남긴다
+      if (rest && !R.some((r) => rest.split(" ").every((w) => textHit(r, w)))) {
+        const food = rest.split(" ").filter((w) => w.length >= 2 && R.some((r) => flat([r.category, r.dish].join(" ")).includes(flat(w)))).join(" ");
+        if (food) { rest = food; cutDown = true; }
+      }
       if (place && rest && R.some((r) => rest.split(" ").every((w) => textHit(r, w)))) {
-        const mine = q.trim().split(/\s+/).filter((t) => { const x = termsOf(t); return x.length && !x.includes(place.w); }).join(" ") || rest; // 친 글자 그대로 남긴다
-        state.q = mine; $("q").value = mine;
+        const mine = q.trim().split(/\s+/).filter((t) => { const x = termsOf(t); return x.length && !x.includes(place.w); }).join(" "); const keep = !cutDown && mine && termsOf(mine).join(" ") === rest ? mine : rest; // 친 글자 그대로 남긴다
+        state.q = keep; $("q").value = keep;
         setRefPoint(L.latLng(place.lm.lat, place.lm.lng), place.lm.n); searchRef = true;
         return true;
       }

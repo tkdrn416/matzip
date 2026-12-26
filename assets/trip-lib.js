@@ -631,7 +631,7 @@
   }
   // 일정에서 그 끼니에 피하라고 한 곳과 이유(data/itinerary.js 의 avoidIds 와 같아야 한다. test_itinerary 가 확인)
   const AVOID = {
-    "2026-12-27|lunch": { "kyoto-010": "휴일 낮에는 줄이 1시간 넘어요", "kyoto-046": "주말 점심은 11:30과 13:30에만 받아요", "kyoto-047": "점심에는 30~45분 기다려요" },
+    "2026-12-27|lunch": { "kyoto-010": "휴일 낮에는 줄이 1시간 넘어요", "kyoto-046": "주말 점심은 11:30과 13:30에만 받아요", "kyoto-047": "점심에는 1시간 넘게 기다리는 날이 많아요" },
     "2026-12-27|dinner": { "kyoto-005": "번호표가 일찍 끝나 저녁에는 들어가기 어려워요" },
     "2026-12-28|lunch": { "kyoto-139": "14시면 점심이 끝나요" },
     "2026-12-31|lunch": { "osaka-041": "점심에 30~50분 기다려서 13시 짐 찾기에 빠듯해요", "osaka-025": "12/31에는 쉬어요" },
@@ -1173,7 +1173,7 @@
   }
   // 여행용으로 저장: 사이트 파일은 앱 캐시에, 사진은 앱을 고쳐도 지우지 않는 저장 캐시에, 지도 타일은 타일 캐시에 담는다.
   // 상세계획과 여행 일정 두 페이지가 같이 쓴다. onTick(done, total) 로 진행을 알린다.
-  const APP_CACHE = "matzip-9c34cd2087"; // sw.js 의 CACHE 와 같아야 한다
+  const APP_CACHE = "matzip-10e87df6cb"; // sw.js 의 CACHE 와 같아야 한다
   const SAVED_CACHE = "matzip-saved-v1"; // sw.js 가 업데이트 때 지우지 않는다
   async function saveForTrip(opt) {
     const photos = [...new Set((opt && opt.photos) || [])];

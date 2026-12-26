@@ -12,7 +12,7 @@
       "dish_ja": "オムライス · ビーフカツサンド"
     },
     "osaka-015": {
-      "dish": "숙성 간장 라멘 (蔵出し醤油そば)",
+      "dish": "숙성 간장 라멘 (蔵出し醤油そば) · 멸치 육수 라멘 · 구운 차슈덮밥",
       "dish_ja": "蔵出し醤油そば",
       "dish_confidence": "high"
     },
@@ -57,8 +57,8 @@
       "dish_confidence": "high"
     },
     "osaka-088": {
-      "dish": "야키소바 믹스 (焼きそばミックス)",
-      "dish_ja": "焼きそばミックス",
+      "dish": "야키소바 믹스 (焼きそばミックス) · 오코노미야키 (お好み焼き)",
+      "dish_ja": "焼きそばミックス · お好み焼き",
       "dish_confidence": "high"
     },
     "osaka-089": {
@@ -369,7 +369,7 @@
       "dish_confidence": "high"
     },
     "kyoto-153": {
-      "dish": "돼지고기 오코노미야키 (豚玉)",
+      "dish": "돼지고기 오코노미야키 (豚玉) · 소 내장 철판구이 호소야키",
       "dish_ja": "豚玉",
       "dish_confidence": "high"
     },
@@ -517,10 +517,10 @@
       "note": "공식 메뉴 추천이 「鶏節 極塩らーめん」. https://menno-yoji.com/menu/"
     },
     "osaka-057": {
-      "dish": "안창살 (ハラミ)",
+      "dish": "안창살 (ハラミ) · 내장구이 (ホルモン)",
       "dish_confidence": "high",
       "note": "워커플러스: 쓰루하시 가게에서 하라미가 제일 인기. https://www.walkerplus.com/article/188899/",
-      "dish_ja": "ハラミ"
+      "dish_ja": "ハラミ · ホルモン"
     },
     "osaka-064": {
       "dish": "파 듬뿍 마요 타코야키 (ネギマヨ) · 소스 타코야키 (たこ焼き)",
@@ -727,7 +727,7 @@
       "note": "기사가 「和牛炭焼サンドイッチ」를 오래된 명물로 적는다. https://www.mbs.jp/kyoto-chishin/shoku/shokuchishinblog/kayou/79235.shtml"
     },
     "kyoto-156": {
-      "dish": "와규 꼬치 된장조림 (和牛串のどて煮)",
+      "dish": "와규 꼬치 된장조림 (和牛串のどて煮) · 가다랑어 타타키",
       "dish_ja": "和牛串のどて煮",
       "dish_confidence": "high",
       "note": "기사가 「名物・和牛串のどて煮」를 내세운다. https://news.livedoor.com/article/detail/26282735/"
