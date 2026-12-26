@@ -615,8 +615,12 @@ def localize_booking_url(u: str | None) -> str | None:
 
 def links(r: dict) -> dict:
     reg = REGIONS[r["region"]]
-    q = f"{r['name_ja']} {nfkc(r['address_ja'])}"
-    gm = r.get("google_maps_uri") or ("https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote(q))
+    # 이름이 유명 체인과 같거나 기호뿐인 집은 음식 이름을 붙여 찾는다(松屋 = 규동 체인)
+    word = {"osaka-292": " うどん", "osaka-251": " ラーメン"}.get(r["id"], "")
+    q = f"{r['name_ja']}{word} {nfkc(r['address_ja'])}"
+    # 구글 별점의 출처 링크(cid)가 있으면 그 가게를 바로 연다
+    cid = next((x["url"] for x in r.get("reasons") or [] if str(x.get("url") or "").startswith("https://maps.google.com/?cid=")), None)
+    gm = r.get("google_maps_uri") or cid or ("https://www.google.com/maps/search/?api=1&query=" + urllib.parse.quote(q))
     nav = "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=" + urllib.parse.quote(q)
     # 타베로그 가게 페이지는 한국어판(/kr/)으로 연결 — 점수·예약 가능 여부를 한국어로 확인 가능
     tb = (

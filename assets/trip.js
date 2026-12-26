@@ -291,7 +291,7 @@
     const at = T.judgeMin(day, m.at, jstNow()), chip = r && T.openChip(r, day.d, at);
     // 아침은 닫는 시각이 아니라 여는 시각이 궁금하다
     const sp = m.kind === "breakfast" && chip && chip.c !== "x" && (T.dayStatus(r, day.d, at).spans || [])[0];
-    if (sp) chip.t = `${/^평소/.test(chip.t) ? "평소 " : ""}${sp[0]}부터`;
+    if (sp) chip.t = `${/^평소/.test(chip.t) ? "평소 " : ""}${sp[0] === "00:00" && sp[1] === "24:00" ? "24시간" : sp[0] + "부터"}`;
     const dish = r && r.dish ? r.dish.replace(/\s*\([^)]*[\u3040-\u30ff\u4e00-\u9fff][^)]*\)/g, "") : "";
     const walk = r && s.lat ? T.walkMin(T.dist(s, r)) : null;
     const price = r && T.priceRange(r, kind);

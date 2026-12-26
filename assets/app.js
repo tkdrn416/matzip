@@ -843,7 +843,7 @@
     if (t.includes("웨이팅김")) s -= 2;
     if (t.includes("관광객인기")) s -= 1;
     if (t.includes("한국인인기")) s -= 1;
-    if (t.includes("현지인맛집")) { s += 1; why.push("현지인 위주"); }
+    if (t.includes("현지인맛집")) { s += 1; if (n < 3000) why.push("현지인 위주"); }
     if (/만석|겨우|꽉|줄이 길/.test((r.wait && r.wait.estimate) || "")) s = Math.min(s, 1); // 후기에 만석이라면 한적하다고 하지 않는다
     return { s, why };
   }
@@ -946,7 +946,7 @@
     }
     if (r.hours) rows.push(["영업", window.TripLib ? TripLib.plainHours(r.hours) : r.hours]);
     if (r.closed) rows.push(["휴무", r.closed]);
-    if (r.booking_type) rows.push(["예약", `${BOOK[r.booking_type] ? BOOK[r.booking_type].emoji + " " : ""}${paidOnly(r) ? "유료 예약 대행" : BOOK_SHORT[r.booking_type] || r.booking_type}${r.reservation ? " · 예약 " + r.reservation : ""}`]);
+    if (r.booking_type) rows.push(["예약", `${BOOK[r.booking_type] ? BOOK[r.booking_type].emoji + " " : ""}${paidOnly(r) ? "유료 예약 대행" : bookShort(r)}${r.reservation && !/^예약 없이 OK/.test(bookShort(r)) ? " · 예약 " + r.reservation : ""}`]);
     else if (r.reservation) rows.push(["예약", r.reservation]);
     if (r.booking_note) rows.push(["예약팁", r.booking_note]);
     const ev = r.evidence || [];

@@ -4970,7 +4970,7 @@
         "area": "도톤보리·난바",
         "category": "화과자·디저트",
         "signature": "젠자이(단팥죽) — 한 인분을 작은 두 그릇에 나눠 냄",
-        "dish": "단팥죽 (ぜんざい) · 말차 빙수",
+        "dish": "단팥죽 (ぜんざい)",
         "dish_ja": "ぜんざい",
         "dish_confidence": "high",
         "dish_locked": true,
@@ -40694,7 +40694,7 @@
         "checked_at": "2026-11-21",
         "links": {
           "booking": [],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E8%B2%9D%E3%81%A8%E5%9C%B0%E9%B6%8F%E3%81%A0%E3%81%97%E3%81%AE%E3%82%89%E3%81%81%E9%BA%BA%20%E3%81%A1%E3%82%87%E3%82%8D%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%86%85%E6%9C%AC%E7%94%BA2-3-8",
+          "google_maps": "https://maps.google.com/?cid=8200040854787759793",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E8%B2%9D%E3%81%A8%E5%9C%B0%E9%B6%8F%E3%81%A0%E3%81%97%E3%81%AE%E3%82%89%E3%81%81%E9%BA%BA%20%E3%81%A1%E3%82%87%E3%82%8D%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%86%85%E6%9C%AC%E7%94%BA2-3-8",
           "tabelog": "https://tabelog.com/kr/osaka/A2701/A270104/27124019/",
           "tabelog_is_search": false,
@@ -41092,7 +41092,7 @@
               "url": "https://tabelog.com/kr/osaka/A2701/A270106/27119246/"
             }
           ],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E6%9C%AC%E7%94%BA%E8%82%89%E5%80%B6%E6%A5%BD%E9%83%A8%20tongue%20be%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E6%9C%AC%E7%94%BA1-8-12",
+          "google_maps": "https://maps.google.com/?cid=3123940897353866070",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E6%9C%AC%E7%94%BA%E8%82%89%E5%80%B6%E6%A5%BD%E9%83%A8%20tongue%20be%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E6%9C%AC%E7%94%BA1-8-12",
           "tabelog": "https://tabelog.com/kr/osaka/A2701/A270106/27119246/",
           "tabelog_is_search": false,
@@ -41234,7 +41234,7 @@
         "checked_at": "2026-11-21",
         "links": {
           "booking": [],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=coucou%20amande%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E5%8C%97%E5%8C%BA%E4%B8%AD%E5%B4%8E3-2-18",
+          "google_maps": "https://maps.google.com/?cid=2349609425427997595",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=coucou%20amande%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E5%8C%97%E5%8C%BA%E4%B8%AD%E5%B4%8E3-2-18",
           "tabelog": "https://tabelog.com/kr/osaka/A2701/A270101/27130010/",
           "tabelog_is_search": false,
@@ -42104,8 +42104,8 @@
         "checked_at": "2026-11-21",
         "links": {
           "booking": [],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=NEXT%E2%96%A1%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A2%E5%8D%83%E6%97%A5%E5%89%8D9-12",
-          "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=NEXT%E2%96%A1%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A2%E5%8D%83%E6%97%A5%E5%89%8D9-12",
+          "google_maps": "https://maps.google.com/?cid=7185207767825424104",
+          "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=NEXT%E2%96%A1%20%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A2%E5%8D%83%E6%97%A5%E5%89%8D9-12",
           "tabelog": "https://tabelog.com/kr/osaka/A2701/A270202/27124383/",
           "tabelog_is_search": false,
           "youtube": "https://www.youtube.com/results?search_query=%EB%84%A5%EC%8A%A4%ED%8A%B8%20%EC%8B%9C%EC%B9%B4%EC%BF%A0%28NEXT%E2%96%A1%29%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91"
@@ -43661,7 +43661,7 @@
         "checked_at": "2026-11-21",
         "links": {
           "booking": [],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E7%84%BC%E9%A3%AF%E3%81%A8%E9%BA%BA%20%E5%A4%A9%E6%BA%80%E6%A9%8B%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%A4%A7%E6%89%8B%E5%89%8D1-6-3",
+          "google_maps": "https://maps.google.com/?cid=17092646264630802929",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E7%84%BC%E9%A3%AF%E3%81%A8%E9%BA%BA%20%E5%A4%A9%E6%BA%80%E6%A9%8B%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%A4%A7%E6%89%8B%E5%89%8D1-6-3",
           "tabelog": "https://tabelog.com/kr/osaka/A2701/A270104/27142222/",
           "tabelog_is_search": false,
@@ -44350,7 +44350,7 @@
         "checked_at": "2026-11-21",
         "links": {
           "booking": [],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E9%AE%A8%E3%83%88%E9%85%92%20%E6%97%A5%E3%80%85%E6%99%B4%E3%80%85%20%E3%83%AB%E3%82%AF%E3%82%A2%E5%A4%A7%E9%98%AA%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E5%8C%97%E5%8C%BA%E6%A2%85%E7%94%B03-1-3",
+          "google_maps": "https://maps.google.com/?cid=16414440471786827845",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E9%AE%A8%E3%83%88%E9%85%92%20%E6%97%A5%E3%80%85%E6%99%B4%E3%80%85%20%E3%83%AB%E3%82%AF%E3%82%A2%E5%A4%A7%E9%98%AA%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E5%8C%97%E5%8C%BA%E6%A2%85%E7%94%B03-1-3",
           "tabelog": "https://tabelog.com/kr/osaka/A2701/A270101/27142194/",
           "tabelog_is_search": false,
@@ -45573,7 +45573,7 @@
               "url": "https://tabelog.com/kr/osaka/A2701/A270103/27152446/"
             }
           ],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E7%84%BC%E9%B3%A5%20%E3%81%A8%E3%82%8A%E3%81%AA%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E5%8C%97%E5%8C%BA%E5%A4%A9%E7%A5%9E%E6%A9%8B5-8-8",
+          "google_maps": "https://maps.google.com/?cid=14542301125255830050",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E7%84%BC%E9%B3%A5%20%E3%81%A8%E3%82%8A%E3%81%AA%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E5%8C%97%E5%8C%BA%E5%A4%A9%E7%A5%9E%E6%A9%8B5-8-8",
           "tabelog": "https://tabelog.com/kr/osaka/A2701/A270103/27152446/",
           "tabelog_is_search": false,
@@ -48715,8 +48715,8 @@
         "checked_at": "2026-12-22",
         "links": {
           "booking": [],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E6%9D%BE%E5%B1%8B%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A23-1-17",
-          "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E6%9D%BE%E5%B1%8B%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A23-1-17",
+          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E6%9D%BE%E5%B1%8B%20%E3%81%86%E3%81%A9%E3%82%93%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A23-1-17",
+          "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E6%9D%BE%E5%B1%8B%20%E3%81%86%E3%81%A9%E3%82%93%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A23-1-17",
           "tabelog": "https://tabelog.com/kr/osaka/A2701/A270202/27046600/",
           "tabelog_is_search": false,
           "youtube": "https://www.youtube.com/results?search_query=%EB%A7%88%EC%93%B0%EC%95%BC%20%28%EB%82%9C%EB%B0%94%20%EC%9A%B0%EB%8F%99%29%20%EC%98%A4%EC%82%AC%EC%B9%B4%20%EB%A7%9B%EC%A7%91"
@@ -56396,6 +56396,11 @@
             "type": "타베로그",
             "detail": "타베로그 3.54 (리뷰 543건, 2026-12-26)",
             "url": "https://tabelog.com/osaka/A2701/A270202/27045072/"
+          },
+          {
+            "type": "구글",
+            "detail": "구글 지도 4.4 / 리뷰 1,385개 (2026-11 기준)",
+            "url": "https://maps.google.com/?cid=8943546736992293374"
           }
         ],
         "tips": "가스우동은 900엔이에요(2026-12 후기). 카운터 10석뿐이에요. 카드는 안 되고 QR은 PayPay만 적혀 있어요. 현금만 됐다는 후기도 있으니(2026-12) 현금을 챙기세요.",
@@ -56467,8 +56472,9 @@
         "smoking": "금연",
         "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27045072/",
         "tabelog_score": 3.54,
-        "google_rating": null,
-        "google_reviews": null,
+        "google_rating": 4.4,
+        "google_reviews": 1385,
+        "google_maps_uri": "https://maps.google.com/?cid=8943546736992293374",
         "awards": [],
         "youtube": [],
         "tags": [
@@ -56479,7 +56485,9 @@
         "legend_level": 1,
         "editor_level": 1,
         "icon": false,
-        "evidence": [],
+        "evidence": [
+          "구글 4.4"
+        ],
         "sources": [
           "https://tabelog.com/osaka/A2701/A270202/27045072/",
           "https://tabelog.com/kr/osaka/A2701/A270202/27045072/"
@@ -56488,7 +56496,7 @@
         "checked_at": "2026-12-26",
         "links": {
           "booking": [],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=KASUYA%20%E6%B3%95%E5%96%84%E5%AF%BA%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A21-5-20",
+          "google_maps": "https://maps.google.com/?cid=8943546736992293374",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=KASUYA%20%E6%B3%95%E5%96%84%E5%AF%BA%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A21-5-20",
           "tabelog": "https://tabelog.com/kr/osaka/A2701/A270202/27045072/",
           "tabelog_is_search": false,
@@ -70859,6 +70867,11 @@
             "type": "수상·백명점",
             "detail": "타베로그 백명점 소바 2024",
             "url": "https://tabelog.com/osaka/A2701/A270202/27017946/"
+          },
+          {
+            "type": "구글",
+            "detail": "구글 지도 4.5 / 리뷰 567개 (2026-11 기준)",
+            "url": "https://maps.google.com/?cid=1966622679723598432"
           }
         ],
         "tips": "자루소바는 1,000엔, 튀김이 붙은 자루소바는 2,500엔쯤이에요(2026-07, 09 후기). 부부 둘이 해서 음식이 조금 늦게 나와요. 자리에서 담배를 피울 수 있어요. 현금만 받아요. 15석이에요.",
@@ -70957,8 +70970,9 @@
         "smoking": "흡연가능",
         "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27017946/",
         "tabelog_score": 3.54,
-        "google_rating": null,
-        "google_reviews": null,
+        "google_rating": 4.5,
+        "google_reviews": 567,
+        "google_maps_uri": "https://maps.google.com/?cid=1966622679723598432",
         "awards": [
           "타베로그 백명점 소바 2024"
         ],
@@ -70971,7 +70985,8 @@
         "editor_level": 2,
         "icon": false,
         "evidence": [
-          "백명점"
+          "백명점",
+          "구글 4.5"
         ],
         "sources": [
           "https://tabelog.com/osaka/A2701/A270202/27017946/",
@@ -70981,7 +70996,7 @@
         "checked_at": "2026-12-26",
         "links": {
           "booking": [],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E6%89%8B%E6%89%93%E3%81%A1%E3%81%9D%E3%81%B0%20%E6%98%9F%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%81%93%E9%A0%93%E5%A0%801-1-9",
+          "google_maps": "https://maps.google.com/?cid=1966622679723598432",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E6%89%8B%E6%89%93%E3%81%A1%E3%81%9D%E3%81%B0%20%E6%98%9F%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%81%93%E9%A0%93%E5%A0%801-1-9",
           "tabelog": "https://tabelog.com/kr/osaka/A2701/A270202/27017946/",
           "tabelog_is_search": false,
@@ -74725,6 +74740,11 @@
             "type": "타베로그",
             "detail": "타베로그 3.49 (리뷰 1,136건, 2026-12-26)",
             "url": "https://tabelog.com/osaka/A2701/A270202/27001270/"
+          },
+          {
+            "type": "구글",
+            "detail": "구글 지도 4.3 / 리뷰 1,123개 (2026-11 기준)",
+            "url": "https://maps.google.com/?cid=12735159583400239977"
           }
         ],
         "tips": "세일론 카츠는 800엔, 오므라이스 라멘 세트는 950엔이에요(2026-11 후기). 자리에서 담배를 피울 수 있는 집이에요. 23석이고 현금만 받아요.",
@@ -74841,8 +74861,9 @@
         "smoking": "흡연가능",
         "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27001270/",
         "tabelog_score": 3.49,
-        "google_rating": null,
-        "google_reviews": null,
+        "google_rating": 4.3,
+        "google_reviews": 1123,
+        "google_maps_uri": "https://maps.google.com/?cid=12735159583400239977",
         "awards": [],
         "youtube": [],
         "tags": [
@@ -74855,7 +74876,9 @@
         "legend_level": 1,
         "editor_level": 1,
         "icon": false,
-        "evidence": [],
+        "evidence": [
+          "구글 4.3"
+        ],
         "sources": [
           "https://tabelog.com/osaka/A2701/A270202/27001270/",
           "https://tabelog.com/kr/osaka/A2701/A270202/27001270/"
@@ -74864,7 +74887,7 @@
         "checked_at": "2026-12-26",
         "links": {
           "booking": [],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E3%83%8B%E3%83%A5%E3%83%BC%E3%83%A9%E3%82%A4%E3%83%88%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B2-16-13",
+          "google_maps": "https://maps.google.com/?cid=12735159583400239977",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%83%8B%E3%83%A5%E3%83%BC%E3%83%A9%E3%82%A4%E3%83%88%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B2-16-13",
           "tabelog": "https://tabelog.com/kr/osaka/A2701/A270202/27001270/",
           "tabelog_is_search": false,
@@ -75369,6 +75392,11 @@
             "type": "타베로그",
             "detail": "타베로그 3.49 (리뷰 508건, 2026-12-26)",
             "url": "https://tabelog.com/osaka/A2701/A270202/27057280/"
+          },
+          {
+            "type": "구글",
+            "detail": "구글 지도 4.3 / 리뷰 1,288개 (2026-11 기준)",
+            "url": "https://maps.google.com/?cid=13407649318508117838"
           }
         ],
         "tips": "쉬는 시간 없이 23시까지 열어요. 37석이에요. 카드는 JCB·AMEX·Diners만 적혀 있으니 현금이나 QR로 내요.",
@@ -75485,8 +75513,9 @@
         "smoking": "금연",
         "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27057280/",
         "tabelog_score": 3.49,
-        "google_rating": null,
-        "google_reviews": null,
+        "google_rating": 4.3,
+        "google_reviews": 1288,
+        "google_maps_uri": "https://maps.google.com/?cid=13407649318508117838",
         "awards": [],
         "youtube": [],
         "tags": [
@@ -75495,7 +75524,9 @@
         "legend_level": 1,
         "editor_level": 1,
         "icon": false,
-        "evidence": [],
+        "evidence": [
+          "구글 4.3"
+        ],
         "sources": [
           "https://tabelog.com/osaka/A2701/A270202/27057280/",
           "https://tabelog.com/kr/osaka/A2701/A270202/27057280/"
@@ -75504,7 +75535,7 @@
         "checked_at": "2026-12-26",
         "links": {
           "booking": [],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E5%85%AB%E7%99%BE%E5%B1%8B%E3%81%A8%E3%81%94%E3%81%AF%E3%82%93%20%E3%81%8B%E3%82%8F%E3%81%95%E3%81%8D%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E6%A1%9C%E5%B7%9D1-1-28",
+          "google_maps": "https://maps.google.com/?cid=13407649318508117838",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E5%85%AB%E7%99%BE%E5%B1%8B%E3%81%A8%E3%81%94%E3%81%AF%E3%82%93%20%E3%81%8B%E3%82%8F%E3%81%95%E3%81%8D%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E6%A1%9C%E5%B7%9D1-1-28",
           "tabelog": "https://tabelog.com/kr/osaka/A2701/A270202/27057280/",
           "tabelog_is_search": false,
@@ -75715,6 +75746,11 @@
             "type": "타베로그",
             "detail": "타베로그 3.50 (리뷰 276건, 2026-12-26)",
             "url": "https://tabelog.com/osaka/A2701/A270201/27139503/"
+          },
+          {
+            "type": "구글",
+            "detail": "구글 지도 4.9 / 리뷰 2,885개 (2026-11 기준)",
+            "url": "https://maps.google.com/?cid=17725590389036318288"
           }
         ],
         "tips": "카드·전자화폐·QR 돼요. 현금은 안 받는다는 후기가 있어요(2026-09). 15석이에요. 안에서 먹으면 음료를 한 잔씩 시켜야 해요. 가열식 담배만 피울 수 있는 자리가 따로 있어요.",
@@ -75787,8 +75823,9 @@
         "smoking": "분연",
         "tabelog_url": "https://tabelog.com/osaka/A2701/A270201/27139503/",
         "tabelog_score": 3.5,
-        "google_rating": null,
-        "google_reviews": null,
+        "google_rating": 4.9,
+        "google_reviews": 2885,
+        "google_maps_uri": "https://maps.google.com/?cid=17725590389036318288",
         "awards": [],
         "youtube": [],
         "tags": [
@@ -75798,7 +75835,9 @@
         "legend_level": 1,
         "editor_level": 1,
         "icon": false,
-        "evidence": [],
+        "evidence": [
+          "구글 4.9"
+        ],
         "sources": [
           "https://tabelog.com/osaka/A2701/A270201/27139503/",
           "https://tabelog.com/kr/osaka/A2701/A270201/27139503/"
@@ -75807,7 +75846,7 @@
         "checked_at": "2026-12-26",
         "links": {
           "booking": [],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=PANAME%20CREPES%20DE%20PARIS%20%E5%A4%A7%E9%98%AA%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B1-10-41",
+          "google_maps": "https://maps.google.com/?cid=17725590389036318288",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=PANAME%20CREPES%20DE%20PARIS%20%E5%A4%A7%E9%98%AA%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E8%A5%BF%E5%BF%83%E6%96%8E%E6%A9%8B1-10-41",
           "tabelog": "https://tabelog.com/kr/osaka/A2701/A270201/27139503/",
           "tabelog_is_search": false,
@@ -78732,6 +78771,11 @@
             "type": "수상·백명점",
             "detail": "타베로그 백명점 카레 2023",
             "url": "https://tabelog.com/osaka/A2701/A270101/27002480/"
+          },
+          {
+            "type": "구글",
+            "detail": "구글 지도 4.3 / 리뷰 1,828개 (2026-11 기준)",
+            "url": "https://maps.google.com/?cid=11585594794644830338"
           }
         ],
         "tips": "자리에 앉기 전에 계산대에서 먼저 주문해요. 보통이 930엔이고, 200엔을 더 내면 카레 소스만 곱빼기로 줘요(2026-12 후기). 매운 게 걱정되면 날달걀을 올리세요. 카드는 안 되고 전자화폐는 iD·QUICPay·라쿠텐Edy만 되니 현금을 챙기세요. QR은 돼요.",
@@ -78848,8 +78892,9 @@
         "smoking": "금연",
         "tabelog_url": "https://tabelog.com/osaka/A2701/A270101/27002480/",
         "tabelog_score": 3.56,
-        "google_rating": null,
-        "google_reviews": null,
+        "google_rating": 4.3,
+        "google_reviews": 1828,
+        "google_maps_uri": "https://maps.google.com/?cid=11585594794644830338",
         "awards": [
           "타베로그 백명점 카레 2023"
         ],
@@ -78864,7 +78909,8 @@
         "editor_level": 2,
         "icon": false,
         "evidence": [
-          "백명점"
+          "백명점",
+          "구글 4.3"
         ],
         "sources": [
           "https://tabelog.com/osaka/A2701/A270101/27002480/",
@@ -78874,7 +78920,7 @@
         "checked_at": "2026-12-26",
         "links": {
           "booking": [],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E3%82%A4%E3%83%B3%E3%83%87%E3%82%A2%E3%83%B3%E3%82%AB%E3%83%AC%E3%83%BC%20%E9%98%AA%E6%80%A5%E4%B8%89%E7%95%AA%E8%A1%97%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E5%8C%97%E5%8C%BA%E8%8A%9D%E7%94%B01-1-3",
+          "google_maps": "https://maps.google.com/?cid=11585594794644830338",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%82%A4%E3%83%B3%E3%83%87%E3%82%A2%E3%83%B3%E3%82%AB%E3%83%AC%E3%83%BC%20%E9%98%AA%E6%80%A5%E4%B8%89%E7%95%AA%E8%A1%97%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E5%8C%97%E5%8C%BA%E8%8A%9D%E7%94%B01-1-3",
           "tabelog": "https://tabelog.com/kr/osaka/A2701/A270101/27002480/",
           "tabelog_is_search": false,
@@ -79209,6 +79255,11 @@
             "type": "수상·백명점",
             "detail": "타베로그 백명점 오코노미야키 2018·2019",
             "url": "https://tabelog.com/osaka/A2701/A270202/27001276/"
+          },
+          {
+            "type": "구글",
+            "detail": "구글 지도 4.4 / 리뷰 1,296개 (2026-11 기준)",
+            "url": "https://maps.google.com/?cid=12386081792053376953"
           }
         ],
         "tips": "18시쯤 두 팀이 기다렸다는 후기가 있어요(2026-12). 현금만 받아요. 50석이에요.",
@@ -79299,8 +79350,9 @@
         "smoking": "금연",
         "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27001276/",
         "tabelog_score": 3.49,
-        "google_rating": null,
-        "google_reviews": null,
+        "google_rating": 4.4,
+        "google_reviews": 1296,
+        "google_maps_uri": "https://maps.google.com/?cid=12386081792053376953",
         "awards": [
           "타베로그 백명점 오코노미야키 2018·2019"
         ],
@@ -79316,7 +79368,8 @@
         "editor_level": 2,
         "icon": false,
         "evidence": [
-          "백명점"
+          "백명점",
+          "구글 4.4"
         ],
         "sources": [
           "https://tabelog.com/osaka/A2701/A270202/27001276/",
@@ -79326,7 +79379,7 @@
         "checked_at": "2026-12-26",
         "links": {
           "booking": [],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E3%81%8A%E3%81%8B%E3%82%8B%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%8D%83%E6%97%A5%E5%89%8D1-9-19",
+          "google_maps": "https://maps.google.com/?cid=12386081792053376953",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%81%8A%E3%81%8B%E3%82%8B%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%8D%83%E6%97%A5%E5%89%8D1-9-19",
           "tabelog": "https://tabelog.com/kr/osaka/A2701/A270202/27001276/",
           "tabelog_is_search": false,
@@ -81129,6 +81182,11 @@
             "type": "수상·백명점",
             "detail": "타베로그 백명점 양식 2022",
             "url": "https://tabelog.com/osaka/A2701/A270101/27019947/"
+          },
+          {
+            "type": "구글",
+            "detail": "구글 지도 4.3 / 리뷰 1,343개 (2026-11 기준)",
+            "url": "https://maps.google.com/?cid=7931459493033734721"
           }
         ],
         "tips": "오사카역앞 제4빌딩 지하 2층이에요. 줄을 서 있을 때 주문을 받아서 앉으면 금방 나와요. 점심 C세트는 1,250엔이에요(2026-12 후기). 23석이에요. 현금만 받아요.",
@@ -81201,8 +81259,9 @@
         "smoking": "금연",
         "tabelog_url": "https://tabelog.com/osaka/A2701/A270101/27019947/",
         "tabelog_score": 3.49,
-        "google_rating": null,
-        "google_reviews": null,
+        "google_rating": 4.3,
+        "google_reviews": 1343,
+        "google_maps_uri": "https://maps.google.com/?cid=7931459493033734721",
         "awards": [
           "타베로그 백명점 양식 2022"
         ],
@@ -81216,7 +81275,8 @@
         "editor_level": 2,
         "icon": false,
         "evidence": [
-          "백명점"
+          "백명점",
+          "구글 4.3"
         ],
         "sources": [
           "https://tabelog.com/osaka/A2701/A270101/27019947/",
@@ -81226,7 +81286,7 @@
         "checked_at": "2026-12-26",
         "links": {
           "booking": [],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E3%82%B0%E3%83%AA%E3%83%AB%E6%AC%A7%E9%A2%A8%E8%BB%92%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E5%8C%97%E5%8C%BA%E6%A2%85%E7%94%B01-11-4",
+          "google_maps": "https://maps.google.com/?cid=7931459493033734721",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%82%B0%E3%83%AA%E3%83%AB%E6%AC%A7%E9%A2%A8%E8%BB%92%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E5%8C%97%E5%8C%BA%E6%A2%85%E7%94%B01-11-4",
           "tabelog": "https://tabelog.com/kr/osaka/A2701/A270101/27019947/",
           "tabelog_is_search": false,
@@ -81983,6 +82043,11 @@
             "type": "타베로그",
             "detail": "타베로그 3.48 (리뷰 343건, 2026-12-26)",
             "url": "https://tabelog.com/osaka/A2701/A270202/27011039/"
+          },
+          {
+            "type": "구글",
+            "detail": "구글 지도 4.6 / 리뷰 1,651개 (2026-11 기준)",
+            "url": "https://maps.google.com/?cid=189119379072751919"
           }
         ],
         "tips": "저녁에는 외국인 손님 줄이 생기니 예약하세요. 카드·교통카드·QR 돼요. 26석이에요.",
@@ -82108,8 +82173,9 @@
         "smoking": "금연",
         "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27011039/",
         "tabelog_score": 3.48,
-        "google_rating": null,
-        "google_reviews": null,
+        "google_rating": 4.6,
+        "google_reviews": 1651,
+        "google_maps_uri": "https://maps.google.com/?cid=189119379072751919",
         "awards": [],
         "youtube": [],
         "tags": [
@@ -82119,7 +82185,9 @@
         "legend_level": 1,
         "editor_level": 1,
         "icon": false,
-        "evidence": [],
+        "evidence": [
+          "구글 4.6"
+        ],
         "sources": [
           "https://tabelog.com/osaka/A2701/A270202/27011039/",
           "https://tabelog.com/kr/osaka/A2701/A270202/27011039/"
@@ -82133,7 +82201,7 @@
               "url": "https://tabelog.com/kr/osaka/A2701/A270202/27011039/"
             }
           ],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E6%B3%95%E5%96%84%E5%AF%BA%20%E4%B8%89%E5%B9%B3%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%81%93%E9%A0%93%E5%A0%801-7-9",
+          "google_maps": "https://maps.google.com/?cid=189119379072751919",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E6%B3%95%E5%96%84%E5%AF%BA%20%E4%B8%89%E5%B9%B3%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%81%93%E9%A0%93%E5%A0%801-7-9",
           "tabelog": "https://tabelog.com/kr/osaka/A2701/A270202/27011039/",
           "tabelog_is_search": false,
@@ -89409,6 +89477,11 @@
             "type": "타베로그",
             "detail": "타베로그 3.58 (리뷰 1,106건, 2026-12-26)",
             "url": "https://tabelog.com/osaka/A2701/A270101/27143692/"
+          },
+          {
+            "type": "구글",
+            "detail": "구글 지도 4.7 / 리뷰 4,271개 (2026-11 기준)",
+            "url": "https://maps.google.com/?cid=3650242507837167591"
           }
         ],
         "tips": "콩피 오리 라멘은 1,480엔이에요. 40석이라 줄이 있어도 금방 들어가는 편이에요. 예약은 받지 않아요. 카드·교통카드·QR 돼요.",
@@ -89480,8 +89553,9 @@
         "smoking": "금연",
         "tabelog_url": "https://tabelog.com/osaka/A2701/A270101/27143692/",
         "tabelog_score": 3.58,
-        "google_rating": null,
-        "google_reviews": null,
+        "google_rating": 4.7,
+        "google_reviews": 4271,
+        "google_maps_uri": "https://maps.google.com/?cid=3650242507837167591",
         "awards": [],
         "youtube": [],
         "tags": [
@@ -89491,7 +89565,9 @@
         "legend_level": 1,
         "editor_level": 1,
         "icon": false,
-        "evidence": [],
+        "evidence": [
+          "구글 4.7"
+        ],
         "sources": [
           "https://tabelog.com/osaka/A2701/A270101/27143692/",
           "https://tabelog.com/kr/osaka/A2701/A270101/27143692/"
@@ -89500,7 +89576,7 @@
         "checked_at": "2026-12-26",
         "links": {
           "booking": [],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E3%82%89%E3%81%81%E9%BA%BA%20%E9%B4%A8%E3%81%A8%E8%91%B1%20%E6%A2%85%E7%94%B0%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E5%8C%97%E5%8C%BA%E6%A2%85%E7%94%B03-2-123",
+          "google_maps": "https://maps.google.com/?cid=3650242507837167591",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%82%89%E3%81%81%E9%BA%BA%20%E9%B4%A8%E3%81%A8%E8%91%B1%20%E6%A2%85%E7%94%B0%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E5%8C%97%E5%8C%BA%E6%A2%85%E7%94%B03-2-123",
           "tabelog": "https://tabelog.com/kr/osaka/A2701/A270101/27143692/",
           "tabelog_is_search": false,
@@ -89537,6 +89613,11 @@
             "type": "타베로그",
             "detail": "타베로그 3.59 (리뷰 251건, 2026-12-26)",
             "url": "https://tabelog.com/osaka/A2701/A270202/27152989/"
+          },
+          {
+            "type": "구글",
+            "detail": "구글 지도 4.8 / 리뷰 2,019개 (2026-11 기준)",
+            "url": "https://maps.google.com/?cid=14330035678001578539"
           }
         ],
         "tips": "두 시간까지 앉을 수 있어요. 연말연시에는 시간이 바뀔 수 있다고 적혀 있어요. 카드·교통카드·QR 돼요. 66석이에요.",
@@ -89660,8 +89741,9 @@
         "smoking": "분연",
         "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27152989/",
         "tabelog_score": 3.59,
-        "google_rating": null,
-        "google_reviews": null,
+        "google_rating": 4.8,
+        "google_reviews": 2019,
+        "google_maps_uri": "https://maps.google.com/?cid=14330035678001578539",
         "awards": [],
         "youtube": [],
         "tags": [
@@ -89671,7 +89753,9 @@
         "legend_level": 1,
         "editor_level": 1,
         "icon": false,
-        "evidence": [],
+        "evidence": [
+          "구글 4.8"
+        ],
         "sources": [
           "https://tabelog.com/osaka/A2701/A270202/27152989/",
           "https://tabelog.com/kr/osaka/A2701/A270202/27152989/"
@@ -89685,7 +89769,7 @@
               "url": "https://tabelog.com/kr/osaka/A2701/A270202/27152989/"
             }
           ],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=WAGYU%E7%8E%8B%E5%9B%BD%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%BF%83%E6%96%8E%E6%A9%8B%E7%AD%8B2-2-31",
+          "google_maps": "https://maps.google.com/?cid=14330035678001578539",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=WAGYU%E7%8E%8B%E5%9B%BD%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E5%BF%83%E6%96%8E%E6%A9%8B%E7%AD%8B2-2-31",
           "tabelog": "https://tabelog.com/kr/osaka/A2701/A270202/27152989/",
           "tabelog_is_search": false,
@@ -91727,6 +91811,11 @@
             "type": "타베로그",
             "detail": "타베로그 3.56 (리뷰 397건, 2026-12-26)",
             "url": "https://tabelog.com/osaka/A2701/A270101/27132769/"
+          },
+          {
+            "type": "구글",
+            "detail": "구글 지도 4.7 / 리뷰 2,275개 (2026-11 기준)",
+            "url": "https://maps.google.com/?cid=13977859540951554815"
           }
         ],
         "tips": "15석이라 전날 온라인으로 예약하면 편해요(수수료 점심 110엔, 저녁 220엔). 쉬는 시간 없이 해요. 카드·교통카드·QR 돼요.",
@@ -91850,15 +91939,18 @@
         "smoking": "금연",
         "tabelog_url": "https://tabelog.com/osaka/A2701/A270101/27132769/",
         "tabelog_score": 3.56,
-        "google_rating": null,
-        "google_reviews": null,
+        "google_rating": 4.7,
+        "google_reviews": 2275,
+        "google_maps_uri": "https://maps.google.com/?cid=13977859540951554815",
         "awards": [],
         "youtube": [],
         "tags": [],
         "legend_level": 1,
         "editor_level": 1,
         "icon": false,
-        "evidence": [],
+        "evidence": [
+          "구글 4.7"
+        ],
         "sources": [
           "https://tabelog.com/osaka/A2701/A270101/27132769/",
           "https://tabelog.com/kr/osaka/A2701/A270101/27132769/"
@@ -91872,7 +91964,7 @@
               "url": "https://tabelog.com/kr/osaka/A2701/A270101/27132769/"
             }
           ],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E3%83%8B%E3%83%A5%E3%83%BC%E3%83%99%E3%82%A4%E3%83%96%20%E8%B1%8A%E5%B4%8E%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E5%8C%97%E5%8C%BA%E8%B1%8A%E5%B4%8E3-6-2",
+          "google_maps": "https://maps.google.com/?cid=13977859540951554815",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%83%8B%E3%83%A5%E3%83%BC%E3%83%99%E3%82%A4%E3%83%96%20%E8%B1%8A%E5%B4%8E%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E5%8C%97%E5%8C%BA%E8%B1%8A%E5%B4%8E3-6-2",
           "tabelog": "https://tabelog.com/kr/osaka/A2701/A270101/27132769/",
           "tabelog_is_search": false,
@@ -96709,6 +96801,11 @@
             "type": "타베로그",
             "detail": "타베로그 3.52 (리뷰 402건, 2026-12-26)",
             "url": "https://tabelog.com/osaka/A2701/A270203/27078156/"
+          },
+          {
+            "type": "구글",
+            "detail": "구글 지도 4.4 / 리뷰 1,403개 (2026-11 기준)",
+            "url": "https://maps.google.com/?cid=18376264655239598124"
           }
         ],
         "tips": "저녁 먹고 가기 좋은 시간대예요. 포장 크레이프도 있어요. 카드·전자화폐·QR 돼요. 24석이에요. 자리는 80분까지예요.",
@@ -96827,8 +96924,9 @@
         "smoking": "금연",
         "tabelog_url": "https://tabelog.com/osaka/A2701/A270203/27078156/",
         "tabelog_score": 3.52,
-        "google_rating": null,
-        "google_reviews": null,
+        "google_rating": 4.4,
+        "google_reviews": 1403,
+        "google_maps_uri": "https://maps.google.com/?cid=18376264655239598124",
         "awards": [],
         "youtube": [],
         "tags": [
@@ -96837,7 +96935,9 @@
         "legend_level": 1,
         "editor_level": 1,
         "icon": false,
-        "evidence": [],
+        "evidence": [
+          "구글 4.4"
+        ],
         "sources": [
           "https://tabelog.com/osaka/A2701/A270203/27078156/",
           "https://tabelog.com/kr/osaka/A2701/A270203/27078156/"
@@ -96846,7 +96946,7 @@
         "checked_at": "2026-12-26",
         "links": {
           "booking": [],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=MARUFUJI%20CAFE%20%E5%A4%A9%E7%8E%8B%E5%AF%BA%E5%8C%97%E5%8F%A3%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E5%A4%A9%E7%8E%8B%E5%AF%BA%E5%8C%BA%E6%82%B2%E7%94%B0%E9%99%A2%E7%94%BA8-11",
+          "google_maps": "https://maps.google.com/?cid=18376264655239598124",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=MARUFUJI%20CAFE%20%E5%A4%A9%E7%8E%8B%E5%AF%BA%E5%8C%97%E5%8F%A3%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E5%A4%A9%E7%8E%8B%E5%AF%BA%E5%8C%BA%E6%82%B2%E7%94%B0%E9%99%A2%E7%94%BA8-11",
           "tabelog": "https://tabelog.com/kr/osaka/A2701/A270203/27078156/",
           "tabelog_is_search": false,
@@ -110160,6 +110260,11 @@
             "type": "타베로그",
             "detail": "타베로그 3.47 (리뷰 253건, 2026-12-26)",
             "url": "https://tabelog.com/osaka/A2701/A270206/27004322/"
+          },
+          {
+            "type": "구글",
+            "detail": "구글 지도 4.4 / 리뷰 2,955개 (2026-11 기준)",
+            "url": "https://maps.google.com/?cid=17176441973772918911"
           }
         ],
         "tips": "마지막 주문은 21:30이에요. 기본 안주값 300엔이 붙어요. 초밥은 한 점 110엔부터예요(2026-09 후기). 초밥 정식은 700엔이고(2026-10 후기), 점심은 14시까지예요. 카드·QR 돼요.",
@@ -110276,8 +110381,9 @@
         "smoking": "금연",
         "tabelog_url": "https://tabelog.com/osaka/A2701/A270206/27004322/",
         "tabelog_score": 3.47,
-        "google_rating": null,
-        "google_reviews": null,
+        "google_rating": 4.4,
+        "google_reviews": 2955,
+        "google_maps_uri": "https://maps.google.com/?cid=17176441973772918911",
         "awards": [],
         "youtube": [],
         "tags": [
@@ -110287,7 +110393,9 @@
         "legend_level": 1,
         "editor_level": 1,
         "icon": false,
-        "evidence": [],
+        "evidence": [
+          "구글 4.4"
+        ],
         "sources": [
           "https://tabelog.com/osaka/A2701/A270206/27004322/",
           "https://tabelog.com/kr/osaka/A2701/A270206/27004322/"
@@ -110301,7 +110409,7 @@
               "url": "https://tabelog.com/kr/osaka/A2701/A270206/27004322/"
             }
           ],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E5%85%AD%E9%AE%AE%20%E9%80%9A%E5%A4%A9%E9%96%A3%E6%9C%AC%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E6%81%B5%E7%BE%8E%E9%A0%88%E6%9D%B11-17-7",
+          "google_maps": "https://maps.google.com/?cid=17176441973772918911",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E5%85%AD%E9%AE%AE%20%E9%80%9A%E5%A4%A9%E9%96%A3%E6%9C%AC%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E6%81%B5%E7%BE%8E%E9%A0%88%E6%9D%B11-17-7",
           "tabelog": "https://tabelog.com/kr/osaka/A2701/A270206/27004322/",
           "tabelog_is_search": false,
@@ -110338,6 +110446,11 @@
             "type": "타베로그",
             "detail": "타베로그 3.49 (리뷰 336건, 2026-12-26)",
             "url": "https://tabelog.com/osaka/A2701/A270206/27042610/"
+          },
+          {
+            "type": "구글",
+            "detail": "구글 지도 4.5 / 리뷰 694개 (2026-11 기준)",
+            "url": "https://maps.google.com/?cid=14466644342070967433"
           }
         ],
         "tips": "가케우동은 200엔, 채소튀김 소바는 320엔이에요(2026-11, 12 후기). 주먹밥은 진열장을 보고 말로 주문해요. 20시에 닫아요. 목요일은 쉬어요. 현금만 받아요.",
@@ -110404,8 +110517,9 @@
         "smoking": "금연",
         "tabelog_url": "https://tabelog.com/osaka/A2701/A270206/27042610/",
         "tabelog_score": 3.49,
-        "google_rating": null,
-        "google_reviews": null,
+        "google_rating": 4.5,
+        "google_reviews": 694,
+        "google_maps_uri": "https://maps.google.com/?cid=14466644342070967433",
         "awards": [],
         "youtube": [],
         "tags": [
@@ -110418,7 +110532,9 @@
         "legend_level": 1,
         "editor_level": 1,
         "icon": false,
-        "evidence": [],
+        "evidence": [
+          "구글 4.5"
+        ],
         "sources": [
           "https://tabelog.com/osaka/A2701/A270206/27042610/",
           "https://tabelog.com/kr/osaka/A2701/A270206/27042610/"
@@ -110427,7 +110543,7 @@
         "checked_at": "2026-12-26",
         "links": {
           "booking": [],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E6%9D%BE%E5%B1%8B%20%E6%96%B0%E4%B8%96%E7%95%8C%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E6%81%B5%E7%BE%8E%E9%A0%88%E6%9D%B13-4-5",
+          "google_maps": "https://maps.google.com/?cid=14466644342070967433",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E6%9D%BE%E5%B1%8B%20%E6%96%B0%E4%B8%96%E7%95%8C%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E6%81%B5%E7%BE%8E%E9%A0%88%E6%9D%B13-4-5",
           "tabelog": "https://tabelog.com/kr/osaka/A2701/A270206/27042610/",
           "tabelog_is_search": false,
@@ -110992,6 +111108,11 @@
             "type": "타베로그",
             "detail": "타베로그 3.48 (리뷰 413건, 2026-12-26)",
             "url": "https://tabelog.com/osaka/A2701/A270202/27041896/"
+          },
+          {
+            "type": "구글",
+            "detail": "구글 지도 4.5 / 리뷰 2,277개 (2026-11 기준)",
+            "url": "https://maps.google.com/?cid=11796548784547380054"
           }
         ],
         "tips": "예약할 수 있지만 바쁜 날에는 아예 받지 않기도 해요. 주말에는 인터넷 예약 자리를 줄이니, 꽉 차 보여도 가게에 물어보세요. 42석이에요. 카드·교통카드·QR 돼요.",
@@ -111156,8 +111277,9 @@
         "smoking": "금연",
         "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27041896/",
         "tabelog_score": 3.48,
-        "google_rating": null,
-        "google_reviews": null,
+        "google_rating": 4.5,
+        "google_reviews": 2277,
+        "google_maps_uri": "https://maps.google.com/?cid=11796548784547380054",
         "awards": [],
         "youtube": [],
         "tags": [
@@ -111166,7 +111288,9 @@
         "legend_level": 1,
         "editor_level": 1,
         "icon": false,
-        "evidence": [],
+        "evidence": [
+          "구글 4.5"
+        ],
         "sources": [
           "https://tabelog.com/osaka/A2701/A270202/27041896/",
           "https://tabelog.com/kr/osaka/A2701/A270202/27041896/"
@@ -111180,7 +111304,7 @@
               "url": "https://tabelog.com/kr/osaka/A2701/A270202/27041896/"
             }
           ],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E4%B8%B2%E3%82%AB%E3%83%84%20%E3%81%97%E3%82%8D%E3%81%9F%E3%82%84%20%E9%81%93%E9%A0%93%E5%A0%80%E6%9C%AC%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%81%93%E9%A0%93%E5%A0%801-7-21",
+          "google_maps": "https://maps.google.com/?cid=11796548784547380054",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E4%B8%B2%E3%82%AB%E3%83%84%20%E3%81%97%E3%82%8D%E3%81%9F%E3%82%84%20%E9%81%93%E9%A0%93%E5%A0%80%E6%9C%AC%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%81%93%E9%A0%93%E5%A0%801-7-21",
           "tabelog": "https://tabelog.com/kr/osaka/A2701/A270202/27041896/",
           "tabelog_is_search": false,
@@ -111400,6 +111524,11 @@
             "type": "타베로그",
             "detail": "타베로그 3.49 (리뷰 875건, 2026-12-26)",
             "url": "https://tabelog.com/osaka/A2701/A270202/27106883/"
+          },
+          {
+            "type": "구글",
+            "detail": "구글 지도 4.5 / 리뷰 2,692개 (2026-11 기준)",
+            "url": "https://maps.google.com/?cid=16399125114588900892"
           }
         ],
         "tips": "예약하면 기다리지 않고 들어가요. 정식은 2,300~3,600엔쯤이에요(2026-10~12 후기). 예약하지 않으면 가게 앞에서 번호표를 받고, 붐빌 때는 60분까지예요. 식품 알레르기는 맞춰 주지 않아요. 카드·교통카드·QR 결제가 돼요.",
@@ -111506,8 +111635,9 @@
         "smoking": "금연",
         "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27106883/",
         "tabelog_score": 3.49,
-        "google_rating": null,
-        "google_reviews": null,
+        "google_rating": 4.5,
+        "google_reviews": 2692,
+        "google_maps_uri": "https://maps.google.com/?cid=16399125114588900892",
         "awards": [],
         "youtube": [],
         "tags": [
@@ -111517,7 +111647,9 @@
         "legend_level": 1,
         "editor_level": 1,
         "icon": false,
-        "evidence": [],
+        "evidence": [
+          "구글 4.5"
+        ],
         "sources": [
           "https://tabelog.com/osaka/A2701/A270202/27106883/",
           "https://tabelog.com/kr/osaka/A2701/A270202/27106883/"
@@ -111531,7 +111663,7 @@
               "url": "https://tabelog.com/kr/osaka/A2701/A270202/27106883/"
             }
           ],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E8%B1%A1%E5%8D%B0%E9%A3%9F%E5%A0%82%20%E5%A4%A7%E9%98%AA%E6%9C%AC%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A25-1-60",
+          "google_maps": "https://maps.google.com/?cid=16399125114588900892",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E8%B1%A1%E5%8D%B0%E9%A3%9F%E5%A0%82%20%E5%A4%A7%E9%98%AA%E6%9C%AC%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A25-1-60",
           "tabelog": "https://tabelog.com/kr/osaka/A2701/A270202/27106883/",
           "tabelog_is_search": false,
@@ -111567,6 +111699,11 @@
             "type": "타베로그",
             "detail": "타베로그 3.41 (리뷰 240건, 2026-12-26)",
             "url": "https://tabelog.com/osaka/A2701/A270202/27095097/"
+          },
+          {
+            "type": "구글",
+            "detail": "구글 지도 4.4 / 리뷰 3,117개 (2026-11 기준)",
+            "url": "https://maps.google.com/?cid=15203998873125917188"
           }
         ],
         "tips": "예약은 받지 않아요. 밖에 줄이 없어도 가게 안에서 앉아 기다릴 수 있어요. 덴푸라 정식 자리와 텐동 자리가 나뉘어 있어요. 카드·교통카드·QR 결제 돼요.",
@@ -111684,8 +111821,9 @@
         "smoking": "금연",
         "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27095097/",
         "tabelog_score": 3.41,
-        "google_rating": null,
-        "google_reviews": null,
+        "google_rating": 4.4,
+        "google_reviews": 3117,
+        "google_maps_uri": "https://maps.google.com/?cid=15203998873125917188",
         "awards": [],
         "youtube": [],
         "tags": [
@@ -111696,7 +111834,9 @@
         "legend_level": 1,
         "editor_level": 1,
         "icon": false,
-        "evidence": [],
+        "evidence": [
+          "구글 4.4"
+        ],
         "sources": [
           "https://tabelog.com/osaka/A2701/A270202/27095097/",
           "https://tabelog.com/kr/osaka/A2701/A270202/27095097/"
@@ -111705,7 +111845,7 @@
         "checked_at": "2026-12-26",
         "links": {
           "booking": [],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E6%8F%9A%E3%81%92%E3%81%9F%E3%81%A6%E5%A4%A9%E3%81%B7%E3%82%89%E5%AE%9A%E9%A3%9F%20%E3%81%BE%E3%81%8D%E3%81%AE%20%E9%9B%A3%E6%B3%A2%E5%8D%83%E6%97%A5%E5%89%8D%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A23-3-4",
+          "google_maps": "https://maps.google.com/?cid=15203998873125917188",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E6%8F%9A%E3%81%92%E3%81%9F%E3%81%A6%E5%A4%A9%E3%81%B7%E3%82%89%E5%AE%9A%E9%A3%9F%20%E3%81%BE%E3%81%8D%E3%81%AE%20%E9%9B%A3%E6%B3%A2%E5%8D%83%E6%97%A5%E5%89%8D%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A23-3-4",
           "tabelog": "https://tabelog.com/kr/osaka/A2701/A270202/27095097/",
           "tabelog_is_search": false,
@@ -118360,6 +118500,11 @@
             "type": "타베로그",
             "detail": "타베로그 3.49 (리뷰 611건, 2026-12-26)",
             "url": "https://tabelog.com/osaka/A2701/A270202/27002618/"
+          },
+          {
+            "type": "구글",
+            "detail": "구글 지도 4.3 / 리뷰 4,568개 (2026-11 기준)",
+            "url": "https://maps.google.com/?cid=12134182644213953393"
           }
         ],
         "tips": "행복 라멘은 980엔이에요(2026-10 후기). 11~12월에 줄을 서게 한 '긴지 볶음밥'은 12월 15일까지만 판 메뉴예요. 17석이에요. 카드·전자화폐 돼요.",
@@ -118431,8 +118576,9 @@
         "smoking": "금연",
         "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27002618/",
         "tabelog_score": 3.49,
-        "google_rating": null,
-        "google_reviews": null,
+        "google_rating": 4.3,
+        "google_reviews": 4568,
+        "google_maps_uri": "https://maps.google.com/?cid=12134182644213953393",
         "awards": [],
         "youtube": [],
         "tags": [
@@ -118443,7 +118589,9 @@
         "legend_level": 1,
         "editor_level": 1,
         "icon": false,
-        "evidence": [],
+        "evidence": [
+          "구글 4.3"
+        ],
         "sources": [
           "https://tabelog.com/osaka/A2701/A270202/27002618/",
           "https://tabelog.com/kr/osaka/A2701/A270202/27002618/"
@@ -118452,7 +118600,7 @@
         "checked_at": "2026-12-26",
         "links": {
           "booking": [],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E8%8A%B1%E4%B8%B8%E8%BB%92%20%E9%9B%A3%E6%B3%A2%E3%83%BB%E6%B3%95%E5%96%84%E5%AF%BA%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A21-2-1",
+          "google_maps": "https://maps.google.com/?cid=12134182644213953393",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E8%8A%B1%E4%B8%B8%E8%BB%92%20%E9%9B%A3%E6%B3%A2%E3%83%BB%E6%B3%95%E5%96%84%E5%AF%BA%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A21-2-1",
           "tabelog": "https://tabelog.com/kr/osaka/A2701/A270202/27002618/",
           "tabelog_is_search": false,
@@ -123151,6 +123299,11 @@
             "type": "수상·백명점",
             "detail": "타베로그 백명점 중화요리 2024",
             "url": "https://tabelog.com/osaka/A2701/A270101/27120248/"
+          },
+          {
+            "type": "구글",
+            "detail": "구글 지도 4.4 / 리뷰 1,776개 (2026-11 기준)",
+            "url": "https://maps.google.com/?cid=16738307915034590647"
           }
         ],
         "tips": "저녁에는 자릿세가 1인 300엔이에요. 유린기 점심 세트는 1,350엔이에요. 32석이에요. 카드·QR 돼요.",
@@ -123315,8 +123468,9 @@
         "smoking": "금연",
         "tabelog_url": "https://tabelog.com/osaka/A2701/A270101/27120248/",
         "tabelog_score": 3.49,
-        "google_rating": null,
-        "google_reviews": null,
+        "google_rating": 4.4,
+        "google_reviews": 1776,
+        "google_maps_uri": "https://maps.google.com/?cid=16738307915034590647",
         "awards": [
           "타베로그 백명점 중화요리 2024"
         ],
@@ -123329,7 +123483,8 @@
         "editor_level": 2,
         "icon": false,
         "evidence": [
-          "백명점"
+          "백명점",
+          "구글 4.4"
         ],
         "sources": [
           "https://tabelog.com/osaka/A2701/A270101/27120248/",
@@ -123344,7 +123499,7 @@
               "url": "https://tabelog.com/kr/osaka/A2701/A270101/27120248/"
             }
           ],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E4%B8%AD%E8%8F%AF%E3%82%B5%E3%83%AF%E3%83%80%E9%A3%AF%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E5%8C%97%E5%8C%BA%E5%B0%8F%E6%9D%BE%E5%8E%9F%E7%94%BA2-4",
+          "google_maps": "https://maps.google.com/?cid=16738307915034590647",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E5%A4%A7%E9%98%AA%E4%B8%AD%E8%8F%AF%E3%82%B5%E3%83%AF%E3%83%80%E9%A3%AF%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E5%8C%97%E5%8C%BA%E5%B0%8F%E6%9D%BE%E5%8E%9F%E7%94%BA2-4",
           "tabelog": "https://tabelog.com/kr/osaka/A2701/A270101/27120248/",
           "tabelog_is_search": false,
@@ -126709,6 +126864,11 @@
             "type": "타베로그",
             "detail": "타베로그 3.46 (리뷰 420건, 2026-12-26)",
             "url": "https://tabelog.com/osaka/A2701/A270202/27135046/"
+          },
+          {
+            "type": "구글",
+            "detail": "구글 지도 4.5 / 리뷰 1,446개 (2026-11 기준)",
+            "url": "https://maps.google.com/?cid=7685399258034767252"
           }
         ],
         "tips": "주말 점심 세트는 반찬이 더 나오고 1,590엔이에요. 밤에는 술안주도 많아요. 50석이에요. 카드·교통카드·QR 돼요.",
@@ -126860,8 +127020,9 @@
         "smoking": "금연",
         "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27135046/",
         "tabelog_score": 3.46,
-        "google_rating": null,
-        "google_reviews": null,
+        "google_rating": 4.5,
+        "google_reviews": 1446,
+        "google_maps_uri": "https://maps.google.com/?cid=7685399258034767252",
         "awards": [],
         "youtube": [],
         "tags": [
@@ -126870,7 +127031,9 @@
         "legend_level": 1,
         "editor_level": 1,
         "icon": false,
-        "evidence": [],
+        "evidence": [
+          "구글 4.5"
+        ],
         "sources": [
           "https://tabelog.com/osaka/A2701/A270202/27135046/",
           "https://tabelog.com/kr/osaka/A2701/A270202/27135046/"
@@ -126884,7 +127047,7 @@
               "url": "https://tabelog.com/kr/osaka/A2701/A270202/27135046/"
             }
           ],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E3%81%9D%E3%81%B0%E9%81%93%20%E8%A3%8F%E3%81%AA%E3%82%93%E3%81%B0%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A2%E5%8D%83%E6%97%A5%E5%89%8D15-22",
+          "google_maps": "https://maps.google.com/?cid=7685399258034767252",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%81%9D%E3%81%B0%E9%81%93%20%E8%A3%8F%E3%81%AA%E3%82%93%E3%81%B0%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A2%E5%8D%83%E6%97%A5%E5%89%8D15-22",
           "tabelog": "https://tabelog.com/kr/osaka/A2701/A270202/27135046/",
           "tabelog_is_search": false,
@@ -126920,6 +127083,11 @@
             "type": "타베로그",
             "detail": "타베로그 3.46 (리뷰 281건, 2026-12-26)",
             "url": "https://tabelog.com/osaka/A2701/A270202/27097288/"
+          },
+          {
+            "type": "구글",
+            "detail": "구글 지도 4.4 / 리뷰 1,167개 (2026-11 기준)",
+            "url": "https://maps.google.com/?cid=4750692483161297764"
           }
         ],
         "tips": "만두는 무즙 폰즈에 찍어도 맛있어요. 두 사람은 카운터 자리로 안내할 수 있어요. 71석이에요. 카드·QR 돼요.",
@@ -127041,8 +127209,9 @@
         "smoking": "금연",
         "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27097288/",
         "tabelog_score": 3.46,
-        "google_rating": null,
-        "google_reviews": null,
+        "google_rating": 4.4,
+        "google_reviews": 1167,
+        "google_maps_uri": "https://maps.google.com/?cid=4750692483161297764",
         "awards": [],
         "youtube": [],
         "tags": [
@@ -127052,7 +127221,9 @@
         "legend_level": 1,
         "editor_level": 1,
         "icon": false,
-        "evidence": [],
+        "evidence": [
+          "구글 4.4"
+        ],
         "sources": [
           "https://tabelog.com/osaka/A2701/A270202/27097288/",
           "https://tabelog.com/kr/osaka/A2701/A270202/27097288/"
@@ -127066,7 +127237,7 @@
               "url": "https://tabelog.com/kr/osaka/A2701/A270202/27097288/"
             }
           ],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E8%82%89%E6%B1%81%E9%A4%83%E5%AD%90%E3%81%A8190%E5%86%86%E3%83%AC%E3%83%A2%E3%83%B3%E3%82%B5%E3%83%AF%E3%83%BC%20%E9%9B%A3%E6%B3%A2%E3%81%AE%E3%81%97%E3%82%93%E3%81%A1%E3%82%83%E3%82%93%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E9%9B%A3%E6%B3%A2%E4%B8%AD2-8-98",
+          "google_maps": "https://maps.google.com/?cid=4750692483161297764",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E8%82%89%E6%B1%81%E9%A4%83%E5%AD%90%E3%81%A8190%E5%86%86%E3%83%AC%E3%83%A2%E3%83%B3%E3%82%B5%E3%83%AF%E3%83%BC%20%E9%9B%A3%E6%B3%A2%E3%81%AE%E3%81%97%E3%82%93%E3%81%A1%E3%82%83%E3%82%93%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E6%B5%AA%E9%80%9F%E5%8C%BA%E9%9B%A3%E6%B3%A2%E4%B8%AD2-8-98",
           "tabelog": "https://tabelog.com/kr/osaka/A2701/A270202/27097288/",
           "tabelog_is_search": false,
@@ -129139,6 +129310,11 @@
             "type": "타베로그",
             "detail": "타베로그 3.45 (리뷰 359건, 2026-12-26)",
             "url": "https://tabelog.com/osaka/A2701/A270202/27149612/"
+          },
+          {
+            "type": "구글",
+            "detail": "구글 지도 4.8 / 리뷰 4,654개 (2026-11 기준)",
+            "url": "https://maps.google.com/?cid=9887640051300949949"
           }
         ],
         "tips": "기본 안주값이 420엔(세금 별도) 붙고, 1/5까지는 서비스료 10%도 더 붙어요. 당일 1시간 안쪽 예약은 전화로 물어보세요. 카드·QR 돼요. 115석이에요.",
@@ -129292,8 +129468,9 @@
         "smoking": "금연",
         "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27149612/",
         "tabelog_score": 3.45,
-        "google_rating": null,
-        "google_reviews": null,
+        "google_rating": 4.8,
+        "google_reviews": 4654,
+        "google_maps_uri": "https://maps.google.com/?cid=9887640051300949949",
         "awards": [],
         "youtube": [],
         "tags": [
@@ -129302,7 +129479,9 @@
         "legend_level": 1,
         "editor_level": 1,
         "icon": false,
-        "evidence": [],
+        "evidence": [
+          "구글 4.8"
+        ],
         "sources": [
           "https://tabelog.com/osaka/A2701/A270202/27149612/",
           "https://tabelog.com/kr/osaka/A2701/A270202/27149612/"
@@ -129316,7 +129495,7 @@
               "url": "https://tabelog.com/kr/osaka/A2701/A270202/27149612/"
             }
           ],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E7%82%AD%E7%81%AB%E7%84%BC%E9%B3%A5%E3%81%A8%E4%B8%80%E5%8F%A3%E9%A4%83%E5%AD%90%20TORA%E9%B6%8FYA%20%E9%9B%A3%E6%B3%A2%E5%8D%83%E6%97%A5%E5%89%8D%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A23-4-14",
+          "google_maps": "https://maps.google.com/?cid=9887640051300949949",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E7%82%AD%E7%81%AB%E7%84%BC%E9%B3%A5%E3%81%A8%E4%B8%80%E5%8F%A3%E9%A4%83%E5%AD%90%20TORA%E9%B6%8FYA%20%E9%9B%A3%E6%B3%A2%E5%8D%83%E6%97%A5%E5%89%8D%E5%BA%97%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%9B%A3%E6%B3%A23-4-14",
           "tabelog": "https://tabelog.com/kr/osaka/A2701/A270202/27149612/",
           "tabelog_is_search": false,
@@ -134074,6 +134253,11 @@
             "type": "타베로그",
             "detail": "타베로그 3.43 (리뷰 167건, 2026-12-26)",
             "url": "https://tabelog.com/osaka/A2701/A270201/27150605/"
+          },
+          {
+            "type": "구글",
+            "detail": "구글 지도 4.8 / 리뷰 1,662개 (2026-11 기준)",
+            "url": "https://maps.google.com/?cid=17232031327058745119"
           }
         ],
         "tips": "양배추와 돼지 된장국은 한 번 더 받을 수 있어요. 안심은 속이 조금 분홍색으로 나와요. 카드·교통카드·QR 돼요. 24석이에요.",
@@ -134235,15 +134419,18 @@
         "smoking": "금연",
         "tabelog_url": "https://tabelog.com/osaka/A2701/A270201/27150605/",
         "tabelog_score": 3.43,
-        "google_rating": null,
-        "google_reviews": null,
+        "google_rating": 4.8,
+        "google_reviews": 1662,
+        "google_maps_uri": "https://maps.google.com/?cid=17232031327058745119",
         "awards": [],
         "youtube": [],
         "tags": [],
         "legend_level": 1,
         "editor_level": 1,
         "icon": false,
-        "evidence": [],
+        "evidence": [
+          "구글 4.8"
+        ],
         "sources": [
           "https://tabelog.com/osaka/A2701/A270201/27150605/",
           "https://tabelog.com/kr/osaka/A2701/A270201/27150605/"
@@ -134257,7 +134444,7 @@
               "url": "https://tabelog.com/kr/osaka/A2701/A270201/27150605/"
             }
           ],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E3%81%A8%E3%82%93%E3%81%8B%E3%81%A4%20%E3%81%AA%E3%81%8E%E3%81%8B%E3%81%A4%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E6%9D%B1%E5%BF%83%E6%96%8E%E6%A9%8B1-9-21",
+          "google_maps": "https://maps.google.com/?cid=17232031327058745119",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%81%A8%E3%82%93%E3%81%8B%E3%81%A4%20%E3%81%AA%E3%81%8E%E3%81%8B%E3%81%A4%20%E5%A4%A7%E9%98%AA%E5%BA%9C%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E6%9D%B1%E5%BF%83%E6%96%8E%E6%A9%8B1-9-21",
           "tabelog": "https://tabelog.com/kr/osaka/A2701/A270201/27150605/",
           "tabelog_is_search": false,
@@ -164414,7 +164601,7 @@
         "checked_at": "2026-11-21",
         "links": {
           "booking": [],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E8%82%89%E6%96%99%E7%90%86%20%E8%8D%92%E5%B7%9D%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E8%A5%BF%E6%9C%A8%E5%B1%8B%E7%94%BA%E9%80%9A%E5%9B%9B%E6%9D%A1%E4%B8%8A%E3%82%8B%E7%B4%99%E5%B1%8B%E7%94%BA372-4",
+          "google_maps": "https://maps.google.com/?cid=14200676630682792446",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E8%82%89%E6%96%99%E7%90%86%20%E8%8D%92%E5%B7%9D%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E8%A5%BF%E6%9C%A8%E5%B1%8B%E7%94%BA%E9%80%9A%E5%9B%9B%E6%9D%A1%E4%B8%8A%E3%82%8B%E7%B4%99%E5%B1%8B%E7%94%BA372-4",
           "tabelog": "https://tabelog.com/kr/kyoto/A2601/A260201/26006491/",
           "tabelog_is_search": false,
@@ -164871,7 +165058,7 @@
               "url": "https://tabelog.com/kr/kyoto/A2601/A260201/26041584/"
             }
           ],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E6%B4%9B%E7%84%BC%E8%82%89%E3%82%84%E3%81%B6%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E7%B4%99%E5%B1%8B%E7%94%BA356-2",
+          "google_maps": "https://maps.google.com/?cid=584383435891116434",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E4%BA%AC%E6%B4%9B%E7%84%BC%E8%82%89%E3%82%84%E3%81%B6%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E7%B4%99%E5%B1%8B%E7%94%BA356-2",
           "tabelog": "https://tabelog.com/kr/kyoto/A2601/A260201/26041584/",
           "tabelog_is_search": false,
@@ -165186,7 +165373,7 @@
               "url": "https://tabelog.com/kr/kyoto/A2601/A260101/26041195/"
             }
           ],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E9%A7%85%E5%89%8D%E9%85%92%E5%A0%B4%20%E8%81%9A%E6%A5%BD%E7%AC%AC%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E4%B8%AD%E5%B1%85%E7%94%BA112-2%E3%83%BB114-4",
+          "google_maps": "https://maps.google.com/?cid=13636106609534776115",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E4%BA%AC%E9%83%BD%E9%A7%85%E5%89%8D%E9%85%92%E5%A0%B4%20%E8%81%9A%E6%A5%BD%E7%AC%AC%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E4%B8%AD%E5%B1%85%E7%94%BA112-2%E3%83%BB114-4",
           "tabelog": "https://tabelog.com/kr/kyoto/A2601/A260101/26041195/",
           "tabelog_is_search": false,
@@ -165650,7 +165837,7 @@
               "url": "https://tabelog.com/kr/kyoto/A2601/A260301/26040681/"
             }
           ],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E7%A5%87%E5%9C%92%E9%AE%A8%20%E7%90%A2%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E6%B8%85%E6%9C%AC%E7%94%BA352",
+          "google_maps": "https://maps.google.com/?cid=9977406051648074947",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E7%A5%87%E5%9C%92%E9%AE%A8%20%E7%90%A2%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E6%B8%85%E6%9C%AC%E7%94%BA352",
           "tabelog": "https://tabelog.com/kr/kyoto/A2601/A260301/26040681/",
           "tabelog_is_search": false,
@@ -166910,7 +167097,7 @@
               "url": "https://tabelog.com/kr/kyoto/A2601/A260202/26030731/"
             }
           ],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E3%83%A4%E3%82%AD%E3%83%8B%E3%82%AF%E7%94%B2%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E6%B2%B9%E5%B1%8B%E7%94%BA120-1",
+          "google_maps": "https://maps.google.com/?cid=13215977944519366040",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%83%A4%E3%82%AD%E3%83%8B%E3%82%AF%E7%94%B2%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E6%B2%B9%E5%B1%8B%E7%94%BA120-1",
           "tabelog": "https://tabelog.com/kr/kyoto/A2601/A260202/26030731/",
           "tabelog_is_search": false,
@@ -167367,7 +167554,7 @@
         "dish_source": "https://tabelog.com/kyoto/A2601/A260403/26005251/dtlmenu/",
         "links": {
           "booking": [],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E3%82%A4%E3%82%AF%E3%82%B9%E3%82%AB%E3%83%95%E3%82%A7%20%E4%BA%AC%E9%83%BD%E5%B5%90%E5%B1%B1%E6%9C%AC%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E9%80%A0%E8%B7%AF%E7%94%BA35-3",
+          "google_maps": "https://maps.google.com/?cid=18095266521044780645",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%82%A4%E3%82%AF%E3%82%B9%E3%82%AB%E3%83%95%E3%82%A7%20%E4%BA%AC%E9%83%BD%E5%B5%90%E5%B1%B1%E6%9C%AC%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E9%80%A0%E8%B7%AF%E7%94%BA35-3",
           "tabelog": "https://tabelog.com/kr/kyoto/A2601/A260403/26005251/",
           "tabelog_is_search": false,
@@ -169952,6 +170139,11 @@
             "type": "타베로그",
             "detail": "타베로그 3.34 (리뷰 55건, 2026-12-26)",
             "url": "https://tabelog.com/kyoto/A2601/A260403/26023738/"
+          },
+          {
+            "type": "구글",
+            "detail": "구글 지도 4.5 / 리뷰 420개 (2026-11 기준)",
+            "url": "https://maps.google.com/?cid=85634344498219074"
           }
         ],
         "tips": "쉬는 날이 정해져 있지 않으니 오후 늦게라면 전화해 보세요. 줄이 서 있는 날이 많아요. 현금만 받아요.",
@@ -170022,6 +170214,9 @@
         "smoking_note": null,
         "tabelog_url": "https://tabelog.com/kyoto/A2601/A260403/26023738/",
         "tabelog_score": 3.34,
+        "google_rating": 4.5,
+        "google_reviews": 420,
+        "google_maps_uri": "https://maps.google.com/?cid=85634344498219074",
         "awards": [],
         "tags": [
           "현금만"
@@ -170029,7 +170224,9 @@
         "legend_level": 1,
         "editor_level": 1,
         "icon": false,
-        "evidence": [],
+        "evidence": [
+          "구글 4.5"
+        ],
         "sources": [
           "https://tabelog.com/kyoto/A2601/A260403/26023738/",
           "https://retty.me/area/PRE26/ARE114/SUB11401/100001169708/",
@@ -170057,7 +170254,7 @@
         ],
         "links": {
           "booking": [],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E8%8A%B3%E6%B1%95%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E8%A5%BF%E4%BA%AC%E5%8C%BA%E5%B5%90%E5%B1%B1%E4%B8%AD%E5%B0%BE%E4%B8%8B%E7%94%BA27-4-1",
+          "google_maps": "https://maps.google.com/?cid=85634344498219074",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E8%8A%B3%E6%B1%95%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E8%A5%BF%E4%BA%AC%E5%8C%BA%E5%B5%90%E5%B1%B1%E4%B8%AD%E5%B0%BE%E4%B8%8B%E7%94%BA27-4-1",
           "tabelog": "https://tabelog.com/kr/kyoto/A2601/A260403/26023738/",
           "tabelog_is_search": false,
@@ -175966,6 +176163,11 @@
             "type": "수상·백명점",
             "detail": "타베로그 백명점 화과자·감미처 2023, 스위츠 2018·2019",
             "url": "https://tabelog.com/kyoto/A2601/A260101/26005903/"
+          },
+          {
+            "type": "구글",
+            "detail": "구글 지도 4.4 / 리뷰 1,065개 (2026-11 기준)",
+            "url": "https://maps.google.com/?cid=10434647518710591211"
           }
         ],
         "tips": "가게 앞 기계에서 번호표를 받아요. 한 시간 넘게 기다릴 때도 있으니 시간이 넉넉할 때 가요. 급하면 포장(21시까지)으로 사요. 38석이고 예약은 받지 않아요. 카드·교통카드 돼요.",
@@ -176084,8 +176286,9 @@
         "smoking": "금연",
         "tabelog_url": "https://tabelog.com/kyoto/A2601/A260101/26005903/",
         "tabelog_score": 3.54,
-        "google_rating": null,
-        "google_reviews": null,
+        "google_rating": 4.4,
+        "google_reviews": 1065,
+        "google_maps_uri": "https://maps.google.com/?cid=10434647518710591211",
         "awards": [
           "타베로그 백명점 화과자·감미처 2023",
           "타베로그 백명점 스위츠 2018·2019"
@@ -176101,7 +176304,8 @@
         "editor_level": 2,
         "icon": false,
         "evidence": [
-          "백명점"
+          "백명점",
+          "구글 4.4"
         ],
         "sources": [
           "https://tabelog.com/kyoto/A2601/A260101/26005903/",
@@ -176111,7 +176315,7 @@
         "checked_at": "2026-12-26",
         "links": {
           "booking": [],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E4%B8%AD%E6%9D%91%E8%97%A4%E5%90%89%E6%9C%AC%E5%BA%97%20%E4%BA%AC%E9%83%BD%E9%A7%85%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E7%83%8F%E4%B8%B8%E9%80%9A%E5%A1%A9%E5%B0%8F%E8%B7%AF%E4%B8%8B%E3%82%8B%E6%9D%B1%E5%A1%A9%E5%B0%8F%E8%B7%AF%E7%94%BA",
+          "google_maps": "https://maps.google.com/?cid=10434647518710591211",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E4%B8%AD%E6%9D%91%E8%97%A4%E5%90%89%E6%9C%AC%E5%BA%97%20%E4%BA%AC%E9%83%BD%E9%A7%85%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E7%83%8F%E4%B8%B8%E9%80%9A%E5%A1%A9%E5%B0%8F%E8%B7%AF%E4%B8%8B%E3%82%8B%E6%9D%B1%E5%A1%A9%E5%B0%8F%E8%B7%AF%E7%94%BA",
           "tabelog": "https://tabelog.com/kr/kyoto/A2601/A260101/26005903/",
           "tabelog_is_search": false,
@@ -176612,6 +176816,11 @@
             "type": "타베로그",
             "detail": "타베로그 3.51 (리뷰 244건, 2026-12-26)",
             "url": "https://tabelog.com/kyoto/A2601/A260301/26036231/"
+          },
+          {
+            "type": "구글",
+            "detail": "구글 지도 4.7 / 리뷰 690개 (2026-11 기준)",
+            "url": "https://maps.google.com/?cid=4264232860722586929"
           }
         ],
         "tips": "영어 메뉴판이 있어요. 볶음밥에 교자와 된장국이 붙은 정식은 1,200엔이에요(2026-12 후기). 14시부터 17시까지는 쉬어요. 현금만 받아요.",
@@ -176771,8 +176980,9 @@
         "smoking": "금연",
         "tabelog_url": "https://tabelog.com/kyoto/A2601/A260301/26036231/",
         "tabelog_score": 3.51,
-        "google_rating": null,
-        "google_reviews": null,
+        "google_rating": 4.7,
+        "google_reviews": 690,
+        "google_maps_uri": "https://maps.google.com/?cid=4264232860722586929",
         "awards": [],
         "youtube": [],
         "tags": [
@@ -176782,7 +176992,9 @@
         "legend_level": 1,
         "editor_level": 1,
         "icon": false,
-        "evidence": [],
+        "evidence": [
+          "구글 4.7"
+        ],
         "sources": [
           "https://tabelog.com/kyoto/A2601/A260301/26036231/",
           "https://tabelog.com/kr/kyoto/A2601/A260301/26036231/"
@@ -176791,7 +177003,7 @@
         "checked_at": "2026-12-26",
         "links": {
           "booking": [],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E5%A4%B7%E5%B7%9D%E9%A4%83%E5%AD%90%20%E3%81%AA%E3%81%8B%E3%81%98%E3%81%BE%20%E5%9B%A3%E6%A0%97%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E5%9B%A3%E6%A0%97%E9%80%9A%E5%A4%A7%E5%92%8C%E5%A4%A7%E8%B7%AF%E8%A5%BF%E5%85%A5%E5%85%AD%E8%BB%92%E7%94%BA206-1",
+          "google_maps": "https://maps.google.com/?cid=4264232860722586929",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E5%A4%B7%E5%B7%9D%E9%A4%83%E5%AD%90%20%E3%81%AA%E3%81%8B%E3%81%98%E3%81%BE%20%E5%9B%A3%E6%A0%97%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E5%9B%A3%E6%A0%97%E9%80%9A%E5%A4%A7%E5%92%8C%E5%A4%A7%E8%B7%AF%E8%A5%BF%E5%85%A5%E5%85%AD%E8%BB%92%E7%94%BA206-1",
           "tabelog": "https://tabelog.com/kr/kyoto/A2601/A260301/26036231/",
           "tabelog_is_search": false,
@@ -180388,6 +180600,11 @@
             "type": "수상·백명점",
             "detail": "타베로그 백명점 카레 2019·2020·2023·2024·2026",
             "url": "https://tabelog.com/kyoto/A2601/A260201/26015938/"
+          },
+          {
+            "type": "구글",
+            "detail": "구글 지도 4.5 / 리뷰 841개 (2026-11 기준)",
+            "url": "https://maps.google.com/?cid=2675061957860444656"
           }
         ],
         "tips": "평일 12시에 바로 들어갔다는 후기가 있어요(2026-12). 14석이에요. 현금만 받아요.",
@@ -180461,8 +180678,9 @@
         "smoking": "금연",
         "tabelog_url": "https://tabelog.com/kyoto/A2601/A260201/26015938/",
         "tabelog_score": 3.68,
-        "google_rating": null,
-        "google_reviews": null,
+        "google_rating": 4.5,
+        "google_reviews": 841,
+        "google_maps_uri": "https://maps.google.com/?cid=2675061957860444656",
         "awards": [
           "타베로그 백명점 카레 2019·2020·2023·2024·2026"
         ],
@@ -180477,7 +180695,8 @@
         "icon": false,
         "evidence": [
           "타베로그 3.68",
-          "백명점"
+          "백명점",
+          "구글 4.5"
         ],
         "sources": [
           "https://tabelog.com/kyoto/A2601/A260201/26015938/",
@@ -180487,7 +180706,7 @@
         "checked_at": "2026-12-26",
         "links": {
           "booking": [],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E3%82%B9%E3%83%91%E3%82%A4%E3%82%B9%E3%83%81%E3%83%A3%E3%83%B3%E3%83%90%E3%83%BC%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E5%AE%A4%E7%94%BA%E7%B6%BE%E5%B0%8F%E8%B7%AF%E4%B8%8B%E3%82%8B%E7%99%BD%E6%A5%BD%E5%A4%A9%E7%94%BA502%E7%95%AA%E5%9C%B0",
+          "google_maps": "https://maps.google.com/?cid=2675061957860444656",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%82%B9%E3%83%91%E3%82%A4%E3%82%B9%E3%83%81%E3%83%A3%E3%83%B3%E3%83%90%E3%83%BC%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E5%AE%A4%E7%94%BA%E7%B6%BE%E5%B0%8F%E8%B7%AF%E4%B8%8B%E3%82%8B%E7%99%BD%E6%A5%BD%E5%A4%A9%E7%94%BA502%E7%95%AA%E5%9C%B0",
           "tabelog": "https://tabelog.com/kr/kyoto/A2601/A260201/26015938/",
           "tabelog_is_search": false,
@@ -181925,6 +182144,11 @@
             "type": "타베로그",
             "detail": "타베로그 3.63 (리뷰 569건, 2026-12-26)",
             "url": "https://tabelog.com/kyoto/A2601/A260201/26037423/"
+          },
+          {
+            "type": "구글",
+            "detail": "구글 지도 4.6 / 리뷰 1,114개 (2026-11 기준)",
+            "url": "https://maps.google.com/?cid=18388905471796040790"
           }
         ],
         "tips": "터치 패널로 식권을 먼저 사요. 첫 화면에 2,000엔 넘는 라멘만 나와 놀랐다는 후기가 있는데, 기본 소금 라멘은 1,300엔이에요(2026-11 후기). 평일 11시 45분에는 자리가 넉넉했다는 후기가 있어요(2026-12). 카드는 안 되고 QR 결제는 돼요.",
@@ -182024,8 +182248,9 @@
         "smoking": "금연",
         "tabelog_url": "https://tabelog.com/kyoto/A2601/A260201/26037423/",
         "tabelog_score": 3.63,
-        "google_rating": null,
-        "google_reviews": null,
+        "google_rating": 4.6,
+        "google_reviews": 1114,
+        "google_maps_uri": "https://maps.google.com/?cid=18388905471796040790",
         "awards": [],
         "youtube": [],
         "tags": [
@@ -182035,7 +182260,8 @@
         "editor_level": 2,
         "icon": false,
         "evidence": [
-          "타베로그 3.63"
+          "타베로그 3.63",
+          "구글 4.6"
         ],
         "sources": [
           "https://tabelog.com/kyoto/A2601/A260201/26037423/",
@@ -182045,7 +182271,7 @@
         "checked_at": "2026-12-26",
         "links": {
           "booking": [],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=Nippon%20Ramen%20%E5%87%9B%20KYOTO%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E6%9D%B1%E6%B4%9E%E9%99%A2%E9%8C%A6%E5%B0%8F%E8%B7%AF%E4%B8%8B%E3%83%AB%E9%98%AA%E6%9D%B1%E5%B1%8B%E7%94%BA653-1",
+          "google_maps": "https://maps.google.com/?cid=18388905471796040790",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=Nippon%20Ramen%20%E5%87%9B%20KYOTO%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E6%9D%B1%E6%B4%9E%E9%99%A2%E9%8C%A6%E5%B0%8F%E8%B7%AF%E4%B8%8B%E3%83%AB%E9%98%AA%E6%9D%B1%E5%B1%8B%E7%94%BA653-1",
           "tabelog": "https://tabelog.com/kr/kyoto/A2601/A260201/26037423/",
           "tabelog_is_search": false,
@@ -185966,6 +186192,11 @@
             "type": "타베로그",
             "detail": "타베로그 3.55 (리뷰 784건, 2026-12-26)",
             "url": "https://tabelog.com/kyoto/A2601/A260301/26033041/"
+          },
+          {
+            "type": "구글",
+            "detail": "구글 지도 4.3 / 리뷰 1,554개 (2026-11 기준)",
+            "url": "https://maps.google.com/?cid=17621976321265713533"
           }
         ],
         "tips": "특제 츠케멘은 1,450엔이고 면 곱빼기는 100엔을 더 내요. 20석이고 예약은 받지 않아요. 현금만 받아요.",
@@ -186038,8 +186269,9 @@
         "smoking": "금연",
         "tabelog_url": "https://tabelog.com/kyoto/A2601/A260301/26033041/",
         "tabelog_score": 3.55,
-        "google_rating": null,
-        "google_reviews": null,
+        "google_rating": 4.3,
+        "google_reviews": 1554,
+        "google_maps_uri": "https://maps.google.com/?cid=17621976321265713533",
         "awards": [],
         "youtube": [],
         "tags": [
@@ -186050,7 +186282,9 @@
         "legend_level": 1,
         "editor_level": 1,
         "icon": false,
-        "evidence": [],
+        "evidence": [
+          "구글 4.3"
+        ],
         "sources": [
           "https://tabelog.com/kyoto/A2601/A260301/26033041/",
           "https://tabelog.com/kr/kyoto/A2601/A260301/26033041/"
@@ -186059,7 +186293,7 @@
         "checked_at": "2026-12-26",
         "links": {
           "booking": [],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E9%BA%BA%E5%8C%A0%20%E4%B8%80%E7%B2%92%E4%B8%87%E5%80%8D%20%E6%B2%B3%E5%8E%9F%E7%94%BA%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E5%A4%A7%E9%BB%92%E7%94%BA71",
+          "google_maps": "https://maps.google.com/?cid=17621976321265713533",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E9%BA%BA%E5%8C%A0%20%E4%B8%80%E7%B2%92%E4%B8%87%E5%80%8D%20%E6%B2%B3%E5%8E%9F%E7%94%BA%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E5%A4%A7%E9%BB%92%E7%94%BA71",
           "tabelog": "https://tabelog.com/kr/kyoto/A2601/A260301/26033041/",
           "tabelog_is_search": false,
@@ -188585,6 +188819,11 @@
             "type": "타베로그",
             "detail": "타베로그 3.49 (리뷰 1,055건, 2026-12-26)",
             "url": "https://tabelog.com/kyoto/A2601/A260201/26031546/"
+          },
+          {
+            "type": "구글",
+            "detail": "구글 지도 4.5 / 리뷰 2,779개 (2026-11 기준)",
+            "url": "https://maps.google.com/?cid=13268999363676811740"
           }
         ],
         "tips": "문 열기 전부터 줄이 서니 먼저 전화로 예약을 물어보세요. 예약하고 바로 들어간 후기가 있어요(2026-12). 카드·교통카드·QR 돼요. 40석이에요.",
@@ -188745,8 +188984,9 @@
         "smoking": "금연",
         "tabelog_url": "https://tabelog.com/kyoto/A2601/A260201/26031546/",
         "tabelog_score": 3.49,
-        "google_rating": null,
-        "google_reviews": null,
+        "google_rating": 4.5,
+        "google_reviews": 2779,
+        "google_maps_uri": "https://maps.google.com/?cid=13268999363676811740",
         "awards": [],
         "youtube": [],
         "tags": [
@@ -188756,7 +188996,9 @@
         "legend_level": 1,
         "editor_level": 1,
         "icon": false,
-        "evidence": [],
+        "evidence": [
+          "구글 4.5"
+        ],
         "sources": [
           "https://tabelog.com/kyoto/A2601/A260201/26031546/",
           "https://tabelog.com/kr/kyoto/A2601/A260201/26031546/"
@@ -188765,7 +189007,7 @@
         "checked_at": "2026-12-26",
         "links": {
           "booking": [],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E5%9B%9B%E6%9D%A1%E3%81%8F%E3%82%92%E3%82%93%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E5%B0%8F%E7%B5%90%E6%A3%9A%E7%94%BA420",
+          "google_maps": "https://maps.google.com/?cid=13268999363676811740",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E4%BA%AC%E9%83%BD%E5%9B%9B%E6%9D%A1%E3%81%8F%E3%82%92%E3%82%93%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E5%B0%8F%E7%B5%90%E6%A3%9A%E7%94%BA420",
           "tabelog": "https://tabelog.com/kr/kyoto/A2601/A260201/26031546/",
           "tabelog_is_search": false,
@@ -188979,6 +189221,11 @@
             "type": "수상·백명점",
             "detail": "타베로그 백명점 교자 2019·2021·2024",
             "url": "https://tabelog.com/kyoto/A2601/A260201/26017170/"
+          },
+          {
+            "type": "구글",
+            "detail": "구글 지도 4.4 / 리뷰 1,795개 (2026-11 기준)",
+            "url": "https://maps.google.com/?cid=13050968829491942743"
           }
         ],
         "tips": "평일은 17시 문 열 때 바로 들어갔다는 후기가 있어요. 주말은 쉬는 시간 없이 열어요. 카드·QR 돼요. 24석이에요.",
@@ -189071,8 +189318,9 @@
         "smoking": "분연",
         "tabelog_url": "https://tabelog.com/kyoto/A2601/A260201/26017170/",
         "tabelog_score": 3.49,
-        "google_rating": null,
-        "google_reviews": null,
+        "google_rating": 4.4,
+        "google_reviews": 1795,
+        "google_maps_uri": "https://maps.google.com/?cid=13050968829491942743",
         "awards": [
           "타베로그 백명점 교자 2019·2021·2024"
         ],
@@ -189087,7 +189335,8 @@
         "editor_level": 2,
         "icon": false,
         "evidence": [
-          "백명점"
+          "백명점",
+          "구글 4.4"
         ],
         "sources": [
           "https://tabelog.com/kyoto/A2601/A260201/26017170/",
@@ -189097,7 +189346,7 @@
         "checked_at": "2026-12-26",
         "links": {
           "booking": [],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E3%81%8E%E3%82%87%E3%81%86%E3%81%96%E5%87%A6%20%E9%AB%98%E8%BE%BB%20%E4%BA%AE%E6%98%8C%20%E6%9C%AC%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E5%A0%80%E4%B9%8B%E5%86%85%E7%94%BA263",
+          "google_maps": "https://maps.google.com/?cid=13050968829491942743",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%81%8E%E3%82%87%E3%81%86%E3%81%96%E5%87%A6%20%E9%AB%98%E8%BE%BB%20%E4%BA%AE%E6%98%8C%20%E6%9C%AC%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E5%A0%80%E4%B9%8B%E5%86%85%E7%94%BA263",
           "tabelog": "https://tabelog.com/kr/kyoto/A2601/A260201/26017170/",
           "tabelog_is_search": false,
@@ -189265,6 +189514,11 @@
             "type": "타베로그",
             "detail": "타베로그 3.46 (리뷰 87건, 2026-12-26)",
             "url": "https://tabelog.com/kyoto/A2601/A260201/26034353/"
+          },
+          {
+            "type": "구글",
+            "detail": "구글 지도 4.6 / 리뷰 440개 (2026-11 기준)",
+            "url": "https://maps.google.com/?cid=2448783360412865390"
           }
         ],
         "tips": "저녁 5시에 이미 줄이 있어 두 시간 뒤에 들어갔다는 후기가 있어요. 17시 첫 차례만 예약을 받아요. 현금만 받아요.",
@@ -189331,8 +189585,9 @@
         "smoking": "금연",
         "tabelog_url": "https://tabelog.com/kyoto/A2601/A260201/26034353/",
         "tabelog_score": 3.46,
-        "google_rating": null,
-        "google_reviews": null,
+        "google_rating": 4.6,
+        "google_reviews": 440,
+        "google_maps_uri": "https://maps.google.com/?cid=2448783360412865390",
         "awards": [],
         "youtube": [],
         "tags": [
@@ -189343,7 +189598,9 @@
         "legend_level": 1,
         "editor_level": 1,
         "icon": false,
-        "evidence": [],
+        "evidence": [
+          "구글 4.6"
+        ],
         "sources": [
           "https://tabelog.com/kyoto/A2601/A260201/26034353/",
           "https://tabelog.com/kr/kyoto/A2601/A260201/26034353/"
@@ -189352,7 +189609,7 @@
         "checked_at": "2026-12-26",
         "links": {
           "booking": [],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E3%82%AE%E3%83%A7%E3%83%BC%E3%82%B6%E6%B3%B0%E4%B8%89%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E4%B8%AD%E4%B9%8B%E7%94%BA572",
+          "google_maps": "https://maps.google.com/?cid=2448783360412865390",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%82%AE%E3%83%A7%E3%83%BC%E3%82%B6%E6%B3%B0%E4%B8%89%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E4%B8%AD%E4%B9%8B%E7%94%BA572",
           "tabelog": "https://tabelog.com/kr/kyoto/A2601/A260201/26034353/",
           "tabelog_is_search": false,
@@ -189388,6 +189645,11 @@
             "type": "타베로그",
             "detail": "타베로그 3.42 (리뷰 93건, 2026-12-26)",
             "url": "https://tabelog.com/kyoto/A2601/A260201/26000218/"
+          },
+          {
+            "type": "구글",
+            "detail": "구글 지도 4.6 / 리뷰 863개 (2026-11 기준)",
+            "url": "https://maps.google.com/?cid=7042245466271641965"
           }
         ],
         "tips": "예약을 받지 않고, 어린이는 들어가지 못한다고 적혀 있어요. 금연으로 표시돼 있지만, 안내글에는 가게 안에서 담배를 피울 수 있다고 나와요. 현금만 받아요.",
@@ -189496,8 +189758,9 @@
         "smoking": "금연",
         "tabelog_url": "https://tabelog.com/kyoto/A2601/A260201/26000218/",
         "tabelog_score": 3.42,
-        "google_rating": null,
-        "google_reviews": null,
+        "google_rating": 4.6,
+        "google_reviews": 863,
+        "google_maps_uri": "https://maps.google.com/?cid=7042245466271641965",
         "awards": [],
         "youtube": [],
         "tags": [
@@ -189507,7 +189770,9 @@
         "legend_level": 1,
         "editor_level": 1,
         "icon": false,
-        "evidence": [],
+        "evidence": [
+          "구글 4.6"
+        ],
         "sources": [
           "https://tabelog.com/kyoto/A2601/A260201/26000218/",
           "https://tabelog.com/kr/kyoto/A2601/A260201/26000218/"
@@ -189516,7 +189781,7 @@
         "checked_at": "2026-12-26",
         "links": {
           "booking": [],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E3%82%84%E3%81%99%E3%81%B9%E3%81%88%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E5%85%88%E6%96%97%E7%94%BA%E4%B8%89%E6%9D%A1%E4%B8%8B%E3%83%AB%E6%A2%85%E4%B9%8B%E6%9C%A8%E7%94%BA142",
+          "google_maps": "https://maps.google.com/?cid=7042245466271641965",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%82%84%E3%81%99%E3%81%B9%E3%81%88%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E5%85%88%E6%96%97%E7%94%BA%E4%B8%89%E6%9D%A1%E4%B8%8B%E3%83%AB%E6%A2%85%E4%B9%8B%E6%9C%A8%E7%94%BA142",
           "tabelog": "https://tabelog.com/kr/kyoto/A2601/A260201/26000218/",
           "tabelog_is_search": false,
@@ -196776,6 +197041,11 @@
             "type": "타베로그",
             "detail": "타베로그 3.50 (리뷰 666건, 2026-12-26)",
             "url": "https://tabelog.com/kyoto/A2601/A260101/26028047/"
+          },
+          {
+            "type": "구글",
+            "detail": "구글 지도 4.3 / 리뷰 1,539개 (2026-11 기준)",
+            "url": "https://maps.google.com/?cid=3847582451552410073"
           }
         ],
         "tips": "카운터와 테이블이 있어 둘이 앉기 편해요. 카드·교통카드·QR 돼요. 16석이에요.",
@@ -196893,8 +197163,9 @@
         "smoking": "금연",
         "tabelog_url": "https://tabelog.com/kyoto/A2601/A260101/26028047/",
         "tabelog_score": 3.5,
-        "google_rating": null,
-        "google_reviews": null,
+        "google_rating": 4.3,
+        "google_reviews": 1539,
+        "google_maps_uri": "https://maps.google.com/?cid=3847582451552410073",
         "awards": [],
         "youtube": [],
         "tags": [
@@ -196903,7 +197174,9 @@
         "legend_level": 1,
         "editor_level": 1,
         "icon": false,
-        "evidence": [],
+        "evidence": [
+          "구글 4.3"
+        ],
         "sources": [
           "https://tabelog.com/kyoto/A2601/A260101/26028047/",
           "https://tabelog.com/kr/kyoto/A2601/A260101/26028047/"
@@ -196912,7 +197185,7 @@
         "checked_at": "2026-12-26",
         "links": {
           "booking": [],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E9%BA%BA%E5%8C%A0%20%E3%81%9F%E3%81%8B%E6%9D%BE%20%E5%9B%9B%E6%9D%A1%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E6%9D%B1%E6%B4%9E%E9%99%A2%E5%9B%9B%E6%9D%A1%E4%B8%8B%E3%81%8C%E3%82%8B%E5%85%83%E6%82%AA%E7%8E%8B%E5%AD%90%E7%94%BA39-2",
+          "google_maps": "https://maps.google.com/?cid=3847582451552410073",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E9%BA%BA%E5%8C%A0%20%E3%81%9F%E3%81%8B%E6%9D%BE%20%E5%9B%9B%E6%9D%A1%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E6%9D%B1%E6%B4%9E%E9%99%A2%E5%9B%9B%E6%9D%A1%E4%B8%8B%E3%81%8C%E3%82%8B%E5%85%83%E6%82%AA%E7%8E%8B%E5%AD%90%E7%94%BA39-2",
           "tabelog": "https://tabelog.com/kr/kyoto/A2601/A260101/26028047/",
           "tabelog_is_search": false,
@@ -200510,6 +200783,11 @@
             "type": "타베로그",
             "detail": "타베로그 3.44 (리뷰 194건, 2026-12-26)",
             "url": "https://tabelog.com/kyoto/A2601/A260403/26030903/"
+          },
+          {
+            "type": "구글",
+            "detail": "구글 지도 4.5 / 리뷰 1,887개 (2026-11 기준)",
+            "url": "https://maps.google.com/?cid=14627520512651600298"
           }
         ],
         "tips": "덮밥 3,000엔 안팎부터예요. 예약은 안 받아요. 토요일 13시에 15분쯤 기다렸다는 후기가 있어요(2026-12). 카드·QR 돼요. 66석이에요.",
@@ -200580,8 +200858,9 @@
         "smoking": "금연",
         "tabelog_url": "https://tabelog.com/kyoto/A2601/A260403/26030903/",
         "tabelog_score": 3.44,
-        "google_rating": null,
-        "google_reviews": null,
+        "google_rating": 4.5,
+        "google_reviews": 1887,
+        "google_maps_uri": "https://maps.google.com/?cid=14627520512651600298",
         "awards": [],
         "youtube": [],
         "tags": [
@@ -200590,7 +200869,9 @@
         "legend_level": 1,
         "editor_level": 1,
         "icon": false,
-        "evidence": [],
+        "evidence": [
+          "구글 4.5"
+        ],
         "sources": [
           "https://tabelog.com/kyoto/A2601/A260403/26030903/",
           "https://tabelog.com/kr/kyoto/A2601/A260403/26030903/"
@@ -200599,7 +200880,7 @@
         "checked_at": "2026-12-26",
         "links": {
           "booking": [],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E5%B5%90%E5%B1%B1%20%E5%96%9C%E9%87%8D%E9%83%8E%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E5%8C%97%E9%80%A0%E8%B7%AF%E7%94%BA18-27",
+          "google_maps": "https://maps.google.com/?cid=14627520512651600298",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E5%B5%90%E5%B1%B1%20%E5%96%9C%E9%87%8D%E9%83%8E%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E5%8C%97%E9%80%A0%E8%B7%AF%E7%94%BA18-27",
           "tabelog": "https://tabelog.com/kr/kyoto/A2601/A260403/26030903/",
           "tabelog_is_search": false,
@@ -201448,6 +201729,11 @@
             "type": "수상·백명점",
             "detail": "타베로그 백명점 오코노미야키 2018",
             "url": "https://tabelog.com/kyoto/A2601/A260301/26001384/"
+          },
+          {
+            "type": "구글",
+            "detail": "구글 지도 4.5 / 리뷰 1,584개 (2026-11 기준)",
+            "url": "https://maps.google.com/?cid=12447304642130294514"
           }
         ],
         "tips": "메뉴가 하나라 앉으면 금방 나와요. 100석이고 밤늦게까지 열어 저녁 뒤 간식으로도 좋아요. 카드·교통카드·QR 돼요.",
@@ -201519,8 +201805,9 @@
         "smoking": "금연",
         "tabelog_url": "https://tabelog.com/kyoto/A2601/A260301/26001384/",
         "tabelog_score": 3.49,
-        "google_rating": null,
-        "google_reviews": null,
+        "google_rating": 4.5,
+        "google_reviews": 1584,
+        "google_maps_uri": "https://maps.google.com/?cid=12447304642130294514",
         "awards": [
           "타베로그 백명점 오코노미야키 2018"
         ],
@@ -201535,7 +201822,8 @@
         "editor_level": 2,
         "icon": false,
         "evidence": [
-          "백명점"
+          "백명점",
+          "구글 4.5"
         ],
         "sources": [
           "https://tabelog.com/kyoto/A2601/A260301/26001384/",
@@ -201545,7 +201833,7 @@
         "checked_at": "2026-12-26",
         "links": {
           "booking": [],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E5%A3%B9%E9%8A%AD%E6%B4%8B%E9%A3%9F%20%E6%9C%AC%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E7%A5%87%E5%9C%92%E5%9B%9B%E6%9D%A1%E9%80%9A%E7%B8%84%E6%89%8B%E4%B8%8A%E3%83%AB%E7%A5%87%E5%9C%92%E7%94%BA%E5%8C%97%E5%81%B4238",
+          "google_maps": "https://maps.google.com/?cid=12447304642130294514",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E5%A3%B9%E9%8A%AD%E6%B4%8B%E9%A3%9F%20%E6%9C%AC%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E7%A5%87%E5%9C%92%E5%9B%9B%E6%9D%A1%E9%80%9A%E7%B8%84%E6%89%8B%E4%B8%8A%E3%83%AB%E7%A5%87%E5%9C%92%E7%94%BA%E5%8C%97%E5%81%B4238",
           "tabelog": "https://tabelog.com/kr/kyoto/A2601/A260301/26001384/",
           "tabelog_is_search": false,
@@ -204596,6 +204884,11 @@
             "type": "타베로그",
             "detail": "타베로그 3.48 (리뷰 206건, 2026-12-26)",
             "url": "https://tabelog.com/kyoto/A2601/A260201/26039528/"
+          },
+          {
+            "type": "구글",
+            "detail": "구글 지도 4.4 / 리뷰 2,205개 (2026-11 기준)",
+            "url": "https://maps.google.com/?cid=16999225979722897335"
           }
         ],
         "tips": "참치 세 가지가 1,860엔이었어요(2026-11 후기). 저녁은 한 사람 4,000~6,000엔쯤 잡으세요. 화면으로 주문해요. 52석이에요. 카드·교통카드·QR 돼요.",
@@ -204718,8 +205011,9 @@
         "smoking": "금연",
         "tabelog_url": "https://tabelog.com/kyoto/A2601/A260201/26039528/",
         "tabelog_score": 3.48,
-        "google_rating": null,
-        "google_reviews": null,
+        "google_rating": 4.4,
+        "google_reviews": 2205,
+        "google_maps_uri": "https://maps.google.com/?cid=16999225979722897335",
         "awards": [],
         "youtube": [],
         "tags": [
@@ -204729,7 +205023,9 @@
         "legend_level": 1,
         "editor_level": 1,
         "icon": false,
-        "evidence": [],
+        "evidence": [
+          "구글 4.4"
+        ],
         "sources": [
           "https://tabelog.com/kyoto/A2601/A260201/26039528/",
           "https://tabelog.com/kr/kyoto/A2601/A260201/26039528/"
@@ -204743,7 +205039,7 @@
               "url": "https://tabelog.com/kr/kyoto/A2601/A260201/26039528/"
             }
           ],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E5%BB%BB%E8%BB%A2%E9%AE%A8%20%E9%8A%80%E5%BA%A7%E3%81%8A%E3%81%AE%E3%81%A7%E3%82%89%20%E4%BA%AC%E9%83%BD%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E9%A0%86%E9%A2%A8%E7%94%BA305",
+          "google_maps": "https://maps.google.com/?cid=16999225979722897335",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E5%BB%BB%E8%BB%A2%E9%AE%A8%20%E9%8A%80%E5%BA%A7%E3%81%8A%E3%81%AE%E3%81%A7%E3%82%89%20%E4%BA%AC%E9%83%BD%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E9%A0%86%E9%A2%A8%E7%94%BA305",
           "tabelog": "https://tabelog.com/kr/kyoto/A2601/A260201/26039528/",
           "tabelog_is_search": false,
@@ -207017,6 +207313,11 @@
             "type": "타베로그",
             "detail": "타베로그 3.59 (리뷰 365건, 2026-12-26)",
             "url": "https://tabelog.com/kyoto/A2601/A260403/26003826/"
+          },
+          {
+            "type": "구글",
+            "detail": "구글 지도 4.6 / 리뷰 768개 (2026-11 기준)",
+            "url": "https://maps.google.com/?cid=3870158843361373938"
           }
         ],
         "tips": "저녁은 전날 17시까지 예약해야 하고 17:30에 시작해요. 점심은 11:30과 13:30, 두 번 나눠 받아요. 쇼라이 코스는 6,500엔이에요. 다리에서 강 옆 길과 계단을 걸어야 하니 시간을 넉넉히 잡으세요. 35석이에요. 카드·QR 돼요.",
@@ -207125,8 +207426,9 @@
         "smoking": "금연",
         "tabelog_url": "https://tabelog.com/kyoto/A2601/A260403/26003826/",
         "tabelog_score": 3.59,
-        "google_rating": null,
-        "google_reviews": null,
+        "google_rating": 4.6,
+        "google_reviews": 768,
+        "google_maps_uri": "https://maps.google.com/?cid=3870158843361373938",
         "awards": [],
         "youtube": [],
         "tags": [
@@ -207136,7 +207438,9 @@
         "legend_level": 1,
         "editor_level": 1,
         "icon": false,
-        "evidence": [],
+        "evidence": [
+          "구글 4.6"
+        ],
         "sources": [
           "https://tabelog.com/kyoto/A2601/A260403/26003826/",
           "https://tabelog.com/kr/kyoto/A2601/A260403/26003826/"
@@ -207145,7 +207449,7 @@
         "checked_at": "2026-12-26",
         "links": {
           "booking": [],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E6%9D%BE%E7%B1%9F%E5%BA%B5%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E4%BA%80%E3%83%8E%E5%B0%BE%E7%94%BA%E5%AE%98%E6%9C%89%E5%9C%B0%E5%86%85",
+          "google_maps": "https://maps.google.com/?cid=3870158843361373938",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E6%9D%BE%E7%B1%9F%E5%BA%B5%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E4%BA%80%E3%83%8E%E5%B0%BE%E7%94%BA%E5%AE%98%E6%9C%89%E5%9C%B0%E5%86%85",
           "tabelog": "https://tabelog.com/kr/kyoto/A2601/A260403/26003826/",
           "tabelog_is_search": false,
@@ -209621,6 +209925,11 @@
             "type": "타베로그",
             "detail": "타베로그 3.49 (리뷰 396건, 2026-12-26)",
             "url": "https://tabelog.com/kyoto/A2601/A260201/26031204/"
+          },
+          {
+            "type": "구글",
+            "detail": "구글 지도 4.3 / 리뷰 1,306개 (2026-11 기준)",
+            "url": "https://maps.google.com/?cid=16399406764474725611"
           }
         ],
         "tips": "국물은 소금·간장·된장 가운데 골라요. 라멘 양은 네 가지 크기에서 고를 수 있어요. 다른 라멘집이 쉬는 오후 3시쯤에도 열려 있어요. 카드는 안 되고 전자화폐·QR은 돼요.",
@@ -209692,8 +210001,9 @@
         "smoking": "금연",
         "tabelog_url": "https://tabelog.com/kyoto/A2601/A260201/26031204/",
         "tabelog_score": 3.49,
-        "google_rating": null,
-        "google_reviews": null,
+        "google_rating": 4.3,
+        "google_reviews": 1306,
+        "google_maps_uri": "https://maps.google.com/?cid=16399406764474725611",
         "awards": [],
         "youtube": [],
         "tags": [
@@ -209703,7 +210013,9 @@
         "legend_level": 1,
         "editor_level": 1,
         "icon": false,
-        "evidence": [],
+        "evidence": [
+          "구글 4.3"
+        ],
         "sources": [
           "https://tabelog.com/kyoto/A2601/A260201/26031204/",
           "https://tabelog.com/kr/kyoto/A2601/A260201/26031204/"
@@ -209712,7 +210024,7 @@
         "checked_at": "2026-12-26",
         "links": {
           "booking": [],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E3%82%AD%E3%83%A9%E3%83%A1%E3%82%AD%E3%83%8E%E9%9D%92%E7%A9%BA%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E9%B6%8F%E9%89%BE%E7%94%BA474-5",
+          "google_maps": "https://maps.google.com/?cid=16399406764474725611",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%82%AD%E3%83%A9%E3%83%A1%E3%82%AD%E3%83%8E%E9%9D%92%E7%A9%BA%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E9%B6%8F%E9%89%BE%E7%94%BA474-5",
           "tabelog": "https://tabelog.com/kr/kyoto/A2601/A260201/26031204/",
           "tabelog_is_search": false,
@@ -209749,6 +210061,11 @@
             "type": "타베로그",
             "detail": "타베로그 3.49 (리뷰 251건, 2026-12-26)",
             "url": "https://tabelog.com/kyoto/A2601/A260201/26028014/"
+          },
+          {
+            "type": "구글",
+            "detail": "구글 지도 4.5 / 리뷰 1,172개 (2026-11 기준)",
+            "url": "https://maps.google.com/?cid=17751220804614731868"
           }
         ],
         "tips": "일요일 11시에는 자리가 반쯤 비어 있었어요. 저녁은 19시까지예요. 현금만 받아요.",
@@ -209829,8 +210146,9 @@
         "smoking": "금연",
         "tabelog_url": "https://tabelog.com/kyoto/A2601/A260201/26028014/",
         "tabelog_score": 3.49,
-        "google_rating": null,
-        "google_reviews": null,
+        "google_rating": 4.5,
+        "google_reviews": 1172,
+        "google_maps_uri": "https://maps.google.com/?cid=17751220804614731868",
         "awards": [],
         "youtube": [],
         "tags": [
@@ -209842,7 +210160,9 @@
         "legend_level": 1,
         "editor_level": 1,
         "icon": false,
-        "evidence": [],
+        "evidence": [
+          "구글 4.5"
+        ],
         "sources": [
           "https://tabelog.com/kyoto/A2601/A260201/26028014/",
           "https://tabelog.com/kr/kyoto/A2601/A260201/26028014/"
@@ -209851,7 +210171,7 @@
         "checked_at": "2026-12-26",
         "links": {
           "booking": [],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E5%85%AD%E6%9D%A1%E6%96%B0%E7%94%BA%20%E6%8B%9B%E7%A6%8F%E4%BA%AD%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E8%89%AE%E7%94%BA894",
+          "google_maps": "https://maps.google.com/?cid=17751220804614731868",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E5%85%AD%E6%9D%A1%E6%96%B0%E7%94%BA%20%E6%8B%9B%E7%A6%8F%E4%BA%AD%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E8%89%AE%E7%94%BA894",
           "tabelog": "https://tabelog.com/kr/kyoto/A2601/A260201/26028014/",
           "tabelog_is_search": false,
@@ -212578,6 +212898,11 @@
             "type": "타베로그",
             "detail": "타베로그 3.46 (리뷰 236건, 2026-12-26)",
             "url": "https://tabelog.com/kyoto/A2601/A260201/26032812/"
+          },
+          {
+            "type": "구글",
+            "detail": "구글 지도 4.5 / 리뷰 903개 (2026-11 기준)",
+            "url": "https://maps.google.com/?cid=928318789708394228"
           }
         ],
         "tips": "탄멘과 교자 세트는 1,200~1,300엔쯤이에요. 만두는 참깨 소스에도 찍어 보세요. 22석이에요. 카드·전자화폐 돼요.",
@@ -212649,8 +212974,9 @@
         "smoking": "금연",
         "tabelog_url": "https://tabelog.com/kyoto/A2601/A260201/26032812/",
         "tabelog_score": 3.46,
-        "google_rating": null,
-        "google_reviews": null,
+        "google_rating": 4.5,
+        "google_reviews": 903,
+        "google_maps_uri": "https://maps.google.com/?cid=928318789708394228",
         "awards": [],
         "youtube": [],
         "tags": [
@@ -212660,7 +212986,9 @@
         "legend_level": 1,
         "editor_level": 1,
         "icon": false,
-        "evidence": [],
+        "evidence": [
+          "구글 4.5"
+        ],
         "sources": [
           "https://tabelog.com/kyoto/A2601/A260201/26032812/",
           "https://tabelog.com/kr/kyoto/A2601/A260201/26032812/"
@@ -212669,7 +212997,7 @@
         "checked_at": "2026-12-26",
         "links": {
           "booking": [],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E3%82%BF%E3%83%B3%E3%83%A1%E3%83%B3%E3%81%A8%E9%A4%83%E5%AD%90%20KIBARU%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E9%83%AD%E5%B7%A8%E5%B1%B1%E7%94%BA30",
+          "google_maps": "https://maps.google.com/?cid=928318789708394228",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%82%BF%E3%83%B3%E3%83%A1%E3%83%B3%E3%81%A8%E9%A4%83%E5%AD%90%20KIBARU%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E9%83%AD%E5%B7%A8%E5%B1%B1%E7%94%BA30",
           "tabelog": "https://tabelog.com/kr/kyoto/A2601/A260201/26032812/",
           "tabelog_is_search": false,
@@ -230923,7 +231251,7 @@
         "checked_at": "2026-11-21",
         "links": {
           "booking": [],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=CHAMI%20%E5%A5%88%E8%89%AF%E7%9C%8C%E5%A5%88%E8%89%AF%E5%B8%82%E8%A7%92%E6%8C%AF%E6%96%B0%E5%B1%8B%E7%94%BA6-2",
+          "google_maps": "https://maps.google.com/?cid=8522278938989994187",
           "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=CHAMI%20%E5%A5%88%E8%89%AF%E7%9C%8C%E5%A5%88%E8%89%AF%E5%B8%82%E8%A7%92%E6%8C%AF%E6%96%B0%E5%B1%8B%E7%94%BA6-2",
           "tabelog": "https://tabelog.com/kr/nara/A2901/A290101/29011976/",
           "tabelog_is_search": false,

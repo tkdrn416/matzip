@@ -403,7 +403,7 @@ JR나라역에서 걸어서 4분, 시마네식 이즈모 소바를 내는 소바
 - 영업 07:00-19:00 / 휴무 연중무휴
 - 💡 1층은 주문·판매 공간이고 좌석은 주로 2층이에요(계단이 가팔라요). 자리가 없으면 포장도 돼요.
 - 🚃 긴테쓰 나라역 도보 약 3분
-- [구글 지도](https://www.google.com/maps/search/?api=1&query=CHAMI%20%E5%A5%88%E8%89%AF%E7%9C%8C%E5%A5%88%E8%89%AF%E5%B8%82%E8%A7%92%E6%8C%AF%E6%96%B0%E5%B1%8B%E7%94%BA6-2) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=CHAMI%20%E5%A5%88%E8%89%AF%E7%9C%8C%E5%A5%88%E8%89%AF%E5%B8%82%E8%A7%92%E6%8C%AF%E6%96%B0%E5%B1%8B%E7%94%BA6-2) · [타베로그](https://tabelog.com/kr/nara/A2901/A290101/29011976/) · [유튜브](https://www.youtube.com/results?search_query=%EC%B0%A8%EB%AF%B8%20%EB%82%98%EB%9D%BC%20%EB%A7%9B%EC%A7%91)
+- [구글 지도](https://maps.google.com/?cid=8522278938989994187) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=CHAMI%20%E5%A5%88%E8%89%AF%E7%9C%8C%E5%A5%88%E8%89%AF%E5%B8%82%E8%A7%92%E6%8C%AF%E6%96%B0%E5%B1%8B%E7%94%BA6-2) · [타베로그](https://tabelog.com/kr/nara/A2901/A290101/29011976/) · [유튜브](https://www.youtube.com/results?search_query=%EC%B0%A8%EB%AF%B8%20%EB%82%98%EB%9D%BC%20%EB%A7%9B%EC%A7%91)
 
 ### 나라마치
 
