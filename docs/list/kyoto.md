@@ -1,4 +1,4 @@
-# 교토 레전드 맛집 (334곳)
+# 교토 레전드 맛집 (341곳)
 
 > 데이터 기준일 2026-12-26 · [← 목록](../LIST.md) · [거점별 치트시트](../CHEATSHEET.md)
 > 등급 ★★★ 타베로그 3.80 이상 · 미쉐린 별 · Tabelog Award 수상 · ★★ 타베로그 3.60 이상 · 타베로그 백명점 · 미쉐린 빕구르망 · 🏯 지역 상징
@@ -267,9 +267,16 @@
 - ★ **3.54** [도사이미 JR교토이세탄점](#kyoto-276) · 🍡 화과자·디저트 · 교토역 · 🚫 🚶 현장방문
 - ★ **3.54** [멘쇼 다카마쓰 교토역빌딩 라멘코지점](#kyoto-277) · 🍜 라멘 · 교토역 · 🚫 🚶 현장방문
 - ★ **3.54** [나카무라 상점 교토 라멘코지점](#kyoto-278) · 🍜 라멘 · 교토역 · 🚫 🚶 현장방문
+- ★ **3.54** [사라사 가유코지](#kyoto-337) · ☕ 카페·킷사텐 · 가와라마치·기야마치 · 🚫 ☎️ 전화예약만
+- ★ **3.54** [폴 보퀴즈 베이커리 다이마루 교토점](#kyoto-339) · 🥐 베이커리 · 시조·카라스마 · 🚫 🚶 현장방문
+- ★ **3.54** [돈카츠 주주 산조진구미치본점](#kyoto-342) · 🍤 튀김·돈카츠·규카츠 · 긴카쿠지·오카자키 · 🚫 ☎️ 전화예약만
 - ★ **3.53** [기온 스시 타쿠](#kyoto-155) · 🍣 스시·해산물 · 기온·히가시야마 · ✅ 가능 · 구글 4.9 (856)
 - ★ **3.53** [교토 센마루 샤카리키 무라사키](#kyoto-280) · 🍜 라멘 · 교토역 · 🚫 🚶 현장방문
 - ★ **3.53** [쓰루카메 본점](#kyoto-300) · 🍜 라멘 · 가와라마치·기야마치 · 🚫 🚶 현장방문
+- ★ **3.53** [서 토머스 립턴 산조본점](#kyoto-336) · ☕ 카페·킷사텐 · 가와라마치·기야마치 · 🚫 🚶 현장방문
+- ★ **3.53** [무모쿠테키 카페 교토](#kyoto-338) · ☕ 카페·킷사텐 · 가와라마치·기야마치 · 🚫 ☎️ 전화예약만
+- ★ **3.53** [교노 미야게 아스티 교토](#kyoto-340) · 🍡 화과자·디저트 · 교토역 하치조구치 · 🚫 🚶 현장방문
+- ★ **3.53** [가메야 요시나가 JR교토이세탄 직매점](#kyoto-341) · 🍡 화과자·디저트 · 교토역 · 🚫 ☎️ 전화예약만
 - ★ **3.52** [후미야 (니시키시장 우동)](#kyoto-052) · 🍲 우동·소바 · 니시키시장 · 🚫 🚶 현장방문 · 구글 4.4 (777)
 - ★ **3.52** [오멘 닛폰 시조 폰토초점](#kyoto-223) · 🍲 우동·소바 · 가와라마치·기야마치 · 🚫 🚶 현장방문
 - ★ **3.52** [쿠라스 교토 스탠드](#kyoto-224) · ☕ 카페·킷사텐 · 교토역 · 🚫 🚶 현장방문
@@ -1369,6 +1376,26 @@
 - 🚃 산조역에서 257m
 - [구글 지도](https://www.google.com/maps/search/?api=1&query=%E9%BA%BA%E5%8C%A0%20%E4%B8%80%E7%B2%92%E4%B8%87%E5%80%8D%20%E6%B2%B3%E5%8E%9F%E7%94%BA%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E5%A4%A7%E9%BB%92%E7%94%BA71) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E9%BA%BA%E5%8C%A0%20%E4%B8%80%E7%B2%92%E4%B8%87%E5%80%8D%20%E6%B2%B3%E5%8E%9F%E7%94%BA%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E5%A4%A7%E9%BB%92%E7%94%BA71) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260301/26033041/) · [유튜브](https://www.youtube.com/results?search_query=%EB%A9%98%EC%87%BC%20%EC%9D%B4%EC%B9%98%EB%A5%98%EB%A7%8C%EB%B0%94%EC%9D%B4%20%EA%B0%80%EC%99%80%EB%9D%BC%EB%A7%88%EC%B9%98%EC%A0%90%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
+<a id="kyoto-338"></a>
+#### ★ 무모쿠테키 카페 교토 (mumokuteki cafe KYOTO) — ☕ 카페·킷사텐 · 타베로그 3.53
+
+데라마치 상점가의 채소 중심 카페. 콩비지로 만든 가라아게처럼 고기 없이도 든든한 정식이 있어요.
+
+**선정 이유**
+- 🍽️ **타베로그** [타베로그 3.53 (리뷰 523건, 2026-12-26)](https://tabelog.com/kyoto/A2601/A260201/26005726/)
+
+- **온라인 예약: 🚫 불가** · ☎️ 전화예약만
+- 🚭 흡연: **금연**
+- 📞 [+81-50-3164-9733](tel:+815031649733)
+- ⚠️ 공지: 올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.
+- 🍴 오카라 가라아게 정식 (おからあげ御膳) · 두부 함바그 (豆腐ハンバーグ)
+- 오카라 가라아게 정식(おからあげ御膳), 두부 함바그(豆腐ハンバーグ)
+- 가격: 1,000~1,999엔(타베로그)
+- 영업 월·화·목·금·토·일 11:30-20:00 (L.O. 19:00) / 휴무 수요일
+- 💡 QR코드로 주문해요. 쉬는 시간이 없어 늦은 점심도 괜찮아요. 수요일은 쉬어요. 카드·교통카드·QR 돼요. 40석이에요.
+- 🚃 교토 가와라마치역에서 366m
+- [구글 지도](https://www.google.com/maps/search/?api=1&query=mumokuteki%20cafe%20KYOTO%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E5%BE%A1%E5%B9%B8%E7%94%BA%E9%80%9A%E5%85%AD%E8%A7%92%E4%B8%8B%E3%83%AB%E4%BC%8A%E5%8B%A2%E5%B1%8B%E7%94%BA351) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=mumokuteki%20cafe%20KYOTO%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E5%BE%A1%E5%B9%B8%E7%94%BA%E9%80%9A%E5%85%AD%E8%A7%92%E4%B8%8B%E3%83%AB%E4%BC%8A%E5%8B%A2%E5%B1%8B%E7%94%BA351) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260201/26005726/) · [유튜브](https://www.youtube.com/results?search_query=%EB%AC%B4%EB%AA%A8%EC%BF%A0%ED%85%8C%ED%82%A4%20%EC%B9%B4%ED%8E%98%20%EA%B5%90%ED%86%A0%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
+
 <a id="kyoto-315"></a>
 #### ★ 미스터 영맨 (Mr.Young Men) — 🥞 오코노미야키 · 타베로그 3.45
 
@@ -1389,6 +1416,26 @@
 - 🚃 교토 가와라마치역에서 170m
 - [구글 지도](https://www.google.com/maps/search/?api=1&query=Mr.Young%20Men%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E5%AF%BA%E7%94%BA%E9%80%9A%E5%9B%9B%E6%9D%A1%E4%B8%8A%E3%83%AB%E6%9D%B1%E5%A4%A7%E6%96%87%E5%AD%97%E7%94%BA312) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=Mr.Young%20Men%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E5%AF%BA%E7%94%BA%E9%80%9A%E5%9B%9B%E6%9D%A1%E4%B8%8A%E3%83%AB%E6%9D%B1%E5%A4%A7%E6%96%87%E5%AD%97%E7%94%BA312) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260201/26005592/) · [유튜브](https://www.youtube.com/results?search_query=%EB%AF%B8%EC%8A%A4%ED%84%B0%20%EC%98%81%EB%A7%A8%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
+<a id="kyoto-337"></a>
+#### ★ 사라사 가유코지 (さらさ花遊小路) — ☕ 카페·킷사텐 · 타베로그 3.54
+
+가유코지 골목 안에서 당근 케이크로 사랑받는 카페. 점심과 커피, 저녁까지 시간대별로 메뉴가 바뀌어요.
+
+**선정 이유**
+- 🍽️ **타베로그** [타베로그 3.54 (리뷰 432건, 2026-12-26)](https://tabelog.com/kyoto/A2601/A260201/26005388/)
+
+- **온라인 예약: 🚫 불가** · ☎️ 전화예약만
+- 🚭 흡연: **금연**
+- 📞 [+81-75-212-2310](tel:+81752122310)
+- ⚠️ 공지: 올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.
+- 🍴 당근 케이크 (キャロットケーキ) · 가라아게 점심
+- 당근 케이크(キャロットケーキ), 가라아게 점심
+- 가격: 1,000~1,999엔(타베로그)
+- 영업 월·화·목·금·토·일 12:00-22:00 (L.O. 21:00) / 휴무 수요일
+- 💡 저녁에는 만석일 때가 있으니 예약하면 편해요. 수요일은 쉬어요. 현금만 받아요.
+- 🚃 교토 가와라마치역에서 101m
+- [구글 지도](https://www.google.com/maps/search/?api=1&query=%E3%81%95%E3%82%89%E3%81%95%E8%8A%B1%E9%81%8A%E5%B0%8F%E8%B7%AF%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E6%96%B0%E4%BA%AC%E6%A5%B5%E5%9B%9B%E6%9D%A1%E4%B8%8A%E3%83%AB%E4%B8%AD%E4%B9%8B%E7%94%BA565-13) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%81%95%E3%82%89%E3%81%95%E8%8A%B1%E9%81%8A%E5%B0%8F%E8%B7%AF%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E6%96%B0%E4%BA%AC%E6%A5%B5%E5%9B%9B%E6%9D%A1%E4%B8%8A%E3%83%AB%E4%B8%AD%E4%B9%8B%E7%94%BA565-13) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260201/26005388/) · [유튜브](https://www.youtube.com/results?search_query=%EC%82%AC%EB%9D%BC%EC%82%AC%20%EA%B0%80%EC%9C%A0%EC%BD%94%EC%A7%80%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
+
 <a id="kyoto-314"></a>
 #### ★ 사라시나 본점 (更科 本店) — 🍲 우동·소바 · 타베로그 3.50
 
@@ -1408,6 +1455,26 @@
 - 💡 일요일 13시에 30분쯤 기다렸다는 후기가 있어요(2026-12). 목요일은 쉬어요. 현금만 받아요.
 - 🚃 교토 가와라마치역에서 367m
 - [구글 지도](https://www.google.com/maps/search/?api=1&query=%E6%9B%B4%E7%A7%91%20%E6%9C%AC%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E6%96%B0%E4%BA%AC%E6%A5%B5%E9%80%9A%E5%85%AD%E8%A7%92%E4%B8%8B%E3%83%AB%E8%A5%BF%E5%81%B4) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E6%9B%B4%E7%A7%91%20%E6%9C%AC%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E6%96%B0%E4%BA%AC%E6%A5%B5%E9%80%9A%E5%85%AD%E8%A7%92%E4%B8%8B%E3%83%AB%E8%A5%BF%E5%81%B4) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260201/26005384/) · [유튜브](https://www.youtube.com/results?search_query=%EC%82%AC%EB%9D%BC%EC%8B%9C%EB%82%98%20%EB%B3%B8%EC%A0%90%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
+
+<a id="kyoto-336"></a>
+#### ★ 서 토머스 립턴 산조본점 (サー・トーマス・リプトン 三条本店) — ☕ 카페·킷사텐 · 타베로그 3.53
+
+산조 상점가에 오래 자리한 홍차 카페. 관광으로 지친 오후에 차분히 앉아 케이크와 홍차로 쉬기 좋아요.
+
+**선정 이유**
+- 🍽️ **타베로그** [타베로그 3.53 (리뷰 366건, 2026-12-26)](https://tabelog.com/kyoto/A2601/A260201/26004921/)
+
+- **온라인 예약: 🚫 불가** · 🚶 현장방문
+- 🚭 흡연: **금연**
+- 📞 [+81-75-221-3691](tel:+81752213691)
+- ⚠️ 공지: 올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.
+- 🍴 홍차와 케이크 (紅茶とケーキ) · 그라탱 (グラタン)
+- 홍차와 케이크(紅茶とケーキ), 그라탱(グラタン)
+- 가격: 1,000~1,999엔(타베로그)
+- 영업 월~금 11:00-21:00 (L.O. 20:00) / 토·일 09:00-21:00 (L.O. 20:00) / 휴무 정기휴일 표기 없음
+- 💡 평일은 11시, 주말은 9시에 열어요. 52석이에요. 카드·교통카드·QR 돼요.
+- 🚃 교토시야쿠쇼마에역에서 254m
+- [구글 지도](https://www.google.com/maps/search/?api=1&query=%E3%82%B5%E3%83%BC%E3%83%BB%E3%83%88%E3%83%BC%E3%83%9E%E3%82%B9%E3%83%BB%E3%83%AA%E3%83%97%E3%83%88%E3%83%B3%20%E4%B8%89%E6%9D%A1%E6%9C%AC%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E5%AF%BA%E7%94%BA%E9%80%9A%E4%B8%89%E6%9D%A1%E6%9D%B1%E5%85%A5%E3%83%AB) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%82%B5%E3%83%BC%E3%83%BB%E3%83%88%E3%83%BC%E3%83%9E%E3%82%B9%E3%83%BB%E3%83%AA%E3%83%97%E3%83%88%E3%83%B3%20%E4%B8%89%E6%9D%A1%E6%9C%AC%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E5%AF%BA%E7%94%BA%E9%80%9A%E4%B8%89%E6%9D%A1%E6%9D%B1%E5%85%A5%E3%83%AB) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260201/26004921/) · [유튜브](https://www.youtube.com/results?search_query=%EC%84%9C%20%ED%86%A0%EB%A8%B8%EC%8A%A4%20%EB%A6%BD%ED%84%B4%20%EC%82%B0%EC%A1%B0%EB%B3%B8%EC%A0%90%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
 <a id="kyoto-332"></a>
 #### ★ 스프링밸리 브루어리 교토 (スプリングバレーブルワリー 京都) — 📍 기타 · 타베로그 3.58
@@ -2138,6 +2205,25 @@ JR 교토역 지하 동쪽 출구의 이른 아침 우동집. 타베로그 3.60�
 - 🚃 JR 교토역 직결 (교토역 빌딩 8층)
 - [구글 지도](https://maps.google.com/?cid=17243246723617911745) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%83%95%E3%82%AF%E3%83%8A%E3%82%AC901%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E7%83%8F%E4%B8%B8%E9%80%9A%E5%A1%A9%E5%B0%8F%E8%B7%AF%E4%B8%8B%E3%82%8B%E6%9D%B1%E5%A1%A9%E5%B0%8F%E8%B7%AF%E7%94%BA901) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260101/26030973/) · [유튜브](https://www.youtube.com/results?search_query=%ED%9B%84%EC%BF%A0%EB%82%98%EA%B0%80%20901%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
+<a id="kyoto-341"></a>
+#### ★ 가메야 요시나가 JR교토이세탄 직매점 (亀屋良長 JR京都伊勢丹B1直売店) — 🍡 화과자·디저트 · 타베로그 3.53
+
+흑설탕 향 진한 우바타마로 유명한 화과자 노포의 이세탄 지하 매장. 기차 타기 전 선물로 사기 좋아요.
+
+**선정 이유**
+- 🍽️ **타베로그** [타베로그 3.53 (리뷰 103건, 2026-12-26)](https://tabelog.com/kyoto/A2601/A260101/26023579/)
+
+- **온라인 예약: 🚫 불가** · ☎️ 전화예약만
+- 🚭 흡연: **금연**
+- 📞 [+81-75-344-4419](tel:+81753444419)
+- ⚠️ 공지: 올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.
+- 🍴 우바타마 (烏羽玉) · 생과자
+- 우바타마(烏羽玉, 흑설탕 팥 과자), 생과자
+- 영업 매일 10:00-20:00 / 휴무 JR교토이세탄에 따름
+- 💡 토요일 18시에 줄 없이 샀지만 생과자는 몇 가지 다 팔렸다는 후기가 있어요(2026-12). 카드 돼요.
+- 🚃 교토역에서 116m
+- [구글 지도](https://www.google.com/maps/search/?api=1&query=%E4%BA%80%E5%B1%8B%E8%89%AF%E9%95%B7%20JR%E4%BA%AC%E9%83%BD%E4%BC%8A%E5%8B%A2%E4%B8%B9B1%E7%9B%B4%E5%A3%B2%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E7%83%8F%E4%B8%B8%E9%80%9A%E5%A1%A9%E5%B0%8F%E8%B7%AF%E4%B8%8B%E3%83%AB%E6%9D%B1%E5%A1%A9%E5%B0%8F%E8%B7%AF%E7%94%BA%20JR%E4%BA%AC%E9%83%BD%E4%BC%8A%E5%8B%A2%E4%B8%B9%20B1F) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E4%BA%80%E5%B1%8B%E8%89%AF%E9%95%B7%20JR%E4%BA%AC%E9%83%BD%E4%BC%8A%E5%8B%A2%E4%B8%B9B1%E7%9B%B4%E5%A3%B2%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E7%83%8F%E4%B8%B8%E9%80%9A%E5%A1%A9%E5%B0%8F%E8%B7%AF%E4%B8%8B%E3%83%AB%E6%9D%B1%E5%A1%A9%E5%B0%8F%E8%B7%AF%E7%94%BA%20JR%E4%BA%AC%E9%83%BD%E4%BC%8A%E5%8B%A2%E4%B8%B9%20B1F) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260101/26023579/) · [유튜브](https://www.youtube.com/results?search_query=%EA%B0%80%EB%A9%94%EC%95%BC%20%EC%9A%94%EC%8B%9C%EB%82%98%EA%B0%80%20JR%EA%B5%90%ED%86%A0%EC%9D%B4%EC%84%B8%ED%83%84%20%EC%A7%81%EB%A7%A4%EC%A0%90%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
+
 <a id="kyoto-176"></a>
 #### ★ 교노 야키니쿠도코로 히로 교토역전점 (京の焼肉処 弘 京都駅前店) — 🥩 야키니쿠·호르몬 · 타베로그 3.47
 
@@ -2520,6 +2606,26 @@ JR 교토역 지하 동쪽 출구의 이른 아침 우동집. 타베로그 3.60�
 - 💡 예약 가능. 카드·전자머니·QR 결제 가능. 역 남쪽(하치조구치) 도보 2분이라 호텔에서는 역을 통과해 약 8분.
 - 🚃 교토역 하치조구치 도보 4분
 - [구글 지도](https://maps.google.com/?cid=13839592833107371619) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E7%82%AD%E6%A3%B2%E5%A0%82%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8D%97%E5%8C%BA%E6%9D%B1%E4%B9%9D%E6%9D%A1%E8%A5%BF%E5%B1%B1%E7%8E%8B%E7%94%BA12-7) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260101/26042786/) · [유튜브](https://www.youtube.com/results?search_query=%EC%8A%A4%EB%AF%B8%EC%A6%88%EB%AF%B8%EB%8F%84%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
+
+<a id="kyoto-340"></a>
+#### ★ 교노 미야게 아스티 교토 (京のみやげ アスティ京都) — 🍡 화과자·디저트 · 타베로그 3.53
+
+신칸센 개찰구 안의 선물 가게. 이세탄에서는 줄이 긴 아자리모치도 여기서 살 수 있고 도시락도 있어요.
+
+**선정 이유**
+- 🍽️ **타베로그** [타베로그 3.53 (리뷰 172건, 2026-12-26)](https://tabelog.com/kyoto/A2601/A260101/26023148/)
+
+- **온라인 예약: 🚫 불가** · 🚶 현장방문
+- 🚭 흡연: **금연**
+- 📞 [+81-75-661-8302](tel:+81756618302)
+- ⚠️ 공지: 올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.
+- 🍴 아자리모치 (阿闍梨餅) · 도리마쓰 바라즈시 (とり松ばらずし)
+- 아자리모치(阿闍梨餅), 도리마쓰 바라즈시(とり松ばらずし)
+- 가격: 점심 1,000~1,999엔(타베로그)
+- 영업 매일 07:00-21:00 / 휴무 정기휴일 표기 없음
+- 💡 신칸센 표가 있어야 들어가요. 아침 7시부터 밤 9시까지 열어요. 카드·교통카드·QR 돼요.
+- 🚃 교토역에서 72m
+- [구글 지도](https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E3%81%AE%E3%81%BF%E3%82%84%E3%81%92%20%E3%82%A2%E3%82%B9%E3%83%86%E3%82%A3%E4%BA%AC%E9%83%BD%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E6%9D%B1%E5%A1%A9%E5%B0%8F%E8%B7%AF%E9%AB%98%E5%80%89%E7%94%BA8-3) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E4%BA%AC%E3%81%AE%E3%81%BF%E3%82%84%E3%81%92%20%E3%82%A2%E3%82%B9%E3%83%86%E3%82%A3%E4%BA%AC%E9%83%BD%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E6%9D%B1%E5%A1%A9%E5%B0%8F%E8%B7%AF%E9%AB%98%E5%80%89%E7%94%BA8-3) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260101/26023148/) · [유튜브](https://www.youtube.com/results?search_query=%EA%B5%90%EB%85%B8%20%EB%AF%B8%EC%95%BC%EA%B2%8C%20%EC%95%84%EC%8A%A4%ED%8B%B0%20%EA%B5%90%ED%86%A0%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
 <a id="kyoto-289"></a>
 #### ★ 기온 쓰지리 교토역 하치조구치점 (祇園辻利 京都駅八条口店) — 🍡 화과자·디저트 · 타베로그 3.44
@@ -4497,6 +4603,26 @@ JR 교토역 지하 동쪽 출구의 이른 아침 우동집. 타베로그 3.60�
 - 🚃 지하철 도자이선 게아게역 도보권
 - [구글 지도](https://maps.google.com/?cid=5387747800903554979) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E5%8D%97%E7%A6%85%E5%AF%BA%20%E9%A0%86%E6%AD%A3%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%B7%A6%E4%BA%AC%E5%8C%BA%E5%8D%97%E7%A6%85%E5%AF%BA%E8%8D%89%E5%B7%9D%E7%94%BA60) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260301/26001013/) · [유튜브](https://www.youtube.com/results?search_query=%EB%82%9C%EC%A0%A0%EC%A7%80%20%EC%A4%80%EC%84%B8%EC%9D%B4%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
+<a id="kyoto-342"></a>
+#### ★ 돈카츠 주주 산조진구미치본점 (とんかつ豚料理 寿樹 三条神宮道本店) — 🍤 튀김·돈카츠·규카츠 · 타베로그 3.54
+
+산조진구미치의 돼지고기 전문점. 낮은 온도로 천천히 튀겨 부드럽고, 헤이안신궁이나 난젠지 가는 길에 가까워요.
+
+**선정 이유**
+- 🍽️ **타베로그** [타베로그 3.54 (리뷰 178건, 2026-12-26)](https://tabelog.com/kyoto/A2601/A260301/26037930/)
+
+- **온라인 예약: 🚫 불가** · ☎️ 전화예약만
+- 🚭 흡연: **금연**
+- 📞 [+81-75-751-2223](tel:+81757512223)
+- ⚠️ 공지: 올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.
+- 🍴 하야시 SPF 돈카츠 정식 (林とんかつ定食) · 돼지고기 샤부샤부
+- 하야시 SPF 돈카츠 정식(林SPFとんかつ定食), 돼지고기 샤부샤부
+- 가격: 점심 2,000~2,999엔 · 저녁 3,000~3,999엔(타베로그)
+- 영업 매일 11:30-15:00, 17:00-21:00 / 휴무 정기휴일 표기 없음
+- 💡 나오는 데 20~30분 걸려요. 미리 예약하면 좋아요. 카드·교통카드·QR 돼요. 26석이에요.
+- 🚃 히가시야마역에서 196m
+- [구글 지도](https://www.google.com/maps/search/?api=1&query=%E3%81%A8%E3%82%93%E3%81%8B%E3%81%A4%E8%B1%9A%E6%96%99%E7%90%86%20%E5%AF%BF%E6%A8%B9%20%E4%B8%89%E6%9D%A1%E7%A5%9E%E5%AE%AE%E9%81%93%E6%9C%AC%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E4%BA%94%E8%BB%92%E7%94%BA117) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%81%A8%E3%82%93%E3%81%8B%E3%81%A4%E8%B1%9A%E6%96%99%E7%90%86%20%E5%AF%BF%E6%A8%B9%20%E4%B8%89%E6%9D%A1%E7%A5%9E%E5%AE%AE%E9%81%93%E6%9C%AC%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E4%BA%94%E8%BB%92%E7%94%BA117) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260301/26037930/) · [유튜브](https://www.youtube.com/results?search_query=%EB%8F%88%EC%B9%B4%EC%B8%A0%20%EC%A3%BC%EC%A3%BC%20%EC%82%B0%EC%A1%B0%EC%A7%84%EA%B5%AC%EB%AF%B8%EC%B9%98%EB%B3%B8%EC%A0%90%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
+
 <a id="kyoto-026"></a>
 #### ★ 오멘 긴카쿠지 본점 (おめん 銀閣寺本店) — 🍲 우동·소바 · 타베로그 3.58
 
@@ -6233,6 +6359,26 @@ Tabelog Award Bronze 5회(2021~2023·2025·2026)와 일본요리 백명점 3회�
 - 💡 저녁 8시까지 이어서 열어요. 수요일은 쉬어요. 카드·교통카드·QR 돼요. 36석이에요.
 - 🚃 시조역에서 320m
 - [구글 지도](https://www.google.com/maps/search/?api=1&query=cafe%20marble%20%E4%BB%8F%E5%85%89%E5%AF%BA%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E4%BB%8F%E5%85%89%E5%AF%BA%E9%80%9A%E9%AB%98%E5%80%89%E6%9D%B1%E5%85%A5%E3%83%AB%E8%A5%BF%E5%89%8D%E7%94%BA378) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=cafe%20marble%20%E4%BB%8F%E5%85%89%E5%AF%BA%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E4%BB%8F%E5%85%89%E5%AF%BA%E9%80%9A%E9%AB%98%E5%80%89%E6%9D%B1%E5%85%A5%E3%83%AB%E8%A5%BF%E5%89%8D%E7%94%BA378) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260201/26005355/) · [유튜브](https://www.youtube.com/results?search_query=%EC%B9%B4%ED%8E%98%20%EB%A7%88%EB%B8%94%20%EB%B6%93%EC%BD%94%EC%A7%80%EC%A0%90%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
+
+<a id="kyoto-339"></a>
+#### ★ 폴 보퀴즈 베이커리 다이마루 교토점 (ポール・ボキューズベーカリー 大丸京都店) — 🥐 베이커리 · 타베로그 3.54
+
+다이마루 지하의 빵집으로 종류가 많아 고르는 재미가 있어요. 니시키시장 가는 길에 들르기 쉬워요.
+
+**선정 이유**
+- 🍽️ **타베로그** [타베로그 3.54 (리뷰 125건, 2026-12-26)](https://tabelog.com/kyoto/A2601/A260201/26018546/)
+
+- **온라인 예약: 🚫 불가** · 🚶 현장방문
+- 🚭 흡연: **금연**
+- 📞 [+81-75-211-8111](tel:+81752118111)
+- ⚠️ 공지: 올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.
+- 🍴 크림 데니시 (クリームデニッシュ) · 애플파이 (アップルパイ)
+- 크림 데니시(クリームデニッシュ), 애플파이(アップルパイ)
+- 가격: 저녁 1,000~1,999엔(타베로그)
+- 영업 매일 10:00-20:00 / 휴무 다이마루 교토점에 따름
+- 💡 평일 점심에는 여유롭게 골랐다는 후기가 있어요(2026-12). 카드·교통카드·QR 돼요.
+- 🚃 가라스마역에서 177m
+- [구글 지도](https://www.google.com/maps/search/?api=1&query=%E3%83%9D%E3%83%BC%E3%83%AB%E3%83%BB%E3%83%9C%E3%82%AD%E3%83%A5%E3%83%BC%E3%82%BA%E3%83%99%E3%83%BC%E3%82%AB%E3%83%AA%E3%83%BC%20%E5%A4%A7%E4%B8%B8%E4%BA%AC%E9%83%BD%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E5%9B%9B%E6%9D%A1%E9%80%9A%E9%AB%98%E5%80%89%E8%A5%BF%E5%85%A5%E3%83%AB%E7%AB%8B%E5%A3%B2%E8%A5%BF%E7%94%BA79) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%83%9D%E3%83%BC%E3%83%AB%E3%83%BB%E3%83%9C%E3%82%AD%E3%83%A5%E3%83%BC%E3%82%BA%E3%83%99%E3%83%BC%E3%82%AB%E3%83%AA%E3%83%BC%20%E5%A4%A7%E4%B8%B8%E4%BA%AC%E9%83%BD%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E5%9B%9B%E6%9D%A1%E9%80%9A%E9%AB%98%E5%80%89%E8%A5%BF%E5%85%A5%E3%83%AB%E7%AB%8B%E5%A3%B2%E8%A5%BF%E7%94%BA79) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260201/26018546/) · [유튜브](https://www.youtube.com/results?search_query=%ED%8F%B4%20%EB%B3%B4%ED%80%B4%EC%A6%88%20%EB%B2%A0%EC%9D%B4%EC%BB%A4%EB%A6%AC%20%EB%8B%A4%EC%9D%B4%EB%A7%88%EB%A3%A8%20%EA%B5%90%ED%86%A0%EC%A0%90%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
 <a id="kyoto-330"></a>
 #### ★ 프티 자포네 (プチジャポネ) — 🍡 화과자·디저트 · 타베로그 3.57
