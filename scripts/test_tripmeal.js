@@ -281,7 +281,7 @@ assert.strictEqual(gionRule.meters, 1000);
 assert.strictEqual(gionRule.label, "가모가와·폰토초");
 assert.strictEqual(T.hereFilter(T.slotOn("2026-12-28", "dinner"), { date: "2026-11-30", min: 0 }), null);
 assert.strictEqual(T.hereFilter(T.slotOn("2026-12-28", "dinner"), { date: "2026-12-28", min: 18 * 60 }).meters, 1200);
-assert.strictEqual(T.hereFilter(T.slotOn("2026-12-28", "lunch"), { date: "2026-11-30", min: 0 }).ids.join(","), "kyoto-059,kyoto-179,kyoto-181,kyoto-180,kyoto-183,kyoto-177,kyoto-178");
+assert.strictEqual(T.hereFilter(T.slotOn("2026-12-28", "lunch"), { date: "2026-11-30", min: 0 }).ids.join(","), "kyoto-059,kyoto-179,kyoto-181,kyoto-180,kyoto-183,kyoto-177,kyoto-178,kyoto-227,kyoto-387,kyoto-386,kyoto-388");
 assert.strictEqual(T.hereFilter(T.slotOn("2026-12-27", "lunch"), { date: "2026-11-30", min: 0 }).label, "교토역");
 assert.ok(!T.hereFilter(T.slotOn("2026-12-27", "lunch"), { date: "2026-11-30", min: 0 }).ids.includes("kyoto-010"));
 assert.strictEqual(T.chooseSlots().some((s) => s.date === "2026-12-31" && s.meal === "dinner"), false);

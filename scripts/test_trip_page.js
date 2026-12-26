@@ -138,7 +138,7 @@ async function main() {
         n: opts.length,
         first: opts[0].querySelector(".st").textContent,
         firstCls: opts[0].querySelector(".st").className,
-        ask: document.querySelectorAll("#s-2026-12-28-8 .opt")[1].querySelector(".st").className,
+        ask: document.querySelector('.opt a[href*="kyoto-190"] .st').className,
         prices: [...document.querySelectorAll(".opt .meta")].filter((m) => /\d,\d{3}엔/.test(m.textContent)).length,
         ways: [...document.querySelectorAll(".leg .ways li")].map((li) => li.textContent.trim()),
         icons: [...document.querySelectorAll(".leg .ways li svg")].length,

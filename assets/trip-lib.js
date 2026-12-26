@@ -467,7 +467,7 @@
       region: "kyoto", lat: 34.98535, lng: 135.75877, n: "교토역",
     },
     "2026-12-28": {
-      ids: ["kyoto-059", "kyoto-179", "kyoto-181", "kyoto-180", "kyoto-183", "kyoto-177", "kyoto-178"],
+      ids: ["kyoto-059", "kyoto-179", "kyoto-181", "kyoto-180", "kyoto-183", "kyoto-177", "kyoto-178", "kyoto-227", "kyoto-387", "kyoto-386", "kyoto-388"],
       names: ["아라시야마 다이젠", "사가 토후 이네", "아라시야마 요시다", "아라시야마 우동 오즈루"],
       region: "kyoto", lat: SAGA_TOROKKO.lat, lng: SAGA_TOROKKO.lng, n: "토롯코 사가",
     },
@@ -1113,7 +1113,7 @@
   }
   // 여행용으로 저장: 사이트 파일은 앱 캐시에, 사진은 앱을 고쳐도 지우지 않는 저장 캐시에, 지도 타일은 타일 캐시에 담는다.
   // 상세계획과 여행 일정 두 페이지가 같이 쓴다. onTick(done, total) 로 진행을 알린다.
-  const APP_CACHE = "matzip-21a3b15fdd"; // sw.js 의 CACHE 와 같아야 한다
+  const APP_CACHE = "matzip-518a7911bb"; // sw.js 의 CACHE 와 같아야 한다
   const SAVED_CACHE = "matzip-saved-v1"; // sw.js 가 업데이트 때 지우지 않는다
   async function saveForTrip(opt) {
     const photos = [...new Set((opt && opt.photos) || [])];
