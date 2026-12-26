@@ -46985,6 +46985,1276 @@
     "checked_at": "2026-12-26"
   },
   {
+    "id": "osaka-334",
+    "name_ko": "모치쇼 시즈쿠 신마치점",
+    "name_ja": "餅匠しづく 新町店",
+    "name_en": "Mochisho Shizuku Shinmachi",
+    "region": "osaka",
+    "area": "우츠보·니시구",
+    "category": "화과자·디저트",
+    "signature": "과일 찹쌀떡(フルーツ大福), 다이후쿠(大福)",
+    "dish": "과일 찹쌀떡 (フルーツ大福) · 다이후쿠 (大福)",
+    "dish_ja": "フルーツ大福 · 大福",
+    "dish_confidence": "high",
+    "serves": "과일 찹쌀떡(フルーツ大福), 다이후쿠(大福)",
+    "why": "얇고 부드러운 떡으로 유명한 찹쌀떡 전문점. 타베로그 3.75에 백명점 6회예요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.75 (리뷰 1,204건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270201/27024632/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 스위츠 WEST 2018·2019·2020·2022",
+        "url": "https://tabelog.com/osaka/A2701/A270201/27024632/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 화과자·감미처 WEST 2023·2026",
+        "url": "https://tabelog.com/osaka/A2701/A270201/27024632/"
+      }
+    ],
+    "tips": "포장은 10:30부터, 안에서 먹는 자리는 11:00~17:30 카운터 8석이에요. 카드 돼요.",
+    "address_ja": "大阪府大阪市西区新町1-17-17",
+    "address_building": "新町ハウス 1F",
+    "station": "니시오하시역 도보 4분, 요쓰바시역 도보 7분",
+    "phone": "+81-6-6536-0805",
+    "lat": 34.677613,
+    "lng": 135.494337,
+    "geo": "tabelog:pin",
+    "price_level": 1,
+    "price_note": "1,000~1,999엔(타베로그)",
+    "hours": "매일 10:30-18:00",
+    "closed": "정기휴일 표기 없음",
+    "hours_week": {
+      "mon": [
+        [
+          "10:30",
+          "18:00"
+        ]
+      ],
+      "tue": [
+        [
+          "10:30",
+          "18:00"
+        ]
+      ],
+      "wed": [
+        [
+          "10:30",
+          "18:00"
+        ]
+      ],
+      "thu": [
+        [
+          "10:30",
+          "18:00"
+        ]
+      ],
+      "fri": [
+        [
+          "10:30",
+          "18:00"
+        ]
+      ],
+      "sat": [
+        [
+          "10:30",
+          "18:00"
+        ]
+      ],
+      "sun": [
+        [
+          "10:30",
+          "18:00"
+        ]
+      ]
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "가능",
+    "booking_type": "전화예약만",
+    "booking_apps": [],
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270201/27024632/",
+    "tabelog_score": 3.75,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 스위츠 WEST 2018·2019·2020·2022",
+      "타베로그 백명점 화과자·감미처 WEST 2023·2026"
+    ],
+    "youtube": [],
+    "tags": [
+      "테이크아웃",
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.75",
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270201/27024632/",
+      "https://tabelog.com/kr/osaka/A2701/A270201/27024632/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-335",
+    "name_ko": "크리터즈 버거",
+    "name_ja": "クリッターズバーガー",
+    "name_en": "Critters Burger",
+    "region": "osaka",
+    "area": "신사이바시·아메무라",
+    "category": "와규·스테이크",
+    "signature": "수제 햄버거(ハンバーガー)",
+    "dish": "수제 햄버거 (ハンバーガー)",
+    "dish_ja": "ハンバーガー",
+    "dish_confidence": "high",
+    "serves": "수제 햄버거(ハンバーガー)",
+    "why": "아메리카무라의 수제 버거집. 타베로그 3.69에 햄버거 백명점 7회예요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.69 (리뷰 1,386건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270201/27041627/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 햄버거 2017·2018·2019·2021·2022·2024·2026",
+        "url": "https://tabelog.com/osaka/A2701/A270201/27041627/"
+      }
+    ],
+    "tips": "17시부터는 자리에서 담배를 피울 수 있어 낮에 가는 게 좋아요. 카드는 5,000엔부터 받아요. 밤에만 예약돼요. 카드·교통카드·QR 돼요. 25석이에요.",
+    "address_ja": "大阪府大阪市中央区西心斎橋1-10-35",
+    "address_building": "アルシュ11 １Ｆ",
+    "station": "요쓰바시역 도보 2분, 신사이바시역 도보 3분",
+    "phone": "+81-6-4963-9840",
+    "lat": 34.67422,
+    "lng": 135.498643,
+    "geo": "tabelog:pin",
+    "price_level": 1,
+    "price_note": "1,000~1,999엔(타베로그)",
+    "hours": "매일 11:00-22:00 (L.O. 21:00)",
+    "closed": "정기휴일 표기 없음",
+    "hours_week": {
+      "mon": [
+        [
+          "11:00",
+          "22:00"
+        ]
+      ],
+      "tue": [
+        [
+          "11:00",
+          "22:00"
+        ]
+      ],
+      "wed": [
+        [
+          "11:00",
+          "22:00"
+        ]
+      ],
+      "thu": [
+        [
+          "11:00",
+          "22:00"
+        ]
+      ],
+      "fri": [
+        [
+          "11:00",
+          "22:00"
+        ]
+      ],
+      "sat": [
+        [
+          "11:00",
+          "22:00"
+        ]
+      ],
+      "sun": [
+        [
+          "11:00",
+          "22:00"
+        ]
+      ]
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "가능",
+    "booking_type": "전화예약만",
+    "booking_apps": [],
+    "lo_by_day": {
+      "mon": [
+        "21:00"
+      ],
+      "tue": [
+        "21:00"
+      ],
+      "wed": [
+        "21:00"
+      ],
+      "thu": [
+        "21:00"
+      ],
+      "fri": [
+        "21:00"
+      ],
+      "sat": [
+        "21:00"
+      ],
+      "sun": [
+        "21:00"
+      ]
+    },
+    "lo_week": {
+      "mon": [
+        "21:00"
+      ],
+      "tue": [
+        "21:00"
+      ],
+      "wed": [
+        "21:00"
+      ],
+      "thu": [
+        "21:00"
+      ],
+      "fri": [
+        "21:00"
+      ],
+      "sat": [
+        "21:00"
+      ],
+      "sun": [
+        "21:00"
+      ]
+    },
+    "smoking": "흡연가능",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270201/27041627/",
+    "tabelog_score": 3.69,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 햄버거 2017·2018·2019·2021·2022·2024·2026"
+    ],
+    "youtube": [],
+    "tags": [
+      "혼밥가능",
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.69",
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270201/27041627/",
+      "https://tabelog.com/kr/osaka/A2701/A270201/27041627/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-336",
+    "name_ko": "루제리",
+    "name_ja": "ルッジェーリ",
+    "name_en": "Ruggeri",
+    "region": "osaka",
+    "area": "난바",
+    "category": "화과자·디저트",
+    "signature": "젤라토(ジェラート)",
+    "dish": "젤라토 (ジェラート)",
+    "dish_ja": "ジェラート",
+    "dish_confidence": "high",
+    "serves": "젤라토(ジェラート)",
+    "why": "난바 파크스 근처 젤라토 전문점. 타베로그 3.67에 아이스·젤라토 백명점 2회예요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.67 (리뷰 748건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270202/27058934/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 아이스·젤라토 2023·2026",
+        "url": "https://tabelog.com/osaka/A2701/A270202/27058934/"
+      }
+    ],
+    "tips": "카운터 8석과 테라스 3석. 카드·교통카드·QR 돼요.",
+    "address_ja": "大阪府大阪市浪速区難波中2丁目8-93",
+    "address_building": null,
+    "station": "난바역 도보 3~5분",
+    "phone": "+81-6-6586-9268",
+    "lat": 34.662192,
+    "lng": 135.500764,
+    "geo": "tabelog:pin",
+    "price_level": 1,
+    "price_note": "~999엔(타베로그)",
+    "hours": "월·목·금·토·일 11:00-19:00",
+    "closed": "화요일·수요일",
+    "hours_week": {
+      "mon": [
+        [
+          "11:00",
+          "19:00"
+        ]
+      ],
+      "thu": [
+        [
+          "11:00",
+          "19:00"
+        ]
+      ],
+      "fri": [
+        [
+          "11:00",
+          "19:00"
+        ]
+      ],
+      "sat": [
+        [
+          "11:00",
+          "19:00"
+        ]
+      ],
+      "sun": [
+        [
+          "11:00",
+          "19:00"
+        ]
+      ],
+      "tue": [],
+      "wed": []
+    },
+    "hours_note": null,
+    "notice": "연말연시에 길게 쉰다고 가게가 적어 두었어요(연말 휴무 날짜는 인스타그램에 올라와요).",
+    "reservation": "불가",
+    "booking_type": "현장방문",
+    "booking_apps": [],
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27058934/",
+    "tabelog_score": 3.67,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 아이스·젤라토 2023·2026"
+    ],
+    "youtube": [],
+    "tags": [
+      "테이크아웃",
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.67",
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270202/27058934/",
+      "https://tabelog.com/kr/osaka/A2701/A270202/27058934/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-337",
+    "name_ko": "멘쇼 시세이",
+    "name_ja": "麺匠至誠",
+    "name_en": "Mensho Shisei",
+    "region": "osaka",
+    "area": "신사이바시·아메무라",
+    "category": "라멘",
+    "signature": "라멘(ラーメン), 츠케멘(つけ麺)",
+    "dish": "라멘 (ラーメン) · 츠케멘 (つけ麺)",
+    "dish_ja": "ラーメン · つけ麺",
+    "dish_confidence": "high",
+    "serves": "라멘(ラーメン), 츠케멘(つけ麺)",
+    "why": "요쓰바시역 지하에서 바로 이어지는 라멘집. 타베로그 3.67에 라멘 OSAKA 백명점 4년 연속이에요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.67 (리뷰 1,089건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270201/27085783/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 라멘 OSAKA 2023·2024·2025·2026",
+        "url": "https://tabelog.com/osaka/A2701/A270201/27085783/"
+      }
+    ],
+    "tips": "국물이 떨어지면 끝나요. 한 달에 두 번쯤 월요일에도 쉬어요. 현금만 받아요. 18석이에요.",
+    "address_ja": "大阪府大阪市西区新町1-5-7",
+    "address_building": "四ツ橋ビルディング B1F",
+    "station": "요쓰바시역 2번 출구 바로 옆, 신사이바시역 도보 4분",
+    "phone": "+81-6-6534-0008",
+    "lat": 34.675647,
+    "lng": 135.496701,
+    "geo": "tabelog:pin",
+    "price_level": 1,
+    "price_note": "~999엔(타베로그)",
+    "hours": "월·화·수·토 11:00-14:30 / 목·금 11:00-14:30, 17:30-20:00",
+    "closed": "일요일, 월 2회 월요일 부정기",
+    "hours_week": {
+      "mon": [
+        [
+          "11:00",
+          "14:30"
+        ]
+      ],
+      "tue": [
+        [
+          "11:00",
+          "14:30"
+        ]
+      ],
+      "wed": [
+        [
+          "11:00",
+          "14:30"
+        ]
+      ],
+      "sat": [
+        [
+          "11:00",
+          "14:30"
+        ]
+      ],
+      "thu": [
+        [
+          "11:00",
+          "14:30"
+        ],
+        [
+          "17:30",
+          "20:00"
+        ]
+      ],
+      "fri": [
+        [
+          "11:00",
+          "14:30"
+        ],
+        [
+          "17:30",
+          "20:00"
+        ]
+      ],
+      "sun": []
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "불가",
+    "booking_type": "현장방문",
+    "booking_apps": [],
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270201/27085783/",
+    "tabelog_score": 3.67,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 라멘 OSAKA 2023·2024·2025·2026"
+    ],
+    "youtube": [],
+    "tags": [
+      "혼밥가능",
+      "현금만",
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.67",
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270201/27085783/",
+      "https://tabelog.com/kr/osaka/A2701/A270201/27085783/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-338",
+    "name_ko": "스탠드 쓰마미구이",
+    "name_ja": "スタンド ツマミグイ",
+    "name_en": "Stand Tsumamigui",
+    "region": "osaka",
+    "area": "난바",
+    "category": "이자카야·다치노미",
+    "signature": "서서 먹는 술안주(立ち飲み), 점심 카레(カレー)",
+    "dish": "서서 먹는 술안주 (立ち飲み) · 점심 카레 (カレー)",
+    "dish_ja": "立ち飲み · カレー",
+    "dish_confidence": "medium",
+    "serves": "서서 먹는 술안주(立ち飲み), 점심 카레(カレー)",
+    "why": "난바 파크스 서쪽의 서서 마시는 술집. 타베로그 3.63에 다치노미 백명점이고, 평일 점심에는 카레를 내요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.63 (리뷰 315건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270202/27117867/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 다치노미 2025",
+        "url": "https://tabelog.com/osaka/A2701/A270202/27117867/"
+      }
+    ],
+    "tips": "음식 2개와 음료 1개는 꼭 주문해야 해요. 안주가 인기라 저녁에는 한 시간쯤 기다리기도 해요. 현금만 받아요.",
+    "address_ja": "大阪府大阪市浪速区難波中3-3-10",
+    "address_building": "ナンバ清水ビル 1F",
+    "station": "난바역 도보 4분",
+    "phone": null,
+    "lat": 34.661727,
+    "lng": 135.500112,
+    "geo": "tabelog:pin",
+    "price_level": null,
+    "price_note": null,
+    "hours": "월~금 12:00-14:00 (L.O. 13:30), 17:00-23:00 (L.O. 22:30) / 토·일 16:00-24:00 (L.O. 23:30)",
+    "closed": "부정기",
+    "hours_week": {
+      "mon": [
+        [
+          "12:00",
+          "14:00"
+        ],
+        [
+          "17:00",
+          "23:00"
+        ]
+      ],
+      "tue": [
+        [
+          "12:00",
+          "14:00"
+        ],
+        [
+          "17:00",
+          "23:00"
+        ]
+      ],
+      "wed": [
+        [
+          "12:00",
+          "14:00"
+        ],
+        [
+          "17:00",
+          "23:00"
+        ]
+      ],
+      "thu": [
+        [
+          "12:00",
+          "14:00"
+        ],
+        [
+          "17:00",
+          "23:00"
+        ]
+      ],
+      "fri": [
+        [
+          "12:00",
+          "14:00"
+        ],
+        [
+          "17:00",
+          "23:00"
+        ]
+      ],
+      "sat": [
+        [
+          "16:00",
+          "24:00"
+        ]
+      ],
+      "sun": [
+        [
+          "16:00",
+          "24:00"
+        ]
+      ]
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "불가",
+    "booking_type": "현장방문",
+    "booking_apps": [],
+    "lo_by_day": {
+      "mon": [
+        "13:30",
+        "22:30"
+      ],
+      "tue": [
+        "13:30",
+        "22:30"
+      ],
+      "wed": [
+        "13:30",
+        "22:30"
+      ],
+      "thu": [
+        "13:30",
+        "22:30"
+      ],
+      "fri": [
+        "13:30",
+        "22:30"
+      ],
+      "sat": [
+        "23:30"
+      ],
+      "sun": [
+        "23:30"
+      ]
+    },
+    "lo_week": {
+      "mon": [
+        "13:30",
+        "22:30"
+      ],
+      "tue": [
+        "13:30",
+        "22:30"
+      ],
+      "wed": [
+        "13:30",
+        "22:30"
+      ],
+      "thu": [
+        "13:30",
+        "22:30"
+      ],
+      "fri": [
+        "13:30",
+        "22:30"
+      ],
+      "sat": [
+        "23:30"
+      ],
+      "sun": [
+        "23:30"
+      ]
+    },
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27117867/",
+    "tabelog_score": 3.63,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 다치노미 2025"
+    ],
+    "youtube": [],
+    "tags": [
+      "줄서는집",
+      "현금만",
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.63",
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270202/27117867/",
+      "https://tabelog.com/kr/osaka/A2701/A270202/27117867/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-339",
+    "name_ko": "다이코쿠",
+    "name_ja": "大黒",
+    "name_en": "Daikoku",
+    "region": "osaka",
+    "area": "도톤보리·난바",
+    "category": "일식·카이세키",
+    "signature": "가야쿠고한(かやくご飯, 양념밥), 생선구이, 된장국",
+    "dish": "가야쿠고한 (かやくご飯) · 생선구이 · 된장국",
+    "dish_ja": "かやくご飯",
+    "dish_confidence": "high",
+    "serves": "가야쿠고한(かやくご飯, 양념밥), 생선구이, 된장국",
+    "why": "도톤보리 서쪽에서 가야쿠고한을 지어 온 작은 식당. 타베로그 3.58에 정식·식당 백명점 3회예요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.58 (리뷰 659건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270202/27001293/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 정식 2021",
+        "url": "https://tabelog.com/osaka/A2701/A270202/27001293/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 식당 2024·2026",
+        "url": "https://tabelog.com/osaka/A2701/A270202/27001293/"
+      }
+    ],
+    "tips": "점심만 열어요. 밥에 반찬과 국을 하나씩 골라요. 14석이에요. 현금만 받아요.",
+    "address_ja": "大阪府大阪市中央区道頓堀2-2-7",
+    "address_building": null,
+    "station": "오사카난바역 25번 출구 도보 1분",
+    "phone": "+81-6-6211-1101",
+    "lat": 34.668215,
+    "lng": 135.499987,
+    "geo": "tabelog:pin",
+    "price_level": null,
+    "price_note": null,
+    "hours": "화~토 11:30-14:30 (L.O. 14:00)",
+    "closed": "월요일·일요일",
+    "hours_week": {
+      "tue": [
+        [
+          "11:30",
+          "14:30"
+        ]
+      ],
+      "wed": [
+        [
+          "11:30",
+          "14:30"
+        ]
+      ],
+      "thu": [
+        [
+          "11:30",
+          "14:30"
+        ]
+      ],
+      "fri": [
+        [
+          "11:30",
+          "14:30"
+        ]
+      ],
+      "sat": [
+        [
+          "11:30",
+          "14:30"
+        ]
+      ],
+      "mon": [],
+      "sun": []
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 작은 가게라 연말 영업은 꼭 확인하세요.",
+    "reservation": "불가",
+    "booking_type": "현장방문",
+    "booking_apps": [],
+    "lo_by_day": {
+      "tue": [
+        "14:00"
+      ],
+      "wed": [
+        "14:00"
+      ],
+      "thu": [
+        "14:00"
+      ],
+      "fri": [
+        "14:00"
+      ],
+      "sat": [
+        "14:00"
+      ],
+      "mon": [],
+      "sun": []
+    },
+    "lo_week": {
+      "tue": [
+        "14:00"
+      ],
+      "wed": [
+        "14:00"
+      ],
+      "thu": [
+        "14:00"
+      ],
+      "fri": [
+        "14:00"
+      ],
+      "sat": [
+        "14:00"
+      ],
+      "mon": [],
+      "sun": []
+    },
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27001293/",
+    "tabelog_score": 3.58,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 정식 2021",
+      "타베로그 백명점 식당 2024·2026"
+    ],
+    "youtube": [],
+    "tags": [
+      "노포",
+      "혼밥가능",
+      "현금만",
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270202/27001293/",
+      "https://tabelog.com/kr/osaka/A2701/A270202/27001293/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-340",
+    "name_ko": "멘니 히카리오 별저",
+    "name_ja": "麺に光を 別邸",
+    "name_en": "Men ni Hikari wo Bettei",
+    "region": "osaka",
+    "area": "난바",
+    "category": "라멘",
+    "signature": "라멘(ラーメン)",
+    "dish": "라멘 (ラーメン)",
+    "dish_ja": "ラーメン",
+    "dish_confidence": "medium",
+    "serves": "라멘(ラーメン)",
+    "why": "호텔에서 걸어갈 만한 난바의 라멘집. 타베로그 3.58, 리뷰 555건이에요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.58 (리뷰 555건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270202/27124370/"
+      }
+    ],
+    "tips": "현금만 받아요. 12석이에요.",
+    "address_ja": "大阪府大阪市浪速区難波中1-18-8",
+    "address_building": "なんばカルチャービル 1F",
+    "station": "난바역 도보 2분",
+    "phone": null,
+    "lat": 34.66395,
+    "lng": 135.500285,
+    "geo": "tabelog:pin",
+    "price_level": 1,
+    "price_note": "~999엔(타베로그)",
+    "hours": "월·화·금·토·일 11:30-15:00, 18:00-20:30",
+    "closed": "수요일·목요일",
+    "hours_week": {
+      "mon": [
+        [
+          "11:30",
+          "15:00"
+        ],
+        [
+          "18:00",
+          "20:30"
+        ]
+      ],
+      "tue": [
+        [
+          "11:30",
+          "15:00"
+        ],
+        [
+          "18:00",
+          "20:30"
+        ]
+      ],
+      "fri": [
+        [
+          "11:30",
+          "15:00"
+        ],
+        [
+          "18:00",
+          "20:30"
+        ]
+      ],
+      "sat": [
+        [
+          "11:30",
+          "15:00"
+        ],
+        [
+          "18:00",
+          "20:30"
+        ]
+      ],
+      "sun": [
+        [
+          "11:30",
+          "15:00"
+        ],
+        [
+          "18:00",
+          "20:30"
+        ]
+      ],
+      "wed": [],
+      "thu": []
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "불가",
+    "booking_type": "현장방문",
+    "booking_apps": [],
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27124370/",
+    "tabelog_score": 3.58,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [],
+    "youtube": [],
+    "tags": [
+      "혼밥가능",
+      "현금만"
+    ],
+    "legend_level": 1,
+    "editor_level": 1,
+    "icon": false,
+    "evidence": [],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270202/27124370/",
+      "https://tabelog.com/kr/osaka/A2701/A270202/27124370/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-341",
+    "name_ko": "빅투아르 신사이바시점",
+    "name_ja": "ヴィクトワール 大阪心斎橋店",
+    "name_en": "Victoire Shinsaibashi",
+    "region": "osaka",
+    "area": "신사이바시·아메무라",
+    "category": "베이커리",
+    "signature": "빵, 샌드위치(サンドイッチ)",
+    "dish": "빵 (パン) · 샌드위치 (サンドイッチ)",
+    "dish_ja": "パン · サンドイッチ",
+    "dish_confidence": "high",
+    "serves": "빵, 샌드위치(サンドイッチ)",
+    "why": "신사이바시역 지하상가 크리스타 나가호리의 빵집 겸 카페. 평일 7:30, 주말 8:00부터 22:00까지 열어 아침 먹기 좋아요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.57 (리뷰 361건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270201/27005252/"
+      }
+    ],
+    "tips": "흡연 구역이 있고 12~14시는 전부 금연이에요. 카드·교통카드·QR 돼요. 20석이에요.",
+    "address_ja": "大阪府大阪市中央区南船場4丁目",
+    "address_building": "クリスタ長堀 WEST TOWN",
+    "station": "신사이바시역 2번 출구 도보 2분",
+    "phone": "+81-6-6282-2082",
+    "lat": 34.675012,
+    "lng": 135.499679,
+    "geo": "tabelog:pin",
+    "price_level": null,
+    "price_note": null,
+    "hours": "월~금 07:30-22:00 / 토·일 08:00-22:00",
+    "closed": "정기휴일 표기 없음",
+    "hours_week": {
+      "mon": [
+        [
+          "07:30",
+          "22:00"
+        ]
+      ],
+      "tue": [
+        [
+          "07:30",
+          "22:00"
+        ]
+      ],
+      "wed": [
+        [
+          "07:30",
+          "22:00"
+        ]
+      ],
+      "thu": [
+        [
+          "07:30",
+          "22:00"
+        ]
+      ],
+      "fri": [
+        [
+          "07:30",
+          "22:00"
+        ]
+      ],
+      "sat": [
+        [
+          "08:00",
+          "22:00"
+        ]
+      ],
+      "sun": [
+        [
+          "08:00",
+          "22:00"
+        ]
+      ]
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "불가",
+    "booking_type": "현장방문",
+    "booking_apps": [],
+    "smoking": "분연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270201/27005252/",
+    "tabelog_score": 3.57,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [],
+    "youtube": [],
+    "tags": [
+      "아침식사",
+      "테이크아웃"
+    ],
+    "legend_level": 1,
+    "editor_level": 1,
+    "icon": false,
+    "evidence": [],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270201/27005252/",
+      "https://tabelog.com/kr/osaka/A2701/A270201/27005252/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-342",
+    "name_ko": "간소 아이스도그",
+    "name_ja": "元祖アイスドッグ",
+    "name_en": "Ganso Ice Dog",
+    "region": "osaka",
+    "area": "신사이바시·아메무라",
+    "category": "화과자·디저트",
+    "signature": "아이스도그(アイスドッグ, 튀긴 빵에 소프트크림)",
+    "dish": "아이스도그 (アイスドッグ)",
+    "dish_ja": "アイスドッグ",
+    "dish_confidence": "high",
+    "serves": "아이스도그(アイスドッグ, 튀긴 빵에 소프트크림)",
+    "why": "갓 튀긴 뜨거운 빵에 차가운 소프트크림을 끼운 아메리카무라 명물. 타베로그 3.45예요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.45 (리뷰 172건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270201/27041016/"
+      }
+    ],
+    "tips": "안에서 담배를 피울 수 있어요. 현금만 받아요. 16석이에요.",
+    "address_ja": "大阪府大阪市中央区西心斎橋1-7-11",
+    "address_building": null,
+    "station": "신사이바시역 도보 5분",
+    "phone": "+81-6-6281-8089",
+    "lat": 34.672304,
+    "lng": 135.498082,
+    "geo": "tabelog:pin",
+    "price_level": null,
+    "price_note": null,
+    "hours": "매일 11:00-21:00",
+    "closed": "부정기",
+    "hours_week": {
+      "mon": [
+        [
+          "11:00",
+          "21:00"
+        ]
+      ],
+      "tue": [
+        [
+          "11:00",
+          "21:00"
+        ]
+      ],
+      "wed": [
+        [
+          "11:00",
+          "21:00"
+        ]
+      ],
+      "thu": [
+        [
+          "11:00",
+          "21:00"
+        ]
+      ],
+      "fri": [
+        [
+          "11:00",
+          "21:00"
+        ]
+      ],
+      "sat": [
+        [
+          "11:00",
+          "21:00"
+        ]
+      ],
+      "sun": [
+        [
+          "11:00",
+          "21:00"
+        ]
+      ]
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "불가",
+    "booking_type": "현장방문",
+    "booking_apps": [],
+    "smoking": "흡연가능",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270201/27041016/",
+    "tabelog_score": 3.45,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [],
+    "youtube": [],
+    "tags": [
+      "원조",
+      "테이크아웃",
+      "현금만"
+    ],
+    "legend_level": 1,
+    "editor_level": 1,
+    "icon": false,
+    "evidence": [],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270201/27041016/",
+      "https://tabelog.com/kr/osaka/A2701/A270201/27041016/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "osaka-343",
+    "name_ko": "카스야 호젠지점",
+    "name_ja": "KASUYA 法善寺店",
+    "name_en": "Kasuya Hozenji",
+    "region": "osaka",
+    "area": "도톤보리·난바",
+    "category": "우동·소바",
+    "signature": "카스우동(かすうどん, 소 내장을 튀긴 고명을 올린 우동)",
+    "dish": "카스우동 (かすうどん)",
+    "dish_ja": "かすうどん",
+    "dish_confidence": "high",
+    "serves": "카스우동(かすうどん, 소 내장을 튀긴 고명을 올린 우동)",
+    "why": "남오사카 명물 카스우동을 호젠지 골목에서 먹는 카운터집. 바삭하게 튀긴 소 내장이 국물에 감칠맛을 더해요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.54 (리뷰 543건, 2026-12-26)",
+        "url": "https://tabelog.com/osaka/A2701/A270202/27045072/"
+      }
+    ],
+    "tips": "카스우동 900엔(2026-12 후기). 카운터만 있어요. 카드는 안 되고 QR 결제는 돼요. 10석이에요.",
+    "address_ja": "大阪府大阪市中央区難波1-5-20",
+    "address_building": null,
+    "station": "난바역 도보 2분, 호젠지 옆",
+    "phone": "+81-6-6211-1291",
+    "lat": 34.66779,
+    "lng": 135.501794,
+    "geo": "tabelog:pin",
+    "price_level": 1,
+    "price_note": "~999엔(타베로그)",
+    "hours": "월·화·금·토·일 00:00-24:00 / 수·목 10:00-22:00",
+    "closed": "정기휴일 표기 없음",
+    "hours_week": {
+      "wed": [
+        [
+          "10:00",
+          "22:00"
+        ]
+      ],
+      "thu": [
+        [
+          "10:00",
+          "22:00"
+        ]
+      ],
+      "mon": [
+        [
+          "00:00",
+          "24:00"
+        ]
+      ],
+      "tue": [
+        [
+          "00:00",
+          "24:00"
+        ]
+      ],
+      "fri": [
+        [
+          "00:00",
+          "24:00"
+        ]
+      ],
+      "sat": [
+        [
+          "00:00",
+          "24:00"
+        ]
+      ],
+      "sun": [
+        [
+          "00:00",
+          "24:00"
+        ]
+      ]
+    },
+    "hours_note": "공식 안내에는 수요일 휴무로 나온다는 말도 있어요. 수요일에는 먼저 확인하세요.",
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "불가",
+    "booking_type": "현장방문",
+    "booking_apps": [],
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27045072/",
+    "tabelog_score": 3.54,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [],
+    "youtube": [],
+    "tags": [
+      "심야영업",
+      "혼밥가능",
+      "가성비"
+    ],
+    "legend_level": 1,
+    "editor_level": 1,
+    "icon": false,
+    "evidence": [],
+    "sources": [
+      "https://tabelog.com/osaka/A2701/A270202/27045072/",
+      "https://tabelog.com/kr/osaka/A2701/A270202/27045072/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
     "id": "kyoto-001",
     "name_ko": "아카가키야",
     "name_ja": "赤垣屋",
@@ -77576,6 +78846,1986 @@
       "https://tabelog.com/kyoto/A2601/A260301/26022668/",
       "https://tabelog.com/kr/kyoto/A2601/A260301/26022668/",
       "https://tabelog.com/kyoto/A2601/A260301/26022668/dtlrvwlst/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "kyoto-219",
+    "name_ko": "쓰키지",
+    "name_ja": "築地",
+    "name_en": "Tsukiji",
+    "region": "kyoto",
+    "area": "가와라마치·기야마치",
+    "category": "카페·킷사텐",
+    "signature": "비엔나커피(ウインナーコーヒー)",
+    "dish": "비엔나커피 (ウインナーコーヒー)",
+    "dish_ja": "ウインナーコーヒー",
+    "dish_confidence": "high",
+    "serves": "비엔나커피(ウインナーコーヒー)",
+    "why": "가와라마치 골목의 고풍스러운 킷사텐. 타베로그 3.63에 킷사텐 백명점 3회예요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.63 (리뷰 724건, 2026-12-26)",
+        "url": "https://tabelog.com/kyoto/A2601/A260201/26001588/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 킷사텐 2021·2022·2026",
+        "url": "https://tabelog.com/kyoto/A2601/A260201/26001588/"
+      }
+    ],
+    "tips": "자리에서 담배를 피울 수 있어요. 주문이 16시에 끝나요. 현금만 받아요.",
+    "address_ja": "京都府京都市中京区米屋町384-2",
+    "address_building": null,
+    "station": "교토가와라마치역 도보 1분",
+    "phone": "+81-75-221-1053",
+    "lat": 35.004347,
+    "lng": 135.769528,
+    "geo": "tabelog:pin",
+    "price_level": null,
+    "price_note": null,
+    "hours": "매일 11:00-17:00 (L.O. 16:00)",
+    "closed": "정기휴일 표기 없음",
+    "hours_week": {
+      "mon": [
+        [
+          "11:00",
+          "17:00"
+        ]
+      ],
+      "tue": [
+        [
+          "11:00",
+          "17:00"
+        ]
+      ],
+      "wed": [
+        [
+          "11:00",
+          "17:00"
+        ]
+      ],
+      "thu": [
+        [
+          "11:00",
+          "17:00"
+        ]
+      ],
+      "fri": [
+        [
+          "11:00",
+          "17:00"
+        ]
+      ],
+      "sat": [
+        [
+          "11:00",
+          "17:00"
+        ]
+      ],
+      "sun": [
+        [
+          "11:00",
+          "17:00"
+        ]
+      ]
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "불가",
+    "booking_type": "현장방문",
+    "booking_apps": [],
+    "lo_by_day": {
+      "mon": [
+        "16:00"
+      ],
+      "tue": [
+        "16:00"
+      ],
+      "wed": [
+        "16:00"
+      ],
+      "thu": [
+        "16:00"
+      ],
+      "fri": [
+        "16:00"
+      ],
+      "sat": [
+        "16:00"
+      ],
+      "sun": [
+        "16:00"
+      ]
+    },
+    "lo_week": {
+      "mon": [
+        "16:00"
+      ],
+      "tue": [
+        "16:00"
+      ],
+      "wed": [
+        "16:00"
+      ],
+      "thu": [
+        "16:00"
+      ],
+      "fri": [
+        "16:00"
+      ],
+      "sat": [
+        "16:00"
+      ],
+      "sun": [
+        "16:00"
+      ]
+    },
+    "smoking": "흡연가능",
+    "tabelog_url": "https://tabelog.com/kyoto/A2601/A260201/26001588/",
+    "tabelog_score": 3.63,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 킷사텐 2021·2022·2026"
+    ],
+    "youtube": [],
+    "tags": [
+      "노포",
+      "현금만",
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "타베로그 3.63",
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/kyoto/A2601/A260201/26001588/",
+      "https://tabelog.com/kr/kyoto/A2601/A260201/26001588/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "kyoto-220",
+    "name_ko": "교토 기온 오카루",
+    "name_ja": "京都祇園 おかる",
+    "name_en": "Kyoto Gion Okaru",
+    "region": "kyoto",
+    "area": "기온·히가시야마",
+    "category": "우동·소바",
+    "signature": "치즈 고기 카레우동(チーズ肉カレーうどん), 앙카케 우동(あんかけうどん)",
+    "dish": "치즈 고기 카레우동 (チーズ肉カレーうどん) · 앙카케 우동 (あんかけうどん)",
+    "dish_ja": "チーズ肉カレーうどん · あんかけうどん",
+    "dish_confidence": "high",
+    "serves": "치즈 고기 카레우동(チーズ肉カレーうどん), 앙카케 우동(あんかけうどん)",
+    "why": "기온 사람들이 밤늦게 찾는 우동집. 걸쭉한 다시 국물에 생강을 올린 앙카케 우동과 카레우동이 유명해요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.59 (리뷰 1,467건, 2026-12-26)",
+        "url": "https://tabelog.com/kyoto/A2601/A260301/26001282/"
+      }
+    ],
+    "tips": "일요일은 점심만 열어요. 저녁에는 담배를 피울 수 있어요. 현금만 받아요. 37석이에요.",
+    "address_ja": "京都府京都市東山区八坂新地富永町132",
+    "address_building": null,
+    "station": "기온시조역 7번 출구 도보 3분",
+    "phone": "+81-75-541-1001",
+    "lat": 35.004328,
+    "lng": 135.774115,
+    "geo": "tabelog:pin",
+    "price_level": 1,
+    "price_note": "1,000~1,999엔(타베로그)",
+    "hours": "월~목 11:00-15:00, 17:00-26:00 / 금 11:00-15:00, 17:00-26:30 / 토 11:00-15:00, 17:00-27:00 / 일 11:00-15:00",
+    "closed": "정기휴일 표기 없음",
+    "hours_week": {
+      "mon": [
+        [
+          "11:00",
+          "15:00"
+        ],
+        [
+          "17:00",
+          "26:00"
+        ]
+      ],
+      "tue": [
+        [
+          "11:00",
+          "15:00"
+        ],
+        [
+          "17:00",
+          "26:00"
+        ]
+      ],
+      "wed": [
+        [
+          "11:00",
+          "15:00"
+        ],
+        [
+          "17:00",
+          "26:00"
+        ]
+      ],
+      "thu": [
+        [
+          "11:00",
+          "15:00"
+        ],
+        [
+          "17:00",
+          "26:00"
+        ]
+      ],
+      "fri": [
+        [
+          "11:00",
+          "15:00"
+        ],
+        [
+          "17:00",
+          "26:30"
+        ]
+      ],
+      "sat": [
+        [
+          "11:00",
+          "15:00"
+        ],
+        [
+          "17:00",
+          "27:00"
+        ]
+      ],
+      "sun": [
+        [
+          "11:00",
+          "15:00"
+        ]
+      ]
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "불가",
+    "booking_type": "현장방문",
+    "booking_apps": [],
+    "smoking": "흡연가능",
+    "tabelog_url": "https://tabelog.com/kyoto/A2601/A260301/26001282/",
+    "tabelog_score": 3.59,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [],
+    "youtube": [],
+    "tags": [
+      "현지인맛집",
+      "심야영업",
+      "현금만"
+    ],
+    "legend_level": 1,
+    "editor_level": 1,
+    "icon": false,
+    "evidence": [],
+    "sources": [
+      "https://tabelog.com/kyoto/A2601/A260301/26001282/",
+      "https://tabelog.com/kr/kyoto/A2601/A260301/26001282/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "kyoto-221",
+    "name_ko": "카이카도 카페",
+    "name_ja": "カイカドウ カフェ",
+    "name_en": "Kaikado Cafe",
+    "region": "kyoto",
+    "area": "교토역",
+    "category": "카페·킷사텐",
+    "signature": "커피(コーヒー), 치즈케이크(チーズケーキ)",
+    "dish": "커피 (コーヒー) · 치즈케이크 (チーズケーキ)",
+    "dish_ja": "コーヒー · チーズケーキ",
+    "dish_confidence": "high",
+    "serves": "커피(コーヒー), 치즈케이크(チーズケーキ)",
+    "why": "차통 노포 가이카도가 옛 전차 건물을 고쳐 낸 카페. 타베로그 3.58에 카페 백명점이에요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.58 (리뷰 395건, 2026-12-26)",
+        "url": "https://tabelog.com/kyoto/A2601/A260101/26027350/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 카페 WEST 2025",
+        "url": "https://tabelog.com/kyoto/A2601/A260101/26027350/"
+      }
+    ],
+    "tips": "평일은 16시, 주말은 17시에 닫아요. 카드·교통카드·QR 돼요. 31석이에요.",
+    "address_ja": "京都府京都市下京区河原町通七条上ル住吉町352",
+    "address_building": null,
+    "station": "시치조역 도보 4분",
+    "phone": "+81-75-353-5668",
+    "lat": 34.989911,
+    "lng": 135.764407,
+    "geo": "tabelog:pin",
+    "price_level": null,
+    "price_note": null,
+    "hours": "월~금 08:00-16:00 / 토·일 08:00-17:00",
+    "closed": "정기휴일 표기 없음",
+    "hours_week": {
+      "mon": [
+        [
+          "08:00",
+          "16:00"
+        ]
+      ],
+      "tue": [
+        [
+          "08:00",
+          "16:00"
+        ]
+      ],
+      "wed": [
+        [
+          "08:00",
+          "16:00"
+        ]
+      ],
+      "thu": [
+        [
+          "08:00",
+          "16:00"
+        ]
+      ],
+      "fri": [
+        [
+          "08:00",
+          "16:00"
+        ]
+      ],
+      "sat": [
+        [
+          "08:00",
+          "17:00"
+        ]
+      ],
+      "sun": [
+        [
+          "08:00",
+          "17:00"
+        ]
+      ]
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "가능",
+    "booking_type": "전화예약만",
+    "booking_apps": [],
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/kyoto/A2601/A260101/26027350/",
+    "tabelog_score": 3.58,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 카페 WEST 2025"
+    ],
+    "youtube": [],
+    "tags": [
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/kyoto/A2601/A260101/26027350/",
+      "https://tabelog.com/kr/kyoto/A2601/A260101/26027350/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "kyoto-222",
+    "name_ko": "나카무라 도키치 본점 교토역점",
+    "name_ja": "中村藤吉本店 京都駅店",
+    "name_en": "Nakamura Tokichi Kyoto Station",
+    "region": "kyoto",
+    "area": "교토역",
+    "category": "화과자·디저트",
+    "signature": "생차 젤리(生茶ゼリイ), 말차 파르페(抹茶パフェ)",
+    "dish": "생차 젤리 (生茶ゼリイ) · 말차 파르페 (抹茶パフェ)",
+    "dish_ja": "生茶ゼリイ · 抹茶パフェ",
+    "dish_confidence": "high",
+    "serves": "생차 젤리(生茶ゼリイ), 말차 파르페(抹茶パフェ)",
+    "why": "우지 차 노포의 교토역점. 타베로그 3.54에 백명점 3회이고, 역 안이라 기차 타기 전에 들르기 좋아요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.54 (리뷰 1,528건, 2026-12-26)",
+        "url": "https://tabelog.com/kyoto/A2601/A260101/26005903/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 스위츠 WEST 2018·2019",
+        "url": "https://tabelog.com/kyoto/A2601/A260101/26005903/"
+      },
+      {
+        "type": "수상·백명점",
+        "detail": "타베로그 백명점 화과자·감미처 WEST 2023",
+        "url": "https://tabelog.com/kyoto/A2601/A260101/26005903/"
+      }
+    ],
+    "tips": "20~90분 기다렸다는 후기가 있어 시간이 넉넉할 때만. 포장도 돼요(21시까지). 카드·전자화폐 돼요. 38석이에요.",
+    "address_ja": "京都府京都市下京区烏丸通塩小路下る東塩小路町",
+    "address_building": "ジェイアール京都伊勢丹 3F JR西口改札前イートパラダイス",
+    "station": "JR교토역 서쪽 개찰구 앞",
+    "phone": "+81-75-352-1111",
+    "lat": 34.985133,
+    "lng": 135.758013,
+    "geo": "tabelog:pin",
+    "price_level": 1,
+    "price_note": "1,000~1,999엔(타베로그)",
+    "hours": "매일 11:00-22:00 (L.O. 21:00)",
+    "closed": "정기휴일 표기 없음",
+    "hours_week": {
+      "mon": [
+        [
+          "11:00",
+          "22:00"
+        ]
+      ],
+      "tue": [
+        [
+          "11:00",
+          "22:00"
+        ]
+      ],
+      "wed": [
+        [
+          "11:00",
+          "22:00"
+        ]
+      ],
+      "thu": [
+        [
+          "11:00",
+          "22:00"
+        ]
+      ],
+      "fri": [
+        [
+          "11:00",
+          "22:00"
+        ]
+      ],
+      "sat": [
+        [
+          "11:00",
+          "22:00"
+        ]
+      ],
+      "sun": [
+        [
+          "11:00",
+          "22:00"
+        ]
+      ]
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "불가",
+    "booking_type": "현장방문",
+    "booking_apps": [],
+    "lo_by_day": {
+      "mon": [
+        "21:00"
+      ],
+      "tue": [
+        "21:00"
+      ],
+      "wed": [
+        "21:00"
+      ],
+      "thu": [
+        "21:00"
+      ],
+      "fri": [
+        "21:00"
+      ],
+      "sat": [
+        "21:00"
+      ],
+      "sun": [
+        "21:00"
+      ]
+    },
+    "lo_week": {
+      "mon": [
+        "21:00"
+      ],
+      "tue": [
+        "21:00"
+      ],
+      "wed": [
+        "21:00"
+      ],
+      "thu": [
+        "21:00"
+      ],
+      "fri": [
+        "21:00"
+      ],
+      "sat": [
+        "21:00"
+      ],
+      "sun": [
+        "21:00"
+      ]
+    },
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/kyoto/A2601/A260101/26005903/",
+    "tabelog_score": 3.54,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [
+      "타베로그 백명점 스위츠 WEST 2018·2019",
+      "타베로그 백명점 화과자·감미처 WEST 2023"
+    ],
+    "youtube": [],
+    "tags": [
+      "줄서는집",
+      "테이크아웃",
+      "관광객인기",
+      "백명점"
+    ],
+    "legend_level": 2,
+    "editor_level": 2,
+    "icon": false,
+    "evidence": [
+      "백명점"
+    ],
+    "sources": [
+      "https://tabelog.com/kyoto/A2601/A260101/26005903/",
+      "https://tabelog.com/kr/kyoto/A2601/A260101/26005903/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "kyoto-223",
+    "name_ko": "오멘 닛폰 시조 폰토초점",
+    "name_ja": "おめんNIPPON 四条先斗町店",
+    "name_en": "Omen Nippon Shijo Pontocho",
+    "region": "kyoto",
+    "area": "가와라마치·기야마치",
+    "category": "우동·소바",
+    "signature": "오멘 우동(おめん, 채소와 깨를 넣어 찍어 먹는 우동)",
+    "dish": "오멘 우동 (おめん)",
+    "dish_ja": "おめん",
+    "dish_confidence": "high",
+    "serves": "오멘 우동(おめん, 채소와 깨를 넣어 찍어 먹는 우동)",
+    "why": "긴카쿠지 우동 노포 오멘의 폰토초점. 시조대교 바로 옆이라 강변 산책 뒤 저녁으로 좋아요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.52 (리뷰 475건, 2026-12-26)",
+        "url": "https://tabelog.com/kyoto/A2601/A260201/26001805/"
+      }
+    ],
+    "tips": "카드·QR 돼요. 39석이에요.",
+    "address_ja": "京都府京都市中京区四条通先斗町西入ル柏屋町171-1",
+    "address_building": null,
+    "station": "교토가와라마치역 도보 1분",
+    "phone": "+81-75-253-0377",
+    "lat": 35.003938,
+    "lng": 135.770858,
+    "geo": "tabelog:pin",
+    "price_level": 1,
+    "price_note": "1,000~1,999엔(타베로그)",
+    "hours": "매일 11:00-16:00 (L.O. 15:00), 17:00-21:00 (L.O. 20:00)",
+    "closed": "12/30~1/2, 목요일 부정기",
+    "hours_week": {
+      "mon": [
+        [
+          "11:00",
+          "16:00"
+        ],
+        [
+          "17:00",
+          "21:00"
+        ]
+      ],
+      "tue": [
+        [
+          "11:00",
+          "16:00"
+        ],
+        [
+          "17:00",
+          "21:00"
+        ]
+      ],
+      "wed": [
+        [
+          "11:00",
+          "16:00"
+        ],
+        [
+          "17:00",
+          "21:00"
+        ]
+      ],
+      "thu": [
+        [
+          "11:00",
+          "16:00"
+        ],
+        [
+          "17:00",
+          "21:00"
+        ]
+      ],
+      "fri": [
+        [
+          "11:00",
+          "16:00"
+        ],
+        [
+          "17:00",
+          "21:00"
+        ]
+      ],
+      "sat": [
+        [
+          "11:00",
+          "16:00"
+        ],
+        [
+          "17:00",
+          "21:00"
+        ]
+      ],
+      "sun": [
+        [
+          "11:00",
+          "16:00"
+        ],
+        [
+          "17:00",
+          "21:00"
+        ]
+      ]
+    },
+    "hours_note": null,
+    "notice": "12/30~1/2 휴무(타베로그 가게 안내)",
+    "reservation": "불가",
+    "booking_type": "현장방문",
+    "booking_apps": [],
+    "lo_by_day": {
+      "mon": [
+        "15:00",
+        "20:00"
+      ],
+      "tue": [
+        "15:00",
+        "20:00"
+      ],
+      "wed": [
+        "15:00",
+        "20:00"
+      ],
+      "thu": [
+        "15:00",
+        "20:00"
+      ],
+      "fri": [
+        "15:00",
+        "20:00"
+      ],
+      "sat": [
+        "15:00",
+        "20:00"
+      ],
+      "sun": [
+        "15:00",
+        "20:00"
+      ]
+    },
+    "lo_week": {
+      "mon": [
+        "15:00",
+        "20:00"
+      ],
+      "tue": [
+        "15:00",
+        "20:00"
+      ],
+      "wed": [
+        "15:00",
+        "20:00"
+      ],
+      "thu": [
+        "15:00",
+        "20:00"
+      ],
+      "fri": [
+        "15:00",
+        "20:00"
+      ],
+      "sat": [
+        "15:00",
+        "20:00"
+      ],
+      "sun": [
+        "15:00",
+        "20:00"
+      ]
+    },
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/kyoto/A2601/A260201/26001805/",
+    "tabelog_score": 3.52,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [],
+    "youtube": [],
+    "tags": [
+      "혼밥가능"
+    ],
+    "legend_level": 1,
+    "editor_level": 1,
+    "icon": false,
+    "evidence": [],
+    "sources": [
+      "https://tabelog.com/kyoto/A2601/A260201/26001805/",
+      "https://tabelog.com/kr/kyoto/A2601/A260201/26001805/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "kyoto-224",
+    "name_ko": "쿠라스 교토 스탠드",
+    "name_ja": "Kurasu",
+    "name_en": "Kurasu Kyoto",
+    "region": "kyoto",
+    "area": "교토역",
+    "category": "카페·킷사텐",
+    "signature": "핸드드립 커피(ハンドドリップ), 라테(ラテ)",
+    "dish": "핸드드립 커피 (ハンドドリップ) · 라테 (ラテ)",
+    "dish_ja": "ハンドドリップ · ラテ",
+    "dish_confidence": "high",
+    "serves": "핸드드립 커피(ハンドドリップ), 라테(ラテ)",
+    "why": "교토역에서 5분 거리의 스페셜티 커피 스탠드. 아침 8시부터 열어 체크아웃 뒤 한 잔 하기 좋아요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.52 (리뷰 210건, 2026-12-26)",
+        "url": "https://tabelog.com/kyoto/A2601/A260101/26027807/"
+      }
+    ],
+    "tips": "앉는 자리 4개와 서는 자리 5개예요. 카드·교통카드·QR 돼요. 9석이에요.",
+    "address_ja": "京都府京都市下京区東油小路町552",
+    "address_building": null,
+    "station": "교토역 도보 5분",
+    "phone": "+81-75-744-0804",
+    "lat": 34.986386,
+    "lng": 135.75386,
+    "geo": "tabelog:pin",
+    "price_level": 1,
+    "price_note": "~999엔(타베로그)",
+    "hours": "월·화·목·금·토·일 08:00-18:00",
+    "closed": "수요일",
+    "hours_week": {
+      "mon": [
+        [
+          "08:00",
+          "18:00"
+        ]
+      ],
+      "tue": [
+        [
+          "08:00",
+          "18:00"
+        ]
+      ],
+      "thu": [
+        [
+          "08:00",
+          "18:00"
+        ]
+      ],
+      "fri": [
+        [
+          "08:00",
+          "18:00"
+        ]
+      ],
+      "sat": [
+        [
+          "08:00",
+          "18:00"
+        ]
+      ],
+      "sun": [
+        [
+          "08:00",
+          "18:00"
+        ]
+      ],
+      "wed": []
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "불가",
+    "booking_type": "현장방문",
+    "booking_apps": [],
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/kyoto/A2601/A260101/26027807/",
+    "tabelog_score": 3.52,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [],
+    "youtube": [],
+    "tags": [
+      "테이크아웃",
+      "혼밥가능"
+    ],
+    "legend_level": 1,
+    "editor_level": 1,
+    "icon": false,
+    "evidence": [],
+    "sources": [
+      "https://tabelog.com/kyoto/A2601/A260101/26027807/",
+      "https://tabelog.com/kr/kyoto/A2601/A260101/26027807/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "kyoto-225",
+    "name_ko": "차바티 교토 아라시야마",
+    "name_ja": "CHAVATY kyoto arashiyama",
+    "name_en": "Chavaty Kyoto Arashiyama",
+    "region": "kyoto",
+    "area": "아라시야마",
+    "category": "카페·킷사텐",
+    "signature": "밀크티(ミルクティー), 스콘(スコーン)",
+    "dish": "밀크티 (ミルクティー) · 스콘 (スコーン)",
+    "dish_ja": "ミルクティー · スコーン",
+    "dish_confidence": "high",
+    "serves": "밀크티(ミルクティー), 스콘(スコーン)",
+    "why": "우바 홍차 밀크티와 스콘을 파는 티 카페. 도게츠교 남쪽 섬 안이라 강을 보며 쉬기 좋아요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.52 (리뷰 262건, 2026-12-26)",
+        "url": "https://tabelog.com/kyoto/A2601/A260403/26032671/"
+      }
+    ],
+    "tips": "인기 있는 스콘 세트는 오후에 떨어지기도 해요(2026-11 후기). 애프터눈 티만 예약제예요. 카드·교통카드·QR 돼요. 25석이에요.",
+    "address_ja": "京都府京都市右京区嵯峨中ノ島町官有地朝乃家内",
+    "address_building": null,
+    "station": "한큐 아라시야마역 도보 3분",
+    "phone": null,
+    "lat": 35.011572,
+    "lng": 135.677909,
+    "geo": "tabelog:pin",
+    "price_level": 1,
+    "price_note": "~999엔(타베로그)",
+    "hours": "매일 10:00-19:00",
+    "closed": "정기휴일 표기 없음",
+    "hours_week": {
+      "mon": [
+        [
+          "10:00",
+          "19:00"
+        ]
+      ],
+      "tue": [
+        [
+          "10:00",
+          "19:00"
+        ]
+      ],
+      "wed": [
+        [
+          "10:00",
+          "19:00"
+        ]
+      ],
+      "thu": [
+        [
+          "10:00",
+          "19:00"
+        ]
+      ],
+      "fri": [
+        [
+          "10:00",
+          "19:00"
+        ]
+      ],
+      "sat": [
+        [
+          "10:00",
+          "19:00"
+        ]
+      ],
+      "sun": [
+        [
+          "10:00",
+          "19:00"
+        ]
+      ]
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "가능",
+    "booking_type": null,
+    "booking_apps": [],
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/kyoto/A2601/A260403/26032671/",
+    "tabelog_score": 3.52,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [],
+    "youtube": [],
+    "tags": [
+      "테이크아웃"
+    ],
+    "legend_level": 1,
+    "editor_level": 1,
+    "icon": false,
+    "evidence": [],
+    "sources": [
+      "https://tabelog.com/kyoto/A2601/A260403/26032671/",
+      "https://tabelog.com/kr/kyoto/A2601/A260403/26032671/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "kyoto-226",
+    "name_ko": "에비스가와 교자 나카지마 돈구리점",
+    "name_ja": "夷川餃子 なかじま 団栗店",
+    "name_en": "Ebisugawa Gyoza Nakajima Donguri",
+    "region": "kyoto",
+    "area": "기온·히가시야마",
+    "category": "중화·교자",
+    "signature": "군만두(焼き餃子), 물만두(水餃子)",
+    "dish": "군만두 (焼き餃子) · 물만두 (水餃子)",
+    "dish_ja": "焼き餃子 · 水餃子",
+    "dish_confidence": "high",
+    "serves": "군만두(焼き餃子), 물만두(水餃子)",
+    "why": "기온시조역 옆 교자 집. 매일 23시까지 열고 31석이라 일요일 저녁에도 들어가기 쉬워요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.51 (리뷰 244건, 2026-12-26)",
+        "url": "https://tabelog.com/kyoto/A2601/A260301/26036231/"
+      }
+    ],
+    "tips": "현금만 받아요. 31석이에요.",
+    "address_ja": "京都府京都市東山区団栗通大和大路西入六軒町206-1",
+    "address_building": "どんぐり会館 1F",
+    "station": "기온시조역 도보 1분",
+    "phone": "+81-75-533-4126",
+    "lat": 35.001959,
+    "lng": 135.771984,
+    "geo": "tabelog:pin",
+    "price_level": null,
+    "price_note": null,
+    "hours": "매일 11:30-14:00 (L.O. 13:30), 17:00-23:00 (L.O. 22:30)",
+    "closed": "정기휴일 표기 없음",
+    "hours_week": {
+      "mon": [
+        [
+          "11:30",
+          "14:00"
+        ],
+        [
+          "17:00",
+          "23:00"
+        ]
+      ],
+      "tue": [
+        [
+          "11:30",
+          "14:00"
+        ],
+        [
+          "17:00",
+          "23:00"
+        ]
+      ],
+      "wed": [
+        [
+          "11:30",
+          "14:00"
+        ],
+        [
+          "17:00",
+          "23:00"
+        ]
+      ],
+      "thu": [
+        [
+          "11:30",
+          "14:00"
+        ],
+        [
+          "17:00",
+          "23:00"
+        ]
+      ],
+      "fri": [
+        [
+          "11:30",
+          "14:00"
+        ],
+        [
+          "17:00",
+          "23:00"
+        ]
+      ],
+      "sat": [
+        [
+          "11:30",
+          "14:00"
+        ],
+        [
+          "17:00",
+          "23:00"
+        ]
+      ],
+      "sun": [
+        [
+          "11:30",
+          "14:00"
+        ],
+        [
+          "17:00",
+          "23:00"
+        ]
+      ]
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "가능",
+    "booking_type": "전화예약만",
+    "booking_apps": [],
+    "lo_by_day": {
+      "mon": [
+        "13:30",
+        "22:30"
+      ],
+      "tue": [
+        "13:30",
+        "22:30"
+      ],
+      "wed": [
+        "13:30",
+        "22:30"
+      ],
+      "thu": [
+        "13:30",
+        "22:30"
+      ],
+      "fri": [
+        "13:30",
+        "22:30"
+      ],
+      "sat": [
+        "13:30",
+        "22:30"
+      ],
+      "sun": [
+        "13:30",
+        "22:30"
+      ]
+    },
+    "lo_week": {
+      "mon": [
+        "13:30",
+        "22:30"
+      ],
+      "tue": [
+        "13:30",
+        "22:30"
+      ],
+      "wed": [
+        "13:30",
+        "22:30"
+      ],
+      "thu": [
+        "13:30",
+        "22:30"
+      ],
+      "fri": [
+        "13:30",
+        "22:30"
+      ],
+      "sat": [
+        "13:30",
+        "22:30"
+      ],
+      "sun": [
+        "13:30",
+        "22:30"
+      ]
+    },
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/kyoto/A2601/A260301/26036231/",
+    "tabelog_score": 3.51,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [],
+    "youtube": [],
+    "tags": [
+      "가성비",
+      "현금만"
+    ],
+    "legend_level": 1,
+    "editor_level": 1,
+    "icon": false,
+    "evidence": [],
+    "sources": [
+      "https://tabelog.com/kyoto/A2601/A260301/26036231/",
+      "https://tabelog.com/kr/kyoto/A2601/A260301/26036231/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "kyoto-227",
+    "name_ko": "다이쇼 하나나",
+    "name_ja": "鯛匠 HANANA",
+    "name_en": "Taisho Hanana",
+    "region": "kyoto",
+    "area": "아라시야마",
+    "category": "일식·카이세키",
+    "signature": "도미 오차즈케(鯛茶漬け)",
+    "dish": "도미 오차즈케 (鯛茶漬け)",
+    "dish_ja": "鯛茶漬け",
+    "dish_confidence": "high",
+    "serves": "도미 오차즈케(鯛茶漬け)",
+    "why": "깨 소스에 버무린 도미회를 밥에 얹어 먹다가 차를 부어 먹는 전문점. 텐류지에서 가깝고 70석으로 넓어요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.49 (리뷰 375건, 2026-12-26)",
+        "url": "https://tabelog.com/kyoto/A2601/A260403/26007108/"
+      }
+    ],
+    "tips": "여는 11시 전에 줄이 생겨요. 이름을 적지 않고 밖에 서서 기다려요. 도미 오차즈케는 2,900엔쯤. 현금만 받아요. 70석이에요.",
+    "address_ja": "京都府京都市右京区嵯峨天龍寺瀬戸川町26-1",
+    "address_building": null,
+    "station": "란덴 아라시야마역 도보 5분, JR 사가아라시야마역 도보 5분",
+    "phone": "+81-75-862-8771",
+    "lat": 35.018064,
+    "lng": 135.676573,
+    "geo": "tabelog:pin",
+    "price_level": null,
+    "price_note": null,
+    "hours": "매일 11:00-16:30",
+    "closed": "정기휴일 표기 없음",
+    "hours_week": {
+      "mon": [
+        [
+          "11:00",
+          "16:30"
+        ]
+      ],
+      "tue": [
+        [
+          "11:00",
+          "16:30"
+        ]
+      ],
+      "wed": [
+        [
+          "11:00",
+          "16:30"
+        ]
+      ],
+      "thu": [
+        [
+          "11:00",
+          "16:30"
+        ]
+      ],
+      "fri": [
+        [
+          "11:00",
+          "16:30"
+        ]
+      ],
+      "sat": [
+        [
+          "11:00",
+          "16:30"
+        ]
+      ],
+      "sun": [
+        [
+          "11:00",
+          "16:30"
+        ]
+      ]
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "가능",
+    "booking_type": "전화예약만",
+    "booking_apps": [],
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/kyoto/A2601/A260403/26007108/",
+    "tabelog_score": 3.49,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [],
+    "youtube": [],
+    "tags": [
+      "줄서는집",
+      "관광객인기",
+      "현금만"
+    ],
+    "legend_level": 1,
+    "editor_level": 1,
+    "icon": false,
+    "evidence": [],
+    "sources": [
+      "https://tabelog.com/kyoto/A2601/A260403/26007108/",
+      "https://tabelog.com/kr/kyoto/A2601/A260403/26007108/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "kyoto-228",
+    "name_ko": "치쿠지안 본점",
+    "name_ja": "京 嵯峨野 竹路庵 本店",
+    "name_en": "Chikujian Honten",
+    "region": "kyoto",
+    "area": "아라시야마",
+    "category": "화과자·디저트",
+    "signature": "와라비모치(わらび餅), 다이후쿠(大福)",
+    "dish": "와라비모치 (わらび餅) · 다이후쿠 (大福)",
+    "dish_ja": "わらび餅 · 大福",
+    "dish_confidence": "high",
+    "serves": "와라비모치(わらび餅), 다이후쿠(大福)",
+    "why": "아라시야마 큰길의 떡집. 와라비모치와 찹쌀떡을 사서 걸으며 먹기 좋아요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.48 (리뷰 337건, 2026-12-26)",
+        "url": "https://tabelog.com/kyoto/A2601/A260403/26005455/"
+      }
+    ],
+    "tips": "카드·교통카드·QR 돼요.",
+    "address_ja": "京都府京都市右京区嵯峨天竜寺北造路町45-4",
+    "address_building": null,
+    "station": "란덴 아라시야마역 도보 3분",
+    "phone": "+81-75-864-2371",
+    "lat": 35.017073,
+    "lng": 135.677001,
+    "geo": "tabelog:pin",
+    "price_level": null,
+    "price_note": null,
+    "hours": "매일 10:00-17:00",
+    "closed": "부정기",
+    "hours_week": {
+      "mon": [
+        [
+          "10:00",
+          "17:00"
+        ]
+      ],
+      "tue": [
+        [
+          "10:00",
+          "17:00"
+        ]
+      ],
+      "wed": [
+        [
+          "10:00",
+          "17:00"
+        ]
+      ],
+      "thu": [
+        [
+          "10:00",
+          "17:00"
+        ]
+      ],
+      "fri": [
+        [
+          "10:00",
+          "17:00"
+        ]
+      ],
+      "sat": [
+        [
+          "10:00",
+          "17:00"
+        ]
+      ],
+      "sun": [
+        [
+          "10:00",
+          "17:00"
+        ]
+      ]
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "가능",
+    "booking_type": "전화예약만",
+    "booking_apps": [],
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/kyoto/A2601/A260403/26005455/",
+    "tabelog_score": 3.48,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [],
+    "youtube": [],
+    "tags": [
+      "테이크아웃"
+    ],
+    "legend_level": 1,
+    "editor_level": 1,
+    "icon": false,
+    "evidence": [],
+    "sources": [
+      "https://tabelog.com/kyoto/A2601/A260403/26005455/",
+      "https://tabelog.com/kr/kyoto/A2601/A260403/26005455/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "kyoto-229",
+    "name_ko": "이쓰키차야 아라시야마 본점",
+    "name_ja": "五穀豊穣のお茶屋ごはん五木茶屋 嵐山本店",
+    "name_en": "Itsukichaya Arashiyama",
+    "region": "kyoto",
+    "area": "아라시야마",
+    "category": "일식·카이세키",
+    "signature": "다섯 가지 작은 덮밥(五種の彩り丼), 말차 디저트",
+    "dish": "다섯 가지 작은 덮밥 (五種の彩り丼) · 말차 디저트",
+    "dish_ja": "五種の彩り丼",
+    "dish_confidence": "high",
+    "serves": "다섯 가지 작은 덮밥(五種の彩り丼), 말차 디저트",
+    "why": "강 한가운데 섬에서 강이나 정원을 보고 앉는 덮밥집. 작은 덮밥 다섯 개가 한 상에 나와요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.48 (리뷰 296건, 2026-12-26)",
+        "url": "https://tabelog.com/kyoto/A2601/A260403/26025547/"
+      }
+    ],
+    "tips": "모든 자리가 카운터예요. 1인 4,000엔대라 간단한 점심보다는 비싸요. 12/16~31은 18시까지 주문받아요. 현금만 받아요. 20석이에요.",
+    "address_ja": "京都府京都市右京区嵯峨中ノ島町 官有地10",
+    "address_building": null,
+    "station": "한큐 아라시야마역 도보 2분, 란덴 아라시야마역 도보 5분",
+    "phone": "+81-75-862-0729",
+    "lat": 35.012061,
+    "lng": 135.679809,
+    "geo": "tabelog:pin",
+    "price_level": 3,
+    "price_note": "4,000~4,999엔(타베로그)",
+    "hours": "매일 10:00-19:45 (L.O. 18:00)",
+    "closed": "정기휴일 표기 없음",
+    "hours_week": {
+      "mon": [
+        [
+          "10:00",
+          "19:45"
+        ]
+      ],
+      "tue": [
+        [
+          "10:00",
+          "19:45"
+        ]
+      ],
+      "wed": [
+        [
+          "10:00",
+          "19:45"
+        ]
+      ],
+      "thu": [
+        [
+          "10:00",
+          "19:45"
+        ]
+      ],
+      "fri": [
+        [
+          "10:00",
+          "19:45"
+        ]
+      ],
+      "sat": [
+        [
+          "10:00",
+          "19:45"
+        ]
+      ],
+      "sun": [
+        [
+          "10:00",
+          "19:45"
+        ]
+      ]
+    },
+    "hours_note": null,
+    "notice": "12/16~12/31 10:00-18:00 영업(가게 안내의 주문 가능 시간)",
+    "reservation": "가능",
+    "booking_type": "전화예약만",
+    "booking_apps": [],
+    "lo_by_day": {
+      "mon": [
+        "18:00"
+      ],
+      "tue": [
+        "18:00"
+      ],
+      "wed": [
+        "18:00"
+      ],
+      "thu": [
+        "18:00"
+      ],
+      "fri": [
+        "18:00"
+      ],
+      "sat": [
+        "18:00"
+      ],
+      "sun": [
+        "18:00"
+      ]
+    },
+    "lo_week": {
+      "mon": [
+        "18:00"
+      ],
+      "tue": [
+        "18:00"
+      ],
+      "wed": [
+        "18:00"
+      ],
+      "thu": [
+        "18:00"
+      ],
+      "fri": [
+        "18:00"
+      ],
+      "sat": [
+        "18:00"
+      ],
+      "sun": [
+        "18:00"
+      ]
+    },
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/kyoto/A2601/A260403/26025547/",
+    "tabelog_score": 3.48,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [],
+    "youtube": [],
+    "tags": [
+      "관광객인기",
+      "현금만"
+    ],
+    "legend_level": 1,
+    "editor_level": 1,
+    "icon": false,
+    "evidence": [],
+    "sources": [
+      "https://tabelog.com/kyoto/A2601/A260403/26025547/",
+      "https://tabelog.com/kr/kyoto/A2601/A260403/26025547/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "kyoto-230",
+    "name_ko": "사가 두부 모리카",
+    "name_ja": "嵯峨豆腐 森嘉",
+    "name_en": "Saga Tofu Morika",
+    "region": "kyoto",
+    "area": "아라시야마",
+    "category": "두부·쇼진요리",
+    "signature": "사가 두부(嵯峨豆腐), 히로우스(飛龍頭, 두부 완자튀김)",
+    "dish": "사가 두부 (嵯峨豆腐) · 히로우스 (飛龍頭)",
+    "dish_ja": "嵯峨豆腐 · 飛龍頭",
+    "dish_confidence": "high",
+    "serves": "사가 두부(嵯峨豆腐), 히로우스(飛龍頭, 두부 완자튀김)",
+    "why": "세이료지 앞의 이름난 두부 가게. 아라시야마 유도후 집들이 쓰는 두부로 알려져 있고, 가게 앞 벤치에서 바로 먹을 수 있어요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.47 (리뷰 226건, 2026-12-26)",
+        "url": "https://tabelog.com/kyoto/A2601/A260403/26002454/"
+      }
+    ],
+    "tips": "포장만 되고 앞에 벤치 8석이 있어요. 대나무숲에서 북쪽으로 10분쯤 걸려요. 카드는 안 되고 QR 결제는 돼요.",
+    "address_ja": "京都府京都市右京区嵯峨釈迦堂藤ノ木町42",
+    "address_building": null,
+    "station": "토롯코 사가역 도보 10분",
+    "phone": "+81-75-872-3955",
+    "lat": 35.022885,
+    "lng": 135.675281,
+    "geo": "tabelog:pin",
+    "price_level": null,
+    "price_note": null,
+    "hours": "월·목·금·토·일 09:00-17:00",
+    "closed": "화요일·수요일",
+    "hours_week": {
+      "mon": [
+        [
+          "09:00",
+          "17:00"
+        ]
+      ],
+      "thu": [
+        [
+          "09:00",
+          "17:00"
+        ]
+      ],
+      "fri": [
+        [
+          "09:00",
+          "17:00"
+        ]
+      ],
+      "sat": [
+        [
+          "09:00",
+          "17:00"
+        ]
+      ],
+      "sun": [
+        [
+          "09:00",
+          "17:00"
+        ]
+      ],
+      "tue": [],
+      "wed": []
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "가능",
+    "booking_type": "전화예약만",
+    "booking_apps": [],
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/kyoto/A2601/A260403/26002454/",
+    "tabelog_score": 3.47,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [],
+    "youtube": [],
+    "tags": [
+      "노포",
+      "테이크아웃"
+    ],
+    "legend_level": 1,
+    "editor_level": 1,
+    "icon": false,
+    "evidence": [],
+    "sources": [
+      "https://tabelog.com/kyoto/A2601/A260403/26002454/",
+      "https://tabelog.com/kr/kyoto/A2601/A260403/26002454/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "kyoto-231",
+    "name_ko": "미피 사쿠라 베이커리",
+    "name_ja": "みっふぃー桜べーかりー",
+    "name_en": "Miffy Sakura Bakery",
+    "region": "kyoto",
+    "area": "아라시야마",
+    "category": "베이커리",
+    "signature": "미피 모양 빵(ミッフィーのパン)",
+    "dish": "미피 모양 빵 (ミッフィーのパン)",
+    "dish_ja": "ミッフィーのパン",
+    "dish_confidence": "high",
+    "serves": "미피 모양 빵(ミッフィーのパン)",
+    "why": "미피 얼굴 빵을 파는 빵집. 미피 소품 가게와 붙어 있어 구경하고 빵을 사기 좋아요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.45 (리뷰 219건, 2026-12-26)",
+        "url": "https://tabelog.com/kyoto/A2601/A260403/26031320/"
+      }
+    ],
+    "tips": "카드·교통카드·QR 돼요.",
+    "address_ja": "京都府京都市右京区嵯峨天龍寺造路町20-27",
+    "address_building": null,
+    "station": "란덴 아라시야마역 도보 1분",
+    "phone": "+81-75-496-4244",
+    "lat": 35.014765,
+    "lng": 135.67775,
+    "geo": "tabelog:pin",
+    "price_level": null,
+    "price_note": null,
+    "hours": "매일 10:00-18:00",
+    "closed": "정기휴일 표기 없음",
+    "hours_week": {
+      "mon": [
+        [
+          "10:00",
+          "18:00"
+        ]
+      ],
+      "tue": [
+        [
+          "10:00",
+          "18:00"
+        ]
+      ],
+      "wed": [
+        [
+          "10:00",
+          "18:00"
+        ]
+      ],
+      "thu": [
+        [
+          "10:00",
+          "18:00"
+        ]
+      ],
+      "fri": [
+        [
+          "10:00",
+          "18:00"
+        ]
+      ],
+      "sat": [
+        [
+          "10:00",
+          "18:00"
+        ]
+      ],
+      "sun": [
+        [
+          "10:00",
+          "18:00"
+        ]
+      ]
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "불가",
+    "booking_type": "현장방문",
+    "booking_apps": [],
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/kyoto/A2601/A260403/26031320/",
+    "tabelog_score": 3.45,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [],
+    "youtube": [],
+    "tags": [
+      "테이크아웃",
+      "관광객인기"
+    ],
+    "legend_level": 1,
+    "editor_level": 1,
+    "icon": false,
+    "evidence": [],
+    "sources": [
+      "https://tabelog.com/kyoto/A2601/A260403/26031320/",
+      "https://tabelog.com/kr/kyoto/A2601/A260403/26031320/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "kyoto-232",
+    "name_ko": "교 말차 크레이프 아린코",
+    "name_ja": "京抹茶クレープARINCO",
+    "name_en": "Kyo Matcha Crepe Arinco",
+    "region": "kyoto",
+    "area": "아라시야마",
+    "category": "화과자·디저트",
+    "signature": "말차 크레이프(抹茶クレープ)",
+    "dish": "말차 크레이프 (抹茶クレープ)",
+    "dish_ja": "抹茶クレープ",
+    "dish_confidence": "high",
+    "serves": "말차 크레이프(抹茶クレープ)",
+    "why": "란덴 아라시야마역 안의 말차 크레이프 가게. 역을 구경하다 하나 사 먹기 좋아요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.41 (리뷰 200건, 2026-12-26)",
+        "url": "https://tabelog.com/kyoto/A2601/A260403/26005507/"
+      }
+    ],
+    "tips": "카드는 안 되고 전자화폐·QR은 돼요.",
+    "address_ja": "京都府京都市右京区嵯峨天龍寺造路町20-1",
+    "address_building": "京福嵐山駅はんなりほっこりスクエア 1F",
+    "station": "란덴 아라시야마역 안",
+    "phone": "+81-75-881-9520",
+    "lat": 35.015262,
+    "lng": 135.677473,
+    "geo": "tabelog:pin",
+    "price_level": null,
+    "price_note": null,
+    "hours": "매일 10:00-18:00",
+    "closed": "정기휴일 표기 없음",
+    "hours_week": {
+      "mon": [
+        [
+          "10:00",
+          "18:00"
+        ]
+      ],
+      "tue": [
+        [
+          "10:00",
+          "18:00"
+        ]
+      ],
+      "wed": [
+        [
+          "10:00",
+          "18:00"
+        ]
+      ],
+      "thu": [
+        [
+          "10:00",
+          "18:00"
+        ]
+      ],
+      "fri": [
+        [
+          "10:00",
+          "18:00"
+        ]
+      ],
+      "sat": [
+        [
+          "10:00",
+          "18:00"
+        ]
+      ],
+      "sun": [
+        [
+          "10:00",
+          "18:00"
+        ]
+      ]
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "가능",
+    "booking_type": "전화예약만",
+    "booking_apps": [],
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/kyoto/A2601/A260403/26005507/",
+    "tabelog_score": 3.41,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [],
+    "youtube": [],
+    "tags": [
+      "테이크아웃",
+      "관광객인기"
+    ],
+    "legend_level": 1,
+    "editor_level": 1,
+    "icon": false,
+    "evidence": [],
+    "sources": [
+      "https://tabelog.com/kyoto/A2601/A260403/26005507/",
+      "https://tabelog.com/kr/kyoto/A2601/A260403/26005507/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "kyoto-233",
+    "name_ko": "교토 아라시야마 유바치즈 본점",
+    "name_ja": "京都嵐山 湯葉チーズ本舗 本店",
+    "name_en": "Kyoto Arashiyama Yuba Cheese",
+    "region": "kyoto",
+    "area": "아라시야마",
+    "category": "시장·길거리음식",
+    "signature": "유바 치즈 튀김(湯葉チーズ), 고로케(コロッケ)",
+    "dish": "유바 치즈 튀김 (湯葉チーズ) · 고로케 (コロッケ)",
+    "dish_ja": "湯葉チーズ · コロッケ",
+    "dish_confidence": "high",
+    "serves": "유바 치즈 튀김(湯葉チーズ), 고로케(コロッケ)",
+    "why": "두부피(유바)로 치즈를 싸서 튀긴 간식. 도게츠교 북쪽 바로 동편이라 다리를 건너기 전에 들르기 좋아요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.4 (리뷰 231건, 2026-12-26)",
+        "url": "https://tabelog.com/kyoto/A2601/A260403/26032299/"
+      }
+    ],
+    "tips": "카드는 안 되고 QR 결제는 돼요.",
+    "address_ja": "京都府京都市右京区嵐山渡月橋北詰東",
+    "address_building": "1F",
+    "station": "란덴 아라시야마역 도보 3분",
+    "phone": "+81-75-872-0481",
+    "lat": 35.014052,
+    "lng": 135.679472,
+    "geo": "tabelog:pin",
+    "price_level": null,
+    "price_note": null,
+    "hours": "매일 10:00-17:00",
+    "closed": "정기휴일 표기 없음",
+    "hours_week": {
+      "mon": [
+        [
+          "10:00",
+          "17:00"
+        ]
+      ],
+      "tue": [
+        [
+          "10:00",
+          "17:00"
+        ]
+      ],
+      "wed": [
+        [
+          "10:00",
+          "17:00"
+        ]
+      ],
+      "thu": [
+        [
+          "10:00",
+          "17:00"
+        ]
+      ],
+      "fri": [
+        [
+          "10:00",
+          "17:00"
+        ]
+      ],
+      "sat": [
+        [
+          "10:00",
+          "17:00"
+        ]
+      ],
+      "sun": [
+        [
+          "10:00",
+          "17:00"
+        ]
+      ]
+    },
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "불가",
+    "booking_type": "현장방문",
+    "booking_apps": [],
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/kyoto/A2601/A260403/26032299/",
+    "tabelog_score": 3.4,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [],
+    "youtube": [],
+    "tags": [
+      "테이크아웃",
+      "관광객인기"
+    ],
+    "legend_level": 1,
+    "editor_level": 1,
+    "icon": false,
+    "evidence": [],
+    "sources": [
+      "https://tabelog.com/kyoto/A2601/A260403/26032299/",
+      "https://tabelog.com/kr/kyoto/A2601/A260403/26032299/"
+    ],
+    "verified_open": true,
+    "checked_at": "2026-12-26"
+  },
+  {
+    "id": "kyoto-234",
+    "name_ko": "기온 쓰지리 기온본점",
+    "name_ja": "祇園辻利 祇園本店",
+    "name_en": "Gion Tsujiri Gion Honten",
+    "region": "kyoto",
+    "area": "기온·히가시야마",
+    "category": "화과자·디저트",
+    "signature": "말차 소프트크림(抹茶ソフトクリーム), 말차 음료",
+    "dish": "말차 소프트크림 (抹茶ソフトクリーム) · 말차 음료",
+    "dish_ja": "抹茶ソフトクリーム",
+    "dish_confidence": "high",
+    "serves": "말차 소프트크림(抹茶ソフトクリーム), 말차 음료",
+    "why": "1860년에 시작한 우지 차 가게의 기온 본점 1층. 2~3층 사료 쓰지리의 긴 줄 대신 소프트크림만 사기 좋아요.",
+    "reasons": [
+      {
+        "type": "타베로그",
+        "detail": "타베로그 3.4 (리뷰 417건, 2026-12-26)",
+        "url": "https://tabelog.com/kyoto/A2601/A260301/26013361/"
+      }
+    ],
+    "tips": "영업시간은 타베로그에 없어요. 구글 지도에서 확인하세요. 카드·교통카드·QR 돼요.",
+    "address_ja": "京都府京都市東山区祇園町南側573-3",
+    "address_building": null,
+    "station": "기온시조역 6번 출구 도보 3분",
+    "phone": "+81-75-551-1122",
+    "lat": 35.003673,
+    "lng": 135.774486,
+    "geo": "tabelog:pin",
+    "price_level": 1,
+    "price_note": "~999엔(타베로그)",
+    "hours": null,
+    "closed": "부정기",
+    "hours_week": null,
+    "hours_note": null,
+    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "reservation": "불가",
+    "booking_type": "현장방문",
+    "booking_apps": [],
+    "smoking": "금연",
+    "tabelog_url": "https://tabelog.com/kyoto/A2601/A260301/26013361/",
+    "tabelog_score": 3.4,
+    "google_rating": null,
+    "google_reviews": null,
+    "awards": [],
+    "youtube": [],
+    "tags": [
+      "노포",
+      "테이크아웃",
+      "관광객인기"
+    ],
+    "legend_level": 1,
+    "editor_level": 1,
+    "icon": false,
+    "evidence": [],
+    "sources": [
+      "https://tabelog.com/kyoto/A2601/A260301/26013361/",
+      "https://tabelog.com/kr/kyoto/A2601/A260301/26013361/"
     ],
     "verified_open": true,
     "checked_at": "2026-12-26"
