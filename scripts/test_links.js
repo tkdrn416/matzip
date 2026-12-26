@@ -117,7 +117,7 @@ async function main() {
         assert.deepStrictEqual(await a.evaluate(() => JSON.parse(localStorage.getItem("matzip:plan-memo"))), { "2026-12-28": "둘째 날", "2026-12-27": "첫날" });
         await ctx.close();
       })(),
-      ...[["2026-12-29T11:00", "다음"], ["2026-12-28T20:00", "지금"], ["2026-12-28T23:30", null]].map(async ([t, want]) => { // 동선 맛집의 '지금'
+      ...[["2026-12-29T09:20", "다음"], ["2026-12-29T11:00", "지금"], ["2026-12-28T20:00", "지금"], ["2026-12-28T23:30", null]].map(async ([t, want]) => { // 동선 맛집의 '지금'
         const ctx = await browser.createBrowserContext();
         const p = await open(ctx, 390, 844, "/route.html?now=" + t);
         await p.waitForFunction(() => document.querySelectorAll(".rows li[id]").length > 5, { timeout: 12000 });
