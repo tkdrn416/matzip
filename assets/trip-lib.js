@@ -637,8 +637,8 @@
   // 일정에 적어 둔 그 끼니의 후보(data/itinerary.js 의 opts·extra 와 같아야 한다. test_itinerary 가 확인)
   const PLANNED = {
     "2026-12-27|lunch": ["kyoto-009", "kyoto-167", "kyoto-175", "kyoto-278", "kyoto-281", "kyoto-169"],
-    "2026-12-27|dinner": ["kyoto-013", "kyoto-017", "kyoto-003", "kyoto-327", "kyoto-002", "kyoto-395", "kyoto-302"],
-    "2026-12-28|lunch": ["kyoto-209", "kyoto-227", "kyoto-059", "kyoto-387", "kyoto-180", "kyoto-388", "kyoto-386", "kyoto-407"],
+    "2026-12-27|dinner": ["kyoto-013", "kyoto-017", "kyoto-003", "kyoto-327", "kyoto-002", "kyoto-395", "kyoto-302", "kyoto-204"],
+    "2026-12-28|lunch": ["kyoto-209", "kyoto-227", "kyoto-059", "kyoto-397", "kyoto-387", "kyoto-180", "kyoto-388", "kyoto-386", "kyoto-407"],
     "2026-12-28|dinner": ["osaka-042", "osaka-484", "osaka-026", "osaka-165", "osaka-250", "osaka-419", "osaka-031"],
     "2026-12-29|lunch": ["osaka-697", "osaka-099", "osaka-643", "osaka-323"],
     "2026-12-29|dinner": ["osaka-052", "osaka-671", "osaka-672", "osaka-666", "osaka-712"],
@@ -1169,7 +1169,7 @@
   }
   // 여행용으로 저장: 사이트 파일은 앱 캐시에, 사진은 앱을 고쳐도 지우지 않는 저장 캐시에, 지도 타일은 타일 캐시에 담는다.
   // 상세계획과 여행 일정 두 페이지가 같이 쓴다. onTick(done, total) 로 진행을 알린다.
-  const APP_CACHE = "matzip-80c91cca54"; // sw.js 의 CACHE 와 같아야 한다
+  const APP_CACHE = "matzip-8f90a705ad"; // sw.js 의 CACHE 와 같아야 한다
   const SAVED_CACHE = "matzip-saved-v1"; // sw.js 가 업데이트 때 지우지 않는다
   async function saveForTrip(opt) {
     const photos = [...new Set((opt && opt.photos) || [])];
@@ -1340,7 +1340,9 @@
   // 지금과 가까운 끼니 칸(1시간 전~2시간 뒤). 일정에서 피하라고 한 집을 '지금' 목록에서도 뒤로 보낼 때 쓴다
   const slotNear = (ds, min) => MEAL_SLOTS.find((s) => s.date === ds && min >= toMin(s.time) - 60 && min <= toMin(s.time) + 120) || null;
   // 밥때에 뒤로 보낼 집: 빵집·시장 간식도 넣고, 나폴리탄·카레처럼 밥이 되는 킷사텐은 뺀다(동선 맛집과 같은 기준)
-  const snackShop = (r) => SWEET_CAT.test((r && r.category) || "") && !mealCafe(r);
+  // 앉아 먹을 수 없는 집도 끼니 추천에서는 간식처럼 뒤로 보낸다
+  const takeOnly = (r) => /(지금은 |먹는 자리가 없고 )포장만 (해요|돼요)/.test([r && r.tips, r && r.hours_note].filter(Boolean).join(" "));
+  const snackShop = (r) => (SWEET_CAT.test((r && r.category) || "") && !mealCafe(r)) || takeOnly(r);
   // 연말에 여는지 확인하지 못한 집
   const unsureOn = (r, ds) => { if (ds < "2026-12-29" || ds > "2027-01-03") return false; const st = dayStatus(r, ds); return st.s === "w" || (st.s === "o" && !!st.u); };
   // 가까운 순위 점수: 등급·근거·타베로그 점수에서 거리와 줄을 뺀다

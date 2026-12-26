@@ -106,10 +106,10 @@
     const meal = !!s.meal, m = s.meal || s.eat, at = m ? m.at : s.t;
     const pick = pickFor(day, s), kind = s.meal ? s.meal.kind : s.eat ? "dinner" : "";
     // 이미 시작한 일정이면 지금 시각으로 보고, 끝난 집은 뒤로
-    const atNow = T.judgeMin(day, at, { date: todayJst, min: nowMin }), late = atNow > mins(at), shut = (r) => { const c = late && T.openChip(r, day.d, atNow); return !!c && (c.c === "x" || c.left < 30 || (c.left < 60 && r.wait && r.wait.level === 3)); };
+    const atNow = T.judgeMin(day, at, { date: todayJst, min: nowMin }), late = atNow > mins(at), shut = (r) => { const c = late && T.openChip(r, day.d, atNow); return !c ? 0 : c.c === "x" ? 2 : c.left < 30 || (c.left < 60 && r.wait && r.wait.level === 3) ? 1 : 0; };
     const opts = (m ? m.opts || [] : []).map((o) => ({ r: BY && BY.get(o.id), w: o.w })).filter((o) => o.r);
     if (pick && BY && BY.get(pick) && !opts.some((o) => o.r.id === pick)) opts.unshift({ r: BY.get(pick), w: "" });
-    if (late) opts.sort((a, b) => (a.r.id !== pick && shut(a.r)) - (b.r.id !== pick && shut(b.r)));
+    if (late) opts.sort((a, b) => (a.r.id === pick ? 0 : shut(a.r)) - (b.r.id === pick ? 0 : shut(b.r)));
     const optRows = opts.map(({ r, w }) => rowHtml(day, r, at, T.walkMin(T.dist(s, r)), kind, r.id === pick ? "내가 고른 곳" : "일정 후보", w, i));
     const extra = meal ? (s.meal.extra || []).filter((x) => !(x.id && BY && BY.get(x.id))).map((x) => `<li class="memo"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.ja || x.n)}" target="_blank" rel="noopener noreferrer"><span class="th emo" aria-hidden="true">🏮</span><span class="nm"><b>${esc(x.n)}</b><small>${esc(x.w || "")}</small><span class="meta"><span class="tag">맛집 지도에 없는 곳</span></span></span><span class="nr"><span>구글 지도 ↗</span></span></a></li>`) : [];
     // 비상용 가운데 맛집 지도에 있는 집은 가게 줄로: "줄이 길면 바로 여기: 가게" → 앞말은 표시로

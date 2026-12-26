@@ -7,11 +7,12 @@
       "dish_confidence": "high"
     },
     "osaka-004": {
-      "dish": "오므라이스 · 비프카츠샌드",
-      "dish_confidence": "high"
+      "dish": "오므라이스 (オムライス) · 비프카츠샌드 (ビーフカツサンド)",
+      "dish_confidence": "high",
+      "dish_ja": "オムライス · ビーフカツサンド"
     },
     "osaka-015": {
-      "dish": "쿠라다시 쇼유소바 (蔵出し醤油そば)",
+      "dish": "숙성 간장 라멘 (蔵出し醤油そば)",
       "dish_ja": "蔵出し醤油そば",
       "dish_confidence": "high"
     },
@@ -26,8 +27,9 @@
       "dish_confidence": "high"
     },
     "osaka-033": {
-      "dish": "아라비야 샌드",
-      "dish_confidence": "high"
+      "dish": "아라비야 샌드 · 수제 푸딩 (自家製プリン)",
+      "dish_confidence": "high",
+      "dish_ja": "自家製プリン"
     },
     "osaka-052": {
       "dish": "원조 쿠시카츠 (元祖串かつ)",
@@ -40,8 +42,9 @@
       "dish_confidence": "high"
     },
     "osaka-063": {
-      "dish": "소고기 · 와카도리 쿠시카츠",
-      "dish_confidence": "high"
+      "dish": "소고기 꼬치튀김 (牛串) · 와카도리 닭 꼬치튀김 (若鶏)",
+      "dish_confidence": "high",
+      "dish_ja": "牛串 · 若鶏"
     },
     "osaka-069": {
       "dish": "오마카세 코스 · 대표 요리 '지구' (地球)",
@@ -69,8 +72,9 @@
       "dish_confidence": "high"
     },
     "osaka-104": {
-      "dish": "육수 타코야키",
-      "dish_confidence": "high"
+      "dish": "육수 타코야키 · 소스·마요 타코야키 (ヤング)",
+      "dish_confidence": "high",
+      "dish_ja": "ヤング"
     },
     "osaka-108": {
       "dish": "환상의 생하라미 (幻の生ハラミ)",
@@ -88,9 +92,10 @@
       "dish_confidence": "medium"
     },
     "osaka-125": {
-      "dish": "베이징덕 · 상어 지느러미 춘권",
+      "dish": "베이징덕 (北京ダック) · 상어 지느러미 춘권",
       "dish_confidence": "high",
-      "note": "시그니처가 둘 다 적는다. 베이징덕만 남기라는 제안은 춘권을 지우므로 쓰지 않았다."
+      "note": "시그니처가 둘 다 적는다. 베이징덕만 남기라는 제안은 춘권을 지우므로 쓰지 않았다.",
+      "dish_ja": "北京ダック"
     },
     "osaka-124": {
       "dish": "아와지 오마카세",
@@ -237,8 +242,9 @@
       "dish_confidence": "medium"
     },
     "kyoto-044": {
-      "dish": "튀김을 올린 스페셜 붓카케 우동 · 카레 우동",
-      "dish_confidence": "high"
+      "dish": "튀김을 올린 스페셜 붓카케 우동 · 카레 우동 · 튀김 우동 (天ぷらうどん)",
+      "dish_confidence": "high",
+      "dish_ja": "天ぷらうどん"
     },
     "kyoto-059": {
       "dish": "고등어 초밥 (鯖寿司)",
@@ -326,12 +332,14 @@
       "dish_confidence": "medium"
     },
     "kyoto-130": {
-      "dish": "30종 채소 샐러드",
-      "dish_confidence": "medium"
+      "dish": "30종 채소 샐러드 (30種の京野菜サラダ)",
+      "dish_confidence": "medium",
+      "dish_ja": "30種の京野菜サラダ"
     },
     "kyoto-132": {
-      "dish": "오바마 회 · 생선꼬치",
-      "dish_confidence": "high"
+      "dish": "오바마산 생선회 (お造り) · 생선꼬치",
+      "dish_confidence": "high",
+      "dish_ja": "お造り"
     },
     "kyoto-137": {
       "dish": "고등어초밥 · 상자초밥 · 유부초밥 (京寿司)",
@@ -471,9 +479,10 @@
       "note": "2025 아마카라 본문: 「ミリオンセラーの名物・カニミソコロッケ」. 한 줄 설명에는 그 문장을 반복하지 않고 reasons 에 주소를 둔다. https://www.amakaratecho.jp/shop/1334098_15194.html"
     },
     "kyoto-079": {
-      "dish": "아티초크 페페론치노 · 전채 모둠",
+      "dish": "아티초크 페페론치노 · 전채 모둠 (前菜の盛り合わせ)",
       "dish_confidence": "medium",
-      "note": "기록된 시그니처 괄호의 예시."
+      "note": "기록된 시그니처 괄호의 예시.",
+      "dish_ja": "前菜の盛り合わせ"
     },
     "kyoto-112": {
       "dish": "전채 모둠 (前菜盛り合わせ)",
@@ -1009,8 +1018,9 @@
       "note": "油かす는 소 곱창을 튀겨 기름을 뺀 것."
     },
     "osaka-097": {
-      "dish": "큰 문어 타코야키",
-      "dish_confidence": "high"
+      "dish": "큰 문어 타코야키 (たこ焼き)",
+      "dish_confidence": "high",
+      "dish_ja": "たこ焼き"
     },
     "osaka-258": {
       "dish": "나폴리탄 (ナポリタン) · 천엽 회 (センマイ刺し) · 곱창전골 (もつ鍋)",
@@ -1019,8 +1029,9 @@
       "dish_ja": "ナポリタン · センマイ刺し · もつ鍋"
     },
     "osaka-265": {
-      "dish": "참다랑어 · 스시 · 일본술",
-      "dish_confidence": "high"
+      "dish": "참다랑어 (本まぐろ) · 스시 · 일본술",
+      "dish_confidence": "high",
+      "dish_ja": "本まぐろ"
     }
   }
 }
