@@ -932,7 +932,7 @@
     else if (r.reservation) rows.push(["예약", r.reservation]);
     if (r.booking_note) rows.push(["예약팁", r.booking_note]);
     const ev = r.evidence || [];
-    rows.push(["신뢰도", `근거 ${ev.length}개 · ${ev.length >= 3 ? "탄탄" : ev.length === 2 ? "괜찮음" : "근거 적음"} — ${ev.join(" · ") || "타베로그 등록"}`]);
+    rows.push(["신뢰도", ev.length ? `근거 ${ev.length}개 · ${ev.length >= 3 ? "탄탄" : ev.length === 2 ? "괜찮음" : "근거 적음"} — ${ev.join(" · ")}` : r.tabelog_score ? `타베로그 ${r.tabelog_score.toFixed(2)}만 확인했어요 (백명점·미쉐린 기록 없음)` : "점수나 수상 기록이 없어요"]);
     rows.push(["혼잡도", r.reservation === "필수" ? "예약제 — 예약 없이 들어가기 어려움" : `${quietLabel(r)}${waitLv(r) === null ? "(추정)" : ""} — ${qOf(r).why.join(", ") || "정보 적음"}`]);
     if (r.wait) {
       const w = r.wait;
