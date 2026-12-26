@@ -70,7 +70,7 @@ a { color: #1d70b8; }
 .yen { font-size: 12.5px; font-weight: 700; margin-top: 2px; }
 .pcap { font-size: 11px; font-weight: 700; line-height: 1.3; margin-top: 2px; }
 .pc-reach { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 6px; font-size: 14px; font-weight: 700; }
-.pc-reach a { color: inherit; text-decoration: underline; }
+.pc-reach a { color: inherit; text-decoration: underline; display: inline-block; padding: 6px 0; }
 .thumbfig { min-width: 0; }
 .pcredit { font-size: 9px; line-height: 1.3; color: var(--muted); margin-top: 2px; max-width: 92px; }
 .pcredit a { color: inherit; text-decoration: underline; }
@@ -311,6 +311,7 @@ body.nomap .modenote2 { display: none; }
   body.mealcompact .head,
   body.mealcompact #regionChips,
   body.mealcompact #areaChips,
+  body.mealcompact #tripDays,
   body.mealcompact .row.quick > :not(#moreFilters):not(#locate),
   body.mealcompact .countbar .sort,
   body.mealcompact .item .meta,
@@ -515,14 +516,14 @@ button, .chip, .cta, a { touch-action: manipulation; }
 #shopEarly b { font-size: 18px; }
 .pcard { position: absolute; left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom)); z-index: 1100;
   background: var(--card); color: var(--ink); border-radius: 16px; padding: 12px 14px 12px; box-shadow: 0 8px 28px #0005; max-height: 70%; overflow: auto; }
-.pcard .pc-x { position: absolute; right: 8px; top: 6px; z-index: 2; border: none; background: color-mix(in srgb, var(--card) 88%, transparent); border-radius: 50%; font-size: 18px; color: var(--muted); width: 36px; height: 36px; cursor: pointer; }
+.pcard .pc-x { position: absolute; right: 8px; top: 6px; z-index: 2; border: none; background: color-mix(in srgb, var(--card) 88%, transparent); border-radius: 50%; font-size: 18px; color: var(--muted); width: 44px; height: 44px; cursor: pointer; }
 .pc-photo { margin: -4px -6px 8px; }
 .pc-photo img.food { display: block; width: 100%; height: 132px; object-fit: cover; border-radius: 12px; background: #eee; }
 .pcard .dish { font-weight: 800; font-size: 15.5px; line-height: 1.35; margin-top: 8px; -webkit-line-clamp: 2; }
 .pavatar { width: 16px; height: 16px; border-radius: 50%; vertical-align: -3px; margin-right: 3px; object-fit: cover; }
 .pauthor { white-space: nowrap; }
 .pattr { display: flex; flex-wrap: wrap; gap: 3px 6px; align-items: center; }
-.pc-h { display: grid; grid-template-columns: 40px 1fr auto; gap: 10px; align-items: center; padding-right: 28px; }
+.pc-h { display: grid; grid-template-columns: 40px 1fr auto; gap: 10px; align-items: center; padding-right: 40px; }
 .pc-em { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: 21px; }
 .pc-t b { font-size: 17px; }
 .pc-t .lv { color: var(--gold); font-size: 13px; }
@@ -843,6 +844,7 @@ body { word-break: keep-all; overflow-wrap: anywhere; }
 body.hasnav .pcard { bottom: calc(var(--tabh, 64px) + 58px + env(safe-area-inset-bottom)); }
 @media (max-height: 480px) and (max-width: 860px) {
   body.hasnav .pcard { bottom: 8px; max-height: calc(100% - 16px); z-index: 1250; }
+  body.cardopen #viewSeg { display: none; } /* 가로 화면에서 카드 단추를 가리지 않게 */
 }
 @media (max-height: 700px) {
   .pcard .pc-why { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }

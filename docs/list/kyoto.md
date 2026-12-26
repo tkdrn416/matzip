@@ -603,7 +603,7 @@
 - 겨울 스페셜 코스(Winter Special Course) 35,000엔 — 미야자키산 캐비아, 사카에야 경산우 등심 스테이크 등 이탈리안 기반 이노베이티브 코스
 - 가격: 점심·저녁 30,000~39,999엔 (타베로그)
 - 영업 12:00-15:00, 18:00-21:00 / 휴무 월요일, 부정기 휴무
-- 💡 물값은 1인 1,000엔을 따로 받아요.
+- 💡 물값은 1인 1,000엔을 따로 받아요. 카드 돼요.
 - 🚃 교토가와라마치역 도보 3분
 - [구글 지도](https://www.google.com/maps/search/?api=1&query=%E3%82%BF%E3%82%AB%E3%83%A4%E3%83%9E%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E6%B2%B3%E5%8E%9F%E7%94%BA%E9%80%9A%E5%9B%9B%E6%9D%A1%E4%B8%8B%E3%83%AB2%E7%A8%B2%E8%8D%B7%E7%94%BA318-6) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%82%BF%E3%82%AB%E3%83%A4%E3%83%9E%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E6%B2%B3%E5%8E%9F%E7%94%BA%E9%80%9A%E5%9B%9B%E6%9D%A1%E4%B8%8B%E3%83%AB2%E7%A8%B2%E8%8D%B7%E7%94%BA318-6) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260201/26033554/) · [유튜브](https://www.youtube.com/results?search_query=%ED%83%80%EC%B9%B4%EC%95%BC%EB%A7%88%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
@@ -647,7 +647,7 @@
 - 두툼한 고등어 초밥(사바즈시), 교토 아카도리 가라아게, 야키교자
 - 가격: 저녁 8,000~9,999엔(가게 기준) · 후기 집계 10,000~14,999엔, 코스 8,800엔 (타베로그)
 - 영업 16:00-23:30 / 휴무 수요일, 부정기 휴무
-- 💡 매달 바뀌는 추천 요리 4품으로 시작하는 구성이라 처음이라면 8,800엔 코스가 편해요. 영어 메뉴가 있고 소믈리에도 있어요.
+- 💡 매달 바뀌는 추천 요리 4품으로 시작하는 구성이라 처음이라면 8,800엔 코스가 편해요. 영어 메뉴가 있고 소믈리에도 있어요. 카드 돼요.
 - 🚃 지하철 교토시야쿠쇼마에역 도보 약 5분
 - [구글 지도](https://maps.google.com/?cid=8707354722844618297) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E5%91%91%E5%B0%8F%E8%B7%AF%20%E3%82%84%E3%81%BE%E5%B2%B8%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E4%B8%8B%E7%99%BD%E5%B1%B1%E7%94%BA293-3) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260202/26037932/) · [유튜브](https://www.youtube.com/results?search_query=%EB%85%B8%EB%AF%B8%EB%85%B8%EC%BD%94%EC%A7%80%20%EC%95%BC%EB%A7%88%EA%B8%B0%EC%8B%9C%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
@@ -784,7 +784,7 @@
 - 🍴 자라 찜수프 (すっぽんの蒸しスープ)
 - 가격: 저녁 6,000~7,999엔 · 점심 4,000~4,999엔 (타베로그)
 - 영업 점심 12:00-14:00(토·일만), 저녁 17:00-22:00 / 휴무 월요일, 부정기 휴무(월 2회)
-- 💡 오토시는 700엔이고 서비스료는 없어요.
+- 💡 오토시는 700엔이고 서비스료는 없어요. 카드 돼요.
 - 🚃 교토가와라마치역 도보 8분 / 게이한 기요미즈고조역 도보 7분
 - [구글 지도](https://maps.google.com/?cid=9373375659266109650) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%82%8A%E3%82%87%E3%81%86%E3%82%8A%E3%82%84%20%E5%BE%A1%E6%97%85%E5%B1%8B%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E5%A4%A9%E6%BA%80%E7%94%BA456-2) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260201/26018696/) · [유튜브](https://www.youtube.com/results?search_query=%EB%A3%8C%EB%A6%AC%EC%95%BC%20%EC%98%A4%ED%83%80%EC%95%BC%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
@@ -925,7 +925,7 @@
 - 제철 재료로 만드는 이탈리안 아라카르트 (카르초피 페페론치노, 안티파스토 모둠 등)와 와인
 - 가격: 저녁 8,000~9,999엔 · 점심 2,000~2,999엔 (타베로그)
 - 영업 점심 12:00-15:00(일·월·화만), 저녁 18:00-21:00 / 휴무 부정기 휴무 (12/30~1/1 휴무)
-- 💡 저녁엔 1인 자릿세 550엔(빵 포함)이 붙어요. 점심은 일·월·화만 하고 1인 1요리 이상 주문해야 해요. 디저트·음료만 주문할 수는 없어요.
+- 💡 저녁엔 1인 자릿세 550엔(빵 포함)이 붙어요. 점심은 일·월·화만 하고 1인 1요리 이상 주문해야 해요. 디저트·음료만 주문할 수는 없어요. 카드·전자화폐·QR 돼요.
 - 🚃 교토가와라마치역(한큐 1번 출구) 도보 약 5분
 - [구글 지도](https://maps.google.com/?cid=7637013832095115119) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%83%9C%E3%83%83%E3%82%AB%20%E3%83%87%E3%83%AB%20%E3%83%B4%E3%82%A3%E3%83%BC%E3%83%8E%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E6%9C%A8%E5%B1%8B%E7%94%BA%E5%9B%A3%E6%A0%97%E6%A9%8B%E4%B8%8B%E3%82%8B%E6%96%8E%E8%97%A4%E7%94%BA138-9) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260101/26025876/) · [유튜브](https://www.youtube.com/results?search_query=%EB%B3%B4%EC%B9%B4%20%EB%8D%B8%20%EB%B9%84%EB%85%B8%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
@@ -1212,7 +1212,7 @@
 - 교토산 '고사카 닭(高坂鶏)' 오마카세 코스 하나만 내요
 - 가격: 저녁 15,000~19,999엔 (타베로그) · 서비스료 10% 별도
 - 영업 18:00~ / 20:30~ 2부제 (20:30부는 부정기·짧은 코스) / 휴무 부정기 휴무
-- 💡 서비스료 10%가 따로 붙어요. 대리 예약은 원칙적으로 받지 않고, 11일 전부터 취소 수수료가 붙어요.
+- 💡 서비스료 10%가 따로 붙어요. 대리 예약은 원칙적으로 받지 않고, 11일 전부터 취소 수수료가 붙어요. 카드 돼요.
 - 🚃 교토시야쿠쇼마에역 도보 3분
 - [구글 지도](https://maps.google.com/?cid=8200344989082819619) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E7%84%BC%E9%B3%A5%20%E4%BA%AC%E9%83%BD%E6%A9%98%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E6%8A%BC%E5%B0%8F%E8%B7%AF%E9%80%9A%E5%BE%A1%E5%B9%B8%E7%94%BA%E8%A5%BF%E5%85%A5%E6%A9%98%E7%94%BA612) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260202/26036590/) · [유튜브](https://www.youtube.com/results?search_query=%EC%95%BC%ED%82%A4%ED%86%A0%EB%A6%AC%20%EA%B5%90%ED%86%A0%20%ED%83%80%EC%B9%98%EB%B0%94%EB%82%98%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
@@ -1594,7 +1594,7 @@
 - 원조 두툼한 대파 말이 양념 소고기, A5 센다이규 샤토브리앙, 와규 아부리 타타키
 - 가격: 저녁 4,000~4,999엔 (타베로그), 후기 집계 5,000~5,999엔
 - 영업 17:00-02:00 / 휴무 정해진 쉬는 날을 찾지 못했어요
-- 💡 후기에서는 두툼한 대파로 감싼 양념 소고기와 와규 아부리 타타키 칭찬이 많아요. 좌석은 2시간제예요.
+- 💡 후기에서는 두툼한 대파로 감싼 양념 소고기와 와규 아부리 타타키 칭찬이 많아요. 좌석은 2시간제예요. 카드·전자화폐·QR 돼요.
 - 🚃 교토가와라마치역 219m · 기온시조역 도보 5분
 - [구글 지도](https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E6%B4%9B%E7%84%BC%E8%82%89%E3%82%84%E3%81%B6%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E7%B4%99%E5%B1%8B%E7%94%BA356-2) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E4%BA%AC%E6%B4%9B%E7%84%BC%E8%82%89%E3%82%84%E3%81%B6%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E7%B4%99%E5%B1%8B%E7%94%BA356-2) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260201/26041584/) · [유튜브](https://www.youtube.com/results?search_query=%EA%B5%90%EB%9D%BC%EC%BF%A0%20%EC%95%BC%ED%82%A4%EB%8B%88%EC%BF%A0%20%EC%95%BC%EB%B6%80%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
@@ -2668,7 +2668,7 @@
 - 오마카세 코스 29,040엔 — 숯불 흑모와규, 노도구로 솥밥, 제철 송이버섯 등
 - 가격: 저녁 30,000~39,999엔 (타베로그) / 오마카세 코스 29,040엔
 - 영업 18:00-22:00 (18:00 일제 시작) / 휴무 부정기 휴무
-- 💡 양말을 신고, 진한 향수는 자제해 달라고 부탁하고 있어요. 당일 취소는 취소료가 100%예요.
+- 💡 양말을 신고, 진한 향수는 자제해 달라고 부탁하고 있어요. 당일 취소는 취소료가 100%예요. 카드 돼요.
 - 🚃 교토시야쿠쇼마에역 도보 약 8분 / 마루타마치역 도보 약 10분
 - [구글 지도](https://maps.google.com/?cid=11875004769534202219) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E5%BE%A1%E5%B9%B8%E7%94%BA%20%E7%94%B0%E3%81%8C%E3%82%8F%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E5%A4%B7%E5%B7%9D%E9%80%9A%E5%BE%A1%E5%B9%B8%E7%94%BA%E8%A5%BF%E5%85%A5%E6%9D%BE%E6%9C%AC%E7%94%BA575-1) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260202/26028604/) · [유튜브](https://www.youtube.com/results?search_query=%EA%B3%A0%EC%BD%94%EB%A7%88%EC%B9%98%20%ED%83%80%EA%B0%80%EC%99%80%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
@@ -2693,7 +2693,7 @@
 - 우물물로 끓인 '백탕'과 즉석에서 뽑는 가쓰오·참치부시 다시로 시작하는 가이세키 코스
 - 가격: 저녁 30,000~39,999엔 · 점심 15,000~19,999엔 (타베로그)
 - 영업 12:00-15:00 (입장 13:00까지), 18:00-22:00 (입장 19:30까지) / 휴무 부정기 휴무
-- 💡 서비스료 10%가 따로 붙어요. 자리는 고를 수 없고, 진한 향수는 삼가 달라고 해요.
+- 💡 서비스료 10%가 따로 붙어요. 자리는 고를 수 없고, 진한 향수는 삼가 달라고 해요. 카드 돼요.
 - 🚃 마루타마치역(지하철 가라스마선) 도보 약 5분
 - [구글 지도](https://maps.google.com/?cid=10913836995780421214) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E6%9C%A8%E5%B1%B1%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E7%B5%B9%E5%B1%8B%E7%94%BA136) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260202/26029017/) · [유튜브](https://www.youtube.com/results?search_query=%ED%82%A4%EC%95%BC%EB%A7%88%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
@@ -2840,7 +2840,7 @@
 - 도미 흑초밥(鯛の黒寿司), 교토 가이세키 코스
 - 가격: 점심 코스 4,400~20,000엔, 저녁 코스 7,000~20,000엔 (리뷰 평균 10,000~14,999엔)
 - 영업 점심 11:00-15:00 (L.O. 14:00) / 저녁 17:00-22:00 (L.O. 20:00) / 휴무 12/26~2/28 휴업(이세탄에 따름)
-- 💡 2월 말까지 쉴 예정이라 이번 여행에는 갈 수 없어요. 같은 교토역 이세탄 지하에 와쿠덴 도시락 매장(무라사키노 와쿠덴)이 있어요.
+- 💡 2월 말까지 쉴 예정이라 이번 여행에는 갈 수 없어요. 같은 교토역 이세탄 지하에 와쿠덴 도시락 매장(무라사키노 와쿠덴)이 있어요. 카드 돼요.
 - 🚃 JR 교토역 직결 (호텔에서 도보 약 4분)
 - [구글 지도](https://maps.google.com/?cid=12389851723279342774) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E4%BA%AC%E9%83%BD%E5%92%8C%E4%B9%85%E5%82%B3%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E7%83%8F%E4%B8%B8%E9%80%9A%E5%A1%A9%E5%B0%8F%E8%B7%AF%E4%B8%8B%E3%83%AB%E6%9D%B1%E5%A1%A9%E5%B0%8F%E8%B7%AF%E7%94%BA901) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260101/26000863/) · [유튜브](https://www.youtube.com/results?search_query=%EA%B5%90%ED%86%A0%20%EC%99%80%EC%BF%A0%EB%8D%B4%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
@@ -3221,7 +3221,7 @@
 - 라멘·특제 라멘 (쇼유 돈코츠 국물 + 구조네기·차슈 듬뿍)
 - 가격: 1,000엔 안팎
 - 영업 06:00-01:00 / 휴무 목요일
-- 💡 아침 6시부터 새벽 1시까지 열어서 아침 라멘도 야식도 돼요. 목요일에 쉬어요. 줄이 길어도 회전이 빠르고, 바로 옆 신푸쿠사이칸과 비교해 먹는 사람이 많아요.
+- 💡 아침 6시부터 새벽 1시까지 열어서 아침 라멘도 야식도 돼요. 목요일에 쉬어요. 줄이 길어도 회전이 빠르고, 바로 옆 신푸쿠사이칸과 비교해 먹는 사람이 많아요. 카드·전자화폐·QR 돼요.
 - 🚃 JR 교토역 도보 약 5분
 - [구글 지도](https://maps.google.com/?cid=11956261545466959499) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E6%9C%AC%E5%AE%B6%20%E7%AC%AC%E4%B8%80%E6%97%AD%20%E3%81%9F%E3%81%8B%E3%81%B0%E3%81%97%E6%9C%AC%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E6%9D%B1%E5%A1%A9%E5%B0%8F%E8%B7%AF%E5%90%91%E7%95%91%E7%94%BA845) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260101/26000873/) · [유튜브](https://www.youtube.com/results?search_query=%ED%98%BC%EC%BC%80%20%EB%8B%A4%EC%9D%B4%EC%9D%B4%EC%B9%98%EC%95%84%EC%82%AC%ED%9E%88%20%28%EB%B3%B8%EA%B0%80%20%EC%A0%9C%EC%9D%BC%EC%9A%B1%29%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
@@ -3406,7 +3406,7 @@
 - 유바 피자, 교유바 술지게미 나베(京湯葉聚楽第酒粕鍋), 교가모(오리) 꼬치, 교토 오반자이 모둠, 사사키 주조의 사케 '주라쿠다이(聚楽第)'
 - 가격: 저녁 4,000~4,999엔(가게 기준) · 후기 집계 6,000~7,999엔, 코스 4,980엔~ (타베로그)
 - 영업 월~금 16:00-23:30, 토·일·공휴일 14:00-23:30 (L.O. 23:00) / 휴무 연중무휴
-- 💡 자릿세(오토시) 420엔이 따로 붙어요. 사케를 여러 잔 마실 생각이면 음료 무제한 코스가 이득이라는 후기가 많아요.
+- 💡 자릿세(오토시) 420엔이 따로 붙어요. 사케를 여러 잔 마실 생각이면 음료 무제한 코스가 이득이라는 후기가 많아요. 카드·QR 돼요.
 - 🚃 JR 교토역 도보 3분 (히가시혼간지 바로 옆)
 - [구글 지도](https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E9%A7%85%E5%89%8D%E9%85%92%E5%A0%B4%20%E8%81%9A%E6%A5%BD%E7%AC%AC%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E4%B8%AD%E5%B1%85%E7%94%BA112-2%E3%83%BB114-4) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E4%BA%AC%E9%83%BD%E9%A7%85%E5%89%8D%E9%85%92%E5%A0%B4%20%E8%81%9A%E6%A5%BD%E7%AC%AC%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E4%B8%AD%E5%B1%85%E7%94%BA112-2%E3%83%BB114-4) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260101/26041195/) · [유튜브](https://www.youtube.com/results?search_query=%EA%B5%90%ED%86%A0%EC%97%90%ED%82%A4%EB%A7%88%EC%97%90%20%EC%82%AC%EC%B9%B4%EB%B0%94%20%EC%A3%BC%EB%9D%BC%EC%BF%A0%EB%8B%A4%EC%9D%B4%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
@@ -4482,7 +4482,7 @@
 - 적초와 소금을 블렌드한 샤리로 쥐는 에도마에 스시 오마카세
 - 가격: 저녁 20,000~29,999엔 · 점심 15,000~19,999엔 (타베로그)
 - 영업 12:00-14:00, 18:00-21:00 (수요일은 저녁만) / 휴무 화요일
-- 💡 음료는 반입료를 내면 가져갈 수 있어요.
+- 💡 음료는 반입료를 내면 가져갈 수 있어요. 카드 돼요.
 - 🚃 기온시조역 도보 5분
 - [구글 지도](https://maps.google.com/?cid=3759041055219390303) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E9%AE%A8%E3%81%BE%E3%81%A4%E3%82%82%E3%81%A8%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E7%A5%87%E5%9C%92%E7%94%BA%E5%8D%97%E5%81%B4570-123) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260301/26002579/) · [유튜브](https://www.youtube.com/results?search_query=%EC%8A%A4%EC%8B%9C%20%EB%A7%88%EC%B8%A0%EB%AA%A8%ED%86%A0%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
@@ -4555,7 +4555,7 @@
 - 오마카세 가이세키(점심 13,200엔·저녁 27,500엔) — 여름 자연산 장어, 가을 단바 송이 등 제철 재료, 자라 요리
 - 가격: 저녁 20,000~29,999엔 · 점심 10,000~14,999엔 (타베로그)
 - 영업 점심 12:00-13:00(화~토), 저녁 18:00-21:00 / 휴무 일요일
-- 💡 어린이와 함께 가는 예약은 전화로 직접 물어봐야 해요. 다다미 개인실(6인)도 있어요.
+- 💡 어린이와 함께 가는 예약은 전화로 직접 물어봐야 해요. 다다미 개인실(6인)도 있어요. 카드 돼요.
 - 🚃 기온시조역 도보 5분
 - [구글 지도](https://maps.google.com/?cid=1975952149347487712) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E5%85%AB%E5%AF%B8%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E7%A5%87%E5%9C%92%E6%9C%AB%E5%90%89%E7%94%BA95) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260301/26002259/) · [유튜브](https://www.youtube.com/results?search_query=%ED%95%AB%EC%8A%A8%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
@@ -5307,7 +5307,7 @@
 - 사천 마파두부(1,200엔, 코스에 추가 가능), 상하이 게 미소 샥스핀 수프, XO 볶음밥
 - 가격: 저녁 5,000~5,999엔 · 점심 1,000~1,999엔 (타베로그)
 - 영업 11:30-14:00, 17:30-21:00 / 휴무 화요일
-- 💡 코스에 마파두부 등 단품을 추가할 수 있어요. 자릿세(차지)는 없어요.
+- 💡 코스에 마파두부 등 단품을 추가할 수 있어요. 자릿세(차지)는 없어요. 카드 돼요.
 - 🚃 기요미즈고조역 도보 약 10분
 - [구글 지도](https://maps.google.com/?cid=16405809878825788941) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E7%A7%81%E6%88%BF%E8%8F%9C%20%E3%81%99%E3%81%BF%E3%82%88%E3%81%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E5%A6%99%E6%B3%95%E9%99%A2%E5%89%8D%E5%81%B4%E7%94%BA420) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260301/26030839/) · [유튜브](https://www.youtube.com/results?search_query=%EC%8A%A4%EB%AF%B8%EC%9A%94%EC%8B%9C%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
@@ -5569,7 +5569,7 @@
 - 자연농법 채소로 차리는 이치주산사이(국 하나·반찬 셋) 밥상, 제철 채소 구이
 - 가격: 저녁 6,000~7,999엔 · 점심 3,000~3,999엔 (타베로그)
 - 영업 12:00-14:45 (L.O. 14:00), 18:00-22:00 (L.O. 21:00) / 아침 금·토 9:00, 일 8:00·9:00 / 휴무 월요일 (공휴일이면 다음 날), 월 1회 부정기
-- 💡 금·토·일에는 아침 식사도 해요. 당일 취소하면 수수료가 100%예요.
+- 💡 금·토·일에는 아침 식사도 해요. 당일 취소하면 수수료가 100%예요. 카드 돼요.
 - 🚃 히가시야마역 1번 출구 도보 5분
 - [구글 지도](https://maps.google.com/?cid=8308500079104148102) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E4%B8%B9%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E4%BA%94%E8%BB%92%E7%94%BA106-13) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260301/26027731/) · [유튜브](https://www.youtube.com/results?search_query=%ED%83%84%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
@@ -5615,7 +5615,7 @@
 - 시가현 토종닭 오우미 지도리(淡海地鶏) 모모·무네 타타키와 야키토리, 교토 오반자이
 - 가격: 저녁 8,000~9,999엔 (가게 기준·후기 집계 동일), 오토시 1,000엔 별도 (타베로그)
 - 영업 17:30-23:00 (L.O. 22:00) / 휴무 화·수요일
-- 💡 오토시(기본 안주) 값으로 1인 1,000엔이 붙어요. 주인 혼자 요리해서 붐비는 시간엔 음식이 늦게 나올 수 있어요.
+- 💡 오토시(기본 안주) 값으로 1인 1,000엔이 붙어요. 주인 혼자 요리해서 붐비는 시간엔 음식이 늦게 나올 수 있어요. 카드 돼요.
 - 🚃 지하철 히가시야마역 도보 약 5분 (340m)
 - [구글 지도](https://maps.google.com/?cid=11790201431363454259) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%81%B2%E3%81%84%E3%82%89%E3%81%8E%E4%BA%AD%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E7%9F%A5%E6%81%A9%E9%99%A2%E5%89%8D%E7%9F%B3%E6%A9%8B%E7%94%BA306-6) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260201/26031016/) · [유튜브](https://www.youtube.com/results?search_query=%ED%9E%88%EC%9D%B4%EB%9D%BC%EA%B8%B0%ED%85%8C%EC%9D%B4%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
@@ -5854,7 +5854,7 @@
 - 대장 오마카세 코스(스시와 덴푸라·제철 일품요리, 12,000엔·15,000엔)
 - 가격: 저녁 15,000~19,999엔 (타베로그) · 코스 12,000·14,000·15,000엔(세금 포함) + 서비스료 10%
 - 영업 17:00-22:00 (1부 17:30-19:30, 2부 20:00-22:00) / 휴무 연말연시(12/31~1/4)
-- 💡 코스 요금과 별도로 서비스료 10%가 붙어요. 예약 시각을 꼭 지키세요.
+- 💡 코스 요금과 별도로 서비스료 10%가 붙어요. 예약 시각을 꼭 지키세요. 카드·QR 돼요.
 - 🚃 기온시조역 도보 5분 (교토가와라마치역 도보 8분)
 - [구글 지도](https://www.google.com/maps/search/?api=1&query=%E7%A5%87%E5%9C%92%E9%AE%A8%20%E7%90%A2%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E6%B8%85%E6%9C%AC%E7%94%BA352) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E7%A5%87%E5%9C%92%E9%AE%A8%20%E7%90%A2%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E6%B8%85%E6%9C%AC%E7%94%BA352) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260301/26040681/) · [유튜브](https://www.youtube.com/results?search_query=%EA%B8%B0%EC%98%A8%20%EC%8A%A4%EC%8B%9C%20%ED%83%80%EC%BF%A0%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
@@ -6476,7 +6476,7 @@
 - 사바즈시(고등어초밥)·하코즈시·이나리즈시
 - 가격: 2,000~4,000엔
 - 영업 10:30-17:00 / 휴무 수요일, 목요일
-- 💡 수·목요일은 쉬고, 10:30-17:00에 열어요(다 팔리면 일찍 닫아요). 매장에 20석이 있어요.
+- 💡 수·목요일은 쉬고, 10:30-17:00에 열어요(다 팔리면 일찍 닫아요). 매장에 20석이 있어요. 카드 돼요.
 - 🚃 게이한 기온시조역 도보 약 8분
 - [구글 지도](https://maps.google.com/?cid=4939091622905446115) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%81%84%E3%81%A5%E9%87%8D%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E7%A5%87%E5%9C%92%E7%94%BA%E5%8C%97%E5%81%B4292-1) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260301/26002550/) · [유튜브](https://www.youtube.com/results?search_query=%EC%9D%B4%EC%A6%88%EC%A3%BC%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
@@ -6835,7 +6835,7 @@
 - 효테이 다마고(반숙 달걀), 여름 아침죽(아사가유), 가이세키
 - 가격: 가이세키 44,275엔~ (세금·서비스료 포함, TableCheck 기준) / 별관 아침죽 5,445엔·쇼카도 벤토 7,260엔
 - 영업 12:00-15:00, 17:00-21:30 (7/1~8/31 아침죽 08:00-11:00, L.O. 10:00) / 휴무 수요일
-- 💡 본점이 부담스러우면 같은 자리의 별관을 보세요. 쇼카도 도시락이 7,260엔이고 효테이 다마고도 나와요. 본점은 수요일, 별관은 목요일에 쉬어요. 아침죽은 겨울에는 안 해요.
+- 💡 본점이 부담스러우면 같은 자리의 별관을 보세요. 쇼카도 도시락이 7,260엔이고 효테이 다마고도 나와요. 본점은 수요일, 별관은 목요일에 쉬어요. 아침죽은 겨울에는 안 해요. 카드 돼요.
 - 🚃 지하철 도자이선 게아게역 도보 약 6분(470m)
 - [구글 지도](https://maps.google.com/?cid=10413292184413177308) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E7%93%A2%E4%BA%AD%20%E6%9C%AC%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%B7%A6%E4%BA%AC%E5%8C%BA%E5%8D%97%E7%A6%85%E5%AF%BA%E8%8D%89%E5%B7%9D%E7%94%BA35) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260301/26001012/) · [유튜브](https://www.youtube.com/results?search_query=%ED%9A%A8%ED%85%8C%EC%9D%B4%20%EB%B3%B8%EC%A0%90%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
@@ -7005,7 +7005,7 @@
 - 제철 과일 디저트, 메인을 고르는 점심 세트
 - 가격: 점심 2,000~2,999엔 · 저녁 3,000~3,999엔(타베로그)
 - 영업 매일 11:00-22:00 / 휴무 부정기
-- 💡 저녁에는 음식 주문이 20시에 끝나요. 작년 연말에는 저녁 6~7시에 닫았으니 연말에는 낮에 가세요.
+- 💡 저녁에는 음식 주문이 20시에 끝나요. 작년 연말에는 저녁 6~7시에 닫았으니 연말에는 낮에 가세요. 카드·전자화폐·QR 돼요.
 - 🚃 히가시야마역 도보 약 8분 (543m)
 - [구글 지도](https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%83%BD%E3%83%A2%E3%83%80%E3%83%B3%E3%83%86%E3%83%A9%E3%82%B9%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%B7%A6%E4%BA%AC%E5%8C%BA%E5%B2%A1%E5%B4%8E%E6%9C%80%E5%8B%9D%E5%AF%BA%E7%94%BA13) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E4%BA%AC%E9%83%BD%E3%83%A2%E3%83%80%E3%83%B3%E3%83%86%E3%83%A9%E3%82%B9%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%B7%A6%E4%BA%AC%E5%8C%BA%E5%B2%A1%E5%B4%8E%E6%9C%80%E5%8B%9D%E5%AF%BA%E7%94%BA13) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260301/26026808/) · [유튜브](https://www.youtube.com/results?search_query=%EA%B5%90%ED%86%A0%20%EB%AA%A8%EB%8D%98%20%ED%85%8C%EB%9D%BC%EC%8A%A4%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
@@ -7425,7 +7425,7 @@
 - 와라비모치 (주문 후 본와라비 가루로 만드는 검은 와라비모치)
 - 가격: 1,000~2,000엔
 - 영업 10:00-16:30 / 휴무 수요일, 목요일
-- 💡 수·목요일(12/30·31)은 쉬어요. 예약은 받지 않고 주말에는 문 열기 전부터 줄을 서요. 와라비모치는 주문하면 만들어서 시간이 걸리고 포장은 안 돼요.
+- 💡 수·목요일(12/30·31)은 쉬어요. 예약은 받지 않고 주말에는 문 열기 전부터 줄을 서요. 와라비모치는 주문하면 만들어서 시간이 걸리고 포장은 안 돼요. 카드·전자화폐·QR 돼요.
 - 🚃 지하철 마쓰가사키역·기타오지역 권역 (시모가모)
 - [구글 지도](https://maps.google.com/?cid=14984916418930954449) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E8%8C%B6%E5%AF%AE%20%E5%AE%9D%E6%B3%89%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%B7%A6%E4%BA%AC%E5%8C%BA%E4%B8%8B%E9%B4%A8%E8%A5%BF%E9%AB%98%E6%9C%A8%E7%94%BA25) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260503/26001872/) · [유튜브](https://www.youtube.com/results?search_query=%EC%82%AC%EB%A3%8C%20%ED%98%B8%EC%84%BC%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
@@ -7492,7 +7492,7 @@
 - 🍴 교 가이세키 점심 코스
 - 가격: 점심 1만 엔대~ / 저녁 2~3만 엔대
 - 영업 11:30-15:00 (L.O. 13:30), 17:00-21:00 (L.O. 20:00) / 휴무 화요일
-- 💡 화요일(12/29)은 쉬어요. 점심 주문은 13:30까지예요. 예약하는 게 좋고, 봉사료가 개인실은 15%, 일반실은 10% 붙어요.
+- 💡 화요일(12/29)은 쉬어요. 점심 주문은 13:30까지예요. 예약하는 게 좋고, 봉사료가 개인실은 15%, 일반실은 10% 붙어요. 카드·QR 돼요.
 - 🚃 게이한·에이잔 데마치야나기역 도보권
 - [구글 지도](https://maps.google.com/?cid=13533481228629289184) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E4%B8%8B%E9%B4%A8%E8%8C%B6%E5%AF%AE%20%E6%9C%AC%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%B7%A6%E4%BA%AC%E5%8C%BA%E4%B8%8B%E9%B4%A8%E5%AE%AE%E6%B2%B3%E7%94%BA62) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260302/26001041/) · [유튜브](https://www.youtube.com/results?search_query=%EC%8B%9C%EB%AA%A8%EA%B0%80%EB%AA%A8%20%EC%82%AC%EB%A3%8C%20%EB%B3%B8%EC%A0%90%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
@@ -7970,7 +7970,7 @@
 - 점심·저녁 모두 다 함께 시작하는 오마카세 코스(시그니처 아뮤즈 '우미'), 와인 페어링(점심 8,800엔·저녁 11,000엔)
 - 가격: 저녁 20,000~29,999엔 · 점심 10,000~14,999엔 (타베로그)
 - 영업 점심 12:00 / 저녁 18:00 일제 시작 / 휴무 부정기
-- 💡 생일 플레이트 같은 기념일 서프라이즈를 해 줘요. 소믈리에가 늘 있어요.
+- 💡 생일 플레이트 같은 기념일 서프라이즈를 해 줘요. 소믈리에가 늘 있어요. 카드 돼요.
 - 🚃 가라스마오이케역 5번 출구 도보 4분
 - [구글 지도](https://maps.google.com/?cid=16460800853119497742) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E7%9C%9F%E7%99%BD%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E5%A0%82%E4%B9%8B%E5%89%8D%E7%94%BA234) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260202/26039931/) · [유튜브](https://www.youtube.com/results?search_query=%EB%A7%88%EC%8B%9C%EB%A1%9C%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
@@ -7995,7 +7995,7 @@
 - 제철 가이세키 코스 (점심 13,000엔~, 저녁 25,000엔~), 겨울 게 코스, 탄바 소고기 샤부샤부
 - 가격: 저녁 20,000~29,999엔 · 점심 15,000~19,999엔 (타베로그) / 공식 코스 점심 13,000엔~, 저녁 25,000엔~
 - 영업 점심 12:00-15:00(월·금·토·일), 저녁 18:00-22:00 / 휴무 수요일, 부정기 휴무
-- 💡 쇼진(채식) 코스는 3일 전까지 주문해야 해요. 카운터 15석과 개인실이 있어요.
+- 💡 쇼진(채식) 코스는 3일 전까지 주문해야 해요. 카운터 15석과 개인실이 있어요. 카드 돼요.
 - 🚃 가라스마오이케역 3-1번 출구 도보 약 5분
 - [구글 지도](https://maps.google.com/?cid=9689495956692481017) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E5%AE%A4%E7%94%BA%20%E5%92%8C%E4%B9%85%E5%82%B3%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E5%A0%BA%E7%94%BA%E5%A7%89%E5%B0%8F%E8%B7%AF%E4%B8%8A%E3%83%AB%E4%B8%B8%E6%9C%A8%E6%9D%90%E6%9C%A8%E7%94%BA679) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260202/26000621/) · [유튜브](https://www.youtube.com/results?search_query=%EB%AC%B4%EB%A1%9C%EB%A7%88%EC%B9%98%20%EC%99%80%EC%BF%A0%EB%8D%B4%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
@@ -8043,7 +8043,7 @@
 - 구운 고등어초밥(아부리 사바즈시), 교토 오리 전골, 도미밥 등 생선 중심 가이세키 코스
 - 가격: 저녁 20,000~29,999엔 · 점심 15,000~19,999엔 (타베로그)
 - 영업 점심 12:30 일제 시작(화·수·토·일), 저녁 18:30 / 19:45 시작 / 휴무 목요일, 부정기 휴무
-- 💡 서비스료 10%가 따로 붙어요. 취소료가 있으니 날짜를 정하고 예약해요.
+- 💡 서비스료 10%가 따로 붙어요. 취소료가 있으니 날짜를 정하고 예약해요. 카드 돼요.
 - 🚃 게이한 기요미즈고조역 도보 6분 / 고조역(지하철) 약 400m
 - [구글 지도](https://maps.google.com/?cid=14098570252291302664) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E6%9D%A6%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E4%BA%94%E6%9D%A1%E9%80%9A%E6%9F%B3%E9%A6%AC%E5%A0%B4%E4%B8%8A%E3%83%AB%E5%A1%A9%E7%AB%88%E7%94%BA379) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260201/26030495/) · [유튜브](https://www.youtube.com/results?search_query=%EC%84%BC%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
@@ -8091,7 +8091,7 @@
 - 제철 가이세키 코스 (핫슨, 숯불 유안야키, 수타 소바, 도미초밥 등)
 - 가격: 저녁 20,000~29,999엔 · 점심 8,000~9,999엔 (타베로그)
 - 영업 12:00-14:00, 17:30-22:00 / 휴무 일요일, 부정기 휴무
-- 💡 점심 영업은 불규칙하니 예약할 때 확인하세요. 4인 개인실이 있어요.
+- 💡 점심 영업은 불규칙하니 예약할 때 확인하세요. 4인 개인실이 있어요. 카드 돼요.
 - 🚃 시조역(지하철) 약 370m / 가라스마역(한큐) 약 400m
 - [구글 지도](https://maps.google.com/?cid=894862364999278717) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E7%B6%BE%E5%B0%8F%E8%B7%AF%20%E5%94%90%E6%B4%A5%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E7%B6%BE%E5%B0%8F%E8%B7%AF%E9%80%9A%E6%96%B0%E7%94%BA%E8%A5%BF%E5%85%A5%E3%83%AB%E7%9F%A2%E7%94%B0%E7%94%BA113-1) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260201/26029825/) · [유튜브](https://www.youtube.com/results?search_query=%EC%95%84%EC%95%BC%EB%85%B8%EC%BD%94%EC%A7%80%20%EC%B9%B4%EB%9D%BC%EC%B8%A0%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
@@ -8115,7 +8115,7 @@
 - 센 불로 구워 내는 야키토리(츠쿠네·세세리·닭간 등)와 마무리 오야코동
 - 가격: 저녁 15,000~19,999엔 (타베로그) · 서비스료 12% 별도
 - 영업 18:00-21:00 / 휴무 일요일·연말연시
-- 💡 서비스료 12%가 따로 붙어요. 드레스코드는 스마트 캐주얼이에요.
+- 💡 서비스료 12%가 따로 붙어요. 드레스코드는 스마트 캐주얼이에요. 카드 돼요.
 - 🚃 가라스마오이케역 도보 2분
 - [구글 지도](https://maps.google.com/?cid=16141766245578585022) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E9%B3%A5%E3%81%95%E3%81%8D%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E6%8A%BC%E5%B0%8F%E8%B7%AF%E9%80%9A%E5%AE%A4%E7%94%BA%E6%9D%B1%E5%85%A5%E8%9B%B8%E8%96%AC%E5%B8%AB%E7%94%BA292-1) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260202/26033122/) · [유튜브](https://www.youtube.com/results?search_query=%ED%86%A0%EB%A6%AC%EC%82%AC%ED%82%A4%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
@@ -8138,7 +8138,7 @@
 - 셰프 시그니처인 숯불 차슈, 상어지느러미 통찜, 탄탄면, 샤오룽바오가 이어지는 월별 오마카세 코스
 - 가격: 저녁 30,000~39,999엔 (타베로그)
 - 영업 평일 17:00 / 19:45 2회전, 토 12:00 / 17:00 / 휴무 일요일·공휴일, 부정기 휴무
-- 💡 취소료는 7일 전 10%, 4일 전 50%, 당일 100%예요. 2025년 7월부터 2·4인 개인실도 운영해요.
+- 💡 취소료는 7일 전 10%, 4일 전 50%, 당일 100%예요. 2025년 7월부터 2·4인 개인실도 운영해요. 카드 돼요.
 - 🚃 시조역·가라스마역 도보 9분
 - [구글 지도](https://maps.google.com/?cid=8940866745370374123) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E5%BB%A3%E6%BE%A4%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E4%B8%8D%E5%8B%95%E7%94%BA183) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260201/26039000/) · [유튜브](https://www.youtube.com/results?search_query=%ED%9E%88%EB%A1%9C%EC%82%AC%EC%99%80%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
@@ -8300,7 +8300,7 @@
 - 고하쿠나가시 (매달 맛이 바뀌는 한천 디저트, 660엔)
 - 가격: 1,000~2,000엔
 - 영업 10:00-18:00 / 휴무 수요일
-- 💡 수요일은 쉬고, 10:00-18:00에 열어요. 예약은 안 돼요. 니시키시장 서쪽 끝(다카쿠라)에서 가까워 시장 구경과 묶기 좋아요.
+- 💡 수요일은 쉬고, 10:00-18:00에 열어요. 예약은 안 돼요. 니시키시장 서쪽 끝(다카쿠라)에서 가까워 시장 구경과 묶기 좋아요. 카드 돼요.
 - 🚃 한큐 가라스마역 16번 출구 도보 5분
 - [구글 지도](https://maps.google.com/?cid=11759027762573946126) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E5%A4%A7%E6%A5%B5%E6%AE%BF%E6%9C%AC%E8%88%97%20%E5%85%AD%E8%A7%92%E5%BA%97%20%E7%94%98%E5%91%B3%E5%87%A6%20%E6%A0%96%E5%9C%92%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E5%85%AD%E8%A7%92%E9%80%9A%E9%AB%98%E5%80%89%E6%9D%B1%E5%85%A5%E3%83%AB%E5%8D%97%E5%81%B4%E5%A0%80%E4%B9%8B%E4%B8%8A%E7%94%BA120) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260202/26004652/) · [유튜브](https://www.youtube.com/results?search_query=%EB%8B%A4%EC%9D%B4%EA%B3%A0%EC%BF%A0%EB%8D%B4%20%ED%98%BC%ED%8F%AC%20%EB%A1%AF%EC%B9%B4%EC%BF%A0%EC%A0%90%20%28%EA%B0%90%EB%AF%B8%EC%B2%98%20%EC%84%B8%EC%9D%B4%EC%97%94%29%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
@@ -8696,7 +8696,7 @@
 - 후쿠이현 오바마에서 매일 아침 직송되는 생선 회·생선꼬치 숯불구이, 6,000엔/9,000엔 코스
 - 가격: 저녁 5,000~5,999엔 (타베로그)
 - 영업 17:30-23:00 (요리 L.O. 22:00, 음료 L.O. 22:30) / 휴무 일요일, 부정기 휴무
-- 💡 타베로그 예약 한정 코스(6,000엔·9,000엔)가 있어요. 5명 이상이면 자리가 나뉠 수 있고, 카운터가 10석 있어 혼자 가기에도 편해요.
+- 💡 타베로그 예약 한정 코스(6,000엔·9,000엔)가 있어요. 5명 이상이면 자리가 나뉠 수 있고, 카운터가 10석 있어 혼자 가기에도 편해요. 카드·전자화폐 돼요.
 - 🚃 시조역(지하철) 5번 출구 도보 3분
 - [구글 지도](https://maps.google.com/?cid=11826527874119135518) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E9%85%92%E3%81%A8%E9%AD%9A%20DNA%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%8B%E4%BA%AC%E5%8C%BA%E7%87%88%E7%B1%A0%E7%94%BA559-1) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260201/26034583/) · [유튜브](https://www.youtube.com/results?search_query=%EC%82%AC%EC%BC%80%ED%86%A0%20%EC%82%AC%EC%B9%B4%EB%82%98%20DNA%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
@@ -9650,7 +9650,7 @@
 - 명물 와규 육회(ユッケ), A5 와규 야키니쿠 코스, 점심 바라네기 세트
 - 가격: 점심 1,000~1,999엔 · 저녁 5,000~7,999엔 · 코스 6,000~8,800엔 (타베로그)
 - 영업 12:00-14:00, 17:00-23:00 / 휴무 12/31, 1/1
-- 💡 명물 육회는 꼭 시켜 보세요. 연말연시·골든위크·오봉 성수기에는 음식값에 서비스료 10%가 붙어요.
+- 💡 명물 육회는 꼭 시켜 보세요. 연말연시·골든위크·오봉 성수기에는 음식값에 서비스료 10%가 붙어요. 카드·QR 돼요.
 - 🚃 한큐 가라스마역·가와라마치역 각각 도보 약 5분
 - [구글 지도](https://www.google.com/maps/search/?api=1&query=%E3%83%A4%E3%82%AD%E3%83%8B%E3%82%AF%E7%94%B2%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E6%B2%B9%E5%B1%8B%E7%94%BA120-1) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%83%A4%E3%82%AD%E3%83%8B%E3%82%AF%E7%94%B2%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E4%B8%AD%E4%BA%AC%E5%8C%BA%E6%B2%B9%E5%B1%8B%E7%94%BA120-1) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260202/26030731/) · [유튜브](https://www.youtube.com/results?search_query=%EC%95%BC%ED%82%A4%EB%8B%88%EC%BF%A0%20%ED%82%A4%EB%85%B8%EC%97%90%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
@@ -10480,7 +10480,7 @@
 - 두부 파스타(お豆腐パスタ), 팬케이크(パンケーキ)
 - 가격: 1,000~1,999엔(타베로그)
 - 영업 11:00-19:00 / 휴무 정해진 쉬는 날을 찾지 못했어요
-- 💡 78석이라 자리가 넉넉해요. 시기에 따라 예약을 안 받기도 해요. 카레는 12시에도 다 팔렸다는 후기가 있어 파스타를 노리는 게 안전해요. 가게 안 촬영은 금지고 내 테이블 음식만 찍을 수 있어요.
+- 💡 78석이라 자리가 넉넉해요. 시기에 따라 예약을 안 받기도 해요. 카레는 12시에도 다 팔렸다는 후기가 있어 파스타를 노리는 게 안전해요. 가게 안 촬영은 금지고 내 테이블 음식만 찍을 수 있어요. 카드 돼요.
 - 🚃 란덴 사가역 도보 1분 / JR 사가아라시야마역 도보 3분
 - [구글 지도](https://www.google.com/maps/search/?api=1&query=%E5%B5%AF%E5%B3%A8%E9%87%8E%E6%B9%AF%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E4%BB%8A%E5%A0%80%E7%94%BA4-3) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E5%B5%AF%E5%B3%A8%E9%87%8E%E6%B9%AF%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E4%BB%8A%E5%A0%80%E7%94%BA4-3) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260403/26005250/) · [유튜브](https://www.youtube.com/results?search_query=%EC%82%AC%EA%B0%80%EB%85%B8%EC%9C%A0%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 
@@ -10812,7 +10812,7 @@
 - 자리에서 직접 구워 먹는 당고·떡 세트, 텐류지 파르페(天竜寺パフェ), 말차 와라비모치 세트
 - 가격: 당고 세트 1,850엔 · 텐류지 파르페 1,850엔
 - 영업 09:00-18:00 / 휴무 부정기 휴무
-- 💡 떡·당고는 직원이 굽는 시간을 알려 줘요. 메인 거리는 관광객으로 붐벼도 가게 안은 정원이 보이는 차분한 공간이고, 영어 메뉴가 있어요.
+- 💡 떡·당고는 직원이 굽는 시간을 알려 줘요. 메인 거리는 관광객으로 붐벼도 가게 안은 정원이 보이는 차분한 공간이고, 영어 메뉴가 있어요. 카드·전자화폐·QR 돼요.
 - 🚃 란덴 아라시야마역 도보 1분 (JR 사가아라시야마역 도보 10분)
 - [구글 지도](https://www.google.com/maps/search/?api=1&query=%E3%82%A4%E3%82%AF%E3%82%B9%E3%82%AB%E3%83%95%E3%82%A7%20%E4%BA%AC%E9%83%BD%E5%B5%90%E5%B1%B1%E6%9C%AC%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E9%80%A0%E8%B7%AF%E7%94%BA35-3) · [길찾기](https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%82%A4%E3%82%AF%E3%82%B9%E3%82%AB%E3%83%95%E3%82%A7%20%E4%BA%AC%E9%83%BD%E5%B5%90%E5%B1%B1%E6%9C%AC%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E9%80%A0%E8%B7%AF%E7%94%BA35-3) · [타베로그](https://tabelog.com/kr/kyoto/A2601/A260403/26005251/) · [유튜브](https://www.youtube.com/results?search_query=%EC%9D%B4%EC%BF%A0%EC%8A%A4%EC%B9%B4%ED%8E%98%20%EC%95%84%EB%9D%BC%EC%8B%9C%EC%95%BC%EB%A7%88%20%EB%B3%B8%EC%A0%90%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91)
 

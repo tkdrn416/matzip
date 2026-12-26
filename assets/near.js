@@ -179,6 +179,11 @@
     $("viewBtn").setAttribute("aria-label", S.view === "list" ? "지도로 보기" : "목록으로 보기");
     document.documentElement.style.setProperty("--barh", $("bar").offsetHeight + "px");
   }
+  // 오늘 날짜 단추가 화면 밖이면 보이게 민다
+  function showDay() {
+    const on = document.querySelector('.chips [data-date][aria-pressed="true"]'), row = on && on.closest(".chips");
+    if (row && row.scrollWidth > row.clientWidth + 4) row.scrollLeft += on.getBoundingClientRect().left - row.getBoundingClientRect().left - 60;
+  }
   function renderCats() {
     const n = (k) => (k === "all" ? ITEMS : k === "rest" ? REST : ITEMS.filter((x) => x.sec === k)).filter((x) => visible(x.r) && inView(x.r)).length;
     const cats = [["all", "추천 전체"], ...SECS.map((s) => [s.k, s.t.split(" · ")[0]]), ["rest", "📋 그 밖에"]];
@@ -221,7 +226,7 @@
       <div class="emap-cap">🏨 호텔 · 숫자 핀 = 아래 추천 번호${S.cat === "all" ? " · 작은 핀 = 그 밖에" : ""} · 핀을 누르면 상세</div></div>`;
     if (S.cat === "all") html += tips;
     html += sortBar() + `<div id="lists">${listsHtml()}</div>` + footNotes();
-    $("main").innerHTML = html;
+    $("main").innerHTML = html; showDay();
     drawEmbed();
   }
   function listsHtml() {

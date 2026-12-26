@@ -300,6 +300,12 @@ dialog.taxi::backdrop { background: rgb(0 0 0 / 70%); }
 .meal-h b { color: var(--ink); font-size: 14px; }
 .opts { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .opt a, .opt > div { display: grid; grid-template-columns: 50px minmax(0, 1fr); gap: 11px; align-items: start; padding: 10px 11px 10px 10px; border-radius: 14px; background: var(--soft); text-decoration: none; }
+.opt.hasgm { position: relative; }
+.opt.hasgm > a.gmap { position: absolute; right: 8px; top: 8px; z-index: 1; display: inline-flex; padding: 4px 6px; border-radius: 12px; background: #1a73e8; color: #fff; }
+.opt.hasgm > a:not(.gmap) .ot { min-height: 48px; align-content: flex-start; }
+.opt.hasgm .ot > b, .opt.hasgm .oh .dish { box-sizing: border-box; padding-right: 62px; } /* 버튼은 이름·메뉴 두 줄 옆에만 */
+.opt.hasgm .oh .dish:empty { display: block; min-height: 20px; }
+.opt.hasgm .dish { -webkit-line-clamp: 4; }
 .opt .th { width: 50px; height: 50px; border-radius: 9px; object-fit: cover; display: block; background: color-mix(in srgb, var(--tone) 14%, var(--card)); }
 .opt .th.emo { display: grid; place-items: center; font-size: 22px; }
 .opt .ot { min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; font-size: 13px; line-height: 1.45; color: var(--sub); }

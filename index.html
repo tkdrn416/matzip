@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
-  <script>(function (s) { if (!s) return; var m = window.MZ_SW = [!!s.controller, 0, "matzip-1ac20d4a6d"]; s.addEventListener("controllerchange", function () { m[1]++; }); })(navigator.serviceWorker);</script>
+  <script>(function (s) { if (!s) return; var m = window.MZ_SW = [!!s.controller, 0, "matzip-80c91cca54"]; s.addEventListener("controllerchange", function () { m[1]++; }); })(navigator.serviceWorker);</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>간사이 레전드 맛집 지도 · 오사카 교토 고베 나라</title>
   <meta name="description" content="오사카·교토·고베·나라 레전드 맛집 DB와 지도 (타베로그 점수·미쉐린·노포 기준, 온라인 예약·웨이팅·영업시간)">
@@ -40,6 +40,7 @@
           <button class="chip" id="locate">📍 가까운순</button>
           <button class="chip toggle" id="openNow" aria-pressed="false">🟢 지금 영업</button>
           <button class="chip toggle" id="noSmoke" aria-pressed="false">🚭 금연석</button>
+          <button class="chip toggle" id="noCash" aria-pressed="false" title="현금만 받거나 비자·마스터가 안 되는 집을 빼요. 결제 정보가 없는 집은 남아요">💳 현금만 빼기</button>
           <button class="chip toggle" id="easyWait" aria-pressed="false">🧘 웨이팅 없이</button>
           <button class="chip toggle" id="cheap" aria-pressed="false">💴 ~1만엔</button>
           <button class="chip more" id="moreFilters">필터 ▾</button>
@@ -143,6 +144,9 @@
       <dt>★ 등급</dt><dd>★★★ 필수 레전드(3.80+·미쉐린 별·Award) · ★★ 강력 추천(3.60+·백명점·빕구르망) · ★ 추천. 🏯 = 점수보다 역사·명물로 가 볼 만한 곳.</dd>
       <dt>근거 N</dt><dd>서로 다른 근거 수(타베로그 3.6+, 백명점, Award, 미쉐린, 구글 4.2+, 유튜브, 노포, 언론). <b>3개 이상이면 탄탄</b> — "근거 3개+" 필터.</dd>
       <dt>예약</dt><dd>📱 온라인 예약 · 💳 유료 예약 대행(수수료) · ☎️ 전화 예약만 · 🎫 원격 번호표 · 🚶 예약 없이 방문(가서 줄 서기)</dd>
+      <dt>27 28 29 30 31</dt><dd>여행 날짜에 여는지예요. <b>초록 채움</b> 그날 여는 것을 확인 · <b>초록 테두리</b> 평소 영업일(연말 공지는 못 찾음) · <b>주황</b> 모름, 전화 확인 · <b>줄 그음</b> 휴무.</dd>
+      <dt>핀 옆 초록 점</dt><dd>위에 고른 시각(예: 12/28 점심)에 여는 집이에요. 고른 시각이 없으면 지금 여는 집이에요.</dd>
+      <dt>💳 현금만 빼기</dt><dd>현금만 받거나 비자·마스터가 안 되는 집을 빼요. 결제 정보가 없는 집은 그대로 남아요.</dd>
       <dt>♥ 찜 · 👣 가봄</dt><dd>목록·지도 카드에서 ♡ 로 찜 → 목록 위 "♥ 찜 N"을 누르면 찜한 곳만. 👣 = 가 본 곳 표시.</dd>
       <dt>🟢 지금 영업</dt><dd>영업 중이고 <b>라스트오더 전</b>이며 예약 필수가 아닌 곳. 라스트오더를 모르는 곳은 마감 1시간 전부터 "곧 마감"으로 보여요.</dd>
       <dt>웨이팅</dt><dd>⏳ 최근 후기 기준 피크 시간 예상 대기 · 🧘 웨이팅 없이 = 후기상 15분 이하(후기가 없으면 예약 가능하고 줄서는 집이 아닌 곳, "추정"). 실시간이 아니에요.</dd>

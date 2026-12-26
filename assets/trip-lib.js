@@ -660,7 +660,7 @@
     if (meters == null) return planned(slotNear(ds, min), id);
     if (meters > PLAN_NEAR) return false;
     const of = (kind) => Object.keys(PLANNED).some((k) => k.endsWith("|" + kind) && PLANNED[k].includes(id));
-    if (PLANNED_LIGHT.snack.includes(id)) return true;
+    if (PLANNED_LIGHT.snack.includes(id) && !(min < 660 && PLANNED_LIGHT.breakfast.includes(id)) && !(min >= 1050 && of("dinner"))) return "snack";
     if (min < 660) return PLANNED_LIGHT.breakfast.includes(id);
     if (min >= 1050) return of("dinner") || PLANNED_LIGHT.eat.includes(id);
     return mealHour(min, ds) && of("lunch");
@@ -1169,7 +1169,7 @@
   }
   // 여행용으로 저장: 사이트 파일은 앱 캐시에, 사진은 앱을 고쳐도 지우지 않는 저장 캐시에, 지도 타일은 타일 캐시에 담는다.
   // 상세계획과 여행 일정 두 페이지가 같이 쓴다. onTick(done, total) 로 진행을 알린다.
-  const APP_CACHE = "matzip-1ac20d4a6d"; // sw.js 의 CACHE 와 같아야 한다
+  const APP_CACHE = "matzip-80c91cca54"; // sw.js 의 CACHE 와 같아야 한다
   const SAVED_CACHE = "matzip-saved-v1"; // sw.js 가 업데이트 때 지우지 않는다
   async function saveForTrip(opt) {
     const photos = [...new Set((opt && opt.photos) || [])];
@@ -1366,7 +1366,16 @@
   }
   function payBrief(r) {
     if ((r.tags || []).includes("현금만")) return "현금만";
-    const t = [r.tips, r.why, r.hours_note, r.booking_note].filter(Boolean).join(" ");
+    const all = [r.tips, r.why, r.hours_note, r.booking_note].filter(Boolean).join(" ");
+    // 점심에만 카드가 안 되는 집은 저녁까지 안 되는 것처럼 보이지 않게
+    if (/점심[^.]*(현금만|현금과 (페이페이|PayPay)만|카드(가|는) 안)/.test(all) && /저녁[^.]*(돼요|되)/.test(all)) return "점심은 카드 안 돼요";
+    const t = all;
+    if (/현금(과|·) ?(PayPay|페이페이)만|현금만 받는다|현금만 받았다/.test(t)) return /받았다/.test(t) ? "현금을 챙기세요" : /현금만 받는다/.test(t) ? "현금만" : "카드 안 돼요";
+    if (/카드는 (JCB·아멕스|아멕스|JCB)만/.test(t)) return "비자·마스터 안 돼요";
+    if (/VISA뿐이면/.test(t)) return "비자 안 돼요";
+    if (/Master(뿐이면|는 안 적혀)/.test(t)) return "마스터카드 안 돼요";
+    if (/카드는 12,000엔 넘게/.test(t)) return "카드는 12,000엔부터";
+    if (/점심 정식은 현금만/.test(t)) return "점심은 현금만";
     if (/(^|[.] )현금만 (받아요|돼요)|현금만\(/.test(t)) return "현금만";
     if (/카드(는|가)? ?(JCB·)?AMEX(·Diners)?만/.test(t)) return "비자·마스터 안 돼요"; // 한국에서 많이 쓰는 카드가 안 되는 집
     if (/현금은 (안 [받되돼]|못)/.test(t)) return "현금 안 받아요";
