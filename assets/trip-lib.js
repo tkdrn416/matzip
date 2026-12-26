@@ -188,7 +188,8 @@
     return whole.split(/[|｜\n;·]|\.\s+/).some((c) => {
       if (NOT_FOUND.test(c) || !/영업|운영|오픈|까지/.test(c) || /휴무|휴업/.test(c)) return false;
       if (rangesIn(c).some((rg) => inRange(n, rg))) return true;
-      return singlesIn(c).some(([d]) => d === n) || /12\/31[^|]{0,6}까지/.test(c) && n <= 1231 && n >= 1229;
+      const until = c.match(/12\/(29|30|31)[^|]{0,6}까지/); // '12/30까지 평소대로 영업'은 그 전날들도 확인된 것
+      return singlesIn(c).some(([d]) => d === n) || (!!until && n >= 1229 && n <= 1200 + +until[1]);
     });
   }
   function dayStatus(r, ds, min) {
@@ -1120,7 +1121,7 @@
   }
   // 여행용으로 저장: 사이트 파일은 앱 캐시에, 사진은 앱을 고쳐도 지우지 않는 저장 캐시에, 지도 타일은 타일 캐시에 담는다.
   // 상세계획과 여행 일정 두 페이지가 같이 쓴다. onTick(done, total) 로 진행을 알린다.
-  const APP_CACHE = "matzip-1dfee1f3b3"; // sw.js 의 CACHE 와 같아야 한다
+  const APP_CACHE = "matzip-5a85aaa618"; // sw.js 의 CACHE 와 같아야 한다
   const SAVED_CACHE = "matzip-saved-v1"; // sw.js 가 업데이트 때 지우지 않는다
   async function saveForTrip(opt) {
     const photos = [...new Set((opt && opt.photos) || [])];

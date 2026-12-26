@@ -50834,7 +50834,7 @@
       ]
     },
     "hours_note": null,
-    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "notice": "12/31 10:00-18:00 영업(다이마루 우메다점 공식 안내). 1/1과 1/2는 휴무예요.",
     "reservation": "불가",
     "booking_type": "현장방문",
     "booking_apps": [],
@@ -51214,7 +51214,7 @@
       ]
     },
     "hours_note": null,
-    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "notice": "12/31 10:00-18:00 영업(다이마루 우메다점 공식 안내). 1/1과 1/2는 휴무예요.",
     "reservation": "불가",
     "booking_type": "현장방문",
     "booking_apps": [],
@@ -51589,7 +51589,7 @@
       ]
     },
     "hours_note": null,
-    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "notice": "루쿠아 공식 안내: 12/31 11:00-18:00 영업. 1/1 휴무",
     "reservation": "불가",
     "booking_type": "현장방문",
     "booking_apps": [],
@@ -52848,7 +52848,7 @@
       ]
     },
     "hours_note": null,
-    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "notice": "루쿠아 공식 안내: 12/31 11:00-18:00 영업. 1/1 휴무",
     "reservation": "불가",
     "booking_type": "현장방문",
     "booking_apps": [],
@@ -56734,7 +56734,7 @@
       "wed": []
     },
     "hours_note": null,
-    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "notice": "루쿠아 공식 안내: 12/31 10:30-18:00 영업. 1/1 휴무",
     "reservation": "불가",
     "booking_type": "현장방문",
     "booking_apps": [],
@@ -66786,7 +66786,7 @@
       ]
     },
     "hours_note": null,
-    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "notice": "루쿠아 공식 안내: 12/31 11:00-18:00 영업. 1/1 휴무",
     "reservation": "불가",
     "booking_type": "현장방문",
     "booking_apps": [],
@@ -87809,7 +87809,7 @@
       ]
     },
     "hours_note": null,
-    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "notice": "12/31 10:00-18:00 영업(다이마루 우메다점 공식 안내). 1/1과 1/2는 휴무예요.",
     "reservation": "불가",
     "booking_type": "현장방문",
     "booking_apps": [],
@@ -88408,7 +88408,7 @@
       ]
     },
     "hours_note": null,
-    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "notice": "12/31과 1/1은 휴무예요(NU차야마치 휴관, 공식 안내).",
     "reservation": "가능",
     "booking_type": "전화예약만",
     "booking_apps": [],
@@ -105751,7 +105751,7 @@
       ]
     },
     "hours_note": null,
-    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "notice": "가게 공식 안내: 12/30까지 평소대로 영업하고, 12/31은 11:00-16:30 영업해요(주문은 16시까지). 1/1은 휴무예요.",
     "reservation": "불가",
     "booking_type": "현장방문",
     "booking_apps": [],
@@ -107166,7 +107166,7 @@
       "sun": []
     },
     "hours_note": null,
-    "notice": "12/31부터 연말 휴무예요",
+    "notice": "12/31과 1/1은 휴무예요(바루치카03 전관 휴관, 공식 안내).",
     "reservation": "가능",
     "booking_type": "앱예약",
     "booking_apps": [],
@@ -108443,7 +108443,7 @@
       ]
     },
     "hours_note": null,
-    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "notice": "루쿠아 공식 안내: 12/31 11:00-18:00 영업. 1/1 휴무",
     "reservation": "권장",
     "booking_type": "앱예약",
     "booking_apps": [],
@@ -109098,7 +109098,7 @@
       ]
     },
     "hours_note": null,
-    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "notice": "루쿠아 공식 안내: 12/31 11:00-18:00 영업. 1/1 휴무",
     "reservation": "불가",
     "booking_type": "현장방문",
     "booking_apps": [],
@@ -110001,7 +110001,7 @@
       ]
     },
     "hours_note": null,
-    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "notice": "12/31과 1/1은 휴무예요(난바 시티 휴관, 공식 안내).",
     "reservation": "불가",
     "booking_type": "현장방문",
     "booking_apps": [],
@@ -139986,7 +139986,7 @@
       ]
     },
     "hours_note": "전화번호는 이세탄 대표번호예요.",
-    "notice": "이세탄이 12/2에 연말연시 영업시간 공지를 올렸는데 내용은 확인하지 못했어요.",
+    "notice": "이세탄 공식 안내: 12/31 10:00-18:00 영업. 1/1 휴무",
     "reservation": "가능",
     "booking_type": "현장방문",
     "booking_apps": [],
@@ -148303,7 +148303,7 @@
       ]
     },
     "hours_note": null,
-    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "notice": "이세탄 공식 안내: 12/31 10:00-18:00 영업. 1/1 휴무",
     "reservation": "가능",
     "booking_type": "전화예약만",
     "booking_apps": [],
@@ -148551,7 +148551,7 @@
       ]
     },
     "hours_note": "영업시간은 이세탄 지하 매장(10:00-20:00) 기준이에요. 다 팔리면 끝나요.",
-    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "notice": "이세탄 공식 안내: 12/31 10:00-18:00 영업. 1/1 휴무",
     "reservation": "가능",
     "booking_type": "전화예약만",
     "booking_apps": [],
@@ -149252,7 +149252,7 @@
       ]
     },
     "hours_note": null,
-    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "notice": "이세탄 공식 안내: 12/31 10:00-18:00 영업. 1/1 휴무",
     "reservation": "불가",
     "booking_type": "현장방문",
     "booking_apps": [],
@@ -157553,7 +157553,7 @@
       ]
     },
     "hours_note": null,
-    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "notice": "12/31 10:00-18:00 영업(다이마루 교토점 공식 안내). 1/1과 1/2는 휴무예요.",
     "reservation": "불가",
     "booking_type": "현장방문",
     "booking_apps": [],
@@ -157760,7 +157760,7 @@
       ]
     },
     "hours_note": null,
-    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "notice": "이세탄 공식 안내: 12/31 10:00-18:00 영업. 1/1 휴무",
     "reservation": "가능",
     "booking_type": "전화예약만",
     "booking_apps": [],
@@ -159087,7 +159087,7 @@
       ]
     },
     "hours_note": null,
-    "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+    "notice": "이세탄 공식 안내: 12/31 10:00-18:00 영업. 1/1 휴무",
     "reservation": "불가",
     "booking_type": "현장방문",
     "booking_apps": [],
@@ -173721,7 +173721,7 @@
       ]
     },
     "hours_note": null,
-    "notice": "1/1과 1/2는 휴무예요. 12/31은 백화점이 일찍 닫을 수 있어요.",
+    "notice": "다이마루 교토점 공식 안내: 12/31은 11:00-18:00 영업(L.O. 17:30). 1/1과 1/2는 휴무예요.",
     "reservation": "가능",
     "booking_type": "앱예약",
     "booking_apps": [],
