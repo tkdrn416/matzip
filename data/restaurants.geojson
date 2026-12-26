@@ -53209,6 +53209,13 @@
             "20:30"
           ]
         },
+        "wait": {
+          "level": 1,
+          "estimate": "토요일 점심에 앞에 한 팀이면 금방 들어갔고, 13시 반 지나면 줄이 생겨요",
+          "best_time": "오후 늦게",
+          "basis": "후기",
+          "source": "타베로그 후기 2026-09~12"
+        },
         "smoking": null,
         "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27091986/",
         "tabelog_score": 3.65,
@@ -53921,6 +53928,12 @@
         "reservation": "불가",
         "booking_type": "현장방문",
         "booking_apps": [],
+        "wait": {
+          "level": 2,
+          "estimate": "일요일 15시 45분에 앞에 6명, 20분쯤 기다렸어요",
+          "basis": "후기",
+          "source": "타베로그 후기 2026-11~12"
+        },
         "smoking": "금연",
         "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27058934/",
         "tabelog_score": 3.67,
@@ -54261,6 +54274,13 @@
             "23:30"
           ]
         },
+        "wait": {
+          "level": 3,
+          "estimate": "문 열 때 8~10명, 토요일 밤에는 4팀 뒤로 1시간 넘게 기다렸어요",
+          "best_time": "문 열기 30분 전",
+          "basis": "후기",
+          "source": "타베로그 후기 2026-10~12"
+        },
         "smoking": "금연",
         "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27117867/",
         "tabelog_score": 3.63,
@@ -54572,6 +54592,13 @@
         "reservation": "불가",
         "booking_type": "현장방문",
         "booking_apps": [],
+        "wait": {
+          "level": 2,
+          "estimate": "평일 낮 앞에 4팀이면 30분쯤, 문 열기 전에 20명이 선 날도 있어요. 저녁 19시 반은 바로 앉았어요",
+          "best_time": "저녁 19시 넘어서",
+          "basis": "후기",
+          "source": "타베로그 후기 2026-09~11"
+        },
         "smoking": "금연",
         "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27124370/",
         "tabelog_score": 3.58,
@@ -54947,6 +54974,13 @@
         "reservation": "불가",
         "booking_type": "현장방문",
         "booking_apps": [],
+        "wait": {
+          "level": 2,
+          "estimate": "13시쯤 10~30분 기다렸어요. 점심이 지나면 바로 앉아요",
+          "best_time": "문 열 때나 점심시간 뒤",
+          "basis": "후기",
+          "source": "타베로그 후기 2026-09~12"
+        },
         "smoking": "금연",
         "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27045072/",
         "tabelog_score": 3.54,
@@ -76948,7 +76982,7 @@
           ]
         },
         "hours_note": null,
-        "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+        "notice": "이 상가는 해마다 한 해 마지막 날 18시쯤 닫고 새해 첫날 쉬었어요. 올해 공지는 확인하지 못했어요.",
         "reservation": "불가",
         "booking_type": "현장방문",
         "booking_apps": [],
@@ -77576,7 +77610,7 @@
           ]
         },
         "hours_note": null,
-        "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+        "notice": "같은 건물 다른 가게는 한 해 마지막 날 18시까지, 새해 첫날은 쉬어요. 이 가게의 연말 공지는 확인하지 못했어요.",
         "reservation": "불가",
         "booking_type": "현장방문",
         "booking_apps": [],
@@ -78627,7 +78661,7 @@
           ]
         },
         "hours_note": null,
-        "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+        "notice": "같은 건물 다른 가게는 한 해 마지막 날 18시까지, 새해 첫날은 쉬어요. 이 가게의 연말 공지는 확인하지 못했어요.",
         "reservation": "불가",
         "booking_type": "현장방문",
         "booking_apps": [],
@@ -91369,7 +91403,7 @@
           ]
         },
         "hours_note": null,
-        "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+        "notice": "이 상가는 해마다 한 해 마지막 날 18시쯤 닫고 새해 첫날 쉬었어요. 올해 공지는 확인하지 못했어요.",
         "reservation": "불가",
         "booking_type": "현장방문",
         "booking_apps": [],
@@ -93540,7 +93574,7 @@
           ]
         },
         "hours_note": null,
-        "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+        "notice": "같은 건물 다른 가게는 한 해 마지막 날 18시까지, 새해 첫날은 쉬어요. 이 가게의 연말 공지는 확인하지 못했어요.",
         "reservation": "가능",
         "booking_type": "전화예약만",
         "booking_apps": [],
@@ -94986,7 +95020,7 @@
           ]
         },
         "hours_note": null,
-        "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+        "notice": "이 상가는 해마다 한 해 마지막 날 18시쯤 닫고 새해 첫날 쉬었어요. 올해 공지는 확인하지 못했어요.",
         "reservation": "불가",
         "booking_type": "현장방문",
         "booking_apps": [],
@@ -95116,7 +95150,7 @@
           ]
         },
         "hours_note": null,
-        "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+        "notice": "이 상가는 해마다 한 해 마지막 날 18시쯤 닫고 새해 첫날 쉬었어요. 올해 공지는 확인하지 못했어요.",
         "reservation": "불가",
         "booking_type": "현장방문",
         "booking_apps": [],
@@ -113729,6 +113763,12 @@
           ],
           "sun": []
         },
+        "wait": {
+          "level": 1,
+          "estimate": "평일 저녁에는 거의 차 있어요. 두 자리는 바로 난 날도 있어요",
+          "basis": "후기",
+          "source": "타베로그 후기 2026-07~09"
+        },
         "smoking": "흡연가능",
         "tabelog_url": "https://tabelog.com/osaka/A2701/A270101/27001926/",
         "tabelog_score": 3.48,
@@ -113873,7 +113913,7 @@
           ]
         },
         "hours_note": null,
-        "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+        "notice": "같은 건물 다른 가게는 한 해 마지막 날 18시까지, 새해 첫날은 쉬어요. 이 가게의 연말 공지는 확인하지 못했어요.",
         "reservation": "권장",
         "booking_type": "앱예약",
         "booking_apps": [],
@@ -114803,7 +114843,7 @@
           ]
         },
         "hours_note": null,
-        "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+        "notice": "같은 건물 다른 가게는 한 해 마지막 날 18시까지, 새해 첫날은 쉬어요. 이 가게의 연말 공지는 확인하지 못했어요.",
         "reservation": "권장",
         "booking_type": "앱예약",
         "booking_apps": [],
@@ -115608,6 +115648,13 @@
             "15:00",
             "23:00"
           ]
+        },
+        "wait": {
+          "level": 1,
+          "estimate": "강가 자리는 예약한 손님으로 차요. 점심 한정 세트는 문 열 때 가야 해요",
+          "best_time": "문 열 때",
+          "basis": "후기",
+          "source": "타베로그 후기 2026-11~12"
         },
         "smoking": "금연",
         "tabelog_url": "https://tabelog.com/osaka/A2701/A270202/27019090/",
@@ -116707,7 +116754,7 @@
           ]
         },
         "hours_note": null,
-        "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+        "notice": "이 상가는 해마다 한 해 마지막 날 18시쯤 닫고 새해 첫날 쉬었어요. 올해 공지는 확인하지 못했어요.",
         "reservation": "불가",
         "booking_type": "현장방문",
         "booking_apps": [],
@@ -117635,6 +117682,12 @@
         "reservation": "권장",
         "booking_type": "앱예약",
         "booking_apps": [],
+        "wait": {
+          "level": 0,
+          "estimate": "넓어서 17시 저녁을 당일에 잡은 후기가 있어요",
+          "basis": "후기",
+          "source": "타베로그 후기 2026-08~11"
+        },
         "smoking": "금연",
         "tabelog_url": "https://tabelog.com/osaka/A2701/A270201/27003248/",
         "tabelog_score": 3.48,
@@ -119006,7 +119059,7 @@
           ]
         },
         "hours_note": null,
-        "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+        "notice": "이 상가는 해마다 한 해 마지막 날 18시쯤 닫고 새해 첫날 쉬었어요. 올해 공지는 확인하지 못했어요.",
         "reservation": "불가",
         "booking_type": "현장방문",
         "booking_apps": [],
@@ -127043,6 +127096,12 @@
             "19:00"
           ]
         },
+        "wait": {
+          "level": 0,
+          "estimate": "예약한 사람만 들어가니 줄은 없어요",
+          "basis": "후기",
+          "source": "타베로그 후기 2026-07~11"
+        },
         "smoking": "금연",
         "tabelog_url": "https://tabelog.com/kyoto/A2601/A260301/26001012/",
         "tabelog_score": 3.91,
@@ -127394,6 +127453,14 @@
             "14:30",
             "19:00"
           ]
+        },
+        "wait": {
+          "level": 2,
+          "estimate": "토요일 11시 반에는 문 앞에 많이 서 있었고, 10시 반에 가면 대기 5번 안쪽이었어요. 평일 16시 반에는 두 번째였어요",
+          "best_time": "10시 반이나 평일 16시 반",
+          "queue_system": "입구 왼쪽에서 이름을 적어요",
+          "basis": "후기",
+          "source": "타베로그 후기 2026-11~12"
         },
         "smoking": "금연",
         "smoking_note": "매장 밖 흡연 공간 있어요",
@@ -141401,7 +141468,12 @@
           "타베로그"
         ],
         "phone_booking": true,
-        "wait": null,
+        "wait": {
+          "level": 0,
+          "estimate": "예약한 사람만 들어가니 줄은 없어요",
+          "basis": "후기",
+          "source": "타베로그 후기 2025-07~12"
+        },
         "smoking": "금연",
         "smoking_note": null,
         "tabelog_url": "https://tabelog.com/kyoto/A2601/A260301/26006497/",
@@ -141547,7 +141619,12 @@
           "타베로그"
         ],
         "phone_booking": true,
-        "wait": null,
+        "wait": {
+          "level": 0,
+          "estimate": "예약한 사람만 들어가니 줄은 없어요",
+          "basis": "후기",
+          "source": "타베로그 후기 2026-08~11"
+        },
         "smoking": "금연",
         "smoking_note": null,
         "tabelog_url": "https://tabelog.com/kyoto/A2601/A260301/26036476/",
@@ -169998,7 +170075,7 @@
           ]
         },
         "hours_note": null,
-        "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+        "notice": "교토 다카시마야 안내: 12/31 10:30-18:00 영업. 1/1과 1/2는 휴무예요. 가게마다 조금 다를 수 있어요.",
         "reservation": "불가",
         "booking_type": "현장방문",
         "booking_apps": [],
@@ -188647,6 +188724,12 @@
           ],
           "mon": []
         },
+        "wait": {
+          "level": 0,
+          "estimate": "예약 없이 당일에 들어간 후기도 있어요. 개인실은 예약해야 해요",
+          "basis": "후기",
+          "source": "타베로그 후기 2025-08~2026-11"
+        },
         "smoking": "분연",
         "tabelog_url": "https://tabelog.com/kyoto/A2601/A260301/26002425/",
         "tabelog_score": 3.66,
@@ -189134,6 +189217,13 @@
         "booking_type": "전화예약만",
         "booking_apps": [],
         "booking_note": "전화로 예약해요. 전화는 일본어만 돼요.",
+        "wait": {
+          "level": 1,
+          "estimate": "문 열 때는 예약 없이도 들어갔고, 붐비면 만석이에요",
+          "best_time": "17시 문 열 때",
+          "basis": "후기",
+          "source": "타베로그 후기 2025-07~2026-11"
+        },
         "smoking": "금연",
         "tabelog_url": "https://tabelog.com/kyoto/A2601/A260301/26001387/",
         "tabelog_score": 3.62,
@@ -189459,6 +189549,12 @@
             null
           ],
           "wed": []
+        },
+        "wait": {
+          "level": 2,
+          "estimate": "주말은 예약 손님으로 만석이에요. 당일 전화로 자리를 잡은 후기도 있어요",
+          "basis": "후기",
+          "source": "타베로그 후기 2025-11~2026-11"
         },
         "smoking": "금연",
         "tabelog_url": "https://tabelog.com/kyoto/A2601/A260403/26003826/",
@@ -189974,6 +190070,12 @@
           "sun": [
             "20:00"
           ]
+        },
+        "wait": {
+          "level": 0,
+          "estimate": "창가 자리는 예약이 필요하고, 다른 자리는 여유가 있어요",
+          "basis": "후기",
+          "source": "타베로그 후기 2026-07~12"
         },
         "smoking": "금연",
         "tabelog_url": "https://tabelog.com/kyoto/A2601/A260301/26000565/",
@@ -190946,7 +191048,7 @@
           ]
         },
         "hours_note": null,
-        "notice": "올해 연말 공지는 확인하지 못했어요. 가기 전에 확인하세요.",
+        "notice": "교토 다카시마야 안내: 12/31 11:00-18:00 영업(식당은 조금 다를 수 있어요). 1/1과 1/2는 휴무예요.",
         "reservation": "불가",
         "booking_type": "현장방문",
         "booking_apps": [],
@@ -191122,6 +191224,12 @@
             "20:00"
           ]
         },
+        "wait": {
+          "level": 1,
+          "estimate": "일요일 13시 전에도 바로 들어갔고, 14시 넘어서는 막 자리가 났어요",
+          "basis": "후기",
+          "source": "타베로그 후기 2026-03~12"
+        },
         "smoking": "금연",
         "tabelog_url": "https://tabelog.com/kyoto/A2601/A260301/26000703/",
         "tabelog_score": 3.41,
@@ -191236,6 +191344,12 @@
         "reservation": "불가",
         "booking_type": "현장방문",
         "booking_apps": [],
+        "wait": {
+          "level": 1,
+          "estimate": "문 열기 직전에 사람이 모여요. 문 열자마자 동네 손님으로 붐벼요",
+          "basis": "후기",
+          "source": "타베로그 후기 2024-12~2026-08"
+        },
         "smoking": "금연",
         "tabelog_url": "https://tabelog.com/kyoto/A2601/A260301/26005649/",
         "tabelog_score": 3.41,
@@ -193602,6 +193716,12 @@
         "reservation": "가능",
         "booking_type": "전화예약만",
         "booking_apps": [],
+        "wait": {
+          "level": 0,
+          "estimate": "월요일 12시에 안에 4명, 토요일 저녁에도 자리가 있었어요",
+          "basis": "후기",
+          "source": "타베로그 후기 2026-08~09"
+        },
         "smoking": "금연",
         "tabelog_url": "https://tabelog.com/kyoto/A2601/A260201/26015992/",
         "tabelog_score": 3.48,
@@ -193876,6 +193996,12 @@
         "reservation": "가능",
         "booking_type": "전화예약만",
         "booking_apps": [],
+        "wait": {
+          "level": 0,
+          "estimate": "예약 없이 들어갔어요",
+          "basis": "후기",
+          "source": "타베로그 후기 2026-10"
+        },
         "smoking": "금연",
         "tabelog_url": "https://tabelog.com/kyoto/A2601/A260201/26013718/",
         "tabelog_score": 3.48,
@@ -194451,6 +194577,12 @@
           ],
           "wed": [],
           "thu": []
+        },
+        "wait": {
+          "level": 2,
+          "estimate": "평일 12시 전에 갔다가 1시간 뒤에 오라고 한 후기가 있어요. 예약하면 바로 들어가요",
+          "basis": "후기",
+          "source": "타베로그 후기 2025-05~2026-10"
         },
         "smoking": "금연",
         "tabelog_url": "https://tabelog.com/kyoto/A2601/A260201/26034760/",
