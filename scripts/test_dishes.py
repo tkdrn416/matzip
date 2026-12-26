@@ -22,7 +22,7 @@ def got(rid):
 
 class DishNames(unittest.TestCase):
     def test_known_places(self):
-        self.assertIn("마구로 호호 아부리", got("osaka-001")["dish"])
+        self.assertIn("참치 볼살", got("osaka-001")["dish"])
         self.assertNotIn("大トロ", got("osaka-001")["dish"])
         self.assertIn("ホホ", got("osaka-001")["dish"])
         self.assertEqual(got("osaka-001")["dish_confidence"], "high")
@@ -33,7 +33,7 @@ class DishNames(unittest.TestCase):
         self.assertEqual(got("osaka-048")["dish_confidence"], "medium")
         self.assertIn("야키토리 6종", got("osaka-152")["dish"])
         self.assertEqual(got("osaka-152")["dish_confidence"], "medium")
-        self.assertIn("게미소 고로케", got("osaka-259")["dish"])
+        self.assertIn("게 내장 크로켓", got("osaka-259")["dish"])
         self.assertNotIn("단풍도미", got("osaka-259")["dish"])
         self.assertIn("전채 모둠", got("kyoto-112")["dish"])
         self.assertNotIn("오징어 속채움", got("kyoto-112")["dish"])
@@ -65,7 +65,7 @@ class DishNames(unittest.TestCase):
         self.assertIn("아카시야키", got("kobe-026")["dish"])
         self.assertNotIn("가까운 불", got("nara-001")["dish"])
         self.assertIn("야키토리", got("nara-001")["dish"])
-        self.assertIn("교즈시", got("kyoto-137")["dish"])
+        self.assertIn("고등어초밥", got("kyoto-137")["dish"])
         self.assertIn("京寿司", got("kyoto-137")["dish"])
 
     def test_no_price_fragment_or_broken_parens(self):

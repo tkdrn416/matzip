@@ -164,15 +164,15 @@ _GLOSSARY_KEYS = sorted(GLOSSARY, key=len, reverse=True)
 
 # 대표 메뉴가 이렇게 나와야 한다 (회귀 방지). 값은 dish 안에 포함되면 통과.
 CHECKS = {
-    "osaka-001": ("high", "마구로 호호 아부리"),
+    "osaka-001": ("high", "참치 볼살 (まぐろのホホ肉のあぶり)"),
     "osaka-020": ("high", "파인애플"),
     "osaka-026": ("high", "키츠네우동"),
     "osaka-028": ("high", "야마이모야키"),
     "osaka-048": ("medium", "오마카세 스시"),
-    "osaka-077": ("high", "후와토로 부타타마"),
-    "osaka-080": ("high", "필레 운니"),
+    "osaka-077": ("high", "돼지고기 오코노미야키 (ふわとろ豚玉)"),
+    "osaka-080": ("high", "와규 안심과 성게"),
     "osaka-152": ("medium", "야키토리 6종"),
-    "osaka-156": ("high", "칠흑초규"),
+    "osaka-156": ("high", "검은 식초 소고기"),
 }
 
 
