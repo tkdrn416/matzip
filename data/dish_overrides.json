@@ -2,7 +2,7 @@
   "note": "팩트체크에서 출처가 라벨을 받쳐 주는 곳만. signature 본문은 바꾸지 않는다. 3차(dc14361)에서 페이지가 접시 이름을 적은 27곳을 넣었다. kyoto-161은 확인되지 않아 넣지 않았다.",
   "places": {
     "osaka-001": {
-      "dish": "불에 그슬린 참치 볼살 (まぐろのホホ肉のあぶり)",
+      "dish": "불에 그슬린 참치 볼살 (まぐろのホホ肉のあぶり) · 참치회 · 연어알 듬뿍 롤스시",
       "dish_ja": "まぐろのホホ肉のあぶり",
       "dish_confidence": "high"
     },
@@ -37,7 +37,7 @@
       "dish_confidence": "high"
     },
     "osaka-058": {
-      "dish": "간판 오코노미야키 '오모니야키' (オモニ焼)",
+      "dish": "간판 오코노미야키 '오모니야키' (オモニ焼) · 소 힘줄 소금구이",
       "dish_ja": "オモニ焼",
       "dish_confidence": "high"
     },
@@ -52,7 +52,7 @@
       "dish_confidence": "high"
     },
     "osaka-084": {
-      "dish": "구운 돼지족발 (豚足)",
+      "dish": "구운 돼지족발 (豚足) · 생맥주가 딸린 족발 세트 · 치즈 마요 족발",
       "dish_ja": "豚足",
       "dish_confidence": "high"
     },
@@ -67,8 +67,8 @@
       "dish_confidence": "high"
     },
     "osaka-101": {
-      "dish": "육수로 맛낸 다진 고기 카레 (出汁キーマ)",
-      "dish_ja": "出汁キーマ",
+      "dish": "육수로 맛낸 다진 고기 카레 (出汁キーマ) · 두 가지 카레 덮밥 (あいがけ) · 돼지고기 카레",
+      "dish_ja": "出汁キーマ · あいがけ",
       "dish_confidence": "high"
     },
     "osaka-104": {
@@ -118,8 +118,8 @@
       "dish_confidence": "high"
     },
     "osaka-138": {
-      "dish": "흑초 탕수육 (黒酢の酢豚)",
-      "dish_ja": "黒酢の酢豚",
+      "dish": "흑초 탕수육 (黒酢の酢豚) · 게살 달걀 소스 요리 · 유린기 (油淋鶏)",
+      "dish_ja": "黒酢の酢豚 · 油淋鶏",
       "dish_confidence": "high"
     },
     "osaka-139": {
@@ -178,8 +178,8 @@
       "dish_ja": "薪焼き · フォアグラ"
     },
     "osaka-208": {
-      "dish": "제철 재료로 쥔 스시 (鮨)",
-      "dish_ja": "鮨",
+      "dish": "제철 재료로 쥔 스시 (鮨) · 조린 붕장어 (煮穴子)",
+      "dish_ja": "鮨 · 煮穴子",
       "dish_confidence": "medium"
     },
     "osaka-209": {
@@ -228,7 +228,7 @@
       "dish_confidence": "high"
     },
     "kyoto-022": {
-      "dish": "우엉튀김 자루우동 (土ゴボウ天)",
+      "dish": "우엉튀김 자루우동 (土ゴボウ天) · 채소튀김 우동",
       "dish_ja": "土ゴボウ天",
       "dish_confidence": "high"
     },
@@ -238,14 +238,14 @@
       "dish_confidence": "high"
     },
     "kyoto-028": {
-      "dish": "콩떡 '마메모치' (名代豆餅)",
+      "dish": "콩떡 '마메모치' (名代豆餅) · 검은콩 찹쌀떡 · 유자떡",
       "dish_ja": "名代豆餅",
       "dish_confidence": "high"
     },
     "kyoto-041": {
-      "dish": "제철 모둠회 (お造り盛り合わせ)",
+      "dish": "제철 모둠회 (お造り盛り合わせ) · 겨울 대게 (松葉ガニ)",
       "dish_confidence": "medium",
-      "dish_ja": "お造り盛り合わせ"
+      "dish_ja": "お造り盛り合わせ · 松葉ガニ"
     },
     "kyoto-044": {
       "dish": "튀김을 올린 스페셜 붓카케 우동 · 카레우동 · 튀김 우동 (天ぷらうどん)",
@@ -258,8 +258,8 @@
       "dish_confidence": "high"
     },
     "kyoto-061": {
-      "dish": "오리 국물에 찍어 먹는 소바 (鴨せいろ)",
-      "dish_ja": "鴨せいろ",
+      "dish": "오리 국물에 찍어 먹는 소바 (鴨せいろ) · 튀김 소바 (天せいろ) · 튀김덮밥 세트 (天丼)",
+      "dish_ja": "鴨せいろ · 天せいろ · 天丼",
       "dish_confidence": "high"
     },
     "kyoto-070": {
@@ -293,7 +293,7 @@
       "dish_confidence": "medium"
     },
     "kyoto-093": {
-      "dish": "초밥 밥으로 쑨 죽 (シャリ粥)",
+      "dish": "초밥 밥으로 쑨 죽 (シャリ粥) · 겨울 게 요리",
       "dish_ja": "シャリ粥",
       "dish_confidence": "medium"
     },
@@ -314,8 +314,8 @@
       "dish_confidence": "high"
     },
     "kyoto-118": {
-      "dish": "성게 요리 (雲丹)",
-      "dish_ja": "雲丹",
+      "dish": "성게 요리 (雲丹) · 요사노 쌀 리소토 (リゾット)",
+      "dish_ja": "雲丹 · リゾット",
       "dish_confidence": "high"
     },
     "kyoto-120": {
@@ -324,7 +324,7 @@
       "dish_confidence": "high"
     },
     "kyoto-123": {
-      "dish": "가마구이 차슈 (叉焼)",
+      "dish": "가마구이 차슈 (叉焼) · 제철 게 요리",
       "dish_ja": "叉焼",
       "dish_confidence": "high"
     },
@@ -339,7 +339,7 @@
       "dish_confidence": "medium"
     },
     "kyoto-130": {
-      "dish": "30종 채소 샐러드 (30種の京野菜サラダ)",
+      "dish": "30종 채소 샐러드 (30種の京野菜サラダ) · 골라 먹는 고기 메인 요리",
       "dish_confidence": "medium",
       "dish_ja": "30種の京野菜サラダ"
     },
@@ -364,8 +364,8 @@
       "dish_confidence": "high"
     },
     "kyoto-145": {
-      "dish": "코로나 달걀샌드 (コロナの玉子サンド)",
-      "dish_ja": "コロナの玉子サンド",
+      "dish": "코로나 달걀샌드 (コロナの玉子サンド) · 철판 나폴리탄 (ナポリタン)",
+      "dish_ja": "コロナの玉子サンド · ナポリタン",
       "dish_confidence": "high"
     },
     "kyoto-153": {
@@ -480,7 +480,7 @@
       "note": "시그니처가 비어 있다. 미슐랭 가이드 2020(칸사이 구르망 인용): 야키토리 6종과 수프가 있는 코스가 기본. https://kansai-gourmet.com/restaurant/sumibiyakitori-morita"
     },
     "osaka-259": {
-      "dish": "게 내장 크로켓 (カニミソコロッケ)",
+      "dish": "게 내장 크로켓 (カニミソコロッケ) · 모둠 회 · 게 젤리",
       "dish_ja": "カニミソコロッケ",
       "dish_confidence": "high",
       "serves": "게미소 고로케(게 내장 고로케)",
@@ -493,19 +493,19 @@
       "dish_ja": "前菜の盛り合わせ · プッタネスカ"
     },
     "kyoto-112": {
-      "dish": "전채 모둠 (前菜盛り合わせ)",
+      "dish": "전채 모둠 (前菜盛り合わせ) · 잔멸치와 양배추 파스타",
       "dish_ja": "前菜盛り合わせ",
       "dish_confidence": "medium",
       "note": "미슐랭 2026: 「前菜の盛り合わせは各地の料理が集約する」. 오징어 속채움은 그 안의 한 칸. https://kansai-gourmet.com/restaurant/lapintaika"
     },
     "osaka-002": {
-      "dish": "두툼한 로스트비프 (厚切りローストビーフ)",
+      "dish": "두툼한 로스트비프 (厚切りローストビーフ) · 소 안심 구이 · 내장구이",
       "dish_ja": "厚切りローストビーフ",
       "dish_confidence": "high",
       "note": "디시노트: 「厚切りローストビーフが名物」. https://dishnote.com/ja/restaurants/7309"
     },
     "osaka-012": {
-      "dish": "두세 가지 카레를 담은 덮밥 (あいがけ)",
+      "dish": "두세 가지 카레를 담은 덮밥 (あいがけ) · 13시부터 나오는 스페셜 플레이트",
       "dish_ja": "あいがけ",
       "dish_confidence": "high",
       "note": "나카노시마 스타일 인터뷰가 특징을 「あいがけカレー」라고 한다. https://www.nakanoshima-style.com/shop/yamutei/"
@@ -547,7 +547,7 @@
       "note": "타베로그 메뉴가 명물을 鶏天이라고 한다. 이 환경에서는 타베로그가 열리지 않아 팩트체크가 인용한 문장으로 반영. https://tabelog.com/osaka/A2701/A270402/27081824/dtlmenu/"
     },
     "osaka-106": {
-      "dish": "닭백탕 라멘 (鶏白湯ラーメン)",
+      "dish": "닭백탕 라멘 (鶏白湯ラーメン) · 준특제 간장 라멘 · 12월 한정 '이에풍' 닭백탕",
       "dish_ja": "鶏白湯ラーメン",
       "dish_confidence": "high",
       "note": "타베로그 리뷰 제목이 鶏白湯ラーメン. 이 환경에서는 타베로그가 열리지 않아 인용문으로 반영. https://tabelog.com/osaka/A2701/A270104/27092793/"
@@ -565,7 +565,7 @@
       "dish_ja": "会津地鶏"
     },
     "osaka-147": {
-      "dish": "소금 라멘 (塩そば)",
+      "dish": "소금 라멘 (塩そば) · 맛달걀 소금 라멘 · 라멘과 오차즈케 세트",
       "dish_confidence": "high",
       "note": "공식 첫 문장이 近江黒鶏·이리코·조개 육수를 겹친 塩そば라고 한다. 오미흑계는 육수 재료다. https://ramen-kuon.com/",
       "dish_ja": "塩そば"
@@ -619,8 +619,8 @@
       "note": "기사가 국물 그대로의 かけうどん을 본령으로 적고 송이 우동은 없다. https://watobi.jp/washokunoshinsei/3210.html"
     },
     "osaka-268": {
-      "dish": "클래식 푸딩 (クラシカルプリン)",
-      "dish_ja": "クラシカルプリン",
+      "dish": "클래식 푸딩 (クラシカルプリン) · 피자 토스트 모닝 세트 (ピザトースト)",
+      "dish_ja": "クラシカルプリン · ピザトースト",
       "dish_confidence": "high",
       "note": "아마카라가 명물을 「クラシカルプリン」이라고 한다. 페이지 본문에 핫케이크는 없다. https://www.amakaratecho.jp/shop/breakfast/1361204_16145.html"
     },
@@ -661,7 +661,7 @@
       "note": "공식 코스가 「京都高坂鶏 おまかせ」. https://www.kyototachibana.com/course.html"
     },
     "kyoto-077": {
-      "dish": "야키토리 (焼き鳥)",
+      "dish": "야키토리 (焼き鳥) · 고급 닭 '고사카 닭' 꼬치",
       "dish_confidence": "medium",
       "note": "리뷰가 고사카닭 숯불 꼬치 카운터라고 한다. 츠케모노는 곁들임. 타베로그는 여기서 다시 열지 못함. https://tabelog.com/kyoto/A2601/A260301/26005610/dtlrvwlst/B530377149/",
       "dish_ja": "焼き鳥"
@@ -673,7 +673,7 @@
       "dish_ja": "おまかせコース"
     },
     "kyoto-086": {
-      "dish": "뜨거운 면을 찍어 먹는 아츠모리 소바 (あつもりそば)",
+      "dish": "뜨거운 면을 찍어 먹는 아츠모리 소바 (あつもりそば) · 차가운 면을 찍어 먹는 소바",
       "dish_ja": "あつもりそば",
       "dish_confidence": "high",
       "note": "미슐랭: 명물이 「あつもりそば」. https://kansai-gourmet.com/restaurant/chikuyuan-taro-no-atsumori"
@@ -733,7 +733,7 @@
       "note": "기사가 「名物・和牛串のどて煮」를 내세운다. https://news.livedoor.com/article/detail/26282735/"
     },
     "kyoto-163": {
-      "dish": "닭다리살 소금튀김 (鶏ももの塩唐揚げ)",
+      "dish": "닭다리살 소금튀김 (鶏ももの塩唐揚げ) · 삼치 튀김 · 방어 소금 타타키",
       "dish_ja": "鶏ももの塩唐揚げ",
       "dish_confidence": "high",
       "note": "브루타스: 「鶏もも塩唐揚げ900円は必食」. https://brutus.jp/post-330370/"
@@ -813,7 +813,7 @@
       "dish_ja": "黒毛和牛フィレ・生雲丹"
     },
     "osaka-120": {
-      "dish": "후카히레 교자 (フカヒレ餃子)",
+      "dish": "후카히레 교자 (フカヒレ餃子) · 교자 오마카세 코스",
       "dish_confidence": "high",
       "note": "타베로그 매거진이 気仙沼産フカヒレ餃子를 시그니처라고 한다. https://magazine.tabelog.com/articles/302763",
       "dish_ja": "フカヒレ餃子"
@@ -873,7 +873,7 @@
       "dish_ja": "薩摩知覧どり · 肝造り"
     },
     "kyoto-037": {
-      "dish": "쿠냐네 (クニャーネ)",
+      "dish": "쿠냐네 (クニャーネ) · 베이컨 감자빵 '팡슈'",
       "dish_confidence": "high",
       "note": "쿠냐네 페이지가 이것을 たま木亭의 간판 상품이라고 한다. https://kougnane.jp/",
       "dish_ja": "クニャーネ"
@@ -903,10 +903,10 @@
       "dish_ja": "すっぽんの蒸しスープ · お造り盛り合わせ"
     },
     "kyoto-085": {
-      "dish": "100% 메밀 소바 (はりそば)",
+      "dish": "100% 메밀 소바 (はりそば) · 유바 두부 · 튀김 (天ぷら)",
       "dish_confidence": "high",
       "note": "미쉐린이 인기 메뉴로 스다치를 올린 はりそば를 적는다. https://guide.michelin.com/jp/ja/kyoto-region/kyoto/restaurant/soba-rojina",
-      "dish_ja": "はりそば"
+      "dish_ja": "はりそば · 天ぷら"
     },
     "kyoto-107": {
       "dish": "계절 가이세키 코스 (懐石) · 마무리 솥밥 (土鍋ご飯)",
@@ -999,8 +999,8 @@
       "serves": null
     },
     "kyoto-187": {
-      "dish": "유두부 (湯豆腐)",
-      "dish_ja": "湯豆腐",
+      "dish": "유두부 (湯豆腐) · 덴푸라 점심 세트 (天ぷら)",
+      "dish_ja": "湯豆腐 · 天ぷら",
       "dish_confidence": "medium",
       "serves": null
     },
@@ -1011,8 +1011,8 @@
       "serves": null
     },
     "kyoto-189": {
-      "dish": "작은 접시 반찬과 솥밥 (豆皿料理)",
-      "dish_ja": "豆皿料理",
+      "dish": "작은 접시 반찬과 솥밥 (豆皿料理) · 도미 오차즈케 (鯛茶漬け) · 트러플 달걀덮밥",
+      "dish_ja": "豆皿料理 · 鯛茶漬け",
       "dish_confidence": "high",
       "serves": null
     },
