@@ -321,7 +321,7 @@ body.nomap .modenote2 { display: none; }
   body.mealcompact .item .badges,
   body.mealcompact .item .evc { display: none !important; }
   body.mealcompact .item .cst { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
-  body:not(.mealcompact) .mealwhy { display: none; }
+  body:not(.mealcompact) .mealwhy:not(.morn) { display: none; }
   body.mealcompact .filters { flex-direction: row; align-items: center; padding: 6px 10px; gap: 8px; }
   body.mealcompact .filters .search { flex: 1; min-width: 0; }
   body.mealcompact .row.quick { flex: none; flex-wrap: nowrap; overflow: visible; }

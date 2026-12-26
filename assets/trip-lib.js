@@ -424,6 +424,8 @@
     const hw = weekOf(r);
     if (!hw) return "";
     const off = W.filter((k) => Array.isArray(hw[k]) && !hw[k].length);
+    const nth = ((r.closed_rule || {}).nth || []).map(([n, k]) => `${["", "첫", "둘", "셋", "넷", "다섯"][n]}째 ${DAY_KO[k]}`);
+    if (!off.length && nth.length) return "휴무 " + nth.join("·");
     if (!off.length) return /부정기/.test(r.closed || "") ? "쉬는 날 부정기" : "쉬는 요일 없음"; // 연중무휴라고 하면 바로 옆 연말 휴무 공지와 어긋난다
     if (off.length >= 4) return "";
     return "휴무 " + off.map((k) => DAY_KO[k]).join("·");
@@ -769,7 +771,8 @@
           }
           return;
         }
-        if (!covered && out.indexOf(gloss) < 0) {
+        const head = out.slice(0, i), inBr = head.split("(").length !== head.split(")").length;
+        if (!covered && !(inBr && /^(오코노미야키|타코야키)$/.test(term)) && out.indexOf(gloss) < 0) { // 괄호 안의 흔한 음식 이름까지 풀면 괄호가 겹친다
           out = out.slice(0, i + term.length) + "(" + gloss + ")" + out.slice(i + term.length);
           return;
         }
@@ -1174,7 +1177,7 @@
   }
   // 여행용으로 저장: 사이트 파일은 앱 캐시에, 사진은 앱을 고쳐도 지우지 않는 저장 캐시에, 지도 타일은 타일 캐시에 담는다.
   // 상세계획과 여행 일정 두 페이지가 같이 쓴다. onTick(done, total) 로 진행을 알린다.
-  const APP_CACHE = "matzip-2087331bd6"; // sw.js 의 CACHE 와 같아야 한다
+  const APP_CACHE = "matzip-4b2fde2a44"; // sw.js 의 CACHE 와 같아야 한다
   const SAVED_CACHE = "matzip-saved-v1"; // sw.js 가 업데이트 때 지우지 않는다
   async function saveForTrip(opt) {
     const photos = [...new Set((opt && opt.photos) || [])];

@@ -832,7 +832,8 @@
   function goStop(day, i) {
     const el = document.getElementById(stopId(day, i));
     if (!el) return;
-    topOf(day, i).scrollIntoView({ behavior: CALM ? "auto" : "smooth", block: "start" });
+    const at = topOf(day, i), far = Math.abs(at.getBoundingClientRect().top) > innerHeight * 3; // 멀면 1초 넘게 미끄러지지 않고 바로 간다
+    at.scrollIntoView({ behavior: CALM || far ? "instant" : "smooth", block: "start" });
     const h = el.querySelector("h3");
     if (h) h.focus({ preventScroll: true });
     el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");

@@ -52545,8 +52545,8 @@
         "area": "우메다·오사카역",
         "category": "카레",
         "signature": "고르는 2종 카레 플레이트(選べる2種のカレープレート)",
-        "dish": "고르는 3종 카레 플레이트 (選べる3種のカレープレート) · 다진고기 카레 (キーマカレー) · 버터치킨 카레",
-        "dish_ja": "選べる3種のカレープレート · キーマカレー",
+        "dish": "고르는 카레 플레이트 (選べるカレープレート) · 다진고기 카레 (キーマカレー) · 버터치킨 카레",
+        "dish_ja": "選べるカレープレート · キーマカレー",
         "dish_confidence": "high",
         "dish_locked": true,
         "serves": "고르는 2종 카레 플레이트(選べる2種のカレープレート)",
@@ -61313,7 +61313,7 @@
         },
         "hours_note": null,
         "notice": "12/31 11:00-18:00 영업. 1/1부터 1/2까지 휴무예요. 한신백화점 공식 안내예요.",
-        "reservation": "가능",
+        "reservation": "권장",
         "booking_type": "앱예약",
         "booking_apps": [
           {
@@ -84767,7 +84767,7 @@
         "hours_note": null,
         "notice": "12/31부터 1/3까지 휴무예요. 12/28부터 12/30까지는 연말 봉사료 10%가 붙어요.",
         "reservation": "가능",
-        "booking_type": "앱예약",
+        "booking_type": "전화예약만",
         "booking_apps": [],
         "booking_note": "저녁은 인터넷으로, 점심은 전화로 예약해요. 당일 예약은 전화로만 하고, 당일 저녁은 자리만 예약되고 코스는 안 돼요.",
         "lo_by_day": {
@@ -156799,7 +156799,7 @@
         },
         "hours_note": "아침 식사는 금·토 9:00, 일 8:00·9:00 시작(예약제 시간대)",
         "notice": "12/28 12:00-14:45·18:00-22:00 영업(12월에 쉬는 월요일은 7·14·21일로 적혀 있어요). 12/31까지 영업해요. 1/1은 휴무예요. 28일에 갈 때는 전화로 확인하세요.",
-        "reservation": "가능",
+        "reservation": "권장",
         "booking_type": "앱예약",
         "booking_apps": [
           {
@@ -170096,7 +170096,7 @@
           }
         ],
         "tips": "요즘 카드 결제가 안 되고 현금만 받는다는 가게 안내가 있으니 현금을 준비하세요. 지도 핀이 실제 자리와 조금 달라요. 아라시야마 스퀘어 건물을 찾으세요. 11시에 문을 열었다는 후기가 있어서(2026-08), 일찍 갈 거면 여는 시각을 먼저 확인하세요.",
-        "address_ja": "京都府京都市右京区嵯峨天龍寺芒ノ馬場町3-25-2 嵐山スクエア 1F",
+        "address_ja": "京都府京都市右京区嵯峨天龍寺芒ノ馬場町3-25-2",
         "address_building": "嵐山スクエア 1F",
         "station": "란덴 아라시야마역 도보 1분",
         "phone": "+81-75-366-0916",
@@ -170222,8 +170222,8 @@
         ],
         "links": {
           "booking": [],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E6%89%8B%E6%89%93%E3%81%A1%E3%81%9D%E3%81%B0%20%E3%81%9D%E3%81%B0%E3%81%97%E3%81%8D%20%E5%B5%90%E5%B1%B1%E7%B7%8F%E6%9C%AC%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E8%8A%92%E3%83%8E%E9%A6%AC%E5%A0%B4%E7%94%BA3-25-2%20%E5%B5%90%E5%B1%B1%E3%82%B9%E3%82%AF%E3%82%A8%E3%82%A2%201F",
-          "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E6%89%8B%E6%89%93%E3%81%A1%E3%81%9D%E3%81%B0%20%E3%81%9D%E3%81%B0%E3%81%97%E3%81%8D%20%E5%B5%90%E5%B1%B1%E7%B7%8F%E6%9C%AC%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E8%8A%92%E3%83%8E%E9%A6%AC%E5%A0%B4%E7%94%BA3-25-2%20%E5%B5%90%E5%B1%B1%E3%82%B9%E3%82%AF%E3%82%A8%E3%82%A2%201F",
+          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E6%89%8B%E6%89%93%E3%81%A1%E3%81%9D%E3%81%B0%20%E3%81%9D%E3%81%B0%E3%81%97%E3%81%8D%20%E5%B5%90%E5%B1%B1%E7%B7%8F%E6%9C%AC%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E8%8A%92%E3%83%8E%E9%A6%AC%E5%A0%B4%E7%94%BA3-25-2",
+          "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E6%89%8B%E6%89%93%E3%81%A1%E3%81%9D%E3%81%B0%20%E3%81%9D%E3%81%B0%E3%81%97%E3%81%8D%20%E5%B5%90%E5%B1%B1%E7%B7%8F%E6%9C%AC%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E5%8F%B3%E4%BA%AC%E5%8C%BA%E5%B5%AF%E5%B3%A8%E5%A4%A9%E9%BE%8D%E5%AF%BA%E8%8A%92%E3%83%8E%E9%A6%AC%E5%A0%B4%E7%94%BA3-25-2",
           "tabelog": "https://tabelog.com/kr/kyoto/A2601/A260403/26037294/",
           "tabelog_is_search": false,
           "youtube": "https://www.youtube.com/results?search_query=%EC%86%8C%EB%B0%94%EC%8B%9C%ED%82%A4%20%EC%95%84%EB%9D%BC%EC%8B%9C%EC%95%BC%EB%A7%88%20%EC%B4%9D%EB%B3%B8%EC%A0%90%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91"
@@ -191330,7 +191330,7 @@
           }
         ],
         "tips": "주말은 점심도 해요. 수요일은 쉬어요. 카드·교통카드·QR 돼요. 34석이에요. 개인실에서만 담배를 피울 수 있어요.",
-        "address_ja": "京都府京都市東山区4-小松町4-2",
+        "address_ja": "京都府京都市東山区小松町4-2",
         "address_building": null,
         "station": "기온시조역 도보 약 2분 (130m)",
         "phone": "+81-75-746-6001",
@@ -191481,8 +191481,8 @@
               "url": "https://tabelog.com/kr/kyoto/A2601/A260301/26041488/"
             }
           ],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%9F%93%E5%A0%82%20%E3%82%A2%E3%82%B8%E3%83%A7%E3%82%B7%E7%A5%87%E5%9C%92%E6%9C%AC%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA4-%E5%B0%8F%E6%9D%BE%E7%94%BA4-2",
-          "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E4%BA%AC%E9%9F%93%E5%A0%82%20%E3%82%A2%E3%82%B8%E3%83%A7%E3%82%B7%E7%A5%87%E5%9C%92%E6%9C%AC%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA4-%E5%B0%8F%E6%9D%BE%E7%94%BA4-2",
+          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E4%BA%AC%E9%9F%93%E5%A0%82%20%E3%82%A2%E3%82%B8%E3%83%A7%E3%82%B7%E7%A5%87%E5%9C%92%E6%9C%AC%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E5%B0%8F%E6%9D%BE%E7%94%BA4-2",
+          "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E4%BA%AC%E9%9F%93%E5%A0%82%20%E3%82%A2%E3%82%B8%E3%83%A7%E3%82%B7%E7%A5%87%E5%9C%92%E6%9C%AC%E5%BA%97%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E5%B0%8F%E6%9D%BE%E7%94%BA4-2",
           "tabelog": "https://tabelog.com/kr/kyoto/A2601/A260301/26041488/",
           "tabelog_is_search": false,
           "youtube": "https://www.youtube.com/results?search_query=%EA%B5%90%EC%B9%B8%EB%8F%84%20%EC%95%84%EC%A1%B0%EC%8B%9C%20%EA%B8%B0%EC%98%A8%EB%B3%B8%EC%A0%90%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91"
@@ -201739,7 +201739,7 @@
       "properties": {
         "id": "kyoto-395",
         "name_ko": "레스토랑 기쿠스이",
-        "name_ja": "菊水",
+        "name_ja": "レストラン菊水",
         "name_en": "Restaurant Kikusui",
         "region": "kyoto",
         "area": "기온·히가시야마",
@@ -201847,8 +201847,8 @@
         "checked_at": "2026-12-26",
         "links": {
           "booking": [],
-          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E8%8F%8A%E6%B0%B4%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E5%9B%9B%E6%9D%A1%E5%A4%A7%E6%A9%8B%E6%9D%B1%E8%A9%B0%E5%8D%97%E5%BA%A7%E5%89%8D",
-          "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E8%8F%8A%E6%B0%B4%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E5%9B%9B%E6%9D%A1%E5%A4%A7%E6%A9%8B%E6%9D%B1%E8%A9%B0%E5%8D%97%E5%BA%A7%E5%89%8D",
+          "google_maps": "https://www.google.com/maps/search/?api=1&query=%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3%E8%8F%8A%E6%B0%B4%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E5%9B%9B%E6%9D%A1%E5%A4%A7%E6%A9%8B%E6%9D%B1%E8%A9%B0%E5%8D%97%E5%BA%A7%E5%89%8D",
+          "directions": "https://www.google.com/maps/dir/?api=1&travelmode=transit&destination=%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3%E8%8F%8A%E6%B0%B4%20%E4%BA%AC%E9%83%BD%E5%BA%9C%E4%BA%AC%E9%83%BD%E5%B8%82%E6%9D%B1%E5%B1%B1%E5%8C%BA%E5%9B%9B%E6%9D%A1%E5%A4%A7%E6%A9%8B%E6%9D%B1%E8%A9%B0%E5%8D%97%E5%BA%A7%E5%89%8D",
           "tabelog": "https://tabelog.com/kr/kyoto/A2601/A260301/26001440/",
           "tabelog_is_search": false,
           "youtube": "https://www.youtube.com/results?search_query=%EB%A0%88%EC%8A%A4%ED%86%A0%EB%9E%91%20%EA%B8%B0%EC%BF%A0%EC%8A%A4%EC%9D%B4%20%EA%B5%90%ED%86%A0%20%EB%A7%9B%EC%A7%91"

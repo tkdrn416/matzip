@@ -684,7 +684,7 @@
       out.push(`<div class="alt">일부만 예약 가능 (예약 팁 참고): ${bk.map((b) => `<a href="${esc(b.url)}" target="_blank" rel="noopener">${esc(b.app)}</a>`).join(" · ")}</div>`);
     }
     if (r.booking_type === "앱예약" && !bk.length) {
-      out.push(`<div class="alt">예약 방법은 아래 '예약팁' 참고 (링크 미확인)</div>`);
+      out.push(`<div class="alt">예약 방법은 아래 '예약팁' 참고</div>`);
     }
     const phoneOk = r.phone && r.phone_booking !== false && (r.booking_type === "전화예약만" || r.booking_type === "앱예약");
     const onlineCta = bk.length && canBook;
@@ -766,6 +766,8 @@
     if (!st) return st;
     const now = jstNow();
     if (window.TripLib && (st.s === "open" || st.s === "soon" || st.s === "later") && TripLib.dayStatus(r, now.date).s === "q") return { s: "warn", t: "오늘 여는지 모름 · 전화로 확인하세요" };
+    const maybeOff = !!window.TripLib && (st.s === "open" || st.s === "soon" || st.s === "later") && TripLib.dayStatus(r, now.date).s === "w";
+    if (maybeOff) return { s: "warn", t: "연말 휴무일 수도 · 전화로 확인하세요" };
     // 휴무일 칸에서 괄호 속 예외(「공휴일이면 영업」 등)를 뺀 뒤에도 '공휴일'이 남으면 공휴일 휴무
     // 휴무 규칙으로 판단 못 하는 공휴일 문구(「공휴일엔 영업하는 경우 있음」 등)만 경고
     if ((st.s === "open" || st.s === "soon" || st.s === "later") && now.holiday && !(r.closed_rule || {}).hol && /공휴일|祝/.test(String(r.closed || ""))) return { s: "warn", t: "오늘 공휴일 — 휴무일 가능성" };
@@ -884,10 +886,10 @@
       return `<div class="ob yes">📱 온라인 예약 가능${apps ? " · " + esc(apps) : ""}</div>`;
     }
     // 구글의 reservable 은 '예약 받음'(전화 포함) 정보 — 온라인 예약을 뜻하지 않음
-    const gnote = r.google_reservable === true ? "구글 정보: 예약 받음(전화 포함일 수 있음)" : r.google_reservable === false ? "구글 정보: 예약 안 받음" : "구글 예약 정보 없음";
-    if (r.booking_type === "현장방문") return `<div class="ob walkin">🚶 예약 없이 방문 (줄 서기)<small>${esc(chk)}에 온라인 예약 없음 · ${gnote}</small></div>`;
+    const gnote = r.reservation === "불가" ? "" : r.google_reservable === true ? "구글 정보: 예약 받음(전화 포함일 수 있음)" : r.google_reservable === false ? "구글 정보: 예약 안 받음" : "구글 예약 정보 없음";
+    if (r.booking_type === "현장방문") return `<div class="ob walkin">🚶 예약 없이 방문 (줄 서기)<small>${esc(chk)}에 온라인 예약 없음${gnote ? " · " + gnote : ""}</small></div>`;
     if (r.booking_type === "전화예약만" && walkInOk(r)) return `<div class="ob walkin">🚶 예약 없이 가도 돼요 · ☎️ 전화 예약도 가능 (온라인 예약은 없음)</div>`;
-    if (r.booking_type) return `<div class="ob no">${BOOK[r.booking_type] ? BOOK[r.booking_type].emoji : ""} ${esc(BOOK_SHORT[r.booking_type] || r.booking_type)} — 온라인 예약 없음<small>확인: ${esc(chk)} · ${gnote}</small></div>`;
+    if (r.booking_type) return `<div class="ob no">${BOOK[r.booking_type] ? BOOK[r.booking_type].emoji : ""} ${esc(BOOK_SHORT[r.booking_type] || r.booking_type)} — 온라인 예약 없음<small>확인: ${esc(chk)}${gnote ? " · " + gnote : ""}</small></div>`;
     return `<div class="ob unk">❔ 온라인 예약 여부 미확인</div>`;
   }
 
@@ -1664,7 +1666,7 @@
 
   // ------------------------------------------------------------------ filters
   // 검색 표기 흔들림 보정: 타코야끼/타코야키, 쿠시카쯔/쿠시카츠, 돈까스/돈카츠, 라면/라멘 …
-  const ALIAS = [[/미[슐쉘][랭랑렝]/g, "미쉐린"], [/샤[부브]\s*샤[부브]|しゃぶしゃぶ/g, "샤브샤브"], [/카이센\s*동|가이센\s*동|해산물\s*덮밥|海鮮丼/g, "해산물덮밥"], [/규[까카가][스쓰]/g, "규카츠"], [/돈부리/g, "덮밥"], [/유니버셜/g, "유니버설"], [/흑문\s*시장/g, "구로몬"], [/로컬/g, "현지인"], [/고[기깃]집/g, "야키니쿠"], [/케[익잌]/g, "케이크"], [/551\s*만두/g, "551"], [/동양정/g, "도요테이"], [/나포리탄|나폴리타|napolitan|ナポリタン|케[첩찹]\s*스파게티/gi, "나폴리탄"], [/선술집|술집|대중주점|居酒屋|大衆酒場|izakaya/gi, "이자카야"], [/立ち飲み|立呑み|스탠딩\s*바|서서\s*마시는/g, "다치노미"], [/오무라이스|오무라이수|オムライス/g, "오므라이스"],
+  const ALIAS = [[/미[슐쉘][랭랑렝]/g, "미쉐린"], [/샤[부브]\s*샤[부브]|しゃぶしゃぶ/g, "샤브샤브"], [/카이센\s*동|가이센\s*동|해산물\s*덮밥|海鮮丼/g, "해산물덮밥"], [/규[까카가][스쓰]/g, "규카츠"], [/돈부리/g, "덮밥"], [/유니버셜/g, "유니버설"], [/흑문\s*시장|쿠로몬/g, "구로몬"], [/로컬/g, "현지인"], [/고[기깃]집/g, "야키니쿠"], [/케[익잌]/g, "케이크"], [/551\s*만두/g, "551"], [/동양정/g, "도요테이"], [/나포리탄|나폴리타|napolitan|ナポリタン|케[첩찹]\s*스파게티/gi, "나폴리탄"], [/선술집|술집|대중주점|居酒屋|大衆酒場|izakaya/gi, "이자카야"], [/立ち飲み|立呑み|스탠딩\s*바|서서\s*마시는/g, "다치노미"], [/오무라이스|오무라이수|オムライス/g, "오므라이스"],
     [/함바그|햄버그|함바구|햄버거\s*스테이크|ハンバーグ/g, "함박"], [/푸린|プリン/g, "푸딩"], [/타마고\s*산도|계란\s*샌드|에그\s*샌드|玉子サンド|たまごサンド/g, "타마고산도"],
     [/규카츠|규까츠|牛カツ/g, "규카츠"], [/ビーフカツ|비프카츠|비후카츠/g, "비프카츠"], [/텐동|天丼/g, "덴동"], [/가이세키|카이세끼/g, "카이세키"], [/오꼬노미|오꼬노미/g, "오코노미"], [/돈가스|돈까스/g, "돈카츠"], [/라면/g, "라멘"], [/[타다]코야[키끼]|たこ焼き?|タコ焼き?/g, "타코야키"], [/초밥/g, "스시"], [/우나기(?!다니)|장어덮밥/g, "장어"], [/고베규|소고기|쇠고기/g, "와규"]];
   const norm = (x) => {
@@ -1698,17 +1700,17 @@
   });
   // 찾는 말 다듬기: "오사카에서 유명한 라멘" → 오사카 + 라멘. 도시 이름은 글이 아니라 가게가 있는 도시로 본다
   const FILLER = /^(근처|주변|맛집|맛집들|유명한|맛있는|제일|가장|진짜|추천|추천해|추천해줘|잘하는|가까운|좋은|괜찮은|식당|가게|먹을|만한|먹을만한|갈만한|가볼만한|곳|집|(신용)?카드(결제)?|비자|visa|마스터(카드)?|가능|가능한|결제|돼요|되는)$/;
-  const FOOD_END = /^(.{2,}?)(라멘|우동|스시|소바|카레|오코노미야키|타코야키|돈카츠|규카츠|야키니쿠|이자카야|덮밥)$/; // '이마이우동'처럼 붙여 쓴 말
+  const FOOD_END = /^(.{2,}?)(라멘|우동|스시|소바|카레|오코노미야키|타코야키|돈카츠|규카츠|야키니쿠|이자카야|덮밥|카페|디저트|간식|교자|장어|맛집|점심|저녁)$/; // '이마이우동'처럼 붙여 쓴 말
   const CARD_Q = /(^|\s)(신용)?카드(\s|$|가능|결제|돼|되)/;
   // 말로 풀어 쓴 조건: '늦은 밤'은 심야영업, '비 오는 날'처럼 가게 글로 찾을 수 없는 말은 뺀다
-  const PHRASE = [[/(늦은\s*밤|밤\s*늦게(까지)?|한밤중?|심야(?!영업)|새벽|야식)(에|까지)?/g, " 심야영업 "], [/(줄|대기|웨이팅)\s*(안\s*서는|안\s*서도|없는|없이|짧은|적은|안\s*기다리는)|안\s*기다리는/g, " 줄짧음 "], [/예약\s*(없이|안\s*해도|필요\s*없는|안\s*하는)(\s*(가는|갈|먹는|되는))?/g, " 예약없이 "], [/아침\s*일찍(\s*(여는|하는|문\s*여는))?|일찍\s*여는/g, " 아침 "], [/해장|뜨끈한|따끈한/g, " "], [/(혼자(서)?|혼밥)(\s*먹기)?/g, " 혼밥 "], [/군것질(거리)?|간식거리|주전부리/g, " 간식 "], [/(비|눈)\s*(오는|올)\s*(날|때)(에)?|추운\s*날(에)?|둘이(서)?|커플|부부|친구랑|여행|갈\s*만한|먹을\s*만한/g, " "]];
+  const PHRASE = [[/(지금|현재)\s*(여는|영업\s*(중인|중)?|하는|문\s*연)|영업\s*중(인)?/g, " 지금영업 "], [/(조식|아침밥|아침\s*식사|브런치)/g, " 아침 "], [/(아침|점심|저녁|밤)(에|으로|까지)\s*(여는|하는|먹을|먹는)?/g, " $1 "], [/((늦은\s*밤|밤\s*늦게|새벽)까지)\s*(여는|하는|영업하는)/g, " 심야영업 "],[/(늦은\s*밤|밤\s*늦게(까지)?|한밤중?|심야(?!영업)|새벽|야식(?!당))(에|까지)?/g, " 심야영업 "], [/(줄|대기|웨이팅)\s*(안\s*서는|안\s*서도|없는|없이|짧은|적은|안\s*기다리는)|안\s*기다리는/g, " 줄짧음 "], [/예약\s*(없이|안\s*해도|필요\s*없는|안\s*하는)(\s*(가는|갈|먹는|되는))?/g, " 예약없이 "], [/아침\s*일찍(\s*(여는|하는|문\s*여는))?|일찍\s*여는/g, " 아침 "], [/해장|뜨끈한|따끈한/g, " "], [/(혼자(서)?|혼밥)(\s*먹기)?/g, " 혼밥 "], [/군것질(거리)?|간식거리|주전부리/g, " 간식 "], [/(비|눈)\s*(오는|올)\s*(날|때)(에)?|추운\s*날(에)?|둘이(서)?|커플|부부|친구랑|여행|갈\s*만한|먹을\s*만한/g, " "]];
   function termsOf(q) {
     let q1 = String(q || "");
     PHRASE.forEach(([re, to]) => { q1 = q1.replace(re, to); });
-    const raw = norm(q1.trim() ? q1 : q).split(/\s+/).filter(Boolean);
+    const raw = norm(q1.trim() ? q1 : q).split(/\s+/).map((t) => (NAMES.includes(t) ? t : t.replace(/^["'“”‘’(\[#]+|["'“”‘’)\],.!?~ㄱ-ㅣ]+$/g, ""))).filter(Boolean);
     const cut = raw.map((t) => { const m = t.match(/^(.{2,}?)(에서|에|의|근처|주변|맛집)$/); return m && !NAMES.includes(t) ? m[1] : t; }).filter((t) => !FILLER.test(t))
       .map((t) => { const m = t.match(/^(라멘|우동|스시|소바|카레|돈카츠|케이크|규카츠)집$/); return m ? m[1] : t; })
-      .flatMap((t) => { const m = t.match(FOOD_END); return m && !REGION_OF[t] && !R.some((r) => TEXT.get(r.id).includes(t)) ? [m[1], m[2]] : [t]; });
+      .flatMap((t) => { const m = t.match(FOOD_END); return m && !REGION_OF[t] && !R.some((r) => TEXT.get(r.id).includes(t)) ? [m[1], m[2]].filter((x) => !FILLER.test(x)) : [t]; });
     return cut; // '근처 맛집'처럼 군더더기만 남으면 글자를 찾지 않고 그 자리의 목록을 그대로 보여 준다
   }
   const NAMES = R.map((r) => norm(r.name_ko + " " + r.name_ja)).join("\n");
@@ -1721,10 +1723,14 @@
     if (!memo.has(r.id)) memo.set(r.id, !!window.TripLib && (any || !TripLib.snackShop(r)) && TripLib.TRIP_DATES.some((d) => ((TripLib.dayStatus(r, d) || {}).spans || []).some(([a, b]) => toMin(a) <= m && (toMin(b) <= toMin(a) ? 1440 + toMin(b) : toMin(b)) > m)));
     return memo.get(r.id);
   }; };
-  const KIND = { 간식: (r) => !!(window.TripLib && TripLib.snackShop && TripLib.snackShop(r)), 점심: openAround(750), 저녁: openAround(1110), 아침: openAround(525, true), 줄짧음: (r) => (r.wait || {}).level != null && r.wait.level <= 1 && walkInOk(r), 예약없이: walkInOk };
+  const CATS = { 디저트: ["화과자·디저트"], 카페: ["카페·킷사텐"], 커피: ["카페·킷사텐"], 빵: ["베이커리"], 중화: ["중화·교자"], 중국집: ["중화·교자"], 중식: ["중화·교자"], 경양식: ["경양식·오므라이스"], 양식: ["경양식·오므라이스"], 일식: ["일식·카이세키"], 호르몬: ["야키니쿠·호르몬"], 해산물: ["스시·해산물"] };
+  const KIND = { ...Object.fromEntries(Object.entries(CATS).map(([w, cs]) => [w, (r) => cs.includes(r.category)])), 밥집: (r) => !!window.TripLib && !TripLib.snackShop(r), 심야영업: openAround(1410, true), 지금영업: (r) => ["open", "soon"].includes((openStatus(r) || {}).s), 간식: (r) => !!(window.TripLib && TripLib.snackShop && TripLib.snackShop(r)), 점심: openAround(750), 저녁: openAround(1110), 아침: openAround(525, true), 줄짧음: (r) => (r.wait || {}).level != null && r.wait.level <= 1 && walkInOk(r), 예약없이: walkInOk };
   const textHit = (r, t) => TEXT.get(r.id).includes(t) || (RELATED[t] || []).some((x) => TEXT.get(r.id).includes(x)) || (KIND[t] ? KIND[t](r) : false);
   // 찾는 말에 모두 맞는 가게인지 보는 함수. 도시로 거르면 한 곳도 없을 때만 글에서 찾는다
+  const MEAL = { 점심: openAround(750, true), 저녁: openAround(1110, true) };
+  const SWEET = /^(카페|커피|디저트|케이크|말차|푸딩|파르페|빙수|간식|빵|와플|크레페|팬케이크|핫케이크|도넛|아이스크림|타코야키)$/;
   function fitter(terms) {
+    if (terms.some((t) => SWEET.test(t))) { const base = terms.filter((t) => !MEAL[t]), ms = terms.filter((t) => MEAL[t]); if (ms.length) { const f = fitter(base); return (r) => f(r) && ms.every((t) => MEAL[t](r) || TEXT.get(r.id).includes(t)); } }
     const strict = (r) => terms.every((t) => (REGION_OF[t] ? r.region === REGION_OF[t] : textHit(r, t)));
     return !terms.some((t) => REGION_OF[t]) || R.some(strict) ? strict : (r) => terms.every((t) => textHit(r, t));
   }
@@ -1802,7 +1808,7 @@
     const n = jstNow(), tt = targetTime();
     return tt && tt.time ? { date: tt.date, min: tt.date === n.date ? Math.max(toMin(tt.time), n.min) : toMin(tt.time) } : tt ? null : n;
   }
-  const planPts = (p, v) => (!p ? 0 : p === "snack" && v.min != null && TripLib.mealHour(v.min, v.date) ? 0 : 3); // 밥때에는 간식 후보를 앞세우지 않는다
+  const planPts = (p, v) => (!p ? 0 : p === "snack" && v.min != null && (TripLib.mealHour(v.min, v.date) || v.min >= 1260) ? 0 : 3); // 밥때에는 간식 후보를 앞세우지 않는다
   // 가까운 순위 점수 + 일정에 적어 둔 그 끼니 후보면 가점
   function nearPts(r, meters) {
     const v = viewTime() || targetTime() || jstNow();
@@ -1810,6 +1816,7 @@
     if (v.min != null && v.min < 660 && r.category === "이자카야·다치노미") p -= 4; // 아침에 24시간 술집이 위로 오지 않게
     if (v.date === "2026-12-31" && v.min != null && v.min < 810 && r.wait && r.wait.level === 3) p -= 3; // 13시에 짐을 찾는 날
     if (window.TripLib.gateNote(r).includes("표 필요")) p -= 3;
+    if (v.date && TripLib.dayStatus(r, v.date).s === "w") p -= 4; // 연말에 쉰다고 적힌 집은 뒤로
     return p;
   }
   // 여행 중 아침(05:00~10:30)인데 목록은 점심 칸일 때: 아침집으로 한 번에 갈 수 있게
@@ -1839,6 +1846,8 @@
   // 가게 이름이 아니라 '라멘'·'아침'처럼 넓은 말만 쳤는지
   const wideWord = (t) => !!KIND[t] || !!REGION_OF[t] || R.filter((r) => KIND_NAME.get(r.id).includes(t)).length >= 6;
   const KIND_NAME = new Map(R.map((r) => [r.id, norm([r.name_ko, r.name_ja, r.category].join(" "))]));
+  const areaMemo = new Map();
+  const AREA_OF = (t) => { if (!areaMemo.has(t)) areaMemo.set(t, t.length >= 2 && R.filter((r) => norm(r.area).includes(t)).length >= 5); return areaMemo.get(t); };
   function matchRank(r, terms) {
     const nm = norm(r.name_ko + " " + r.name_ja);
     const sg = norm([r.dish, r.dish_ja, r.serves, r.signature].filter(Boolean).join(" "));
@@ -1847,6 +1856,7 @@
     if (terms.length && [r.name_ko, r.name_ja].some((n) => n && squash(n) === squash(state.q))) score += 100; // 이름을 똑같이 쳤으면 맨 앞
     terms.forEach((t) => {
       if (REGION_OF[t]) return; // 도시 이름은 순위에 넣지 않는다
+      if (AREA_OF(t)) { if (norm(r.area).includes(t)) score += 10; return; }
       if (nm.includes(t)) score += 10;
       else if (lineHas(r, t)) score += 8;
       else if (sg.includes(t)) score += 3;
@@ -1960,7 +1970,7 @@
         const wp = new Map(out.filter((r) => !wb.get(r.id)).map((r) => [r.id, nearPts(r, r._w)]));
         out.sort((a, b) => wb.get(a.id) - wb.get(b.id) || tier.get(a.id) - tier.get(b.id) || kr.get(b.id) - kr.get(a.id) || (wb.get(a.id) ? 0 : (walkInOk(a) ? 0 : 1) - (walkInOk(b) ? 0 : 1) || wp.get(b.id) - wp.get(a.id)) || rel.get(b.id) - rel.get(a.id) || quality(a, b));
       } else if (spot) out.sort((a, b) => nearB(a) - nearB(b) || tier.get(a.id) - tier.get(b.id) || (nearB(a) ? 0 : (walkInOk(a) ? 0 : 1) - (walkInOk(b) ? 0 : 1) || pts.get(b.id) - pts.get(a.id)) || order.indexOf(a.region) - order.indexOf(b.region) || quality(a, b));
-      else out.sort((a, b) => rel.get(b.id) - rel.get(a.id) || tier.get(a.id) - tier.get(b.id) || unsure.get(a.id) - unsure.get(b.id) || order.indexOf(a.region) - order.indexOf(b.region) || quality(a, b));
+      else out.sort((a, b) => (wordTime() ? (tier.get(a.id) >= 3) - (tier.get(b.id) >= 3) : 0) || rel.get(b.id) - rel.get(a.id) || tier.get(a.id) - tier.get(b.id) || unsure.get(a.id) - unsure.get(b.id) || order.indexOf(a.region) - order.indexOf(b.region) || quality(a, b));
     }
     return out;
   }
@@ -1986,6 +1996,7 @@
     if (state.prices.size) f.push(isCheap() ? "1만엔 이하" : [...state.prices].sort().map((x) => YEN[x]).join("·"));
     state.books.forEach((b) => f.push(BOOK_SHORT[b] || b));
     if (state.openNow) f.unshift(targetTime() ? targetTime().label + " 영업" : "지금 영업");
+    else if (wordTime()) f.unshift(wordTime().label);
     else if (state.when && !state.tripDay && WHEN[state.when]) f.unshift(WHEN[state.when].label || WHEN[state.when][2]);
     if (state.strong) f.push("근거 3+");
     if (state.noSmoke) f.push("금연·분연");
@@ -2041,11 +2052,11 @@
     update();
   }
   let relaxed = null; // 찾느라 잠깐 풀어 둔 조건
-  function clearFilters(still) {
+  function clearFilters(still, quiet) {
     relaxed = null;
     Object.assign(state, { q: "", region: "all", level: 0, favOnly: false, hideVisited: false, openNow: false, easyWait: false, noSmoke: false, noCash: false, strong: false, tripDay: null, onlyIds: null, savory: false, walkM: 0, anchor: null, pinName: "" });
     state.cats.clear(); state.prices.clear(); state.books.clear(); state.areas.clear(); $("q").value = "";
-    if (still) update(); else update(true); // still: 바로 뒤에 지도를 옮길 때. 전체 보기 애니메이션이 늦게 덮어쓰면 엉뚱한 곳을 보여 준다
+    if (quiet) return; if (still) update(); else update(true); // still: 바로 뒤에 지도를 옮길 때. 전체 보기 애니메이션이 늦게 덮어쓰면 엉뚱한 곳을 보여 준다
   }
   function syncFilterCtl() {
     const box = document.querySelector(".fctl");
@@ -2263,7 +2274,7 @@
     $("count").innerHTML = esc(nearN && nearN === rs.length ? `15분 안 ${nearN}곳` : state.inView && !listOnly() ? `화면 안 ${rs.length}곳` : nearN ? PHONE ? `15분 안 ${nearN}곳` : `15분 안 ${nearN}곳 · 모두 ${rs.length}곳` : `${rs.length}곳`)
       + (fav.size ? ` · <button type="button" class="favlink${state.favOnly ? " on" : ""}" data-act="favonly">♥ 찜 ${fav.size}${state.favOnly ? " ✓" : ""}</button>` : "")
       + (vis.size ? ` · 가봄 ${vis.size}` : "")
-      + (state.when && mealNow() && activeFilters().length && !state.favOnly && !state.q ? `<span class="mealwhy"> · ${esc(mealNow().label)}에 갈 만한 곳만 ${morningNow() ? '<button type="button" class="favlink" data-act="morning">🍳 아침집</button> ' : ""}<button type="button" class="favlink" data-act="allplaces">전체 보기</button></span>` : "");
+      + (state.when && mealNow() && activeFilters().length && !state.favOnly && !state.q ? `<span class="mealwhy${morningNow() ? " morn" : ""}"> · ${esc(mealNow().label)}에 갈 만한 곳만 ${morningNow() ? '<button type="button" class="favlink" data-act="morning">🍳 아침집</button> ' : ""}<button type="button" class="favlink" data-act="allplaces">전체 보기</button></span>` : "");
     if (!rs.length) {
       const q = state.q ? state.q + (state.region !== "all" ? " " + D.regions[state.region].ko : "") : "";
       const gyuEmpty = "";
@@ -2779,7 +2790,7 @@
     const btn = e.target.closest("button[data-act]");
     if (btn) { e.stopPropagation(); handleAct(btn); return; }
     const go = e.target.closest("[data-goto]");
-    if (go) { state.open = go.dataset.goto; openPlace(go.dataset.goto, true); renderList(current); return; }
+    if (go) { const id = go.dataset.goto; if (listOnly() && !current.some((x) => x.id === id)) { state.linked = id; state.open = id; update(); } else { state.open = id; openPlace(id, true); renderList(current); } if (listOnly()) jumpTo(id); return; }
     if (e.target.closest("a, .more")) return; // 펼친 상세 안의 링크/내용 클릭은 그대로
     const li = e.target.closest(".item");
     if (!li) return;
@@ -2810,7 +2821,7 @@
   // 조건을 풀고 찾기 전에 지금 조건을 적어 두었다가, 찾을 말을 지우면 되돌린다
   const freeFor = (v, all) => {
     const was = relaxed || { ...state, prices: [...state.prices], areas: [...state.areas], cats: [...state.cats], books: [...state.books] }, keep = [...state.prices];
-    clearFilters();
+    clearFilters(true, true);
     relaxed = was;
     if (!all) { // 앱이 끼니에 맞춰 건 조건만 풀고, 직접 누른 조건은 그대로 둔다
       ["easyWait", "noSmoke", "noCash", "strong", "level", "favOnly", "hideVisited"].forEach((k) => { state[k] = was[k]; });
@@ -3002,6 +3013,7 @@
   // 다른 날을 미리 보는 중이거나, 일정에서 온 링크거나, 끼니가 코앞(75분 안)이면 그 시각 그대로.
   function useNow(planned, here) {
     clearPin(); state.region = "all"; state.areas.clear();
+    if (wordTime()) return false; // '산넨자카 저녁': 저녁 기준이므로 '지금 영업'을 켜지 않는다
     const tt = targetTime(), now = jstNow();
     if (!tt && !link) { state.openNow = true; return true; } // 볼 끼니가 없을 때(12/31 오후처럼)도 지금 여는 곳만
     if (!tt || !tt.time || tt.date > now.date) return false;
@@ -3179,7 +3191,14 @@
   // 기준점(관광지·지도에서 고른 곳) 근처 추천
   let refName = "";
   function setRefPoint(ll, label, planned) {
-    if (mealListShort()) { const keep = [...state.prices], kq = state.q; clearFilters(true); keep.forEach((x) => state.prices.add(x)); if (kq) { state.q = kq; $("q").value = kq; } } // 처음에 켜진 끼니 추천(호텔 둘레 5곳)이 남으면 어디를 골라도 그 5곳만 나온다
+    if (mealListShort() || relaxed) { // 앱이 건 끼니 조건만 풀고, 직접 누른 조건은(찾느라 잠깐 풀린 것도) 되돌려 남긴다
+      const src = relaxed || state, mine = {}, kq = state.q;
+      ["easyWait", "noSmoke", "noCash", "strong", "level", "favOnly", "hideVisited"].forEach((k) => { mine[k] = src[k]; });
+      const sets = ["prices", "cats", "books"].map((k) => [k, [...src[k]]]);
+      clearFilters(true, true);
+      Object.assign(state, mine); sets.forEach(([k, v]) => v.forEach((x) => state[k].add(x)));
+      if (kq) { state.q = kq; $("q").value = kq; }
+    } // 처음에 켜진 끼니 추천(호텔 둘레 5곳)이 남으면 어디를 골라도 그 5곳만 나온다
     if (watchId !== null) stopLocate();
     useNow(planned); searchRef = false;
     refName = label;
@@ -3193,7 +3212,8 @@
     if (USE_CARD && curMode() === "map") setViewMode("split");
     if (!NOMAP) { const z = nearZoom(ll, 15); if (z < 15) map.setView(ll, z, { animate: false }); }
     if (state.inView && !NOMAP) renderList(current); // 목록은 '화면 안' 가게만 그린다 → 옮긴 화면으로 바로 다시
-    toast(`📍 ${/근처$/.test(label) ? label : label + " 근처"}: 걸어서 15분 안 ${n}곳 (좋은 곳 먼저) — 다시 누르면 📍 해제`);
+    const near1 = n ? null : current.reduce((a, r) => (r._d < (a ? a._d : Infinity) ? r : a), null);
+    toast(n || !near1 ? `📍 ${/근처$/.test(label) ? label : label + " 근처"}: 걸어서 15분 안 ${n}곳 (좋은 곳 먼저) — 다시 누르면 📍 해제` : `📍 ${label} 걸어서 15분 안에는 없어요. 가장 가까운 곳이 ${(near1._d / 1000).toFixed(1)}km예요`);
   }
   map.on("contextmenu", (e) => {
     L.popup({ closeButton: true, className: "ctxpop" }).setLatLng(e.latlng)
@@ -3355,7 +3375,21 @@
     });
   }
   fillWhen();
+  const WORD_AT = { 아침: ["08:45", "아침"], 점심: ["12:30", "점심"], 저녁: ["18:30", "저녁"], 심야영업: ["23:30", "야식"] };
+  let wordMemo = { q: null, w: null };
+  function wordTime() {
+    if (!state.q) return null;
+    if (wordMemo.q !== state.q) wordMemo = { q: state.q, w: WORD_AT[termsOf(state.q).find((t) => WORD_AT[t])] || null };
+    const w = wordMemo.w; if (!w) return null;
+    const n = jstNow(), base = WHEN[state.when], d0 = new Date(n.date + "T00:00:00");
+    if (base && base.date) return base.date === n.date && toMin(w[0]) <= n.min ? null : { date: base.date, time: w[0], label: `${fmtDate(base.date)} ${w[1]}` };
+    if (base) d0.setDate(d0.getDate() + (base.off || 0));
+    const ds = ymd(d0);
+    if (ds === n.date && toMin(w[0]) <= n.min) return null; // 이미 그 시각이 지났으면 지금 기준
+    return { date: ds, time: w[0], label: `${fmtDate(ds)} ${w[1]}` };
+  }
   function targetTime() {
+    const wt = wordTime(); if (wt) return wt;
     const w = WHEN[state.when];
     if (w && w.date) return { date: w.date, time: w.time, label: w.label };
     if (w) {
@@ -3651,10 +3685,11 @@
   if ($("tripBtn")) $("tripBtn").addEventListener("click", openTrip);
 
   // 관광지 이름으로 검색하면 그 근처 맛집 (식당 이름에 안 걸릴 때만)
-  const LM_ALIAS = { "토롯코 가메오카": "토롯코 가메오카역", トロッコ亀岡: "토롯코 가메오카역", 서쪽선착장: "덴포잔 서쪽 선착장", 유람선: "덴포잔 서쪽 선착장", 산타마리아: "덴포잔 서쪽 선착장", 간사이공항: "간사이공항역", 関西空港: "간사이공항역", 関西国際空港: "간사이공항역", 三年坂: "산넨자카", 二年坂: "산넨자카", 心斎橋: "신사이바시", なんば駅: "난바역", 天保山: "가이유칸", あべのハルカス: "아베노 하루카스", 청수사: "기요미즈데라", 텐포잔: "가이유칸", 덴포잔: "가이유칸", 덴노지: "덴노지역", 텐노지: "덴노지역", 코리아타운: "쓰루하시역", 츠루하시: "쓰루하시역", 사천왕사: "시텐노지", 건인사: "겐닌지", 지온원: "지온인", 남선사: "난젠지", 신세계: "신세카이", 도톰보리: "도톤보리", 도돈보리: "도톤보리", 남바: "난바역", 난바: "난바역", 카이유칸: "가이유칸", 토게츠교: "도게츠교", 토게츠쿄: "도게츠교", 도게츠쿄: "도게츠교", 쿄토역: "교토역", 카모가와: "가모가와", 시조대교: "가모가와", 토롯코역: "토롯코 사가역", 토롯코: "토롯코 사가역", 잔잔: "잔잔요코초", 쟌쟌요코초: "잔잔요코초", 텐시바: "덴시바", 루쿠아사우스: "루쿠아 사우스", 링크스: "링크스 우메다", 요도바시: "링크스 우메다", 도구야스지: "센니치마에 도구야스지", 그레이스리: "그레이스리 오사카 난바", 다이와로이넷: "다이와 로이넷 교토역 앞", 동물원앞역: "도부쓰엔마에역", 도부츠엔마에역: "도부쓰엔마에역", 우메다역: "오사카역", 호젠지: "호젠지 요코초", 산넨자카: "산넨자카", 니넨자카: "니넨자카", 용안사: "료안지", 인화사: "닌나지", 동복사: "도후쿠지", 토후쿠지: "도후쿠지", 북야천만궁: "기타노 텐만구", 하압신사: "시모가모 신사", 이조성: "니조성", 교토타워: "교토역", 산쥬산겐도: "산주산겐도", 삼십삼간당: "산주산겐도", 철도박물관: "교토 철도박물관", 천룡사: "텐류지", 덴류지: "텐류지", 귀선신사: "기후네 신사", 키부네: "기후네 신사", 동사: "도지", 키타하마: "기타하마역", 쿄바시: "교바시역", 텐마: "덴마역", 키요미즈: "기요미즈데라", 동대사: "도다이지", 대불: "도다이지", 춘일대사: "가스가", 이나리: "후시미 이나리", 복견도하: "후시미 이나리", 천본도리이: "후시미 이나리",
+  const LM_ALIAS = { 가와라마치: "시조 가와라마치", 가와라마치역: "시조 가와라마치", 河原町: "시조 가와라마치", 니시키: "니시키 시장", 錦市場: "니시키 시장", "토롯코 가메오카": "토롯코 가메오카역", トロッコ亀岡: "토롯코 가메오카역", 서쪽선착장: "덴포잔 서쪽 선착장", 유람선: "덴포잔 서쪽 선착장", 산타마리아: "덴포잔 서쪽 선착장", 간사이공항: "간사이공항역", 関西空港: "간사이공항역", 関西国際空港: "간사이공항역", 三年坂: "산넨자카", 二年坂: "산넨자카", 心斎橋: "신사이바시", なんば駅: "난바역", 天保山: "가이유칸", あべのハルカス: "아베노 하루카스", 청수사: "기요미즈데라", 텐포잔: "가이유칸", 덴포잔: "가이유칸", 덴노지: "덴노지역", 텐노지: "덴노지역", 코리아타운: "쓰루하시역", 츠루하시: "쓰루하시역", 사천왕사: "시텐노지", 건인사: "겐닌지", 지온원: "지온인", 남선사: "난젠지", 신세계: "신세카이", 도톰보리: "도톤보리", 도돈보리: "도톤보리", 남바: "난바역", 난바: "난바역", 카이유칸: "가이유칸", 토게츠교: "도게츠교", 토게츠쿄: "도게츠교", 도게츠쿄: "도게츠교", 쿄토역: "교토역", 카모가와: "가모가와", 시조대교: "가모가와", 토롯코역: "토롯코 사가역", 토롯코: "토롯코 사가역", 잔잔: "잔잔요코초", 쟌쟌요코초: "잔잔요코초", 텐시바: "덴시바", 루쿠아사우스: "루쿠아 사우스", 링크스: "링크스 우메다", 요도바시: "링크스 우메다", 도구야스지: "센니치마에 도구야스지", 그레이스리: "그레이스리 오사카 난바", 다이와로이넷: "다이와 로이넷 교토역 앞", 동물원앞역: "도부쓰엔마에역", 도부츠엔마에역: "도부쓰엔마에역", 우메다역: "오사카역", 호젠지: "호젠지 요코초", 산넨자카: "산넨자카", 니넨자카: "니넨자카", 용안사: "료안지", 인화사: "닌나지", 동복사: "도후쿠지", 토후쿠지: "도후쿠지", 북야천만궁: "기타노 텐만구", 하압신사: "시모가모 신사", 이조성: "니조성", 교토타워: "교토역", 산쥬산겐도: "산주산겐도", 삼십삼간당: "산주산겐도", 철도박물관: "교토 철도박물관", 천룡사: "텐류지", 덴류지: "텐류지", 귀선신사: "기후네 신사", 키부네: "기후네 신사", 동사: "도지", 키타하마: "기타하마역", 쿄바시: "교바시역", 텐마: "덴마역", 키요미즈: "기요미즈데라", 동대사: "도다이지", 대불: "도다이지", 춘일대사: "가스가", 이나리: "후시미 이나리", 복견도하: "후시미 이나리", 천본도리이: "후시미 이나리",
     "오사카 성": "오사카성", 천수각: "오사카성", 글리코: "도톤보리", 통천각: "신세카이", 츠텐카쿠: "신세카이", 하루카스: "아베노 하루카스", 유니버설: "유니버설", usj: "유니버설", 해유관: "가이유칸",
     대나무숲: "대나무숲", 치쿠린: "대나무숲", 도월교: "도게츠교", 금각: "금각사", 은각: "은각사", 니조: "니조성", 이진칸: "기타노 이진칸", 차이나타운: "난킨마치", 사슴: "나라공원", 고쇼: "교토 고쇼", 평등원: "뵤도인", 하나미코지: "하나미코지" };
   let searchRef = false; // 📍 기준점을 검색으로 잡았는지
+  const COND = { 아침: 1, 점심: 1, 저녁: 1, 심야영업: 1, 간식: 1, 줄짧음: 1, 예약없이: 1, 혼밥: 1, 지금영업: 1 };
   function landmarkSearch(q) {
     const LMs = window.MATZIP_LANDMARKS || [];
     const nq = norm(q).replace(/\s+/g, "");
@@ -3667,11 +3702,12 @@
     const areaWord = R.filter((r) => flat(r.area).includes(nq)).length >= 15;
     // 관광지를 찾은 뒤 '라멘'처럼 먹을 것을 찾으면 그 자리 근처에서 찾고, 가게·동네 이름을 찾으면 기준점을 푼다(보던 도시는 그대로)
     const byName = R.filter((r) => [r.name_ko, r.name_ja].some((n) => n && flat(n).includes(nq))).length;
-    const foodQ = !areaWord && (R.some((r) => flat(r.category).includes(nq)) || byName >= 6 || (!byName && R.filter((r) => flat([r.dish, r.signature].join(" ")).includes(nq)).length >= 3));
+    const ts = termsOf(q);
+    const foodQ = !areaWord && (ts.every((t) => KIND[t]) || R.some((r) => ts.length === 1 && flat(r.category).includes(ts[0])) || R.some((r) => flat(r.category).includes(nq)) || byName >= 6 || (!byName && R.filter((r) => flat([r.dish, r.signature].join(" ")).includes(nq)).length >= 3));
     if (searchRef && state.me && !foodQ && !(exact && !areaWord)) {
-      const me = state.me, near = R.reduce((a, r) => { const d = map.distance(me, [r.lat, r.lng]); return !a || d < a.d ? { d, r } : a; }, null);
+      const me = state.me;
       if (refMarker) map.removeLayer(refMarker);
-      refMarker = null; searchRef = false; state.me = null; state.region = near && R.some((r) => r.region === near.r.region && TEXT.get(r.id).includes(norm(q))) ? near.r.region : "all"; $("sort").options[0].text = "추천순"; update();
+      refMarker = null; searchRef = false; state.me = null; state.region = "all"; $("sort").options[0].text = "추천순"; update();
     }
     if (exact && !areaWord) {
       state.q = ""; $("q").value = "";
@@ -3684,14 +3720,16 @@
     const textHits = R.filter((r) => TEXT.get(r.id).includes(norm(q))).length;
     if (textHits >= 3) return false;
     const words = termsOf(q);
-    if (words.length === 1 && REGION_OF[words[0]] || words.length && words.length < q.trim().split(/\s+/).length && R.some(fitter(words))) return false;
+    if (words.length === 1 && REGION_OF[words[0]] || words.length === 1 && q.trim().split(/\s+/).length > 1 && R.some(fitter(words))) return false;
     if (words.length > 1) { // '551 난바'처럼 먹을 것과 장소를 함께 쳤을 때 먹을 것까지 지우지 않는다
       const place = words.filter((w) => !REGION_OF[w]).map((w) => { const k = Object.keys(LM_ALIAS).find((x) => flat(x) === flat(w)); return { w, lm: LMs.find((x) => x.ja === w || x.n.split(/[()·]/).some((p) => [flat(w), flat(w) + "역", flat(w) + "데라", k ? flat(LM_ALIAS[k]) : flat(w)].includes(flat(p)) || (flat(w).length >= 3 && flat(p).startsWith(flat(w))))) }; }).find((x) => x.lm);
       // 가게·메뉴 이름(551…)이 아니라 '간식·카페·라멘'처럼 넓은 말이면, 글자로 걸리는 집이 몇 곳뿐일 때 그 자리에서 가까운 집을 보여 준다
-      const wide = place && words.filter((w) => w !== place.w).every((w) => KIND[w] || R.filter((r) => flat(r.category).includes(flat(w))).length >= 15);
-      if (R.filter(fitter(words)).length >= (wide ? 5 : 1) || (!wide && looseHits(q))) return false;
+      const wide = place && words.filter((w) => w !== place.w).every((w) => KIND[w] || R.filter((r) => flat([r.category, r.dish].join(" ")).includes(flat(w))).length >= 10);
+      if (R.filter(fitter(words)).length >= (wide ? 10 : 1) || (!wide && looseHits(q))) return false;
       let rest = place ? words.filter((w) => w !== place.w).join(" ") : "";
       let cutDown = false; // 모두 맞는 집이 없으면 음식·분류에 있는 말만 남긴다
+      const nearPl = (ws) => { const f = fitter(ws); return R.some((r) => f(r) && map.distance([place.lm.lat, place.lm.lng], [r.lat, r.lng]) <= 1500); };
+      if (rest && place && !nearPl(rest.split(" "))) { const plain = rest.split(" ").filter((w) => !COND[w]); if (plain.length && plain.length < rest.split(" ").length && (nearPl(plain) || !R.some(fitter(rest.split(" "))))) { rest = plain.join(" "); cutDown = true; } }
       if (rest && !R.some((r) => rest.split(" ").every((w) => textHit(r, w)))) {
         const food = rest.split(" ").filter((w) => w.length >= 2 && R.some((r) => flat([r.category, r.dish].join(" ")).includes(flat(w)))).join(" ");
         if (food) { rest = food; cutDown = true; }
