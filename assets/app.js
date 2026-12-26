@@ -37,7 +37,7 @@
   const resLabel = (r) => (r.reservation === "필수" ? " · 예약 필수" + (/전날/.test(String(r.booking_note || "")) ? "(전날까지)" : "") : "");
   // 예약은 받지만 꼭 할 필요는 없는 곳 (예약 '가능'·정보 없음) → 그냥 가도 됨
   const walkInOk = (r) => r.reservation !== "필수" && r.reservation !== "권장";
-  const bookShort = (r) => (r.booking_type === "전화예약만" && walkInOk(r) ? (window.TripLib && TripLib.needBook(r) ? "전화 예약하고 가세요" : "예약 없이 OK · 전화 예약 가능") : paidOnly(r) ? "유료 대행" : BOOK_SHORT[r.booking_type] || r.booking_type);
+  const bookShort = (r) => (r.booking_type === "전화예약만" && walkInOk(r) ? (window.TripLib && TripLib.needBook(r) ? "전화 예약하고 가세요" : "예약 없이 OK · 전화 예약 가능") : paidOnly(r) ? "유료 대행" : r.booking_type === "앱예약" && walkInOk(r) && !(window.TripLib && TripLib.needBook(r)) ? "예약 없이 OK · 온라인 예약 가능" : BOOK_SHORT[r.booking_type] || r.booking_type);
   const REASON = Object.fromEntries((D.reasonTypes || []).map((t) => [t.name, t]));
   const fmtN = (n) => Number(n).toLocaleString("ko-KR");
 
@@ -647,7 +647,7 @@
     if (st) b.push(st);
     const wb = waitBadge(r);
     if (wb) b.push(wb);
-    if (r.booking_type && BOOK[r.booking_type]) b.push(`<span class="badge bk bk-${esc(r.booking_type)}${r.booking_type === "전화예약만" && walkInOk(r) ? " bk-walk" : ""}">${r.booking_type === "전화예약만" && walkInOk(r) ? "🚶" : BOOK[r.booking_type].emoji} ${esc(bookShort(r).replace("예약 없이 OK · 전화 예약 가능", "예약 없이 OK"))}${resLabel(r)}</span>`);
+    if (r.booking_type && BOOK[r.booking_type]) b.push(`<span class="badge bk bk-${esc(r.booking_type)}${/^예약 없이 OK/.test(bookShort(r)) ? " bk-walk" : ""}">${/^예약 없이 OK/.test(bookShort(r)) ? "🚶" : BOOK[r.booking_type].emoji} ${esc(bookShort(r).replace(/^예약 없이 OK.*/, "예약 없이 OK"))}${resLabel(r)}</span>`);
     const pay = window.TripLib && TripLib.payBrief ? TripLib.payBrief(r) : "";
     const gt = window.TripLib && TripLib.gateNote ? TripLib.gateNote(r) : "", gate = gt ? `<span class="badge pay">🎫 ${gt}</span>` : "";
     const v = window.TripLib && TripLib.planned ? viewTime() : null, pl = v && TripLib.plannedHere(r.id, v.date, v.min, r._d), plan = pl ? `<span class="badge plan">📌 ${pl === "snack" ? "간식 후보" : "일정 후보"}</span>` : "";
