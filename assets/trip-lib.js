@@ -654,7 +654,7 @@
   const planned = (slot, id) => !!slot && (PLANNED[slot.date + "|" + slot.meal] || []).includes(id);
   // 아침·저녁 전에 먼저 먹을 곳(eat)·간식 후보(data/itinerary.js 와 같아야 한다. test_itinerary 가 확인)
   const PLANNED_LIGHT = {
-    breakfast: ["kyoto-045", "kyoto-166", "kyoto-167", "kyoto-210", "kyoto-407", "osaka-094", "osaka-277", "osaka-311", "osaka-441", "osaka-510", "osaka-696", "osaka-820", "osaka-755"],
+    breakfast: ["kyoto-010", "kyoto-329", "kyoto-208", "kyoto-192", "kyoto-045", "kyoto-166", "kyoto-167", "kyoto-210", "kyoto-407", "osaka-094", "osaka-277", "osaka-311", "osaka-441", "osaka-510", "osaka-696", "osaka-820", "osaka-755"],
     eat: ["osaka-053", "osaka-055", "osaka-087"],
     snack: ["kyoto-007", "kyoto-014", "kyoto-018", "kyoto-058", "kyoto-190", "kyoto-193", "kyoto-194", "kyoto-195", "kyoto-197", "kyoto-198", "kyoto-212", "kyoto-213", "kyoto-393", "osaka-027", "osaka-038", "osaka-044", "osaka-061", "osaka-097", "osaka-102", "osaka-104", "osaka-245", "osaka-301", "osaka-302", "osaka-303", "osaka-304", "osaka-305", "osaka-306", "osaka-314", "osaka-315", "osaka-319", "osaka-324", "osaka-325", "osaka-326", "osaka-333", "osaka-701", "osaka-706"],
   };
@@ -1177,7 +1177,7 @@
   }
   // 여행용으로 저장: 사이트 파일은 앱 캐시에, 사진은 앱을 고쳐도 지우지 않는 저장 캐시에, 지도 타일은 타일 캐시에 담는다.
   // 상세계획과 여행 일정 두 페이지가 같이 쓴다. onTick(done, total) 로 진행을 알린다.
-  const APP_CACHE = "matzip-983b5ff30c"; // sw.js 의 CACHE 와 같아야 한다
+  const APP_CACHE = "matzip-b34acaab20"; // sw.js 의 CACHE 와 같아야 한다
   const SAVED_CACHE = "matzip-saved-v1"; // sw.js 가 업데이트 때 지우지 않는다
   async function saveForTrip(opt) {
     const photos = [...new Set((opt && opt.photos) || [])];
