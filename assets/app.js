@@ -2267,22 +2267,28 @@
     box.innerHTML = `<span>이 화면에는 ${why} 없어요</span>${rs.length ? `<button type="button" data-me="fit">${state.openNow ? "여는 " : ""}${rs.length}곳 보기</button>` : ""}${tt ? '<button type="button" data-me="now">지금 여는 곳</button>' : state.openNow ? '<button type="button" data-me="open">닫은 곳도 보기</button>' : !rs.length ? '<button type="button" data-me="clear">필터 해제</button>' : ""}`;
     box.hidden = false;
   }
-  let lastDrawn = {}, drawMore = null;
+  let lastDrawn = {}, drawMore = null, dragged = false;
+  map.on("dragstart", () => { dragged = true; });
   const FIRST_DRAW = 60;
   function renderList(rs) {
     const ol = $("list"), all = rs;
+    let outN = 0;
     clearTimeout(drawMore); // 앞서 그리던 긴 목록이 새 결과 밑에 붙지 않게
     mapEmpty(rs);
     if (state.inView && !listOnly()) {
       const b = map.getBounds();
       const keepNear = state.me && (follow || b.contains(state.me)); // 내 위치가 화면에 있으면 걸어서 15분 안은 화면 밖이어도 빼지 않는다. 다른 동네로 지도를 옮기면 그 화면만
       rs = rs.filter((r) => b.contains([r.lat, r.lng]) || (keepNear && r._d != null && r._d <= 1200));
+      if (rs.length < 3 && all.length > rs.length && state.openNow && !dragged && !state.me) { // 밤늦게는 첫 화면 안에 문 연 집이 한둘뿐이다 → 화면 밖이라도 가까운 집부터 더 보여준다. 지도를 직접 옮긴 뒤에는 그 화면만
+        const c = b.getCenter(), inside = new Set(rs), far = all.filter((r) => !inside.has(r)).map((r) => [map.distance(c, [r.lat, r.lng]), r]).filter((x) => x[0] <= 5000).sort((x, y) => x[0] - y[0]).slice(0, 20).map((x) => x[1]);
+        outN = far.length; rs = rs.concat(far);
+      }
     }
     const nearN = state.me ? rs.filter((r) => r._d != null && r._d <= 1200).length : null;
     const qNorm = norm(state.q || "");
     const gyuNote = qNorm.includes("규카츠") && !rs.some((r) => lineHas(r, "규카츠"));
     lastDrawn = { rs: all, full: listOnly(), open: state.open, t: Date.now() };
-    $("count").innerHTML = esc(nearN && nearN === rs.length ? `15분 안 ${nearN}곳` : state.inView && !listOnly() ? `화면 안 ${rs.length}곳` : nearN ? PHONE ? `15분 안 ${nearN}곳` : `15분 안 ${nearN}곳 · 모두 ${rs.length}곳` : `${rs.length}곳`)
+    $("count").innerHTML = esc(nearN && nearN === rs.length ? `15분 안 ${nearN}곳` : state.inView && !listOnly() ? `화면 안 ${rs.length - outN}곳${outN ? ` · 근처 ${outN}곳` : ""}` : nearN ? PHONE ? `15분 안 ${nearN}곳` : `15분 안 ${nearN}곳 · 모두 ${rs.length}곳` : `${rs.length}곳`)
       + (fav.size ? ` · <button type="button" class="favlink${state.favOnly ? " on" : ""}" data-act="favonly">♥ 찜 ${fav.size}${state.favOnly ? " ✓" : ""}</button>` : "")
       + (vis.size ? ` · 가봄 ${vis.size}` : "")
       + (state.when && mealNow() && activeFilters().length && !state.favOnly && !state.q ? `<span class="mealwhy${morningNow() ? " morn" : ""}"> · ${esc(mealNow().label)}에 갈 만한 곳만 ${morningNow() ? '<button type="button" class="favlink" data-act="morning">🍳 아침집</button> ' : ""}<button type="button" class="favlink" data-act="allplaces">전체 보기</button></span>` : "");
