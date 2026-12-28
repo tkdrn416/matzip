@@ -644,7 +644,7 @@
     "2026-12-27|lunch": ["kyoto-009", "kyoto-167", "kyoto-175", "kyoto-278", "kyoto-281", "kyoto-169"],
     "2026-12-27|dinner": ["kyoto-013", "kyoto-017", "kyoto-003", "kyoto-327", "kyoto-002", "kyoto-395", "kyoto-302", "kyoto-204"],
     "2026-12-28|lunch": ["kyoto-209", "kyoto-227", "kyoto-059", "kyoto-397", "kyoto-387", "kyoto-180", "kyoto-388", "kyoto-386", "kyoto-183"],
-    "2026-12-28|dinner": ["osaka-042", "osaka-444", "osaka-484", "osaka-026", "osaka-165", "osaka-250", "osaka-419", "osaka-031"],
+    "2026-12-28|dinner": ["osaka-279", "osaka-549", "osaka-278", "osaka-042", "osaka-444", "osaka-484", "osaka-026", "osaka-165", "osaka-250", "osaka-419", "osaka-031"],
     "2026-12-29|lunch": ["osaka-697", "osaka-099", "osaka-643", "osaka-323"],
     "2026-12-29|dinner": ["osaka-052", "osaka-671", "osaka-672", "osaka-666", "osaka-712"],
     "2026-12-30|lunch": ["osaka-317", "osaka-110", "osaka-381", "osaka-318", "osaka-265", "osaka-373", "osaka-711"],
@@ -1177,7 +1177,7 @@
   }
   // 여행용으로 저장: 사이트 파일은 앱 캐시에, 사진은 앱을 고쳐도 지우지 않는 저장 캐시에, 지도 타일은 타일 캐시에 담는다.
   // 상세계획과 여행 일정 두 페이지가 같이 쓴다. onTick(done, total) 로 진행을 알린다.
-  const APP_CACHE = "matzip-c16bb01053"; // sw.js 의 CACHE 와 같아야 한다
+  const APP_CACHE = "matzip-445f03bd24"; // sw.js 의 CACHE 와 같아야 한다
   const SAVED_CACHE = "matzip-saved-v1"; // sw.js 가 업데이트 때 지우지 않는다
   async function saveForTrip(opt) {
     const photos = [...new Set((opt && opt.photos) || [])];
